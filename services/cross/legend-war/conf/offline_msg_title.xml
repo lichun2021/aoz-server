@@ -1,0 +1,1826 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <zh_CN>盟友{0}聊天</zh_CN>
+    <en_US>Chat with ally {0}</en_US>
+    <zh_TW>盟友{0}聊天</zh_TW>
+    <zh_HK>盟友{0}聊天</zh_HK>
+    <jp_JP>盟友{0}チャット</jp_JP>
+    <ko_KR>맹우 {0}와 채팅</ko_KR>
+    <nl>Chat met Bondgenoot {0}</nl>
+    <de>Chaten mit Ally {0}</de>
+    <it>Parla con l'alleato {0}</it>
+    <pt>Conversa com aliado{0}</pt>
+    <vn>Đồng minh {0} nói chuyện</vn>
+    <indo>bicara sama sekutu {0}</indo>
+    <fr>Chat avec votre allié {0}</fr>
+    <es>Chatear con el aliado {0}</es>
+    <ar>تجدث مع حليف {0}</ar>
+    <ru>Чат альянса: {0}</ru>
+    <se>Chatta med en allierad 0</se>
+    <heb>לצ'וטט עם בן ברית {0}</heb>
+    <tr>Müttefik {0} ile sohbet et</tr>
+    <th>คุยกับเพื่อนๆในพันธมิตร{0}</th>
+    <fi>Keskustele liittolaisesi kanssa {0}</fi>
+    <po>Chat with ally {0}</po>
+    <my>Chat with ally {0}</my>
+  </item>
+  <item>
+    <id>2</id>
+    <zh_CN>玩家{0}发来的邮件</zh_CN>
+    <en_US>Mail from player {0}</en_US>
+    <zh_TW>玩家{0}發來的郵件</zh_TW>
+    <zh_HK>玩家{0}發來的郵件</zh_HK>
+    <jp_JP>プレイヤー{0}からのメール</jp_JP>
+    <ko_KR>플레이어 {0}가 보낸 이메일</ko_KR>
+    <nl>Bericht van speler {0}</nl>
+    <de>Mail von Spieler {0}</de>
+    <it>Email dal giocatore {0}</it>
+    <pt>Email do jogador {0}</pt>
+    <vn>Người chơi {0} gửi email</vn>
+    <indo>pesan dari pemain {0}</indo>
+    <fr>Courrier du joueur {0}</fr>
+    <es> Correo del jugador {0}</es>
+    <ar>رسالة من لاعب {0}</ar>
+    <ru>Почта: {0}</ru>
+    <se>Mejl ifrån spelare 0</se>
+    <heb>מייל מהשחקן {0}</heb>
+    <tr>{0} dan gelen mesaj</tr>
+    <th>จดหมายจากผู้เล่น{0}</th>
+    <fi>Viesti pelaajalta {0}</fi>
+    <po>Mail from player {0}</po>
+    <my>Mail from player {0}</my>
+  </item>
+  <item>
+    <id>3</id>
+    <zh_CN>等待建设</zh_CN>
+    <en_US>Waiting To Build</en_US>
+    <zh_TW>等待建設</zh_TW>
+    <zh_HK>等待建設</zh_HK>
+    <jp_JP>建設待ち</jp_JP>
+    <ko_KR>건설 대기</ko_KR>
+    <nl>Wachten Om Te Bouwen</nl>
+    <de>Bau ausstehend</de>
+    <it>Attendi per costruire</it>
+    <pt>Aguardando para construir</pt>
+    <vn>Đợi xây dựng</vn>
+    <indo>等待建设</indo>
+    <fr>En attente de construction</fr>
+    <es>Esperando a Construir</es>
+    <ar>في انتظار البناء</ar>
+    <ru>Ожидание строительства</ru>
+    <se>等待建设</se>
+    <heb>等待建设</heb>
+    <tr>Kurmak için bekleniyor</tr>
+    <th>รอก่อสร้าง</th>
+    <fi>等待建设</fi>
+    <po>Czekam na budowę</po>
+    <my>Tunggu Untuk Bina</my>
+  </item>
+  <item>
+    <id>4</id>
+    <zh_CN>工人罢工了？</zh_CN>
+    <en_US>Are the builders on strike?</en_US>
+    <zh_TW>工人罷工了？</zh_TW>
+    <zh_HK>工人罷工了？</zh_HK>
+    <jp_JP>労働者はストライキを行っているか？</jp_JP>
+    <ko_KR>공인이 파업하고 있어요?</ko_KR>
+    <nl>Zijn de Bouwvakkers aan het staken?</nl>
+    <de>Sind die Bauer auf Streik?</de>
+    <it>I carpentieri sono in sciopero?</it>
+    <pt>São os construtores em greve?</pt>
+    <vn>Công nhân đã đình công ư?</vn>
+    <indo>apakah para pembangun sedang melakukan protes ?</indo>
+    <fr>Les ouvriers sont en grève?</fr>
+    <es>Son los constructores en huelga?</es>
+    <ar>هل بنائونك مضربون!</ar>
+    <ru>Строители бунтуют?</ru>
+    <se>Strejkar byggarbetarna?</se>
+    <heb>האם הבנאיים שלך פתחו בשביתה?</heb>
+    <tr>İşçiler saldırı altında mı?</tr>
+    <th>นักก่อสร้างประท้วงรึเปล่า</th>
+    <fi>Ovatko rakennuttajasi iskussa?</fi>
+    <po>Are the builders on strike?</po>
+    <my>Are the builders on strike?</my>
+  </item>
+  <item>
+    <id>5</id>
+    <zh_CN>太浪费了！</zh_CN>
+    <en_US>What a waste!</en_US>
+    <zh_TW>太浪費了！</zh_TW>
+    <zh_HK>太浪費了！</zh_HK>
+    <jp_JP>もったいない！</jp_JP>
+    <ko_KR>너무 낭비야!</ko_KR>
+    <nl>Zonde!</nl>
+    <de>Was für eine Verschwendung!</de>
+    <it>Che spreco!</it>
+    <pt>O que um desperdício!</pt>
+    <vn>Lãng phí quá!</vn>
+    <indo>sungguh sia-sia !</indo>
+    <fr>Quel gâchis!</fr>
+    <es>Que pérdida de tiempo!</es>
+    <ar>يا للخسارة!</ar>
+    <ru>Что за промедление!</ru>
+    <se>Vilket slöseri!</se>
+    <heb>איזה בזבוז!</heb>
+    <tr>Gereksiz!</tr>
+    <th>สูญเสียไปเปล่า!</th>
+    <fi>Mitä tuhlausta!</fi>
+    <po>What a waste!</po>
+    <my>What a waste!</my>
+  </item>
+  <item>
+    <id>6</id>
+    <zh_CN>科技又提升了！</zh_CN>
+    <en_US>Technology upgraded!</en_US>
+    <zh_TW>科技又提升了！</zh_TW>
+    <zh_HK>科技又提升了！</zh_HK>
+    <jp_JP>テクノロジーがアップグレードされました！</jp_JP>
+    <ko_KR>과학기술이 또 상승했습니다!</ko_KR>
+    <nl>Technologie geüpgrade!</nl>
+    <de>Technologie aufgewertet!</de>
+    <it>Tecnologia aggiornata!</it>
+    <pt>Tecnologia atualizada!</pt>
+    <vn>Công nghệ đã được nâng cao! </vn>
+    <indo>teknologi telah di upgrade</indo>
+    <fr>Technologie améliorée!</fr>
+    <es>¡Tecnología actualizada!</es>
+    <ar>تم ترقية التقنية!</ar>
+    <ru>Технологии опять улучшены!</ru>
+    <se>Teknologi uppgraderads!</se>
+    <heb>הטכנולוגיה שודרגה!</heb>
+    <tr>Teknoloji yeniden geliştirildi!</tr>
+    <th>เทคโนโลยีเพิ่มขึ้นอีกแล้ว!</th>
+    <fi>Teknologia päivitetty!</fi>
+    <po>Technologia ulepszona!</po>
+    <my>Teknologi Dinaik taraf!</my>
+  </item>
+  <item>
+    <id>7</id>
+    <zh_CN>科技落后？</zh_CN>
+    <en_US>Technology falling behind?</en_US>
+    <zh_TW>科技落後？</zh_TW>
+    <zh_HK>科技落後？</zh_HK>
+    <jp_JP>技術はまだ後れている！</jp_JP>
+    <ko_KR>과학 기술 낙후합니까?</ko_KR>
+    <nl>Blijft je Technologie achter?</nl>
+    <de>Technologie fällt zurück?</de>
+    <it>Tecnologia superata?</it>
+    <pt>Tecnologia ficando para trás?</pt>
+    <vn>Kỹ năng lạc hậu?</vn>
+    <indo>teknologi tertinggal</indo>
+    <fr>Technologie est en retard?</fr>
+    <es>Tecnología quedando atrás?</es>
+    <ar>التكنولوجيا لديك متاخرة!</ar>
+    <ru>Отстаем в исследованиях?</ru>
+    <se>Teknologin halkar efter?</se>
+    <heb>רמת הטכנולוגיה בפיגור?</heb>
+    <tr>Teknoloji geriye mi düştü?</tr>
+    <th>เทคโนโลยีล้าหลังไปรึเปล่า</th>
+    <fi>Teknologia jäämässä jälkeen?</fi>
+    <po>Technology falling behind?</po>
+    <my>Technology falling behind?</my>
+  </item>
+  <item>
+    <id>8</id>
+    <zh_CN>兵强马壮</zh_CN>
+    <en_US>A well-trained army!</en_US>
+    <zh_TW>兵強馬壯</zh_TW>
+    <zh_HK>兵強馬壯</zh_HK>
+    <jp_JP>精鋭部隊</jp_JP>
+    <ko_KR>병력 강성</ko_KR>
+    <nl>Een goed getraind leger!</nl>
+    <de>Eine gut ausgebildete Armee!</de>
+    <it>Un esercito ben addestrato</it>
+    <pt>Um exército bem treinado!</pt>
+    <vn>Binh cường mã tráng</vn>
+    <indo>seoraang pasukan yang terlatih !</indo>
+    <fr>Une armée bien entraînée!</fr>
+    <es>¡Un ejército bien entrenado!</es>
+    <ar>جيش مدرب قوي</ar>
+    <ru>Сильная армия</ru>
+    <se>En väl tränad armé!</se>
+    <heb>הצבא מאומן היטב!</heb>
+    <tr>Güçlü Atlılar</tr>
+    <th>กองทัพแข็งแกร่ง</th>
+    <fi>Hyvin koulutettu armeija!</fi>
+    <po>Dobrze wyszkolona armia!</po>
+    <my>Tentera yang terlatih!</my>
+  </item>
+  <item>
+    <id>9</id>
+    <zh_CN>招魂祭坛</zh_CN>
+    <en_US>Altar of Resurrection</en_US>
+    <zh_TW>招魂祭壇</zh_TW>
+    <zh_HK>招魂祭壇</zh_HK>
+    <jp_JP>招魂祭壇</jp_JP>
+    <ko_KR>초혼 제단</ko_KR>
+    <nl>Altaar van wederopstanding</nl>
+    <de>Altar der Auferstehung</de>
+    <it>Altare della resurrezione</it>
+    <pt>Altar da Ressurreição</pt>
+    <vn>Tế đàn chiêu hồn</vn>
+    <indo>Mezbah Kebangkitan</indo>
+    <fr>Autel de Résurrection</fr>
+    <es>Altar de la resurrección</es>
+    <ar>مذبح القيامة</ar>
+    <ru>Снаряжение расплавлено!</ru>
+    <se>Altar av uppståndelsen</se>
+    <heb>מזבח התחייה</heb>
+    <tr>Diriliş Sunağı</tr>
+    <th>แท่นแห่งการชุปชีวิต</th>
+    <fi>Ylösnousemuksen alttari</fi>
+    <po>Altar of Resurrection</po>
+    <my>Altar of Resurrection</my>
+  </item>
+  <item>
+    <id>10</id>
+    <zh_CN>新装置研发完成</zh_CN>
+    <en_US>Equipment Development Complete!</en_US>
+    <zh_TW>新裝置研發完成</zh_TW>
+    <zh_HK>新裝置研發完成</zh_HK>
+    <jp_JP>新装置開発完了</jp_JP>
+    <ko_KR>신규장치 연구개발 완료</ko_KR>
+    <nl>Uitrusting Ontwikkeling Voltooid</nl>
+    <de>Ausrüstungsentwicklung abgeschlossen</de>
+    <it>Sviluppo Nuovo Dispositivo Completato </it>
+    <pt>Desenvolvimento de novo dispositivo concluído</pt>
+    <vn>Hoàn thành nghiên cứu thiết bị mới</vn>
+    <indo>Equipment Development Complete</indo>
+    <fr>Développement d'Équipement Terminé</fr>
+    <es>Completo Desarrollo de Equipamiento </es>
+    <ar>اكتمال تطوير الجهاز الجديد</ar>
+    <ru>Исследовано новое оборудование!</ru>
+    <se>Equipment Development Complete</se>
+    <heb>Equipment Development Complete</heb>
+    <tr>Yeni ekipman gelişimi tamamlandı</tr>
+    <th>วิจัยอุปกรณ์ใหม่เสร็จแล้ว</th>
+    <fi>Equipment Development Complete</fi>
+    <po>Rozwój Sprzętu Zakończony</po>
+    <my>Pengajian Kelengkapan Sudah Siap</my>
+  </item>
+  <item>
+    <id>11</id>
+    <zh_CN>队伍归来</zh_CN>
+    <en_US>Your army is back.</en_US>
+    <zh_TW>隊伍歸來</zh_TW>
+    <zh_HK>隊伍歸來</zh_HK>
+    <jp_JP>部隊帰還</jp_JP>
+    <ko_KR>부대 복귀</ko_KR>
+    <nl>Je leger is terug.</nl>
+    <de>Deine Armee ist zurück.</de>
+    <it>Rientro dell'esercito </it>
+    <pt>Seu exército está de volta.</pt>
+    <vn>Đội ngũ trở về</vn>
+    <indo>pasukanmu telah kembali</indo>
+    <fr>Votre armée est revenue.</fr>
+    <es>Su ejército está de vuelta.</es>
+    <ar>عودة الفريق</ar>
+    <ru>Возвращение отряда</ru>
+    <se>Din samlar armé har återvänt.</se>
+    <heb>הצבא שלך חזר מאיסוף המשאבים</heb>
+    <tr>Birlik geri geldi</tr>
+    <th>กองทัพหวนคืน</th>
+    <fi>Armeijasi on palannut</fi>
+    <po>Twoja armia powróciła.</po>
+    <my>Pasukan anda sudah pulang.</my>
+  </item>
+  <item>
+    <id>12</id>
+    <zh_CN>侦察报告</zh_CN>
+    <en_US>Scout Report</en_US>
+    <zh_TW>偵察報告</zh_TW>
+    <zh_HK>偵察報告</zh_HK>
+    <jp_JP>偵察リポート</jp_JP>
+    <ko_KR>정찰 보고</ko_KR>
+    <nl>Verkenner Rapport</nl>
+    <de>Späherbericht</de>
+    <it>Rapporto perlustrazione</it>
+    <pt>Relatório de espionagem</pt>
+    <vn>Báo cáo trinh sát</vn>
+    <indo>侦察报告</indo>
+    <fr>Rapport d'Espionnage</fr>
+    <es>Reporte de Espionaje</es>
+    <ar>تقرير الاستطلاع</ar>
+    <ru>Разведдоклад</ru>
+    <se>侦察报告</se>
+    <heb>侦察报告</heb>
+    <tr>İzleme Raporu</tr>
+    <th>รายงานสอดแนม</th>
+    <fi>侦察报告</fi>
+    <po>Raport zwiadowczy</po>
+    <my>Laporan Perisikan</my>
+  </item>
+  <item>
+    <id>13</id>
+    <zh_CN>有人在窥视你！</zh_CN>
+    <en_US>Someone's spying on you!</en_US>
+    <zh_TW>有人在窺視你！</zh_TW>
+    <zh_HK>有人在窺視你！</zh_HK>
+    <jp_JP>誰かに盗み見られています！</jp_JP>
+    <ko_KR>누군가 정찰하고 있습니다!</ko_KR>
+    <nl>Iemand bespioneert je!</nl>
+    <de>Jemand späht dich aus!</de>
+    <it>Qualcuno ti sta spiando</it>
+    <pt>Alguém está espionando você!</pt>
+    <vn>Có người đang thăm dò ngài!</vn>
+    <indo>有人在窥视你！</indo>
+    <fr>Quelqu'un vous espionne!</fr>
+    <es>¡Alguien lo está espiando!</es>
+    <ar>هناك من يتجسس عليك!</ar>
+    <ru>За вами наблюдают!</ru>
+    <se>有人在窥视你！</se>
+    <heb>有人在窥视你！</heb>
+    <tr>Birisi seni gizlice gözetliyor!</tr>
+    <th>มีคนกำลังสอดแนมคุณ!</th>
+    <fi>有人在窥视你！</fi>
+    <po>Ktoś cię szpieguje!</po>
+    <my>Ada orang sedang mengintai anda!</my>
+  </item>
+  <item>
+    <id>14</id>
+    <zh_CN>敌军在靠近</zh_CN>
+    <en_US>An enemy army is approaching!</en_US>
+    <zh_TW>敵軍在靠近</zh_TW>
+    <zh_HK>敵軍在靠近</zh_HK>
+    <jp_JP>敵軍接近中</jp_JP>
+    <ko_KR>적군 접근 중</ko_KR>
+    <nl>Er komt een leger aan!</nl>
+    <de>Eine feindliche Armee marschiert zu dir!</de>
+    <it>Truppe nemiche in avvicinamento</it>
+    <pt>Um exército inimigo está se aproximando!</pt>
+    <vn>Quân địch đang tới gần</vn>
+    <indo>pasukan musuh sedang mendekat !</indo>
+    <fr>Une armée ennemie approche!</fr>
+    <es>¡Un ejército enemigo se acerca!</es>
+    <ar>العدو يقترب</ar>
+    <ru>Враг уже близко </ru>
+    <se>En fiende armé närmar sig!</se>
+    <heb>צבא האויב מתקרב לעירך!</heb>
+    <tr>Düşman ordusu yaklaşıyor</tr>
+    <th>กองทัพศัตรูกำลังใกล้เข้ามา!</th>
+    <fi>Vihollinen lähestyy!</fi>
+    <po>Zbliża się wroga armia!</po>
+    <my>Ada pasukan musuh sedang mendekati!</my>
+  </item>
+  <item>
+    <id>15</id>
+    <zh_CN>你被攻击了</zh_CN>
+    <en_US>You've been attacked!</en_US>
+    <zh_TW>你被攻擊了</zh_TW>
+    <zh_HK>你被攻擊了</zh_HK>
+    <jp_JP>攻撃を受けました！</jp_JP>
+    <ko_KR>공격을 받았습니다!</ko_KR>
+    <nl>Je wordt aangevallen!</nl>
+    <de>Du wurdest angegriffen!</de>
+    <it>Sei stato attaccato</it>
+    <pt>Você foi atacado!</pt>
+    <vn>Ngài đã bị tấn công</vn>
+    <indo>Anda diserang !</indo>
+    <fr>Vous avez été attaqué!</fr>
+    <es>¡Usted ha sido atacado!</es>
+    <ar>تم مهاجمتك</ar>
+    <ru>Вас атаковали</ru>
+    <se>Du har blivit attackerad!</se>
+    <heb>הותפקת!</heb>
+    <tr>Saldırıya uğradın</tr>
+    <th>คุณถูกโจมตีแล้ว!</th>
+    <fi>Olet hyökkäyksen kohteena!</fi>
+    <po>Zostałeś zaatakowany!</po>
+    <my>Anda diserang!</my>
+  </item>
+  <item>
+    <id>16</id>
+    <zh_CN>得到盟友的援助</zh_CN>
+    <en_US>You received aid from an ally!</en_US>
+    <zh_TW>得到盟友的援助</zh_TW>
+    <zh_HK>得到盟友的援助</zh_HK>
+    <jp_JP>盟友に応援された</jp_JP>
+    <ko_KR>맹우의 지원을 받았다</ko_KR>
+    <nl>Je hebt hulp ontvangen van een bondgenoot!</nl>
+    <de>Du erhaltest Hilfe von einem Verbündeten!</de>
+    <it>Hai ricevuto aiuto da un alleato!</it>
+    <pt>Você recebeu ajuda de um aliado!</pt>
+    <vn>Nhận được viện trợ của đồng minh</vn>
+    <indo>Anda menerima bantuan dari sekutu!</indo>
+    <fr>Un allié vous a aidé!</fr>
+    <es>Has recibido la ayuda de un aliado</es>
+    <ar>وصلتك مساعدة من حليف!</ar>
+    <ru>Ты получил помощь от союзника!</ru>
+    <se>Du har fått hjälp av en allierad!</se>
+    <heb>קיבלת עזרה מבן בריתך!</heb>
+    <tr>Bir müttefikinizden destek altınız!</tr>
+    <th>ท่านได้รับชุดปฐมพยาบาลจากพันธมิตรของท่าน</th>
+    <fi>Sait vahvistusta liittolaiseltasi!</fi>
+    <po>You received aid from an ally!</po>
+    <my>You received aid from an ally!</my>
+  </item>
+  <item>
+    <id>17</id>
+    <zh_CN>收到了一封邮件</zh_CN>
+    <en_US>You've got mail!</en_US>
+    <zh_TW>收到了一封郵件</zh_TW>
+    <zh_HK>收到了一封郵件</zh_HK>
+    <jp_JP>新しいメールが來ました</jp_JP>
+    <ko_KR>이메일을 받았다</ko_KR>
+    <nl>Je hebt mail!</nl>
+    <de>Du hast eine E-Mail bekommen!</de>
+    <it>Hai ricevuto una mail!</it>
+    <pt>Você tem Email!</pt>
+    <vn>Nhận được một email</vn>
+    <indo>Anda mendapat pesan</indo>
+    <fr>Vous avez un email!</fr>
+    <es>Tienes un mensaje</es>
+    <ar>وصلتك رسالة!</ar>
+    <ru>Ты получил сообщение!</ru>
+    <se>Du har mejl!</se>
+    <heb>יש לך מייל!</heb>
+    <tr>Bir posta aldınız!</tr>
+    <th>มีข้อความถึงท่าน</th>
+    <fi>Sinulle on postia!</fi>
+    <po>You've got mail!</po>
+    <my>You've got mail!</my>
+  </item>
+  <item>
+    <id>18</id>
+    <zh_CN>活动{0}</zh_CN>
+    <en_US>Event {0}</en_US>
+    <zh_TW>活動{0}</zh_TW>
+    <zh_HK>活動{0}</zh_HK>
+    <jp_JP>イベント{0}</jp_JP>
+    <ko_KR>이벤트 {0}</ko_KR>
+    <nl>Evenement {0}</nl>
+    <de>Event {0}</de>
+    <it>Evento {0}</it>
+    <pt>Evento {0}</pt>
+    <vn>Hoạt động {0}</vn>
+    <indo>acara {0}</indo>
+    <fr>Evénement {0}</fr>
+    <es>Evento{0}</es>
+    <ar>حدث {0}</ar>
+    <ru>Событие {0}</ru>
+    <se>Event 0</se>
+    <heb>אירוע {0}</heb>
+    <tr>{0} Etkinliği</tr>
+    <th>กิจกรรม{0}</th>
+    <fi>Tapahtumat {0}</fi>
+    <po>Event {0}</po>
+    <my>Event {0}</my>
+  </item>
+  <item>
+    <id>19</id>
+    <zh_CN>资源田爆仓了！</zh_CN>
+    <en_US>Your resource fields are overflowing!</en_US>
+    <zh_TW>資源田爆倉了！</zh_TW>
+    <zh_HK>資源田爆倉了！</zh_HK>
+    <jp_JP>資源ポイントはいっぱいになった！</jp_JP>
+    <ko_KR>자원지가 가득 찼습니다!</ko_KR>
+    <nl>Je grondstofvelden stromen over!</nl>
+    <de>Deine Ressourcenfelder sind überfüllt !</de>
+    <it>I tuoi campi di ricerca stanno straripando!</it>
+    <pt>Os seus campos de recursos estão transbordando!</pt>
+    <vn>Tài nguyên ruộng bị nổ kho rồi!</vn>
+    <indo>lahan sumber daya Anda meluap !</indo>
+    <fr>Vos champs de ressources débordent!</fr>
+    <es>Sus campos están llenos de recursos!</es>
+    <ar>حثول المصادر اصبحت طافحة!</ar>
+    <ru>Ресурсное поле переполнено!</ru>
+    <se>Dina resursfält är överfyllda!</se>
+    <heb>שדות המשאבים שלך מוצפים</heb>
+    <tr>Kaynak tarlalarınız dolup taşmak üzere!</tr>
+    <th>ลานทรัพยากรของท่านล้นแล้ว</th>
+    <fi>Resurssipeltosi tulvivat!</fi>
+    <po>Your resource fields are overflowing!</po>
+    <my>Your resource fields are overflowing!</my>
+  </item>
+  <item>
+    <id>20</id>
+    <zh_CN>收到新奖励！</zh_CN>
+    <en_US>You got a new reward!</en_US>
+    <zh_TW>收到新獎勵！</zh_TW>
+    <zh_HK>收到新獎勵！</zh_HK>
+    <jp_JP>ボーナスが屆いた！</jp_JP>
+    <ko_KR>새로운 보상을 수령하세요!</ko_KR>
+    <nl>Je hebt een nieuwe beloning!</nl>
+    <de>Du hast eine neue Belohnung erhalten!</de>
+    <it>Hai ricevuto una nuova ricompensa!</it>
+    <pt>Você tem uma nova recompensa!</pt>
+    <vn>Nhận được phần thưởng mới!</vn>
+    <indo>Anda mendapat sebuah hadiah baru !</indo>
+    <fr>Vous avez une nouvelle récompense!</fr>
+    <es>Tienes una nueva recompensa!</es>
+    <ar>حصلت على مكافئة جديدة!</ar>
+    <ru>Ты получил награду!</ru>
+    <se>Du har fått en ny belöning!</se>
+    <heb>קיבלת תגמול חדש!</heb>
+    <tr>Yeni bir ödül kazandınız!</tr>
+    <th>ท่านได้รับรางวัลชิ้นใหม่</th>
+    <fi>Sinulle on uusi palkinto!</fi>
+    <po>You got a new reward!</po>
+    <my>You got a new reward!</my>
+  </item>
+  <item>
+    <id>21</id>
+    <zh_CN>有了新的后台消息</zh_CN>
+    <en_US>New Background Message</en_US>
+    <zh_TW>有了新的後臺消息</zh_TW>
+    <zh_HK>有了新的後臺消息</zh_HK>
+    <jp_JP>バックグラウンドメッセージが來ました！</jp_JP>
+    <ko_KR>새 메세지를 받았다</ko_KR>
+    <nl>Nieuw achtergrond bericht</nl>
+    <de>Neuer Hintergrund Nachricht</de>
+    <it>Nuovo messaggio di back ground</it>
+    <pt>Nova mensagem de fundo</pt>
+    <vn>Đã có thông tin người đứng sau mới!</vn>
+    <indo>Pesan Baru</indo>
+    <fr>Nouveau message!</fr>
+    <es>Nuevo mensaje de fondo</es>
+    <ar>رصالة خلفية جديدة</ar>
+    <ru>---</ru>
+    <se>Nytt bakrunds meddelande</se>
+    <heb>הודעת רקע חדשה</heb>
+    <tr>Yeni Arkaplan Mesajı</tr>
+    <th>มีข้อความใหม่ซ่อนอยู่</th>
+    <fi>Uusi tausta viesti</fi>
+    <po>New Background Message</po>
+    <my>New Background Message</my>
+  </item>
+  <item>
+    <id>22</id>
+    <zh_CN>和平守护即将到期！</zh_CN>
+    <en_US>Pay attention to Peace Shield!</en_US>
+    <zh_TW>和平守護即將到期！</zh_TW>
+    <zh_HK>和平守護即將到期！</zh_HK>
+    <jp_JP>平和の守護の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>평화수호가 곧 종료됩니다!</ko_KR>
+    <nl>Let op het Vredesschild!</nl>
+    <de>Achte auf deinen Friedensschild!</de>
+    <it>La Protezione Pacifica sta per scadere!</it>
+    <pt>Preste atenção no Escudo da Paz!</pt>
+    <vn>Lá chắn hòa bình sắp hết hạn</vn>
+    <indo>perhatikan perisai damai !</indo>
+    <fr>Faites attention au Bouclier de Paix!</fr>
+    <es>¡Preste atención al Blindaje de Paz!</es>
+    <ar>حفظ السلام على وشك الانتهاء!</ar>
+    <ru>Время перемирия подходит к концу!</ru>
+    <se>Var uppmärksam på Freds Skölden!</se>
+    <heb>שים לב למגן השלום!</heb>
+    <tr>Barış Koruması sonlanmak üzere!</tr>
+    <th>โล่สันติภาพกำลังจะหมดอายุ!</th>
+    <fi>Kiinnitä huomiota suojakilpeesi!</fi>
+    <po>Zwróć uwagę na tarczę pokoju!</po>
+    <my>Perisai Keamanan bakal tamat tempoh!</my>
+  </item>
+  <item>
+    <id>23</id>
+    <zh_CN>和平守护已到期！</zh_CN>
+    <en_US>Peace Shield has expired!</en_US>
+    <zh_TW>和平守護已到期！</zh_TW>
+    <zh_HK>和平守護已到期！</zh_HK>
+    <jp_JP>平和の守護の有効期間が終了しました！</jp_JP>
+    <ko_KR>평화수호가 종료되었습니다!</ko_KR>
+    <nl>Het Vredesschild is verlopen!</nl>
+    <de>Friedensschild ist abgelaufen!</de>
+    <it>Protezione Pacifica scaduta!</it>
+    <pt>Escudo da Paz expirou!</pt>
+    <vn>Lá chắn hòa bình đã hết hạn</vn>
+    <indo>Perisai damai tidak bisa digunakan lagi</indo>
+    <fr>Le Bouclier de Paix a expiré!</fr>
+    <es>¡El Blindaje de Paz ha expirado!</es>
+    <ar>حفظ السلام قد انتهى!</ar>
+    <ru>Время перемирия вышло!</ru>
+    <se>Freds Skölden har upphört!</se>
+    <heb>מגן השלום נגמר!</heb>
+    <tr>Barış Koruması sonlandı!</tr>
+    <th>โล่สันติภาพหมดอายุแล้ว!</th>
+    <fi>Suojakilpi on vanhentunut!</fi>
+    <po>Tarcza pokoju wygasła!</po>
+    <my>Perisai Keamanan sudah tamat tempoh!</my>
+  </item>
+  <item>
+    <id>24</id>
+    <zh_CN>丧尸暴动活动开启</zh_CN>
+    <en_US>Zombie Uprise Event Started!</en_US>
+    <zh_TW>喪屍暴動活動開啟！</zh_TW>
+    <zh_HK>喪屍暴動活動開啟！</zh_HK>
+    <jp_JP>ゾンビパニックイベント開催！</jp_JP>
+    <ko_KR>좀비 폭주 이벤트가 오픈되었습니다!</ko_KR>
+    <nl>Het evenement Zombie Opstand is begonnen!</nl>
+    <de>Das Ereignis "Zombie-Aufstand" hat begonnen!</de>
+    <it>Attività Insurrezione Zombi avviata!</it>
+    <pt>Tumultos de zumbis começou!</pt>
+    <vn>Mở sự kiện Zombies bạo động!</vn>
+    <indo>Zombie Uprise Event Started!</indo>
+    <fr>Événement de Révolte Zombie Commencé!</fr>
+    <es>¡Ha comenzado el Alzamiento Zombi!</es>
+    <ar>بدأ نشاط عصيان الزومبي!</ar>
+    <ru>Отрыт новый ивент Восстание зомби!</ru>
+    <se>Zombie Uprise Event Started!</se>
+    <heb>Zombie Uprise Event Started!</heb>
+    <tr>Zombi isyanı etkinliği açılmıştır!</tr>
+    <th>เปิดกิจกรรมจลาจลซอมบี้!</th>
+    <fi>Zombie Uprise Event Started!</fi>
+    <po>Wydarzenie Powstanie Zombie rozpoczęte!</po>
+    <my>Acara Kebangkitan Zombi sudah mula!</my>
+  </item>
+  <item>
+    <id>25</id>
+    <zh_CN>巅峰战役</zh_CN>
+    <en_US>Elite Wars</en_US>
+    <zh_TW>巔峰戰役</zh_TW>
+    <zh_HK>巔峰戰役</zh_HK>
+    <jp_JP>連盟戦爭</jp_JP>
+    <ko_KR>연맹전쟁</ko_KR>
+    <nl>Elite Oorlogen</nl>
+    <de>Elitekrieg</de>
+    <it>Guerre d'elite</it>
+    <pt>Guerra de Elite</pt>
+    <vn>Trận chiến Huyền thoại</vn>
+    <indo>Perang Elite</indo>
+    <fr>La Bataille d'Élite</fr>
+    <es>Guerras Élite</es>
+    <ar>حروب النخبة</ar>
+    <ru>Элитные Войны</ru>
+    <se>Elit Krig</se>
+    <heb>מלחמת העלית</heb>
+    <tr>Elit Savaş</tr>
+    <th>สงครามพิเศษ</th>
+    <fi>Eliitti sota</fi>
+    <po>Wojna elit</po>
+    <my>Perang Elit</my>
+  </item>
+  <item>
+    <id>26</id>
+    <zh_CN>末世战场</zh_CN>
+    <en_US>Doom Arena</en_US>
+    <zh_TW>末世戰場</zh_TW>
+    <zh_HK>末世戰場</zh_HK>
+    <jp_JP>末日の戦場</jp_JP>
+    <ko_KR>말세의 전장</ko_KR>
+    <nl>Doom Arena</nl>
+    <de>Unheilsarena</de>
+    <it>Battaglia Fase Finale</it>
+    <pt>Fim do campo de batalha</pt>
+    <vn>ChiếnTrườngTậnThế</vn>
+    <indo>Doom Arena</indo>
+    <fr>ChampdeBatailledeDestruction</fr>
+    <es>Arena Fatal</es>
+    <ar>حلبة النهاية</ar>
+    <ru>Апокалипсис</ru>
+    <se>Doom Arena</se>
+    <heb>Doom Arena</heb>
+    <tr>KıyametSavaşı</tr>
+    <th>สมรภูมิวันสิ้นโลก</th>
+    <fi>Doom Arena</fi>
+    <po>Arena Zagłady</po>
+    <my>Medan Maut</my>
+  </item>
+  <item>
+    <id>27</id>
+    <zh_CN>攻击部队回城</zh_CN>
+    <en_US>Your attack army has returned.</en_US>
+    <zh_TW>攻擊部隊回城</zh_TW>
+    <zh_HK>攻擊部隊回城</zh_HK>
+    <jp_JP>攻撃部隊が帰還しました。</jp_JP>
+    <ko_KR>공격부대 도시 복귀</ko_KR>
+    <nl>Je aanvalsleger is teruggekeerd.</nl>
+    <de>Deine Armee ist zurückgekehrt.</de>
+    <it>Truppe di attacco rientrate</it>
+    <pt>Seu exército de ataque retornou.</pt>
+    <vn>Bộ đội tấn công trở về thành</vn>
+    <indo>Pasukan serangan kamu telah kembali.</indo>
+    <fr>Votre armée d'attaque est revenue.</fr>
+    <es>Su ejército de ataque ha retornado.</es>
+    <ar>عادت قوات الهجوم</ar>
+    <ru>Атакующие войска возвращены в город</ru>
+    <se>Din attack armé har återvänt.</se>
+    <heb>הצבא התוקף שלך חזר.</heb>
+    <tr>Saldıran birlik geri döndü</tr>
+    <th>กองทัพโจมตี กลับเมืองแล้ว!</th>
+    <fi>Hyökkämässä ollut armeijasi on palannut</fi>
+    <po>Twoja armia wróciła z ataku.</po>
+    <my>Pasukan penyerang anda sudah pulang.</my>
+  </item>
+  <item>
+    <id>28</id>
+    <zh_CN>联盟争霸赛开启</zh_CN>
+    <en_US>Alliance Championship Start</en_US>
+    <zh_TW>聯盟爭霸賽開啟</zh_TW>
+    <zh_HK>聯盟爭霸賽開啟</zh_HK>
+    <jp_JP>連盟リーグスタート</jp_JP>
+    <ko_KR>연맹 리그 지작</ko_KR>
+    <nl>Bondgenootschap Kampioenschap Start</nl>
+    <de>Allianzmeisterschaft beginnt</de>
+    <it>Inizio gara dell'alleanza</it>
+    <pt>Campeonato de Aliança começou</pt>
+    <vn>liên minh tranh bá chủ đã bắt đầu khởi động</vn>
+    <indo>Kejuaraan Perserikatan Mulai</indo>
+    <fr>Le Championnat Alliance commencé</fr>
+    <es>Inicio del Campeonato de la Alianza</es>
+    <ar>بطولة التحالفات بدأت</ar>
+    <ru>Начало Чемпионата Альянсов</ru>
+    <se>Allians mästerskapet började</se>
+    <heb>תחילת אליפות הבריתות</heb>
+    <tr>İttifak savaşı başlatma </tr>
+    <th>การชิงแชมป์ของพันธมิตรได้เริ่มต้นขึ้นแล้ว</th>
+    <fi>Liittouman mestaruuskisojen alku</fi>
+    <po>Alliance Championship Start</po>
+    <my>Alliance Championship Start</my>
+  </item>
+  <item>
+    <id>29</id>
+    <zh_CN>远征战斗开始</zh_CN>
+    <en_US>Realm Invasion Start</en_US>
+    <zh_TW>遠征戰鬥開始</zh_TW>
+    <zh_HK>遠征戰鬥開始</zh_HK>
+    <jp_JP>王國遠征スタート</jp_JP>
+    <ko_KR>왕국 원정 시작</ko_KR>
+    <nl>Rijk Invasie Start</nl>
+    <de>Reichinvasion startet</de>
+    <it>Inizio di invasione del Regno</it>
+    <pt>Realm Invasion Start</pt>
+    <vn>Bắt đầu chiến tranh xâm lược Vương Quốc</vn>
+    <indo>Invasi Wilayah Mulai</indo>
+    <fr>L'Invasion de Royaume Commence</fr>
+    <es>Inicio Invasión Del Reinado</es>
+    <ar>بدء غزو المعارك
+</ar>
+    <ru>
+Вторжение в Царство начинается</ru>
+    <se>Sfär invasionen började</se>
+    <heb>תחילת הפלישה לממלכה</heb>
+    <tr>Krallık savaşı başlatma </tr>
+    <th>การบุรุกอาณาจักรได้เริ่มแล้ว</th>
+    <fi>Valtakunnan invaasio alkaa</fi>
+    <po>Realm Invasion Start</po>
+    <my>Realm Invasion Start</my>
+  </item>
+  <item>
+    <id>30</id>
+    <zh_CN>私信通知</zh_CN>
+    <en_US>Message Notifications</en_US>
+    <zh_TW>私信通知</zh_TW>
+    <zh_HK>私信通知</zh_HK>
+    <jp_JP>メッセージ受信のお知らせ</jp_JP>
+    <ko_KR>귓속말 알림</ko_KR>
+    <nl>Bericht Kennisgevingen</nl>
+    <de>Mitteilung-Benachrichtigungen</de>
+    <it>Lettera di Avviso</it>
+    <pt>Notificações de mensagens</pt>
+    <vn>Thông báo tin nhắn</vn>
+    <indo>Pesan Pribadi</indo>
+    <fr>Notifications de Message</fr>
+    <es>Avisos de Mensaje</es>
+    <ar>تنبيهات الرسائل</ar>
+    <ru>Уведомление о личном письме</ru>
+    <se>Meddelande notifikation </se>
+    <heb>התראות הודעה</heb>
+    <tr>Özel Mesaj Bildirimleri</tr>
+    <th>แจ้งเตือนจดหมายส่วนตัว</th>
+    <fi>Viesti ilmoitukset</fi>
+    <po>Powiadomienia o wiadomościach</po>
+    <my>Notifikasi Mesej</my>
+  </item>
+  <item>
+    <id>31</id>
+    <zh_CN>时空之门开启</zh_CN>
+    <en_US>The Void Portal is open!</en_US>
+    <zh_TW>時空之門開啟</zh_TW>
+    <zh_HK>時空之門開啟</zh_HK>
+    <jp_JP>時空の扉オープン</jp_JP>
+    <ko_KR>시공의 문 오픈 </ko_KR>
+    <nl>Het Leegte Portaal is open!</nl>
+    <de>Das Voidportal ist geöffnet!</de>
+    <it>Il portale della terra deserta è aperto!</it>
+    <pt>O Portal Void está aberto! </pt>
+    <vn>Cổng không gian đã mở!</vn>
+    <indo>Portal Kekosongan Telah Dibuka!</indo>
+    <fr>La Porte Spatio-temporelle est ouverte! </fr>
+    <es>¡El portal vacío está abierto!</es>
+    <ar>بوابة الفراغ تم فتحها!</ar>
+    <ru>Портал Бездны открыт!</ru>
+    <se>Tomrums Portalen är öppen! </se>
+    <heb>פורטל הVoid נפתח!</heb>
+    <tr>Geçersiz Kapı açıldı !</tr>
+    <th>ประตูสูงสงครามทำลายล้างได้เปิดแล้ว</th>
+    <fi>Tyhjiö portaali on auki!</fi>
+    <po>The Void Portal is open!</po>
+    <my>The Void Portal is open!</my>
+  </item>
+  <item>
+    <id>32</id>
+    <zh_CN>谁将称王？</zh_CN>
+    <en_US>Who will be King?</en_US>
+    <zh_TW>誰將稱王？</zh_TW>
+    <zh_HK>誰將稱王？</zh_HK>
+    <jp_JP>王になるのは誰でしょうか?</jp_JP>
+    <ko_KR>누가 왕이 될까요?</ko_KR>
+    <nl>Wie zal Koning worden?</nl>
+    <de>Wer wird König sein?</de>
+    <it>The Crown War is about to begin! Come online and prepare for battle!</it>
+    <pt>Quem será Rei? </pt>
+    <vn> Ai sẽ làm Vua?</vn>
+    <indo>Siapa akan menjadi raja?</indo>
+    <fr>Qui sera le roi?</fr>
+    <es>¿Quién será rey?</es>
+    <ar>من سيكون الملك</ar>
+    <ru>Кто же будет Королём?</ru>
+    <se>Vem blir Kung?</se>
+    <heb>מי יהיה המלך?</heb>
+    <tr>Kimler kral olacak?</tr>
+    <th>ใครจะได้เป็นราชา</th>
+    <fi>Kenestä tulee kuningas?</fi>
+    <po>Who will be King?</po>
+    <my>Who will be King?</my>
+  </item>
+  <item>
+    <id>33</id>
+    <zh_CN>巅峰战役即将开始</zh_CN>
+    <en_US>The Elite War is about to begin!</en_US>
+    <zh_TW>巔峰戰役即將開始</zh_TW>
+    <zh_HK>巔峰戰役即將開始</zh_HK>
+    <jp_JP>まもなく、連盟対戦がスタートします </jp_JP>
+    <ko_KR>연맹 대전이 곧 시작할 것입니다</ko_KR>
+    <nl>The Elite War is about to begin!</nl>
+    <de>Elitekrieg wird bald beginnen</de>
+    <it>La Guerra Elite sta per iniziare!</it>
+    <pt>A Guerra Elite está prestes a começar!</pt>
+    <vn>Chiến tranh Liên minh sắp bắt đầu!</vn>
+    <indo>Perang Elite akan dimulai!</indo>
+    <fr>La guerre élite est sur le point de commencer!</fr>
+    <es>¡La Guerra de Elite está por comenzar!</es>
+    <ar>حرب النخبة على وشك البدء!</ar>
+    <ru>Элитная Война скоро начнётся!</ru>
+    <se>Elitkriget är påväg att börja!</se>
+    <heb>מלחמת העילית מיד מתחילה!</heb>
+    <tr>Elite Savaşı başlamak üzeredir!</tr>
+    <th>สงครามพิเศษกำลังจะเริ่มต้นขึ้นอล้ว!</th>
+    <fi>Eliitti sota on alkamaisillaan!</fi>
+    <po>The Elite War is about to begin!</po>
+    <my>The Elite War is about to begin!</my>
+  </item>
+  <item>
+    <id>34</id>
+    <zh_CN>远征战斗通知</zh_CN>
+    <en_US>Realm Invasion Notice</en_US>
+    <zh_TW>遠征戰鬥通知</zh_TW>
+    <zh_HK>遠征戰鬥通知</zh_HK>
+    <jp_JP>遠征戦闘のお知らせ</jp_JP>
+    <ko_KR>원정 전투 알림</ko_KR>
+    <nl>Realm Invasion Notice</nl>
+    <de>Reichinvasion wird bald beginnen</de>
+    <it>Avviso di invasione del Reame</it>
+    <pt>Aviso de Invasão do Reino </pt>
+    <vn>Chú ý Cuộc xâm lược Quốc vương</vn>
+    <indo>Pemberitahuan Invasi Wilayah</indo>
+    <fr>Annonce d'Invasion de Royaume</fr>
+    <es>Aviso de invasión de reino</es>
+    <ar>ملحوظة غزو المملكة</ar>
+    <ru>Объявление о Вторжении в Королевство</ru>
+    <se>Rikesinvasion Notis</se>
+    <heb>הודעה על פלישת ממלכה</heb>
+    <tr>Krallik İşgal Bildirimi</tr>
+    <th>แจ้งเตือนสงครามบุกรุกอาณาจักร</th>
+    <fi>Valtakunnan invaasion ilmoitus</fi>
+    <po>Realm Invasion Notice</po>
+    <my>Realm Invasion Notice</my>
+  </item>
+  <item>
+    <id>35</id>
+    <zh_CN>远征将士凯旋</zh_CN>
+    <en_US>Realm Invasion Victory!</en_US>
+    <zh_TW>遠征將士凱旋</zh_TW>
+    <zh_HK>遠征將士凱旋</zh_HK>
+    <jp_JP>遠征イベント勝利 </jp_JP>
+    <ko_KR>원정 이벤트 승리</ko_KR>
+    <nl>Realm Invasion Victory!</nl>
+    <de>Sieg! Reichinvasion war erfolgreich!</de>
+    <it>Vittoria di invasione del Reame!</it>
+    <pt>Vitória da Invasão do Reino!</pt>
+    <vn>Cuộc xâm lược Quốc vương Chiến thắng!</vn>
+    <indo>Kemenangan Invasi Wilayah!</indo>
+    <fr>Victoire de l'invasion de royaume!</fr>
+    <es>¡Victoria de la invasión del reino!</es>
+    <ar>انتصار غزو المعركة!</ar>
+    <ru>Победа во Вторжении в Королевство!</ru>
+    <se>Rikesinvasion Vinst!</se>
+    <heb>ניצחון בפלישת ממלכה!</heb>
+    <tr>Krallik İşgal Zaferi!</tr>
+    <th>ชัยชนะในสงครามบุกรุกอาณาจักร</th>
+    <fi>Valtakunnan invaasion voitto!</fi>
+    <po>Realm Invasion Victory!</po>
+    <my>Realm Invasion Victory!</my>
+  </item>
+  <item>
+    <id>36</id>
+    <zh_CN>蛮荒大陆开启</zh_CN>
+    <en_US>Savage Land Now Open!</en_US>
+    <zh_TW>蠻荒大陸開啟</zh_TW>
+    <zh_HK>蠻荒大陸開啟</zh_HK>
+    <jp_JP>野蛮大陸オープン</jp_JP>
+    <ko_KR>야만 대륙 오픈</ko_KR>
+    <nl>Het Woeste Land is geopend!</nl>
+    <de>Wildland ist auf jetzt!</de>
+    <it>Terra selvaggia aperta adesso!</it>
+    <pt>Terra selvagem agora está aberta! </pt>
+    <vn>Vùng đất Hoang Vu đang được mở!</vn>
+    <indo>Tanah Gurun Sekarang Terbuka!</indo>
+    <fr>La terre sauvage est maintenant ouverte!</fr>
+    <es>¡Tierra salvaje ahora abierta!</es>
+    <ar>الارض المتوحشة فتحت الآن!</ar>
+    <ru>Земля Дикарей Уже Открыта!</ru>
+    <se>Värstinglandet är nu Öppet!</se>
+    <heb>האדמה הפראית פתוחה עכשיו!</heb>
+    <tr>Yaban Devletin hazirdir!</tr>
+    <th>ดินแดนอำมหิตได้เปิดแล้ว</th>
+    <fi>Raakalaismaa on nyt auki!</fi>
+    <po>Savage Land Now Open!</po>
+    <my>Savage Land Now Open!</my>
+  </item>
+  <item>
+    <id>48</id>
+    <zh_CN>巅峰直播开始</zh_CN>
+    <en_US>Elite War Live Stream Start</en_US>
+    <zh_TW>巔峰直播開始</zh_TW>
+    <zh_HK>巔峰直播開始</zh_HK>
+    <jp_JP>連盟対戦ライブスタート</jp_JP>
+    <ko_KR>연맹 대전 라이브 시작</ko_KR>
+    <nl>Elite Oorlog Live Uitzending Start</nl>
+    <de>Übertragung des Elitekriegs beginnt</de>
+    <it>Guerra Elite Diretta Stream Inizia</it>
+    <pt>Elite War Live Stream Start</pt>
+    <vn>Bắt đầu chiếu trực tiếp Chiến dịch đỉnh cao</vn>
+    <indo>LIVE Perang Elite Telah Mulai</indo>
+    <fr>La diffusion de la guerre élite en direct commence
+</fr>
+    <es>Guerra Elite en Vivo Inicio</es>
+    <ar>الحرب النخبة لايف ستريم ستارت</ar>
+    <ru>Начало прямой трансляции Элитной Войны</ru>
+    <se>Elitkrig livesändningsstart</se>
+    <heb>שידור חי של מלחמת עילית מתחיל</heb>
+    <tr>Elit Savaş Canlı Yayın Başlangıç</tr>
+    <th>เริ่มการถ่ายทอดสดสงครามพิเศษ</th>
+    <fi>Eliitti sodan livelähetys alkaa</fi>
+    <po>Elite War Live Stream Start</po>
+    <my>Elite War Live Stream Start</my>
+  </item>
+  <item>
+    <id>37</id>
+    <zh_CN>行动力回满</zh_CN>
+    <en_US>Mobility is full!</en_US>
+    <zh_TW>行動力回滿</zh_TW>
+    <zh_HK>行動力回滿</zh_HK>
+    <jp_JP>行動力完全回復</jp_JP>
+    <ko_KR>행동력 꽉참</ko_KR>
+    <nl>Mobiliteit is vol!</nl>
+    <de>Deine Aktionskraft ist voll!</de>
+    <it>Forza Operativa al massimo</it>
+    <pt>A mobilidade está cheia!</pt>
+    <vn>Lực hành động đã hồi đầy</vn>
+    <indo>行动力回满</indo>
+    <fr>La Mobilité est pleine!</fr>
+    <es>¡Movilidad a tope!</es>
+    <ar>قوة التنقل مكتملة</ar>
+    <ru>Мобильность восстановлена</ru>
+    <se>行动力回满</se>
+    <heb>行动力回满</heb>
+    <tr>Hareket gücü doldu!</tr>
+    <th>พลังเคลื่อนที่เต็มแล้ว</th>
+    <fi>行动力回满</fi>
+    <po>Mobilność jest pełna!</po>
+    <my>Pergerakan sudah penuh!</my>
+  </item>
+  <item>
+    <id>38</id>
+    <zh_CN>神兽体力回满</zh_CN>
+    <en_US>Vigor is Full</en_US>
+    <zh_TW>神獸體力回滿</zh_TW>
+    <zh_HK>神獸體力回滿</zh_HK>
+    <jp_JP>神獣体力全部回復</jp_JP>
+    <ko_KR>수호신 체력 전부 회복</ko_KR>
+    <nl>Beestfitheid is Vol</nl>
+    <de>Vitalität ist voll</de>
+    <it>Il vigore è pieno</it>
+    <pt>Vigor está cheio</pt>
+    <vn>Sức khỏe của quái vật đã hồi phục</vn>
+    <indo>Semangat Binatang Anda Telah Penuh</indo>
+    <fr>La vigueur est pleine</fr>
+    <es>Vigor está lleno</es>
+    <ar>فيغور كامل</ar>
+    <ru>Сила Наполнена</ru>
+    <se>Växtkraften är full</se>
+    <heb>סיבולת החיה מלאה</heb>
+    <tr>Canavar Kuhveti Dolu</tr>
+    <th>พลังวิดเจอเต็มแล้ว</th>
+    <fi>Voima on täysi</fi>
+    <po>Vigor is Full</po>
+    <my>Vigor is Full</my>
+  </item>
+  <item>
+    <id>39</id>
+    <zh_CN>联盟内有盟友发送红包</zh_CN>
+    <en_US>Your ally sent a Lucky Gift</en_US>
+    <zh_TW>聯盟內有盟友發送紅包</zh_TW>
+    <zh_HK>聯盟內有盟友發送紅包</zh_HK>
+    <jp_JP>同盟内でクーポンが配布されました。</jp_JP>
+    <ko_KR>연맹 내 동맹군이 기프트 쿠폰 발송</ko_KR>
+    <nl>Je bondgenoot stuurde een Geluksgeschenk</nl>
+    <de>Ein Alliierter hat dir ein Glücksgeschenk gesendet.</de>
+    <it>Un alleato ha inviato una busta fortunata</it>
+    <pt>Seu aliado enviou envelope vermelho como presente</pt>
+    <vn>Liên minh có minh hữu đang phát lì xì</vn>
+    <indo>Sekutu Anda mengirim Hadiah Permata Beruntung</indo>
+    <fr>Votre allié a envoyé un Cadeau de Chance.</fr>
+    <es>Su aliado envió un Regalo de Fortuna</es>
+    <ar>قام حليفك في التحالف بإرسال مغلف</ar>
+    <ru>Союзник из альянса отправил гифт</ru>
+    <se>Din alliansvän skickade en Tursam Rubingåva</se>
+    <heb>חברך שלח מתנת אבני חן</heb>
+    <tr>Birlik içinde bir arkadaş kırmızı zarf gönderdi</tr>
+    <th>มีพันธมิตรในสมาพันธ์แจกอั่งเปา</th>
+    <fi>Liittolaisesi lähetti onnen timantti lahjan</fi>
+    <po>Twój sojusznik wysłał szczęśliwy prezent</po>
+    <my>Sekutu anda hantar satu Hadiah Bertuah</my>
+  </item>
+  <item>
+    <id>40</id>
+    <zh_CN>迷雾即将到期</zh_CN>
+    <en_US>Battle Fog is about to expire</en_US>
+    <zh_TW>迷霧即將到期</zh_TW>
+    <zh_HK>迷霧即將到期</zh_HK>
+    <jp_JP>深霧の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>배틀포그가 곧 종료됩니다.</ko_KR>
+    <nl>Veldslag mist staat op het punt te verlopen</nl>
+    <de>Der Kriegsnebel wird bald ablaufen.</de>
+    <it>La Nebbia di Guerra sta per scadere</it>
+    <pt>A Névoa da Batalha está prestes a expirar</pt>
+    <vn>Sương mù sắp hết hạn</vn>
+    <indo>Kabut Pertempuran Hampir Habis Masa</indo>
+    <fr>La Brume de Combat va expirer.</fr>
+    <es>La Niebla Bélica, a punto de caducar</es>
+    <ar>الضباب على وشك الانتهاء</ar>
+    <ru>Дымовая завеса скоро снимется</ru>
+    <se>Stridsdimman håller på att upphöra</se>
+    <heb>ערפל הקרב יפוג בקרוב</heb>
+    <tr>Sis sonlanmak üzere</tr>
+    <th>หมอกสงครามกำลังจะหมดอายุ!</th>
+    <fi>Taistelusumu on vanhentumassa</fi>
+    <po>Mgła wojny wkrótce wygaśnie</po>
+    <my>Kabus Pertempuran hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>41</id>
+    <zh_CN>迷雾已经到期</zh_CN>
+    <en_US>Battle Fog has expired</en_US>
+    <zh_TW>迷霧已經到期</zh_TW>
+    <zh_HK>迷霧已經到期</zh_HK>
+    <jp_JP>深霧の有効期間が終了しました！</jp_JP>
+    <ko_KR>배틀포그가 종료되었습니다.</ko_KR>
+    <nl>Veldslag Mist is verlopen</nl>
+    <de>Der Kriegsnebel ist abgelaufen.</de>
+    <it>Nebbia di Guerra scaduta</it>
+    <pt>A Névoa da batalha expirou</pt>
+    <vn>Sương mù đã hết hạn</vn>
+    <indo>Kabut Pertempuran Sudah Kadaluarsa</indo>
+    <fr>La Brume de Combat a expiré.</fr>
+    <es>La Niebla Bélica ha caducado</es>
+    <ar>الضباب قد انتهى</ar>
+    <ru>Дымовая завеса снята</ru>
+    <se>Stridsdimman har upphört</se>
+    <heb>ערפל הקרב פג</heb>
+    <tr>Sis sonlandı</tr>
+    <th>หมอกสงครามหมดอายุแล้ว!</th>
+    <fi>Taistelusumu on vanhentunut</fi>
+    <po>Mgła wojny wygasła</po>
+    <my>Kabus Pertempuran sudah luput tarikh</my>
+  </item>
+  <item>
+    <id>42</id>
+    <zh_CN>粮食增产即将到期</zh_CN>
+    <en_US>Food Production Bonus is about to expire</en_US>
+    <zh_TW>糧食增產即將到期</zh_TW>
+    <zh_HK>糧食增產即將到期</zh_HK>
+    <jp_JP>食糧増産の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>식량 생산량 증가가 곧 종료됩니다.</ko_KR>
+    <nl>Voedsel Productie Bonus staat op het punt te verlopen</nl>
+    <de>Der Bonus auf die Nahrungsproduktion wird bald ablaufen.</de>
+    <it>L'aumento produzione cibo sta per scadere</it>
+    <pt>O bônus de produção de comida está prestes a expirar</pt>
+    <vn>Tăng trưởng lương thực sắp hết hạn</vn>
+    <indo>Bonus Produksi Makanan Hampir Habis Masa</indo>
+    <fr>Le bonus de Production de Nourriture va expirer.</fr>
+    <es>El Bono de Producción de Alimentos está a punto de caducar</es>
+    <ar>زيادة إنتاج الغذاء على وشك الانتهاء</ar>
+    <ru>Увеличение провизии скоро закончится</ru>
+    <se>Matproduktionsbonusen håller på att upphöra</se>
+    <heb>בונוס תוצרת האוכל יפוג בקרוב</heb>
+    <tr>Gıda üretimi artışı sonlanmak üzere</tr>
+    <th>เพิ่มการผลิตเสบียง กำลังจะหมดอายุ</th>
+    <fi>Ruoantuotannon bonus on vanhenemassa</fi>
+    <po>Bonus produkcji żywności wkrótce wygaśnie</po>
+    <my>Bonus Penghasilan Makanan hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>43</id>
+    <zh_CN>稀土增产即将到期</zh_CN>
+    <en_US>Mineral Production Bonus is about to expire</en_US>
+    <zh_TW>稀土增產即將到期</zh_TW>
+    <zh_HK>稀土增產即將到期</zh_HK>
+    <jp_JP>レアアース増産の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>희토 생산량 증가가 곧 종료됩니다.</ko_KR>
+    <nl>Mineralen Productie Bonus staat op het punt te verlopen</nl>
+    <de>Der Bonus auf die Mineralproduktion wird bald ablaufen.</de>
+    <it>L'aumento produzione terre rare sta per scadere</it>
+    <pt>O bônus de produção de terra-rara está prestes a expirar</pt>
+    <vn>Tăng trưởng đất hiếm sắp hết hạn</vn>
+    <indo>稀土增产即将到期</indo>
+    <fr>Le bonus de Production de Minerai va expirer.</fr>
+    <es>El Bono de Producción de Minerales está a punto de caducar</es>
+    <ar>زيادة إنتاج المعادن على وشك الانتهاء</ar>
+    <ru>Увеличение РЗЭ скоро закончится</ru>
+    <se>稀土增产即将到期</se>
+    <heb>稀土增产即将到期</heb>
+    <tr>Mineral üretimi artışı sonlanmak üzere</tr>
+    <th>เพิ่มการผลิตหินแร่ กำลังจะหมดอายุ</th>
+    <fi>稀土增产即将到期</fi>
+    <po>Bonus produkcji minerałów wkrótce wygaśnie</po>
+    <my>Bonus Penghasilan Mineral hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>44</id>
+    <zh_CN>钢铁增产即将到期</zh_CN>
+    <en_US>Steel Production Bonus is about to expire</en_US>
+    <zh_TW>鋼鐵增產即將到期</zh_TW>
+    <zh_HK>鋼鐵增產即將到期</zh_HK>
+    <jp_JP>鋼鉄増産の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>철광 생산량 증가가 곧 종료됩니다.</ko_KR>
+    <nl>Staal Productie Bonus staat op het punt te verlopen</nl>
+    <de>Der Bonus auf die Stahlproduktion wird bald ablaufen.</de>
+    <it>L'aumento produzione ferro sta per scadere</it>
+    <pt>O bônus de produção de aço está prestes a expirar</pt>
+    <vn>Tăng trưởng quặng sắt sắp hết hạn</vn>
+    <indo>钢铁增产即将到期</indo>
+    <fr>Le bonus de Production d'Acier va expirer.</fr>
+    <es>El Bono de Producción de Acero está a punto de caducar</es>
+    <ar>زيادة إنتاج الحديد على وشك الانتهاء</ar>
+    <ru>Увеличение железа скоро закончится</ru>
+    <se>钢铁增产即将到期</se>
+    <heb>钢铁增产即将到期</heb>
+    <tr>Demir üretimi artışı sonlanmak üzere</tr>
+    <th>เพิ่มการผลิตเหล็ก กำลังจะหมดอายุ</th>
+    <fi>钢铁增产即将到期</fi>
+    <po>Bonus produkcji stali wkrótce wygaśnie</po>
+    <my>Bonus Penghasilan Besi hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>45</id>
+    <zh_CN>石油增产即将到期</zh_CN>
+    <en_US>Oil Production Bonus is about to expire</en_US>
+    <zh_TW>石油增產即將到期</zh_TW>
+    <zh_HK>石油增產即將到期</zh_HK>
+    <jp_JP>石油増産の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>석유 생산량 증가가 곧 종료됩니다.</ko_KR>
+    <nl>Olie Productie Bonus staat op het punt te verlopen</nl>
+    <de>Der Bonus auf die Erdölproduktion wird bald ablaufen.</de>
+    <it>L'aumento produzione petrolio sta per scadere</it>
+    <pt>O bônus de produção de petróleo está prestes a expirar</pt>
+    <vn>Tăng trưởng dầu mỏ sắp hết hạn</vn>
+    <indo>石油增产即将到期</indo>
+    <fr>Le bonus de Production de Pétrole va expirer.</fr>
+    <es>El Bono de Producción de Petróleo está a punto de caducar</es>
+    <ar>زيادة إنتاج النفط على وشك الانتهاء</ar>
+    <ru>Увеличение нефти скоро закончится </ru>
+    <se>石油增产即将到期</se>
+    <heb>石油增产即将到期</heb>
+    <tr>Petrol üretimi artışı sonlanmak üzere</tr>
+    <th>เพิ่มการผลิตน้ำมัน กำลังจะหมดอายุ</th>
+    <fi>石油增产即将到期</fi>
+    <po>Bonus produkcji ropy wkrótce wygaśnie</po>
+    <my>Bonus Penghasilan Minyak hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>46</id>
+    <zh_CN>采集加速即将到期</zh_CN>
+    <en_US>Gather Speed Boost is about to expire</en_US>
+    <zh_TW>採集加速即將到期</zh_TW>
+    <zh_HK>採集加速即將到期</zh_HK>
+    <jp_JP>加速採集の有効期間がまもなく終了します！</jp_JP>
+    <ko_KR>채집 가속이 곧 종료됩니다.</ko_KR>
+    <nl>Verzamelsnelheid Boost staat op het punt te verlopen</nl>
+    <de>Der Sammeltempo-Boost wird bald ablaufen.</de>
+    <it>L'accelerazione di raccolta sta per scadere</it>
+    <pt>O reforço de velocidade de coleta está prestes a expirar</pt>
+    <vn>Tăng tốc thu thập sắp hết hạn</vn>
+    <indo>Pendorong Kecepatan Pengumpulan Hampir Habis Masa</indo>
+    <fr>Le boost de Vitesse de Collecte va expirer.</fr>
+    <es>El Bono de Velocidad de Recopilación está a punto de caducar</es>
+    <ar>تسريع الجمع على وشك الانتهاء</ar>
+    <ru>Ускорение добычи скоро закончится</ru>
+    <se>Samlarhastighetsbonusen håller på att upphöra</se>
+    <heb>האצת מהירות האיסוף תפוג בקרוב</heb>
+    <tr>Toplama hızlandırma sonlanmak üzere</tr>
+    <th>เร่งสปีดรวบรวม กำลังจะหมดอายุ</th>
+    <fi>Keräämisnopeus boosti on vanhenemassa</fi>
+    <po>Bonus szybkości zbierania wkrótce wygaśnie</po>
+    <my>Kumpulkan Rangsangan Kelajuan hampir luput tarikh</my>
+  </item>
+  <item>
+    <id>47</id>
+    <zh_CN>码头的黑市商人进货了</zh_CN>
+    <en_US>New stock in the Docks!</en_US>
+    <zh_TW>碼頭的黑市商人進貨了</zh_TW>
+    <zh_HK>碼頭的黑市商人進貨了</zh_HK>
+    <jp_JP>港の闇市商人が商品を仕入れました。</jp_JP>
+    <ko_KR>거래소의 암시장 상인이 물건을 들여놓았습니다.</ko_KR>
+    <nl>Nieuwe vorraad in de Dokken!</nl>
+    <de>Neue Waren am Dock!</de>
+    <it>Rifornimenti commerciante mercato nero al molo</it>
+    <pt>Os comerciantes do mercado negro iniciaram os negócios</pt>
+    <vn>Thương nhân chợ đen tại bến cảng đã nhập hàng mới!</vn>
+    <indo>码头的黑市商人进货了</indo>
+    <fr>De nouvelles marchandises sont arrivées au Quai!</fr>
+    <es>¡Nueva mercancía en los Muelles!</es>
+    <ar>هناك بضائع جديدة في الرصيف البحري</ar>
+    <ru>На чёрный рынок в порту поступил товар</ru>
+    <se>码头的黑市商人进货了</se>
+    <heb>码头的黑市商人进货了</heb>
+    <tr>Karaborsacı limana yeni ürünler getirdi</tr>
+    <th>พ่อค้าตลาดมืดแห่งท่าเรือมีสินค้าใหม่!</th>
+    <fi>码头的黑市商人进货了</fi>
+    <po>Nowy zapas w dokach!</po>
+    <my>Stok Baru di Dok!</my>
+  </item>
+  <item>
+    <id>49</id>
+    <zh_CN>废墟攻坚战发起！</zh_CN>
+    <en_US>A Ruins battle is starting!</en_US>
+    <zh_TW>廢墟攻堅戰發起！</zh_TW>
+    <zh_HK>廢墟攻堅戰發起！</zh_HK>
+    <jp_JP>廃墟攻撃戦がはじまりました！</jp_JP>
+    <ko_KR>폐허 공성전이 발동되었습니다!</ko_KR>
+    <nl>Een Ruïne gevecht begint!</nl>
+    <de>Eine Ruinen-Schlacht beginnt!</de>
+    <it>Inizio dura battaglia attacco dele rovine!</it>
+    <pt>Uma batalha de ruínas está prestes a ser iniciada!</pt>
+    <vn>Đã phát động tấn công phế tích!</vn>
+    <indo>废墟攻坚战发起！</indo>
+    <fr>Un combat dans les Ruines commence!</fr>
+    <es>¡Comienza una batalla de Ruinas!</es>
+    <ar>بدأت معركة الأنقاض!</ar>
+    <ru>Штурм твердыни в руинах начался!</ru>
+    <se>废墟攻坚战发起！</se>
+    <heb>废墟攻坚战发起！</heb>
+    <tr>Harabeler Savaşı başladı!</tr>
+    <th>เริ่มสงครามซากเมือง!</th>
+    <fi>废墟攻坚战发起！</fi>
+    <po>Rozpoczyna się bitwa ruin!</po>
+    <my>Pertempuran Runtuhan bakal mula!</my>
+  </item>
+  <item>
+    <id>55</id>
+    <zh_CN>贸易马车</zh_CN>
+    <en_US>Cargo Cart</en_US>
+    <zh_TW>貿易馬車</zh_TW>
+    <zh_HK>貿易馬車</zh_HK>
+    <jp_JP>幌馬車</jp_JP>
+    <ko_KR>포장마차</ko_KR>
+    <nl>Vracht Kaart</nl>
+    <de>Ladung</de>
+    <it>Carrello del Cargo</it>
+    <pt>Cargo Cart</pt>
+    <vn>Cargo Cart</vn>
+    <indo>Kargo Keranjang</indo>
+    <fr>chariot de chargement</fr>
+    <es>Carretilla de cargo</es>
+    <ar>عربة البضائع</ar>
+    <ru>Грузовая Тележка</ru>
+    <se>Lastvagn</se>
+    <heb>Cargo Cart</heb>
+    <tr>Kargo Arabası</tr>
+    <th>รถเข็นสินค้า</th>
+    <fi>Rahtikuorma</fi>
+    <po>Cargo Cart</po>
+    <my>Cargo Cart</my>
+  </item>
+  <item>
+    <id>56</id>
+    <zh_CN>收到新的投票通知，这可能关系联盟的发展，马上进入游戏投出您宝贵的一票</zh_CN>
+    <en_US>New poll notification! This may affect your alliance growth. Login and give your vote now!</en_US>
+    <zh_TW>收到新的投票通知，這可能關係聯盟的發展，馬上進入遊戲投出您寶貴的一票</zh_TW>
+    <zh_HK>收到新的投票通知，這可能關係聯盟的發展，馬上進入遊戲投出您寶貴的一票</zh_HK>
+    <jp_JP>新しい投票があります。連盟の発展に影響することなので、早く参加してください。</jp_JP>
+    <ko_KR>새로운 투표가 있습니다. 연맹의 발전에 영향할 것이니 빨리 참여하십시오.</ko_KR>
+    <nl>New poll notification! This may affect your alliance growth. Login and give your vote now!</nl>
+    <de>Neue Umfrage! Dies kann sich auf das Wachstum Ihrer Allianz beitragen. Loggen Sie sich ein und geben Sie Ihre Stimme ab!</de>
+    <it>Notifica di nuovo sondaggio! Questo può influenzare la crescita di un’alleanza. Accedere e dare il proprio voto ora!</it>
+    <pt>Nova notificação de pesquisa Isso pode afetar o crescimento da sua aliança. Entre e dê seu voto agora!</pt>
+    <vn>Thông báo thăm dò ý kiến mới! Điều này có thể ảnh hưởng đến tăng trưởng liên minh của bạn. Đăng nhập và bỏ phiếu ngay!</vn>
+    <indo>Pemberitahuan pemilihan baru! Hal ini dapat mempengaruhi pertumbuhan perserikatan Anda. Login dan berikan suara anda sekarang juga!</indo>
+    <fr>Nouvelle notification de sondage! Cela peut affecter la croissance de votre alliance. Connectez-vous et votez maintenant!</fr>
+    <es>¡Nueva notificación de encuesta! Esto puede afectar el crecimiento de su alianza. ¡Inicia sesión y da tu voto ahora!</es>
+    <ar>إشعار استطلاع جديد! هذا قد يؤثر على نمو التحالف الخاص بك. تسجيل الدخول وإعطاء صوتك الآن!</ar>
+    <ru>Уведомление о новом голосовании! Это может повлиять на рост вашего альянса. Заходите в игру и голосуйте сейчас!</ru>
+    <se>Ny omröstningsnotifiering! Detta kan påverka din allians tillväxt. Logga in och rösta nu!</se>
+    <heb>הודעת סקר חדשה! זה עלול להשפיע על גדילת הברית שלך.</heb>
+    <tr>Yeni anket bildirimi! Bu ittifak büyümenizi etkileyebilir. Giriş yap ve şimdi oyunu ver!</tr>
+    <th>แบบสอบถามใหม่! ส่งผลกับความก้าวหน้าของพันธมิตรท่านเข้าระบบและโหวตตอนนี้!</th>
+    <fi>Uusi äänestys ilmoitus! Tämä saattaa vaikuttaa liittoumasi kasvuun. Kirjaudu ja anna äänesi nyt!</fi>
+    <po>New poll notification! This may affect your alliance growth. Login and give your vote now!</po>
+    <my>New poll notification! This may affect your alliance growth. Login and give your vote now!</my>
+  </item>
+  <item>
+    <id>57</id>
+    <zh_CN>领主大人，联盟投票即将过期，大家需要您的宝贵意见，马上进入游戏投出您宝贵的一票</zh_CN>
+    <en_US>My Lord, your Alliance Poll is about to expire. Your voice is needed! Login to give your vote now.</en_US>
+    <zh_TW>領主大人，聯盟投票即將過期，大家需要您的寶貴意見，馬上進入遊戲投出您寶貴的一票</zh_TW>
+    <zh_HK>領主大人，聯盟投票即將過期，大家需要您的寶貴意見，馬上進入遊戲投出您寶貴的一票</zh_HK>
+    <jp_JP>ご領主様、連盟投票期間がすぐ締め切りです。貴重な意見を共有してください。</jp_JP>
+    <ko_KR>영주님, 연맹 투표 기간이 곧 마감입니다. 귀한 의견을 공유해 주십시오.</ko_KR>
+    <nl>My Lord, your Alliance Poll is about to expire. Your voice is needed! Login to give your vote now.</nl>
+    <de>Mein Herr, Ihre Alliance-Umfrage läuft bald ab. Deine Stimme wird benötigt! Melden Sie sich an, um Ihre Stimme abzugeben.</de>
+    <it>Mio Signore, il tuo sondaggio all’Alleanza sta per scadere. La tua voce è necessaria! Accedere per dare il proprio voto in questo momento.</it>
+    <pt>Meu Senhor, sua Enquete da Aliança está prestes a expirar. Sua voz é necessária! Entre para dar seu voto agora.</pt>
+    <vn>Cuộc Thăm dò của Alliance của bạn sắp hết hạn. Bạn cần giọng nói của bạn! Đăng nhập để bình chọn của bạn bây giờ.</vn>
+    <indo>Penguasa, Pemilihan Perserikatan Anda akan segera berakhir. Suara Anda dibutuhkan! Login untuk memberikan suara anda sekarang.</indo>
+    <fr>Mon Seigneur, votre sondage d'alliance est sur le point d'expirer. Votre voix est nécessaire! Connectez-vous pour voter maintenant.</fr>
+    <es>Mi Señor, su encuesta de Alliance está a punto de caducar. Tu voz es necesaria! Inicia sesión para dar tu voto ahora.</es>
+    <ar>ربي، استطلاع التحالف الخاص بك على وشك الانتهاء. هناك حاجة إلى صوتك! تسجيل الدخول لإعطاء صوتك الآن.</ar>
+    <ru>Мой Господин, ваше Голосование Альянса скоро закончится. Нужен ваш голос! Заходите в игру, чтобы проголосовать сейчас.</ru>
+    <se>Min Herre, Allians omröstningen är på väg att gå ut. Din röst behövs. Logga in för att rösta nu.</se>
+    <heb>לורד, סקר הברית שלך עומד לפוג. הקול שלך נדרש! התחבר ותן את הצבעתך עכשיו. . התחבר ותן את הצבעתך עכשיו!</heb>
+    <tr>Lordum, İttifak Anket süren bitmek üzere. Senin sesine ihtiyaç var! Oy vermek için şimdi giriş yap.</tr>
+    <th>นายท่าน,การโหวตของพันธมิตรท่านกำลังจะหมดเขต เสียงของท่านเป็นที่ต้องการ เข้าระบบเพื่อโหวตตอนนี้</th>
+    <fi>Lordini, liittouman äänestys on vanhenemassa. Ääntäsi kaivataan kipeästi! Kirjaudu sisään antaaksesi äänesi nyt.</fi>
+    <po>My Lord, your Alliance Poll is about to expire. Your voice is needed! Login to give your vote now.</po>
+    <my>My Lord, your Alliance Poll is about to expire. Your voice is needed! Login to give your vote now.</my>
+  </item>
+  <item>
+    <id>58</id>
+    <zh_CN>敌人正向您的资源矿行军</zh_CN>
+    <en_US>An enemy is attacking your mine!</en_US>
+    <zh_TW>敵人正向您的資源礦行軍</zh_TW>
+    <zh_HK>敵人正向您的資源礦行軍</zh_HK>
+    <jp_JP>敵はあなたの資源地に向かって進軍しています。</jp_JP>
+    <ko_KR>적이 유저니믜 자원광으로 행군하고 있습니다.</ko_KR>
+    <nl>Een vijand valt je mijn aan!</nl>
+    <de>Ein Feind greift deine Mine an!</de>
+    <it>Un nemico sta marciando verso una tua miniera di risorse</it>
+    <pt>Um inimigo está atacando sua mina!</pt>
+    <vn>Kẻ địch đang hành quân về mỏ tài nguyên của ngài!</vn>
+    <indo>敌人正向您的资源矿行军</indo>
+    <fr>Un ennemi attaque votre mine!</fr>
+    <es>¡Un enemigo está atacando su mina!</es>
+    <ar>هناك مسيرة للعدو باتجاه منجم مواردك</ar>
+    <ru>К вашему руднику движется отряд противника</ru>
+    <se>敌人正向您的资源矿行军</se>
+    <heb>敌人正向您的资源矿行军</heb>
+    <tr>Düşman kaynak madenine saldırıyor</tr>
+    <th>ศัตรูกำลังเดินทัพไปยังเหมืองทรัพยากรของคุณ</th>
+    <fi>敌人正向您的资源矿行军</fi>
+    <po>Wróg atakuje twoją kopalnię!</po>
+    <my>Seorang musuh menyerang lombong anda!</my>
+  </item>
+  <item>
+    <id>59</id>
+    <zh_CN>资源矿遭受攻击！</zh_CN>
+    <en_US>Your mine is under attack!</en_US>
+    <zh_TW>資源礦遭受攻擊！</zh_TW>
+    <zh_HK>資源礦遭受攻擊！</zh_HK>
+    <jp_JP>資源地が攻撃を受けました！</jp_JP>
+    <ko_KR>자원광이 공격을 받았습니다!</ko_KR>
+    <nl>Je mijn wordt aangevallen!</nl>
+    <de>Deine Mine wird angegriffen!</de>
+    <it>Miniera sotto attacco!</it>
+    <pt>Sua mina está sob ataque!</pt>
+    <vn>Mỏ tài nguyên bị tấn công!</vn>
+    <indo>资源矿遭受攻击！</indo>
+    <fr>Votre mine est attaquée!</fr>
+    <es>¡Su mina está siendo atacada!</es>
+    <ar>تعرض منجم الموارد للهجوم!</ar>
+    <ru>Рудник атакован!</ru>
+    <se>资源矿遭受攻击！</se>
+    <heb>资源矿遭受攻击！</heb>
+    <tr>Kaynak madeni saldırı altında!</tr>
+    <th>เหมืองทรัพยากรถูกโจมตี!</th>
+    <fi>资源矿遭受攻击！</fi>
+    <po>Twoja kopalnia jest atakowana!</po>
+    <my>Lombong anda sedang diserang!</my>
+  </item>
+  <item>
+    <id>60</id>
+    <zh_CN>敌人正向您的联盟建筑行军</zh_CN>
+    <en_US>Enemies are marching on your Alliance Buildings!</en_US>
+    <zh_TW>敵人正向您的聯盟建築行軍</zh_TW>
+    <zh_HK>敵人正向您的聯盟建築行軍</zh_HK>
+    <jp_JP>敵はあなたの同盟建物に向かって進軍しています。</jp_JP>
+    <ko_KR>적이 유저님의 연맹 건축물로 행군하고 있습니다.</ko_KR>
+    <nl>Vijanden marcheren op je Alliantie Gebouwen!</nl>
+    <de>Feinde marschieren zu deinen Allianzgebäuden!</de>
+    <it>Un nemico sta marciando verso un tuo edificio alleanza</it>
+    <pt>Inimigos estão marchando para os edifícios da aliança!</pt>
+    <vn>Kẻ địch đang hành quân về phía kiến trúc liên minh của ngài</vn>
+    <indo>Musuh berbaris di Bangunan Perserikatan Anda!</indo>
+    <fr>Des ennemis marchent vers vos Bâtiments d'Alliance!</fr>
+    <es>¡Los enemigos están marchando hacia sus Edificios de Alianza!</es>
+    <ar>هناك مسيرة للعدو باتجاه مباني تحالفك</ar>
+    <ru>К постройке вашего альянса движется отряд противника</ru>
+    <se>Fiender marsherar mot er alliansbyggnader!</se>
+    <heb>האויבים צועדים אל עבר מבנה הברית שלך!</heb>
+    <tr>Düşman birliği kaynak madenine ilerliyor</tr>
+    <th>ศัตรูกำลังเดินทัพไปยังสิ่งปลูกสร้างสมาพันธ์ของคุณ</th>
+    <fi>Vihollinen marssii liittoumasi rakennuksia kohden!</fi>
+    <po>Wrogowie maszerują na budynek sojuszu!</po>
+    <my>Musuh sedang bergerak ke Bangunan Sekutu anda!</my>
+  </item>
+  <item>
+    <id>61</id>
+    <zh_CN>联盟建筑被攻击了！</zh_CN>
+    <en_US>Your Alliance Building is under attack!</en_US>
+    <zh_TW>聯盟建築被攻擊了！</zh_TW>
+    <zh_HK>聯盟建築被攻擊了！</zh_HK>
+    <jp_JP>同盟建物が攻撃を受けました！</jp_JP>
+    <ko_KR>연맹 건축물이 공격을 받았습니다!</ko_KR>
+    <nl>Je Alliantie Gebouw wordt aangevallen!</nl>
+    <de>Dein Allianzgebäude wird angegriffen!</de>
+    <it>Edificio Alleanza sotto attacco!</it>
+    <pt>Seu edifício da aliança está sob ataque!</pt>
+    <vn>Kiến trúc liên minh bị tấn công!</vn>
+    <indo>Bangunan Perserikatan Anda diserang!</indo>
+    <fr>Votre Bâtiment d'Alliance est attaqué!</fr>
+    <es>¡Su Edificio de Alianza está siendo atacado!</es>
+    <ar>تعرضت مباني التحالف للهجوم!</ar>
+    <ru>Постройка альянса атакована!</ru>
+    <se>Er alliansbyggnad är under attack.</se>
+    <heb>מבנה הברית שלך תחת התקפה!</heb>
+    <tr>Birlik binası saldırıya uğradı!</tr>
+    <th>สิ่งปลูกสร้างสมาพันธ์ถูกโจมตีแล้ว!</th>
+    <fi>Liittoumasi rakennus on hyökkäyksen alaisena!</fi>
+    <po>Twój budynek sojuszu jest atakowany!</po>
+    <my>Bangunan Sekutu anda sedang diserang!</my>
+  </item>
+  <item>
+    <id>62</id>
+    <zh_CN>部队晋升完成</zh_CN>
+    <en_US>Troop promotion complete</en_US>
+    <zh_TW>部隊晉升完成</zh_TW>
+    <zh_HK>部隊晉升完成</zh_HK>
+    <jp_JP>部隊昇進完成</jp_JP>
+    <ko_KR>부대 승진 완성</ko_KR>
+    <nl>Troepen promotie compleet</nl>
+    <de>Truppen sind aufgestiegen</de>
+    <it>Promozione Truppa completata</it>
+    <pt>Troop promotion complete</pt>
+    <vn>Nâng cấp quân đội hoàn chỉnh</vn>
+    <indo>Kenaikan pasukan selesai</indo>
+    <fr>Promotion des troupes complète</fr>
+    <es>Troop promotion complete</es>
+    <ar>تعزيز تروب كاملة!</ar>
+    <ru>Продвижение солдат окончено</ru>
+    <se>Trupp uppgradering är färdig</se>
+    <heb> החיילים שלך קודמו!</heb>
+    <tr>Birlik terfisi tamamlandı</tr>
+    <th>ทำการอัพเกรดทหารเรียบร้อย</th>
+    <fi>Joukkojen ylennys suoritettu</fi>
+    <po>Troop promotion complete</po>
+    <my>Troop promotion complete</my>
+  </item>
+  <item>
+    <id>63</id>
+    <zh_CN>伤兵治疗完成！</zh_CN>
+    <en_US>Wounded troops are healed</en_US>
+    <zh_TW>傷兵治療完成！</zh_TW>
+    <zh_HK>傷兵治療完成！</zh_HK>
+    <jp_JP>負傷兵の治療が終わりました！</jp_JP>
+    <ko_KR>부상병 치료가 완료되었습니다!</ko_KR>
+    <nl>Gewonde troepen zijn genezen</nl>
+    <de>Verwundete Truppen werden geheilt.</de>
+    <it>Terapia feriti completata!</it>
+    <pt>Soldados feridos são curados</pt>
+    <vn>Đã hoàn thành trị liệu cho thương binh!</vn>
+    <indo>Pasukan Anda yang terluka disembuhkan.</indo>
+    <fr>Les troupes blessées sont soignées.</fr>
+    <es>Curadas las tropas de Heridos</es>
+    <ar>اكتمال علاج الجرحى!</ar>
+    <ru>Раненые вылечены!</ru>
+    <se>Dina sårade soldater har blivit läkta</se>
+    <heb>. אסוף אותם ותן</heb>
+    <tr>Yaralı asker tedavisi tamamlandı!</tr>
+    <th>รักษาทหารบาดเจ็บเสร็จแล้ว!</th>
+    <fi>Haavoittuneet joukot parannettu</fi>
+    <po>Ranne jednostki są uzdrawiane</po>
+    <my>Pasukan yang cedera sudah sembuh</my>
+  </item>
+  <item>
+    <id>64</id>
+    <zh_CN>可以招募新英雄了！</zh_CN>
+    <en_US>Recruit new Heroes!</en_US>
+    <zh_TW>可以招募新英雄了！</zh_TW>
+    <zh_HK>可以招募新英雄了！</zh_HK>
+    <jp_JP>新たなヒーローを募集できるようになりました！</jp_JP>
+    <ko_KR>새로운 영웅을 모집할 수 있습니다!</ko_KR>
+    <nl>Rekruteer nieuwe Helden!</nl>
+    <de>Rekrutiere neue Helden!</de>
+    <it>Si possono reclutare nuovi eroi!</it>
+    <pt>É possível recrutar novos heróis!</pt>
+    <vn>Đã có thể chiêu mộ Hero mới rồi!</vn>
+    <indo>可以招募新英雄了！</indo>
+    <fr>Recrutez donc de nouveaux Héros!</fr>
+    <es>¡Reclute nuevos Oficiales!</es>
+    <ar>يمكنك تجنيد ضباط جدد!</ar>
+    <ru>Можно завербовать нового героя!</ru>
+    <se>可以招募新英雄了！</se>
+    <heb>可以招募新英雄了！</heb>
+    <tr>Yeni kahraman çağrılabilir!</tr>
+    <th>รับสมัครเจ้าหน้าที่ใหม่ได้แล้ว!</th>
+    <fi>可以招募新英雄了！</fi>
+    <po>Rekrutuj nowych oficerów!</po>
+    <my>Merekrut Pegawai baru!</my>
+  </item>
+  <item>
+    <id>66</id>
+    <zh_CN>世界进入了新的阶段！</zh_CN>
+    <en_US>A new World Phase has started!</en_US>
+    <zh_TW>世界進入了新的階段！</zh_TW>
+    <zh_HK>世界進入了新的階段！</zh_HK>
+    <jp_JP>世界は新たな段階に入りました！</jp_JP>
+    <ko_KR>세계가 새로운 단계에 진입했습니다!</ko_KR>
+    <nl>Een nieuwe Wereld Fase is begonnen!</nl>
+    <de>Eine neue Weltphase hat begonnen!</de>
+    <it>Il mondo è entrato in una nuova fase!</it>
+    <pt>Uma nova fase mundial começou!</pt>
+    <vn>Thế giới tiến vào giai đoạn mới</vn>
+    <indo>世界进入了新的阶段！</indo>
+    <fr>Une nouvelle Phase Mondiale a commencé!</fr>
+    <es>¡Comienza una nueva Etapa Mundial!</es>
+    <ar>دخل العالم في مرحلة جديدة!</ar>
+    <ru>Открыт новый мировой этап!</ru>
+    <se>世界进入了新的阶段！</se>
+    <heb>世界进入了新的阶段！</heb>
+    <tr>Dünya yeni aşamaya girdi!</tr>
+    <th>โลกเข้าสู่ระดับใหม่แล้ว!</th>
+    <fi>世界进入了新的阶段！</fi>
+    <po>Rozpoczęła się nowa faza światowa!</po>
+    <my>Fasa Dunia yang baru sudah bermula!</my>
+  </item>
+  <item>
+    <id>67</id>
+    <zh_CN>世界任务目标达成！</zh_CN>
+    <en_US>World Quest goal complete!</en_US>
+    <zh_TW>世界任務目標達成！</zh_TW>
+    <zh_HK>世界任務目標達成！</zh_HK>
+    <jp_JP>世界クエストが達成されました！</jp_JP>
+    <ko_KR>세계 퀘스트 목표를 완료했습니다!</ko_KR>
+    <nl>Wereld Queeste doel voltooid!</nl>
+    <de>Weltquest-Ziel abgeschlossen!</de>
+    <it>Obiettivo missone mondo raggiunto!</it>
+    <pt>Objetivo da missão mundial completo!</pt>
+    <vn>Đạt tới điều kiện mục tiêu nhiệm vụ thế giới</vn>
+    <indo>世界任务目标达成！</indo>
+    <fr>Objectif de Missions de Nation atteint!</fr>
+    <es>¡Misión Meta Mundial completada!</es>
+    <ar>تم تحقيق أهداف مهام العالم!</ar>
+    <ru>Цель мирового задания выполнена!</ru>
+    <se>世界任务目标达成！</se>
+    <heb>世界任务目标达成！</heb>
+    <tr>Dünya Görevi hedefi tamamlandı!</tr>
+    <th>บรรลุเป้าหมายภารกิจโลกแล้ว!</th>
+    <fi>世界任务目标达成！</fi>
+    <po>Cel zadania światowego ukończony!</po>
+    <my>Matlamat Tugasan Dunia sudah lengkap!</my>
+  </item>
+  <item>
+    <id>68</id>
+    <zh_CN>防御塔加强！</zh_CN>
+    <en_US>Defense Tower power up!</en_US>
+    <zh_TW>防禦塔加強！</zh_TW>
+    <zh_HK>防禦塔加強！</zh_HK>
+    <jp_JP>防御塔が強化されました！</jp_JP>
+    <ko_KR>방어탑이 더 강력해졌습니다!</ko_KR>
+    <nl>Verdedigingstoren kracht omhoog!</nl>
+    <de>Verteidigungsturm verstärkt!</de>
+    <it>Torre di Difesa Rafforzata!</it>
+    <pt>Torre de defesa potencializada!</pt>
+    <vn>Tháp phòng ngự đã được cường hóa!</vn>
+    <indo>防御塔加强！</indo>
+    <fr>Tour de Défense renforcée!</fr>
+    <es>¡La Torre Defensiva aumenta su poder!</es>
+    <ar>تقوية برج الدفاع!</ar>
+    <ru>Защитная башня усилена!</ru>
+    <se>防御塔加强！</se>
+    <heb>防御塔加强！</heb>
+    <tr>Savunma Kulesi güçlendi!</tr>
+    <th>เสริมแกร่งหอป้องกัน!</th>
+    <fi>防御塔加强！</fi>
+    <po>Moc wieży obronnej ulepszona!</po>
+    <my>Menara Pertahanan diperkuatkan!</my>
+  </item>
+  <item>
+    <id>69</id>
+    <zh_CN>车队科技提升！</zh_CN>
+    <en_US>Fleet technology up!</en_US>
+    <zh_TW>車隊科技提升！</zh_TW>
+    <zh_HK>車隊科技提升！</zh_HK>
+    <jp_JP>車隊テクノロジーがアップグレードされました！</jp_JP>
+    <ko_KR>차량 과학기술이 상승되었습니다!</ko_KR>
+    <nl>Vloot technologie omhoog!</nl>
+    <de>Verband-Technologie aufgewertet!</de>
+    <it>Tecnologia flotta aggiornata!</it>
+    <pt>Tecnologia de frota aumentada!</pt>
+    <vn>Công nghệ đội xe nâng cao!</vn>
+    <indo>车队科技提升！</indo>
+    <fr>Technologie de Flotte améliorée!</fr>
+    <es>¡Tecnología de Vehículo aumenta!</es>
+    <ar>رفع تقنيات المركبات!</ar>
+    <ru>Технологии автоколонны улучшены!</ru>
+    <se>车队科技提升！</se>
+    <heb>车队科技提升！</heb>
+    <tr>Konvoy teknolojisi gelişti!</tr>
+    <th>เทคโนโลยียานพาหนะเพิ่มขึ้น!</th>
+    <fi>车队科技提升！</fi>
+    <po>Technologia pojazdu ulepszona!</po>
+    <my>Teknologi Kenderaan meningkat!</my>
+  </item>
+  <item>
+    <id>70</id>
+    <zh_CN>攻城略地！</zh_CN>
+    <en_US>攻城略地！</en_US>
+    <zh_TW>攻城掠地！</zh_TW>
+    <zh_HK>攻城掠地！</zh_HK>
+    <jp_JP>攻城略地！</jp_JP>
+    <ko_KR>攻城略地！</ko_KR>
+    <nl>攻城略地！</nl>
+    <de>攻城略地！</de>
+    <it>攻城略地！</it>
+    <pt>攻城略地！</pt>
+    <vn>攻城略地！</vn>
+    <indo>攻城略地！</indo>
+    <fr>攻城略地！</fr>
+    <es>攻城略地！</es>
+    <ar>攻城略地！</ar>
+    <ru>攻城略地！</ru>
+    <se>攻城略地！</se>
+    <heb>攻城略地！</heb>
+    <tr>攻城略地！</tr>
+    <th>攻城略地！</th>
+    <fi>攻城略地！</fi>
+    <po>攻城略地！</po>
+    <my>攻城略地！</my>
+  </item>
+  <item>
+    <id>71</id>
+    <zh_CN>联盟日程提醒</zh_CN>
+    <en_US>Alliance Schedule Reminder</en_US>
+    <zh_TW>與{0}的戰鬥即將打響，請做好準備！</zh_TW>
+    <zh_HK>與{0}的戰鬥即將打響，請做好準備！</zh_HK>
+    <jp_JP>連盟日程通知</jp_JP>
+    <ko_KR>연맹 일정 알림</ko_KR>
+    <nl>Alliantie Kalender Herinnering</nl>
+    <de>Allianz-Zeitplanhinweis</de>
+    <it>Promemoria Programma Alleanza</it>
+    <pt>Lembrete de calendário da aliança</pt>
+    <vn>Thông báo lịch trình liên minh</vn>
+    <indo>Alliance Schedule Reminder</indo>
+    <fr>Rappel de Calendrier d'Alliance</fr>
+    <es>Recordatorio de Agenda de la Alianza</es>
+    <ar>تنبيه جدول أعمال الحلف</ar>
+    <ru>Напоминание о графике альянса</ru>
+    <se>Alliance Schedule Reminder</se>
+    <heb>Alliance Schedule Reminder</heb>
+    <tr>Birlik Takvim Hatırlatıcı</tr>
+    <th>แจ้งเตือนกำหนดการสมาพันธ์</th>
+    <fi>Alliance Schedule Reminder</fi>
+    <po>Przypomnienie Harmonogramu Sojuszu</po>
+    <my>Peringatan Jadual Sekutu</my>
+  </item>
+  <item>
+    <id>72</id>
+    <zh_CN>一个世界在等待！</zh_CN>
+    <en_US>A world is waiting!</en_US>
+    <zh_TW>壹個世界在等待！</zh_TW>
+    <zh_HK>壹個世界在等待！</zh_HK>
+    <jp_JP>世界が待っている！</jp_JP>
+    <ko_KR>한 세계가 기다리고 있어요! </ko_KR>
+    <nl>Een wereld wacht!</nl>
+    <de>Eine Welt wartet!</de>
+    <it>C'è un mondo che aspetta! </it>
+    <pt>Um mundo está a espera! </pt>
+    <vn>Cả thể giới đợi chờ!</vn>
+    <indo>A world is waiting!</indo>
+    <fr>Un monde vous attend!</fr>
+    <es>¡Un mundo le espera! </es>
+    <ar>العالم ينتظرك بفارغ الصبر!!</ar>
+    <ru>Мир ждёт!</ru>
+    <se>A world is waiting!</se>
+    <heb>A world is waiting!</heb>
+    <tr>Bir dünya sizi bekliyor!</tr>
+    <th>โลกกำลังรอคอยคุณอยู่!</th>
+    <fi>A world is waiting!</fi>
+    <po>Świat czeka!</po>
+    <my>Sebuah dunia sedang menunggu!</my>
+  </item>
+  <item>
+    <id>73</id>
+    <zh_CN>丧尸抵御战</zh_CN>
+    <en_US>Zombie Resistance</en_US>
+    <zh_TW>喪屍抵禦戰</zh_TW>
+    <zh_HK>喪屍抵禦戰</zh_HK>
+    <jp_JP>ゾンビ防衛戦</jp_JP>
+    <ko_KR>좀비 방어전</ko_KR>
+    <nl>Zombie Verdediging Oorlog</nl>
+    <de>Zombie-Abwehrkampf</de>
+    <it>Battaglia di Resistenza agli Zombi</it>
+    <pt>Resistência a zumbis</pt>
+    <vn>Trận chiến ngăn chặn Zombie</vn>
+    <indo>Zombie Resistance</indo>
+    <fr>Barrage de Zombie</fr>
+    <es>Resistencia Zombi</es>
+    <ar>حروب الزومبي</ar>
+    <ru>Отпор зомби</ru>
+    <se>Zombie Resistance</se>
+    <heb>Zombie Resistance</heb>
+    <tr>Zombi Harbi</tr>
+    <th>ศึกต้านซอมบี้</th>
+    <fi>Zombie Resistance</fi>
+    <po>Odporność na Zombie</po>
+    <my>Perang Penentangan Zombi</my>
+  </item>
+  <item>
+    <id>74</id>
+    <zh_CN>探索物资完成</zh_CN>
+    <en_US>Supply Exploration Complete</en_US>
+    <zh_TW>探索物資完成</zh_TW>
+    <zh_HK>探索物資完成</zh_HK>
+    <jp_JP>資源探索完了</jp_JP>
+    <ko_KR>탐색 물자 완료</ko_KR>
+    <nl>Goederen verkenning voltooid</nl>
+    <de>Vorratserkundung abgeschlossen</de>
+    <it>Esplorazione Beni Completata</it>
+    <pt>Término da Exploração de intens</pt>
+    <vn>hoàn thành tìm kiếm đồ vật</vn>
+    <indo>探索物资完成</indo>
+    <fr>Exploration de matériaux terminée!</fr>
+    <es>Suministro de Exploración Completo</es>
+    <ar>انتهى استكشاف الموارد</ar>
+    <ru>Поиск ресурсов завершён!</ru>
+    <se>探索物资完成</se>
+    <heb>探索物资完成</heb>
+    <tr>Malzeme arama tamamlandı</tr>
+    <th>สำรวจทรัพยากรเสร็จสิ้น</th>
+    <fi>探索物资完成</fi>
+    <po>Eksploracja Zapasów Zakończona</po>
+    <my>Penerokaan Sumber Tamat</my>
+  </item>
+  <item>
+    <id>75</id>
+    <zh_CN>联盟内有盟友发送道具红包</zh_CN>
+    <en_US>Your ally sent a Lucky Gift</en_US>
+    <zh_TW>聯盟內有盟友發送紅包</zh_TW>
+    <zh_HK>聯盟內有盟友發送紅包</zh_HK>
+    <jp_JP>同盟内でクーポンが配布されました。</jp_JP>
+    <ko_KR>연맹 내 동맹군이 기프트 쿠폰 발송</ko_KR>
+    <nl>Je bondgenoot stuurde een Geluksgeschenk</nl>
+    <de>Ein Alliierter hat dir ein Glücksgeschenk gesendet.</de>
+    <it>Un alleato ha inviato una busta fortunata</it>
+    <pt>Seu aliado enviou envelope vermelho como presente</pt>
+    <vn>Liên minh có minh hữu đang phát lì xì</vn>
+    <indo>Sekutu Anda mengirim Hadiah Permata Beruntung</indo>
+    <fr>Votre allié a envoyé un Cadeau de Chance.</fr>
+    <es>Su aliado envió un Regalo de Fortuna</es>
+    <ar>قام حليفك في التحالف بإرسال مغلف</ar>
+    <ru>Союзник из альянса отправил гифт</ru>
+    <se>Din alliansvän skickade en Tursam Rubingåva</se>
+    <heb>חברך שלח מתנת אבני חן</heb>
+    <tr>Birlik içinde bir arkadaş kırmızı zarf gönderdi</tr>
+    <th>มีพันธมิตรในสมาพันธ์แจกอั่งเปา</th>
+    <fi>Liittolaisesi lähetti onnen timantti lahjan</fi>
+    <po>Twój sojusznik wysłał szczęśliwy prezent</po>
+    <my>Sekutu anda hantar satu Hadiah Bertuah</my>
+  </item>
+  <item>
+    <id>76</id>
+    <zh_CN>回归奖励</zh_CN>
+    <en_US>Return Reward</en_US>
+    <zh_TW>迴歸獎勵</zh_TW>
+    <zh_HK>迴歸獎勵</zh_HK>
+    <jp_JP>帰還ボーナス</jp_JP>
+    <ko_KR>복귀 보상</ko_KR>
+    <nl>Terugkomst Beloning</nl>
+    <de>Rückkehr-Belohnung</de>
+    <it>Ricompensa di Ritorno</it>
+    <pt>Recompensa de retorno</pt>
+    <vn>Phần thưởng trở lại</vn>
+    <indo>回归奖励</indo>
+    <fr>Récompense de Retour</fr>
+    <es>Devolución de Recompensa</es>
+    <ar>هدية الرجوع</ar>
+    <ru>Награда за возвращение</ru>
+    <se>回归奖励</se>
+    <heb>回归奖励</heb>
+    <tr>İade Ödülü</tr>
+    <th>รางวัลคัมแบ็ค</th>
+    <fi>回归奖励</fi>
+    <po>Nagroda Powrotu</po>
+    <my>Ganjaran Kepulangan</my>
+  </item>
+</root>

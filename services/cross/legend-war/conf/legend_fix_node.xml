@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>17039400</gid>
+    <level>1</level>
+    <type>据点</type>
+    <pos>105,105</pos>
+    <index>0</index>
+  </item>
+  <item>
+    <gid>17039400</gid>
+    <level>1</level>
+    <type>据点</type>
+    <pos>145,105</pos>
+    <index>0</index>
+  </item>
+  <item>
+    <gid>17039400</gid>
+    <level>1</level>
+    <type>据点</type>
+    <pos>105,145</pos>
+    <index>0</index>
+  </item>
+  <item>
+    <gid>17039400</gid>
+    <level>1</level>
+    <type>据点</type>
+    <pos>145,145</pos>
+    <index>0</index>
+  </item>
+</root>

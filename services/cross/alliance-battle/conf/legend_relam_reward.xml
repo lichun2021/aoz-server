@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <min>1</min>
+    <max>1</max>
+    <reward>67240155,1,6;</reward>
+  </item>
+  <item>
+    <min>2</min>
+    <max>2</max>
+    <reward>67240155,1,5;</reward>
+  </item>
+  <item>
+    <min>3</min>
+    <max>3</max>
+    <reward>67240155,1,4;</reward>
+  </item>
+  <item>
+    <min>4</min>
+    <max>5</max>
+    <reward>67240155,1,3;</reward>
+  </item>
+  <item>
+    <min>6</min>
+    <max>10</max>
+    <reward>67240155,1,2;</reward>
+  </item>
+</root>

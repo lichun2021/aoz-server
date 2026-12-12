@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <xp>120</xp>
+  </item>
+  <item>
+    <id>2</id>
+    <xp>160</xp>
+  </item>
+  <item>
+    <id>3</id>
+    <xp>220</xp>
+  </item>
+  <item>
+    <id>4</id>
+    <xp>300</xp>
+  </item>
+  <item>
+    <id>5</id>
+    <xp>400</xp>
+  </item>
+  <item>
+    <id>6</id>
+    <xp>500</xp>
+  </item>
+  <item>
+    <id>7</id>
+    <xp>600</xp>
+  </item>
+</root>

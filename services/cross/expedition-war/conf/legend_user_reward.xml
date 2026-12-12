@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <min>1</min>
+    <max>1</max>
+    <reward>67436553,1,25;67240213,1,10;67240064,2,25;</reward>
+  </item>
+  <item>
+    <min>2</min>
+    <max>2</max>
+    <reward>67436553,1,20;67240213,1,8;67240064,2,20;</reward>
+  </item>
+  <item>
+    <min>3</min>
+    <max>3</max>
+    <reward>67436553,1,15;67240213,1,6;67240064,2,15;</reward>
+  </item>
+  <item>
+    <min>4</min>
+    <max>10</max>
+    <reward>67436553,1,10;67240213,1,5;67240064,2,8;</reward>
+  </item>
+  <item>
+    <min>11</min>
+    <max>20</max>
+    <reward>67436553,1,8;67240212,1,8;67240064,2,6;</reward>
+  </item>
+  <item>
+    <min>21</min>
+    <max>50</max>
+    <reward>67436553,1,6;67240212,1,6;67240064,2,4;</reward>
+  </item>
+  <item>
+    <min>51</min>
+    <max>100</max>
+    <reward>67436553,1,4;67240212,1,4;67240064,2,3;</reward>
+  </item>
+</root>

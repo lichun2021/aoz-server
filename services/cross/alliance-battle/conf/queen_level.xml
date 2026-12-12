@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <monsterID>33685507</monsterID>
+    <level>1</level>
+    <needDamage>20000</needDamage>
+    <damageReward>67174424,0,100;</damageReward>
+    <power>0</power>
+  </item>
+</root>

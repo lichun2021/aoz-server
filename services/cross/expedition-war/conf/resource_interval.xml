@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <desc>1~300K</desc>
+    <min>1</min>
+    <max>300000</max>
+  </item>
+  <item>
+    <id>2</id>
+    <desc>300K~1M</desc>
+    <min>300001</min>
+    <max>1000000</max>
+  </item>
+  <item>
+    <id>3</id>
+    <desc>1M~5M</desc>
+    <min>1000001</min>
+    <max>5000000</max>
+  </item>
+  <item>
+    <id>4</id>
+    <desc>5M~</desc>
+    <min>5000001</min>
+    <max>9223372036854769700</max>
+  </item>
+</root>

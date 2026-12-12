@@ -1,0 +1,113 @@
+<root>
+  <item>
+    <channel>camel_ios_taiqi_20048_1724</channel>
+    <key_file>conf/taiqi_ios_push/push.dev.mrzhg.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20048_1743</channel>
+    <key_file>conf/taiqi_ios_push/push.dev.nrlx.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20048_1774</channel>
+    <key_file>conf/taiqi_ios_push/push_mrsc_dis.p12</key_file>
+    <password>1234</password>
+    <ios_production>true</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20048_1758</channel>
+    <key_file>conf/taiqi_ios_push/push.dis.p12</key_file>
+    <password>1234</password>
+    <ios_production>true</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20048_1745</channel>
+    <key_file>conf/taiqi_ios_push/aps.dev.shz.p12</key_file>
+    <password>123</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20047_1569</channel>
+    <key_file>conf/taiqi_ios_push/mrbq_dis_push.p12</key_file>
+    <password>123456</password>
+    <ios_production>true</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20047_1570</channel>
+    <key_file>conf/taiqi_ios_push/msbl_dev.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20047_1571</channel>
+    <key_file>conf/taiqi_ios_push/mrzs_dev.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_taiqi_20047_1572</channel>
+    <key_file>conf/taiqi_ios_push/lmsm_dev.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20047_1613</channel>
+    <key_file>conf/taiqi_ios_push/jfxd_dev.p12</key_file>
+    <password>123456</password>
+    <ios_production>false</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20046_3705</channel>
+    <key_file>conf/taiqi_ios_push/push.dev.mrjj.p12</key_file>
+    <password>123</password>
+    <ios_production>false</ios_production>
+  </item>
+  
+  <item>
+    <channel>camel_ios_taiqi_20049_3448</channel>
+    <key_file>conf/taiqi_ios_push/sm.mrxz.push.dev.p12</key_file>
+    <password>1</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20049_2957</channel>
+    <key_file>conf/taiqi_ios_push/sm.jdjt.push.dev.p12</key_file>
+    <password>1</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20049_3746</channel>
+    <key_file>conf/taiqi_ios_push/sm.jdjt.push.dev.p12</key_file>
+    <password>1</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20049_3986</channel>
+    <key_file>conf/taiqi_ios_push/sm_kbwc_push_dev.p12</key_file>
+    <password>123</password>
+    <ios_production>false</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_taiqi_20049_3988</channel>
+    <key_file>conf/taiqi_ios_push/sm_wzzd_push_dev.p12</key_file>
+    <password>123</password>
+    <ios_production>false</ios_production>
+  </item>
+  
+</root>

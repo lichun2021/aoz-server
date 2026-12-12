@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Gid>1001</Gid>
+    <cityLevel>5</cityLevel>
+    <title>help_title1</title>
+    <des>help_des1</des>
+  </item>
+  <item>
+    <Gid>1002</Gid>
+    <cityLevel>10</cityLevel>
+    <title>help_title2</title>
+    <des>help_des2</des>
+  </item>
+</root>

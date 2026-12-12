@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <min>0</min>
+    <max>400000000</max>
+    <xp>10000</xp>
+  </item>
+  <item>
+    <id>2</id>
+    <min>400000001</min>
+    <max>560000000</max>
+    <xp>10500</xp>
+  </item>
+  <item>
+    <id>3</id>
+    <min>560000001</min>
+    <max>720000000</max>
+    <xp>11000</xp>
+  </item>
+  <item>
+    <id>4</id>
+    <min>720000001</min>
+    <max>880000000</max>
+    <xp>11500</xp>
+  </item>
+  <item>
+    <id>5</id>
+    <min>880000001</min>
+    <max>1040000000</max>
+    <xp>12000</xp>
+  </item>
+  <item>
+    <id>6</id>
+    <min>1040000001</min>
+    <max>1200000000</max>
+    <xp>12500</xp>
+  </item>
+  <item>
+    <id>7</id>
+    <min>1200000001</min>
+    <max>9223372036854769700</max>
+    <xp>13000</xp>
+  </item>
+</root>

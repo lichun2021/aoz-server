@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <worldStage>1</worldStage>
+    <stageTime>0</stageTime>
+    <stageTimeMax>604800</stageTimeMax>
+    <buff>50397328,600</buff>
+    <worldStageOpen>67239960,1,WorldmissionOpen1;16908295,2,WorldmissionOpen2;83886406,4,WorldmissionOpen4;</worldStageOpen>
+    <worldStageReward>0</worldStageReward>
+    <rewardLevelLimit>0</rewardLevelLimit>
+  </item>
+  <item>
+    <worldStage>2</worldStage>
+    <stageTime>0</stageTime>
+    <stageTimeMax>1036800</stageTimeMax>
+    <buff>50397328,750</buff>
+    <worldStageOpen>67239960,10,WorldmissionOpen1;17170435,5,urbanwar;</worldStageOpen>
+    <worldStageReward>67239974,3,1;67240126,5,1;67239983,1,1;67239980,5,1;</worldStageReward>
+    <rewardLevelLimit>9</rewardLevelLimit>
+  </item>
+  <item>
+    <worldStage>3</worldStage>
+    <stageTime>0</stageTime>
+    <stageTimeMax>1555200</stageTimeMax>
+    <buff>50397328,1000</buff>
+    <worldStageOpen>83886146,3,WorldmissionOpen3;17170434,6,citywar;</worldStageOpen>
+    <worldStageReward>67239974,3,2;67240126,5,3;67240022,3,2;67239980,6,1;</worldStageReward>
+    <rewardLevelLimit>9</rewardLevelLimit>
+  </item>
+  <item>
+    <worldStage>4</worldStage>
+    <stageTime>-1</stageTime>
+    <stageTimeMax>-1</stageTimeMax>
+    <buff>50397328,1000</buff>
+    <worldStageOpen>67240004,99,WorldmissionOpen1;</worldStageOpen>
+    <worldStageReward>67239974,4,1;67240126,6,1;67240022,4,1;67239980,7,1;</worldStageReward>
+    <rewardLevelLimit>9</rewardLevelLimit>
+  </item>
+</root>

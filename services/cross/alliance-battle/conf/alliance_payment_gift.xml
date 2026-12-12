@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>67436548</gid>
+    <name>青铜联盟礼包</name>
+    <rewards>67240022,1,1,100;67240092,1,1,2000</rewards>
+    <count>1</count>
+  </item>
+  <item>
+    <gid>67436549</gid>
+    <name>黑铁联盟礼包</name>
+    <rewards>67240022,1,1,100;67240092,1,1,2000</rewards>
+    <count>1</count>
+  </item>
+  <item>
+    <gid>67436550</gid>
+    <name>白银联盟礼包</name>
+    <rewards>67240022,1,1,100;67240092,1,1,2000</rewards>
+    <count>2</count>
+  </item>
+  <item>
+    <gid>67436551</gid>
+    <name>黄金联盟礼包</name>
+    <rewards>67240022,1,1,100;67240092,1,1,2000</rewards>
+    <count>2</count>
+  </item>
+  <item>
+    <gid>67436552</gid>
+    <name>钻石联盟礼包</name>
+    <rewards>67240022,1,1,100;67240092,1,1,2000</rewards>
+    <count>2</count>
+  </item>
+</root>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>134217731</gid>
+    <name>月卡奖励</name>
+    <type>2</type>
+    <channel>camel_google</channel>
+    <productId>com.camelgames.aoz.pack12</productId>
+    <rewards>67174413,0,1000;67240022,1,5;67240118,1,1</rewards>
+    <price>19.99</price>
+    <gems>30000</gems>
+    <rmb_price></rmb_price>
+    <daily_cout></daily_cout>
+  </item>
+  <item>
+    <gid>134217774</gid>
+    <name>月卡奖励</name>
+    <type>2</type>
+    <channel>camel_ios</channel>
+    <productId>com.camelgames.aoz.ios.pack12</productId>
+    <rewards>67174413,0,1000;67240022,1,5;67240118,1,1</rewards>
+    <price>19.99</price>
+    <gems>30000</gems>
+    <rmb_price></rmb_price>
+    <daily_cout></daily_cout>
+  </item>
+</root>

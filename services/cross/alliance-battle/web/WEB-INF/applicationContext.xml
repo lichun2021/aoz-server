@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.alliancebattleserver.configs.AllianceWarConstantConfig" init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig" init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+
+	<bean id="rpcserver" init-method="init" class="com.camelgames.alliancebattleserver.rpc.RequestProcessor" depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.alliancebattleserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.alliancebattleserver.rpc.filter.SyncFilter" autowire="byName"></bean>
+				<bean class="com.camelgames.alliancebattleserver.rpc.filter.CheckWarEndFilter" autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="storageManager" class="com.camelgames.alliancebattleserver.GameStorageManager" autowire="byName" init-method="init">
+	</bean>
+
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+
+	<bean id="scheduleEventManager" class="com.camelgames.alliancebattleserver.schedule.ScheduleEventManager" autowire="byName">
+	</bean>
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init" autowire="byName"></bean>
+
+
+	<bean id="worldLoader" class="com.camelgames.alliancebattleserver.world.AllianceWarWorldLoader" autowire="byName"></bean>
+
+	<bean id="worldEntityManager" class="com.camelgames.alliancebattleserver.world.WorldEntityManager" autowire="byName"></bean>
+
+	<bean id="worldServerManager" class="com.camelgames.alliancebattleserver.world.WorldServerManager" autowire="byName"></bean>
+
+	<bean id="nodeManager" class="com.camelgames.alliancebattleserver.world.AllianceWarMapNodeManager" autowire="byName"></bean>
+
+	<bean id="troopManager" class="com.camelgames.alliancebattleserver.world.AllianceWarMarchManager" autowire="byName"></bean>
+
+	<bean id="battleManager" class="com.camelgames.alliancebattleserver.world.WorldNodeBattleManager" autowire="byName"></bean>
+
+	<bean id="warManager" class="com.camelgames.alliancebattleserver.world.WorldAllianceWarManager" autowire="byName"></bean>
+	
+	<bean id="userManager" class="com.camelgames.alliancebattleserver.world.AlliBattleUserLockManager" autowire="byName"></bean>
+	<bean id="alliWarBattleWatcher" class="com.camelgames.alliancebattleserver.world.AllianceWarBattleWatcherManager" autowire="byName"></bean>
+
+	<bean id="worldMessageManager" class="com.camelgames.alliancebattleserver.world.WorldMessageManager" autowire="byName"></bean>
+	
+	<bean id ="worldWatchingBattleManager" class="com.camelgames.alliancebattleserver.world.WorldWatchingBattleManager" autowire="byName"></bean>
+	<bean id="worldAlliBattleReplayManager" class="com.camelgames.alliancebattleserver.world.WorldAlliBattleReplayManager" autowire="byName"></bean>
+
+
+
+
+	<bean id="troopService" class="com.camelgames.alliancebattleserver.service.AllianceTroopService" autowire="byName"></bean>
+
+	<bean id="warService" class="com.camelgames.alliancebattleserver.service.AllianceWarService" autowire="byName"></bean>
+
+	<bean id="userService" class="com.camelgames.alliancebattleserver.service.BattleUserService" autowire="byName"></bean>
+
+	<bean id="cacheService" class="com.camelgames.alliancebattleserver.service.CacheService" autowire="byName"></bean>
+
+	<bean id="allianceWarSystemConfigService" class="com.camelgames.alliancebattleserver.service.AllianceWarSystemConfigService" autowire="byName"/>
+	
+	<bean id="battleResultService" class="com.camelgames.alliancebattleserver.service.battle.AllianceWarBattleResultService" autowire="byName"></bean>
+
+	<bean id="replayService" class="com.camelgames.alliancebattleserver.service.replay.AllianceWarReplayService" autowire="byName"></bean>
+
+	<bean id="rewardService" class="com.camelgames.doomsdayserver.service.RewardService"
+		autowire="byName"></bean>
+	<bean id="itemRecordService" class="com.camelgames.alliancebattleserver.service.ItemRecordService" autowire="byName"></bean>
+
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="allibattle_request_log" />
+	</bean>
+	
+	<bean id="battleLogger" class="com.camelgames.alliancebattleserver.service.log.AlliBattleLogger"
+		autowire="byName">
+		<property name="tableName" value="allibattle_log" />
+	</bean>
+	
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger"
+		autowire="byName">
+		<property name="tableName" value="alli_battle_reward_log" />
+	</bean>
+	
+	<bean id="scheduleEventTimeLogger" class="com.camelgames.doomsdayserver.log.ScheduleEventTimeLogger" autowire="byName">
+		<property name="tableName" value="schedule_event_time_log" />
+	</bean>
+	
+	
+	<bean id="snapService" class="com.camelgames.alliancebattleserver.service.AlliBattleSnapService" autowire="byName"></bean>
+	
+	<bean id="loggerService" class="com.camelgames.alliancebattleserver.service.LoggerService" autowire="byName"></bean>
+	
+	<bean id="allianceWarDeclareService"
+		class="com.camelgames.alliancebattleserver.service.AllianceWarDeclareService"
+		autowire="byName"></bean>
+
+</beans>

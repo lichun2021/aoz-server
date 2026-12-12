@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>3000</id>
+    <zh_CN>非常抱歉，该功能暂时无法使用</zh_CN>
+    <en_US>Sorry, this feature is temporarily unavailable.</en_US>
+    <zh_TW>非常抱歉，該功能暫時無法使用</zh_TW>
+    <zh_HK>非常抱歉，該功能暫時無法使用</zh_HK>
+    <jp_JP>この機能は現在利用できません。</jp_JP>
+    <ko_KR>죄송합니다. 해당 기능은 사용이 불가합니다.</ko_KR>
+    <nl>Sorry, deze functie is tijdelijk onbeschikbaar.</nl>
+    <de>Leider ist diese Funktion vorübergehend nicht verfügbar.</de>
+    <it>Spiacenti, questa funzione non è momentaneamente disponibile</it>
+    <pt>Desculpe, este recurso está temporariamente indisponível.</pt>
+    <vn>Rất tiếc! Tính năng này tạm thời không thể dùng!</vn>
+    <indo>Maaf, fitur ini tidak tersedia untuk sementara waktu</indo>
+    <fr>Désolé, cette fonction est temporairement indisponible.</fr>
+    <es>Lo sentimos, esta función no está disponible temporalmente.</es>
+    <ar>عذراً، لا يمكنك استخدام هذه الخاصية مؤقتاً</ar>
+    <ru>Очень жаль, эта функция временно недоступна</ru>
+    <se>Ursäkta, denna funktion är temporärt otillgänglig</se>
+    <heb>מצטערים, אפשרות זו זמנית לא זמינה.</heb>
+    <tr>Üzgünüz, bu özellik geçici olarak kullanılamıyor</tr>
+    <th>ขออภัย! ยังไม่สามารถใช้งานฟังก์ชั่นนี้ได้</th>
+    <po>Przepraszamy, ta funkcja jest chwilowo niedostępna.</po>
+    <my>Minta maaf, fungsi ini tidak tersedia buat sementara.</my>
+  </item>
+  <item>
+    <id>3001</id>
+    <zh_CN>发生异常情况，请重新登陆</zh_CN>
+    <en_US>Something went wrong, please relogin</en_US>
+    <zh_TW>發生異常情況，請重新登陸</zh_TW>
+    <zh_HK>發生異常情況，請重新登陸</zh_HK>
+    <jp_JP>不具合が発生しました。もう一度ログインしてください。</jp_JP>
+    <ko_KR>이상이 발생했습니다. 다시 로그인 해주세요.</ko_KR>
+    <nl>Er is iets fout gegaan, gelieve opnieuw in te loggen</nl>
+    <de>Ein Fehler ist aufgetreten. Bitte logge dich neu ein.</de>
+    <it>Si è verificata una situazione anomala, si prega di effettuare nuovamente l'accesso</it>
+    <pt>Algo errado aconteceu, por favor, faça o login novamente</pt>
+    <vn>Xuất hiện lỗi bất thường, vui lòng đăng nhập lại!</vn>
+    <indo>Terdapat kesalahan, silahkan login sekali lagi</indo>
+    <fr>Une erreur a eu lieu. Veuillez vous connecter à nouveau.</fr>
+    <es>Ha habido un error, por favor, reinicie la sesión. </es>
+    <ar>هناك خلل ما، يرجى القيام بتسجيل الدخول من جديد</ar>
+    <ru>Произошла ошибка, повторите вход</ru>
+    <se>Något gick fel, var god logga in igen</se>
+    <heb>התרחשה שגיאה, אנא התחבר מחדש</heb>
+    <tr>Anormal bir durum meydana geldi. Lütfen tekrar giriş yap</tr>
+    <th>เกิดเหตุขัดข้อง กรุณาล็อกอินใหม่อีกครั้ง</th>
+    <po>Coś poszło nie tak, proszę zalogować się ponownie</po>
+    <my>Ralat berlaku, sila log masuk semula</my>
+  </item>
+</root>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>地图ID</name>
+    <field>gid</field>
+    <value>1005003</value>
+  </item>
+  <item>
+    <name>高度</name>
+    <field>height</field>
+    <value>200</value>
+  </item>
+  <item>
+    <name>宽度</name>
+    <field>width</field>
+    <value>200</value>
+  </item>
+  <item>
+    <name>黑土地大小</name>
+    <field>blackPlaneSize</field>
+    <value>200</value>
+  </item>
+  <item>
+    <name>王城区域</name>
+    <field>kingdomSize</field>
+    <value>22</value>
+  </item>
+  <item>
+    <name>战斗区域</name>
+    <field>battleSize</field>
+    <value>200</value>
+  </item>
+</root>

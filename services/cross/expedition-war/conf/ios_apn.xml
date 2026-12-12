@@ -1,0 +1,34 @@
+<root>
+  <item>
+    <channel>camel_ios</channel>
+    <key_file>conf/aoz_2020_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_dev</channel>
+    <key_file>conf/aoz_2020_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_arab</channel>
+    <key_file>conf/aoz_arabic_push_new.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_zhaoz</channel>
+    <key_file>conf/com.ares.zhaoz_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+
+  <item>
+    <channel>camel_ios_cn</channel>
+    <key_file>conf/com.camelgames.aoz.zh_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+
+</root>

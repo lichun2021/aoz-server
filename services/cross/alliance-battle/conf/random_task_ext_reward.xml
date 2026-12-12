@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <RewardID>1</RewardID>
+    <RandomWeight>1000</RandomWeight>
+    <rewardGid1>67240022</rewardGid1>
+    <rewardLvl1>2</rewardLvl1>
+    <rewardAmount1>2</rewardAmount1>
+    <rewardGid2>67239971</rewardGid2>
+    <rewardLvl2>2</rewardLvl2>
+    <rewardAmount2>1</rewardAmount2>
+    <rewardGid3>67239960</rewardGid3>
+    <rewardLvl3>1</rewardLvl3>
+    <rewardAmount3>3</rewardAmount3>
+    <rewardGid4>67239999</rewardGid4>
+    <rewardLvl4>1</rewardLvl4>
+    <rewardAmount4>1</rewardAmount4>
+    <rewardGid5></rewardGid5>
+    <rewardLvl5></rewardLvl5>
+    <rewardAmount5></rewardAmount5>
+  </item>
+</root>

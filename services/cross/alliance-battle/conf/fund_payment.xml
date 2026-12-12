@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>134219108</gid>
+    <name>开服基金</name>
+    <type>3</type>
+    <channel>camel_google</channel>
+    <productId>com.camelgames.aoz.pack10</productId>
+    <price>9.99</price>
+    <rmb_price></rmb_price>
+  </item>
+  <item>
+    <gid>134219109</gid>
+    <name>开服基金</name>
+    <type>3</type>
+    <channel>camel_ios</channel>
+    <productId>com.camelgames.aoz.ios.pack10</productId>
+    <price>9.99</price>
+    <rmb_price></rmb_price>
+  </item>
+</root>

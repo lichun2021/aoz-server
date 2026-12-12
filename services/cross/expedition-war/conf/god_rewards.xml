@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <type>117440630</type>
+    <icon>icon_201326626</icon>
+    <coe>10</coe>
+    <maxnum>500</maxnum>
+  </item>
+  <item>
+    <id>2</id>
+    <type>117440629</type>
+    <icon>icon_67240116</icon>
+    <coe>4</coe>
+    <maxnum>500</maxnum>
+  </item>
+  <item>
+    <id>3</id>
+    <type>117440631</type>
+    <icon>assembled</icon>
+    <coe>25</coe>
+    <maxnum>500</maxnum>
+  </item>
+  <item>
+    <id>4</id>
+    <type>117440628</type>
+    <icon>icon_67174423</icon>
+    <coe>2</coe>
+    <maxnum>500</maxnum>
+  </item>
+  <item>
+    <id>5</id>
+    <type>117440632</type>
+    <icon>trader_title</icon>
+    <coe>1</coe>
+    <maxnum>500</maxnum>
+  </item>
+  <item>
+    <id>6</id>
+    <type>117440635</type>
+    <icon>icon_67174411</icon>
+    <coe>0.2</coe>
+    <maxnum>1000</maxnum>
+  </item>
+</root>

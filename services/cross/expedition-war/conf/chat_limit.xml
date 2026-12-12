@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <minLevel>1</minLevel>
+    <maxLevel>5</maxLevel>
+    <count>0</count>
+  </item>
+  <item>
+    <id>2</id>
+    <minLevel>6</minLevel>
+    <maxLevel>10</maxLevel>
+    <count>3</count>
+  </item>
+  <item>
+    <id>3</id>
+    <minLevel>11</minLevel>
+    <maxLevel>13</maxLevel>
+    <count>5</count>
+  </item>
+  <item>
+    <id>4</id>
+    <minLevel>14</minLevel>
+    <maxLevel>16</maxLevel>
+    <count>10</count>
+  </item>
+  <item>
+    <id>5</id>
+    <minLevel>17</minLevel>
+    <maxLevel>19</maxLevel>
+    <count>15</count>
+  </item>
+  <item>
+    <id>6</id>
+    <minLevel>20</minLevel>
+    <maxLevel>22</maxLevel>
+    <count>20</count>
+  </item>
+  <item>
+    <id>7</id>
+    <minLevel>23</minLevel>
+    <maxLevel>1000</maxLevel>
+    <count>30</count>
+  </item>
+</root>

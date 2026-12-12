@@ -1,0 +1,227 @@
+package com.camelgames.legendwarserver.world;
+
+import java.util.concurrent.locks.ReentrantLock;
+
+import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
+import com.camelgames.doomsdayserver.bean.AllianceInfo;
+
+public class WorldLegendAlliance extends WorldLegendEntity {
+
+    private String name;
+    private String shortName;
+    private GameLanguage language;
+    private String flag;
+    private long customFlag;
+    private int customFlagEffect;
+    private long power;
+    private int serverId;
+    private boolean demolish;
+    private int memberCount;
+    private boolean dismiss;
+    private long chiefId;
+
+    public WorldLegendAlliance(long id) {
+        this.id = id;
+        this.warId = WorldLegendEntity.NoWar;
+    }
+
+    @Override
+    protected WorldLegendEntity copyTo() {
+        WorldLegendAlliance obj = new WorldLegendAlliance(this.id);
+        obj.copyFrom(this);
+        return obj;
+    }
+
+    @Override
+    protected void copyFrom(WorldLegendEntity entity) {
+        WorldLegendAlliance obj = (WorldLegendAlliance) entity;
+        this.id = obj.id;
+        this.warId = obj.warId;
+        this.name = obj.name;
+        this.shortName = obj.shortName;
+        this.language = obj.language;
+        this.flag = obj.flag;
+        this.customFlag = obj.customFlag;
+        this.customFlagEffect = obj.customFlagEffect;
+        this.power = obj.power;
+        this.serverId = obj.serverId;
+        this.demolish = obj.demolish;
+        this.memberCount = obj.memberCount;
+        this.dismiss = obj.dismiss;
+        this.chiefId = obj.chiefId;
+    }
+
+    @Override
+    protected ReentrantLock getLock() {
+        return null;
+    }
+
+    public long getPower() {
+        return power;
+    }
+
+    public void setPower(long power) {
+        this.power = power;
+    }
+
+    public int getMemberCount() {
+        return memberCount;
+    }
+
+    public void setMemberCount(int memberCount) {
+        this.memberCount = memberCount;
+    }
+
+    public GameLanguage getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(GameLanguage language) {
+        this.language = language;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getShortName() {
+        return shortName;
+    }
+
+    public void setShortName(String shortName) {
+        this.shortName = shortName;
+    }
+
+    public String getFlag() {
+        return flag;
+    }
+
+    public void setFlag(String flag) {
+        this.flag = flag;
+    }
+
+    public long getCustomFlag() {
+        return customFlag;
+    }
+
+    public void setCustomFlag(long customFlag) {
+        this.customFlag = customFlag;
+    }
+
+    public int getCustomFlagEffect() {
+        return customFlagEffect;
+    }
+
+    public void setCustomFlagEffect(int customFlagEffect) {
+        this.customFlagEffect = customFlagEffect;
+    }
+
+    public String getAllianceCustomFlagStr() {
+        if (this.customFlag != AllianceInfo.NoCustomFlag) {
+            int flagEffect = this.customFlagEffect == AllianceInfo.NoCustomFlagEffect ? AllianceInfo.DefaultFlagEffect : this.customFlagEffect;
+            return this.flag + ";" + this.customFlag + "," + flagEffect;
+        }
+        return this.flag;
+    }
+
+    public int getServerId() {
+        return serverId;
+    }
+
+    public boolean isDemolish() {
+        return demolish;
+    }
+
+    public boolean isDismiss() {
+        return dismiss;
+    }
+
+    public void setServerId(int serverId) {
+        this.serverId = serverId;
+    }
+
+    public void setDemolish(boolean demolish) {
+        this.demolish = demolish;
+    }
+
+    public void setDismiss(boolean dismiss) {
+        this.dismiss = dismiss;
+    }
+
+    public long getChiefId() {
+        return chiefId;
+    }
+
+    public void setChiefId(long chiefId) {
+        this.chiefId = chiefId;
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + (int) (chiefId ^ (chiefId >>> 32));
+        result = prime * result + (int) (customFlag ^ (customFlag >>> 32));
+        result = prime * result + customFlagEffect;
+        result = prime * result + (demolish ? 1231 : 1237);
+        result = prime * result + (dismiss ? 1231 : 1237);
+        result = prime * result + ((flag == null) ? 0 : flag.hashCode());
+        result = prime * result + ((language == null) ? 0 : language.hashCode());
+        result = prime * result + memberCount;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + (int) (power ^ (power >>> 32));
+        result = prime * result + serverId;
+        result = prime * result + ((shortName == null) ? 0 : shortName.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        WorldLegendAlliance other = (WorldLegendAlliance) obj;
+        if (chiefId != other.chiefId)
+            return false;
+        if (customFlag != other.customFlag)
+            return false;
+        if (customFlagEffect != other.customFlagEffect)
+            return false;
+        if (demolish != other.demolish)
+            return false;
+        if (dismiss != other.dismiss)
+            return false;
+        if (flag == null) {
+            if (other.flag != null)
+                return false;
+        } else if (!flag.equals(other.flag))
+            return false;
+        if (language != other.language)
+            return false;
+        if (memberCount != other.memberCount)
+            return false;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (power != other.power)
+            return false;
+        if (serverId != other.serverId)
+            return false;
+        if (shortName == null) {
+            if (other.shortName != null)
+                return false;
+        } else if (!shortName.equals(other.shortName))
+            return false;
+        return true;
+    }
+
+}

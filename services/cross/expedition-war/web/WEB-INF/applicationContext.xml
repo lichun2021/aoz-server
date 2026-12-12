@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="expeditionwarserver" init-method="init"
+		class="com.camelgames.expeditionwarserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.expeditionwarserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.expeditionwarserver.rpc.filter.SyncFilter"
+					autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="storageManager" class="com.camelgames.expeditionwarserver.GameStorageManager" autowire="byName" init-method="init"></bean>
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.expeditionwarserver.schedule.ExpeditionScheduleEventManager" autowire="byName"></bean>
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init" autowire="byName"></bean>
+	<bean id="WorldExpeditionMessageManager" class="com.camelgames.expeditionwarserver.world.WorldExpeditionMessageManager" autowire="byName"></bean>
+	<bean id="worldEntityManager" class="com.camelgames.expeditionwarserver.world.WorldExpeditionEntityManager" autowire="byName"></bean>
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+	<bean id="expeditionSystemConfigService" class="com.camelgames.expeditionwarserver.service.ExpeditionSystemConfigService" autowire="byName"/>
+	
+	<bean id="scheduleEventTimeLogger" class="com.camelgames.doomsdayserver.log.ScheduleEventTimeLogger" autowire="byName">
+		<property name="tableName" value="expedition_schedule_event_time_log" />
+	</bean>
+	<bean id="expeditionArmyService" class="com.camelgames.expeditionwarserver.service.ExpeditionArmyService" autowire="byName"></bean>
+	<bean id="expeditionNpcService" class="com.camelgames.expeditionwarserver.service.ExpeditionNpcService" autowire="byName"></bean>
+	<bean id="expeditionPetService" class="com.camelgames.expeditionwarserver.service.ExpeditionPetService" autowire="byName"></bean>
+	<bean id="expeditionRallyService" class="com.camelgames.expeditionwarserver.service.ExpeditionRallyService" autowire="byName"></bean>
+	<bean id="expeditionService" class="com.camelgames.expeditionwarserver.service.ExpeditionService" autowire="byName"></bean>
+	<bean id="expeditionTroopService" class="com.camelgames.expeditionwarserver.service.ExpeditionTroopService" autowire="byName"></bean>
+	<bean id="expeditionBattleService" class="com.camelgames.expeditionwarserver.service.battle.ExpeditionBattleService" autowire="byName"></bean>
+	<bean id="expeditionBattleResultService" class="com.camelgames.expeditionwarserver.service.battle.ExpeditionBattleResultService" autowire="byName"></bean>
+	<bean id="loggerService" class="com.camelgames.expeditionwarserver.service.LoggerService" autowire="byName"></bean>
+	<bean id="expeditionWarFlagService" class="com.camelgames.expeditionwarserver.service.ExpeditionWarFlagService" autowire="byName"></bean>	
+	<bean id="expeditionCityNodeService" class="com.camelgames.expeditionwarserver.service.ExpeditionCityNodeService" autowire="byName"></bean>		
+	<bean id="expeditionMailService" class="com.camelgames.expeditionwarserver.service.ExpeditionMailService" autowire="byName"></bean>	
+	<bean id="expeditionBuffService" class="com.camelgames.expeditionwarserver.service.ExpeditionBuffService" autowire="byName"></bean>		
+	<bean id="expeditionBaseNodeService" class="com.camelgames.expeditionwarserver.service.ExpeditionBaseNodeService" autowire="byName"></bean>		
+	<bean id="expeditionMineNodeService" class="com.camelgames.expeditionwarserver.service.ExpeditionMineNodeService" autowire="byName"></bean>		
+	<bean id="expeditionBetService" class="com.camelgames.expeditionwarserver.service.ExpeditionBetService" autowire="byName"></bean>		
+	<bean id="expeditionTitanService" class="com.camelgames.expeditionwarserver.service.ExpeditionTitanService" autowire="byName"></bean>
+	<bean id="expeditionFighterService" class="com.camelgames.expeditionwarserver.service.ExpeditionFighterService" autowire="byName"></bean>
+	<bean id="expeditionPrepareService" class="com.camelgames.expeditionwarserver.service.ExpeditionPrepareService" autowire="byName"></bean>
+</beans>

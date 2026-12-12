@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <lv>0</lv>
+    <needLv>0</needLv>
+    <needPoints>0</needPoints>
+    <bloodAdd>-0.33</bloodAdd>
+    <rewardsRate>0.33</rewardsRate>
+  </item>
+  <item>
+    <lv>1</lv>
+    <needLv>0</needLv>
+    <needPoints>0</needPoints>
+    <bloodAdd>-0.2</bloodAdd>
+    <rewardsRate>0.66</rewardsRate>
+  </item>
+  <item>
+    <lv>2</lv>
+    <needLv>1</needLv>
+    <needPoints>4000</needPoints>
+    <bloodAdd>0</bloodAdd>
+    <rewardsRate>1</rewardsRate>
+  </item>
+</root>

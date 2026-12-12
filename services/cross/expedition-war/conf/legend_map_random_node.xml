@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <zoneId>1</zoneId>
+    <npc9Count>30</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>25</npcActCount>
+    <npcActPool>17039407,3,400;17039407,2,450;17039407,1,150;</npcActPool>
+  </item>
+  <item>
+    <zoneId>2</zoneId>
+    <npc9Count>15</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>60</npcActCount>
+    <npcActPool>17039407,3,150;17039407,2,350;17039407,1,500;</npcActPool>
+  </item>
+  <item>
+    <zoneId>3</zoneId>
+    <npc9Count>100</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>90</npcActCount>
+    <npcActPool>17039407,3,50;17039407,2,250;17039407,1,700;</npcActPool>
+  </item>
+</root>
