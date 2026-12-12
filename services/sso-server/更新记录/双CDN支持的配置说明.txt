@@ -1,0 +1,22 @@
+bundle_config表的服务器匹配算法
+
+玩家的输入数据是channel、serverId、clientVersion、countryCode，当玩家在person_bundle_config中有单独配置的时候，countryCode取单独配置，否则是根据玩家访问IP查询的配置
+
+0. 根据serverId，去server_info表取服务器的bundleGroup，先过滤掉bundle_config表bundle_group不符合的记录
+1. 用channel、clientVersion、serverId去匹配，要求clientVersion>=base_version, 取匹配结果中base_version最高的记录列表
+2. 如果1没有返回列表，用channel、clientVersion、countryCode去匹配，取匹配结果中base_version最高的记录列表
+3. 如果2没有返回列表，用channel, clientVersion 去匹配，要求bundle_config表的字段country_code为空，取匹配结果中base_version最高的记录列表
+
+如果1、2、3都没有返回任何数据，服务器直接报错
+
+如果返回列表多于1，按照如下规则排序
+1. 按照字段prior_country_code是否包含country_code排序，包含的优先
+2. 如果1的情况相同，按照bundle_config的id排序
+
+
+
+输出结果的时候
+bd_url、down_sound 是结果列表排序最前的bundle地址和声音地址
+bd_url_list、down_sound_list按照正确的优先级排序返回
+
+整个匹配算法从0-3都是以前的实现，后续的排序规则以及结果中的列表字段是本次新加的

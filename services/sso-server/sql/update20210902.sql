@@ -1,0 +1,1 @@
+alter table `user_account` drop index `name_UNIQUE`, ALGORITHM=INPLACE, LOCK=NONE;

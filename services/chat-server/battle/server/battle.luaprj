@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<Project Name="battle.luaprj" >
+    <Filter Name="BattleEngine" >
+        <Filter Name="Client" >
+            <LuaFile RelativePath=".\BattleEngine\Client\WarriorAdapter.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Client\WarriorClient.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Client\WeaponAction.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Client\WeaponActionPool.lua" />
+        </Filter>
+        <Filter Name="Configs" >
+            <LuaFile RelativePath=".\BattleEngine\Configs\BattleConfig.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Configs\BattleConfigManager.lua" />
+        </Filter>
+        <LuaFile RelativePath=".\BattleEngine\Army.lua" />
+        <LuaFile RelativePath=".\BattleEngine\BattleHelper.lua" />
+        <LuaFile RelativePath=".\BattleEngine\BattleManager.lua" />
+        <LuaFile RelativePath=".\BattleEngine\BattleRandom.lua" />
+        <LuaFile RelativePath=".\BattleEngine\Warrior.lua" />
+        <LuaFile RelativePath=".\BattleEngine\BattleResult.lua" />
+        <LuaFile RelativePath=".\BattleEngine\BattleTechs.lua" />
+        <LuaFile RelativePath=".\BattleEngine\Snap.lua" />
+        <LuaFile RelativePath=".\BattleEngine\WarriorUnit.lua" />
+        <Filter Name="Path" >
+            <LuaFile RelativePath=".\BattleEngine\Path\PathAgent.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Path\PathSimulator.lua" />
+            <LuaFile RelativePath=".\BattleEngine\Path\PathUtils.lua" />
+        </Filter>
+    </Filter>
+    <Filter Name="Utils" >
+        <LuaFile RelativePath=".\Utils\Class.lua" />
+        <LuaFile RelativePath=".\Utils\List.lua" />
+        <LuaFile RelativePath=".\Utils\GlobalType.lua" />
+        <LuaFile RelativePath=".\Utils\RandomHelper.lua" />
+    </Filter>
+    <LuaFile RelativePath=".\MainTest.lua" />
+    <LuaFile RelativePath=".\BattleMain.lua" />
+    <LuaFile RelativePath=".\Test.lua" />
+    <LuaFile RelativePath=".\MessagePack.lua" />
+    <LuaFile RelativePath=".\base64.lua" />
+    <LuaFile RelativePath=".\BattleTest.lua" />
+    <LuaFile RelativePath=".\Global.lua" />
+    <LuaFile RelativePath=".\EventHandler.lua" />
+    <LuaFile RelativePath=".\BattleLogicManager.lua" />
+    <LuaFile RelativePath=".\json.lua" />
+</Project>

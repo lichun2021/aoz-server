@@ -1,0 +1,69 @@
+package com.camelgames.iconserver;
+
+import java.io.File;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.ThreadPoolExecutor.AbortPolicy;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.log4j.PropertyConfigurator;
+import org.eclipse.jetty.server.Connector;
+import org.eclipse.jetty.server.Server;
+import org.eclipse.jetty.server.nio.SelectChannelConnector;
+import org.eclipse.jetty.util.thread.ExecutorThreadPool;
+import org.eclipse.jetty.webapp.WebAppContext;
+
+import com.camelgames.iconserver.service.LoggerService;
+import com.camelgames.tools.LoggerClear;
+
+public class Bootstrap {
+    static int httpPort = 9800;
+    static int coreRequestThreadCount = 10;
+    static int maxRequestThreadCount = 10;
+    static ThreadPoolExecutor requestThreadPoolExecuter;
+    static long startTime = System.currentTimeMillis();
+    public static boolean started = false;
+
+    public static void main(String[] argv) throws Exception {
+        System.setProperty("jvm_start_time", String.valueOf(System.currentTimeMillis()));
+        File logFile = new File("conf/log4j.properties");
+        PropertyConfigurator.configureAndWatch(logFile.getAbsolutePath(), 1000 * 60);
+        new LoggerClear().startClear();
+
+        if (argv.length > 0) {
+            httpPort = Integer.parseInt(argv[0]);
+        }
+
+        if (argv.length > 2) {
+            coreRequestThreadCount = Integer.parseInt(argv[2]);
+            maxRequestThreadCount = coreRequestThreadCount;
+        }
+
+        requestThreadPoolExecuter = new ThreadPoolExecutor(coreRequestThreadCount, maxRequestThreadCount, 60L, TimeUnit.SECONDS, new ArrayBlockingQueue<Runnable>(1000), new AbortPolicy());
+
+        startWebServer(httpPort);
+    }
+
+    private static void startWebServer(int port) throws Exception {
+        Server server = new Server();
+        SelectChannelConnector connector = new SelectChannelConnector();
+        connector.setPort(port);
+        connector.setSoLingerTime(0);
+        server.setThreadPool(new ExecutorThreadPool(requestThreadPoolExecuter));
+        server.setConnectors(new Connector[] { connector });
+        WebAppContext webapp = new WebAppContext();
+        webapp.setContextPath("/");
+        webapp.setWar("./web");
+        webapp.setInitParameter("org.eclipse.jetty.servlet.Default.dirAllowed", "false");
+        webapp.setClassLoader(Thread.currentThread().getContextClassLoader());
+        server.setHandler(webapp);
+        server.start();
+        LoggerService.debug("server started, used " + (Time.nowLong() - startTime) + " ms.");
+        started = true;
+        server.join();
+    }
+
+    public static boolean isStarted() {
+        return started;
+    }
+}

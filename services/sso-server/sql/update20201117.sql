@@ -1,0 +1,1 @@
+ALTER TABLE `bundle_config` ADD COLUMN `sound_url` VARCHAR(500) NULL AFTER `bundle_group`;

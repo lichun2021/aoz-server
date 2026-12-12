@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>17170435</gid>
+    <refreshTime>0</refreshTime>
+    <time>60</time>
+    <realmScore>250</realmScore>
+    <playerScore>25</playerScore>
+    <firstRealmScore>2500</firstRealmScore>
+    <firstPlayerScore>250</firstPlayerScore>
+  </item>
+  <item>
+    <gid>17039417</gid>
+    <refreshTime>0</refreshTime>
+    <time>60</time>
+    <realmScore>150</realmScore>
+    <playerScore>10</playerScore>
+    <firstRealmScore>1500</firstRealmScore>
+    <firstPlayerScore>150</firstPlayerScore>
+  </item>
+  <item>
+    <gid>17039418</gid>
+    <refreshTime>0</refreshTime>
+    <time>60</time>
+    <realmScore>200</realmScore>
+    <playerScore>20</playerScore>
+    <firstRealmScore>2000</firstRealmScore>
+    <firstPlayerScore>200</firstPlayerScore>
+  </item>
+  <item>
+    <gid>17039419</gid>
+    <refreshTime>108000</refreshTime>
+    <time>60</time>
+    <realmScore>10</realmScore>
+    <playerScore>1</playerScore>
+    <firstRealmScore></firstRealmScore>
+    <firstPlayerScore></firstPlayerScore>
+  </item>
+</root>

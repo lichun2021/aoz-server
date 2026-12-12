@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <type>1</type>
+    <xp>10</xp>
+  </item>
+  <item>
+    <type>2</type>
+    <xp>5</xp>
+  </item>
+  <item>
+    <type>3</type>
+    <xp>2</xp>
+  </item>
+  <item>
+    <type>4</type>
+    <xp>1</xp>
+  </item>
+</root>

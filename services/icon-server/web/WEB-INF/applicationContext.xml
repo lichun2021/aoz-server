@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.iconserver.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.iconserver.rpc.RequestProcessor" depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.iconserver.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="loggerService" class="com.camelgames.iconserver.service.LoggerService"
+		autowire="byName"></bean>
+	<bean id="userIconInfoService" class="com.camelgames.iconserver.service.UserIconInfoService"
+		autowire="byName"></bean>
+	<bean id="sSOService" class="com.camelgames.iconserver.service.SSOService"
+		autowire="byName"></bean>
+	
+	<bean id="gameService" class="com.camelgames.iconserver.service.GameService"
+		autowire="byName"></bean>
+	<!-- <bean id="iconUpload" class="com.camelgames.iconserver.IconUploadAliyunOSS"
+		autowire="byName"></bean> -->
+	<bean id="iconUpload" class="com.camelgames.iconserver.IconUploadAWSS3"
+    	autowire="byName"></bean>
+</beans>

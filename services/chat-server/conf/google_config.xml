@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <channel>camel_google</channel>
+    <json_file>conf/Camel-Game-Limited-Void-Purchase.json</json_file>
+    <package_name>com.camelgames.aoz</package_name>
+    <security3v_Key>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjQ+3S6yGQ6hwidf3tzq8N3U3KAhjA53lCCJfBSyZXrxcOm7eEctVLND1KU+H5g0jRzu6tt7+BB/GhXIymoRVhn7QruixHuA+TmOuSxBBRZU1gIHz77w0k1tWpaeBvEePpE8gbNhjt3RbGYzFioOPGvCbU0+K1Zbi2IpuVphV4yLIhDE9BjAkoDn4EZYUNdYOl35+sdFgfG/zEoIVkJKBlL/GsaChHeIF/8fG9VQjYbdqrxdW/Tq9I7cGKl6FTM+NjISfGGrpdDIQ0nkXY7E7F6mTZAHYhNpu/u9NdstZ37y8km1hdB8BX1KAcywGM6sORP1aneyjl8ydTl/NVVmUaQIDAQAB</security3v_Key>
+	 <gcm_api_key>REDACTED_FCM_SERVER_KEY</gcm_api_key>
+  </item>
+  <item>
+    <channel>camel_google_arab</channel>
+    <json_file>conf/titan-throne-16671476-1be7f4af67e8.json</json_file>
+    <package_name>com.camelgames.aozar</package_name>
+    <security3v_Key>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAg3qjRFAZAIzUTr0atMVLPOjAaq0y0hmc0uSmKTnEJ6bWoIegn5/IIlW3DhBj6wb/xyyj7LXttBdoehDF1k+7OgBx4bL03Y2M7ys1ZuMQf9XzPZS0bfj1eg9hPaB5lGQd+6RLpYmkaZGy4bu20aYx+CGj6p4cb2CooU49U2ioasho8E54DeEb9jgYikXXZS2gk3+CXqXQfel1G11cuCB1WukfjmrAxk/RcIbX223MBfv7dVw6CNu8BHLTcQhGtDvwiyjuu1bkUdnuG4Tu4fFzQOK4FBTGL4jxC9fW8lgxKbyubw2icyn0einO/GyLPXAj2O1jGUR1n/WIWPvJUYKABwIDAQAB</security3v_Key>
+	 <gcm_api_key>REDACTED_FCM_SERVER_KEY</gcm_api_key>
+  </item>
+
+  <item>
+    <channel>camel_google_zhaoz</channel>
+    <json_file></json_file>
+    <package_name>com.ares.zhaoz</package_name>
+    <security3v_Key>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7qIDdDipn/AkVS66GO/0+fLO+ePoIeJD+RJgj5hTbk4FPHJb8u3mZInisraU7mQ5VZTJ98dQbbUw6QeBz/Qk2JrApD52G4L7LpDBpGuRSLrNx6/xoVtWsIPg7Yy3ornNmkv2UZavVkYtOpG8jU2n56TMV1OLMcxoNQLCSLAnzIUbsrxLhk5j28N6UTwcoUwvcoHqtFlauxEF9n8Od24WCgdc7LFaRjlg0FRDUFsLcuGF0XWQj7UakcooAJEvxPPl5E2dDT+THLTGDhKQj/3aGzkkVzQwA8VhCzHa1jrQiv5HlbvtVpLKbf/tILSU6GYi+E8xadRnUxYGRM7zsUNyDQIDAQAB</security3v_Key>
+	<gcm_api_key>REDACTED_FCM_SERVER_KEY</gcm_api_key>
+  </item>
+ 
+</root>

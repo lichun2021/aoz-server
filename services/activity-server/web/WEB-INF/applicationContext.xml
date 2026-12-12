@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="rpcHandler" init-method="init"
+		class="com.camelgames.activityserver.api.JSONRPCHandler"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.activityserver.api.impl</value>
+			</list>
+		</property>
+		<property name="handlers">
+			<list>
+			  <!--   <bean class="com.camelgames.activityserver.api.impl.ActivityHandler"></bean>--> 
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="configManager"
+		class="com.camelgames.activityserver.configs.ConfigManager"
+		autowire="byName" init-method="init">
+	</bean>
+
+	<bean id="activationCodeService"
+		class="com.camelgames.activityserver.service.ActivationCodeService"
+		autowire="byName">
+	</bean>
+    
+    <bean id="chargeActivityService"
+        class="com.camelgames.activityserver.service.ChargeActivityService"
+        autowire="byName">
+    </bean>
+    
+
+	<bean id="loggerService"
+		class="com.camelgames.activityserver.service.LoggerService"
+		init-method="init" autowire="byName">
+	</bean>
+	<bean id="scheduleManager"
+		class="com.camelgames.activityserver.thread.ScheduleEventManager"
+		 autowire="byName">
+	</bean>
+	<bean id="crossCycleGroupActivityService"
+		class="com.camelgames.activityserver.service.CrossCycleGroupActivityService"
+		init-method="init" autowire="byName">
+	</bean>
+	
+</beans>

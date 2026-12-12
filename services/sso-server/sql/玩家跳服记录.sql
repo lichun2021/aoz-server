@@ -1,0 +1,21 @@
+CREATE TABLE `transfer_log` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) DEFAULT NULL,
+  `from_server` int(11) DEFAULT NULL,
+  `to_server` int(11) DEFAULT NULL,
+  `transfer_time` bigint(20) DEFAULT NULL,
+  `register_country_code` varchar(100) DEFAULT NULL,
+  `register_ip` varchar(100) DEFAULT NULL,
+  `country_code` varchar(100) DEFAULT NULL,
+  `ip` varchar(100) DEFAULT NULL,
+  `device_id` varchar(100) DEFAULT NULL,
+  `city_level` int(11) DEFAULT NULL,
+  `channel` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `country_code` (`country_code`),
+  KEY `device_id` (`device_id`),
+  KEY `ip` (`ip`),
+  KEY `register_country_code` (`register_country_code`),
+  KEY `register_ip` (`register_ip`),
+  KEY `user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

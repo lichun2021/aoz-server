@@ -1,0 +1,1 @@
+INSERT INTO `aoz_sso`.`system_config` (`name`, `value`) VALUES ('bind_phone_url', 'http://sms-service.camelgame.cn');

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>illegal_flag_title</id>
+    <zh_CN>联盟旗帜图片审核失败</zh_CN>
+    <en_US>Alliance Flag picture approval failed</en_US>
+    <zh_TW>聯盟旗幟圖片審核失敗</zh_TW>
+    <zh_HK>聯盟旗幟圖片審核失敗</zh_HK>
+    <jp_JP>連盟の旗の写真の承認失敗</jp_JP>
+    <ko_KR>연맹 깃발 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je alliantievlag foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes der Allianzflagge ist fehlgeschlagen</de>
+    <it>Approvazione dell'immagine della bandiera dell'Alleanza non riuscita</it>
+    <pt>Bandeira da Aliança A aprovação da imagem falhou </pt>
+    <vn>Xét duyệt hình ảnh cờ liên minh thất bại</vn>
+    <indo>Persetujuan gambar Bendera Aliansi gagal</indo>
+    <fr>Échec d'approbation de l'image du drapeau de l'Alliance</fr>
+    <es>Imágen para Bandera de Alianza falló.</es>
+    <ar>رفض صورة علم التحالف</ar>
+    <ru>Утверждение изображения Флага Альянса не удалось</ru>
+    <se>Allians flagg bild godkännande misslyckades</se>
+    <heb>אישור תמונת דגל הברית נכשל</heb>
+    <tr>İttifak Bayrağı resim onayı başarısız oldu. </tr>
+    <th>ภาพธงของสหพันธ์ไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti liittouman lippu kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie obrazu Flagi Sojuszu nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_flag_content</id>
+    <zh_CN>很遗憾，联盟旗帜图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Alliance Flag photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、連盟の旗の写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 연맹 깃발 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je alliantievlag foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Allianzflaggen Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto per la bandiera dell'Alleanza non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto da bandeira da Aliança não foi aprovada. Por favor, faça o carregamento de outra foto. </pt>
+    <vn>Rất tiếc, hình ảnh cờ liên minh không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Bendera Aliansi Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo de drapeau d'Alliance n'a pas été approuvée. Veuillez télécharger une autre photo. </fr>
+    <es>Desafortunadamente, la foto para la Bandera de Alianza no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على صورة علم التحالف التي رفعتم. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваше изображение Флага Альянса не было утверждено. Пожалуйста, загрузите другое изображение.</ru>
+    <se>Tyvärr, din Allians flagg bild vart inte godkänd. Snälla Ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת דגל הברית שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Ne yazık ki İttifak Bayrağı fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin. </tr>
+    <th>น่าเสียดายเหลือเกิน ภาพธงของสหพันธ์ของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>liittoumasi lipun kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety, Twoje zdjęcie Flagi Sojuszu nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_title</id>
+    <zh_CN>头像图片审核失败</zh_CN>
+    <en_US>Avatar photo approval failed</en_US>
+    <zh_TW>頭像圖片審核失敗</zh_TW>
+    <zh_HK>頭像圖片審核失敗</zh_HK>
+    <jp_JP>アバターの写真の承認失敗</jp_JP>
+    <ko_KR>프로필 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je Avatar foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes des Avatars ist fehlgeschlagen</de>
+    <it>Approvazione foto avatar non riuscita</it>
+    <pt>Aprovação de foto de Avatar falhou</pt>
+    <vn>Xét duyệt hình ảnh avatar thất bại</vn>
+    <indo>Persetujuan foto Avatar gagal</indo>
+    <fr>Échec d'approbation de la photo d'avatar </fr>
+    <es>Imágen para foto de perfil falló.</es>
+    <ar>رفض صورة الشخصية</ar>
+    <ru>Утверждение фотографии Аватара не удалось</ru>
+    <se>Profilbild godkännande misslyckades </se>
+    <heb>אישור תמונת השחקן נכשל</heb>
+    <tr>Avatar fotoğrafı onayı başarısız oldu. </tr>
+    <th>ภาพอวตารไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti avatar kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie zdjęcia Awatara nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_content</id>
+    <zh_CN>很遗憾，头像图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Avatar photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、アバターの写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 영주님의 프로필 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je Avatar foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Avatar Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto Avatar non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto de avatar não foi aprovada. Por favor, faça o carregamento de outra foto.</pt>
+    <vn>Rất tiếc, hình ảnh avatar không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Avatar Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo d'avatar n'a pas été approuvée. Veuillez télécharger une autre photo.</fr>
+    <es>Desafortunadamente, la imágen para su Avatar no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على الصورة الشخصية التي رفعت. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваша фотография Аватара не была утверждена. Пожалуйста, загрузите другую фотографию.</ru>
+    <se>Tyvärr, din profilbild vart inte godkänd. Snälla ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת השחקן שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Maalesef Avatar fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin.</tr>
+    <th>น่าเสียดายเหลือเกิน ภาพอวตารของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>avatar kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety Twoje zdjęcie Awatara nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+</root>

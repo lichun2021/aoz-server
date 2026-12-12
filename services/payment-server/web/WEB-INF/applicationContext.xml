@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.payment.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.doomsdayserver.payment.rpc.RequestProcessor" depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.doomsdayserver.payment.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="loggerService" class="com.camelgames.doomsdayserver.payment.service.LoggerService" autowire="byName"/>
+	<bean id="paymentService" class="com.camelgames.doomsdayserver.payment.service.PaymentService" autowire="byName" init-method="init"/>
+    <bean id="subscriptionService"	class="com.camelgames.doomsdayserver.payment.service.SubscriptionService" autowire="byName" init-method="init"/>
+    <bean id="googleVoidPurchaseService" class="com.camelgames.doomsdayserver.payment.service.GoogleVoidPurchaseService"  autowire="byName" init-method="init"/>
+    <bean id="onestoreVoidPurchaseService" class="com.camelgames.doomsdayserver.payment.service.OnestoreVoidPurchaseService"  autowire="byName" init-method="init"/>
+  	<bean id="vnService" class="com.camelgames.doomsdayserver.payment.service.VNService" autowire="byName" />
+	<bean id="googlePublisher" class="com.camelgames.doomsdayserver.payment.service.google.GooglePublisher" autowire="byName" init-method="init"/>
+	<bean id="systemConfigService" class="com.camelgames.doomsdayserver.payment.service.SystemConfigService" autowire="byName"></bean>
+</beans>

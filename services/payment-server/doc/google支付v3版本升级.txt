@@ -1,0 +1,11 @@
+google支付v3版本升级，支付成功后服务器直接调用consume接口消费订单。该笔订单返回给客户端时告知不再进行消费订单的操作，避免客户端重复发起pay3PartyReceipt的请求
+
+升级版本
+google-api-services-androidpublisher-v3-rev95-1.25.0.jar -> google-api-services-androidpublisher-v3-rev20230313-2.0.0.jar
+google-http-client-1.25.0.jar -> google-http-client-1.42.3.jar
+google-api-client-1.25.0.jar -> google-api-client-2.2.0.jar
+guava-18.0.jar -> guava-32.0.0-android.jar
+新增库
+opencensus-api-0.31.1.jar
+opencensus-contrib-http-util-0.31.1.jar
+grpc-context-1.27.2.jar

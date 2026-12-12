@@ -1,0 +1,18 @@
+<root>
+  <item>
+    <channel>camel_google</channel>
+    <url>https://play.google.com/store/apps/details?id=com.camelgames.aoz</url>
+  </item>
+  <item>
+    <channel>camel_ios</channel>
+    <url>https://apps.apple.com/us/app/age-of-z/id1376515087?ls=1</url>
+  </item>
+  <item>
+    <channel>camel_ios_arab</channel>
+    <url>https://apps.apple.com/app/%D8%B9%D8%B5%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D9%85%D8%A8%D9%8A/id1464502423</url>
+  </item>
+  <item>
+    <channel>camel_google_arab</channel>
+    <url>https://play.google.com/store/apps/details?id=com.camelgames.aozar</url>
+  </item>
+</root>

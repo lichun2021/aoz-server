@@ -1,0 +1,1995 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(1K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (1.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(5K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (5.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(10K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (10.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(50K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (50.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(100K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (100.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(500K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (500.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(1M)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (1.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(3M)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (3.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(5M)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (5.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240110</gid>
+    <name>粮食包(3K)</name>
+    <icon>icon_67240110</icon>
+    <vnName>Rương lương thực (3.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(1K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (1.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(5K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (5.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(10K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (10.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(50K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (50.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(100K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (100.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(500K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (500.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(1M)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (1.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(3M)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (3.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(5M)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (5.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240092</gid>
+    <name>石油包(3K)</name>
+    <icon>icon_67240092</icon>
+    <vnName>Rương dầu mỏ (3.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(200)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (200)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(1K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (1.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(2K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (2.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(10K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (10.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(20K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (20.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(100K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (100.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(200K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (200.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(600K)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (600.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(1M)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (1.0M)</vnName>
+  </item>
+  <item>
+    <gid>67240098</gid>
+    <name>铁矿包(600)</name>
+    <icon>icon_67240098</icon>
+    <vnName>Rương quặng sắt (600)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(100)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (100)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(500)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (500)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(1.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (1.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(5.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (5.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(10.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (10.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(50.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (50.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(100.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (100.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(300.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (300.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(500.0K)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (500.0K)</vnName>
+  </item>
+  <item>
+    <gid>67240104</gid>
+    <name>稀土包(300)</name>
+    <icon>icon_67240104</icon>
+    <vnName>Rương đất hiếm (300)</vnName>
+  </item>
+  <item>
+    <gid>67240142</gid>
+    <name>资源宝箱1级</name>
+    <icon>icon_67240142</icon>
+    <vnName>Rương vật tư (Lv.1)</vnName>
+  </item>
+  <item>
+    <gid>67240142</gid>
+    <name>资源宝箱2级</name>
+    <icon>icon_67240142</icon>
+    <vnName>Rương vật tư (Lv.2)</vnName>
+  </item>
+  <item>
+    <gid>67240142</gid>
+    <name>资源宝箱3级</name>
+    <icon>icon_67240142</icon>
+    <vnName>Rương vật tư (Lv.3)</vnName>
+  </item>
+  <item>
+    <gid>67240142</gid>
+    <name>资源宝箱4级</name>
+    <icon>icon_67240142</icon>
+    <vnName>Rương vật tư (Lv.4)</vnName>
+  </item>
+  <item>
+    <gid>67240190</gid>
+    <name>领地迁城</name>
+    <icon>icon_67240190</icon>
+    <vnName>Di dời lãnh thổ</vnName>
+  </item>
+  <item>
+    <gid>67239982</gid>
+    <name>随机迁城</name>
+    <icon>icon_67239982</icon>
+    <vnName>Dời thành ngầu nhiên</vnName>
+  </item>
+  <item>
+    <gid>67239983</gid>
+    <name>高级迁城</name>
+    <icon>icon_67239983</icon>
+    <vnName>Dời thành cao cấp</vnName>
+  </item>
+  <item>
+    <gid>67239999</gid>
+    <name>行军加速</name>
+    <icon>icon_67239999</icon>
+    <vnName>Tăng tốc hành quân (25%)</vnName>
+  </item>
+  <item>
+    <gid>67239999</gid>
+    <name>高级行军加速</name>
+    <icon>icon_67239999</icon>
+    <vnName>Tăng tốc hành quân (50%)</vnName>
+  </item>
+  <item>
+    <gid>67240001</gid>
+    <name>和平守护(2小时)</name>
+    <icon>icon_67240001</icon>
+    <vnName>Lá chắn hòa bình (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240001</gid>
+    <name>和平守护(8小时)</name>
+    <icon>icon_67240001</icon>
+    <vnName>Lá chắn hòa bình (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240001</gid>
+    <name>和平守护(1天)</name>
+    <icon>icon_67240001</icon>
+    <vnName>Lá chắn hòa bình (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240001</gid>
+    <name>和平守护(3天)</name>
+    <icon>icon_67240001</icon>
+    <vnName>Lá chắn hòa bình (3Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240004</gid>
+    <name>战争迷雾(8小时)</name>
+    <icon>icon_67240004</icon>
+    <vnName>Sương mù chiến tranh (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240004</gid>
+    <name>战争迷雾(1天)</name>
+    <icon>icon_67240004</icon>
+    <vnName>Sương mù chiến tranh (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240004</gid>
+    <name>战争迷雾(3天)</name>
+    <icon>icon_67240004</icon>
+    <vnName>Sương mù chiến tranh (3Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240008</gid>
+    <name>攻击加成(1小时)</name>
+    <icon>icon_67240008</icon>
+    <vnName>Cường công (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240008</gid>
+    <name>攻击加成(8小时)</name>
+    <icon>icon_67240008</icon>
+    <vnName>Cường công (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240008</gid>
+    <name>攻击加成(1天)</name>
+    <icon>icon_67240008</icon>
+    <vnName>Cường công (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240013</gid>
+    <name>血量加成(1小时)</name>
+    <icon>icon_67240013</icon>
+    <vnName>Tăng máu (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240013</gid>
+    <name>血量加成(8小时)</name>
+    <icon>icon_67240013</icon>
+    <vnName>Tăng máu (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240013</gid>
+    <name>血量加成(1天)</name>
+    <icon>icon_67240013</icon>
+    <vnName>Tăng máu (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240128</gid>
+    <name>队伍扩编（2小时）</name>
+    <icon>icon_67240128</icon>
+    <vnName>Khuếch trương đội ngũ (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240128</gid>
+    <name>队伍扩编（8小时）</name>
+    <icon>icon_67240128</icon>
+    <vnName>Khuếch trương đội ngũ (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240156</gid>
+    <name>狩猎急行军</name>
+    <icon>icon_67240156</icon>
+    <vnName>Tốc hành cứu thế</vnName>
+  </item>
+  <item>
+    <gid>67240164</gid>
+    <name>高级攻击加成(1小时)</name>
+    <icon>icon_67240164</icon>
+    <vnName>Tấn công cao cấp (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240165</gid>
+    <name>高级血量加成(1小时)</name>
+    <icon>icon_67240165</icon>
+    <vnName>Tăng máu cao cấp (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240172</gid>
+    <name>高级队伍扩编</name>
+    <icon>icon_67240172</icon>
+    <vnName>Khuếch trương đội ngũ cao cấp (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240194</gid>
+    <name>强化合剂</name>
+    <icon>icon_67240194</icon>
+    <vnName>Dung dịch cường hóa</vnName>
+  </item>
+  <item>
+    <gid>67240194</gid>
+    <name>强化合剂</name>
+    <icon>icon_67240194</icon>
+    <vnName>Dung dịch cường hóa</vnName>
+  </item>
+  <item>
+    <gid>67240194</gid>
+    <name>强化合剂</name>
+    <icon>icon_67240194</icon>
+    <vnName>Dung dịch cường hóa</vnName>
+  </item>
+  <item>
+    <gid>67240019</gid>
+    <name>行军召回</name>
+    <icon>icon_67240019</icon>
+    <vnName>Triệu hồi hành quân</vnName>
+  </item>
+  <item>
+    <gid>67240119</gid>
+    <name>撤兵牌</name>
+    <icon>icon_67240119</icon>
+    <vnName>Lệnh rút quân</vnName>
+  </item>
+  <item>
+    <gid>67240125</gid>
+    <name>集结撤军</name>
+    <icon>icon_67240125</icon>
+    <vnName>Rút quân tập kết</vnName>
+  </item>
+  <item>
+    <gid>67240141</gid>
+    <name>魔法之眼</name>
+    <icon>icon_67240141</icon>
+    <vnName>Ưng nhãn</vnName>
+  </item>
+  <item>
+    <gid>67698690</gid>
+    <name>高级迁城碎片</name>
+    <icon>icon_67239983</icon>
+    <vnName>Dời thành cao cấp Mảnh</vnName>
+  </item>
+  <item>
+    <gid>67698691</gid>
+    <name>高级行军加速碎片</name>
+    <icon>icon_67239999</icon>
+    <vnName>Tăng tốc hành quân (50%) Mảnh</vnName>
+  </item>
+  <item>
+    <gid>67239955</gid>
+    <name>农场提升(1天)</name>
+    <icon>icon_67239955</icon>
+    <vnName>Tăng tốc nông trường (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239940</gid>
+    <name>油田提升(1天)</name>
+    <icon>icon_67239940</icon>
+    <vnName>Tăng tốc xưởng luyện dầu (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239945</gid>
+    <name>铁矿场提升(1天)</name>
+    <icon>icon_67239945</icon>
+    <vnName>Tăng tốc xưởng thép (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239950</gid>
+    <name>稀土矿提升(1天)</name>
+    <icon>icon_67239950</icon>
+    <vnName>Tăng tốc mỏ đất hiếm (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239960</gid>
+    <name>采集加成(1H)</name>
+    <icon>icon_67239960</icon>
+    <vnName>Tăng thu thập (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67239960</gid>
+    <name>采集加成(8H)</name>
+    <icon>icon_67239960</icon>
+    <vnName>Tăng thu thập (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67239960</gid>
+    <name>采集加成(24H)</name>
+    <icon>icon_67239960</icon>
+    <vnName>Tăng thu thập (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239971</gid>
+    <name>VIP1小时</name>
+    <icon>icon_67239971</icon>
+    <vnName>VIP (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67239971</gid>
+    <name>VIP8小时</name>
+    <icon>icon_67239971</icon>
+    <vnName>VIP (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67239971</gid>
+    <name>VIP1天</name>
+    <icon>icon_67239971</icon>
+    <vnName>VIP (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239971</gid>
+    <name>VIP3天</name>
+    <icon>icon_67239971</icon>
+    <vnName>VIP (3Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239971</gid>
+    <name>VIP7天</name>
+    <icon>icon_67239971</icon>
+    <vnName>VIP (7Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67239979</gid>
+    <name>建筑队列（1天）</name>
+    <icon>icon_67239979</icon>
+    <vnName>Đội ngũ vàng (1Ngày)</vnName>
+  </item>
+  <item>
+    <gid>67240180</gid>
+    <name>召集居民(100)</name>
+    <icon>icon_67240180</icon>
+    <vnName>Triệu tập cư dân (100</vnName>
+  </item>
+  <item>
+    <gid>67240180</gid>
+    <name>召集居民(500)</name>
+    <icon>icon_67240180</icon>
+    <vnName>Triệu tập cư dân (500)</vnName>
+  </item>
+  <item>
+    <gid>67240180</gid>
+    <name>召集居民(1K)</name>
+    <icon>icon_67240180</icon>
+    <vnName>Triệu tập cư dân (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240180</gid>
+    <name>召集居民(5K)</name>
+    <icon>icon_67240180</icon>
+    <vnName>Triệu tập cư dân (5000)</vnName>
+  </item>
+  <item>
+    <gid>67240180</gid>
+    <name>召集居民(10K)</name>
+    <icon>icon_67240180</icon>
+    <vnName>Triệu tập cư dân (10000)</vnName>
+  </item>
+  <item>
+    <gid>67240219</gid>
+    <name>AOZ一周年头像框</name>
+    <icon>icon_67240219</icon>
+    <vnName>Khung ảnh AOZ 1 tuổi</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.1</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.4</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.7</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.10</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.13</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.16</vnName>
+  </item>
+  <item>
+    <gid>67436561</gid>
+    <name>城市等级礼包</name>
+    <icon>icon_67436561</icon>
+    <vnName>Lễ bao cấp độ thành phố Lv.19</vnName>
+  </item>
+  <item>
+    <gid>67240202</gid>
+    <name>血清样本</name>
+    <icon>icon_67240202</icon>
+    <vnName>Mẫu huyết thanh</vnName>
+  </item>
+  <item>
+    <gid>67240203</gid>
+    <name>抽奖券</name>
+    <icon>icon_67240203</icon>
+    <vnName>Phiếu quay thưởng</vnName>
+  </item>
+  <item>
+    <gid>67240217</gid>
+    <name>丧尸伙计游戏币</name>
+    <icon>icon_67240217</icon>
+    <vnName>Xu Đồng bạn Zombie</vnName>
+  </item>
+  <item>
+    <gid>67240222</gid>
+    <name>拉霸抽奖币</name>
+    <icon>icon_67240222</icon>
+    <vnName>Xu vàng lơ khơ</vnName>
+  </item>
+  <item>
+    <gid>67240195</gid>
+    <name>幸运宝箱</name>
+    <icon>icon_67240195</icon>
+    <vnName>Rương may mắn</vnName>
+  </item>
+  <item>
+    <gid>67240220</gid>
+    <name>黄金魔盒</name>
+    <icon>icon_67240220</icon>
+    <vnName>Hộp Pandora</vnName>
+  </item>
+  <item>
+    <gid>67240220</gid>
+    <name>黄金魔盒</name>
+    <icon>icon_67240220</icon>
+    <vnName>Hộp Pandora</vnName>
+  </item>
+  <item>
+    <gid>67240220</gid>
+    <name>黄金魔盒</name>
+    <icon>icon_67240220</icon>
+    <vnName>Hộp Pandora</vnName>
+  </item>
+  <item>
+    <gid>67240193</gid>
+    <name>侦测仪</name>
+    <icon>icon_67240193</icon>
+    <vnName>Máy dò</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (15)</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (18)</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (21)</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (24)</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (27)</vnName>
+  </item>
+  <item>
+    <gid>67240196</gid>
+    <name>小额联盟礼物</name>
+    <icon>icon_67240196</icon>
+    <vnName>Lễ vật liên minh loại nhỏ (30)</vnName>
+  </item>
+  <item>
+    <gid>67240197</gid>
+    <name>中额联盟礼物</name>
+    <icon>icon_67240197</icon>
+    <vnName>Lễ vật liên minh loại vừa (35)</vnName>
+  </item>
+  <item>
+    <gid>67240197</gid>
+    <name>中额联盟礼物</name>
+    <icon>icon_67240197</icon>
+    <vnName>Lễ vật liên minh loại vừa (45)</vnName>
+  </item>
+  <item>
+    <gid>67240197</gid>
+    <name>中额联盟礼物</name>
+    <icon>icon_67240197</icon>
+    <vnName>Lễ vật liên minh loại vừa (55)</vnName>
+  </item>
+  <item>
+    <gid>67240197</gid>
+    <name>中额联盟礼物</name>
+    <icon>icon_67240197</icon>
+    <vnName>Lễ vật liên minh loại vừa (65)</vnName>
+  </item>
+  <item>
+    <gid>67240198</gid>
+    <name>大额联盟礼物</name>
+    <icon>icon_67240198</icon>
+    <vnName>Lễ bao liên minh loại lớn (80)</vnName>
+  </item>
+  <item>
+    <gid>67240198</gid>
+    <name>大额联盟礼物</name>
+    <icon>icon_67240198</icon>
+    <vnName>Lễ bao liên minh loại lớn (100)</vnName>
+  </item>
+  <item>
+    <gid>67240198</gid>
+    <name>大额联盟礼物</name>
+    <icon>icon_67240198</icon>
+    <vnName>Lễ bao liên minh loại lớn (150)</vnName>
+  </item>
+  <item>
+    <gid>67240199</gid>
+    <name>基础物资宝箱</name>
+    <icon>icon_67240199</icon>
+    <vnName>Rương vật tư cơ bản</vnName>
+  </item>
+  <item>
+    <gid>67240200</gid>
+    <name>战争道具宝箱</name>
+    <icon>icon_67240200</icon>
+    <vnName>Rương đạo cụ chiến tranh</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>1级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.1</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>2级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.2</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>3级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.3</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>4级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.4</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>5级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.5</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>6级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.6</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>7级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.7</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>8级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.8</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>9级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.9</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>10级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.10</vnName>
+  </item>
+  <item>
+    <gid>67436547</gid>
+    <name>11级士兵卡</name>
+    <icon>icon_67436547</icon>
+    <vnName>Thẻ binh sĩ Lv.11</vnName>
+  </item>
+  <item>
+    <gid>67239974</gid>
+    <name>10  VIP点数</name>
+    <icon>icon_67239974</icon>
+    <vnName>Điểm VIP (10)</vnName>
+  </item>
+  <item>
+    <gid>67239974</gid>
+    <name>100  VIP点数</name>
+    <icon>icon_67239974</icon>
+    <vnName>Điểm VIP (100)</vnName>
+  </item>
+  <item>
+    <gid>67239974</gid>
+    <name>300  VIP点数</name>
+    <icon>icon_67239974</icon>
+    <vnName>Điểm VIP (300)</vnName>
+  </item>
+  <item>
+    <gid>67239974</gid>
+    <name>1000 VIP点数</name>
+    <icon>icon_67239974</icon>
+    <vnName>Điểm VIP (1000)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（1）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (1)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（5）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (5)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（10）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (10)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（20）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (20)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（50）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (50)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（100）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (100)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（200）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (200)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（500）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (500)</vnName>
+  </item>
+  <item>
+    <gid>67239980</gid>
+    <name>钻石礼包（1000）</name>
+    <icon>icon_67239980</icon>
+    <vnName>Lễ bao vàng (1000)</vnName>
+  </item>
+  <item>
+    <gid>67698692</gid>
+    <name>高级招募令碎片</name>
+    <icon>icon_67240179</icon>
+    <vnName>Lệnh chiêu mộ cao cấp Mảnh</vnName>
+  </item>
+  <item>
+    <gid>67698781</gid>
+    <name>普通招募令碎片</name>
+    <icon>icon_67240178</icon>
+    <vnName>Lệnh chiêu mộ thường Mảnh</vnName>
+  </item>
+  <item>
+    <gid>67240178</gid>
+    <name>普通招募令</name>
+    <icon>icon_67240178</icon>
+    <vnName>Lệnh chiêu mộ thường</vnName>
+  </item>
+  <item>
+    <gid>67240179</gid>
+    <name>高级招募令</name>
+    <icon>icon_67240179</icon>
+    <vnName>Lệnh chiêu mộ cao cấp</vnName>
+  </item>
+  <item>
+    <gid>67240183</gid>
+    <name>英雄碎片宝箱</name>
+    <icon>icon_67240183</icon>
+    <vnName>Rương mảnh Hero</vnName>
+  </item>
+  <item>
+    <gid>67240182</gid>
+    <name>英雄技能宝箱</name>
+    <icon>icon_67240182</icon>
+    <vnName>Rương kỹ năng Hero</vnName>
+  </item>
+  <item>
+    <gid>67240186</gid>
+    <name>紫色英雄碎片</name>
+    <icon>icon_67240186</icon>
+    <vnName>Mảnh Hero tím</vnName>
+  </item>
+  <item>
+    <gid>67240118</gid>
+    <name>体力药水（初级）</name>
+    <icon>icon_67240118</icon>
+    <vnName>Nhiên liệu đội xe (20)</vnName>
+  </item>
+  <item>
+    <gid>67240118</gid>
+    <name>体力药水（高级）</name>
+    <icon>icon_67240118</icon>
+    <vnName>Nhiên liệu đội xe (50)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（20）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (20)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（100）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (100)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（200）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (200)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（500）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (500)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（1K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（5K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (5000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（10K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (10000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（50K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (50000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（100K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (100000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（20K）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (20000)</vnName>
+  </item>
+  <item>
+    <gid>67240126</gid>
+    <name>角色经验卡（50）</name>
+    <icon>icon_67240126</icon>
+    <vnName>Kinh nghiệm nhân vật (50)</vnName>
+  </item>
+  <item>
+    <gid>67239981</gid>
+    <name>角色科技重置</name>
+    <icon>icon_67239981</icon>
+    <vnName>Khởi lập kỹ năng</vnName>
+  </item>
+  <item>
+    <gid>67436553</gid>
+    <name>材料宝箱（普通）</name>
+    <icon>icon_67436553</icon>
+    <vnName>Rương nguyên liệu (Thường)</vnName>
+  </item>
+  <item>
+    <gid>67436554</gid>
+    <name>材料宝箱（精良）</name>
+    <icon>icon_67436554</icon>
+    <vnName>Rương nguyên liệu (Cao cấp)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（100）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (100)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（1000）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（5000）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (5000)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（10000）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (10000)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（50000）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (50000)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（200）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (200)</vnName>
+  </item>
+  <item>
+    <gid>67240191</gid>
+    <name>高能矿石箱（2000）</name>
+    <icon>icon_67240191</icon>
+    <vnName>Rương đá cao năng (2000)</vnName>
+  </item>
+  <item>
+    <gid>67567618</gid>
+    <name>湛蓝方舟</name>
+    <icon>icon_67567618</icon>
+    <vnName>Tàu Noah xanh da trời</vnName>
+  </item>
+  <item>
+    <gid>67567618</gid>
+    <name>湛蓝方舟</name>
+    <icon>icon_67567618</icon>
+    <vnName>Tàu Noah xanh da trời</vnName>
+  </item>
+  <item>
+    <gid>67567618</gid>
+    <name>湛蓝方舟</name>
+    <icon>icon_67567618</icon>
+    <vnName>Tàu Noah xanh da trời</vnName>
+  </item>
+  <item>
+    <gid>67567618</gid>
+    <name>湛蓝方舟</name>
+    <icon>icon_67567618</icon>
+    <vnName>Tàu Noah xanh da trời</vnName>
+  </item>
+  <item>
+    <gid>67567621</gid>
+    <name>狞笑鬼脸</name>
+    <icon>icon_67567621</icon>
+    <vnName>Mặt quỷ nham hiểm</vnName>
+  </item>
+  <item>
+    <gid>67567621</gid>
+    <name>狞笑鬼脸</name>
+    <icon>icon_67567621</icon>
+    <vnName>Mặt quỷ nham hiểm</vnName>
+  </item>
+  <item>
+    <gid>67567621</gid>
+    <name>狞笑鬼脸</name>
+    <icon>icon_67567621</icon>
+    <vnName>Mặt quỷ nham hiểm</vnName>
+  </item>
+  <item>
+    <gid>67567621</gid>
+    <name>狞笑鬼脸</name>
+    <icon>icon_67567621</icon>
+    <vnName>Mặt quỷ nham hiểm</vnName>
+  </item>
+  <item>
+    <gid>67633154</gid>
+    <name>丧尸伙计气泡</name>
+    <icon>icon_67633154</icon>
+    <vnName>Bong bóng Zombie</vnName>
+  </item>
+  <item>
+    <gid>67633154</gid>
+    <name>丧尸伙计气泡</name>
+    <icon>icon_67633154</icon>
+    <vnName>Bong bóng Zombie</vnName>
+  </item>
+  <item>
+    <gid>67633154</gid>
+    <name>丧尸伙计气泡</name>
+    <icon>icon_67633154</icon>
+    <vnName>Bong bóng Zombie</vnName>
+  </item>
+  <item>
+    <gid>67633155</gid>
+    <name>迷你蠕虫气泡</name>
+    <icon>icon_67633155</icon>
+    <vnName>Bong bóng sâu róm</vnName>
+  </item>
+  <item>
+    <gid>67633155</gid>
+    <name>迷你蠕虫气泡</name>
+    <icon>icon_67633155</icon>
+    <vnName>Bong bóng sâu róm</vnName>
+  </item>
+  <item>
+    <gid>67633155</gid>
+    <name>迷你蠕虫气泡</name>
+    <icon>icon_67633155</icon>
+    <vnName>Bong bóng sâu róm</vnName>
+  </item>
+  <item>
+    <gid>67633156</gid>
+    <name>铁拳气泡</name>
+    <icon>icon_67633156</icon>
+    <vnName>Bong bóng thiết quyền</vnName>
+  </item>
+  <item>
+    <gid>67633156</gid>
+    <name>铁拳气泡</name>
+    <icon>icon_67633156</icon>
+    <vnName>Bong bóng thiết quyền</vnName>
+  </item>
+  <item>
+    <gid>67633156</gid>
+    <name>铁拳气泡</name>
+    <icon>icon_67633156</icon>
+    <vnName>Bong bóng thiết quyền</vnName>
+  </item>
+  <item>
+    <gid>67240211</gid>
+    <name>图纸宝箱·A(精良)</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ - A (Tinh xảo)</vnName>
+  </item>
+  <item>
+    <gid>67240212</gid>
+    <name>图纸宝箱·A(优秀)</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ - A (Xuất sắc)</vnName>
+  </item>
+  <item>
+    <gid>67240213</gid>
+    <name>图纸宝箱·A(稀有)</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ - A (Hiếm)</vnName>
+  </item>
+  <item>
+    <gid>67240214</gid>
+    <name>图纸宝箱·S(精良)</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ - S (Tinh xảo)</vnName>
+  </item>
+  <item>
+    <gid>67240215</gid>
+    <name>图纸宝箱·S(优秀)</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ - S (Xuất sắc)</vnName>
+  </item>
+  <item>
+    <gid>67240216</gid>
+    <name>图纸宝箱·S(稀有)</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ - S (Hiếm)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（100）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (100)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（500）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (500)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（1000）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（3000）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (3000)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（5000）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (5000)</vnName>
+  </item>
+  <item>
+    <gid>67240205</gid>
+    <name>外设元件箱（5）</name>
+    <icon>icon_67240205</icon>
+    <vnName>Rương linh kiện ngoại vi (5)</vnName>
+  </item>
+  <item>
+    <gid>67240209</gid>
+    <name>外设图纸宝箱·A</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ ngoại vi (A)</vnName>
+  </item>
+  <item>
+    <gid>67240209</gid>
+    <name>外设图纸宝箱·A</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ ngoại vi (A)</vnName>
+  </item>
+  <item>
+    <gid>67240209</gid>
+    <name>外设图纸宝箱·A</name>
+    <icon>icon_67240209</icon>
+    <vnName>Rương bản vẽ ngoại vi (A)</vnName>
+  </item>
+  <item>
+    <gid>67240210</gid>
+    <name>外设图纸宝箱·S</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ ngoại vi (S)</vnName>
+  </item>
+  <item>
+    <gid>67240210</gid>
+    <name>外设图纸宝箱·S</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ ngoại vi (S)</vnName>
+  </item>
+  <item>
+    <gid>67240210</gid>
+    <name>外设图纸宝箱·S</name>
+    <icon>icon_67240210</icon>
+    <vnName>Rương bản vẽ ngoại vi (S)</vnName>
+  </item>
+  <item>
+    <gid>67240206</gid>
+    <name>2阶图纸·A</name>
+    <icon>icon_67240206</icon>
+    <vnName>Bản vẽ bậc 2 (A)</vnName>
+  </item>
+  <item>
+    <gid>67240206</gid>
+    <name>3阶图纸·A</name>
+    <icon>icon_67240206</icon>
+    <vnName>Bản vẽ bậc 3 (A)</vnName>
+  </item>
+  <item>
+    <gid>67240206</gid>
+    <name>4阶图纸·A</name>
+    <icon>icon_67240206</icon>
+    <vnName>Bản vẽ bậc 4 (A)</vnName>
+  </item>
+  <item>
+    <gid>67240207</gid>
+    <name>2阶图纸·S</name>
+    <icon>icon_67240207</icon>
+    <vnName>Bản vẽ bậc 2 (S)</vnName>
+  </item>
+  <item>
+    <gid>67240207</gid>
+    <name>3阶图纸·S</name>
+    <icon>icon_67240207</icon>
+    <vnName>Bản vẽ bậc 3 (S)</vnName>
+  </item>
+  <item>
+    <gid>67240207</gid>
+    <name>4阶图纸·S</name>
+    <icon>icon_67240207</icon>
+    <vnName>Bản vẽ bậc 4 (S)</vnName>
+  </item>
+  <item>
+    <gid>67240177</gid>
+    <name>英雄经验500</name>
+    <icon>icon_67240177</icon>
+    <vnName>Kinh nghiệm Hero (500)</vnName>
+  </item>
+  <item>
+    <gid>67240177</gid>
+    <name>英雄经验1000</name>
+    <icon>icon_67240177</icon>
+    <vnName>Kinh nghiệm Hero (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240177</gid>
+    <name>英雄经验3000</name>
+    <icon>icon_67240177</icon>
+    <vnName>Kinh nghiệm Hero (3000)</vnName>
+  </item>
+  <item>
+    <gid>67240181</gid>
+    <name>英雄技能经验50</name>
+    <icon>icon_67240181</icon>
+    <vnName>Sách kinh ngiệm kỹ năng Hero (50)</vnName>
+  </item>
+  <item>
+    <gid>67239984</gid>
+    <name>领主改名</name>
+    <icon>icon_67239984</icon>
+    <vnName>Đổi tên nhân vật</vnName>
+  </item>
+  <item>
+    <gid>67239986</gid>
+    <name>更换头像</name>
+    <icon>icon_67239986</icon>
+    <vnName>Đổi Avatar</vnName>
+  </item>
+  <item>
+    <gid>67240188</gid>
+    <name>科技芯片</name>
+    <icon>icon_67240188</icon>
+    <vnName>Chip công nghệ</vnName>
+  </item>
+  <item>
+    <gid>67240152</gid>
+    <name>红包(200)</name>
+    <icon>icon_67240152</icon>
+    <vnName>Lì xì (200)</vnName>
+  </item>
+  <item>
+    <gid>67240152</gid>
+    <name>红包(500)</name>
+    <icon>icon_67240152</icon>
+    <vnName>Lì xì (500)</vnName>
+  </item>
+  <item>
+    <gid>67240152</gid>
+    <name>红包(1000)</name>
+    <icon>icon_67240152</icon>
+    <vnName>Lì xì (1000)</vnName>
+  </item>
+  <item>
+    <gid>67240228</gid>
+    <name>行军加速红包（5人次）</name>
+    <icon>icon_67240228</icon>
+    <vnName>行军加速红包（5人次）</vnName>
+  </item>
+  <item>
+    <gid>67240228</gid>
+    <name>行军加速红包（10人次）</name>
+    <icon>icon_67240228</icon>
+    <vnName>行军加速红包（10人次）</vnName>
+  </item>
+  <item>
+    <gid>67240228</gid>
+    <name>行军加速红包（15人次）</name>
+    <icon>icon_67240228</icon>
+    <vnName>行军加速红包（15人次）</vnName>
+  </item>
+  <item>
+    <gid>67240228</gid>
+    <name>行军加速红包（20人次）</name>
+    <icon>icon_67240228</icon>
+    <vnName>行军加速红包（20人次）</vnName>
+  </item>
+  <item>
+    <gid>67240123</gid>
+    <name>建筑恢复</name>
+    <icon>icon_67240123</icon>
+    <vnName>Phục hồi kiến trúc liên minh</vnName>
+  </item>
+  <item>
+    <gid>67240124</gid>
+    <name>领袖勋章(1)</name>
+    <icon>icon_67240124</icon>
+    <vnName>Huy chương lãnh tụ</vnName>
+  </item>
+  <item>
+    <gid>67240124</gid>
+    <name>领袖勋章(10)</name>
+    <icon>icon_67240124</icon>
+    <vnName>Huy chương lãnh tụ</vnName>
+  </item>
+  <item>
+    <gid>67240124</gid>
+    <name>领袖勋章(100)</name>
+    <icon>icon_67240124</icon>
+    <vnName>Huy chương lãnh tụ</vnName>
+  </item>
+  <item>
+    <gid>67240124</gid>
+    <name>领袖勋章(500)</name>
+    <icon>icon_67240124</icon>
+    <vnName>Huy chương lãnh tụ</vnName>
+  </item>
+  <item>
+    <gid>67240146</gid>
+    <name>炮塔配件(1)</name>
+    <icon>icon_67240146</icon>
+    <vnName>Phụ kiện tháp pháo</vnName>
+  </item>
+  <item>
+    <gid>67240146</gid>
+    <name>炮塔配件(10)</name>
+    <icon>icon_67240146</icon>
+    <vnName>Phụ kiện tháp pháo</vnName>
+  </item>
+  <item>
+    <gid>67240146</gid>
+    <name>炮塔配件(100)</name>
+    <icon>icon_67240146</icon>
+    <vnName>Phụ kiện tháp pháo</vnName>
+  </item>
+  <item>
+    <gid>67240146</gid>
+    <name>炮塔配件(500)</name>
+    <icon>icon_67240146</icon>
+    <vnName>Phụ kiện tháp pháo</vnName>
+  </item>
+  <item>
+    <gid>67698777</gid>
+    <name>2阶图纸·A碎片</name>
+    <icon>icon_67240206</icon>
+    <vnName>Mảnh bản vẽ bậc 2 (A)</vnName>
+  </item>
+  <item>
+    <gid>67698777</gid>
+    <name>3阶图纸·A碎片</name>
+    <icon>icon_67240206</icon>
+    <vnName>Mảnh bản vẽ bậc 3 (A)</vnName>
+  </item>
+  <item>
+    <gid>67698777</gid>
+    <name>4阶图纸·A碎片</name>
+    <icon>icon_67240206</icon>
+    <vnName>Mảnh bản vẽ bậc 4 (A)</vnName>
+  </item>
+  <item>
+    <gid>67698778</gid>
+    <name>2阶图纸·S碎片</name>
+    <icon>icon_67240207</icon>
+    <vnName>Mảnh bản vẽ bậc 2 (S)</vnName>
+  </item>
+  <item>
+    <gid>67698778</gid>
+    <name>3阶图纸·S碎片</name>
+    <icon>icon_67240207</icon>
+    <vnName>Mảnh bản vẽ bậc 3 (S)</vnName>
+  </item>
+  <item>
+    <gid>67698778</gid>
+    <name>4阶图纸·S碎片</name>
+    <icon>icon_67240207</icon>
+    <vnName>Mảnh bản vẽ bậc 4 (S)</vnName>
+  </item>
+  <item>
+    <gid>67240139</gid>
+    <name>过期的宝箱</name>
+    <icon>icon_67240139</icon>
+    <vnName>Rương báu quá hạn</vnName>
+  </item>
+  <item>
+    <gid>67239993</gid>
+    <name>增加城防值</name>
+    <icon>icon_67239993</icon>
+    <vnName>Gia cố thành phố</vnName>
+  </item>
+  <item>
+    <gid>67240140</gid>
+    <name>战争广播</name>
+    <icon>icon_67240140</icon>
+    <vnName>Truyền thanh chiến tranh</vnName>
+  </item>
+  <item>
+    <gid>67240117</gid>
+    <name>联盟旗帜</name>
+    <icon>icon_67240117</icon>
+    <vnName>Cờ liên minh</vnName>
+  </item>
+  <item>
+    <gid>67698693</gid>
+    <name>侦测仪碎片</name>
+    <icon>icon_67240193</icon>
+    <vnName>Máy dò Mảnh</vnName>
+  </item>
+  <item>
+    <gid>67502204</gid>
+    <name>血清样本</name>
+    <icon>icon_67502204</icon>
+    <vnName>Mẫu huyết thanh</vnName>
+  </item>
+  <item>
+    <gid>67240022</gid>
+    <name>加速(5分钟)</name>
+    <icon>icon_67240022</icon>
+    <vnName>Tăng tốc (5Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240022</gid>
+    <name>加速(1小时)</name>
+    <icon>icon_67240022</icon>
+    <vnName>Tăng tốc (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240022</gid>
+    <name>加速(2小时)</name>
+    <icon>icon_67240022</icon>
+    <vnName>Tăng tốc (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240022</gid>
+    <name>加速(8小时)</name>
+    <icon>icon_67240022</icon>
+    <vnName>Tăng tốc (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240036</gid>
+    <name>建筑加速(1分钟)</name>
+    <icon>icon_67240036</icon>
+    <vnName>Tăng tốc kiến trúc (1Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240036</gid>
+    <name>建筑加速(5分钟)</name>
+    <icon>icon_67240036</icon>
+    <vnName>Tăng tốc kiến trúc (5Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240036</gid>
+    <name>建筑加速(1小时)</name>
+    <icon>icon_67240036</icon>
+    <vnName>Tăng tốc kiến trúc (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240036</gid>
+    <name>建筑加速(2小时)</name>
+    <icon>icon_67240036</icon>
+    <vnName>Tăng tốc kiến trúc (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240036</gid>
+    <name>建筑加速(8小时)</name>
+    <icon>icon_67240036</icon>
+    <vnName>Tăng tốc kiến trúc (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240050</gid>
+    <name>治疗加速(5分钟)</name>
+    <icon>icon_67240050</icon>
+    <vnName>Tăng tốc chữa trị (5Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240050</gid>
+    <name>治疗加速(1小时)</name>
+    <icon>icon_67240050</icon>
+    <vnName>Tăng tốc chữa trị (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240050</gid>
+    <name>治疗加速(2小时)</name>
+    <icon>icon_67240050</icon>
+    <vnName>Tăng tốc chữa trị (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240050</gid>
+    <name>治疗加速(8小时)</name>
+    <icon>icon_67240050</icon>
+    <vnName>Tăng tốc chữa trị (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240064</gid>
+    <name>士兵招募加速(1分钟)</name>
+    <icon>icon_67240064</icon>
+    <vnName>Tăng tốc chiêu mộ binh sĩ (1Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240064</gid>
+    <name>士兵招募加速(5分钟)</name>
+    <icon>icon_67240064</icon>
+    <vnName>Tăng tốc chiêu mộ binh sĩ (5Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240064</gid>
+    <name>士兵招募加速(1小时)</name>
+    <icon>icon_67240064</icon>
+    <vnName>Tăng tốc chiêu mộ binh sĩ (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240064</gid>
+    <name>士兵招募加速(2小时)</name>
+    <icon>icon_67240064</icon>
+    <vnName>Tăng tốc chiêu mộ binh sĩ (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240064</gid>
+    <name>士兵招募加速(8小时)</name>
+    <icon>icon_67240064</icon>
+    <vnName>Tăng tốc chiêu mộ binh sĩ (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240078</gid>
+    <name>科技研发加速(5分钟)</name>
+    <icon>icon_67240078</icon>
+    <vnName>Tăng tốc nghiên cứu công nghệ (5Phút)</vnName>
+  </item>
+  <item>
+    <gid>67240078</gid>
+    <name>科技研发加速(1小时)</name>
+    <icon>icon_67240078</icon>
+    <vnName>Tăng tốc nghiên cứu công nghệ (1Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240078</gid>
+    <name>科技研发加速(2小时)</name>
+    <icon>icon_67240078</icon>
+    <vnName>Tăng tốc nghiên cứu công nghệ (2Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240078</gid>
+    <name>科技研发加速(8小时)</name>
+    <icon>icon_67240078</icon>
+    <vnName>Tăng tốc nghiên cứu công nghệ (8Giờ)</vnName>
+  </item>
+  <item>
+    <gid>67240184</gid>
+    <name>绿色英雄碎片</name>
+    <icon>icon_67240184</icon>
+    <vnName>Mảnh Hero xanh</vnName>
+  </item>
+  <item>
+    <gid>67240185</gid>
+    <name>蓝色英雄碎片</name>
+    <icon>icon_67240184</icon>
+    <vnName>Mảnh Hero lam</vnName>
+  </item>
+  <item>
+    <gid>67698710</gid>
+    <name>博士碎片</name>
+    <icon>icon_218103810</icon>
+    <vnName>Mảnh Tiến sĩ Brown</vnName>
+  </item>
+  <item>
+    <gid>67698711</gid>
+    <name>F·美第奇碎片</name>
+    <icon>icon_218103811</icon>
+    <vnName>Mảnh F. Medici</vnName>
+  </item>
+  <item>
+    <gid>67698712</gid>
+    <name>I·美第奇碎片</name>
+    <icon>icon_218103812</icon>
+    <vnName>Mảnh I. Medici</vnName>
+  </item>
+  <item>
+    <gid>67698719</gid>
+    <name>瑞克警长碎片</name>
+    <icon>icon_218103819</icon>
+    <vnName>Mảnh Cảnh sát trưởng Bray</vnName>
+  </item>
+  <item>
+    <gid>67698720</gid>
+    <name>摩根少将碎片</name>
+    <icon>icon_218103820</icon>
+    <vnName>Mảnh thiếu tướng Morgan</vnName>
+  </item>
+  <item>
+    <gid>67698721</gid>
+    <name>洛瑞琳·V碎片</name>
+    <icon>icon_218103821</icon>
+    <vnName>Mảnh Lorraine.V</vnName>
+  </item>
+  <item>
+    <gid>67698728</gid>
+    <name>ZT·蒂法碎片</name>
+    <icon>icon_218103828</icon>
+    <vnName>Mảnh ZT.Tifa</vnName>
+  </item>
+  <item>
+    <gid>67698729</gid>
+    <name>飓风弩碎片</name>
+    <icon>icon_218103829</icon>
+    <vnName>Mảnh Storm Bow</vnName>
+  </item>
+  <item>
+    <gid>67698730</gid>
+    <name>兵王碎片</name>
+    <icon>icon_218103830</icon>
+    <vnName>Mảnh Binh vương</vnName>
+  </item>
+  <item>
+    <gid>67698713</gid>
+    <name>小洋葱碎片</name>
+    <icon>icon_218103813</icon>
+    <vnName>Mảnh Ginger</vnName>
+  </item>
+  <item>
+    <gid>67698714</gid>
+    <name>骇客凯文碎片</name>
+    <icon>icon_218103814</icon>
+    <vnName>Mảnh Hacker K</vnName>
+  </item>
+  <item>
+    <gid>67698715</gid>
+    <name>杰西碎片</name>
+    <icon>icon_218103815</icon>
+    <vnName>Mảnh Jessy</vnName>
+  </item>
+  <item>
+    <gid>67698722</gid>
+    <name>教官碎片</name>
+    <icon>icon_218103822</icon>
+    <vnName>Mảnh Giáo quan Benny</vnName>
+  </item>
+  <item>
+    <gid>67698723</gid>
+    <name>废土教父碎片</name>
+    <icon>icon_218103823</icon>
+    <vnName>Mảnh Giáo phụ Fallout</vnName>
+  </item>
+  <item>
+    <gid>67698724</gid>
+    <name>洛克贝尔碎片</name>
+    <icon>icon_218103824</icon>
+    <vnName>Mảnh Rockbell</vnName>
+  </item>
+  <item>
+    <gid>67698731</gid>
+    <name>废土公牛碎片</name>
+    <icon>icon_218103831</icon>
+    <vnName>Mảnh Bull</vnName>
+  </item>
+  <item>
+    <gid>67698732</gid>
+    <name>大狗里泽碎片</name>
+    <icon>icon_218103832</icon>
+    <vnName>Mảnh Đại khuyển Rize</vnName>
+  </item>
+  <item>
+    <gid>67698733</gid>
+    <name>血天蛾碎片</name>
+    <icon>icon_218103833</icon>
+    <vnName>Mảnh Butterfly</vnName>
+  </item>
+  <item>
+    <gid>67698716</gid>
+    <name>格瑞恩碎片</name>
+    <icon>icon_218103816</icon>
+    <vnName>Mảnh Grain</vnName>
+  </item>
+  <item>
+    <gid>67698717</gid>
+    <name>爱德华碎片</name>
+    <icon>icon_218103817</icon>
+    <vnName>Mảnh Edward</vnName>
+  </item>
+  <item>
+    <gid>67698718</gid>
+    <name>赤红克里斯碎片</name>
+    <icon>icon_218103818</icon>
+    <vnName>Mảnh Red Grace</vnName>
+  </item>
+  <item>
+    <gid>67698725</gid>
+    <name>女警维多利亚碎片</name>
+    <icon>icon_218103825</icon>
+    <vnName>Mảnh Nữ cảnh Victoria</vnName>
+  </item>
+  <item>
+    <gid>67698726</gid>
+    <name>Miss苏珊碎片</name>
+    <icon>icon_218103826</icon>
+    <vnName>Mảnh Miss Suzyevin</vnName>
+  </item>
+  <item>
+    <gid>67698727</gid>
+    <name>斯蒂文碎片</name>
+    <icon>icon_218103827</icon>
+    <vnName>Mảnh Steven</vnName>
+  </item>
+  <item>
+    <gid>67698734</gid>
+    <name>机智的洛克尔碎片</name>
+    <icon>icon_218103834</icon>
+    <vnName>Mảnh Rooker</vnName>
+  </item>
+  <item>
+    <gid>67698735</gid>
+    <name>忍者Oko碎片</name>
+    <icon>icon_218103835</icon>
+    <vnName>Mảnh Ninja Oko</vnName>
+  </item>
+  <item>
+    <gid>67698736</gid>
+    <name>响尾蛇碎片</name>
+    <icon>icon_218103836</icon>
+    <vnName>Mảnh Rattlesnake</vnName>
+  </item>
+  <item>
+    <gid>67698774</gid>
+    <name>依恩碎片</name>
+    <icon>icon_218103837</icon>
+    <vnName>Mảnh Aeon</vnName>
+  </item>
+  <item>
+    <gid>67698775</gid>
+    <name>熊猫杰克碎片</name>
+    <icon>icon_218103838</icon>
+    <vnName>Mảnh Panda Jack</vnName>
+  </item>
+  <item>
+    <gid>67698776</gid>
+    <name>亚瑟碎片</name>
+    <icon>icon_218103839</icon>
+    <vnName>Mảnh Arthur</vnName>
+  </item>
+  <item>
+    <gid>67698779</gid>
+    <name>宙斯碎片</name>
+    <icon>icon_218103840</icon>
+    <vnName>Mảnh Zeus</vnName>
+  </item>
+  <item>
+    <gid>67698780</gid>
+    <name>亚历山卓碎片</name>
+    <icon>icon_218103841</icon>
+    <vnName>Mảnh Alexan</vnName>
+  </item>
+  <item>
+    <gid>67174413</gid>
+    <name>黄金</name>
+    <icon>icon_67174411</icon>
+    <vnName>Vàn</vnName>
+  </item>
+  <item>
+    <gid>67240192</gid>
+    <name>Z币</name>
+    <icon></icon>
+    <vnName>Xu Z</vnName>
+  </item>
+  <item>
+    <gid>134217731</gid>
+    <name>月卡奖励</name>
+    <icon></icon>
+    <vnName>Phần thưởng Thẻ tháng</vnName>
+  </item>
+  <item>
+    <gid>134217774</gid>
+    <name>月卡奖励</name>
+    <icon></icon>
+    <vnName>Phần thưởng Thẻ tháng</vnName>
+  </item>
+  <item>
+    <gid>134219108</gid>
+    <name>开服基金</name>
+    <icon></icon>
+    <vnName>Quỹ Trưởng Thành</vnName>
+  </item>
+  <item>
+    <gid>134219109</gid>
+    <name>开服基金</name>
+    <icon></icon>
+    <vnName>Quỹ Trưởng Thành</vnName>
+  </item>
+  <item>
+    <gid>134220461</gid>
+    <name>粮食供应</name>
+    <icon></icon>
+    <vnName>Cung cấp lương thực</vnName>
+  </item>
+  <item>
+    <gid>134220462</gid>
+    <name>粮食供应</name>
+    <icon></icon>
+    <vnName>Cung cấp lương thực</vnName>
+  </item>
+  <item>
+    <gid>134220469</gid>
+    <name>石油供应</name>
+    <icon></icon>
+    <vnName>Cung cấp dầu mỏ</vnName>
+  </item>
+  <item>
+    <gid>134220470</gid>
+    <name>石油供应</name>
+    <icon></icon>
+    <vnName>Cung cấp dầu mỏ</vnName>
+  </item>
+  <item>
+    <gid>134220477</gid>
+    <name>铁矿供应</name>
+    <icon></icon>
+    <vnName>Cung cấp quặng sắt</vnName>
+  </item>
+  <item>
+    <gid>134220478</gid>
+    <name>铁矿供应</name>
+    <icon></icon>
+    <vnName>Cung cấp quặng sắt</vnName>
+  </item>
+  <item>
+    <gid>134220485</gid>
+    <name>稀土供应</name>
+    <icon></icon>
+    <vnName>Cung cấp đất hiếm</vnName>
+  </item>
+  <item>
+    <gid>134220486</gid>
+    <name>稀土供应</name>
+    <icon></icon>
+    <vnName>Cung cấp đất hiếm</vnName>
+  </item>
+  <item>
+    <gid>134220493</gid>
+    <name>加速供应</name>
+    <icon></icon>
+    <vnName>Cung cấp tăng tốc</vnName>
+  </item>
+  <item>
+    <gid>134220494</gid>
+    <name>加速供应</name>
+    <icon></icon>
+    <vnName>Cung cấp tăng tốc</vnName>
+  </item>
+  <item>
+    <gid>134223301</gid>
+    <name>超值月卡</name>
+    <icon></icon>
+    <vnName>Thẻ tháng siêu cấp</vnName>
+  </item>
+  <item>
+    <gid>134223302</gid>
+    <name>超值月卡</name>
+    <icon></icon>
+    <vnName>Thẻ tháng siêu cấp</vnName>
+  </item>
+  <item>
+    <gid></gid>
+    <name></name>
+    <icon></icon>
+    <vnName></vnName>
+  </item>
+</root>

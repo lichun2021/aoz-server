@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.sso.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.doomsdayserver.sso.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.doomsdayserver.sso.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="loggerService"
+		class="com.camelgames.doomsdayserver.sso.service.LoggerService"
+		autowire="byName"></bean>
+	<bean id="accountService"
+		class="com.camelgames.doomsdayserver.sso.service.AccountService"
+		autowire="byName" init-method="init"></bean>
+	<bean id="bundleService"
+		class="com.camelgames.doomsdayserver.sso.service.BundleService"
+		init-method="init" autowire="byName"></bean>
+	    <bean id="whitelistService"
+		class="com.camelgames.doomsdayserver.sso.service.WhitelistService"
+		autowire="byName" init-method="init"></bean>
+	<bean id="systemConfigService"
+		class="com.camelgames.doomsdayserver.sso.service.SystemConfigService"
+		  autowire="byName"></bean>	
+	<bean id="serverManager"
+		class="com.camelgames.doomsdayserver.sso.service.ServerManager"
+		init-method="init" autowire="byName"></bean>
+ 	<bean id="ipManager"
+        class="com.camelgames.doomsdayserver.sso.service.IpManager" autowire="byName"></bean>
+    <bean id="fBChannelUidService"
+		class="com.camelgames.doomsdayserver.sso.service.FBChannelUidService" autowire="byName"></bean>
+	<bean id="cryptoService" class="com.camelgames.doomsdayserver.sso.service.crypto.CryptoService" autowire="byName"/>
+</beans>
