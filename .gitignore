@@ -1,0 +1,24 @@
+﻿# Maven & Java build outputs
+target/
+*.class
+cp.txt
+
+# Runtime logs & battle dumps
+logs/
+battle_report/
+battle_request/
+*.log
+*.pid
+hs_err_pid*.log
+nohup.out
+
+# VCS & OS junk
+.svn/
+.DS_Store
+Thumbs.db
+*.lastUpdated
+.idea/
+*.iml
+
+# Large GeoIP binary (download separately if needed)
+GeoLite2-City.mmdb
