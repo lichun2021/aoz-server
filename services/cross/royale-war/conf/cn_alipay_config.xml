@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <channel>camel_google_zhaoz</channel>
+    <app_id>2019080966154674</app_id>
+    <private_rsa>com.camelgames.aoz</private_rsa>
+    <public_rsa>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjQ+3S6yGQ6hwidf3tzq8N3U3KAhjA53lCCJfBSyZXrxcOm7eEctVLND1KU+H5g0jRzu6tt7+BB/GhXIymoRVhn7QruixHuA+TmOuSxBBRZU1gIHz77w0k1tWpaeBvEePpE8gbNhjt3RbGYzFioOPGvCbU0+K1Zbi2IpuVphV4yLIhDE9BjAkoDn4EZYUNdYOl35+sdFgfG/zEoIVkJKBlL/GsaChHeIF/8fG9VQjYbdqrxdW/Tq9I7cGKl6FTM+NjISfGGrpdDIQ0nkXY7E7F6mTZAHYhNpu/u9NdstZ37y8km1hdB8BX1KAcywGM6sORP1aneyjl8ydTl/NVVmUaQIDAQAB</public_rsa>
+  </item>
+  <item>
+    <channel>camel_google_cn</channel>
+    <app_id>2019080966154674</app_id>
+    <private_rsa>com.camelgames.aoz</private_rsa>
+    <public_rsa>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjQ+3S6yGQ6hwidf3tzq8N3U3KAhjA53lCCJfBSyZXrxcOm7eEctVLND1KU+H5g0jRzu6tt7+BB/GhXIymoRVhn7QruixHuA+TmOuSxBBRZU1gIHz77w0k1tWpaeBvEePpE8gbNhjt3RbGYzFioOPGvCbU0+K1Zbi2IpuVphV4yLIhDE9BjAkoDn4EZYUNdYOl35+sdFgfG/zEoIVkJKBlL/GsaChHeIF/8fG9VQjYbdqrxdW/Tq9I7cGKl6FTM+NjISfGGrpdDIQ0nkXY7E7F6mTZAHYhNpu/u9NdstZ37y8km1hdB8BX1KAcywGM6sORP1aneyjl8ydTl/NVVmUaQIDAQAB</public_rsa>
+  </item>
+ 
+</root>

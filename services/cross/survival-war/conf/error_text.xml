@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>3000</id>
+    <zh_CN>非常抱歉，该功能暂时无法使用</zh_CN>
+    <en_US>Sorry, this feature is temporarily unavailable.</en_US>
+    <zh_TW>非常抱歉，該功能暫時無法使用</zh_TW>
+    <zh_HK>非常抱歉，該功能暫時無法使用</zh_HK>
+    <jp_JP>申し訳ありませんが、今この機能が使用できません。</jp_JP>
+    <ko_KR>죄송합니다. 해당 기능 지금 사용할 수 없습니다.</ko_KR>
+    <nl>Excuses, deze functie is tijdelijk onbeschikbaar.</nl>
+    <de>Diese Funktion ist momentan leider nicht verfügbar.</de>
+    <it>Spiacenti, questa funzionalità non è temporaneamente disponibile.</it>
+    <pt>Desculpe, este recurso está temporariamente indisponível. </pt>
+    <vn>Xin cáo lỗi, tính năng này hiện giờ tạm thời không được sử dụng.</vn>
+    <indo>Maaf, fitur ini tidak tersedia untuk sementara waktu</indo>
+    <fr>Désolé, cette fonction est temporairement indisponible.</fr>
+    <es>Lo sentimos, esta función está temporalmente no disponible.</es>
+    <ar>عذرا، هذه الميزة غير متاحة مؤقتا.</ar>
+    <ru>Извините, эта функция временно недоступна.</ru>
+    <se>Ursäkta, denna funktion är temporärt otillgänglig</se>
+    <heb>מצטערים, אפשרות זו זמנית לא זמינה.</heb>
+    <tr>Maalesef bu özellik geçici olarak kullanılamıyor.</tr>
+    <th>เสียใจด้วย, คุณสมบัตินี้ปิดใช้เป็นการชั่วคราว</th>
+  </item>
+  <item>
+    <id>3001</id>
+    <zh_CN>发生异常情况，请重新登陆</zh_CN>
+    <en_US>Something went wrong, please relogin</en_US>
+    <zh_TW>發生異常情況，請重新登陸</zh_TW>
+    <zh_HK>發生異常情況，請重新登陸</zh_HK>
+    <jp_JP>異常状況が発生しました。もう一度ログインしてください。</jp_JP>
+    <ko_KR>이상 상황이 발생했습니다. 다시 로그인하십시오.</ko_KR>
+    <nl>Iets ging fout, log alstublieft opnieuw in</nl>
+    <de>Fehlgeschlagen, bitte einloggen Sie sich erneut.</de>
+    <it>Qualcosa è andato storto, per favore riloggati</it>
+    <pt>Algo deu errado, por favor relogine</pt>
+    <vn>Đã có lỗi khi thực hiện thao tác này, Vui lòng đăng nhập lại</vn>
+    <indo>Terdapat kesalahan, silahkan login sekali lagi</indo>
+    <fr>Ça ne marche pas bien, reconnectez-vous s'il vous plaît</fr>
+    <es>Algo salió mal, por favor realizar</es>
+    <ar>حدث خطأ ما، يرجى ريلوجين </ar>
+    <ru>Что-то пошло не так, пожалуйста, перелогиньтесь</ru>
+    <se>Något gick fel, var god logga in igen</se>
+    <heb>התרחשה שגיאה, אנא התחבר מחדש</heb>
+    <tr>Bir şeyler ters gitti, lütfen tekrar deneyin</tr>
+    <th>มีบางอย่างผิดพลาด โปรดลองเข้าระบบอีกครั้ง</th>
+  </item>
+</root>

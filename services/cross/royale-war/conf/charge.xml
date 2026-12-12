@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gId>54000001</gId>
+    <channel>google</channel>
+    <productId>com.camelgames.sk.gg.pack1</productId>
+    <mojo>60</mojo>
+    <firstTimeMojo>60</firstTimeMojo>
+    <price>0.99</price>
+  </item>
+  <item>
+    <gId>54000002</gId>
+    <channel>google</channel>
+    <productId>com.camelgames.sk.gg.pack2</productId>
+    <mojo>300</mojo>
+    <firstTimeMojo>0</firstTimeMojo>
+    <price>4.99</price>
+  </item>
+</root>

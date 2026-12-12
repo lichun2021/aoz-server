@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <minLevel>1</minLevel>
+    <maxLevel>10</maxLevel>
+    <groupNum>1,2;2,1;</groupNum>
+  </item>
+  <item>
+    <id>2</id>
+    <minLevel>11</minLevel>
+    <maxLevel>15</maxLevel>
+    <groupNum>1,2;2,1;</groupNum>
+  </item>
+  <item>
+    <id>3</id>
+    <minLevel>16</minLevel>
+    <maxLevel>20</maxLevel>
+    <groupNum>1,2;3,1;</groupNum>
+  </item>
+  <item>
+    <id>4</id>
+    <minLevel>21</minLevel>
+    <maxLevel>25</maxLevel>
+    <groupNum>1,2;4,1;</groupNum>
+  </item>
+  <item>
+    <id>5</id>
+    <minLevel>25</minLevel>
+    <maxLevel>30</maxLevel>
+    <groupNum>1,2;5,1;</groupNum>
+  </item>
+  <item>
+    <id>6</id>
+    <minLevel>31</minLevel>
+    <maxLevel>10000</maxLevel>
+    <groupNum>1,2;6,1;</groupNum>
+  </item>
+</root>

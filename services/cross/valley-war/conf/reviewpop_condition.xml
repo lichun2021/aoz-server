@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>201326682</id>
+    <switch>1</switch>
+    <action>打怪首杀</action>
+    <param>7</param>
+    <dailyCount>1</dailyCount>
+    <totalCount>1</totalCount>
+  </item>
+  <item>
+    <id>201326683</id>
+    <switch>1</switch>
+    <action>城堡达到等级</action>
+    <param>10</param>
+    <dailyCount>1</dailyCount>
+    <totalCount>1</totalCount>
+  </item>
+  <item>
+    <id>201326684</id>
+    <switch>1</switch>
+    <action>攻城胜利</action>
+    <param>100000</param>
+    <dailyCount>1</dailyCount>
+    <totalCount>2</totalCount>
+  </item>
+  <item>
+    <id>201326685</id>
+    <switch>1</switch>
+    <action>防守胜利</action>
+    <param>20000</param>
+    <dailyCount>1</dailyCount>
+    <totalCount>2</totalCount>
+  </item>
+</root>

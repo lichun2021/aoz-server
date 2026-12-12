@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <zoneId>1</zoneId>
+    <centerPos>125,125</centerPos>
+    <minRange>1</minRange>
+    <maxRange>40</maxRange>
+    <desc>中心区</desc>
+    <newCityRate>0</newCityRate>
+    <randomMoveRate>15</randomMoveRate>
+    <destroyMoveRate>5</destroyMoveRate>
+  </item>
+  <item>
+    <zoneId>2</zoneId>
+    <centerPos>125,125</centerPos>
+    <minRange>41</minRange>
+    <maxRange>85</maxRange>
+    <desc>郊区</desc>
+    <newCityRate>50</newCityRate>
+    <randomMoveRate>45</randomMoveRate>
+    <destroyMoveRate>35</destroyMoveRate>
+  </item>
+  <item>
+    <zoneId>3</zoneId>
+    <centerPos>125,125</centerPos>
+    <minRange>86</minRange>
+    <maxRange>125</maxRange>
+    <desc>远郊区</desc>
+    <newCityRate>50</newCityRate>
+    <randomMoveRate>40</randomMoveRate>
+    <destroyMoveRate>60</destroyMoveRate>
+  </item>
+</root>

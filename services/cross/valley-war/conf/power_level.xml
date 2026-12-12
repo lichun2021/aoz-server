@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <powerScore>0</powerScore>
+    <powerLevel>1</powerLevel>
+  </item>
+  <item>
+    <powerScore>100</powerScore>
+    <powerLevel>2</powerLevel>
+  </item>
+  <item>
+    <powerScore>300</powerScore>
+    <powerLevel>3</powerLevel>
+  </item>
+  <item>
+    <powerScore>450</powerScore>
+    <powerLevel>4</powerLevel>
+  </item>
+  <item>
+    <powerScore>650</powerScore>
+    <powerLevel>5</powerLevel>
+  </item>
+  <item>
+    <powerScore>900</powerScore>
+    <powerLevel>6</powerLevel>
+  </item>
+</root>

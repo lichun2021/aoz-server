@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <times>1</times>
+    <rewards>67240022,1,5</rewards>
+  </item>
+  <item>
+    <times>2</times>
+    <rewards>67240050,1,6</rewards>
+  </item>
+  <item>
+    <times>3</times>
+    <rewards>67240126,4,5</rewards>
+  </item>
+  <item>
+    <times>4</times>
+    <rewards>67239980,5,1</rewards>
+  </item>
+  <item>
+    <times>5</times>
+    <rewards>67239999,1,1</rewards>
+  </item>
+  <item>
+    <times>6</times>
+    <rewards>67436553,1,5</rewards>
+  </item>
+  <item>
+    <times>7</times>
+    <rewards>67240001,2,1</rewards>
+  </item>
+</root>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <channel>camel_google</channel>
+    <json_file>conf/War and Order-efc397e8169b.json</json_file>
+    <package_name>com.camelgames.superking</package_name>
+    <security3v_Key>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj5EBOCZbxucPjfCB6vqkIoTfhs0Zod38QVN2uKn0iHZXjZUar/6E/LYmGKsf0RyzMajczGvHN4GFRpaBbdB5GP3eKyuliwdmqI1RbaX5QoLR3Vn8cPP2GazjTLg7G+JW85v4kSrzKZDXq62chsmj6YmTu1tpb2Cu4B5LTyNRPfg51O93ZhwJDVvLfvNADNbS5ykPpxEkQF21sVUhAYYje7Cwdhfzn5X6Y5ZxWDb8ZpWg4mT5nnvF6/FtzdmFoIttPpePSLmXMphLBzTOvD/xtpXmYwZI2uyI5QzvKtKq3gei3lny0hmHaZkCYk6Wt30DCeEUtbCHWkF9CNWJZvfzbQIDAQAB</security3v_Key>
+	 <gcm_api_key>REDACTED_GOOGLE_API_KEY</gcm_api_key>
+  </item>
+  <item>
+    <channel>camel_google_arab</channel>
+    <json_file>conf/wof-google.json</json_file>
+    <package_name>com.camelgames.superkingvn</package_name>
+    <security3v_Key>MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAhZBhRv8TjNPj3OXq3P8cqWsX81n0As4YZts8weksZQtS/vpMxlDZzVsiehcJfY25z2o9BGno70SKHVFnpIcRaFfm9TV+pBbNmeS98vp3gWFpQ+0X6NTuTPcijHPsaPChVJ7Ub1NwDeDfQ5ETru5lkY+1FD1rlZ7cL4VzsE1KVt0LnCCpnZK6z+O06ZENqS4X8FMtzAbd8GXrmtGlI2iU9OXKZ705dClwEdaqHOwYgm6zOZqfboCJqQNUQYi1mS6ykBQpU8Q2xbe15qAABjww3aFdY8kMLtLOQeTrASelTGb/PSeOZDrIGGx3FnuyhuvBnrEwsXFYRI8GWQsfpvXDCwIDAQAB</security3v_Key>
+	 <gcm_api_key>REDACTED_GOOGLE_API_KEY</gcm_api_key>
+  </item>
+ 
+</root>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <position>100,100</position>
+    <effect>50397254,120;50397279,120</effect>
+  </item>
+  <item>
+    <id>2</id>
+    <position>100,120</position>
+    <effect>50397254,120;50397279,130</effect>
+  </item>
+  <item>
+    <id>3</id>
+    <position>100,140</position>
+    <effect>50397254,120;50397279,140</effect>
+  </item>
+  <item>
+    <id>4</id>
+    <position>100,160</position>
+    <effect>50397254,120;50397279,150</effect>
+  </item>
+</root>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <alliance_point>1500</alliance_point>
+  </item>
+  <item>
+    <id>2</id>
+    <alliance_point>1350</alliance_point>
+  </item>
+  <item>
+    <id>3</id>
+    <alliance_point>1200</alliance_point>
+  </item>
+</root>

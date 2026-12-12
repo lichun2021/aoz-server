@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="royalwarserver" init-method="init"
+		class="com.camelgames.royalwarserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.royalwarserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.royalwarserver.rpc.filter.SyncFilter"
+					autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="storageManager" class="com.camelgames.royalwarserver.GameStorageManager" autowire="byName" init-method="init"></bean>
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.royalwarserver.schedule.RoyalScheduleEventManager" autowire="byName"></bean>
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init" autowire="byName"></bean>
+	<bean id="worldRoyalMessageManager" class="com.camelgames.royalwarserver.world.WorldRoyalMessageManager" autowire="byName"></bean>
+	<bean id="worldEntityManager" class="com.camelgames.royalwarserver.world.WorldRoyalEntityManager" autowire="byName"></bean>
+	<bean id="worldServerManager" class="com.camelgames.royalwarserver.world.WorldServerManager" autowire="byName"></bean>
+	
+	
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+
+	<bean id="royalService" class="com.camelgames.royalwarserver.service.RoyalService" autowire="byName"></bean>
+	<bean id="royalFlagService" class="com.camelgames.royalwarserver.service.RoyalWarFlagService" autowire="byName"></bean>
+	<bean id="royalNpcService" class="com.camelgames.royalwarserver.service.RoyalNpcService" autowire="byName"></bean>
+	<bean id="royalTroopService" class="com.camelgames.royalwarserver.service.RoyalTroopService" autowire="byName"></bean>
+	<bean id="royalCityNodeService" class="com.camelgames.royalwarserver.service.RoyalCityNodeService" autowire="byName"></bean>
+	<bean id="royalArmyService" class="com.camelgames.royalwarserver.service.RoyalArmyService" autowire="byName"></bean>
+	<bean id="royalTitanService" class="com.camelgames.royalwarserver.service.RoyalTitanService" autowire="byName"></bean>
+	<bean id="royalFighterService" class="com.camelgames.royalwarserver.service.RoyalFighterService" autowire="byName"></bean>
+	<bean id="royalBuffService" class="com.camelgames.royalwarserver.service.RoyalBuffService" autowire="byName"></bean>
+	<bean id="loggerService" class="com.camelgames.royalwarserver.service.LoggerService" autowire="byName"></bean>
+	<bean id="royalBattleService" class="com.camelgames.royalwarserver.service.battle.RoyalBattleService" autowire="byName"></bean>
+	<bean id="royalBattleResultService" class="com.camelgames.royalwarserver.service.battle.RoyalBattleResultService" autowire="byName"></bean>
+	<bean id="royalMailService" class="com.camelgames.royalwarserver.service.RoyalMailService" autowire="byName"></bean>
+	<bean id="royalSkillService" class="com.camelgames.royalwarserver.service.RoyalSkillService" autowire="byName"></bean>
+	
+	<bean id="royalSystemConfigService" class="com.camelgames.royalwarserver.service.RoyalSystemConfigService" autowire="byName"/>
+	
+	<bean id="gvgLogger" class="com.camelgames.royalwarserver.log.RoyalGvgLogger" autowire="byName">
+		<property name="tableName" value="gvg_log" />
+	</bean>
+</beans>

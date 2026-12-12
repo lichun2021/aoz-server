@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.superkingserver.configs.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="tokenMemcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="2" />
+		<constructor-arg value="${token_memcached_server}" />
+	</bean>
+
+	<bean id="tokenManager" class="com.camelgames.superkingserver.rpc.RPCTokenManager">
+		<property name="cache" ref="tokenMemcachedClientFactory"></property>
+		<property name="timeout" value="7200"></property>
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.superkingserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="tokenManager" ref="tokenManager"></property>
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.superkingserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.superkingserver.rpc.filter.TokenFilter"
+					autowire="byName"></bean>
+				<bean class="com.camelgames.superkingserver.rpc.filter.SyncFilter"
+					autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="storageManager" class="com.camelgames.superkingserver.GameStorageManager"
+		autowire="byName" init-method="init">
+	</bean>
+
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider"
+		autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+
+	<bean id="scheduleEventManager"
+		class="com.camelgames.superkingserver.schedule.ScheduleEventManager"
+		autowire="byName">
+	</bean>
+	<bean id="configManager" class="com.camelgames.superkingserver.configs.ConfigManager"
+		init-method="init" autowire="byName"></bean>
+	<bean id="worldEntityManager" class="com.camelgames.superkingserver.world.WorldEntityManager"
+		autowire="byName"></bean>
+	<bean id="worldMapManager" class="com.camelgames.superkingserver.world.WorldMapManager"
+		autowire="byName"></bean>
+	<bean id="worldMessageManager"
+		class="com.camelgames.superkingserver.world.WorldMessageManager"
+		autowire="byName"></bean>
+	<bean id="troopService" class="com.camelgames.superkingserver.service.TroopService"
+		autowire="byName"></bean>
+	<bean id="loggerService" class="com.camelgames.superkingserver.service.LoggerService"
+		autowire="byName"></bean>
+	<bean id="battleService"
+		class="com.camelgames.superkingserver.service.battle.BattleService"
+		autowire="byName"></bean>
+	<bean id="viewService" class="com.camelgames.superkingserver.service.ViewService"
+		autowire="byName"></bean>
+	<bean id="rewardService" class="com.camelgames.superkingserver.service.RewardService"
+		autowire="byName"></bean>
+	<bean id="cityService" class="com.camelgames.superkingserver.service.CityService"
+		autowire="byName"></bean>
+	<bean id="accountService" class="com.camelgames.superkingserver.service.AccountService"
+		depends-on="storageManager" init-method="init" autowire="byName"></bean>
+	<bean id="armyService" class="com.camelgames.superkingserver.service.ArmyService"
+		autowire="byName"></bean>
+	<bean id="farmService" class="com.camelgames.superkingserver.service.FarmService"
+		autowire="byName"></bean>
+	<bean id="wallService" class="com.camelgames.superkingserver.service.WallService"
+		autowire="byName"></bean>
+	<bean id="academyTechService"
+		class="com.camelgames.superkingserver.service.AcademyTechService"
+		autowire="byName"></bean>
+	<bean id="allianceService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceService"
+		autowire="byName"></bean>
+	<bean id="allianceBuildingService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceBuildingService"
+		autowire="byName"></bean>
+	<bean id="territoryManager" class="com.camelgames.superkingserver.world.TerritoryManager"
+		autowire="byName"></bean>
+	<bean id="worldMapRegionManager"
+		class="com.camelgames.superkingserver.world.WorldMapRegionManager"
+		autowire="byName"></bean>
+	<bean id="userStatisticService"
+		class="com.camelgames.superkingserver.service.UserStatisticService"
+		autowire="byName"></bean>
+
+	<bean id="mapNodeManager" class="com.camelgames.superkingserver.world.MapNodeManager"
+		autowire="byName"></bean>
+	<bean id="worldAllianceManager"
+		class="com.camelgames.superkingserver.world.WorldAllianceManager"
+		autowire="byName"></bean>
+	<bean id="worldUserManager" class="com.camelgames.superkingserver.world.WorldUserManager"
+		autowire="byName"></bean>
+	<bean id="marchingTroopManager"
+		class="com.camelgames.superkingserver.world.MarchingTroopManager"
+		autowire="byName"></bean>
+	<bean id="worldBattleManager" class="com.camelgames.superkingserver.world.WorldBattleManager"
+		autowire="byName"></bean>
+	<bean id="userTaskService" class="com.camelgames.superkingserver.service.UserTaskService"
+		autowire="byName"></bean>
+	<bean id="mailService" class="com.camelgames.superkingserver.service.MailService"
+		autowire="byName"></bean>
+	<bean id="allianceRequestService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceRequestService"
+		autowire="byName"></bean>
+	<bean id="allianceHelpService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceHelpService"
+		autowire="byName"></bean>
+	<bean id="AllianceBattleManager"
+		class="com.camelgames.superkingserver.world.AllianceBattleManager"
+		autowire="byName"></bean>
+	<bean id="userTechService" class="com.camelgames.superkingserver.service.UserTechService"
+		autowire="byName"></bean>
+	<bean id="materialService" class="com.camelgames.superkingserver.service.MaterialService"
+		autowire="byName"></bean>
+	<bean id="equipService" class="com.camelgames.superkingserver.service.EquipService"
+		autowire="byName"></bean>
+	<bean id="itemService"
+		class="com.camelgames.superkingserver.service.items.ItemService"
+		autowire="byName"></bean>
+	<bean id="activityService"
+		class="com.camelgames.superkingserver.service.activity.ActivityService"
+		autowire="byName"></bean>
+	<bean id="chatService" class="com.camelgames.superkingserver.service.ChatService"
+		autowire="byName"></bean>
+	<bean id="banService" class="com.camelgames.superkingserver.service.BanService"
+		autowire="byName"></bean>
+	<bean id="npcService"
+		class="com.camelgames.superkingserver.service.battle.NpcService"
+		autowire="byName"></bean>
+	<bean id="battleResultService"
+		class="com.camelgames.superkingserver.service.battle.BattleResultService"
+		autowire="byName"></bean>
+	<bean id="allianceTechService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceTechService"
+		autowire="byName"></bean>
+	<bean id="cityEffectService" class="com.camelgames.superkingserver.service.CityBuffService"
+		autowire="byName"></bean>
+	<bean id="textService" class="com.camelgames.superkingserver.service.TextService"
+		autowire="byName"></bean>
+	<bean id="tutorialService" class="com.camelgames.superkingserver.service.TutorialService"
+		autowire="byName"></bean>
+	<bean id="allianceRallyService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceRallyService"
+		autowire="byName"></bean>
+	<bean id="userIconService" class="com.camelgames.superkingserver.service.UserIconService"
+		autowire="byName"></bean>
+	<bean id="allianceItemService"
+		class="com.camelgames.superkingserver.service.AllianceItemService"
+		autowire="byName"></bean>
+	<bean id="userLandService" class="com.camelgames.superkingserver.service.UserLandService"
+		autowire="byName"></bean>
+	<bean id="allianceRelationService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceRelationService"
+		autowire="byName"></bean>
+	<bean id="userSwitchService"
+		class="com.camelgames.superkingserver.service.UserSwitchService"
+		autowire="byName"></bean>
+	<bean id="userVipService" class="com.camelgames.superkingserver.service.UserVipService"
+		autowire="byName"></bean>
+	<bean id="SSOService" class="com.camelgames.superkingserver.service.SSOService"
+		autowire="byName"></bean>
+	<bean id="offlineMsgService"
+		class="com.camelgames.superkingserver.service.OfflineMsgService"
+		autowire="byName"></bean>
+	<bean id="gSService" class="com.camelgames.superkingserver.service.GSService"
+		autowire="byName"></bean>
+	<bean id="onlineRewardService"
+		class="com.camelgames.superkingserver.service.OnlineRewardService"
+		autowire="byName"></bean>
+	<bean id="checkCodeService" class="com.camelgames.superkingserver.service.CheckCodeService"
+		autowire="byName"></bean>
+	<bean id="paymentService" class="com.camelgames.superkingserver.service.PaymentService"
+		autowire="byName"></bean>
+	<bean id="allianceTaxLogService"
+		class="com.camelgames.superkingserver.service.AllianceTaxLogService"
+		autowire="byName"></bean>
+	<bean id="activityConfManager"
+		class="com.camelgames.superkingserver.service.activity.ActivityConfManager"
+		autowire="byName" init-method="init">
+		<property name="managerList">
+			<list>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.cycle.CycleGroupRankActManager"></bean>
+				<bean class="com.camelgames.superkingserver.configs.PaymentConfManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.CityMineAddActivityManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.MapMineAddActivityManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.KillMonsterAddActivityManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.CityMineExtraActivityManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.MapMineExtraActivityManager"></bean>
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.KillMonsterExtraActivityManager"></bean>
+
+				<bean
+					class="com.camelgames.superkingserver.service.activity.common.AccumulatePaymentActivityManager"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="modMailChecker"
+		class="com.camelgames.superkingserver.service.mod.ModMailCheckManager"
+		autowire="byName" init-method="init">
+	</bean>
+
+	<bean id="modUserChecker"
+		class="com.camelgames.superkingserver.service.mod.ModUserCheckManager"
+		autowire="byName" init-method="init">
+	</bean>
+
+	<bean id="systemConfigService"
+		class="com.camelgames.superkingserver.service.SystemConfigService"
+		autowire="byName"></bean>
+	<bean id="groupActRankBoardService"
+		class="com.camelgames.superkingserver.service.activity.cycle.rankborad.CycleRankBoardService"
+		autowire="byName"></bean>
+	<bean id="towerManager" class="com.camelgames.superkingserver.world.TowerManager"
+		autowire="byName"></bean>
+
+	<bean id="eventLogger" class="com.camelgames.superkingserver.log.EventLogger"
+		autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+
+	<bean id="requestLogger" class="com.camelgames.superkingserver.log.EventLogger"
+		autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.superkingserver.log.RewardLogger"
+		autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+	<bean id="snapshotLogger" class="com.camelgames.superkingserver.log.SnapshotLogger"
+		autowire="byName">
+		<property name="tableName" value="snapshot" />
+	</bean>
+	<bean id="allianceDonateLogService"
+		class="com.camelgames.superkingserver.service.AllianceDonateLogService"
+		autowire="byName"></bean>
+	<bean id="battleLogger" class="com.camelgames.superkingserver.log.BattleLogger"
+		autowire="byName">
+		<property name="tableName" value="battle_log" />
+	</bean>
+	<bean id="tickerNoticeService"
+		class="com.camelgames.superkingserver.service.TickerNoticeService"
+		autowire="byName"></bean>
+	<bean id="userDataService" class="com.camelgames.superkingserver.service.UserDataService"
+		autowire="byName"></bean>
+	<bean id="iosPushNotificationService"
+		class="com.camelgames.superkingserver.service.IOSPushNotificationService"
+		autowire="byName" init-method="init"></bean>
+
+	<bean id="userProtectService"
+		class="com.camelgames.superkingserver.service.UserProtectService"
+		autowire="byName"></bean>
+	<bean id="userDailyTaskService"
+		class="com.camelgames.superkingserver.service.UserDailyTaskService"
+		autowire="byName"></bean>
+	<bean id="skillService"
+		class="com.camelgames.superkingserver.service.skills.SkillService"
+		autowire="byName"></bean>
+	<bean id="accountExtService"
+		class="com.camelgames.superkingserver.service.AccountExtService"
+		autowire="byName"></bean>
+
+	<bean id="kingdomWarService"
+		class="com.camelgames.superkingserver.service.kingdomwar.KingdomWarService"
+		autowire="byName"></bean>
+	<bean id="worshipService" class="com.camelgames.superkingserver.service.WorshipService"
+		autowire="byName"></bean>
+	<bean id="kingdomService"
+		class="com.camelgames.superkingserver.service.kingdomwar.KingdomService"
+		autowire="byName"></bean>
+	<bean id="userTagService" class="com.camelgames.superkingserver.service.UserTagService"
+		autowire="byName"></bean>
+	<bean id="inviteService" class="com.camelgames.superkingserver.service.InviteService"
+		autowire="byName"></bean>
+	<bean id="userReviewPopService"
+		class="com.camelgames.superkingserver.service.UserReviewPopService"
+		autowire="byName"></bean>
+	<bean id="reportService" class="com.camelgames.superkingserver.service.ReportService"
+		autowire="byName"></bean>
+	<bean id="allianceRelationRequestService"
+		class="com.camelgames.superkingserver.service.alliance.AllianceRelationRequestService"
+		autowire="byName"></bean>
+	<bean id="userSeaShopService"
+		class="com.camelgames.superkingserver.service.UserSeaShopService"
+		autowire="byName"></bean>
+	<bean id="modService" class="com.camelgames.superkingserver.service.mod.ModService"
+		autowire="byName"></bean>
+	<bean id="userDonateLogService"
+		class="com.camelgames.superkingserver.service.UserDonateLogService"
+		autowire="byName"></bean>		
+	<bean id="AlliancePortalManager"
+		class="com.camelgames.superkingserver.world.AlliancePortalManager"
+		autowire="byName"></bean>
+
+
+</beans>

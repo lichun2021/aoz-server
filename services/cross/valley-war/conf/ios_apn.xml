@@ -1,0 +1,14 @@
+<root>
+  <item>
+    <channel>camel_ios</channel>
+    <key_file>conf/output_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_dev</channel>
+    <key_file>conf/output_push.p12</key_file>
+    <password>1234qwer</password>
+    <ios_production>true</ios_production>
+  </item>
+</root>

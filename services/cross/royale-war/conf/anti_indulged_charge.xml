@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <minAge>8</minAge>
+    <maxAge>15</maxAge>
+    <singleLimit>50</singleLimit>
+    <monthLimit>200</monthLimit>
+  </item>
+  <item>
+    <minAge>16</minAge>
+    <maxAge>18</maxAge>
+    <singleLimit>100</singleLimit>
+    <monthLimit>400</monthLimit>
+  </item>
+</root>

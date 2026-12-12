@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <cityLevel>8</cityLevel>
+    <rewards>67174413,0,500;67174403,0,300000;67174409,0,300000;67240183,1,30;</rewards>
+  </item>
+  <item>
+    <cityLevel>9</cityLevel>
+    <rewards>67174413,0,400;67174403,0,250000;67174409,0,250000;67240183,1,25;</rewards>
+  </item>
+  <item>
+    <cityLevel>10</cityLevel>
+    <rewards>67174413,0,350;67174403,0,200000;67174409,0,200000;67240183,1,20;</rewards>
+  </item>
+  <item>
+    <cityLevel>11</cityLevel>
+    <rewards>67174413,0,300;67174403,0,160000;67174409,0,160000;67240183,1,16;</rewards>
+  </item>
+  <item>
+    <cityLevel>12</cityLevel>
+    <rewards>67174413,0,260;67174403,0,120000;67174409,0,120000;67240183,1,12;</rewards>
+  </item>
+  <item>
+    <cityLevel>13</cityLevel>
+    <rewards>67174413,0,220;67174403,0,100000;67174409,0,100000;67240183,1,10;</rewards>
+  </item>
+  <item>
+    <cityLevel>14</cityLevel>
+    <rewards>67174413,0,180;67174403,0,80000;67174409,0,80000;67240183,1,8;</rewards>
+  </item>
+  <item>
+    <cityLevel>15</cityLevel>
+    <rewards>67174413,0,150;67174403,0,60000;67174409,0,60000;67240183,1,7;</rewards>
+  </item>
+  <item>
+    <cityLevel>16</cityLevel>
+    <rewards>67174413,0,120;67174403,0,50000;67174409,0,50000;67240183,1,6;</rewards>
+  </item>
+</root>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <level>7</level>
+    <zh_CN>关注微信公众号 萌新秒变大神</zh_CN>
+    <en_US>Grow With Our Community!</en_US>
+    <zh_TW>讓我們一起變強！</zh_TW>
+    <zh_HK>讓我們一起變強！</zh_HK>
+    <jp_JP>一緒に強くなろうよ！</jp_JP>
+    <ko_KR>공유하면서 강해갑시다!</ko_KR>
+    <nl>Groei met onze gemeenschap!</nl>
+    <de>Wachsen Sie mit unserer Gemeinschaft!</de>
+    <it>Cresci Con la Nostra Comunità!</it>
+    <pt>Crescer com a nossa comunidade!</pt>
+    <vn>Phát triển cùng cộng đồng của chúng tôi!</vn>
+    <indo>Tumbuh Bersama Komunitas Kami!</indo>
+    <fr>Grandir avec notre communauté!</fr>
+    <es>¡Crece con nuestra comunidad!</es>
+    <ar>تنمو مع مجتمعنا!</ar>
+    <ru>Развивайся с Нашим Сообществом!</ru>
+    <se>Väx med våran community! </se>
+    <heb>גדול יחד עם הקהילה שלנו!</heb>
+    <tr>Topluluğumuzla Büyütün!</tr>
+    <th>ร่วมเติบโตไปกับสังคมของเรา!</th>
+    <fi>Kasvata yhteisömme kanssa! </fi>
+  </item>
+  <item>
+    <level>8</level>
+    <zh_CN>攻略分享</zh_CN>
+    <en_US>Chat in Style</en_US>
+    <zh_TW> 言論自由 </zh_TW>
+    <zh_HK> 言論自由 </zh_HK>
+    <jp_JP>魅力なワールドチャット</jp_JP>
+    <ko_KR>스타일 채팅</ko_KR>
+    <nl>Praat in Stijl</nl>
+    <de>Chat mit Stil</de>
+    <it>Chatta con Stile</it>
+    <pt>Bate-papo em grande estilo</pt>
+    <vn>Phong cách Chat</vn>
+    <indo>Ngobrol dalam Gaya</indo>
+    <fr>Chat en style</fr>
+    <es>Chat con estilo</es>
+    <ar>الدردشة في الاسلوب</ar>
+    <ru>Чаться Стильно</ru>
+    <se>Chatta på riktigt</se>
+    <heb>צ'אט עם סטייל</heb>
+    <tr>Tarzınla Sohbet Et</tr>
+    <th>รูปแบบในการสนทนา</th>
+    <fi>Keskustele tyylillä</fi>
+  </item>
+  <item>
+    <level>9</level>
+    <zh_CN>恭喜毕业</zh_CN>
+    <en_US>Protect Yourself</en_US>
+    <zh_TW> 自我保護 </zh_TW>
+    <zh_HK> 自我保護 </zh_HK>
+    <jp_JP>王国を守ろう</jp_JP>
+    <ko_KR>자신을 보호하라</ko_KR>
+    <nl>Bescherm Jezelf</nl>
+    <de>Schütze dich selbst</de>
+    <it>Proteggi te stesso</it>
+    <pt>Proteja-se</pt>
+    <vn>Tự bảo vệ mình</vn>
+    <indo>Lindungi dirimu</indo>
+    <fr>Protégez-vous</fr>
+    <es>Protégete</es>
+    <ar>تحمي نفسك</ar>
+    <ru>Защити Себя</ru>
+    <se>Skydda dig själv.</se>
+    <heb>הגן על עצמך</heb>
+    <tr>Kendini Koru</tr>
+    <th>จงปกป้องตัวท่านเอง</th>
+    <fi>Suojele itseäsi</fi>
+  </item>
+  <item>
+    <level>10</level>
+    <zh_CN>独家秘笈</zh_CN>
+    <en_US>My Lord, You're Ready</en_US>
+    <zh_TW> 領主，你，準備好了嗎？ </zh_TW>
+    <zh_HK> 領主，你，準備好了嗎？ </zh_HK>
+    <jp_JP>領主様、おめでとうございます</jp_JP>
+    <ko_KR>영주님, 이제 준비가 됐습니다. </ko_KR>
+    <nl>Mijn Heer, u bent Klaar</nl>
+    <de>Mein Herr, du bist bereit</de>
+    <it>Mio Signore, Sei pronto</it>
+    <pt>Meu senhor, você está pronto</pt>
+    <vn>Bạn của tôi, bạn đã sẵn sàng</vn>
+    <indo>Penguasa, bersiap</indo>
+    <fr>Maîtriser le champ de bataille</fr>
+    <es>Domina el campo de batalla</es>
+    <ar>سيدي، أنت جاهز</ar>
+    <ru>Мой Господин, Ты Готов</ru>
+    <se>Min Herre, Du är redo.</se>
+    <heb>לורד, אתה מוכן</heb>
+    <tr>Lordum, Hazırsın</tr>
+    <th>นายท่าน, ท่านพร้อมแล้ว</th>
+    <fi>Mestari taistelukentällä</fi>
+  </item>
+  <item>
+    <level>13</level>
+    <zh_CN>最强领主</zh_CN>
+    <en_US>Master the Battlefield</en_US>
+    <zh_TW> 掌控戰場 </zh_TW>
+    <zh_HK> 掌控戰場 </zh_HK>
+    <jp_JP>戦場の実態を把握しよう</jp_JP>
+    <ko_KR>마스터 배틀 필드 </ko_KR>
+    <nl>Meester van het Slagveld</nl>
+    <de>Meistere das Schlachtfeld</de>
+    <it>Padroneggia il Campo di Battaglia</it>
+    <pt>Domine o campo de batalha</pt>
+    <vn>Thần chiến tranh</vn>
+    <indo>Kuasai Medan Perang</indo>
+    <fr>Maîtriser le champ de bataille</fr>
+    <es>Domina el campo de batalla</es>
+    <ar>السيطرة على ساحة المعركة</ar>
+    <ru>Мастер Битвы</ru>
+    <se>Bemästra Slagfältet.</se>
+    <heb>שלוט על שדה הקרב</heb>
+    <tr>Savaş Meydanında ustalaşmak</tr>
+    <th>ปรมาจารย์ในสนามรบ</th>
+    <fi>Mestari taistelukentällä</fi>
+  </item>
+  <item>
+    <level>15</level>
+    <zh_CN>秀战报 赢好礼</zh_CN>
+    <en_US>Find Eternal Glory</en_US>
+    <zh_TW> 為了榮譽 </zh_TW>
+    <zh_HK> 為了榮譽 </zh_HK>
+    <jp_JP>永遠の栄光</jp_JP>
+    <ko_KR>영원한 영광을 찾아라 </ko_KR>
+    <nl>Vind Eeuwige Glorie</nl>
+    <de>Finde ewigen Ruhm</de>
+    <it>Trova la Gloria Eterna</it>
+    <pt>Encontre Glória Eterna</pt>
+    <vn>Tìm kiếm Vinh quang Vĩnh Cửu</vn>
+    <indo>Temukan Kemuliaan Abadi</indo>
+    <fr>Trouver la gloire éternelle</fr>
+    <es>Encuentra la gloria eterna</es>
+    <ar>البحث الخالدة المجد</ar>
+    <ru>Обрети Вечную Славу</ru>
+    <se>Uppnå Oändlig Ära</se>
+    <heb>מצא את התהילה האינסופית</heb>
+    <tr>Sonsuz İhtişamı Bul</tr>
+    <th>ค้นหาพลังในการเติบโต</th>
+    <fi>Löydä ikuinen kunnia</fi>
+  </item>
+</root>

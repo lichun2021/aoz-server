@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <lv>1</lv>
+    <needLv>0</needLv>
+    <needPoints>0</needPoints>
+    <CD>0</CD>
+  </item>
+  <item>
+    <lv>2</lv>
+    <needLv>1</needLv>
+    <needPoints>30000</needPoints>
+    <CD>0</CD>
+  </item>
+</root>

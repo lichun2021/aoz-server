@@ -1,0 +1,14 @@
+<root>
+  <item>
+    <channel>camel_ios</channel>
+    <key_file>conf/aps_production.p12</key_file>
+    <password>Qwer1234</password>
+    <ios_production>true</ios_production>
+  </item>
+  <item>
+    <channel>camel_ios_dev</channel>
+    <key_file>conf/aps_production.p12</key_file>
+    <password>Qwer1234</password>
+    <ios_production>true</ios_production>
+  </item>
+</root>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>17039430</gid>
+    <level>1</level>
+    <threhold>200000000</threhold>
+    <minFormula>10000,0.27,50</minFormula>
+    <maxFormula>100000,0.13,300</maxFormula>
+    <minReward>67174431,1,50;</minReward>
+    <maxReward>67174431,1,1200;</maxReward>
+  </item>
+</root>

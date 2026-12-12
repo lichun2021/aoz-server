@@ -1,0 +1,482 @@
+package com.camelgames.crosslabaserver.world;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.locks.ReentrantLock;
+
+import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+
+public class WorldLabaUser extends WorldLabaEntity {
+
+    private String name;
+    private GameLanguage language;
+    private long allianceId = 0;
+    private long systemIcon;
+    private long customIcon = 0;
+    private int serverId;
+    private int kingdomMemberGid;
+    private int power = 0;
+    private int cityLevel;
+    private int userLevel;
+    private int allianceRank;
+    private int lastSyncTime;
+    private List<Long> watchingBattleIds = new ArrayList<Long>();
+    private long viewportNodeId = -1;
+    private long cityNodeId = -1;
+    private int towerLevel;
+    private int maxHp;
+    private int curHp;
+    private long shield;
+    private long fog;
+    private long joinWarId;
+    private int maxReinforce;
+    private int maxRallyTroop;
+    private int maxRallySolider;
+    private Map<Integer, Integer> buffs = Maps.newHashMap();
+    private int winNum;
+    private List<Integer> academyTechs = Lists.newArrayList();
+    private List<Integer> userTechs = Lists.newArrayList();
+    private List<Integer> equipTechs = Lists.newArrayList();
+    private List<Integer> badgeTechs = Lists.newArrayList();
+    private List<Integer> magics = Lists.newArrayList();
+    private int iconBox;
+    private int cityEffect;
+    private int marchEffect;
+    private String petName = "";
+    private int petGid;
+    private int petAdvanceLevel;
+    private Map<Integer, Integer> petSkill = Maps.newHashMap();
+    private List<Integer> artifacts = Lists.newArrayList();
+    private List<Integer> excellentEquips = Lists.newArrayList();
+    private int kingdomHelperGid;
+
+    @Override
+    protected void copyFrom(WorldLabaEntity entity) {
+        WorldLabaUser obj = (WorldLabaUser) entity;
+        this.id = obj.id;
+        this.warId = obj.warId;
+        this.name = obj.name;
+        this.language = obj.language;
+        this.allianceId = obj.allianceId;
+        this.systemIcon = obj.systemIcon;
+        this.customIcon = obj.customIcon;
+        this.serverId = obj.serverId;
+        this.kingdomMemberGid = obj.kingdomMemberGid;
+        this.power = obj.power;
+        this.cityLevel = obj.cityLevel;
+        this.userLevel = obj.userLevel;
+        this.allianceRank = obj.allianceRank;
+        this.lastSyncTime = obj.lastSyncTime;
+        this.watchingBattleIds = new ArrayList<Long>(obj.watchingBattleIds);
+        this.viewportNodeId = obj.viewportNodeId;
+        this.cityNodeId = obj.cityNodeId;
+        this.towerLevel = obj.towerLevel;
+        this.maxHp = obj.maxHp;
+        this.curHp = obj.curHp;
+        this.shield = obj.shield;
+        this.fog = obj.fog;
+        this.joinWarId = obj.joinWarId;
+        this.maxReinforce = obj.maxReinforce;
+        this.maxRallyTroop = obj.maxRallyTroop;
+        this.maxRallySolider = obj.maxRallySolider;
+        this.buffs = Maps.newHashMap(obj.buffs);
+        this.winNum = obj.winNum;
+        this.academyTechs = Lists.newArrayList(obj.academyTechs);
+        this.userTechs = Lists.newArrayList(obj.userTechs);
+        this.equipTechs = Lists.newArrayList(obj.equipTechs);
+        this.badgeTechs = Lists.newArrayList(obj.badgeTechs);
+        this.magics = Lists.newArrayList(obj.magics);
+        this.iconBox = obj.iconBox;
+        this.cityEffect = obj.cityEffect;
+        this.marchEffect = obj.marchEffect;
+        this.petName = obj.petName;
+        this.petGid = obj.petGid;
+        this.petAdvanceLevel = obj.petAdvanceLevel;
+        this.petSkill = Maps.newHashMap(obj.petSkill);
+        this.artifacts = Lists.newArrayList(obj.artifacts);
+        this.excellentEquips = Lists.newArrayList(obj.excellentEquips);
+        this.kingdomHelperGid = obj.kingdomHelperGid;
+    }
+
+    public WorldLabaUser(long userId) {
+        this.id = userId;
+        this.warId = WorldLabaEntity.NoWar;
+    }
+
+    public long getBattleArmySourceId() {
+        if (hasAlliance())
+            return getAllianceId();
+        else {
+            return -getId();
+        }
+    }
+
+    @Override
+    protected WorldLabaEntity copyTo() {
+        WorldLabaUser obj = new WorldLabaUser(this.id);
+        obj.copyFrom(this);
+        return obj;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public long getViewportNodeId() {
+        return viewportNodeId;
+    }
+
+    public void setViewportNodeId(long viewportNodeId) {
+        this.viewportNodeId = viewportNodeId;
+    }
+
+    public long getCityNodeId() {
+        return cityNodeId;
+    }
+
+    public void setCityNodeId(long positionNodeId) {
+        this.cityNodeId = positionNodeId;
+    }
+
+    public boolean isInCity() {
+        return viewportNodeId == -1;
+    }
+
+    @Override
+    protected ReentrantLock getLock() {
+        return null;
+    }
+
+    public int getLastSyncTime() {
+        return lastSyncTime;
+    }
+
+    public long getAllianceId() {
+        return allianceId;
+    }
+
+    public boolean hasAlliance() {
+        return allianceId != 0;
+    }
+
+    public void setAllianceId(long allianceId) {
+        this.allianceId = allianceId;
+    }
+
+    public long getCustomIcon() {
+        return customIcon;
+    }
+
+    public void setCustomIcon(long customIcon) {
+        this.customIcon = customIcon;
+    }
+
+    public long getSystemIcon() {
+        return systemIcon;
+    }
+
+    public void setSystemIcon(long systemIcon) {
+        this.systemIcon = systemIcon;
+    }
+
+    public void setLastSyncTime(int lastSyncTime) {
+        this.lastSyncTime = lastSyncTime;
+    }
+
+    public List<Long> getWatchBattleIds() {
+        return Collections.unmodifiableList(watchingBattleIds);
+    }
+
+    public void clearWatchBattleIds() {
+        watchingBattleIds.clear();
+    }
+
+    public void removeWatchBattleId(long id) {
+        watchingBattleIds.remove(id);
+    }
+
+    public void addWatchBattleId(long id) {
+        watchingBattleIds.add(id);
+    }
+
+    public GameLanguage getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(GameLanguage language) {
+        this.language = language;
+    }
+
+    public int getCityLevel() {
+        return cityLevel;
+    }
+
+    public void setCityLevel(int cityLevel) {
+        this.cityLevel = cityLevel;
+    }
+
+    public int getServerId() {
+        return serverId;
+    }
+
+    public int getKingdomMemberGid() {
+        return kingdomMemberGid;
+    }
+
+    public int getPower() {
+        return power;
+    }
+
+    public int getUserLevel() {
+        return userLevel;
+    }
+
+    public List<Long> getWatchingBattleIds() {
+        return watchingBattleIds;
+    }
+
+    public void setServerId(int serverId) {
+        this.serverId = serverId;
+    }
+
+    public void setKingdomMemberGid(int kingdomMemberGid) {
+        this.kingdomMemberGid = kingdomMemberGid;
+    }
+
+    public void setPower(int power) {
+        this.power = power;
+    }
+
+    public void setUserLevel(int userLevel) {
+        this.userLevel = userLevel;
+    }
+
+    public void setWatchingBattleIds(List<Long> watchingBattleIds) {
+        this.watchingBattleIds = watchingBattleIds;
+    }
+
+    public int getAllianceRank() {
+        return allianceRank;
+    }
+
+    public void setAllianceRank(int allianceRank) {
+        this.allianceRank = allianceRank;
+    }
+
+    public int getTowerLevel() {
+        return towerLevel;
+    }
+
+    public void setTowerLevel(int towerLevel) {
+        this.towerLevel = towerLevel;
+    }
+
+    public int getMaxHp() {
+        return maxHp;
+    }
+
+    public int getCurHp() {
+        return curHp;
+    }
+
+    public long getShield() {
+        return shield;
+    }
+
+    public long getFog() {
+        return fog;
+    }
+
+    public void setMaxHp(int maxHp) {
+        this.maxHp = maxHp;
+    }
+
+    public void setCurHp(int curHp) {
+        this.curHp = curHp;
+    }
+
+    public void setShield(long shield) {
+        this.shield = shield;
+    }
+
+    public void setFog(long fog) {
+        this.fog = fog;
+    }
+
+    public long getJoinWarId() {
+        return joinWarId;
+    }
+
+    public void setJoinWarId(long joinWarId) {
+        this.joinWarId = joinWarId;
+    }
+
+    public int getMaxReinforce() {
+        return maxReinforce;
+    }
+
+    public void setMaxReinforce(int maxReinforce) {
+        this.maxReinforce = maxReinforce;
+    }
+
+    public int getMaxRallyTroop() {
+        return maxRallyTroop;
+    }
+
+    public void setMaxRallyTroop(int maxRallyTroop) {
+        this.maxRallyTroop = maxRallyTroop;
+    }
+
+    public int getMaxRallySolider() {
+        return maxRallySolider;
+    }
+
+    public void setMaxRallySolider(int maxRallySolider) {
+        this.maxRallySolider = maxRallySolider;
+    }
+
+    public Map<Integer, Integer> getBuffs() {
+        return buffs;
+    }
+
+    public void setBuffs(Map<Integer, Integer> buffs) {
+        this.buffs = buffs;
+    }
+
+    public int getWinNum() {
+        return winNum;
+    }
+
+    public void setWinNum(int winNum) {
+        this.winNum = winNum;
+    }
+
+    public List<Integer> getAcademyTechs() {
+        return academyTechs;
+    }
+
+    public List<Integer> getUserTechs() {
+        return userTechs;
+    }
+
+    public List<Integer> getEquipTechs() {
+        return equipTechs;
+    }
+
+    public List<Integer> getBadgeTechs() {
+        return badgeTechs;
+    }
+
+    public void setAcademyTechs(List<Integer> academyTechs) {
+        this.academyTechs = academyTechs;
+    }
+
+    public void setUserTechs(List<Integer> userTechs) {
+        this.userTechs = userTechs;
+    }
+
+    public void setEquipTechs(List<Integer> equipTechs) {
+        this.equipTechs = equipTechs;
+    }
+
+    public void setBadgeTechs(List<Integer> badgeTechs) {
+        this.badgeTechs = badgeTechs;
+    }
+
+    public List<Integer> getMagics() {
+        return magics;
+    }
+
+    public void setMagics(List<Integer> magics) {
+        this.magics = magics;
+    }
+
+    public int getIconBox() {
+        return iconBox;
+    }
+
+    public void setIconBox(int iconBox) {
+        this.iconBox = iconBox;
+    }
+
+    public int getCityEffect() {
+        return cityEffect;
+    }
+
+    public int getMarchEffect() {
+        return marchEffect;
+    }
+
+    public void setCityEffect(int cityEffect) {
+        this.cityEffect = cityEffect;
+    }
+
+    public void setMarchEffect(int marchEffect) {
+        this.marchEffect = marchEffect;
+    }
+
+    public String getPetName() {
+        return petName;
+    }
+
+    public int getPetGid() {
+        return petGid;
+    }
+
+    public int getPetAdvanceLevel() {
+        return petAdvanceLevel;
+    }
+
+    public Map<Integer, Integer> getPetSkill() {
+        return petSkill;
+    }
+
+    public void setPetName(String petName) {
+        this.petName = petName;
+    }
+
+    public void setPetGid(int petGid) {
+        this.petGid = petGid;
+    }
+
+    public void setPetAdvanceLevel(int petAdvanceLevel) {
+        this.petAdvanceLevel = petAdvanceLevel;
+    }
+
+    public void setPetSkill(Map<Integer, Integer> petSkill) {
+        this.petSkill = petSkill;
+    }
+
+    public List<Integer> getArtifacts() {
+        return artifacts;
+    }
+
+    public void setArtifacts(List<Integer> artifacts) {
+        this.artifacts = artifacts;
+    }
+
+    public List<Integer> getExcellentEquips() {
+        return excellentEquips;
+    }
+
+    public void setExcellentEquips(List<Integer> excellentEquips) {
+        this.excellentEquips = excellentEquips;
+    }
+
+    public int getKingdomHelperGid() {
+        return kingdomHelperGid;
+    }
+
+    public void setKingdomHelperGid(int kingdomHelperGid) {
+        this.kingdomHelperGid = kingdomHelperGid;
+    }
+
+}

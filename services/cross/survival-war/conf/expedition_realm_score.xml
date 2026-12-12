@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <rank>1</rank>
+    <preScore>10</preScore>
+    <semiScore>100</semiScore>
+    <finalScore>500</finalScore>
+  </item>
+  <item>
+    <rank>2</rank>
+    <preScore>7</preScore>
+    <semiScore>70</semiScore>
+    <finalScore>350</finalScore>
+  </item>
+  <item>
+    <rank>3</rank>
+    <preScore>5</preScore>
+    <semiScore>50</semiScore>
+    <finalScore>250</finalScore>
+  </item>
+  <item>
+    <rank>4</rank>
+    <preScore>5</preScore>
+    <semiScore>50</semiScore>
+    <finalScore>250</finalScore>
+  </item>
+  <item>
+    <rank>5</rank>
+    <preScore>5</preScore>
+    <semiScore>50</semiScore>
+    <finalScore>250</finalScore>
+  </item>
+</root>

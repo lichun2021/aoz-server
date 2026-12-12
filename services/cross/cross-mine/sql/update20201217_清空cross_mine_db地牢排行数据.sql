@@ -1,0 +1,1 @@
+delete from dungeon_explorer_global_score;

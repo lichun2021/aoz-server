@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>地图ID</name>
+    <field>gid</field>
+    <value>1005002</value>
+  </item>
+  <item>
+    <name>高度</name>
+    <field>height</field>
+    <value>250</value>
+  </item>
+  <item>
+    <name>宽度</name>
+    <field>width</field>
+    <value>250</value>
+  </item>
+</root>

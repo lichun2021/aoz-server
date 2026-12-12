@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>illegal_flag_title</id>
+    <zh_CN>联盟旗帜图片审核失败</zh_CN>
+    <en_US>Alliance Flag picture approval failed</en_US>
+    <zh_TW>聯盟旗幟圖片審核失敗</zh_TW>
+    <zh_HK>聯盟旗幟圖片審核失敗</zh_HK>
+    <jp_JP>連盟の旗の写真の承認失敗</jp_JP>
+    <ko_KR>연맹 깃발 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je alliantievlag foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes der Allianzflagge ist fehlgeschlagen</de>
+    <it>Approvazione dell'immagine della bandiera dell'Alleanza non riuscita</it>
+    <pt>Bandeira da Aliança A aprovação da imagem falhou </pt>
+    <vn>Xét duyệt hình ảnh cờ liên minh thất bại</vn>
+    <indo>Persetujuan gambar Bendera Aliansi gagal</indo>
+    <fr>Échec d'approbation de l'image du drapeau de l'Alliance</fr>
+    <es>Imágen para Bandera de Alianza falló.</es>
+    <ar>رفض صورة علم التحالف</ar>
+    <ru>Утверждение изображения Флага Альянса не удалось</ru>
+    <se>Allians flagg bild godkännande misslyckades</se>
+    <heb>אישור תמונת דגל הברית נכשל</heb>
+    <tr>İttifak Bayrağı resim onayı başarısız oldu. </tr>
+    <th>ภาพธงของสหพันธ์ไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti liittouman lippu kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie obrazu Flagi Sojuszu nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_flag_content</id>
+    <zh_CN>很遗憾，联盟旗帜图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Alliance Flag photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、連盟の旗の写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 연맹 깃발 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je alliantievlag foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Allianzflaggen Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto per la bandiera dell'Alleanza non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto da bandeira da Aliança não foi aprovada. Por favor, faça o carregamento de outra foto. </pt>
+    <vn>Rất tiếc, hình ảnh cờ liên minh không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Bendera Aliansi Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo de drapeau d'Alliance n'a pas été approuvée. Veuillez télécharger une autre photo. </fr>
+    <es>Desafortunadamente, la foto para la Bandera de Alianza no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على صورة علم التحالف التي رفعتم. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваше изображение Флага Альянса не было утверждено. Пожалуйста, загрузите другое изображение.</ru>
+    <se>Tyvärr, din Allians flagg bild vart inte godkänd. Snälla Ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת דגל הברית שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Ne yazık ki İttifak Bayrağı fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin. </tr>
+    <th>น่าเสียดายเหลือเกิน ภาพธงของสหพันธ์ของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>liittoumasi lipun kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety, Twoje zdjęcie Flagi Sojuszu nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_title</id>
+    <zh_CN>头像图片审核失败</zh_CN>
+    <en_US>Avatar photo approval failed</en_US>
+    <zh_TW>頭像圖片審核失敗</zh_TW>
+    <zh_HK>頭像圖片審核失敗</zh_HK>
+    <jp_JP>アバターの写真の承認失敗</jp_JP>
+    <ko_KR>프로필 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je Avatar foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes des Avatars ist fehlgeschlagen</de>
+    <it>Approvazione foto avatar non riuscita</it>
+    <pt>Aprovação de foto de Avatar falhou</pt>
+    <vn>Xét duyệt hình ảnh avatar thất bại</vn>
+    <indo>Persetujuan foto Avatar gagal</indo>
+    <fr>Échec d'approbation de la photo d'avatar </fr>
+    <es>Imágen para foto de perfil falló.</es>
+    <ar>رفض صورة الشخصية</ar>
+    <ru>Утверждение фотографии Аватара не удалось</ru>
+    <se>Profilbild godkännande misslyckades </se>
+    <heb>אישור תמונת השחקן נכשל</heb>
+    <tr>Avatar fotoğrafı onayı başarısız oldu. </tr>
+    <th>ภาพอวตารไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti avatar kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie zdjęcia Awatara nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_content</id>
+    <zh_CN>很遗憾，头像图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Avatar photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、アバターの写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 영주님의 프로필 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je Avatar foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Avatar Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto Avatar non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto de avatar não foi aprovada. Por favor, faça o carregamento de outra foto.</pt>
+    <vn>Rất tiếc, hình ảnh avatar không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Avatar Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo d'avatar n'a pas été approuvée. Veuillez télécharger une autre photo.</fr>
+    <es>Desafortunadamente, la imágen para su Avatar no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على الصورة الشخصية التي رفعت. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваша фотография Аватара не была утверждена. Пожалуйста, загрузите другую фотографию.</ru>
+    <se>Tyvärr, din profilbild vart inte godkänd. Snälla ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת השחקן שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Maalesef Avatar fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin.</tr>
+    <th>น่าเสียดายเหลือเกิน ภาพอวตารของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>avatar kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety Twoje zdjęcie Awatara nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+  <item>
+    <id>refund_title</id>
+    <zh_CN>违规充值行为处理通知</zh_CN>
+    <en_US>Illegal Purchasing Behavior Notice</en_US>
+    <zh_TW>違規充值行為處理通知</zh_TW>
+    <zh_HK>違規充值行為處理通知</zh_HK>
+    <jp_JP>違法購入処分のお知らせ</jp_JP>
+    <ko_KR>불법 구매 공지</ko_KR>
+    <nl>Illegale Aankopen Melding</nl>
+    <de>Maßnahmen gegen illegalen Aufladungen</de>
+    <it>Avviso di gestione del comportamento di ricarica illegale</it>
+    <pt>Aviso sobre como lidar com recarga ilegal</pt>
+    <vn>Thông báo xử lý hành vi nạp tiền bất hợp pháp</vn>
+    <indo>Pemberitahuan Perbuatan Pembelian Secara Haram</indo>
+    <fr>Avertissement de Recharge Illégale</fr>
+    <es>Aviso de Ejecución de Compra Ilegal</es>
+    <ar>إعلان  سلوكيات الشرء الغير قانوني</ar>
+    <ru>Уведомление о незаконных покупках</ru>
+    <se>Illegal Purchasing Behavior Notice</se>
+    <heb>Illegal Purchasing Behavior Notice</heb>
+    <tr>Kural dışı yeniden ödemenin ele alınmasına ilişkin bildirim</tr>
+    <th>การจัดการกับพฤติกรรมเติมเงินที่ผิดกฎ</th>
+    <fi>Illegal Purchasing Behavior Notice</fi>
+    <pl_PL>Uwaga o Nielegalnym Zakupie</pl_PL>
+  </item>
+  <item>
+    <id>refund_content</id>
+    <zh_CN>尊敬的指挥官，
+
+关于您游戏账户的资源扣除，降级或封号，是经由Google和Apple平台所确认的无效订单处理。
+
+在Google Play、App Store及Age of Z Origins的用户协议中，均有相关规定，禁止此类第三方代充行为。您或您在第三方购买了一定数量的无效订单，任何因此带来的损失请您自行联系代充方。
+
+为维护游戏的公平秩序，我们根据Google 和Apple 公司提供的名单来对非法获益者进行惩罚。
+1.以提供代充名义，骗取他人帐号或破坏他人信用者，予以永久封禁。
+2.购买代充的黄金和道具予以扣除，已使用掉的部分将折算成等价的资源和建筑等级扣除。
+3.大量多次恶意购买第三方代充的角色，予以永久封禁。
+
+AoZ官方一直致力于为玩家提供精彩的游戏，并保障玩家的游戏资产安全。我们在此呼吁各位指挥官，请勿听信和使用任何形式的代充服务。因代充遭受的损失，请自行向代充方进行追责维权。同时，AoZ官方将积极配合Google、Apple公司及当地警方，对组织违规代充行为者进行法律追责！
+
+Age of Z Origins 运营组</zh_CN>
+    <en_US>Commander,
+
+About your account’s resources being deducted, downgraded, or banned, your account has been verified by Google and Apple to have an invalid order.
+
+The End User License Agreements for Google Play, App Store, and Age of Z Origins all have regulations prohibiting the use of third-party purchasing services. You directly purchased or through a third-party purchasing service purchased a certain amount of invalid orders. You will have to take up any losses you experienced with the fraudulent purchaser by yourself.
+
+To protect our fair play environment, we will take appropriate disciplinary action on all accounts found guilty by Google and Apple.
+1. Players that offered fraudulent purchasing services in order to scam account information or abuse others' credit will be permanently banned.
+2. Illegally purchased Gold and items will be calculated according to their resource or building upgrade value, and the corresponding resources and upgrades will be removed from the relevant accounts.
+3. Players that maliciously made third-party purchases will be permanently banned.
+
+The Official AoZ has always been devoted to providing you with the best possible gaming experience and protecting your account security. We implore to all Commanders, please do not put yourself at risk by believing or engaging with third-party purchasing services. Any losses you experience due to third-party purchases, you will have to take up with the fraudulent third-party purchaser. Also, AoZ will also continue cooperating with Google, Apple, and local police to ensure that the fraudulent third-party purchasers face legal consequences.
+
+Age of Z Origins Operations Team</en_US>
+    <zh_TW>尊敬的指揮官，
+
+關於您遊戲帳戶的資源扣除，降級或封號，是經由Google和Apple平臺所確認的無效訂單處理。
+
+在Google Play、App Store及Age of Z Origins的使用者協議中，均有相關規定，禁止此類協力廠商代充行為。您或您在協力廠商購買了一定數量的無效訂單，任何因此帶來的損失請您自行聯繫代充方。
+
+為維護遊戲的公平秩序，我們根據Google 和Apple 公司提供的名單來對非法獲益者進行懲罰。
+1.以提供代充名義，騙取他人帳號或破壞他人信用者，予以永久封禁。
+2.購買代充的黃金和道具予以扣除，已使用掉的部分將折算成等價的資源和建築等級扣除。
+3.大量多次惡意購買協力廠商代充的角色，予以永久封禁。
+
+AoZ官方一直致力於為玩家提供精彩的遊戲，並保障玩家的遊戲資產安全。我們在此呼籲各位指揮官，請勿聽信和使用任何形式的代充服務。因代充遭受的損失，請自行向代充方進行追責維權。同時，AoZ官方將積極配合Google、Apple公司及當地警方，對組織違規代充行為者進行法律追責！
+
+Age of Z Origins 運營組
+</zh_TW>
+    <zh_HK>尊敬的指揮官，
+
+關於您遊戲帳戶的資源扣除，降級或封號，是經由Google和Apple平臺所確認的無效訂單處理。
+
+在Google Play、App Store及Age of Z Origins的使用者協議中，均有相關規定，禁止此類協力廠商代充行為。您或您在協力廠商購買了一定數量的無效訂單，任何因此帶來的損失請您自行聯繫代充方。
+
+為維護遊戲的公平秩序，我們根據Google 和Apple 公司提供的名單來對非法獲益者進行懲罰。
+1.以提供代充名義，騙取他人帳號或破壞他人信用者，予以永久封禁。
+2.購買代充的黃金和道具予以扣除，已使用掉的部分將折算成等價的資源和建築等級扣除。
+3.大量多次惡意購買協力廠商代充的角色，予以永久封禁。
+
+AoZ官方一直致力於為玩家提供精彩的遊戲，並保障玩家的遊戲資產安全。我們在此呼籲各位指揮官，請勿聽信和使用任何形式的代充服務。因代充遭受的損失，請自行向代充方進行追責維權。同時，AoZ官方將積極配合Google、Apple公司及當地警方，對組織違規代充行為者進行法律追責！
+
+Age of Z Origins 運營組
+</zh_HK>
+    <jp_JP>指揮官様：
+
+Google或はAppleによって無効なオーダーが確認されたため、アカウントの資源差し引き、ダウングレード、アカウント凍結の処分をします。
+
+Google Play、App Store、Age of Z Originsのエンドユーザーライセンス契約には、第三者の購入サービスの使用を禁止する規定があります。あなたは直接購入したか、第三者の購入サービスを通じて、一定量の無効な注文による損失は、すべて自己責任となります。
+
+公平な環境を保護するために、GoogleおよびAppleによって違法とされたすべてのアカウントに対して適切な懲戒処分を行います。
+1. アカウント情報を騙し取ったり、他人のクレジットを悪用したりするために詐欺的な購入サービスを提供したプレイヤーのアカウントを永久に凍結します。
+2. 違法に購入されたゴールドとアイテムは、資源或いは建物等級の相当分を差し引きます。
+3. 頻繁的に第三者の購入を行ったプレーヤーのアカウントを永久に凍結します。
+
+AoZは、常に最高のゲーム体験を提供し、アカウントのセキュリティを保護することに力を尽くしています。私たちはすべての領主にお願いします。第三者の購入サービスを信じたり、関与するこで、自分自身を危険にさらさないでください。不正な第三者の購入により損失が発生した場合、ご自身で権利を守ってください。
+また、AoZは引き続きGoogle、Apple、および地元の警察と協力して、不正な第三者の購入に関与した人の法的責任を追及します。
+
+公平なプレイ環境の維持にご協力いただき、ありがとうございます！
+
+Age of Z Originsチーム一同</jp_JP>
+    <ko_KR>영주님께, 
+
+영주님 성의 자원이 줄거나 레벨이 낮아지거나 차단되셨다면 구글과 애플 사에 의해 문제 있는 구입 경로가 확인되었음을 의미합니다. 
+
+구글 플레이, 앱스토어, 그리고 Age of Z Origins는 모두 제 3자의 구매를 금지하고 있습니다. 직접 구매하셨거나 제3자를 통해 구매를 하셨거나 불법 거래가 확인되었습니다. 제 3자에 의해 구입이 된 경로가 확인되어 불이익을 당하시더라도 영주님께서 감당하셔야 하는 몫입니다. 
+
+공평한 게임 환경을 보호하기 위해 저희는 구글과 애플 사에 의해 확인되는 불법행위에 대해 적절한 보호조치를 취할 겁니다. 
+1. 계정 정보를 이용하거나 타인의 신용을 도용하는 불법 구매 서비스를 행한 사용자들은 영구적으로 차단될 것입니다. 
+2. 자원과 건물 업그레이드가 분석되어 불법 구매된 보석과 아이템은 계산되고 그에 상응하는 자원과 업그레이드에 불이익이가해질 것입니다. 
+3. 악의적으로 제3자를 통한 구입 경로가 발견되는 사용자들은 영구적으로 차단될 것입니다. 
+
+공식 AoZ는 늘 영주님들을 위해 헌신하며 가장 좋고 안전한 게임 환경을 제공하려 해왔습니다. 저희는 모든 영주님들께 제3자를 통한 구매를 하심으로써 스스로를 위험에 빠뜨리지 않길 요청드립니다. 불법 제3자 구매에 따를 불이익은 영주님께서 감당하셔야 합니다. 
+
+또한 AoZ는 지속적으로 구글과 애플 사, 그리고 지역 경찰과 와 협업하여 불법 제3자 구매에 법적 조치를 취할 노력을 할 것입니다. 
+
+공정한 게임 환경을 이루도록 함께 해주셔서 감사드립니다! 
+
+Age of Z Origin 운영팀</ko_KR>
+    <nl>Beste Commandant,
+
+De verwijdering van grondstoffen, het verlagen van levels of het blokkeren van uw account staat in verband met door Google en Apple bevestigde ongeldige bestellingen.
+
+In de gebruiksovereenkomsten van Google Play, de App Store en van Age of Z Origins staan regels die dergelijke aankopen via derde partijen verbieden. U heeft een aantal ongeldige bestellingen gedaan bij derde partijen, voor informatie over eventuele schade opgelopen door deze bestellingen kunt u contact opnemen met de derde partij.
+
+Om het spel eerlijk te houden leggen wij sancties op aan de hand van de gebruikerslijst opgesteld door Google en Apple.
+1. Accounts van personen die zogenaamde aankoopdiensten aanbieden en daarbij schade toebrengen aan de betrouwbaarheid van spelers of hun accounts innemen worden voorgoed geblokkeerd.
+2. Bij externe aankoopdiensten aangekochte items en goud worden verwijderd. Het gedeelte dat al gebruikt is wordt omgerekend in grondstoffen en gebouwen en wordt op die manier verwijderd.
+3. Accounts van personages die veelvuldig gebruik maken van externe aankoopdiensten worden voorgoed geblokkeerd.
+
+AoZ zet altijd alles op alles om een geweldig spel te leveren waarbij de veiligheid van de financiën van spelers is gegarandeerd. We roepen hierbij alle commandanten op nooit externe aankoopdiensten te vertrouwen of te gebruiken. Voor schade opgelopen door externe diensten neem je contact op met de betreffende dienst. Tegelijkertijd zal AoZ samenwerken met Google, Apple en de lokale autoriteiten om externe aankoopdiensten wettelijk aansprakelijk te stellen.
+
+Het Age of Z Origins team</nl>
+    <de>Kommandant,
+
+bei dem an deinem Account vorgenommenen Abzug von Ressourcen, der Level-Abstufung oder der Accountsperre handelt es sich um Maßnahmen, die getroffen wurden, nachdem von Google- bzw. Apple eine ungültige Bestellung festgestellt wurde.
+
+In den Endnutzer-Lizenzverträgen von sowohl Google Play und dem App Store als auch Age of Z Origins gibt es Bestimmungen, die derartige Aufladungen über Drittanbieter verbieten. Für sämtliche Schäden, die die aus dem Kauf von ungültigen Bestellungen erwachsen, die du entweder selbst oder über Drittanbieter getätigt hast, solltest du mit den Drittanbietern in Kontakt treten.
+
+Um einen fairen Spielablauf zu gewährleisten, werden wir auf Grundlage der Namenslisten, die Google und Apple an uns weiterleiten, Strafmaßnahmen gegen Spieler, die einen Vorteil aus regelwidrigem Verhalten ziehen.
+1. Wer sich als Drittanbieter ausgibt, um die Accounts anderer zu stehlen oder das Vertrauen anderer zu schädigen, wird mit einer permanenten Accountsperre belegt.
+2. Gold und Items, die über Drittanbieter gekauft wurden, werden gelöscht.Wurden diese bereits verwendet, dann wird der entsprechende Wert in Form von Ressourcen und Gebäudeleveln abgezogen.
+3. Charaktere, die in betrügerischer Absicht mehrfach und große Mengen von Aufladungen über Drittanbieter durchführen, werden mit einer permanenten Accountsperre belegt.
+
+AoZ ist stet bemüht, seinen Spielern ein herausragendes Spielerlebnis zu bieten und die Sicherheit des Spieleigentums von Spielern zu gewährleisten. Wir möchten hier alle Spieler dazu aufrufen, keinerlei Aufladungsservices Glauben zu schenken oder diese zu nutzen. Schäden, die aus einem Zuwiderhandeln entstehen, müssen Spieler selbst bei den Drittanbietern geltend machen. Zudem wird AoZ aktiv mit Google, Apple und den lokalen Polizeibehörden zusammenarbeiten, um strafrechtliche Maßnahmen gegen organisierte und illegale Aufladungen über Drittanbieter zu treffen.
+
+Das Team von Age of Z Origins</de>
+    <it>Rispettato comandante,
+
+
+
+riguardo alla detrazione di risorse del tuo account di gioco, declassazione o blocco account, si tratta di un'elaborazione dell'ordine non valida confermata dalle piattaforme Google e Apple.
+
+
+
+Nell'accordo utente di Google Play, App Store e Age of Z Origins, esistono normative pertinenti che vietano tali ricariche sostitutive di terze parti. Se hai acquistato una certa quantità di ordini non validi da terze parti, per qualsiasi perdita ti preghiamo di contattare la parte della ricarica sostitutiva.
+
+
+
+Al fine di mantenere l'equità e l'ordine del gioco, puniamo i beneficiari illegali in base agli elenchi di nomi forniti da Google e Apple.
+1. Chiunque froda gli account di altri o distrugga il credito di altri in nome della fornitura di ricarica, verrà bloccato in modo permanente.
+
+2. L'oro e gli oggetti di ricariche sostitutive acquistati verranno detratti e la parte utilizzata sarà convertita in deduzione di risorse e livello edifici equivalente.
+
+3. Un gran numero di personaggi di ricariche sostitutive di terze parti acquistati in modo dannoso sono stati definitivamente banditi.
+
+
+
+I funzionari di AoZ si sono sempre impegnati a fornire ai giocatori un gioco entusiasmante e a garantire la sicurezza dei fondi dei giocatori. Con la presente chiediamo a tutti voi comandanti di non ascoltare né utilizzare nessuna forma di servizio di ricarica sostitutiva. Per la perdita subita dalla ricarica sostitutiva, si prega di difendere i propri diritti nei confronti della parte di ricarica sostitutiva. Allo stesso tempo, i funzionari di AoZ collaboreranno attivamente con Google, Apple e la polizia locale per perseguire la responsabilità legale di coloro che organizzano atti di ricarica illegali!
+
+
+
+Il team operativo di Age of Z Origins</it>
+    <pt>Caro comandante,
+
+Em relação à dedução de recursos, downgrade ou banimento de sua conta de jogo, é o processamento de compra inválida confirmado pelas plataformas Google e Apple.
+
+Nos contratos de usuário do Google Play, App Store e Age of Z Origins, existem disposições relevantes que proíbem tais atividades de cobrança de terceiros. Você ou você fez um determinado número de compras inválidas de terceiros. Para qualquer perda causada por isso, entre em contato com o agente.
+
+Para manter a justiça e a ordem do jogo, punimos os beneficiários ilegais de acordo com as listas fornecidas pelo Google e pela Apple.
+1. Aqueles que trapacearem o número da conta de outras pessoas ou destruirem o crédito de terceiros em nome de um substituto serão banidos permanentemente.
+2. Ouro e itens comprados em nome de terceiros serão deduzidos, e a parte usada será convertida em recursos equivalentes e redução do nível do edifício.
+3. Um grande número de compras maliciosas de funções de terceiros será banido permanentemente. 
+
+Os oficiais do AoZ têm o compromisso de fornecer aos jogadores jogos emocionantes e garantir a segurança dos ativos de jogo dos jogadores. Por meio deste apelamos a todos os comandantes para que não dêem ouvidos ou usem qualquer forma de serviço de cobrança por procuração. Pelas perdas sofridas pelo agente, responsabilize-se e defenda seus direitos perante o agente. Ao mesmo tempo, os funcionários do AoZ cooperarão ativamente com o Google, a Apple e a polícia local para buscar a responsabilização legal daqueles que organizam atos ilegais de cobrança!
+
+Age of Z Origins Grupo de operações</pt>
+    <vn>Chỉ huy kính mến:
+
+Về việc tài khoản của ngài bị khấu trừ tài nguyên, hạ cấp hoặc khoá tài khoản đã được Google hoặc Apple xác nhận đó là thanh toán không hợp lệ và xử lý theo quy định.
+
+Trong thoả thuận người dùng của Google Play, App Store và AoZ đều có các quy định liên quan về việc nghiêm cấm sử dụng hình thức nạp tiền bên thứ 3. Việc thông qua bên thứ 3 thanh toán số lượng đơn hàng nhất định dẫn tới tổn thất, vui lòng liên hệ bên thứ 3 để xử lý. 
+
+Để bảo vệ một môi trường trò chơi công bằng, chúng tôi sẽ căn cứ vào danh sách do Google và Apple cung cấp để tiến hành xử lý những tài khoản cố tình vi phạm quy định và chính sách của chúng tôi.
+1.Khoá vĩnh viễn những tài khoản lấy danh nghĩa nạp hộ để lừa lấy hoặc ăn cắp thông tin tài khoản của người chơi khác.
+2.Vàng và đạo cụ được mua thông qua hình thức nạp hộ sẽ bị khấu trừ, bộ phận đã sử dụng sẽ quy đổi và khấu trừ tài nguyên hoặc cấp kiến trúc tương ứng.
+3.Tài khoản cố tình sử dụng hình thức nạp hộ sẽ bị khoá vĩnh viễn.
+
+AoZ luôn cố gắng mang tới trải nghiệm tốt nhất và bảo vệ an toàn thông tin tài khoản và tài sản trong game của người chơi. Chúng tôi lần nữa lưu ý chư vị chỉ huy, vui lòng không tin tưởng và sử dụng các hình thức nạp hộ, nếu gặp phải tổn thất do sử dụng hình thức nạp hộ vui lòng liên hệ bên thứ 3 để xử lý.
+Đồng thời chúng tôi sẽ tích cực phối hợp cùng Google, Apple và các cơ quan chức năng bản địa để truy cứu trách nhiệm pháp lý với những cá nhân, tổ chức tiến hành nạp hộ dưới mọi hình thức.
+
+Cảm ơn ngài đã giúp chúng tôi duy trì một môi trường trò chơi công bằng!
+
+AoZ Teams</vn>
+    <indo>Komander,
+
+Berhubung dengan sumber akaun anda ditolak, diturunkan taraf atau disekat, Google dan Apple telah mengesahkan akaun anda melakukan pembelian yang haram.
+
+Menurut Persetujuan Lesen Pengguna Google Play, App Store dan Age of Z Origins, pengguna dilarang menggunakan perkhidmatan pembelian pihak ketiga. Anda telah membuat sebilangan pembelian yang haram secara langsung atau melalui pihak ketiga. Anda perlu menanggung sebarang kerugian yang anda alami bersama dengan pihak ketiga ini.
+
+Untuk melindungi persekitaran permainan yang adil, kami akan mengambil tindakan disiplin yang setimpal pada semua akaun yang didapati bersalah oleh pihak Google dan Apple.
+1. Pemain yang menawarkan perkhidmatan pembelian yang tidak jujur demi mendapatkan maklumat akaun atau menyalahgunakan kredit orang lain akan disekat selama-lamanya.
+2. Emas dan barang yang dibeli secara haram akan ditolak, yang telah digunakan itu akan dihitung mengikut nilai sumber atau nilai kenaikan taraf bangunan mereka, dan sumber serta kenaikan taraf yang setimpal akan ditolak daripada akaun tersebut.
+3. Pemain yang membeli melalui pihak ketiga atas tujuan jahat akan disekat selama-lamanya.
+
+Pihak rasmi AoZ sentiasa berbakti untuk membekalkan pengalaman permainan yang terbaik dan melindungi keselamatan akaun anda. Kami menyeru para Komander supaya jangan percaya atau menggunakan perkhidmatan pembelian pihak ketiga. Sebarang kerugian yang anda alami akibat daripada pembelian pihak ketiga, anda perlu tanggungnya bersama pihak ketiga ini. Selain itu, AoZ akan terus bekerjasama dengan Google, Apple dan polis tempatan untuk memastikan pihak ketiga yang menipu akan dihadapkan ke muka undang-undang.
+
+Kumpulan Operasi Age of Z Origins</indo>
+    <fr>Commandant,
+
+Toute déduction de ressources, diminution de niveau ou bannissement de compte de jeu est le résultat de la confirmation de l'invalidité des factures après traitement par les plateformes Google et Apple.
+
+Dans les Conditions d'Utilisation de Google Play, d'App Store et d'Age of Origins, des dispositions pertinentes interdisent les activités de facturation de tiers. Vous ou votre compte a passé un certain nombre de commandes non valides auprès d'un tiers. Pour toute perte causée, veuillez contacter le tiers en question.
+
+Afin de maintenir l'équité et la balance du jeu, nous punissons les bénéficiaires illégaux selon les listes fournies par Google et Apple.
+1. Quiconque fournit un service de recharge pour autrui, fraude un compte d'autrui ou détruit la crédibilité d'autrui sera bloqué de manière permanente.
+2. L'Or et les objets achetés lors d'une recharge frauduleuse seront déduits, et toute partie déjà utilisée sera convertie en ressources équivalentes et en déduction des niveaux de construction.
+3. Tout compte ayant procédé à des recharges tiers de manière malveillante à plusieurs reprises sera bloqué de manière permanente.
+
+Les agents d'AoZ s'engagent à fournir des jeux passionnants et à assurer la sécurité des joueurs. Nous conseillons vivement à tous les Commandants de ne pas faire la promotion de, ni utiliser une forme de service de facturation tiers. Pour toute perte subie auprès d'un tiers, veuillez le tenir responsable et défendre vos droits auprès du tiers en question. De plus, les responsables d'AoZ coopèrent activement avec Google, Apple et la police locale pour poursuivre de manière juridique tous ceux qui organisent ces actes illégaux!
+
+Équipe Age of Z Origins</fr>
+    <es>Comandante:
+
+En relación con la reducción, degradación o suspensión de los recursos de su cuenta, Google y Apple han verificado que su cuenta tiene un pedido inválido.
+
+Los Acuerdos de Licencia de Usuario Final para Google Play, App Store y Age of Z Origins contienen regulaciones que prohíben el uso de servicios de compra de terceros. Usted compró directamente o compró a través de un servicio de compras de terceros una cierta cantidad de pedidos inválidos. Usted tendrá que asumir por sí solo las pérdidas que haya experimentado con dicho comprador fraudulento.
+
+Para proteger y mantener nuestro entorno de juego limpio, tomaremos las medidas disciplinarias adecuadas en todas las cuentas que Google y Apple declaren culpables.
+1. Los jugadores que ofrecieron servicios de compra fraudulentos para estafar la información de la cuenta o abusar del crédito de otros serán suspendidos permanentemente.
+2. Se les reducirá el Oro y los artículos comprados ilegalmente, de los cuales la parte ya utilizada se calculará de acuerdo con su recurso o valor de actualización del edificio, y los recursos y actualizaciones correspondientes se eliminarán de las cuentas infractoras.
+3. Los jugadores que hayan realizado compras de terceros de forma maliciosa serán expulsados ​​de forma permanente.
+
+El juego AoZ Oficial se ha dedicado Official AoZ a brindarle la mejor experiencia de juego posible y a proteger la seguridad de su cuenta. Rogamos a todos los Comandantes que no se arriesguen al creer o comprometerse con servicios de compra de terceros. En caso de cualquier pérdida que experimente debido a compras de terceros, tendrá que ponerse en contacto con el comprador externo fraudulento. Además, AoZ también seguirá cooperando con Google, Apple y la policía local para garantizar que los compradores externos fraudulentos se enfrenten a consecuencias legales.
+
+Equipo de Operaciones de Age of Z Origins </es>
+    <ar>عزيزي القائد،
+
+في حالة وجود موارد من حسابك تم خصمها أو تخفيضها أو حظرها، لقد تم التحقق من حسابك بواسطة Google و Apple لوجود طلب شراء غير قانوني.
+
+تحتوي جميع اتفاقيات ترخيص المستخدم النهائي لـ Google Play و App Store و Age of Z Origins على لوائح تحظر استخدام خدمات الشراء من طرف ثالث. اشتريت مباشرةً أو من خلال خدمة شراء تابعة لجهة خارجية اشتريت قدرًا معينًا من الطلبات غير القانونية، سيتعين عليك تحمل أي خسائر قد تتعرض لها مع المشتري المحتال بنفسك من خلال حسابك على اللعبة.
+
+لحماية بيئة اللعب النظيف و العادل لدينا، سنتخذ الإجراءات التأديبية المناسبة على جميع الحسابات التي تثبت إدانتها من قبل Google و Apple.
+
+1. سيتم حظر اللاعبين الذين قدموا خدمات شراء احتيالية من أجل معرفة معلومات الحساب أو إساءة استخدام رصيد الآخرين حظر بشكل دائم.
+2. سيتم احتساب الذهب والعناصر المشتراة بشكل غير قانوني وفقًا لمواردها أو قيمة ترقية المبنى، وستتم إزالة الموارد والترقيات المقابلة من الحسابات ذات الصلة.
+3. سيتم حظر اللاعبين الذين أجروا مشتريات ضارة من طرف ثالث بشكل دائم.
+
+لقد كرست AoZ الرسمية دائمًا لتزويدك بأفضل تجربة لعب ممكنة وحماية أمان حسابك. نحن نناشد جميع القادة، نرجو من الجميع عدم تعريض نفسك للخطر من خلال الاعتقاد أو الانخراط في خدمات الشراء من طرف خارجي فسوف تتحمل أي خسائر تواجهها بسبب مشتريات من هذا الطرف . أيضًا، ستواصل AoZ أيضًا التعاون مع Google و Apple والشرطة المحلية لضمان مواجهة أي مخالفات شراء غير قانونية مع أي طرف  محتال و تحميل المسؤول عنه المسؤولية القانونية.
+
+فريق عمليات Age of Z</ar>
+    <ru>Командир,
+
+Ресурсы вашей учетной записи были вычтены, понижены или запрещены, так как ваш аккаунт был проверен Google и Apple на наличие недействительных покупок.
+
+Лицензионные соглашения с конечными пользователями для Google Play, App Store и Age of Z Origins содержат правила, запрещающие использование сторонних служб закупок. Вы непосредственно приобрели через стороннюю службу закупок определенное количество недействительных заказов. Все риски и убытки лежат на вашей ответственности.
+
+Чтобы защитить нашу честную игровую среду, мы примем соответствующие дисциплинарные меры в отношении всех аккаунтов, признанных виновными Google и Apple.
+1. Игроки, которые предлагали мошеннические услуги по покупке с целью мошенничества с информацией об учетной записи или злоупотребления чужими кредитками, будут навсегда заблокированы.
+2. Незаконно приобретенные золото и инвентарь будут рассчитываться в соответствии с их ресурсной или строительной стоимостью, а соответствующие ресурсы и обновления будут удалены с соответствующих аккаунтов.
+3. Игроки, которые злонамеренно совершали покупки у третьих лиц, будут навсегда заблокированы.
+
+Мы, как представители AoZ, всегда предоставляли вам наилучший игровой опыт и защиту безопасности вашего аккаунта. Мы просим всех Командиров, пожалуйста, не подвергайте себя риску, доверяя или взаимодействуя со сторонними закупочными платформами. Любые убытки, которые вы испытываете из-за покупок у третьих лиц, вам придется нести вместе с мошенниками. Кроме того, AoZ также продолжит сотрудничество с Google, Apple и местной полицией, чтобы гарантировать, что мошенники столкнутся с юридическими последствиями.
+
+Техподдержка Age of Z Origins</ru>
+    <se>Commander,
+
+About your account’s resources being deducted, downgraded, or banned, your account has been verified by Google and Apple to have an invalid order.
+
+The End User License Agreements for Google Play, App Store, and Age of Z Origins all have regulations prohibiting the use of third-party purchasing services. You directly purchased or through a third-party purchasing service purchased a certain amount of invalid orders. You will have to take up any losses you experienced with the fraudulent purchaser by yourself.
+
+To protect our fair play environment, we will take appropriate disciplinary action on all accounts found guilty by Google and Apple.
+1. Players that offered fraudulent purchasing services in order to scam account information or abuse others' credit will be permanently banned.
+2. Illegally purchased Gold and items will be calculated according to their resource or building upgrade value, and the corresponding resources and upgrades will be removed from the relevant accounts.
+3. Players that maliciously made third-party purchases will be permanently banned.
+
+The Official AoZ has always been devoted to providing you with the best possible gaming experience and protecting your account security. We implore to all Commanders, please do not put yourself at risk by believing or engaging with third-party purchasing services. Any losses you experience due to third-party purchases, you will have to take up with the fraudulent third-party purchaser. Also, AoZ will also continue cooperating with Google, Apple, and local police to ensure that the fraudulent third-party purchasers face legal consequences.
+
+Age of Z Origins Operations Team</se>
+    <heb>Commander,
+
+About your account’s resources being deducted, downgraded, or banned, your account has been verified by Google and Apple to have an invalid order.
+
+The End User License Agreements for Google Play, App Store, and Age of Z Origins all have regulations prohibiting the use of third-party purchasing services. You directly purchased or through a third-party purchasing service purchased a certain amount of invalid orders. You will have to take up any losses you experienced with the fraudulent purchaser by yourself.
+
+To protect our fair play environment, we will take appropriate disciplinary action on all accounts found guilty by Google and Apple.
+1. Players that offered fraudulent purchasing services in order to scam account information or abuse others' credit will be permanently banned.
+2. Illegally purchased Gold and items will be calculated according to their resource or building upgrade value, and the corresponding resources and upgrades will be removed from the relevant accounts.
+3. Players that maliciously made third-party purchases will be permanently banned.
+
+The Official AoZ has always been devoted to providing you with the best possible gaming experience and protecting your account security. We implore to all Commanders, please do not put yourself at risk by believing or engaging with third-party purchasing services. Any losses you experience due to third-party purchases, you will have to take up with the fraudulent third-party purchaser. Also, AoZ will also continue cooperating with Google, Apple, and local police to ensure that the fraudulent third-party purchasers face legal consequences.
+
+Age of Z Origins Operations Team</heb>
+    <tr>Sevgili komutan,
+
+Oyun hesabınızın kaynak kesintisi, eski sürüme geçirilmesi veya yasaklanmasıyla ilgili olarak, Google ve Apple platformları tarafından onaylanan geçersiz sipariş işlemidir. 
+
+Google Play, App Store ve Age of Z Origins'in kullanıcı sözleşmelerinde bu tür üçüncü taraf ücretlendirme faaliyetlerini yasaklayan ilgili hükümler bulunmaktadır. Doğrudan veya üçüncü parti platformda belirli sayıda geçersiz işlem gerçekleştirdiniz. Yaşamış olduğunuz herhangi bir kayıp için lütfen temsilciyle iletişime geçin. 
+
+Oyunun normal akışını ve düzenini korumak için, kural dışı işlem yapanlar Google ve Apple tarafından sağlanan listelere göre cezalandırılacaktır. 
+1. Bir vekil sağlamak adına başkalarının hesaplarını dolandıran veya başkalarının kredisini yok eden herkes kalıcı olarak engellenecektir. 
+2. Ücret karşılığında satın alınan altın ve eşyalar düşülecek, kullanılan kısım eşdeğer kaynaklara dönüştürülerek inşaat seviyesi kesintisi yapılacaktır. 
+3. Kötü amaçlarla satın alınan çok sayıdaki üçüncü taraf ücretli karakterin kullanılması kalıcı olarak yasaklanır. 
+
+AoZ yetkilileri, oyunculara heyecan verici oyunlar sunmaya ve oyun varlıklarının güvenliğini sağlamaya kararlıdır. Bu vesileyle, tüm komutanlardan herhangi bir vekil ödeme sistemi kullanmamalarını rica ediyoruz. Vekilin uğradığı kayıplar için lütfen sorumlu davranın olun ve buna karşı haklarınızı savunun. Aynı zamanda, Age of Z yetkilileri kural dışı ücretlendirme eylemleri düzenleyenler için yasal hesap verebilirliği sağlamak adına Google, Apple ve yerel güvenlik birimleri ile aktif olarak işbirliği yapmaktadır! 
+
+Age of Z Origins Operasyon Ekibi</tr>
+    <th>เรียน ท่านผู้บัญชาการ
+
+กรณีที่บัญชีของคุณถูกริบทรัพยากร ลดเลเวล หรือแบนไอดี เป็นผลมาจากการจัดการกับคำสั่งซื้อที่เป็นโมฆะ ซึ่งได้รับการตรวจสอบและยืนยันจากแพลตฟอร์ม Google และ Apple แล้ว
+
+ในข้อตกลงผู้ใช้งานของ Google Play, App Store และ Age of Z Origins ล้วนระบุถึงข้อห้ามเกี่ยวกับการเติมเงินผ่านตัวแทนรับเติมเงิน ดังนั้นหากเกิดปัญหาคำสั่งซื้อเป็นโมฆะจากการเติมเงินผ่านตัวแทนรับเติมเงิน หรือเกิดความเสียหายใดๆที่มีสาเหตุมาจากการเติมเงินผ่านตัวแทนรับเติมเงิน คุณจะต้องติดต่อตัวแทนรับเติมเงินด้วยตนเอง
+
+เพื่อรักษาระเบียบและความยุติธรรมของเกม เราจึงดำเนินการลงโทษผู้รับผลประโยชน์โดยมิชอบตามรายชื่อที่ได้รับจากบริษัท Google และ Apple
+1. ผู้ที่อ้างว่าเป็นตัวแทนรับเติมเงิน เพื่อหลอกเอาบัญชีของผู้อื่นหรือทำลายความน่าเชื่อถือของผู้อื่นจะถูกแบนถาวร
+2. ทองคำและไอเทมที่ซื้อจากตัวแทนรับเติมเงินจะถูกริบคืน กรณีถูกใช้งานไปแล้วจะริบทรัพยากรและหักลบเลเวลสิ่งปลูกสร้างในมูลค่าที่เทียบเท่ากัน
+3. ตัวละครที่เติมเงินผ่านตัวแทนรับเติมเงินในปริมาณมากจำนวนหลายครั้ง ซึ่งส่อเจตนาที่ไม่บริสุทธิ์จะถูกแบนถาวร
+
+ทีมงาน AoZ ทุ่มเทเพื่อนำเสนอเกมดีมีคุณภาพ และปกป้องทรัพย์สินในเกมของผู้เล่นทุกท่านอย่างเต็มที่อยู่เสมอ เราอยากขอความร่วมมือจากทุกท่าน กรุณาอย่าหลงเชื่อและใช้บริการตัวแทนรับเติมเงิน เพราะหากเกิดความเสียหายที่มาจากตัวแทนรับเติมเงิน คุณจะต้องเป็นผู้ติดต่อเรียกร้องความรับผิดชอบจากตัวแทนรับเติมเงินด้วยตนเอง ขณะเดียวกันทีมงาน AoZ จะให้ความร่วมมือกับบริษัท Google, Apple และตำรวจในท้องที่ เพื่อเรียกร้องความรับผิดชอบตามกฎหมายกับตัวแทนรับเติมเงินที่ฝ่าฝืนข้อบังคับอย่างเต็มที่!
+
+ทีมงาน Age of Z Origins</th>
+    <fi>Commander,
+
+About your account’s resources being deducted, downgraded, or banned, your account has been verified by Google and Apple to have an invalid order.
+
+The End User License Agreements for Google Play, App Store, and Age of Z Origins all have regulations prohibiting the use of third-party purchasing services. You directly purchased or through a third-party purchasing service purchased a certain amount of invalid orders. You will have to take up any losses you experienced with the fraudulent purchaser by yourself.
+
+To protect our fair play environment, we will take appropriate disciplinary action on all accounts found guilty by Google and Apple.
+1. Players that offered fraudulent purchasing services in order to scam account information or abuse others' credit will be permanently banned.
+2. Illegally purchased Gold and items will be calculated according to their resource or building upgrade value, and the corresponding resources and upgrades will be removed from the relevant accounts.
+3. Players that maliciously made third-party purchases will be permanently banned.
+
+The Official AoZ has always been devoted to providing you with the best possible gaming experience and protecting your account security. We implore to all Commanders, please do not put yourself at risk by believing or engaging with third-party purchasing services. Any losses you experience due to third-party purchases, you will have to take up with the fraudulent third-party purchaser. Also, AoZ will also continue cooperating with Google, Apple, and local police to ensure that the fraudulent third-party purchasers face legal consequences.
+
+Age of Z Origins Operations Team</fi>
+    <pl_PL>Dowódco,
+
+Jeśli chodzi o potrącenie surowców, obniżenie wartości lub zablokowanie twojego konta, to zostało one zweryfikowane przez Google i Apple pod kątem nieprawidłowego zamówienia.
+
+Wszystkie Umowy Licencyjne Użytkownika Końcowego dotyczące Google Play, App Store i Age of Z Origins zawierają przepisy zabraniające korzystania z usług zakupów stron trzecich. Zakupiłeś bezpośrednio lub za pośrednictwem usługi innej firmy pewną liczbę nieprawidłowych zamówień. Będziesz musiał sam pokryć wszelkie straty poniesione przez oszukańczego sprzedawcę.
+
+Aby chronić nasze środowisko sprawiedliwej rozgrywki, podejmiemy odpowiednie działania dyscyplinarne w odniesieniu do wszystkich kont uznanych za winne przez Google i Apple.
+1. Gracze, którzy oferowali nieuczciwe usługi zakupowe w celu wyłudzenia informacji o koncie lub nadużycia kredytu innych osób, zostaną na stałe zbanowani.
+2. Nielegalnie zakupione Złoto i przedmioty zostaną odjęte, z czego już wykorzystana część zostanie obliczona na podstawie ich wartości surowców lub ulepszeń budynku, a odpowiednie surowce i ulepszenia zostaną usunięte z odpowiednich kont.
+3. Gracze, którzy złośliwie dokonali zakupów stron trzecich, zostaną trwale zablokowani.
+
+Oficjalny AoZ zawsze poświęcał się zapewnieniu jak najlepszych wrażeń z gry i ochronie bezpieczeństwa twojego konta. Prosimy wszystkich Dowódców, nie narażajcie się na ryzyko, wierząc lub angażując się w usługi zakupowe stron trzecich. Wszelkie straty, które poniesiesz w wyniku zakupów u stron trzecich, będziesz musiał pokryć samemu z powodu nieuczciwego sprzedawcy. Ponadto AoZ będzie nadal współpracować z Google, Apple i lokalną policją, aby zapewnić, że oszukańczy sprzedawcy ponoszą konsekwencje prawne.
+
+Zespół Operacyjny Age of Z Origins</pl_PL>
+  </item>
+  <item>
+    <id>titan_skill_title</id>
+    <zh_CN>泰坦天赋消耗调整</zh_CN>
+    <en_US>Adjusted the costs for Titan Talents.</en_US>
+    <zh_TW>泰坦天賦消耗調整</zh_TW>
+    <zh_HK>泰坦天賦消耗調整</zh_HK>
+    <jp_JP>タイタン才能消耗の調整</jp_JP>
+    <ko_KR>타이탄 재능 소모 조정</ko_KR>
+    <nl>Titaan Talent Verbruik Aanpassing</nl>
+    <de>Änderungen an den Kosten für Titanen-Talente</de>
+    <it>Regolazione consumo talento titani</it>
+    <pt>Ajuste de consumo de talento do titã</pt>
+    <vn>Điều chỉnh tiêu hao thiên phú Titan</vn>
+    <indo>Penyesuaian penggunaan bakat Titan</indo>
+    <fr>Ajustement des Coûts de Talent de Titan</fr>
+    <es>Ajuste en el consumo de los Talentos del Titán</es>
+    <ar>تعديل تكاليف مواهب التيتان</ar>
+    <ru>Изменен расход Талантов Титана</ru>
+    <se>Adjusted the costs for Titan Talents.</se>
+    <heb>Adjusted the costs for Titan Talents.</heb>
+    <tr>Titan Yeteneği Tüketim Ayarlaması</tr>
+    <th>ปรับค่าใช้จ่ายของพรสวรรค์ไททัน</th>
+    <fi>Adjusted the costs for Titan Talents.</fi>
+    <pl_PL>Modyfikacje dotyczące zużywania talentu Tytanów</pl_PL>
+  </item>
+  <item>
+    <id>titan_skill_content</id>
+    <zh_CN>尊敬的指挥官，
+
+我们在更新后将对泰坦系统进行以下调整：
+泰坦天赋升级过程中将不再使用“液态金属”道具，同时调整了“生物改造液”的消耗数量。
+
+我们将您背包中的“液态金属”转化为了等价值的“生物改造液”，请领取。
+
+感谢您对Age of Z Origins的支持，同时祝您游戏愉快。</zh_CN>
+    <en_US>Commander,
+
+After the update, we will have made the following adjustments to the Titan system:
+Titan Skill upgrades will no longer use the "Liquid Metal" item and also adjusted the number of "Creature Modify Fluid" needed.
+
+“Liquid Metal” already in your Bag has been converted to the “Creature Modify Fluid“ of equal value and sent to you via mail. Please collect your reward.
+
+Thank you for supporting Age of Z Origins. Have fun gaming.</en_US>
+    <zh_TW>尊敬的指揮官：
+
+我們在更新後將對泰坦系統進行以下調整：
+泰坦天賦升級過程中將不再使用“液態金屬”道具，同時調整了“生物改造液”的消耗數量。
+
+我們將您背包中的“液態金屬”轉化為了等價值的“生物改造液”，請領取。
+
+感謝您對Age of Z Origins的支持，同時祝您遊戲愉快。</zh_TW>
+    <zh_HK>尊敬的指揮官：
+
+我們在更新後將對泰坦系統進行以下調整：
+泰坦天賦升級過程中將不再使用“液態金屬”道具，同時調整了“生物改造液”的消耗數量。
+
+我們將您背包中的“液態金屬”轉化為了等價值的“生物改造液”，請領取。
+
+感謝您對Age of Z Origins的支持，同時祝您遊戲愉快。</zh_HK>
+    <jp_JP>尊敬する指揮官：
+
+更新後、以下のようにタイタンシステムを調整します：
+タイタンスキル昇級では、”液体金属”アイテムを使用しないようにすると同時に、”生物改造液”の消耗量を調整しました。
+
+バッグにある”液体金属”を同等価値の”生物改造液”に変換するので、どうぞ受け取りください。
+
+いつもAge of Z Originsを応援していただき、ありがとうございます。どうぞプレイを楽しんでください。</jp_JP>
+    <ko_KR>지휘관님：
+
+업데이트 후에 타이탄 시스템이 아래와 같이 조정됩니다.：
+타이탄 스킬 진급 과정에서 "액상금속" 아이템이 사용되지 않으며, 동시에 "생물 개조액" 소모량이 조정되었습니다.
+
+배낭 속의 "액상금속"을 같은 가치의 "생물 개조액"으로 전환하여 보내드립니다.
+
+에이지 오브 제트를 이용해주셔서 감사드리며, 오늘도 즐거운 게임 되세요.</ko_KR>
+    <nl>Beste Commandant,
+
+Na de update hebben we de volgende aanpassingen toegevoegd aan het titaan systeem:
+Tijdens het titaan vaardigheid upgrade proces wordt niet langer het "vloeibaar metaal" item gebruikt. Daarnaast is het te verbruiken aantal "biologische bewerkingsvloeistof" aangepast.
+
+Het "vloeibaar metaal" in je rugzak wordt omgezet in "biologische bewerkingsvloeistof" van gelijke waarde, vergeet deze niet op te halen.
+
+Bedankt voor je steun aan Age of Z Origins, we wensen je veel speelplezier.</nl>
+    <de>Geehrter Kommandant:
+
+Als Teil des Updates haben wir am Titanen-System die folgenden Änderungen vorgenommen:
+Für die Aufwertung von Titanen-Skills wird das Item „Flüssigmetall“ nicht länger benötigt. Zudem wurde die erforderliche Menge an „Alterationssubstrat“ geändert.
+
+Wir haben das „Flüssigmetall“ in deiner Tasche in eine gleichwertige Menge an „Alterationssubstrat“ umgewandelt. Bitte sammle es ein.
+
+Danke für deine Unterstützung von Age of Z Origins und noch viel Spaß im Spiel!</de>
+    <it>Rispettato comandante: 
+
+dopo l'aggiornamento eseguiremo le seguenti regolazioni al sistema dei titani: 
+nel processo di aggiornamento delle abilità titano non si userà più l'oggetto "metallo liquido", è stata regolata inoltre la quantità consumata del "fluido di trasformazione biologica". 
+
+Convertiremo il "metallo liquido" nel tuo zaino nel valore di "fluido di trasformazione biologica", si prega di riceverlo. 
+
+Grazie per il tuo supporto a Age of Z Origins e buon divertimento.</it>
+    <pt>Caro Comandante: 
+
+Após a atualização, faremos os seguintes ajustes no sistema Titã:
+O item "metal líquido" não será mais usado durante a atualização das habilidades do Titã, e o consumo de "Fluido de biotransformação" seja ajustado.
+
+Vamos converter o "metal líquido" da sua mochila em "Fluido de biotransformação" de valor equivalente, por favor, receba.
+
+Obrigado por seu apoio à Age of Z Origins, desejamos a você um feliz jogo.</pt>
+    <vn>Chỉ huy kính mến:
+
+Sau khi cập nhật, chúng tôi sẽ tiến hành điều chỉnh đối với hệ thống Titan như sau:
+Quá trình thăng cấp Titan không còn sử dụng đạo cụ "Kim loại dạng lỏng", đồng thời điều chỉnh số lượng tiêu hao của "Dung dịch cải tạo sinh vật".
+
+Chúng tôi sẽ quy đổi "Kim loại dạng lỏng" trong túi đồ của ngài thành lượng "Dung dịch cải tạo sinh vật" có giá trị tương đương, vui lòng lĩnh nhận. 
+
+Cám ơn ngài đã đồng hành cùng AoZ, chúc ngài chơi game vui vẻ!</vn>
+    <indo>Komander:
+
+Kami akan membuat penyesuaian berikut pada sistem Titan setelah kemas kini:
+Item "Bahan Logam Berbentuk Cecair" tidak akan digunakan lagi semasa naik taraf kemahiran Titan, dan kuantiti yang digunakan "Cecair Pembentukan Semula Benda Hidup" akan disesuaikan.
+
+Kami akan menukar "Bahan Logam Berbentuk Cecair" dalam beg anda menjadi "Cecair Pembentukan Semula Benda Hidup" dengan nilai yang setara, sila terima.
+
+Terima kasih atas sokongan anda pada Age of Z Origins, dan semoga bermain.</indo>
+    <fr>Commandant,
+
+Nous apporterons les ajustements suivants concernant le système des Titans après la mise à jour:
+L'objet Métal Liquide ne sera plus utilisé pour l'amélioration des compétences de Titan et la consommation de Fluide de Modification Biologique sera ajustée.
+
+Nous convertirons donc le Métal Liquide dans votre sac en Fluide de Modification Biologique de valeur équivalente. Veuillez le collecter!
+
+Merci pour votre soutien à Age of Z Origins, et bon jeu!</fr>
+    <es>Estimado comandante:
+
+Se harán los siguientes ajustes al sistema del Titán después de la actualización:
+El artículo Metal Liquido ya no se usara durante el proceso de actualización de la Habilidad y se ha ajustado el consumo de Líquido de Modificación Biológica.
+
+El Metal Liquido existente en su mochila se convertirá en el valor de Líquido de Modificación Biológica equivalente, recójalo.
+
+Gracias por su apoyo a Age of Z Origins, feliz juego.</es>
+    <ar>عزيزي القائد:\n\n بعد التحديث،سنقوم بإجراء التعديلات التالية على نظام التيتان:\n لن يتم استخدام عنصر "المعدن السائل" ولن يتم استخدامه في ترقية مهارات التيتان، بنفس الوقت تم تعديل كمية "سائل التعديل الحيوي".\n سيتم تحويل "المعدن السائل" الموجود في حقيبتك إلى "سائل تعديل حيوي" بقيمة متساوية، يُرجى الاستلام.\n\n شكرًا لكم على دعمكم لعبتكم المفضلة Age of Z Origins، مع تمنياتنا لكم قضاء أجمل الأوقات.عزيزي القائد:
+
+
+ بعد التحديث،سنقوم بإجراء التعديلات التالية على نظام التيتان:
+
+ لن يتم استخدام عنصر "المعدن السائل" ولن يتم استخدامه في ترقية مهارات التيتان، بنفس الوقت تم تعديل كمية "سائل التعديل الحيوي".
+ سيتم تحويل "المعدن السائل" الموجود في حقيبتك إلى "سائل تعديل حيوي" بقيمة متساوية، يُرجى الاستلام.
+
+
+ شكرًا لكم على دعمكم لعبتكم المفضلة Age of Z Origins، مع تمنياتنا لكم قضاء أجمل الأوقات.</ar>
+    <ru>Уважаемый Командир:
+
+Мы внесем следующие изменения в систему Титана после обновления:
+Предмет «Жидкий металл» больше не будет использоваться во время улучшения навыков Титана, а потребление «Жидкость модификации» отрегулировано.
+
+Мы изменим «Жидкий металл» в вашем рюкзаке на «Жидкость модификации» равного значения, пожалуйста, получите ее.
+
+Спасибо за поддержку Age of Z Origins, желаем вам счастливой игры.</ru>
+    <se>Commander,
+
+After the update, we will have made the following adjustments to the Titan system:
+Titan Skill upgrades will no longer use the "Liquid Metal" item and also adjusted the number of "Creature Modify Fluid" needed.
+
+“Liquid Metal” already in your Bag has been converted to the “Creature Modify Fluid“ of equal value and sent to you via mail. Please collect your reward.
+
+Thank you for supporting Age of Z Origins. Have fun gaming.</se>
+    <heb>Commander,
+
+After the update, we will have made the following adjustments to the Titan system:
+Titan Skill upgrades will no longer use the "Liquid Metal" item and also adjusted the number of "Creature Modify Fluid" needed.
+
+“Liquid Metal” already in your Bag has been converted to the “Creature Modify Fluid“ of equal value and sent to you via mail. Please collect your reward.
+
+Thank you for supporting Age of Z Origins. Have fun gaming.</heb>
+    <tr>Sayın Komutan:
+
+Güncellemeden sonra Titan sisteminde aşağıdaki ayarlamalar yapılacaktır:
+"Sıvı Metal" eşya artık Titan beceri yükseltme sürecinde kullanılmayacak ve "Biyolojik Modifikasyon Sıvısı" tüketimi aynı anda ayarlanacaktır.
+
+Çantanızdaki "Sıvı Metal" miktarına eşdeğer değerde "Biyolojik Modifikasyon Sıvısı'na" dönüştürüyoruz. Lütfen bize ulaşın.
+
+Age of Z Origins'ye verdiğiniz destek için teşekkür eder, mutlu oyunlar dileriz.</tr>
+    <th>เรียน ท่านผู้บัญชาการ:
+
+หลังอัปเดต ระบบไททันจะถูกปรับปรุงดังนี้: 
+การอัพเกรดสกิลไททันจะไม่ใช้ไอเทม "โลหะเหลว" อีกต่อไป พร้อมทั้งปรับจำนวน "สารดัดแปลงสิ่งมีชีวิต" ที่หักใช้ด้วย
+
+เราเปลี่ยน "โลหะเหลว" ในกระเป๋าของคุณเป็น "สารดัดแปลงสิ่งมีชีวิต" ที่มีมูลค่าเทียบเท่ากันแล้ว กรุณาตรวจรับด้วย
+
+ขอบคุณที่ให้การสนับสนุน Age of Z Origins เล่นเกมให้สนุกนะ!</th>
+    <fi>Commander,
+
+After the update, we will have made the following adjustments to the Titan system:
+Titan Skill upgrades will no longer use the "Liquid Metal" item and also adjusted the number of "Creature Modify Fluid" needed.
+
+“Liquid Metal” already in your Bag has been converted to the “Creature Modify Fluid“ of equal value and sent to you via mail. Please collect your reward.
+
+Thank you for supporting Age of Z Origins. Have fun gaming.</fi>
+    <pl_PL>Szanowny Dowódco:
+
+Po aktualizacji, do systemu Tytanów zostaną wprowadzone następujące zmiany:
+Podczas ulepszania umiejętności Tytanów nie będzie można używać przedmiotu „Płynny metal”, jednocześnie zmieniono liczbę zużywanego „płynu transformującego organizmy”.
+
+W plecaku zamieniono „Płynny metal” na „płyn transformujący organizmy” o tej samej wartości, prosimy go odebrać.
+
+Dziękujemy za wsparcie dla Age of Z Origins i życzymy przyjemnej gry.</pl_PL>
+  </item>
+</root>

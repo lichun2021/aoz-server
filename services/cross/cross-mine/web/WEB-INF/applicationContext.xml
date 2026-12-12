@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig"
+		init-method="init"/>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="crossmineserver" init-method="init"
+		class="com.camelgames.crossmineserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.crossmineserver.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="storageManager" class="com.camelgames.crossmineserver.GameStorageManager" autowire="byName" init-method="init"/>
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.crossmineserver.schedule.CrossMineScheduleEventManager" autowire="byName"/>
+<!-- 	<bean id="worldEntityMessageManager" class="com.camelgames.crossmineserver.world.WorldLabaMessageManager" autowire="byName"/> -->
+	<bean id="worldEntityManager" class="com.camelgames.crossmineserver.world.WorldCrossMineEntityManager" autowire="byName"/>
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+	<bean id="battleStatLogger" class="com.camelgames.doomsdayserver.log.BattleStatLogger" autowire="byName">
+		<property name="tableName" value="battle_stat_log" />
+	</bean>
+	
+	<bean id="crossmineService" class="com.camelgames.crossmineserver.service.CrossMineService" autowire="byName"/>
+	<bean id="crossmineMessageService" class="com.camelgames.crossmineserver.service.CrossMineMessageService" autowire="byName"/>
+	<bean id="serverMaintainceService" class="com.camelgames.crossmineserver.service.ServerMaintainceService" autowire="byName"/>
+	<bean id="loggerService" class="com.camelgames.crossmineserver.service.CrossMineLoggerService" autowire="byName"/>
+</beans>

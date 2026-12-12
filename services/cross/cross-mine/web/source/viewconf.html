@@ -1,0 +1,54 @@
+<!doctype HTML>
+<html>
+<head>
+<title>配置数据显示</title>
+<meta charset="utf-8" />
+
+<script src="http://code.jquery.com/jquery-2.1.3.min.js"></script>
+<script src="json-viewer/jquery.json-viewer.js"></script>
+<link href="json-viewer/jquery.json-viewer.css" type="text/css"
+	rel="stylesheet" />
+
+<style type="text/css">
+body {
+	margin: 0 100px;
+	font-family: sans-serif;
+}
+
+textarea#json-input {
+	width: 100%;
+	height: 200px;
+}
+
+pre#json-renderer {
+	border: 1px solid #aaa;
+	padding: 0.5em 1.5em;
+}
+</style>
+
+<script>
+	(function() {
+		$.post("/api_test/testGetConf?fm=json", {}, function(result) {
+			try {
+				var input = eval('(' + result + ')');
+			} catch (error) {
+				return alert("Cannot eval JSON: " + error);
+			}
+			var options = {
+				collapsed : true,
+				withQuotes : true
+			};
+
+			$('#json-renderer').jsonViewer(input, options);
+
+		}
+
+		);
+	})();
+</script>
+</head>
+<body>
+	<div id="begin_query">请耐心等待几秒钟，由于配置数据比较大，需要比较多的内存....</div>
+	<div id="json-renderer"></div>
+</body>
+</html>

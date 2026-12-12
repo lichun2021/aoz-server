@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <type>1</type>
+    <value>13421991</value>
+    <target>2</target>
+    <itemId>67240190,1,1;</itemId>
+  </item>
+  <item>
+    <id>2</id>
+    <type>2</type>
+    <value>300</value>
+    <target>2</target>
+    <itemId>67240183,1,1;67240182,1,1;</itemId>
+  </item>
+</root>

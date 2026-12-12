@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <name>居民</name>
+    <des>探索解救可增加城市居民</des>
+    <levelMin>5</levelMin>
+    <levelMax>100</levelMax>
+    <times>2</times>
+    <reward>67240180,3;67240189,2;</reward>
+  </item>
+  <item>
+    <id>2</id>
+    <name>技能</name>
+    <des>探索可获得技能碎片、技能经验</des>
+    <levelMin>8</levelMin>
+    <levelMax>100</levelMax>
+    <times>2</times>
+    <reward>67240182,1;67240181,1;67240189,2;</reward>
+  </item>
+  <item>
+    <id>3</id>
+    <name>英雄</name>
+    <des>探索可获得英雄碎片、英雄经验</des>
+    <levelMin>10</levelMin>
+    <levelMax>100</levelMax>
+    <times>2</times>
+    <reward>67240183,1;67240177,3;67240189,2;</reward>
+  </item>
+</root>

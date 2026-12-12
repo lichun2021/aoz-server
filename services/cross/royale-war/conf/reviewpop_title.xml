@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <zh_CN>打怪首杀</zh_CN>
+    <en_US>打怪首杀</en_US>
+    <zh_TW>打怪首杀</zh_TW>
+    <zh_HK>打怪首杀</zh_HK>
+    <jp_JP>打怪首杀</jp_JP>
+    <ko_KR>打怪首杀</ko_KR>
+  </item>
+  <item>
+    <id>2</id>
+    <zh_CN>城堡达到等级</zh_CN>
+    <en_US>城堡达到等级</en_US>
+    <zh_TW>城堡达到等级</zh_TW>
+    <zh_HK>城堡达到等级</zh_HK>
+    <jp_JP>城堡达到等级</jp_JP>
+    <ko_KR>城堡达到等级</ko_KR>
+  </item>
+  <item>
+    <id>3</id>
+    <zh_CN>攻城胜利</zh_CN>
+    <en_US>攻城胜利</en_US>
+    <zh_TW>攻城胜利</zh_TW>
+    <zh_HK>攻城胜利</zh_HK>
+    <jp_JP>攻城胜利</jp_JP>
+    <ko_KR>攻城胜利</ko_KR>
+  </item>
+  <item>
+    <id>4</id>
+    <zh_CN>防守胜利</zh_CN>
+    <en_US>防守胜利</en_US>
+    <zh_TW>防守胜利</zh_TW>
+    <zh_HK>防守胜利</zh_HK>
+    <jp_JP>防守胜利</jp_JP>
+    <ko_KR>防守胜利</ko_KR>
+  </item>
+</root>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>50397363</gid>
+    <name>能量充沛Lv.1</name>
+    <desc>在战斗开始后的前7秒内，攻击提升60%</desc>
+    <effectdata>7</effectdata>
+  </item>
+  <item>
+    <gid>50397364</gid>
+    <name>爆能炮Lv.1</name>
+    <desc>每攻击9s后额外释放一发爆能炮，对单个敌人造成1.5倍伤害，优先攻击后排单位</desc>
+    <effectdata>9</effectdata>
+  </item>
+</root>

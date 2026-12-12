@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <severDay>30</severDay>
+    <monster>17039430,1,1000;</monster>
+  </item>
+  <item>
+    <severDay>90</severDay>
+    <monster>17039430,1,1000;</monster>
+  </item>
+  <item>
+    <severDay>180</severDay>
+    <monster>17039430,1,1000;</monster>
+  </item>
+  <item>
+    <severDay>300</severDay>
+    <monster>17039430,1,1000;</monster>
+  </item>
+  <item>
+    <severDay>999999</severDay>
+    <monster>17039430,1,1000;</monster>
+  </item>
+</root>

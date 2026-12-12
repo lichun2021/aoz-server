@@ -1,0 +1,8 @@
+compiler.enableProjectSettings=true
+compiler.javaOutputDirectory=src
+compiler.protocFilePath=D\:\\protobuf-2.4.0\\protoc.exe
+eclipse.preferences.version=1
+general.enableProjectSettings=true
+paths.directoryPaths=${workspace_loc\:/${project}/protobuf/schema}
+paths.filesInMultipleDirectories=true
+paths.filesInOneDirectoryOnly=false

@@ -1,0 +1,148 @@
+<!doctype HTML>
+<html>
+  <head>
+    <title>战斗数据查询</title>
+    <meta charset="utf-8" />
+
+    <script src="http://code.jquery.com/jquery-2.1.3.min.js"></script>
+    <script src="json-viewer/jquery.json-viewer.js"></script>
+    <link href="json-viewer/jquery.json-viewer.css" type="text/css" rel="stylesheet" />
+
+    <style type="text/css">
+body {
+  margin: 0 100px;
+  font-family: sans-serif;
+}
+textarea#json-input {
+  width: 100%;
+  height: 200px;
+}
+pre#json-renderer {
+  border: 1px solid #aaa;
+  padding: 0.5em 1.5em;
+}
+
+.test_box {
+    width: 100%; 
+    min-height: 24px; 
+    max-height: 96px;
+    _height: 24px; 
+    margin-left: auto; 
+    margin-right: auto; 
+    padding: 3px; 
+    outline: 0; 
+    border: 1px solid #a0b3d6; 
+    font-size: 12px; 
+    word-wrap: break-word;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-user-modify: read-plaintext-only;
+}
+    </style>
+
+    <script>
+    
+    $.fn.extend({
+        txtaAutoHeight: function () {
+            return this.each(function () {
+                var $this = $(this);
+                if (!$this.attr('initAttrH')) {
+                    $this.attr('initAttrH', $this.outerHeight());
+                }
+                setAutoHeight(this).on('input', function () {
+                    setAutoHeight(this);
+                });
+            });
+            function setAutoHeight(elem) {
+                var $obj = $(elem);
+                return $obj.css({ height: $obj.attr('initAttrH'), 'overflow-y': 'hidden' }).height(elem.scrollHeight);
+            }
+        }
+    });
+
+	
+	function getBattleInfo(obj,ts,id){
+		var pd = $(obj).parents("div:eq(0)");
+		
+
+		var testDiv = $(pd).find("textarea.test_box:eq(0)");
+		//alert(testDiv.attr("class"));
+
+		$.post("/api_test/testAny?fm=json&v1=test_get_battle_info&v4="+id+"&v5=" + ts, {}, function(result){
+			 var jdata= JSON.parse(result);
+			 $(testDiv).show();
+			 testDiv.val(JSON.stringify(jdata.data));
+			
+			 $(testDiv).txtaAutoHeight();
+			
+		}
+		)
+		
+		
+	
+	
+	}
+    
+ $(document).ready(
+		 function() {
+		$(":button").click(function(){
+			var confName=$("#viewAttr").val();
+			var userId=-1;
+			$("#begin_query").show();
+			
+			if($.isNumeric(confName )) {
+				userId = confName;
+			}
+			
+			$.post("/api_test/testAny?v1=test_get_battle_list&user_name=" + confName+"&user_id="+userId, {}, function(result){
+		    try {
+				$("#result").html("");			
+				confInput= JSON.parse(result);
+				if(confInput.succ==false){
+					$("#result").html(result);
+					return;
+				}
+		    	var battles= confInput.data;
+		    	var items = battles.vtbs;
+				len = items.length;
+				if (len == 0 ) {
+					return alert("没有找到用户 " + confName + " 的战斗日志");
+				}
+				for (i = 0; i < len; i++) {
+
+				$("#result")
+					s = "<div id='"+items[i].id+"'>";
+					s += "时间:" + items[i].t+ " <a name=\"battle_id_a\" onclick=\"getBattleInfo(this,"+items[i].tl+","+items[i].id+")\" href=\"javascript:void(0);\">battleId:" + items[i].battle +   
+					"</a> users:" + items[i].users +",filepath:"+items[i].path + " battleType:"+items[i].method+" <br>";
+					
+					s += "<textarea class=\"test_box\"></textarea><br>";
+					s +="</div>";
+				
+					$("#result").html($("#result").html()+s);
+					
+				}
+				
+				$("textarea").each(function(){
+					$(this).hide();
+				})
+				
+		    }
+		    catch (error) {
+		      return alert("Cannot eval JSON: " + error);
+		    }
+			}
+					
+			);
+		});
+	
+});
+
+    </script>
+  </head>
+  <body>
+	<div>玩家输入输出消息查看系统</div>  
+	<div>玩家名称或者id:<input id = "viewAttr" type="text" /> <input  type=button value="提交"/></div>
+    <div id="result"></div>
+    <div id="json-renderer"></div>	
+  </body>
+</html>

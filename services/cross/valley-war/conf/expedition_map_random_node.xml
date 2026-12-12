@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <zoneId>1</zoneId>
+    <mineCount>0</mineCount>
+    <minePool></minePool>
+  </item>
+  <item>
+    <zoneId>2</zoneId>
+    <mineCount>0</mineCount>
+    <minePool></minePool>
+  </item>
+  <item>
+    <zoneId>3</zoneId>
+    <mineCount>5</mineCount>
+    <minePool>17039444,1,1000;</minePool>
+  </item>
+  <item>
+    <zoneId>4</zoneId>
+    <mineCount>15</mineCount>
+    <minePool>17039444,1,1000;</minePool>
+  </item>
+  <item>
+    <zoneId>5</zoneId>
+    <mineCount>0</mineCount>
+    <minePool></minePool>
+  </item>
+</root>

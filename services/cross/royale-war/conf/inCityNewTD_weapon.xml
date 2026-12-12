@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <type>1</type>
+    <openEnergy>0</openEnergy>
+    <workTime>0</workTime>
+    <speed>5000</speed>
+    <gid>269156354</gid>
+    <attackData>0.03,7</attackData>
+  </item>
+  <item>
+    <type>2</type>
+    <openEnergy>300</openEnergy>
+    <workTime>8</workTime>
+    <speed>3000</speed>
+    <gid>269221890</gid>
+    <attackData>1.33,450,110</attackData>
+  </item>
+  <item>
+    <type>3</type>
+    <openEnergy>800</openEnergy>
+    <workTime>10</workTime>
+    <speed>2000</speed>
+    <gid>269352962</gid>
+    <attackData>1,600,32</attackData>
+  </item>
+</root>

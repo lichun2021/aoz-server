@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="valleywarserver" init-method="init"
+		class="com.camelgames.valleywarserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.valleywarserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.valleywarserver.rpc.filter.SyncFilter"
+					autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="storageManager" class="com.camelgames.valleywarserver.GameStorageManager" autowire="byName" init-method="init"></bean>
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.valleywarserver.schedule.ScheduleEventManager" autowire="byName"></bean>
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init" autowire="byName"></bean>
+	<bean id="WorldsurvialMessageManager" class="com.camelgames.valleywarserver.world.WorldMessageManager" autowire="byName"></bean>
+	<bean id="worldEntityManager" class="com.camelgames.valleywarserver.world.WorldEntityManager" autowire="byName"></bean>
+	<bean id="worldServerManager" class="com.camelgames.valleywarserver.world.WorldServerManager" autowire="byName"></bean>	
+	<bean id="WorldValleyWarManager" class="com.camelgames.valleywarserver.world.WorldValleyWarManager" autowire="byName"></bean>
+	
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+
+
+	<bean id="valleyWarService" class="com.camelgames.valleywarserver.service.ValleyWarService" autowire="byName"></bean>
+	<bean id="valleyWarManager" class="com.camelgames.valleywarserver.service.ValleyWarManager" autowire="byName"></bean>
+	<bean id="valleyBattleService" class="com.camelgames.valleywarserver.service.ValleyBattleService" autowire="byName"></bean>
+	<bean id="loggerService" class="com.camelgames.valleywarserver.service.LoggerService" autowire="byName"></bean>	 	 
+	<bean id="ValleyMailService" class="com.camelgames.valleywarserver.service.ValleyMailService" autowire="byName"></bean>
+	<bean id="BattleService" class="com.camelgames.valleywarserver.service.battle.BattleService" autowire="byName"></bean>
+	<bean id="valleywarSystemConfigService" class="com.camelgames.valleywarserver.service.ValleywarSystemConfigService" autowire="byName"></bean>
+
+
+	<bean id="threeKingdomService" class="com.camelgames.valleywarserver.service.threekingdom.ThreeKingdomCenterService" autowire="byName"></bean>
+	<bean id="worldTKWarManager" class="com.camelgames.valleywarserver.world.WorldTKWarManager" autowire="byName"></bean>	
+	<bean id="worldAllianceLockManager" class="com.camelgames.valleywarserver.world.WorldAllianceLockManager" autowire="byName"></bean>
+	<bean id="threeKingdomMailService" class="com.camelgames.valleywarserver.service.threekingdom.ThreeKingdomMailService" autowire="byName"></bean>
+
+	
+</beans>

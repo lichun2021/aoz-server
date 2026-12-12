@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <slotNum>6</slotNum>
+    <freeNum>2</freeNum>
+    <totalNum>20</totalNum>
+    <refreshMojo>50;50;100;100;100;150;150;150;150;250;250;250;250;500;500;500;500;500;</refreshMojo>
+    <group1Rate>0,0;1,800;2,200;</group1Rate>
+    <group2Rate>0,0;1,700;2,300;</group2Rate>
+    <group3Rate>0,0;1,350;2,650;</group3Rate>
+  </item>
+</root>

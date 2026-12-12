@@ -1,0 +1,2523 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>16842755</id>
+    <zh_CN>城堡</zh_CN>
+    <en_US>Castle</en_US>
+    <zh_TW>城堡</zh_TW>
+    <zh_HK>城堡</zh_HK>
+    <jp_JP>城</jp_JP>
+    <ko_KR>성</ko_KR>
+    <nl>Kasteel</nl>
+    <de>Burg</de>
+    <it>Castello</it>
+    <pt>Castelo</pt>
+    <vn>Thành lũy</vn>
+    <indo>Kastil</indo>
+    <th>ปราสาท</th>
+    <ru>Замок</ru>
+    <fr>Château</fr>
+    <es>Castillo</es>
+    <ar>القلعة</ar>
+  </item>
+  <item>
+    <id>16842769</id>
+    <zh_CN>城墙</zh_CN>
+    <en_US>Castle Wall</en_US>
+    <zh_TW>城墻</zh_TW>
+    <zh_HK>城墻</zh_HK>
+    <jp_JP>城壁</jp_JP>
+    <ko_KR>성벽</ko_KR>
+    <nl>Kasteel Muur</nl>
+    <de>Burgmauer</de>
+    <it>Mura del Castello</it>
+    <pt>Muralha do Castelo</pt>
+    <vn>Tường thành</vn>
+    <indo>Dinding kastil</indo>
+    <th>กำแพงเมือง</th>
+    <ru>Стена замка</ru>
+    <fr>Mur du Château</fr>
+    <es>Muro del Castillo</es>
+    <ar>جدار القلعة</ar>
+  </item>
+  <item>
+    <id>16842774</id>
+    <zh_CN>侦察塔</zh_CN>
+    <en_US>Watchtower</en_US>
+    <zh_TW>偵察塔</zh_TW>
+    <zh_HK>偵察塔</zh_HK>
+    <jp_JP>偵察塔</jp_JP>
+    <ko_KR>정찰 탑</ko_KR>
+    <nl>Uitkijktoren</nl>
+    <de>Wachturm</de>
+    <it>Torre di guardia</it>
+    <pt>Torre de Vigia</pt>
+    <vn>Tháp trinh sát</vn>
+    <indo>Menara</indo>
+    <th>หอสำรวจ</th>
+    <ru>Сторожевая башня</ru>
+    <fr>Tour de Guet</fr>
+    <es>Atalaya</es>
+    <ar>برج المراقبة</ar>
+  </item>
+  <item>
+    <id>16842773</id>
+    <zh_CN>战争广场</zh_CN>
+    <en_US>Drill Grounds</en_US>
+    <zh_TW>戰爭廣場</zh_TW>
+    <zh_HK>戰爭廣場</zh_HK>
+    <jp_JP>戦争広場</jp_JP>
+    <ko_KR>전쟁 광장</ko_KR>
+    <nl>Verzamelplaats</nl>
+    <de>Heerlager</de>
+    <it>Campo d\'addestramento</it>
+    <pt>Áreas Abertas</pt>
+    <vn>Quảng trường chiến tranh</vn>
+    <indo>Taman Pelatihan</indo>
+    <th>สนามสงคราม</th>
+    <ru>Место построения</ru>
+    <fr>Terrains d\'entraînement</fr>
+    <es>Perforar pozo</es>
+    <ar>أراضي الحفر</ar>
+  </item>
+  <item>
+    <id>16842772</id>
+    <zh_CN>军事大厅</zh_CN>
+    <en_US>Hall of War</en_US>
+    <zh_TW>軍事大廳</zh_TW>
+    <zh_HK>軍事大廳</zh_HK>
+    <jp_JP>軍事ホール</jp_JP>
+    <ko_KR>군사 로비</ko_KR>
+    <nl>Oorlogshal</nl>
+    <de>Halle des Krieges</de>
+    <it>Sala della Guerra</it>
+    <pt>Salão de Guerra</pt>
+    <vn>Phòng quân sự</vn>
+    <indo>Aula Perang</indo>
+    <th>โถงกลาโหม</th>
+    <ru>Зал войны</ru>
+    <fr>Hall de Guerre</fr>
+    <es>Sala de guerra</es>
+    <ar>صالة الحرب</ar>
+  </item>
+  <item>
+    <id>16842775</id>
+    <zh_CN>政务中心</zh_CN>
+    <en_US>Event Hall</en_US>
+    <zh_TW>政務中心</zh_TW>
+    <zh_HK>政務中心</zh_HK>
+    <jp_JP>財務センター</jp_JP>
+    <ko_KR>정무 센터</ko_KR>
+    <nl>Evenement Hal</nl>
+    <de>Eventhalle</de>
+    <it>Sala Eventi</it>
+    <pt>Salão de Eventos</pt>
+    <vn>Trung tâm chính trị</vn>
+    <indo>Aula acara</indo>
+    <th>ศูนย์ราชการ</th>
+    <ru>Зал ивентов</ru>
+    <fr>Hall des activités</fr>
+    <es>Salón de eventos</es>
+    <ar>قاعة الأحداث</ar>
+  </item>
+  <item>
+    <id>16842770</id>
+    <zh_CN>熔炼工坊</zh_CN>
+    <en_US>Blacksmith</en_US>
+    <zh_TW>熔煉工坊</zh_TW>
+    <zh_HK>熔煉工坊</zh_HK>
+    <jp_JP>鍛冶屋</jp_JP>
+    <ko_KR>정련 공장</ko_KR>
+    <nl>Smederij</nl>
+    <de>Schmiede</de>
+    <it>Fabbro</it>
+    <pt>Ferreiro</pt>
+    <vn>Lò rèn</vn>
+    <indo>Pandai Besi</indo>
+    <th>โรงหลอม</th>
+    <ru>Кузница</ru>
+    <fr>Forge</fr>
+    <es>Herrereria</es>
+    <ar>ورشه الحداد</ar>
+  </item>
+  <item>
+    <id>16908301</id>
+    <zh_CN>急救营地</zh_CN>
+    <en_US>Medic Tent</en_US>
+    <zh_TW>急救營地</zh_TW>
+    <zh_HK>急救營地</zh_HK>
+    <jp_JP>救急幕舎</jp_JP>
+    <ko_KR>응급 처치 영지</ko_KR>
+    <nl>Verzorgingstent</nl>
+    <de>Sanitätszelt</de>
+    <it>Tenda medica</it>
+    <pt>Tenda Médica</pt>
+    <vn>Trại cấp cứu</vn>
+    <indo>Tenda medis</indo>
+    <th>ค่ายปฐมพยาบาล</th>
+    <ru>Медицинская палатка</ru>
+    <fr>Tente de Soin</fr>
+    <es>Tienda médica</es>
+    <ar>خيمة الأدوية</ar>
+  </item>
+  <item>
+    <id>16908299</id>
+    <zh_CN>士兵训练营</zh_CN>
+    <en_US>Training Grounds</en_US>
+    <zh_TW>士兵訓練營</zh_TW>
+    <zh_HK>士兵訓練營</zh_HK>
+    <jp_JP>練兵場</jp_JP>
+    <ko_KR>병사 훈련장</ko_KR>
+    <nl>Trainingskamp</nl>
+    <de>Trainingsgelände</de>
+    <it>Campi di Allenamento</it>
+    <pt>Áreas de Treinamento</pt>
+    <vn>Trại huấn luyện binh sĩ</vn>
+    <indo>Taman training</indo>
+    <th>ค่ายฝึกทหาร</th>
+    <ru>Подготовка построения</ru>
+    <fr>Terrains d\'entraînement</fr>
+    <es>Campos de entrenamiento</es>
+    <ar>أراضي التدريب</ar>
+  </item>
+  <item>
+    <id>16842767</id>
+    <zh_CN>仓库</zh_CN>
+    <en_US>Depot</en_US>
+    <zh_TW>倉庫</zh_TW>
+    <zh_HK>倉庫</zh_HK>
+    <jp_JP>倉庫</jp_JP>
+    <ko_KR>창고</ko_KR>
+    <nl>Opslagplaats</nl>
+    <de>Depot</de>
+    <it>Deposito</it>
+    <pt>Depósito</pt>
+    <vn>Nhà kho</vn>
+    <indo>Depot</indo>
+    <th>คลัง</th>
+    <ru>Склад</ru>
+    <fr>Dépôt</fr>
+    <es>Deposito</es>
+    <ar>متسودع</ar>
+  </item>
+  <item>
+    <id>16842765</id>
+    <zh_CN>使馆</zh_CN>
+    <en_US>Embassy</en_US>
+    <zh_TW>使館</zh_TW>
+    <zh_HK>使館</zh_HK>
+    <jp_JP>大使館</jp_JP>
+    <ko_KR>대사관</ko_KR>
+    <nl>Ambassade</nl>
+    <de>Botschaft</de>
+    <it>Ambasciata</it>
+    <pt>Embaixada</pt>
+    <vn>Đại sứ quán</vn>
+    <indo>Kedutaan</indo>
+    <th>สถานทูต</th>
+    <ru>Посольство</ru>
+    <fr>Ambassade</fr>
+    <es>Embajada</es>
+    <ar>السفارة</ar>
+  </item>
+  <item>
+    <id>16842757</id>
+    <zh_CN>医院</zh_CN>
+    <en_US>Hospital</en_US>
+    <zh_TW>醫院</zh_TW>
+    <zh_HK>醫院</zh_HK>
+    <jp_JP>病院</jp_JP>
+    <ko_KR>병원</ko_KR>
+    <nl>Hospitaal</nl>
+    <de>Krankenhaus</de>
+    <it>Ospedale</it>
+    <pt>Hospital</pt>
+    <vn>Y viện</vn>
+    <indo>Rumah sakit</indo>
+    <th>รพ.</th>
+    <ru>Госпиталь</ru>
+    <fr>Hôpital</fr>
+    <es>Hospital</es>
+    <ar>المستشفى</ar>
+  </item>
+  <item>
+    <id>16842759</id>
+    <zh_CN>学院</zh_CN>
+    <en_US>College</en_US>
+    <zh_TW>學院</zh_TW>
+    <zh_HK>學院</zh_HK>
+    <jp_JP>学院</jp_JP>
+    <ko_KR>학원</ko_KR>
+    <nl>Universiteit</nl>
+    <de>Akademie</de>
+    <it>College</it>
+    <pt>Universidade</pt>
+    <vn>Học viện</vn>
+    <indo>Perguruan tinggi</indo>
+    <th>โรงเรียน</th>
+    <ru>Колледж</ru>
+    <fr>Université</fr>
+    <es>Universidad</es>
+    <ar>الجامعة</ar>
+  </item>
+  <item>
+    <id>16842761</id>
+    <zh_CN>兵营</zh_CN>
+    <en_US>Barracks</en_US>
+    <zh_TW>兵營</zh_TW>
+    <zh_HK>兵營</zh_HK>
+    <jp_JP>兵舎</jp_JP>
+    <ko_KR>병영</ko_KR>
+    <nl>Kazerne</nl>
+    <de>Kasernen</de>
+    <it>Caserma</it>
+    <pt>Quartéis</pt>
+    <vn>Binh trại</vn>
+    <indo>Barak</indo>
+    <th>ค่ายทหาร</th>
+    <ru>Казармы</ru>
+    <fr>Casernes</fr>
+    <es>Cuarteles</es>
+    <ar>الوحدات</ar>
+  </item>
+  <item>
+    <id>16908293</id>
+    <zh_CN>采石场</zh_CN>
+    <en_US>Stone Mine</en_US>
+    <zh_TW>采石場</zh_TW>
+    <zh_HK>采石場</zh_HK>
+    <jp_JP>採石場</jp_JP>
+    <ko_KR>채석장</ko_KR>
+    <nl>Steenmijn</nl>
+    <de>Steinmine</de>
+    <it>Miniera di pietra</it>
+    <pt>Mina de Pedra</pt>
+    <vn>Mỏ khai thác đá</vn>
+    <indo>Tambang Batu</indo>
+    <th>ลานเก็บหิน</th>
+    <ru>Каменная шахта</ru>
+    <fr>Mine de pierre</fr>
+    <es>Mina de piedra</es>
+    <ar>منجم الحجر</ar>
+  </item>
+  <item>
+    <id>16908295</id>
+    <zh_CN>铁矿场</zh_CN>
+    <en_US>Iron Mine</en_US>
+    <zh_TW>鐵礦場</zh_TW>
+    <zh_HK>鐵礦場</zh_HK>
+    <jp_JP>鉄鉱石場</jp_JP>
+    <ko_KR>철광장</ko_KR>
+    <nl>Ijzermijn</nl>
+    <de>Eisenmine</de>
+    <it>Miniera di ferro</it>
+    <pt>Mina de Ferro</pt>
+    <vn>Mỏ quặng sắt</vn>
+    <indo>Tambang Besi</indo>
+    <th>ลานแร่เหล็ก</th>
+    <ru>Железный рудник</ru>
+    <fr>Mine de fer</fr>
+    <es>Mina de hierro</es>
+    <ar>منجم الحديد</ar>
+  </item>
+  <item>
+    <id>16908297</id>
+    <zh_CN>农场</zh_CN>
+    <en_US>Farm</en_US>
+    <zh_TW>農場</zh_TW>
+    <zh_HK>農場</zh_HK>
+    <jp_JP>農場</jp_JP>
+    <ko_KR>농장</ko_KR>
+    <nl>Boerderij</nl>
+    <de>Bauernhof</de>
+    <it>Fattoria</it>
+    <pt>Fazenda</pt>
+    <vn>Nông trường</vn>
+    <indo>Pertanian</indo>
+    <th>ฟาร์ม</th>
+    <ru>Ферма</ru>
+    <fr>Ferme</fr>
+    <es>Granja</es>
+    <ar>المزرعة</ar>
+  </item>
+  <item>
+    <id>16908291</id>
+    <zh_CN>伐木场</zh_CN>
+    <en_US>Sawmill</en_US>
+    <zh_TW>伐木場</zh_TW>
+    <zh_HK>伐木場</zh_HK>
+    <jp_JP>伐採場</jp_JP>
+    <ko_KR>벌목장</ko_KR>
+    <nl>Houtzagerij</nl>
+    <de>Sägewerk</de>
+    <it>Segheria</it>
+    <pt>Serraria</pt>
+    <vn>Nơi đốn củi</vn>
+    <indo>Pengergajian</indo>
+    <th>ลานตัดไม้</th>
+    <ru>Лесопилка</ru>
+    <fr>Scierie</fr>
+    <es>Aserradero</es>
+    <ar>معمل الخشب</ar>
+  </item>
+  <item>
+    <id>17039365</id>
+    <zh_CN>储木场</zh_CN>
+    <en_US>Wood Yard</en_US>
+    <zh_TW>儲木場</zh_TW>
+    <zh_HK>儲木場</zh_HK>
+    <jp_JP>伐採場</jp_JP>
+    <ko_KR>저축 목장</ko_KR>
+    <nl>Hout Tuin</nl>
+    <de>Waldgebiet</de>
+    <it>Cortile di legno</it>
+    <pt>Pátio de Madeira</pt>
+    <vn>Bãi trữ gỗ</vn>
+    <indo>Ladang Kayu</indo>
+    <th>ลานเก็บไม้</th>
+    <ru>Древесный двор</ru>
+    <fr>Forêt</fr>
+    <es>Yarda de madera</es>
+    <ar>ساحة الخشب</ar>
+  </item>
+  <item>
+    <id>17039367</id>
+    <zh_CN>精炼场</zh_CN>
+    <en_US>Iron Refinery</en_US>
+    <zh_TW>精煉場</zh_TW>
+    <zh_HK>精煉場</zh_HK>
+    <jp_JP>精錬場</jp_JP>
+    <ko_KR>정련장</ko_KR>
+    <nl>Ijzer Raffinaderij</nl>
+    <de>Eisenraffinerie</de>
+    <it>Raffineria di ferro</it>
+    <pt>Refinaria de Ferro</pt>
+    <vn>Nơi tinh luyện</vn>
+    <indo>PerKilangan Besi</indo>
+    <th>ลานหลอม</th>
+    <ru>Завод по производству железа</ru>
+    <fr>Raffinerie de fer</fr>
+    <es>Refinería de hierro</es>
+    <ar>مصنع الحديد</ar>
+  </item>
+  <item>
+    <id>17039369</id>
+    <zh_CN>储石场</zh_CN>
+    <en_US>Stone Quarry</en_US>
+    <zh_TW>儲石場</zh_TW>
+    <zh_HK>儲石場</zh_HK>
+    <jp_JP>採石場</jp_JP>
+    <ko_KR>축석장</ko_KR>
+    <nl>Steengroeve</nl>
+    <de>Steinbruch</de>
+    <it>Cava di pietra</it>
+    <pt>Jazida de Pedra</pt>
+    <vn>Nơi trữ đá</vn>
+    <indo>Tambang batu</indo>
+    <th>ลานเก็บหิน</th>
+    <ru>Каменный карьер</ru>
+    <fr>Carrière de pierre</fr>
+    <es>Cantera de piedra</es>
+    <ar>المحجر</ar>
+  </item>
+  <item>
+    <id>17039371</id>
+    <zh_CN>宝石矿洞</zh_CN>
+    <en_US>Gem Mine</en_US>
+    <zh_TW>寶石礦洞</zh_TW>
+    <zh_HK>寶石礦洞</zh_HK>
+    <jp_JP>宝石鉱山</jp_JP>
+    <ko_KR>보석 광 공</ko_KR>
+    <nl>Edelsteen Mijn</nl>
+    <de>Edelsteinmine</de>
+    <it>Miniera di gemme</it>
+    <pt>Mina de Pedras Preciosas</pt>
+    <vn>Động đá quý</vn>
+    <indo>Tambang permata</indo>
+    <th>ถ้ำหินวิเศษ</th>
+    <ru>Шахта драгоценных камней</ru>
+    <fr>Mine de Gemmes</fr>
+    <es>Mina de gemas</es>
+    <ar>منجم الألماس</ar>
+  </item>
+  <item>
+    <id>17039363</id>
+    <zh_CN>农庄</zh_CN>
+    <en_US>Farmstead</en_US>
+    <zh_TW>農莊</zh_TW>
+    <zh_HK>農莊</zh_HK>
+    <jp_JP>農村</jp_JP>
+    <ko_KR>농장</ko_KR>
+    <nl>Boerenhofstede</nl>
+    <de>Bauernhof</de>
+    <it>Cascina</it>
+    <pt>Chácara</pt>
+    <vn>Nông trang</vn>
+    <indo>Rumah Pertanian</indo>
+    <th>ไร่นา</th>
+    <ru>Усадьба</ru>
+    <fr>Grande Ferme</fr>
+    <es>Alquería</es>
+    <ar>مباني المزرعة</ar>
+  </item>
+  <item>
+    <id>17039373</id>
+    <zh_CN>超级农庄</zh_CN>
+    <en_US>Elite Farmstead</en_US>
+    <zh_TW>超級農莊</zh_TW>
+    <zh_HK>超級農莊</zh_HK>
+    <jp_JP>特級農村</jp_JP>
+    <ko_KR>슈퍼 농장</ko_KR>
+    <nl>Elite Boerenhofstede</nl>
+    <de>Elite Bauernhof</de>
+    <it>Cascina Elite</it>
+    <pt>Chácara de Elite</pt>
+    <vn>Nông trường siêu cấp</vn>
+    <indo>Rumah Pertanian Elit</indo>
+    <th>ไร่นาซุปเปอร์</th>
+    <ru>Элитная усадьба</ru>
+    <fr>Grande ferme élite</fr>
+    <es>Alquería elite</es>
+    <ar>مباني مزرعة منتخبة</ar>
+  </item>
+  <item>
+    <id>17039375</id>
+    <zh_CN>超级储木场</zh_CN>
+    <en_US>Elite Wood Yard</en_US>
+    <zh_TW>超級儲木場</zh_TW>
+    <zh_HK>超級儲木場</zh_HK>
+    <jp_JP>特級伐採場</jp_JP>
+    <ko_KR>슈퍼 축목장</ko_KR>
+    <nl>Elite Hout Tuin</nl>
+    <de>Elite Wald</de>
+    <it>Cortile di legno Elite</it>
+    <pt>Pátio de Madeira de Elite</pt>
+    <vn>Nơi trữ gỗ siêu cấp</vn>
+    <indo>Ladang Kayu Elit</indo>
+    <th>ลานเก็บไม้ซุปเปอร์</th>
+    <ru>Элитный деревянный двор</ru>
+    <fr>Forêt élite</fr>
+    <es>Yarda de madera Elite</es>
+    <ar>ساحة الخشب المنتخبة</ar>
+  </item>
+  <item>
+    <id>17039377</id>
+    <zh_CN>超级精炼场</zh_CN>
+    <en_US>Elite Iron Refinery</en_US>
+    <zh_TW>超級精煉場</zh_TW>
+    <zh_HK>超級精煉場</zh_HK>
+    <jp_JP>特級精錬場</jp_JP>
+    <ko_KR>슈퍼 정련장</ko_KR>
+    <nl>Elite Ijzer Raffinaderij</nl>
+    <de>Elite Eisenraffinerie</de>
+    <it>Raffineria di ferro Elite</it>
+    <pt>Refinaria de Ferro de Elite</pt>
+    <vn>Nơi tinh luyện siêu cấp</vn>
+    <indo>Perkilngan Besi Elit</indo>
+    <th>ลานหลอมซุปเปอร์</th>
+    <ru>Элитный завод по производству железа</ru>
+    <fr>Raffinerie de fer élite</fr>
+    <es>Refinería de hierro Elite</es>
+    <ar>مصنع الحديد المنتخب</ar>
+  </item>
+  <item>
+    <id>17039379</id>
+    <zh_CN>超级储石场</zh_CN>
+    <en_US>Elite Stone Quarry</en_US>
+    <zh_TW>超級儲石場</zh_TW>
+    <zh_HK>超級儲石場</zh_HK>
+    <jp_JP>特級採石場</jp_JP>
+    <ko_KR>슈퍼 축석장</ko_KR>
+    <nl>Elite Steengroeve</nl>
+    <de>Elite Steinbruch</de>
+    <it>Cava di Pietra Elite</it>
+    <pt>Jazida de Pedra de Elite</pt>
+    <vn>Nơi trữ đá siêu cấp</vn>
+    <indo>Tambang Batu Elit</indo>
+    <th>ลานเก็บหินซุปเปอร์</th>
+    <ru>Элитный каменный карьер</ru>
+    <fr>Carrière de pierre élite</fr>
+    <es>Cantera de piedra elite</es>
+    <ar>المحجر المنتخب</ar>
+  </item>
+  <item>
+    <id>17039381</id>
+    <zh_CN>超级宝石矿洞</zh_CN>
+    <en_US>Elite Gem Mine</en_US>
+    <zh_TW>超級寶石礦洞</zh_TW>
+    <zh_HK>超級寶石礦洞</zh_HK>
+    <jp_JP>特級宝石鉱山</jp_JP>
+    <ko_KR>슈퍼 보석 광산</ko_KR>
+    <nl>Elite Edelsteen Mijn</nl>
+    <de>Elite Edelsteinmine</de>
+    <it>Miniera di Gemme Elite</it>
+    <pt>Mina de Pedras Preciosas de Elite</pt>
+    <vn>Động đá quý siêu cấp</vn>
+    <indo>Tambang Permata Elit</indo>
+    <th>ถ้ำหินวิเศษซุปเปอร์</th>
+    <ru>Элитная шахта драгоценных камней</ru>
+    <fr>Mine de Gemmes élite</fr>
+    <es>Mina de gemas élite</es>
+    <ar>منجم الألماس المنتخب</ar>
+  </item>
+  <item>
+    <id>16973827</id>
+    <zh_CN>联盟主殿</zh_CN>
+    <en_US>Alliance Castle</en_US>
+    <zh_TW>聯盟主殿</zh_TW>
+    <zh_HK>聯盟主殿</zh_HK>
+    <jp_JP>連盟本堂</jp_JP>
+    <ko_KR>연맹 주전</ko_KR>
+    <nl>Alliantie Kasteel</nl>
+    <de>Allianzburg</de>
+    <it>Castello dell\'Alleanza</it>
+    <pt>Castelo da Aliança</pt>
+    <vn>Điện chính liên minh</vn>
+    <indo>Kastil Perserikatan</indo>
+    <th>โถงหลักพันธมิตร</th>
+    <ru>Замок Альянса</ru>
+    <fr>Château d\'alliance</fr>
+    <es>Castillo de la Alianza</es>
+    <ar>قلعة الحلفاء</ar>
+  </item>
+  <item>
+    <id>16973829</id>
+    <zh_CN>联盟要塞</zh_CN>
+    <en_US>Alliance Fort</en_US>
+    <zh_TW>聯盟要塞</zh_TW>
+    <zh_HK>聯盟要塞</zh_HK>
+    <jp_JP>連盟要塞</jp_JP>
+    <ko_KR>연맹 요새</ko_KR>
+    <nl>Alliantie Fort</nl>
+    <de>Allianz Fort</de>
+    <it>Forte dell\'Alleanza</it>
+    <pt>Forte da Aliança</pt>
+    <vn>Điểm chốt liên minh</vn>
+    <indo>Benteng Perserikatan</indo>
+    <th>ด่านสำคัญพันธมิตร</th>
+    <ru>Форт альянса</ru>
+    <fr>Le Fort d\'alliance</fr>
+    <es>Fuerte de la alianza</es>
+    <ar>حصن الحلف</ar>
+  </item>
+  <item>
+    <id>16973831</id>
+    <zh_CN>战神殿堂</zh_CN>
+    <en_US>War Temple</en_US>
+    <zh_TW>戰神殿堂</zh_TW>
+    <zh_HK>戰神殿堂</zh_HK>
+    <jp_JP>アレスの宮殿</jp_JP>
+    <ko_KR>전신의 전당</ko_KR>
+    <nl>Tempel van de Oorlog</nl>
+    <de>Tempel des Krieges</de>
+    <it>Tempio della Guerra</it>
+    <pt>Templo de Guerra</pt>
+    <vn>Điện chiến thần</vn>
+    <indo>Kuil Perang</indo>
+    <th>โถงเทพนักรบ</th>
+    <ru>Храм войны</ru>
+    <fr>Temps de Guerre</fr>
+    <es>Templo de la guerra</es>
+    <ar>معبد الحرب</ar>
+  </item>
+  <item>
+    <id>16973833</id>
+    <zh_CN>精灵古树</zh_CN>
+    <en_US>Elven Oak</en_US>
+    <zh_TW>精靈古樹</zh_TW>
+    <zh_HK>精靈古樹</zh_HK>
+    <jp_JP>フェアリーツリー</jp_JP>
+    <ko_KR>요정 나무</ko_KR>
+    <nl>Eik der Elven</nl>
+    <de>Elfeneiche</de>
+    <it>Quercia Elfica</it>
+    <pt>Carvalho de Elfo</pt>
+    <vn>Yêu tinh cổ thụ</vn>
+    <indo>Elven Oak</indo>
+    <th>ต้นเอลฟ์</th>
+    <ru>Эльфийский дуб</ru>
+    <fr>Chêne Elven</fr>
+    <es>Roble elfico</es>
+    <ar>بلوط الجان</ar>
+  </item>
+  <item>
+    <id>16973835</id>
+    <zh_CN>知识之塔</zh_CN>
+    <en_US>Wisdom Tower</en_US>
+    <zh_TW>知識之塔</zh_TW>
+    <zh_HK>知識之塔</zh_HK>
+    <jp_JP>知識の塔</jp_JP>
+    <ko_KR>지식의 탑</ko_KR>
+    <nl>Toren der Wijsheid</nl>
+    <de>Turm der Weisheit</de>
+    <it>Torre della Saggezza</it>
+    <pt>Torre da Sabedoria</pt>
+    <vn>Tháp kiến thức</vn>
+    <indo>Menara Kebijakan</indo>
+    <th>หอความรู้</th>
+    <ru>Башня мудрости</ru>
+    <fr>Tour de la Sagesse</fr>
+    <es>Torre de la sabiduría</es>
+    <ar>مبنى الحكمة</ar>
+  </item>
+  <item>
+    <id>16973837</id>
+    <zh_CN>联盟旗帜</zh_CN>
+    <en_US>Alliance Flag</en_US>
+    <zh_TW>聯盟旗幟</zh_TW>
+    <zh_HK>聯盟旗幟</zh_HK>
+    <jp_JP>連盟の旗</jp_JP>
+    <ko_KR>연맹기</ko_KR>
+    <nl>Alliantie Vlag</nl>
+    <de>Allianzflagge</de>
+    <it>Bandiera dell\'Alleanza</it>
+    <pt>Bandeira da Aliança</pt>
+    <vn>Cờ liên minh</vn>
+    <indo>Bendera Perserikatan</indo>
+    <th>ธงพันธมิตร</th>
+    <ru>Флаг Альянса</ru>
+    <fr>Drapeau d\'alliance</fr>
+    <es>Bandera de la Alianza</es>
+    <ar>علم الحلف</ar>
+  </item>
+  <item>
+    <id>17039383</id>
+    <zh_CN>怪物</zh_CN>
+    <en_US>Monster</en_US>
+    <zh_TW>怪物</zh_TW>
+    <zh_HK>怪物</zh_HK>
+    <jp_JP>モンスター</jp_JP>
+    <ko_KR>몬스터</ko_KR>
+    <nl>Monster</nl>
+    <de>Monster</de>
+    <it>Mostro</it>
+    <pt>Monstro</pt>
+    <vn>Quái vật</vn>
+    <indo>Raksasa</indo>
+    <th>มอน</th>
+    <ru>Монстр</ru>
+    <fr>Monstre</fr>
+    <es>Monstruo</es>
+    <ar>وحش</ar>
+  </item>
+  <item>
+    <id>17039382</id>
+    <zh_CN>远古遗迹</zh_CN>
+    <en_US>Ancient Ruins</en_US>
+    <zh_TW>遠古遺跡</zh_TW>
+    <zh_HK>遠古遺跡</zh_HK>
+    <jp_JP>古代遺跡</jp_JP>
+    <ko_KR>고대 유적</ko_KR>
+    <nl>Eeuwenoude Ruïnes</nl>
+    <de>Antike Ruinen</de>
+    <it>Antiche Rovine</it>
+    <pt>Ruínas Antigas</pt>
+    <vn>Di tích nguyên cổ</vn>
+    <indo>Reruntuhan kuno</indo>
+    <th>ซากโบราณ</th>
+    <ru>Древние руины</ru>
+    <fr>Anciennes Ruines</fr>
+    <es>Ruinas antiguas</es>
+    <ar>حطام أثري</ar>
+  </item>
+  <item>
+    <id>17104904</id>
+    <zh_CN>主城</zh_CN>
+    <en_US>Main City</en_US>
+    <zh_TW>主城</zh_TW>
+    <zh_HK>主城</zh_HK>
+    <jp_JP>城</jp_JP>
+    <ko_KR>주성</ko_KR>
+    <nl>Hoofdstad</nl>
+    <de>Hauptstadt</de>
+    <it>Città Principale</it>
+    <pt>Cidade Principal</pt>
+    <vn>Thành chính</vn>
+    <indo>Kota utama</indo>
+    <th>เมืองหลัก</th>
+    <ru>Основной город</ru>
+    <fr>Ville principale</fr>
+    <es>Ciudad principal</es>
+    <ar>المدينة الرئيسية</ar>
+  </item>
+  <item>
+    <id>17170434</id>
+    <zh_CN>王城</zh_CN>
+    <en_US>Royal City</en_US>
+    <zh_TW>王城</zh_TW>
+    <zh_HK>王城</zh_HK>
+    <jp_JP>王城</jp_JP>
+    <ko_KR>왕 성</ko_KR>
+    <nl>Koninklijke Stad</nl>
+    <de>Königlicher Palast</de>
+    <it>Città Reale</it>
+    <pt>Cidade Real</pt>
+    <vn>VƯơng thành</vn>
+    <indo>Kota kerajaan</indo>
+    <th>เมืองหลวง</th>
+    <ru>Королевский город</ru>
+    <fr>Cité Royale</fr>
+    <es>Ciudad real</es>
+    <ar>المدينة الملكية</ar>
+  </item>
+  <item>
+    <id>83886084</id>
+    <zh_CN>复合犁I</zh_CN>
+    <en_US>Compound Plow I</en_US>
+    <zh_TW>復合犁I</zh_TW>
+    <zh_HK>復合犁I</zh_HK>
+    <jp_JP>複合型すきI</jp_JP>
+    <ko_KR>복합 쟁기I</ko_KR>
+    <nl>Samengestelde Ploeg I</nl>
+    <de>Verstärkter Pflug I</de>
+    <it>Aratro Composto I</it>
+    <pt>Arado Composto I</pt>
+    <vn>Cày ghép I</vn>
+    <indo>Senyawa bajak I</indo>
+    <th>ไถผสมI</th>
+    <ru>Плуг подворья</ru>
+    <fr>Charrue composite I</fr>
+    <es>Compuesto de arado</es>
+    <ar>محراث المجمع 1</ar>
+  </item>
+  <item>
+    <id>83886105</id>
+    <zh_CN>圆盘锯I</zh_CN>
+    <en_US>Circular Saw I</en_US>
+    <zh_TW>圓盤鋸I</zh_TW>
+    <zh_HK>圓盤鋸I</zh_HK>
+    <jp_JP>丸鋸I</jp_JP>
+    <ko_KR>원반톱 I</ko_KR>
+    <nl>Cirkelzaag I</nl>
+    <de>Kreissäge I</de>
+    <it>Sega circolare I</it>
+    <pt>Serra Circular I</pt>
+    <vn>Cưa tròn I</vn>
+    <indo>Gergaji circular I</indo>
+    <th>เลื่อยกลมI</th>
+    <ru>Циркулярная пила I</ru>
+    <fr>Scie circulaire I</fr>
+    <es>Sierra circular</es>
+    <ar>منشار دائري 1</ar>
+  </item>
+  <item>
+    <id>83886086</id>
+    <zh_CN>负重提升I</zh_CN>
+    <en_US>Load Increase I</en_US>
+    <zh_TW>負重提升I</zh_TW>
+    <zh_HK>負重提升I</zh_HK>
+    <jp_JP>ロードアップ</jp_JP>
+    <ko_KR>하중 증가I</ko_KR>
+    <nl>Laadvermogen I</nl>
+    <de>Tragfähigkeit Erhöhung I</de>
+    <it>Aumenta carica I</it>
+    <pt>Aumento de Carga I</pt>
+    <vn>Tăng trọng tải I</vn>
+    <indo>Beban peningkatkan I</indo>
+    <th>รับน้ำหนักเพิ่มขึ้นI</th>
+    <ru>Увеличить нагрузку</ru>
+    <fr>Augmentation de charge I</fr>
+    <es>Aumentar la carga</es>
+    <ar>زيادة الحمل 1</ar>
+  </item>
+  <item>
+    <id>83886095</id>
+    <zh_CN>镰刀I</zh_CN>
+    <en_US>Sickle I</en_US>
+    <zh_TW>鐮刀I</zh_TW>
+    <zh_HK>鐮刀I</zh_HK>
+    <jp_JP>鎌I</jp_JP>
+    <ko_KR>낫 I</ko_KR>
+    <nl>Sikkel I</nl>
+    <de>Sichel I</de>
+    <it>Falce I</it>
+    <pt>Foice I</pt>
+    <vn>Lưỡi liềm I</vn>
+    <indo>Sabit I</indo>
+    <th>เคียวI</th>
+    <ru>Серп I</ru>
+    <fr>Faucille I</fr>
+    <es>De hoz I</es>
+    <ar>المنجل 1</ar>
+  </item>
+  <item>
+    <id>83886085</id>
+    <zh_CN>利斧I</zh_CN>
+    <en_US>Sharp Axe I</en_US>
+    <zh_TW>利斧I</zh_TW>
+    <zh_HK>利斧I</zh_HK>
+    <jp_JP>鋭い斧</jp_JP>
+    <ko_KR>도끼I</ko_KR>
+    <nl>Scherpe Bijl I</nl>
+    <de>Scharfe Axt I</de>
+    <it>Ascia Tagliente I</it>
+    <pt>Machado Afiado I</pt>
+    <vn>Rìu sắc I</vn>
+    <indo>Kapak Tajam I</indo>
+    <th>ขวานคมI</th>
+    <ru>Острый топор</ru>
+    <fr>Hache aiguisée I</fr>
+    <es>Hacha afliada</es>
+    <ar>فأس حاد1</ar>
+  </item>
+  <item>
+    <id>83886087</id>
+    <zh_CN>仓库I</zh_CN>
+    <en_US>Depot I</en_US>
+    <zh_TW>倉庫I</zh_TW>
+    <zh_HK>倉庫I</zh_HK>
+    <jp_JP>倉庫I</jp_JP>
+    <ko_KR>창고I</ko_KR>
+    <nl>Opslagplaats I</nl>
+    <de>Lager I</de>
+    <it>Deposito I</it>
+    <pt>Depósito I</pt>
+    <vn>Kho I</vn>
+    <indo>Depot I</indo>
+    <th>คลังI</th>
+    <ru>Склад</ru>
+    <fr>Dépôt I</fr>
+    <es>Depósito</es>
+    <ar>مستودع 1</ar>
+  </item>
+  <item>
+    <id>83886096</id>
+    <zh_CN>合金钻头I</zh_CN>
+    <en_US>Alloy Drill I</en_US>
+    <zh_TW>合金鉆頭I</zh_TW>
+    <zh_HK>合金鉆頭I</zh_HK>
+    <jp_JP>合金ドリル I</jp_JP>
+    <ko_KR>합금 비트I</ko_KR>
+    <nl>Legering Boor I</nl>
+    <de>Legierungsbohren I</de>
+    <it>Punta di lega I</it>
+    <pt>Broca de Liga I</pt>
+    <vn>Mũi khoan hợp kim I</vn>
+    <indo>Bor Campuran I</indo>
+    <th>หัวเพชรอัลลอยI</th>
+    <ru>Сплав сверла I</ru>
+    <fr>Foret à alliage I</fr>
+    <es>Aleación de perforación I</es>
+    <ar>فرز السبائك1</ar>
+  </item>
+  <item>
+    <id>83886125</id>
+    <zh_CN>铁镐I</zh_CN>
+    <en_US>Pickaxe I</en_US>
+    <zh_TW>鐵鎬I</zh_TW>
+    <zh_HK>鐵鎬I</zh_HK>
+    <jp_JP>鶴嘴I</jp_JP>
+    <ko_KR>철괭이I</ko_KR>
+    <nl>Pikhouweel I</nl>
+    <de>Spitzhacke I</de>
+    <it>Piccone I</it>
+    <pt>Picareta I</pt>
+    <vn>Xà beng sắt I</vn>
+    <indo>Beliung I</indo>
+    <th>จอบเหล็กI</th>
+    <ru>Кирка I</ru>
+    <fr>Pioche I</fr>
+    <es>Pico I</es>
+    <ar>المعول1</ar>
+  </item>
+  <item>
+    <id>83886119</id>
+    <zh_CN>探矿术I</zh_CN>
+    <en_US>Spelunking I</en_US>
+    <zh_TW>探礦術I</zh_TW>
+    <zh_HK>探礦術I</zh_HK>
+    <jp_JP>試掘の術I</jp_JP>
+    <ko_KR>탐광술</ko_KR>
+    <nl>Speleologie I</nl>
+    <de>Höhlenwandern I</de>
+    <it>Speleologia I</it>
+    <pt>Espeleologia I</pt>
+    <vn>Thuật tìm mỏ I</vn>
+    <indo>Spelunking I</indo>
+    <th>วิชาสำรวจแร่I</th>
+    <ru>Спелеология I</ru>
+    <fr>Spéléologie I</fr>
+    <es>Espeleología I</es>
+    <ar>علم الكهوف 1</ar>
+  </item>
+  <item>
+    <id>83886101</id>
+    <zh_CN>负重提升II</zh_CN>
+    <en_US>Load Increase II</en_US>
+    <zh_TW>負重提升II</zh_TW>
+    <zh_HK>負重提升II</zh_HK>
+    <jp_JP>ロードアップII</jp_JP>
+    <ko_KR>하중 업그레이드 II</ko_KR>
+    <nl>Laadvermogen II</nl>
+    <de>Tragfähigkeit Erhöhung II</de>
+    <it>Aumenta carica II</it>
+    <pt>Aumento de Carga II</pt>
+    <vn>Tăng trọng tải II</vn>
+    <indo>Beban peningkatkan II</indo>
+    <th>รับน้ำหนักเพิ่มII</th>
+    <ru>Увеличение нагрузки II</ru>
+    <fr>Augmentation de charge II</fr>
+    <es>Aumento de la carga II</es>
+    <ar>زيادة الحمل 2</ar>
+  </item>
+  <item>
+    <id>83886124</id>
+    <zh_CN>高炉I</zh_CN>
+    <en_US>Blast Furnace I</en_US>
+    <zh_TW>高爐I</zh_TW>
+    <zh_HK>高爐I</zh_HK>
+    <jp_JP>高炉I</jp_JP>
+    <ko_KR>용광로I</ko_KR>
+    <nl>Hoogoven I</nl>
+    <de>Hochofen I</de>
+    <it>Altoforno I</it>
+    <pt>Alto-forno I</pt>
+    <vn>Lò nung cao I</vn>
+    <indo>Tungku I</indo>
+    <th>เตาสูงI</th>
+    <ru>Доменная печь I</ru>
+    <fr>Haut fourneau I</fr>
+    <es>Alto horno I</es>
+    <ar>فرن ملتهب 1</ar>
+  </item>
+  <item>
+    <id>83886113</id>
+    <zh_CN>矿车I</zh_CN>
+    <en_US>Minecart I</en_US>
+    <zh_TW>礦車I</zh_TW>
+    <zh_HK>礦車I</zh_HK>
+    <jp_JP>ハーベスタI</jp_JP>
+    <ko_KR>광차I</ko_KR>
+    <nl>Mijn Kar I</nl>
+    <de>Minenkarre I</de>
+    <it>Carrello da miniera I</it>
+    <pt>Carrinho de Mina I</pt>
+    <vn>Xe quặng I</vn>
+    <indo>Minecart I</indo>
+    <th>รถแร่I</th>
+    <ru>Корзина I</ru>
+    <fr>Chariot de mine I</fr>
+    <es>Vagoneta</es>
+    <ar>عربة ألغام 1</ar>
+  </item>
+  <item>
+    <id>83886257</id>
+    <zh_CN>复合犁II</zh_CN>
+    <en_US>Compound Plow II</en_US>
+    <zh_TW>復合犁II</zh_TW>
+    <zh_HK>復合犁II</zh_HK>
+    <jp_JP>複合型すきII</jp_JP>
+    <ko_KR>복합 쟁기 II</ko_KR>
+    <nl>Samengestelde Ploeg II</nl>
+    <de>Verstärkter Pflug II</de>
+    <it>Aratro Composto II</it>
+    <pt>Arado Composto II</pt>
+    <vn>Cày ghép II</vn>
+    <indo>Senyawa bajak II</indo>
+    <th>ไถผสมII</th>
+    <ru>Плуг подворья II</ru>
+    <fr>Charrue composite II</fr>
+    <es>Compuesto de arado II</es>
+    <ar>محراث المجمع 2</ar>
+  </item>
+  <item>
+    <id>83886252</id>
+    <zh_CN>圆盘锯II</zh_CN>
+    <en_US>Circular Saw II</en_US>
+    <zh_TW>圓盤鋸II</zh_TW>
+    <zh_HK>圓盤鋸II</zh_HK>
+    <jp_JP>丸鋸II</jp_JP>
+    <ko_KR>원반톱 II</ko_KR>
+    <nl>Cirkelzaag II</nl>
+    <de>Kreissäge II</de>
+    <it>Sega circolare II</it>
+    <pt>Serra Circular II</pt>
+    <vn>Cưa tròn II</vn>
+    <indo>Gergaji circular II</indo>
+    <th>เลื่อยกลมII</th>
+    <ru>Циркулярная пила II</ru>
+    <fr>Scie circulaire I</fr>
+    <es>Sierra circular II</es>
+    <ar>منشار دائري 2</ar>
+  </item>
+  <item>
+    <id>83886102</id>
+    <zh_CN>镰刀II</zh_CN>
+    <en_US>Sickle II</en_US>
+    <zh_TW>鐮刀II</zh_TW>
+    <zh_HK>鐮刀II</zh_HK>
+    <jp_JP>鎌II</jp_JP>
+    <ko_KR>낫 II</ko_KR>
+    <nl>Sikkel II</nl>
+    <de>Sichel II</de>
+    <it>Falce II</it>
+    <pt>Foice II</pt>
+    <vn>Lưỡi liềm II</vn>
+    <indo>Sabit II</indo>
+    <th>เคียวII</th>
+    <ru>Серп II</ru>
+    <fr>Faucille II</fr>
+    <es>De hoz II</es>
+    <ar>المنجل 2</ar>
+  </item>
+  <item>
+    <id>83886103</id>
+    <zh_CN>双人锯II</zh_CN>
+    <en_US>Two-man Saw II</en_US>
+    <zh_TW>雙人鋸II</zh_TW>
+    <zh_HK>雙人鋸II</zh_HK>
+    <jp_JP>二人の鋸II</jp_JP>
+    <ko_KR>2인톱 II</ko_KR>
+    <nl>Dubbele zaag II</nl>
+    <de>Zwei-Mann-Säge II</de>
+    <it>Sega due uomini I</it>
+    <pt>Serra de Dois Homens II</pt>
+    <vn>Cưa song nhân II</vn>
+    <indo>Gergaji Dua-orang II</indo>
+    <th>เลื่อยคู่II</th>
+    <ru>Видеть II</ru>
+    <fr>Scie à deux bras II</fr>
+    <es>Sierra de dos mangos II</es>
+    <ar>منشار ذو الرجلين</ar>
+  </item>
+  <item>
+    <id>83886262</id>
+    <zh_CN>仓库II</zh_CN>
+    <en_US>Depot II</en_US>
+    <zh_TW>倉庫II</zh_TW>
+    <zh_HK>倉庫II</zh_HK>
+    <jp_JP>倉庫II</jp_JP>
+    <ko_KR>창고II</ko_KR>
+    <nl>Opslagplaats II</nl>
+    <de>Lager II</de>
+    <it>Deposito II</it>
+    <pt>Depósito II</pt>
+    <vn>Kho II</vn>
+    <indo>Depot II</indo>
+    <th>คลังII</th>
+    <ru>Склад II</ru>
+    <fr>Dépôt II</fr>
+    <es>Depósito II</es>
+    <ar>مستودع 2</ar>
+  </item>
+  <item>
+    <id>83886114</id>
+    <zh_CN>合金钻头II</zh_CN>
+    <en_US>Alloy Drill II</en_US>
+    <zh_TW>合金鉆頭II</zh_TW>
+    <zh_HK>合金鉆頭II</zh_HK>
+    <jp_JP>合金ドリルII</jp_JP>
+    <ko_KR>합금 비트 II</ko_KR>
+    <nl>Legering Boor II</nl>
+    <de>Legierungsbohren II</de>
+    <it>Punta di lega II</it>
+    <pt>Broca de Liga II</pt>
+    <vn>Mũi khoan hợp kim II</vn>
+    <indo>Bor Campuran II</indo>
+    <th>หัวเพชรอัลลอยII</th>
+    <ru>Сплав сверла II</ru>
+    <fr>Foret à alliage II</fr>
+    <es>Aleación de perforación II</es>
+    <ar>فرز السبائك2</ar>
+  </item>
+  <item>
+    <id>83886123</id>
+    <zh_CN>探矿术II</zh_CN>
+    <en_US>Spelunking II</en_US>
+    <zh_TW>探礦術II</zh_TW>
+    <zh_HK>探礦術II</zh_HK>
+    <jp_JP>試掘の術II</jp_JP>
+    <ko_KR>탐광술 II</ko_KR>
+    <nl>Speleologie II</nl>
+    <de>Höhlenwandern II</de>
+    <it>Speleologia II</it>
+    <pt>Espeleologia II</pt>
+    <vn>Thuật tìm mỏ II</vn>
+    <indo>Spelunking II</indo>
+    <th>วิชาสำรวจแร่II</th>
+    <ru>Спелеология II</ru>
+    <fr>Spéléologie II</fr>
+    <es>Espeleología II</es>
+    <ar>علم الكهوف 2</ar>
+  </item>
+  <item>
+    <id>83886122</id>
+    <zh_CN>高炉II</zh_CN>
+    <en_US>Blast Furnace II</en_US>
+    <zh_TW>高爐II</zh_TW>
+    <zh_HK>高爐II</zh_HK>
+    <jp_JP>高炉II</jp_JP>
+    <ko_KR>용광로 II</ko_KR>
+    <nl>Hoogoven II</nl>
+    <de>Hochofen II</de>
+    <it>Altoforno II</it>
+    <pt>Alto-forno II</pt>
+    <vn>Lò nung cao II</vn>
+    <indo>Tungku II</indo>
+    <th>เตาสูงII</th>
+    <ru>Доменная печь II</ru>
+    <fr>Haut fourneau II</fr>
+    <es>Alto horno II</es>
+    <ar>فرن ملتهب 2</ar>
+  </item>
+  <item>
+    <id>83886253</id>
+    <zh_CN>铁镐II</zh_CN>
+    <en_US>Pickaxe II</en_US>
+    <zh_TW>鐵鎬II</zh_TW>
+    <zh_HK>鐵鎬II</zh_HK>
+    <jp_JP>鶴嘴II</jp_JP>
+    <ko_KR>철괭이 II</ko_KR>
+    <nl>Pikhouweel II</nl>
+    <de>Spitzhacke II</de>
+    <it>Piccone II</it>
+    <pt>Picareta II</pt>
+    <vn>Xà beng sắt II</vn>
+    <indo>Beliung II</indo>
+    <th>จอบเหล็กII</th>
+    <ru>Кирка II</ru>
+    <fr>Pioche II</fr>
+    <es>Pico II</es>
+    <ar>المعول2</ar>
+  </item>
+  <item>
+    <id>83886254</id>
+    <zh_CN>矿车II</zh_CN>
+    <en_US>Minecart II</en_US>
+    <zh_TW>礦車II</zh_TW>
+    <zh_HK>礦車II</zh_HK>
+    <jp_JP>ハーベスタII</jp_JP>
+    <ko_KR>광차II</ko_KR>
+    <nl>Mijn Kar II</nl>
+    <de>Minenkarre II</de>
+    <it>Carrello da miniera II</it>
+    <pt>Carrinho de Mina II</pt>
+    <vn>Xe quặng II</vn>
+    <indo>Minecart II</indo>
+    <th>รถแร่II</th>
+    <ru>Корзина II</ru>
+    <fr>Chariot de mine II</fr>
+    <es>Vagoneta II</es>
+    <ar>عربة ألغام 2</ar>
+  </item>
+  <item>
+    <id>83886273</id>
+    <zh_CN>建筑学I</zh_CN>
+    <en_US>Architecture I</en_US>
+    <zh_TW>建築學I</zh_TW>
+    <zh_HK>建築學I</zh_HK>
+    <jp_JP>建築学I</jp_JP>
+    <ko_KR>건축학I</ko_KR>
+    <nl>Architectuur I</nl>
+    <de>Architektur I</de>
+    <it>Architettura I</it>
+    <pt>Arquitetura I</pt>
+    <vn>Kiến trúc học I</vn>
+    <indo>Arsitektur I</indo>
+    <th>วิชาก่อสร้างI</th>
+    <ru>Архитектура I</ru>
+    <fr>Architecture I</fr>
+    <es>Arquitectura I</es>
+    <ar>الهندسة1</ar>
+  </item>
+  <item>
+    <id>83886269</id>
+    <zh_CN>体魄I</zh_CN>
+    <en_US>Physique I</en_US>
+    <zh_TW>體魄I</zh_TW>
+    <zh_HK>體魄I</zh_HK>
+    <jp_JP>体格I</jp_JP>
+    <ko_KR>파워I</ko_KR>
+    <nl>Fysiek I</nl>
+    <de>Körperbau I</de>
+    <it>Fisico I</it>
+    <pt>Físico I</pt>
+    <vn>Khí lực I</vn>
+    <indo>Fisik I</indo>
+    <th>กำลังกายI</th>
+    <ru>Телосложение I</ru>
+    <fr>Physique I</fr>
+    <es>Físico I</es>
+    <ar>قوة بندية 1</ar>
+  </item>
+  <item>
+    <id>83886270</id>
+    <zh_CN>急行军I</zh_CN>
+    <en_US>Rapid March I</en_US>
+    <zh_TW>急行軍I</zh_TW>
+    <zh_HK>急行軍I</zh_HK>
+    <jp_JP>急行軍I</jp_JP>
+    <ko_KR>강행군I</ko_KR>
+    <nl>Snel Marcheren I</nl>
+    <de>Schneller Marsch I</de>
+    <it>Marcia rapida I</it>
+    <pt>Marcha Rápida I</pt>
+    <vn>Hành quân gấp I</vn>
+    <indo>Pergerakan Cepat I</indo>
+    <th>เดินทัพเร็วI</th>
+    <ru>Быстрый марш I</ru>
+    <fr>Marche rapide I</fr>
+    <es>Marcha rápida I</es>
+    <ar>هجوم سريع 1</ar>
+  </item>
+  <item>
+    <id>83886083</id>
+    <zh_CN>医疗设施I</zh_CN>
+    <en_US>Medical Facilities I</en_US>
+    <zh_TW>醫療設施I</zh_TW>
+    <zh_HK>醫療設施I</zh_HK>
+    <jp_JP>医療施設I</jp_JP>
+    <ko_KR>의료 시설I</ko_KR>
+    <nl>Medische Faciliteiten I</nl>
+    <de>Medizinische Einrichtungen I</de>
+    <it>Strutture mediche I</it>
+    <pt>Instalações Médicas I</pt>
+    <vn>Thiết bị Y viện I</vn>
+    <indo>Fasilitas medis I</indo>
+    <th>ระบบรักษาI</th>
+    <ru>Медицинское учреждение</ru>
+    <fr>Installations médicales I</fr>
+    <es>Servicios médicos</es>
+    <ar>منشآت الأدوية 1</ar>
+  </item>
+  <item>
+    <id>83886082</id>
+    <zh_CN>科研I</zh_CN>
+    <en_US>Research Methods I</en_US>
+    <zh_TW>科研I</zh_TW>
+    <zh_HK>科研I</zh_HK>
+    <jp_JP>技術研究I</jp_JP>
+    <ko_KR>과학 연구 I</ko_KR>
+    <nl>Onderzoek Methodes I</nl>
+    <de>Forschungsmethoden I</de>
+    <it>Metodo di ricerca I</it>
+    <pt>Métodos de Pesquisa I</pt>
+    <vn>Nghiên cứu kỹ năng I</vn>
+    <indo>Penelitian metode I</indo>
+    <th>ศึกษาเทคโนโลยีI</th>
+    <ru>Метод исследования</ru>
+    <fr>Recherche Méthodes I</fr>
+    <es>Métodos de investigación I</es>
+    <ar>طرق البحث 1</ar>
+  </item>
+  <item>
+    <id>83886088</id>
+    <zh_CN>医药学I</zh_CN>
+    <en_US>Healing I</en_US>
+    <zh_TW>醫藥學I</zh_TW>
+    <zh_HK>醫藥學I</zh_HK>
+    <jp_JP>薬理学I</jp_JP>
+    <ko_KR>의학I</ko_KR>
+    <nl>Genezing I</nl>
+    <de>Heilung I</de>
+    <it>Guarigione I</it>
+    <pt>Cura I</pt>
+    <vn>Y dược học I</vn>
+    <indo>Penyembuhan I</indo>
+    <th>วิชารักษาI</th>
+    <ru>Исцеление</ru>
+    <fr>Soin I</fr>
+    <es>Sanando</es>
+    <ar>علاج 1</ar>
+  </item>
+  <item>
+    <id>83886089</id>
+    <zh_CN>税率I</zh_CN>
+    <en_US>Tax Reduction I</en_US>
+    <zh_TW>稅率I</zh_TW>
+    <zh_HK>稅率I</zh_HK>
+    <jp_JP>税率I</jp_JP>
+    <ko_KR>세율I</ko_KR>
+    <nl>Belasting Vermindering I</nl>
+    <de>Steuerermäßigung I</de>
+    <it>Riduzione delle tasse I</it>
+    <pt>Redução de Imposto I</pt>
+    <vn>Thuế suất I</vn>
+    <indo>Pengurangan pajak I</indo>
+    <th>อัตราภาษีI</th>
+    <ru>Налоговый вычет</ru>
+    <fr>Réduction de taxe I</fr>
+    <es>Reducción de impuestos</es>
+    <ar>تقليل الضريبة 1</ar>
+  </item>
+  <item>
+    <id>83886097</id>
+    <zh_CN>急救术I</zh_CN>
+    <en_US>Wounded Conversion I</en_US>
+    <zh_TW>急救術I</zh_TW>
+    <zh_HK>急救術I</zh_HK>
+    <jp_JP>救急術I</jp_JP>
+    <ko_KR>응급 처치술I</ko_KR>
+    <nl>Gewonden Omzetting I</nl>
+    <de>Verwundeten Konvertierung I</de>
+    <it>Trasformazione dei feriti I</it>
+    <pt>Conversão de Feridos I</pt>
+    <vn>Thuật cấp cứu I</vn>
+    <indo>Terluka konversi I</indo>
+    <th>ปฐมพยาบาลI</th>
+    <ru>Преобразование ранений I</ru>
+    <fr>Conversion en blessés I</fr>
+    <es>Conversión de heridos</es>
+    <ar>تحويل الجنود الجرحى1</ar>
+  </item>
+  <item>
+    <id>83886098</id>
+    <zh_CN>建筑学II</zh_CN>
+    <en_US>Architecture II</en_US>
+    <zh_TW>建築學II</zh_TW>
+    <zh_HK>建築學II</zh_HK>
+    <jp_JP>建築学II</jp_JP>
+    <ko_KR>건축학II</ko_KR>
+    <nl>Architectuur II</nl>
+    <de>Architektur II</de>
+    <it>Architettura II</it>
+    <pt>Arquitetura II</pt>
+    <vn>Kiến trúc học II</vn>
+    <indo>Arsitektur II</indo>
+    <th>วิชาก่อสร้างII</th>
+    <ru>Архитектура II</ru>
+    <fr>Architecture II</fr>
+    <es>Arquitectura II</es>
+    <ar>الهندسة2</ar>
+  </item>
+  <item>
+    <id>83886099</id>
+    <zh_CN>体魄II</zh_CN>
+    <en_US>Physique II</en_US>
+    <zh_TW>體魄II</zh_TW>
+    <zh_HK>體魄II</zh_HK>
+    <jp_JP>体格II</jp_JP>
+    <ko_KR>파워II</ko_KR>
+    <nl>Fysiek II</nl>
+    <de>Körperbau II</de>
+    <it>Fisico II</it>
+    <pt>Físico II</pt>
+    <vn>Khí lực II</vn>
+    <indo>Fisik II</indo>
+    <th>กำลังกายII</th>
+    <ru>Телосложения II</ru>
+    <fr>Physique II</fr>
+    <es>Física II</es>
+    <ar>قوة بندية 2</ar>
+  </item>
+  <item>
+    <id>83886250</id>
+    <zh_CN>急行军II</zh_CN>
+    <en_US>Rapid March II</en_US>
+    <zh_TW>急行軍II</zh_TW>
+    <zh_HK>急行軍II</zh_HK>
+    <jp_JP>急行軍II</jp_JP>
+    <ko_KR>강행군 II</ko_KR>
+    <nl>Snel Marcheren II</nl>
+    <de>Schneller Marsch II</de>
+    <it>Marcia rapida II</it>
+    <pt>Marcha Rápida II</pt>
+    <vn>Hành quân gấp II</vn>
+    <indo>Pergerakan Cepat II</indo>
+    <th>เดินทัพเร็วII</th>
+    <ru>Быстрый марш II</ru>
+    <fr>Marche rapide II</fr>
+    <es>Marcha rápida II</es>
+    <ar>هجوم سريع 2</ar>
+  </item>
+  <item>
+    <id>83886106</id>
+    <zh_CN>医疗设施II</zh_CN>
+    <en_US>Medical Facilities II</en_US>
+    <zh_TW>醫療設施II</zh_TW>
+    <zh_HK>醫療設施II</zh_HK>
+    <jp_JP>医療施設II</jp_JP>
+    <ko_KR>의료 시설 II</ko_KR>
+    <nl>Medische Faciliteiten II</nl>
+    <de>Medizinische Einrichtungen II</de>
+    <it>Strutture mediche II</it>
+    <pt>Instalações Médicas II</pt>
+    <vn>Thiết bị Y viện II</vn>
+    <indo>Fasilitas Medis II</indo>
+    <th>ระบบรักษาII</th>
+    <ru>Медицинские учреждения II</ru>
+    <fr>Installations médicales II</fr>
+    <es>Servicios médicos II</es>
+    <ar>منشآت الأدوية 2</ar>
+  </item>
+  <item>
+    <id>83886107</id>
+    <zh_CN>科研II</zh_CN>
+    <en_US>Research Methods II</en_US>
+    <zh_TW>科研II</zh_TW>
+    <zh_HK>科研II</zh_HK>
+    <jp_JP>技術研究II</jp_JP>
+    <ko_KR>과학 연구 II</ko_KR>
+    <nl>Onderzoek Methodes II</nl>
+    <de>Forschungsmethoden II</de>
+    <it>Metodo di ricerca II</it>
+    <pt>Métodos de Pesquisa II</pt>
+    <vn>Nghiên cứu kỹ năng II</vn>
+    <indo>Metode penelitian II</indo>
+    <th>ศึกษาเทคโนโลยีII</th>
+    <ru>Методы исследования II</ru>
+    <fr>Recherche Méthodes II</fr>
+    <es>Métodos de investigación II</es>
+    <ar>طرق البحث 2</ar>
+  </item>
+  <item>
+    <id>83886248</id>
+    <zh_CN>医药学II</zh_CN>
+    <en_US>Healing II</en_US>
+    <zh_TW>醫藥學II</zh_TW>
+    <zh_HK>醫藥學II</zh_HK>
+    <jp_JP>薬理学II</jp_JP>
+    <ko_KR>의학 II</ko_KR>
+    <nl>Genezing II</nl>
+    <de>Heilung II</de>
+    <it>Guarigione II</it>
+    <pt>Cura II</pt>
+    <vn>Y dược học II</vn>
+    <indo>Penyembuhan II</indo>
+    <th>วิชารักษาII</th>
+    <ru>Исцеление II</ru>
+    <fr>Soin II</fr>
+    <es>Sanando II</es>
+    <ar>علاج 2</ar>
+  </item>
+  <item>
+    <id>83886115</id>
+    <zh_CN>税率II</zh_CN>
+    <en_US>Tax Reduction II</en_US>
+    <zh_TW>稅率II</zh_TW>
+    <zh_HK>稅率II</zh_HK>
+    <jp_JP>税率II</jp_JP>
+    <ko_KR>세율 II</ko_KR>
+    <nl>Belasting Vermindering II</nl>
+    <de>Steuerermäßigung II</de>
+    <it>Riduzione delle tasse II</it>
+    <pt>Redução de Imposto II</pt>
+    <vn>Thuế suất II</vn>
+    <indo>Pengurangan pajak II</indo>
+    <th>อัตราภาษีII</th>
+    <ru>Снижение налогов II</ru>
+    <fr>Réduction de taxe I</fr>
+    <es>Reducción de impuestos II</es>
+    <ar>تقليل الضريبة 2</ar>
+  </item>
+  <item>
+    <id>83886116</id>
+    <zh_CN>急救术II</zh_CN>
+    <en_US>Wounded Conversion II</en_US>
+    <zh_TW>急救術II</zh_TW>
+    <zh_HK>急救術II</zh_HK>
+    <jp_JP>救急術II</jp_JP>
+    <ko_KR>응급 처치 술 II</ko_KR>
+    <nl>Gewonden Omzetting II</nl>
+    <de>Verwundeten Konvertierung II</de>
+    <it>Trasformazione dei feriti II</it>
+    <pt>Conversão de Feridos II</pt>
+    <vn>Thuật cấp cứu II</vn>
+    <indo>Terluka konversi II</indo>
+    <th>ปฐมพยาบาลII</th>
+    <ru>Преобразование ранений II</ru>
+    <fr>Conversion en blessés II</fr>
+    <es>Conversión de heridos II</es>
+    <ar>تحويل الجنود الجرحى2</ar>
+  </item>
+  <item>
+    <id>83886258</id>
+    <zh_CN>征兵I</zh_CN>
+    <en_US>Draft I</en_US>
+    <zh_TW>征兵I</zh_TW>
+    <zh_HK>征兵I</zh_HK>
+    <jp_JP>兵士募集I</jp_JP>
+    <ko_KR>징병I</ko_KR>
+    <nl>Detachering I</nl>
+    <de>Entwurf I</de>
+    <it>Progetto I</it>
+    <pt>Rascunho I</pt>
+    <vn>Trưng binh I</vn>
+    <indo>Rancangan I</indo>
+    <th>รับทหารI</th>
+    <ru>Проект I</ru>
+    <fr>Conscription I</fr>
+    <es>Borrador I</es>
+    <ar>المسودة 1</ar>
+  </item>
+  <item>
+    <id>83886255</id>
+    <zh_CN>利剑I</zh_CN>
+    <en_US>Sharp Sword I</en_US>
+    <zh_TW>利劍I</zh_TW>
+    <zh_HK>利劍I</zh_HK>
+    <jp_JP>鋭い剣I</jp_JP>
+    <ko_KR>검I</ko_KR>
+    <nl>Scherp Zwaard I</nl>
+    <de>Scharfes Schwert I</de>
+    <it>Spada tagliente I</it>
+    <pt>Espada Afiada I</pt>
+    <vn>Kiếm sắc I</vn>
+    <indo>Pedang tajam I</indo>
+    <th>กระบี่คมI</th>
+    <ru>Острый меч I</ru>
+    <fr>Épée aiguisée I</fr>
+    <es>Espada afilada I</es>
+    <ar>سيف حاد 1</ar>
+  </item>
+  <item>
+    <id>83886256</id>
+    <zh_CN>骑术I</zh_CN>
+    <en_US>Horsemanship I</en_US>
+    <zh_TW>騎術I</zh_TW>
+    <zh_HK>騎術I</zh_HK>
+    <jp_JP>馬術I</jp_JP>
+    <ko_KR>기술I</ko_KR>
+    <nl>Paardrijdkunst I</nl>
+    <de>Reitkunst I</de>
+    <it>Maneggio I</it>
+    <pt>Equitação I</pt>
+    <vn>Thuật cưỡi I</vn>
+    <indo>Menunggang kuda I</indo>
+    <th>วิชาขี่I</th>
+    <ru>Верховая езда I</ru>
+    <fr>Talent de cavalier I</fr>
+    <es>Equitación I</es>
+    <ar>الفروسية 1</ar>
+  </item>
+  <item>
+    <id>83886251</id>
+    <zh_CN>硬弓I</zh_CN>
+    <en_US>Hard Bow I</en_US>
+    <zh_TW>硬弓I</zh_TW>
+    <zh_HK>硬弓I</zh_HK>
+    <jp_JP>強弓I</jp_JP>
+    <ko_KR>강궁I</ko_KR>
+    <nl>Harde Boog I</nl>
+    <de>Harter Bogen I</de>
+    <it>Arco rigido I</it>
+    <pt>Arco Duro I</pt>
+    <vn>Cung cứng I</vn>
+    <indo>Busur keras I</indo>
+    <th>ธนูแข็งI</th>
+    <ru>Жесткий лук I</ru>
+    <fr>Arc fort I</fr>
+    <es>Arco duro I</es>
+    <ar>القوس الصلب 1</ar>
+  </item>
+  <item>
+    <id>83886260</id>
+    <zh_CN>法师杖I</zh_CN>
+    <en_US>Mage Staff I</en_US>
+    <zh_TW>法師杖I</zh_TW>
+    <zh_HK>法師杖I</zh_HK>
+    <jp_JP>魔道士の杖I</jp_JP>
+    <ko_KR>마법사 지팡이I</ko_KR>
+    <nl>Magiër Staf I</nl>
+    <de>Magier Mitarbeiter I</de>
+    <it>Bastone del mago I</it>
+    <pt>Equipe de Magos I</pt>
+    <vn>Trượng pháp sư I</vn>
+    <indo>Tongkat Penyihir I</indo>
+    <th>คทานักเวทย์I</th>
+    <ru>Магический посох I</ru>
+    <fr>Bâton de mage I</fr>
+    <es>Material de mago I</es>
+    <ar>موظفين الساحر1</ar>
+  </item>
+  <item>
+    <id>83886261</id>
+    <zh_CN>扩编I</zh_CN>
+    <en_US>Expansion I</en_US>
+    <zh_TW>擴編I</zh_TW>
+    <zh_HK>擴編I</zh_HK>
+    <jp_JP>編制拡大I</jp_JP>
+    <ko_KR>확대 편성I</ko_KR>
+    <nl>Uitbreiding I</nl>
+    <de>Ausbau I</de>
+    <it>Espansione I</it>
+    <pt>Expansão I</pt>
+    <vn>Mở rộng I</vn>
+    <indo>Ekspansi I</indo>
+    <th>ขยายI</th>
+    <ru>Расширение I</ru>
+    <fr>Expansion I</fr>
+    <es>Expansión I</es>
+    <ar>توسعة 1</ar>
+  </item>
+  <item>
+    <id>83886249</id>
+    <zh_CN>军团编制I</zh_CN>
+    <en_US>Legion I</en_US>
+    <zh_TW>軍團編制I</zh_TW>
+    <zh_HK>軍團編制I</zh_HK>
+    <jp_JP>軍団編成I</jp_JP>
+    <ko_KR>군단 편성</ko_KR>
+    <nl>Legioen I</nl>
+    <de>Legion I</de>
+    <it>Legione I</it>
+    <pt>Legião I</pt>
+    <vn>Đội hình quân đoàn I</vn>
+    <indo>Legiun I</indo>
+    <th>จัดสรรกองทัพI</th>
+    <ru>Легион I</ru>
+    <fr>Légion I</fr>
+    <es>Legión I</es>
+    <ar>الفيلق 1</ar>
+  </item>
+  <item>
+    <id>83886263</id>
+    <zh_CN>步兵体魄I</zh_CN>
+    <en_US>Infantry Physique I</en_US>
+    <zh_TW>步兵體魄I</zh_TW>
+    <zh_HK>步兵體魄I</zh_HK>
+    <jp_JP>歩兵体格I</jp_JP>
+    <ko_KR>보병 파워I</ko_KR>
+    <nl>Infanterie LP I</nl>
+    <de>Infanterie Körperbau I</de>
+    <it>Fanteria fisica I</it>
+    <pt>Físico da Infantaria I</pt>
+    <vn>Khí lực bộ binh I</vn>
+    <indo>Fisik infanteri I</indo>
+    <th>กำลังกายทหารราบI</th>
+    <ru>Телосложение пехоты I</ru>
+    <fr>Physique de l\'infanterie I</fr>
+    <es>Físico de infantería</es>
+    <ar>القوة البدنية لقوات المشاة 1</ar>
+  </item>
+  <item>
+    <id>83886264</id>
+    <zh_CN>骑兵体魄I</zh_CN>
+    <en_US>Cavalry Physique I</en_US>
+    <zh_TW>騎兵體魄I</zh_TW>
+    <zh_HK>騎兵體魄I</zh_HK>
+    <jp_JP>騎兵体格I</jp_JP>
+    <ko_KR>기병 파워I</ko_KR>
+    <nl>Cavalerie LP I</nl>
+    <de>Kavallerie Körperbau I</de>
+    <it>Cavalleria fisica I</it>
+    <pt>Físico da Cavalaria I</pt>
+    <vn>Khí lực kỵ binh I</vn>
+    <indo>Fisik Kavaleri I</indo>
+    <th>กำลังกายทหารม้าI</th>
+    <ru>Телосложение кавалерии I</ru>
+    <fr>Physique de la cavalerie I</fr>
+    <es>Físico de caballería</es>
+    <ar>قوة بندية للخيالة 1</ar>
+  </item>
+  <item>
+    <id>83886259</id>
+    <zh_CN>弓兵体魄I</zh_CN>
+    <en_US>Archer Physique I</en_US>
+    <zh_TW>弓兵體魄I</zh_TW>
+    <zh_HK>弓兵體魄I</zh_HK>
+    <jp_JP>弓兵体格I</jp_JP>
+    <ko_KR>궁병 파워I</ko_KR>
+    <nl>Boogschutter LP I</nl>
+    <de>Bogenschützen Körperbau I</de>
+    <it>Arciere fisico I</it>
+    <pt>Físico de Arqueiro I</pt>
+    <vn>Khí lực cung binh I</vn>
+    <indo>Pemanah Fisik I</indo>
+    <th>กำลังกายทหารธนูI</th>
+    <ru>Телосложение лучников I</ru>
+    <fr>Physique des archers I</fr>
+    <es>Física del arquero I</es>
+    <ar>قوة بدنية لرامي السهام 1</ar>
+  </item>
+  <item>
+    <id>83886271</id>
+    <zh_CN>法师体魄I</zh_CN>
+    <en_US>Mage Physique I</en_US>
+    <zh_TW>法師體魄I</zh_TW>
+    <zh_HK>法師體魄I</zh_HK>
+    <jp_JP>魔道士体格I</jp_JP>
+    <ko_KR>마법사 파워I</ko_KR>
+    <nl>Magiër LP I</nl>
+    <de>Magier Körperbau I</de>
+    <it>Mago fisico I</it>
+    <pt>Físico de Mago I</pt>
+    <vn>Khí lực pháp sư I</vn>
+    <indo>Penyihir fisik I</indo>
+    <th>กำลังกายนักเวทย์I</th>
+    <ru>Телосложение магов I</ru>
+    <fr>Physique des mages I</fr>
+    <es>Físico de mago I</es>
+    <ar>قوة بدنية للساحر1</ar>
+  </item>
+  <item>
+    <id>83886272</id>
+    <zh_CN>铁蹄I</zh_CN>
+    <en_US>Horseshoes I</en_US>
+    <zh_TW>鐵蹄I</zh_TW>
+    <zh_HK>鐵蹄I</zh_HK>
+    <jp_JP>鉄蹄I</jp_JP>
+    <ko_KR>쇠편자I</ko_KR>
+    <nl>Hoefijzers I</nl>
+    <de>Hufeisen I</de>
+    <it>Ferri di cavallo I</it>
+    <pt>Ferraduras I</pt>
+    <vn>Móng sắt I</vn>
+    <indo>Sepatu Kuda I</indo>
+    <th>เกือกเหล็กI</th>
+    <ru>Подковы I</ru>
+    <fr>Fers à cheval I</fr>
+    <es>Herraduras I</es>
+    <ar>حدوة الحصان1</ar>
+  </item>
+  <item>
+    <id>83886247</id>
+    <zh_CN>领导力I</zh_CN>
+    <en_US>Leadership I</en_US>
+    <zh_TW>領導力I</zh_TW>
+    <zh_HK>領導力I</zh_HK>
+    <jp_JP>統率力I</jp_JP>
+    <ko_KR>리더십 I</ko_KR>
+    <nl>Leiderschap I</nl>
+    <de>Führung I</de>
+    <it>Leadership I</it>
+    <pt>Liderança I</pt>
+    <vn>Lực lãnh đạo I</vn>
+    <indo>Kepemimpinan I</indo>
+    <th>พลังผู้นำI</th>
+    <ru>Руководство I</ru>
+    <fr>Commandement I</fr>
+    <es>Liderazgo I</es>
+    <ar>القيادة 1</ar>
+  </item>
+  <item>
+    <id>83886126</id>
+    <zh_CN>铁盾I</zh_CN>
+    <en_US>Iron Shield I</en_US>
+    <zh_TW>鐵盾I</zh_TW>
+    <zh_HK>鐵盾I</zh_HK>
+    <jp_JP>鉄の盾I</jp_JP>
+    <ko_KR>철 방패I</ko_KR>
+    <nl>Ijzeren Schild I</nl>
+    <de>Eisen Schild I</de>
+    <it>Scudo di ferro I</it>
+    <pt>Escudo de Ferro I</pt>
+    <vn>KHiên sắt I</vn>
+    <indo>Perisai besi I</indo>
+    <th>โล่เหล็กI</th>
+    <ru>Железный щит I</ru>
+    <fr>Bouclier de fer I</fr>
+    <es>Escudo de hierro I</es>
+    <ar>الدرع الحديدي 1</ar>
+  </item>
+  <item>
+    <id>83886090</id>
+    <zh_CN>骑士板甲I</zh_CN>
+    <en_US>Cavalry Armor I</en_US>
+    <zh_TW>騎士板甲I</zh_TW>
+    <zh_HK>騎士板甲I</zh_HK>
+    <jp_JP>騎士の甲冑I</jp_JP>
+    <ko_KR>기사 판갑I</ko_KR>
+    <nl>Cavalerie Pantser I</nl>
+    <de>Kavallerie Rüstung I</de>
+    <it>Armatura della cavalleria I</it>
+    <pt>Armadura da Cavalaria I</pt>
+    <vn>Khiên Kỵ sĩ I</vn>
+    <indo>Kavaleri Armor I</indo>
+    <th>กระดานอัศวินI</th>
+    <ru>Доспехи кавалерии</ru>
+    <fr>Armure de cavalerie I</fr>
+    <es>Armadura de caballería I</es>
+    <ar>درع الخيالة 1</ar>
+  </item>
+  <item>
+    <id>83886108</id>
+    <zh_CN>皮甲I</zh_CN>
+    <en_US>Leather Armor I</en_US>
+    <zh_TW>皮甲I</zh_TW>
+    <zh_HK>皮甲I</zh_HK>
+    <jp_JP>レザーの鎧I</jp_JP>
+    <ko_KR>가죽자켓I</ko_KR>
+    <nl>Lederen Harnas I</nl>
+    <de>Leder Rüstung I</de>
+    <it>Armatura di cuoio I</it>
+    <pt>Armadura de Couro I</pt>
+    <vn>Giáp da I</vn>
+    <indo>Kulit Armor I</indo>
+    <th>เกราะหนังI</th>
+    <ru>Кожаные доспехи I</ru>
+    <fr>Armure en cuir I</fr>
+    <es>Armadura de cuero</es>
+    <ar>درع جلدي 1</ar>
+  </item>
+  <item>
+    <id>83886094</id>
+    <zh_CN>法师袍I</zh_CN>
+    <en_US>Mage Robes I</en_US>
+    <zh_TW>法師袍I</zh_TW>
+    <zh_HK>法師袍I</zh_HK>
+    <jp_JP>魔道士のローブI</jp_JP>
+    <ko_KR>마법사 도포I</ko_KR>
+    <nl>Magiër Mantel I</nl>
+    <de>Magier Roben I</de>
+    <it>Vesti del mago I</it>
+    <pt>Mantos de Mago I</pt>
+    <vn>Áo pháp sư I</vn>
+    <indo>Jubah Penyihir I</indo>
+    <th>เสื้อคลุมนักเวทย์I</th>
+    <ru>Одеяние мага I</ru>
+    <fr>Robes de mage I</fr>
+    <es>Túnicas de mago</es>
+    <ar>جلباب الساحر1</ar>
+  </item>
+  <item>
+    <id>83886091</id>
+    <zh_CN>军团编制II</zh_CN>
+    <en_US>Legion II</en_US>
+    <zh_TW>軍團編制II</zh_TW>
+    <zh_HK>軍團編制II</zh_HK>
+    <jp_JP>軍団編成II</jp_JP>
+    <ko_KR>군단 편성II</ko_KR>
+    <nl>Legioen II</nl>
+    <de>Legion II</de>
+    <it>Legione II</it>
+    <pt>Legião II</pt>
+    <vn>Đội hình quân đoàn II</vn>
+    <indo>Legiun II</indo>
+    <th>จัดสรรกองทัพII</th>
+    <ru>Легион II</ru>
+    <fr>Légion II</fr>
+    <es>Legión II</es>
+    <ar>الفيلق 2</ar>
+  </item>
+  <item>
+    <id>83886109</id>
+    <zh_CN>征兵II</zh_CN>
+    <en_US>Draft II</en_US>
+    <zh_TW>征兵II</zh_TW>
+    <zh_HK>征兵II</zh_HK>
+    <jp_JP>兵士募集II</jp_JP>
+    <ko_KR>징병II</ko_KR>
+    <nl>Detachering II</nl>
+    <de>Entwurf II</de>
+    <it>Progetto II</it>
+    <pt>Rascunho II</pt>
+    <vn>Trưng binh II</vn>
+    <indo>Rancangan II</indo>
+    <th>รับทหารII</th>
+    <ru>Проект II</ru>
+    <fr>Conscription II</fr>
+    <es>Borrador II</es>
+    <ar>المسودة 2</ar>
+  </item>
+  <item>
+    <id>83886275</id>
+    <zh_CN>扩编II</zh_CN>
+    <en_US>Expansion II</en_US>
+    <zh_TW>擴編II</zh_TW>
+    <zh_HK>擴編II</zh_HK>
+    <jp_JP>編制拡大II</jp_JP>
+    <ko_KR>확대 편성II</ko_KR>
+    <nl>Uitbreiding II</nl>
+    <de>Ausbau II</de>
+    <it>Espansione II</it>
+    <pt>Expansão II</pt>
+    <vn>Mở rộng II</vn>
+    <indo>Ekspansi II</indo>
+    <th>ขยายII</th>
+    <ru>Расширение II</ru>
+    <fr>Expansion II</fr>
+    <es>Ampliación II</es>
+    <ar>توسعة 2</ar>
+  </item>
+  <item>
+    <id>83886092</id>
+    <zh_CN>利剑II</zh_CN>
+    <en_US>Sharp Sword II</en_US>
+    <zh_TW>利劍II</zh_TW>
+    <zh_HK>利劍II</zh_HK>
+    <jp_JP>鋭い剣II</jp_JP>
+    <ko_KR>검II</ko_KR>
+    <nl>Scherp Zwaard II</nl>
+    <de>Scharfes Schwert II</de>
+    <it>Spada tagliente II</it>
+    <pt>Espada Afiada II</pt>
+    <vn>Kiếm sắc II</vn>
+    <indo>Pedang tajam II</indo>
+    <th>กระบี่คมII</th>
+    <ru>Острый меч II</ru>
+    <fr>Épée aiguisée II</fr>
+    <es>Espada afilada II</es>
+    <ar>سيف حاد 2</ar>
+  </item>
+  <item>
+    <id>83886104</id>
+    <zh_CN>硬弓II</zh_CN>
+    <en_US>Hard Bow II</en_US>
+    <zh_TW>硬弓II</zh_TW>
+    <zh_HK>硬弓II</zh_HK>
+    <jp_JP>強弓II</jp_JP>
+    <ko_KR>강궁 Ii</ko_KR>
+    <nl>Harde Boog II</nl>
+    <de>Harter Bogen II</de>
+    <it>Arco rigido II</it>
+    <pt>Arco Duro II</pt>
+    <vn>Cung cứng II</vn>
+    <indo>Busur keras II</indo>
+    <th>ธนูแข็งII</th>
+    <ru>Жесткий лук II</ru>
+    <fr>Arc fort II</fr>
+    <es>Arco duro II</es>
+    <ar>القوس الصلب 2</ar>
+  </item>
+  <item>
+    <id>83886093</id>
+    <zh_CN>法师杖II</zh_CN>
+    <en_US>Mage Staff II</en_US>
+    <zh_TW>法師杖II</zh_TW>
+    <zh_HK>法師杖II</zh_HK>
+    <jp_JP>魔道士の杖II</jp_JP>
+    <ko_KR>마법사 지팡이 II</ko_KR>
+    <nl>Magiër Staf II</nl>
+    <de>Magier Mitarbeiter II</de>
+    <it>Bastone del mago II</it>
+    <pt>Equipes de Magos II</pt>
+    <vn>Trượng pháp sư II</vn>
+    <indo>Tongkat Penyihir II</indo>
+    <th>คทานักเวทย์II</th>
+    <ru>Магический посох II</ru>
+    <fr>Bâton de mage II</fr>
+    <es>material de mago  II</es>
+    <ar>موظفين الساحر2</ar>
+  </item>
+  <item>
+    <id>83886111</id>
+    <zh_CN>蹄铁II</zh_CN>
+    <en_US>Horseshoes II</en_US>
+    <zh_TW>蹄鐵II</zh_TW>
+    <zh_HK>蹄鐵II</zh_HK>
+    <jp_JP>蹄鉄II</jp_JP>
+    <ko_KR>편자 II</ko_KR>
+    <nl>Hoefijzers II</nl>
+    <de>Hufeisen II</de>
+    <it>Ferri di cavallo II</it>
+    <pt>Ferraduras II</pt>
+    <vn>Móng sắt II</vn>
+    <indo>Sepatu Kuda II</indo>
+    <th>เกือกเหล็กII</th>
+    <ru>Подковы II</ru>
+    <fr>Fers à cheval II</fr>
+    <es>Herraduras II</es>
+    <ar>حدوة الحصان2</ar>
+  </item>
+  <item>
+    <id>83886266</id>
+    <zh_CN>军团编制III</zh_CN>
+    <en_US>Legion III</en_US>
+    <zh_TW>軍團編制III</zh_TW>
+    <zh_HK>軍團編制III</zh_HK>
+    <jp_JP>軍団編成III</jp_JP>
+    <ko_KR>군단 편성III</ko_KR>
+    <nl>Legioen III</nl>
+    <de>Legion III</de>
+    <it>Legione III</it>
+    <pt>Legião III</pt>
+    <vn>Đội hình quân đoàn III</vn>
+    <indo>Legiun III</indo>
+    <th>จัดสรรกองทัพIII</th>
+    <ru>Легион III</ru>
+    <fr>Légion III</fr>
+    <es>Legión III</es>
+    <ar>الفيلق 3</ar>
+  </item>
+  <item>
+    <id>83886127</id>
+    <zh_CN>步兵体魄II</zh_CN>
+    <en_US>Infantry Physique II</en_US>
+    <zh_TW>步兵體魄II</zh_TW>
+    <zh_HK>步兵體魄II</zh_HK>
+    <jp_JP>歩兵体格II</jp_JP>
+    <ko_KR>보병 파워 II</ko_KR>
+    <nl>Infanterie LP II</nl>
+    <de>Infanterie Körperbau II</de>
+    <it>Fanteria fisica II</it>
+    <pt>Físico da Infantaria II</pt>
+    <vn>Khí lực bộ binh II</vn>
+    <indo>Fisik infanteri II</indo>
+    <th>กำลังกายทหารราบII</th>
+    <ru>Телосложение пехоты II</ru>
+    <fr>Physique de l\'infanterie II</fr>
+    <es>Físico de infantería II</es>
+    <ar>القوة البدنية لقوات المشاة 2</ar>
+  </item>
+  <item>
+    <id>83886265</id>
+    <zh_CN>骑兵体魄II</zh_CN>
+    <en_US>Cavalry Physique II</en_US>
+    <zh_TW>騎兵體魄II</zh_TW>
+    <zh_HK>騎兵體魄II</zh_HK>
+    <jp_JP>騎兵体格II</jp_JP>
+    <ko_KR>기병 파워II</ko_KR>
+    <nl>Cavalerie LP II</nl>
+    <de>Kavallerie Körperbau II</de>
+    <it>Cavalleria fisica II</it>
+    <pt>Físico da Cavalaria II</pt>
+    <vn>Khí lực kỵ binh II</vn>
+    <indo>Fisik Kavaleri II</indo>
+    <th>กำลังกายทหารม้าII</th>
+    <ru>Телосложение кавалерии II</ru>
+    <fr>Physique de la cavalerie II</fr>
+    <es>Físico de caballería II</es>
+    <ar>قوة بندية للخيالة 2</ar>
+  </item>
+  <item>
+    <id>83886112</id>
+    <zh_CN>弓兵体魄II</zh_CN>
+    <en_US>Archer Physique II</en_US>
+    <zh_TW>弓兵體魄II</zh_TW>
+    <zh_HK>弓兵體魄II</zh_HK>
+    <jp_JP>弓兵体格II</jp_JP>
+    <ko_KR>궁병 파워II</ko_KR>
+    <nl>Boogschutter LP II</nl>
+    <de>Bogenschützen Körperbau II</de>
+    <it>Arciere fisico I</it>
+    <pt>Físico de Arqueiro II</pt>
+    <vn>Khí lực cung binh II</vn>
+    <indo>Pemanah Fisik II</indo>
+    <th>กำลังกายทหารธนูII</th>
+    <ru>Телосложение лучников II</ru>
+    <fr>Physique des archers II</fr>
+    <es>Física del arquero II</es>
+    <ar>قوة بدنية لرامي السهام 2</ar>
+  </item>
+  <item>
+    <id>83886128</id>
+    <zh_CN>法师体魄II</zh_CN>
+    <en_US>Mage Physique II</en_US>
+    <zh_TW>法師體魄II</zh_TW>
+    <zh_HK>法師體魄II</zh_HK>
+    <jp_JP>魔道士体格II</jp_JP>
+    <ko_KR>마법사 파워 II</ko_KR>
+    <nl>Magiër LP II</nl>
+    <de>Magier Körperbau II</de>
+    <it>Mago fisico II</it>
+    <pt>Físico de Mago II</pt>
+    <vn>Khí lực pháp sư II</vn>
+    <indo>Penyihir fisik II</indo>
+    <th>กำลังกายนักเวทย์II</th>
+    <ru>Телосложение магов II</ru>
+    <fr>Physique des mages II</fr>
+    <es>Físico de mago II</es>
+    <ar>قوة بدنية للساحر2</ar>
+  </item>
+  <item>
+    <id>83886274</id>
+    <zh_CN>领导力II</zh_CN>
+    <en_US>Leadership II</en_US>
+    <zh_TW>領導力II</zh_TW>
+    <zh_HK>領導力II</zh_HK>
+    <jp_JP>統率力II</jp_JP>
+    <ko_KR>리더십 II</ko_KR>
+    <nl>Leiderschap II</nl>
+    <de>Führung II</de>
+    <it>Leadership II</it>
+    <pt>Liderança II</pt>
+    <vn>Lực lãnh đạo II</vn>
+    <indo>Kepemimpinan II</indo>
+    <th>พลังผู้นำII</th>
+    <ru>Руководство II</ru>
+    <fr>Commandement II</fr>
+    <es>Liderazgo II</es>
+    <ar>القيادة 2</ar>
+  </item>
+  <item>
+    <id>83886276</id>
+    <zh_CN>铁盾II</zh_CN>
+    <en_US>Iron Shield II</en_US>
+    <zh_TW>鐵盾II</zh_TW>
+    <zh_HK>鐵盾II</zh_HK>
+    <jp_JP>鉄の盾II</jp_JP>
+    <ko_KR>쇠 방패II</ko_KR>
+    <nl>Ijzeren schild II</nl>
+    <de>Eisenschild II</de>
+    <it>Scudo di ferro II</it>
+    <pt>Escudo de Ferro II</pt>
+    <vn>KHiên sắt II</vn>
+    <indo>Perisai besi II</indo>
+    <th>โล่เหล็กII</th>
+    <ru>Железный щит II</ru>
+    <fr>Bouclier de fer II</fr>
+    <es>Escudo de hierro II</es>
+    <ar>الدرع الحديدي 2</ar>
+  </item>
+  <item>
+    <id>83886129</id>
+    <zh_CN>骑士板甲II</zh_CN>
+    <en_US>Cavalry Armor II</en_US>
+    <zh_TW>騎士板甲II</zh_TW>
+    <zh_HK>騎士板甲II</zh_HK>
+    <jp_JP>騎士の甲冑II</jp_JP>
+    <ko_KR>기사판갑II</ko_KR>
+    <nl>Cavalerie Pantser II</nl>
+    <de>Kavallerie Rüstung II</de>
+    <it>Armatura della cavalleria II</it>
+    <pt>Armadura de Cavalaria II</pt>
+    <vn>Khiên Kỵ sĩ II</vn>
+    <indo>Kavaleri Armor II</indo>
+    <th>กระดานอัศวินII</th>
+    <ru>Доспехи кавалерии II</ru>
+    <fr>Armure de cavalerie II</fr>
+    <es>Armadura de caballería II</es>
+    <ar>درع الخيالة 2</ar>
+  </item>
+  <item>
+    <id>83886267</id>
+    <zh_CN>皮甲II</zh_CN>
+    <en_US>Leather Armor II</en_US>
+    <zh_TW>皮甲II</zh_TW>
+    <zh_HK>皮甲II</zh_HK>
+    <jp_JP>レザーの鎧II</jp_JP>
+    <ko_KR>가죽자켓II</ko_KR>
+    <nl>Lederen Harnas II</nl>
+    <de>Leder Rüstung II</de>
+    <it>Armatura di cuoio II</it>
+    <pt>Armadura de Couro II</pt>
+    <vn>Giáp da II</vn>
+    <indo>Kulit Armor II</indo>
+    <th>เกราะหนังII</th>
+    <ru>Кожаные доспехи II</ru>
+    <fr>Armure en cuir II</fr>
+    <es>Armaduras de cuero II</es>
+    <ar>درع جلدي 2</ar>
+  </item>
+  <item>
+    <id>83886121</id>
+    <zh_CN>法师袍II</zh_CN>
+    <en_US>Mage Robes II</en_US>
+    <zh_TW>法師袍II</zh_TW>
+    <zh_HK>法師袍II</zh_HK>
+    <jp_JP>魔道士のローブII</jp_JP>
+    <ko_KR>마법사 도포 II</ko_KR>
+    <nl>Magiër Mantel II</nl>
+    <de>Magier Roben II</de>
+    <it>Vesti del mago II</it>
+    <pt>Mantos de Mago II</pt>
+    <vn>Áo pháp sư II</vn>
+    <indo>Jubah Penyihir II</indo>
+    <th>เสื้อคลุมนักเวทย์II</th>
+    <ru>Одеяние мага II</ru>
+    <fr>Robes de mage II</fr>
+    <es>Túnicas de mago II</es>
+    <ar>جلباب الساحر2</ar>
+  </item>
+  <item>
+    <id>83886130</id>
+    <zh_CN>领导力III</zh_CN>
+    <en_US>Leadership III</en_US>
+    <zh_TW>領導力III</zh_TW>
+    <zh_HK>領導力III</zh_HK>
+    <jp_JP>統率力III</jp_JP>
+    <ko_KR>리더십 Iii</ko_KR>
+    <nl>Leiderschap III</nl>
+    <de>Führung III</de>
+    <it>Leadership III</it>
+    <pt>Liderança III</pt>
+    <vn>Lực lãnh đạo III</vn>
+    <indo>Kepemimpinan III</indo>
+    <th>พลังผู้นำIII</th>
+    <ru>Руководство III</ru>
+    <fr>Commandement III</fr>
+    <es>Liderazgo III</es>
+    <ar>القيادة 3</ar>
+  </item>
+  <item>
+    <id>83886268</id>
+    <zh_CN>防御加固I</zh_CN>
+    <en_US>Sturdy Defense I</en_US>
+    <zh_TW>防禦加固I</zh_TW>
+    <zh_HK>防禦加固I</zh_HK>
+    <jp_JP>防御強化I</jp_JP>
+    <ko_KR>방어 강화 I</ko_KR>
+    <nl>Forse Verdediging I</nl>
+    <de>Robuste Verteidigung I</de>
+    <it>Difesa robusta I</it>
+    <pt>Defesa Resistente I</pt>
+    <vn>Phòng ngự kiên cố I</vn>
+    <indo>Pertahanan kokoh I</indo>
+    <th>ป้องกันเพิ่มI</th>
+    <ru>Прочная защита I</ru>
+    <fr>Défense robuste I</fr>
+    <es>Defensa robusta I</es>
+    <ar>متانة الدفاع 1</ar>
+  </item>
+  <item>
+    <id>83886355</id>
+    <zh_CN>傀儡招募I</zh_CN>
+    <en_US>Golem Recruitment I</en_US>
+    <zh_TW>傀儡招募I</zh_TW>
+    <zh_HK>傀儡招募I</zh_HK>
+    <jp_JP>傀儡募集I</jp_JP>
+    <ko_KR>괴뢰 모집I</ko_KR>
+    <nl>Verdedigings-trol Rekrutering I</nl>
+    <de>Golem Rekrutierung I</de>
+    <it>Reclutamento Golem I</it>
+    <pt>Recrutamento de Golem I</pt>
+    <vn>Chiêu mộ hình nộm I</vn>
+    <indo>Perekrutan Golem I</indo>
+    <th>รับสมัครหุ่นI</th>
+    <ru>Вербовка големов I</ru>
+    <fr>Recrutement de Golem I</fr>
+    <es>Reclutamiento de Golem I</es>
+    <ar>تجنيد الوحدات1</ar>
+  </item>
+  <item>
+    <id>83886356</id>
+    <zh_CN>傀儡利刃I</zh_CN>
+    <en_US>Golem Blade I</en_US>
+    <zh_TW>傀儡利刃I</zh_TW>
+    <zh_HK>傀儡利刃I</zh_HK>
+    <jp_JP>傀儡利刀I</jp_JP>
+    <ko_KR>괴뢰의 칼날I</ko_KR>
+    <nl>Trol Zwaard I</nl>
+    <de>Golem Klinge I</de>
+    <it>Lama Golem I</it>
+    <pt>Lâmina de Golem I</pt>
+    <vn>Hình nộm dao sắc I</vn>
+    <indo>Pisau Golem I</indo>
+    <th>กริชหุ่นI</th>
+    <ru>Лезвие голема I</ru>
+    <fr>Lame de Golem I</fr>
+    <es>Espada golem</es>
+    <ar>سيف الوحدات 1</ar>
+  </item>
+  <item>
+    <id>83886358</id>
+    <zh_CN>守卫祝福I</zh_CN>
+    <en_US>Guard Blessing I</en_US>
+    <zh_TW>守衛祝福I</zh_TW>
+    <zh_HK>守衛祝福I</zh_HK>
+    <jp_JP>守備祝福I</jp_JP>
+    <ko_KR>수위 축복I</ko_KR>
+    <nl>Wachters Zegen I</nl>
+    <de>Segen der Beschützer I</de>
+    <it>Benedizione della guardia I</it>
+    <pt>Benção da Guarda I</pt>
+    <vn>Canh phòng chúc phúc I</vn>
+    <indo>Berkat Penjaga I</indo>
+    <th>อวยพรทหารยามI</th>
+    <ru>Охранное благословение I</ru>
+    <fr>Bénédiction de garde I</fr>
+    <es>Protector de la bendición</es>
+    <ar>حارس البركة 1</ar>
+  </item>
+  <item>
+    <id>83886357</id>
+    <zh_CN>铁甲I</zh_CN>
+    <en_US>Iron Armor I</en_US>
+    <zh_TW>鐵甲I</zh_TW>
+    <zh_HK>鐵甲I</zh_HK>
+    <jp_JP>鉄の鎧I</jp_JP>
+    <ko_KR>철갑I</ko_KR>
+    <nl>Ijzeren Pantser I</nl>
+    <de>Eisenrüstung I</de>
+    <it>Armatura di ferro I</it>
+    <pt>Armadura de Ferro I</pt>
+    <vn>Giáp sắt I</vn>
+    <indo>Armor Besi I</indo>
+    <th>เกราะเหล็กI</th>
+    <ru>Железная броня I</ru>
+    <fr>Armure en fer I</fr>
+    <es>Armadura de hierro I</es>
+    <ar>درع حديدي 1</ar>
+  </item>
+  <item>
+    <id>83886359</id>
+    <zh_CN>傀儡军团I</zh_CN>
+    <en_US>Golem Legion I</en_US>
+    <zh_TW>傀儡軍團I</zh_TW>
+    <zh_HK>傀儡軍團I</zh_HK>
+    <jp_JP>傀儡軍団I</jp_JP>
+    <ko_KR>괴뢰 군단I</ko_KR>
+    <nl>Verdedigings-Trol Legioen I</nl>
+    <de>Golem Legion I</de>
+    <it>Legione di Golem I</it>
+    <pt>Legião Golem I</pt>
+    <vn>QUân đoàn hình nộm I</vn>
+    <indo>Golem legiun I</indo>
+    <th>กองทัพหุ่นI</th>
+    <ru>Голем легион I</ru>
+    <fr>Légion de Golem I</fr>
+    <es>Legión de Golem I</es>
+    <ar>فيلق الوحدات 1</ar>
+  </item>
+  <item>
+    <id>83886300</id>
+    <zh_CN>联军守护</zh_CN>
+    <en_US>Alliance Defense</en_US>
+    <zh_TW>聯軍守護</zh_TW>
+    <zh_HK>聯軍守護</zh_HK>
+    <jp_JP>連合軍守護</jp_JP>
+    <ko_KR>연군 수호</ko_KR>
+    <nl>Alliantie Verdediging</nl>
+    <de>Allianzverteidigung</de>
+    <it>Difesa dell\'alleanza</it>
+    <pt>Defesa da Aliança</pt>
+    <vn>Liên quân bảo vệ</vn>
+    <indo>Pertahanan Perserikatan</indo>
+    <th>พันธมิตรปกป้อง</th>
+    <ru>Оборона альянса</ru>
+    <fr>Défense d\'alliance</fr>
+    <es>Defensa de la Alianza</es>
+    <ar>دفاع الحلف</ar>
+  </item>
+  <item>
+    <id>83886301</id>
+    <zh_CN>防御加固II</zh_CN>
+    <en_US>Sturdy Defense II</en_US>
+    <zh_TW>防禦加固II</zh_TW>
+    <zh_HK>防禦加固II</zh_HK>
+    <jp_JP>防御強化II</jp_JP>
+    <ko_KR>방어 강화 II</ko_KR>
+    <nl>Forse Verdediging II</nl>
+    <de>Robuste Verteidigung II</de>
+    <it>Difesa robusta II</it>
+    <pt>Defesa Resistente II</pt>
+    <vn>Phòng ngự kiên cố II</vn>
+    <indo>Kokoh pertahanan II</indo>
+    <th>ป้องกันเพิ่มII</th>
+    <ru>Прочная защита II</ru>
+    <fr>Défense robuste II</fr>
+    <es>Defensa robusta II</es>
+    <ar>متانة الدفاع 2</ar>
+  </item>
+  <item>
+    <id>83886302</id>
+    <zh_CN>傀儡招募II</zh_CN>
+    <en_US>Golem Recruitment II</en_US>
+    <zh_TW>傀儡招募II</zh_TW>
+    <zh_HK>傀儡招募II</zh_HK>
+    <jp_JP>傀儡募集II</jp_JP>
+    <ko_KR>괴뢰 모집 II</ko_KR>
+    <nl>Verdedigings-Trol Rekrutering II</nl>
+    <de>Golem-Rekrutierung II</de>
+    <it>Reclutamento Golem II</it>
+    <pt>Recrutamento de Golem II</pt>
+    <vn>Chiêu mộ hình nộm II</vn>
+    <indo>Perekrutan Golem II</indo>
+    <th>รับสมัครหุ่นII</th>
+    <ru>Вербовка големов II</ru>
+    <fr>Recrutement de Golem II</fr>
+    <es>Reclutamiento de Golem II</es>
+    <ar>تجنيد الوحدات2</ar>
+  </item>
+  <item>
+    <id>83886303</id>
+    <zh_CN>傀儡利刃II</zh_CN>
+    <en_US>Golem Blade II</en_US>
+    <zh_TW>傀儡利刃II</zh_TW>
+    <zh_HK>傀儡利刃II</zh_HK>
+    <jp_JP>傀儡利刀II</jp_JP>
+    <ko_KR>괴뢰의 칼날 II</ko_KR>
+    <nl>Verdedigings-Trol Zwaard II</nl>
+    <de>Golem Klinge II</de>
+    <it>Lama Golem II</it>
+    <pt>Lâmina de Golem II</pt>
+    <vn>Hình nộm dao sắc II</vn>
+    <indo>Pisau Golem II</indo>
+    <th>กริชหุ่นII</th>
+    <ru>Лезвие голема II</ru>
+    <fr>Lame de Golem II</fr>
+    <es>Espada de golem II</es>
+    <ar>سيف الوحدات 2</ar>
+  </item>
+  <item>
+    <id>83886304</id>
+    <zh_CN>守卫祝福II</zh_CN>
+    <en_US>Guard Blessing II</en_US>
+    <zh_TW>守衛祝福II</zh_TW>
+    <zh_HK>守衛祝福II</zh_HK>
+    <jp_JP>守備祝福II</jp_JP>
+    <ko_KR>수위 축복II</ko_KR>
+    <nl>Wachters Zegen II</nl>
+    <de>Segen der Beschützer II</de>
+    <it>Benedizione della guardia II</it>
+    <pt>Benção da Guarda II</pt>
+    <vn>Canh phòng chúc phúc II</vn>
+    <indo>Berkat Penjaga II</indo>
+    <th>อวยพรทหารยามII</th>
+    <ru>Охранное благословение II</ru>
+    <fr>Bénédiction de garde II</fr>
+    <es>Protector de bendición II</es>
+    <ar>حارس البركة 2</ar>
+  </item>
+  <item>
+    <id>83886305</id>
+    <zh_CN>铁甲II</zh_CN>
+    <en_US>Iron Armor II</en_US>
+    <zh_TW>鐵甲II</zh_TW>
+    <zh_HK>鐵甲II</zh_HK>
+    <jp_JP>鉄の鎧II</jp_JP>
+    <ko_KR>철갑 II</ko_KR>
+    <nl>Ijzeren Pantser II</nl>
+    <de>Eisen Rüstung II</de>
+    <it>Armatura di ferro II</it>
+    <pt>Armadura de Ferro II</pt>
+    <vn>Giáp sắt II</vn>
+    <indo>Armor Besi II</indo>
+    <th>เกราะเหล็กII</th>
+    <ru>Железная броня II</ru>
+    <fr>Armure en fer II</fr>
+    <es>Armadura de hierro II</es>
+    <ar>درع حديدي 2</ar>
+  </item>
+  <item>
+    <id>83886306</id>
+    <zh_CN>傀儡军团II</zh_CN>
+    <en_US>Golem Legion II</en_US>
+    <zh_TW>傀儡軍團II</zh_TW>
+    <zh_HK>傀儡軍團II</zh_HK>
+    <jp_JP>傀儡軍団II</jp_JP>
+    <ko_KR>괴뢰 군단 II</ko_KR>
+    <nl>Verdedigings-Trol Legioen II</nl>
+    <de>Golem Legion II</de>
+    <it>Legione di Golem II</it>
+    <pt>Legião Golem II</pt>
+    <vn>QUân đoàn hình nộm II</vn>
+    <indo>Golem legiun II</indo>
+    <th>กองทัพหุ่นII</th>
+    <ru>Голем легион II</ru>
+    <fr>Légion de Golem II</fr>
+    <es>Legión del Golem II</es>
+    <ar>فيلق الوحدات 2</ar>
+  </item>
+  <item>
+    <id>83886307</id>
+    <zh_CN>联军守护II</zh_CN>
+    <en_US>Alliance Defense II</en_US>
+    <zh_TW>聯軍守護II</zh_TW>
+    <zh_HK>聯軍守護II</zh_HK>
+    <jp_JP>連合軍守護II</jp_JP>
+    <ko_KR>연군 수호II</ko_KR>
+    <nl>Alliantie Verdediging II</nl>
+    <de>Allianzverteidigung II</de>
+    <it>Difesa dell\'alleanzaI</it>
+    <pt>Defesa da Aliança II</pt>
+    <vn>Liên quân bảo vệ II</vn>
+    <indo>Pertahanan Perserikatan</indo>
+    <th>พันธมิตรปกป้องII</th>
+    <ru>Оборона альянса II</ru>
+    <fr>Défense d\'alliance II</fr>
+    <es>Defensa de la Alianza II</es>
+    <ar>دفاع الحلف2</ar>
+  </item>
+  <item>
+    <id>83886110</id>
+    <zh_CN>骑术II</zh_CN>
+    <en_US>Horsemanship II</en_US>
+    <zh_TW>騎術II</zh_TW>
+    <zh_HK>騎術II</zh_HK>
+    <jp_JP>馬術II</jp_JP>
+    <ko_KR>기술 II</ko_KR>
+    <nl>Paardrijdkunst II</nl>
+    <de>Reitkunst II</de>
+    <it>Maneggio II</it>
+    <pt>Equitação II</pt>
+    <vn>Thuật cưỡi II</vn>
+    <indo>Menunggang kuda II</indo>
+    <th>วิชาขี่II</th>
+    <ru>Верховая езда II</ru>
+    <fr>Talent de cavalier II</fr>
+    <es>Equitación II</es>
+    <ar>الفروسية 2</ar>
+  </item>
+</root>

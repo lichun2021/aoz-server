@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>1</gid>
+    <effectValue1>50397254,100;</effectValue1>
+    <effectValue2></effectValue2>
+    <effectDesc>提供攻击力10%</effectDesc>
+  </item>
+  <item>
+    <gid>2</gid>
+    <effectValue1>50397255,100;</effectValue1>
+    <effectValue2></effectValue2>
+    <effectDesc>提高血量10%</effectDesc>
+  </item>
+  <item>
+    <gid>3</gid>
+    <effectValue1>50397221,500;</effectValue1>
+    <effectValue2></effectValue2>
+    <effectDesc>行军速度加快</effectDesc>
+  </item>
+  <item>
+    <gid>4</gid>
+    <effectValue1>50397207,300;</effectValue1>
+    <effectValue2></effectValue2>
+    <effectDesc>伤兵治疗速度加快</effectDesc>
+  </item>
+</root>

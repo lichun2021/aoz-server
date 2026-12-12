@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>17170435</gid>
+    <time>60</time>
+    <realmScore>100</realmScore>
+    <playerScore>600</playerScore>
+    <allianceScore>100</allianceScore>
+  </item>
+  <item>
+    <gid>17039417</gid>
+    <time>60</time>
+    <realmScore>50</realmScore>
+    <playerScore>300</playerScore>
+    <allianceScore>50</allianceScore>
+  </item>
+  <item>
+    <gid>17039418</gid>
+    <time>60</time>
+    <realmScore>30</realmScore>
+    <playerScore>180</playerScore>
+    <allianceScore>30</allianceScore>
+  </item>
+  <item>
+    <gid>17039419</gid>
+    <time>60</time>
+    <realmScore>15</realmScore>
+    <playerScore>120</playerScore>
+    <allianceScore>15</allianceScore>
+  </item>
+</root>

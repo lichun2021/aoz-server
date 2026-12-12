@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="survivalwarserver" init-method="init"
+		class="com.camelgames.survialwarserver.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.survialwarserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.survialwarserver.rpc.filter.SyncFilter" autowire="byName"/>
+			</list>
+		</property>
+	</bean>
+	<bean id="storageManager" class="com.camelgames.survialwarserver.GameStorageManager" autowire="byName" init-method="init"/>
+	<bean id="mysqlStorageProvider" class="com.camelgames.storage.mysql.MysqlStorageProvider" autowire="byName">
+		<property name="disableMemcache" value="true"></property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.survialwarserver.schedule.SurvivalScheduleEventManager" autowire="byName"/>
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init" autowire="byName"/>
+	<bean id="worldSurvivalMessageManager" class="com.camelgames.survialwarserver.world.WorldSurvivalMessageManager" autowire="byName"/>
+	<bean id="worldEntityManager" class="com.camelgames.survialwarserver.world.WorldSurvivalEntityManager" autowire="byName"/>
+	
+	<bean id="survivalSystemConfigService" class="com.camelgames.survialwarserver.service.SurvivalSystemConfigService" autowire="byName"/>
+	
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+	<bean id="survivalWarLogger" class="com.camelgames.survialwarserver.log.SurvivalWarLogger" autowire="byName">
+		<property name="tableName" value="survival_war_log" />
+	</bean>	
+	<bean id="gvgLogger" class="com.camelgames.survialwarserver.log.SurvivalGvgLogger" autowire="byName">
+		<property name="tableName" value="gvg_log" />
+	</bean>
+	<bean id="survivalArmyService" class="com.camelgames.survialwarserver.service.SurvivalArmyService" autowire="byName"/>
+	<bean id="survivalService" class="com.camelgames.survialwarserver.service.SurvivalService" autowire="byName"/>
+	<bean id="survivalTroopService" class="com.camelgames.survialwarserver.service.SurvivalTroopService" autowire="byName"/>
+	<bean id="survivalBattleService" class="com.camelgames.survialwarserver.service.battle.SurvivalBattleService" autowire="byName"/>
+	<bean id="survivalBattleResultService" class="com.camelgames.survialwarserver.service.battle.SurvivalBattleResultService" autowire="byName"/>
+	<bean id="loggerService" class="com.camelgames.survialwarserver.service.LoggerService" autowire="byName"/>
+	<bean id="survivalWarFlagService" class="com.camelgames.survialwarserver.service.SurvivalWarFlagService" autowire="byName"/>
+	<bean id="survivalNodeService" class="com.camelgames.survialwarserver.service.SurvivalNodeService" autowire="byName"/>
+	<bean id="survivalMailService" class="com.camelgames.survialwarserver.service.SurvivalMailService" autowire="byName"/>
+	<bean id="survivalBuffService" class="com.camelgames.survialwarserver.service.SurvivalBuffService" autowire="byName"/>
+	<bean id="survivalWarMapService" class="com.camelgames.survialwarserver.service.SurvivalWarMapService" autowire="byName"/>
+	<bean id="survivalLadderService" class="com.camelgames.survialwarserver.service.SurvivalLadderService" autowire="byName"/>
+	<bean id="survivalTitanService" class="com.camelgames.survialwarserver.service.SurvivalTitanService" autowire="byName"/>
+	<bean id="survivalFighterService" class="com.camelgames.survialwarserver.service.SurvivalFighterService" autowire="byName"/>
+</beans>

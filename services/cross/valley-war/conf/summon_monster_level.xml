@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <severDay>14</severDay>
+    <monster>17039434,1,1000</monster>
+    <summonMonsterExpireTime>28800</summonMonsterExpireTime>
+    <summonMonsterCityLevel>5</summonMonsterCityLevel>
+    <summonMonsterCountLimit>5</summonMonsterCountLimit>
+    <summonMonsterJoinAlliTime>14400</summonMonsterJoinAlliTime>
+  </item>
+  <item>
+    <severDay>90</severDay>
+    <monster>17039434,2,1000</monster>
+    <summonMonsterExpireTime>28800</summonMonsterExpireTime>
+    <summonMonsterCityLevel>10</summonMonsterCityLevel>
+    <summonMonsterCountLimit>4</summonMonsterCountLimit>
+    <summonMonsterJoinAlliTime>86400</summonMonsterJoinAlliTime>
+  </item>
+  <item>
+    <severDay>180</severDay>
+    <monster>17039434,3,1000</monster>
+    <summonMonsterExpireTime>28800</summonMonsterExpireTime>
+    <summonMonsterCityLevel>15</summonMonsterCityLevel>
+    <summonMonsterCountLimit>4</summonMonsterCountLimit>
+    <summonMonsterJoinAlliTime>86400</summonMonsterJoinAlliTime>
+  </item>
+  <item>
+    <severDay>300</severDay>
+    <monster>17039434,4,1000</monster>
+    <summonMonsterExpireTime>28800</summonMonsterExpireTime>
+    <summonMonsterCityLevel>15</summonMonsterCityLevel>
+    <summonMonsterCountLimit>3</summonMonsterCountLimit>
+    <summonMonsterJoinAlliTime>172800</summonMonsterJoinAlliTime>
+  </item>
+  <item>
+    <severDay>999999</severDay>
+    <monster>17039434,5,1000</monster>
+    <summonMonsterExpireTime>28800</summonMonsterExpireTime>
+    <summonMonsterCityLevel>15</summonMonsterCityLevel>
+    <summonMonsterCountLimit>3</summonMonsterCountLimit>
+    <summonMonsterJoinAlliTime>172800</summonMonsterJoinAlliTime>
+  </item>
+</root>

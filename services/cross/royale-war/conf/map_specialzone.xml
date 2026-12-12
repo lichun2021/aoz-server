@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <centerPos>600,600</centerPos>
+    <range>25</range>
+    <type>1</type>
+  </item>
+  <item>
+    <centerPos>660,540</centerPos>
+    <range>10</range>
+    <type>1</type>
+  </item>
+  <item>
+    <centerPos>540,600</centerPos>
+    <range>10</range>
+    <type>1</type>
+  </item>
+  <item>
+    <centerPos>660,660</centerPos>
+    <range>10</range>
+    <type>1</type>
+  </item>
+</root>

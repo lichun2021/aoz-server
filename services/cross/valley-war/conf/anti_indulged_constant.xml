@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>weekendPlayTime</name>
+    <value>3</value>
+  </item>
+  <item>
+    <name>weekdayPlayTime</name>
+    <value>1.5</value>
+  </item>
+  <item>
+    <name>sleepTimeStart</name>
+    <value>14</value>
+  </item>
+  <item>
+    <name>sleepTimeEnd</name>
+    <value>24</value>
+  </item>
+  <item>
+    <name>maxPlayTime</name>
+    <value>1</value>
+  </item>
+</root>

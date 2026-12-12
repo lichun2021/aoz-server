@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <ind>1,20</ind>
+    <reward>67239974,1,2;67240050,2,20;</reward>
+  </item>
+  <item>
+    <ind>21,50</ind>
+    <reward>67239974,1,2;67240050,2,19;</reward>
+  </item>
+  <item>
+    <ind>51,100</ind>
+    <reward>67239974,1,2;67240050,2,18;</reward>
+  </item>
+  <item>
+    <ind>101,300</ind>
+    <reward>67239974,1,2;67240050,2,17;</reward>
+  </item>
+  <item>
+    <ind>301,1000</ind>
+    <reward>67239974,1,2;67240050,2,16;</reward>
+  </item>
+  <item>
+    <ind>1001,99999</ind>
+    <reward>67239974,1,2;67240050,2,15;</reward>
+  </item>
+  <item>
+    <ind></ind>
+    <reward></reward>
+  </item>
+  <item>
+    <ind></ind>
+    <reward></reward>
+  </item>
+</root>

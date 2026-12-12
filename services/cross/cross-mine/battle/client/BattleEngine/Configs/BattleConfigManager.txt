@@ -1,0 +1,82 @@
+require 'Global'
+require 'BattleEngine/BattleHelper'
+
+BattleConfigManager = {}
+
+local warriorConfigs
+local warriorFormationConfigs
+local warriorModelConfigs
+local versionId = 0	
+
+
+function BattleConfigManager.Initiate(vId, warriorPBConfigs, formationPBConfigs)	
+	versionId = vId
+	warriorConfigs = {}
+	warriorFormationConfigs = {}
+	warriorModelConfigs = {}
+
+	for _, warriorPBConf in pairs(warriorPBConfigs) do
+		local gid = warriorPBConf.gid
+		
+		local modelConfig = warriorModelConfigs[warriorPBConf.model]
+		if not modelConfig then 
+			modelConfig = {}
+			
+			modelConfig.attackRange = warriorPBConf.attackRange
+			modelConfig.weaponSpeed = warriorPBConf.weaponSpeed
+			modelConfig.moveSpeed = warriorPBConf.moveSpeed
+			modelConfig.battleSpeed = warriorPBConf.battleSpeed
+			modelConfig.totalFrame = math.floor(warriorPBConf.attackCD / BattleHelper.FixedFrameTime)
+			modelConfig.doFrame = math.floor(warriorPBConf.attackDo / BattleHelper.FixedFrameTime) + 1
+			warriorModelConfigs[warriorPBConf.model] = modelConfig
+		end
+		
+		--warrior conf
+		local warriorConf = WarriorEngineConfig.new()
+		warriorConf.gid = warriorPBConf.gid
+		warriorConf.wtype = warriorPBConf.wtype
+
+		warriorConf.hp = warriorPBConf.hp		
+		warriorConf.attack = warriorPBConf.attack
+		warriorConf.defence = warriorPBConf.defence
+		
+		warriorConf.model = warriorPBConf.model
+		warriorConf.level = warriorPBConf.level
+		warriorConf.power = warriorPBConf.power
+		
+		warriorConf.attackRange = modelConfig.attackRange
+		warriorConf.weaponSpeed = modelConfig.weaponSpeed
+		warriorConf.moveSpeed = modelConfig.moveSpeed
+        warriorConf.battleSpeed = modelConfig.battleSpeed
+		warriorConf.totalFrame = modelConfig.totalFrame
+		warriorConf.doFrame = modelConfig.doFrame
+		
+		warriorConf:SetSpellData(warriorPBConf.spells)
+	
+		warriorConfigs[gid] = warriorConf
+	end
+	
+	for _, formationPBConfig in pairs(formationPBConfigs) do 
+		warriorFormationConfigs[formationPBConfig.wty] = formationPBConfig.gc
+	end
+	
+end
+
+function BattleConfigManager.GetWarriorConfig(warriorGid)
+	return warriorConfigs[warriorGid]
+end
+
+function BattleConfigManager.GetWarriorFormation(modelType, count)
+	local dataList = warriorFormationConfigs[modelType]
+	
+	local count = #dataList
+	
+	for i = 1, count, 4 do
+		local warriorCount = dataList[i]
+		if count <= warriorCount then 
+			return dataList[i+1], dataList[i+2], dataList[i+3]
+		end
+	end
+	return dataList[count - 2], dataList[count - 1], dataList[count]
+end
+

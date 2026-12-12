@@ -1,0 +1,1518 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <zh_CN>盟友{0}说：{1}</zh_CN>
+    <en_US>Your ally {0} says: {1}</en_US>
+    <zh_TW>盟友{0}說：{1}</zh_TW>
+    <zh_HK>盟友{0}說：{1}</zh_HK>
+    <jp_JP>盟友{0}：{1}</jp_JP>
+    <ko_KR>맹우{0}：{1}</ko_KR>
+    <nl>Je bondgenoot {0} zegt: {1}</nl>
+    <de>Dein Verbündeter {0} sagt: {1}</de>
+    <it>Il tuo alleato {0} dice: {1}</it>
+    <pt>Seu aliado {0} diz: {1}</pt>
+    <vn>Đồng minh {0} nói: {1}</vn>
+    <indo>pasukanmu {0} berkata : {1}</indo>
+    <fr>Votre allié {0} dit: {1}</fr>
+    <es>Su aliado {0} dice: {1}</es>
+    <ar>حلفك {0} يقول {1}</ar>
+    <ru>Чат альянса: Nickname {0} Text {1}</ru>
+    <se>Din allierad 0 säger: 1</se>
+    <heb>בן בריתך  {0} אומר: {1}</heb>
+    <tr>Müttefik {0}: {1}</tr>
+    <th>พันธมิตร{0} ได้พูดว่า {1}</th>
+    <fi>Liittolaisesi {0} sanoo: {1}</fi>
+    <preEmoji>🙋🙋🙋</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>2</id>
+    <zh_CN>玩家:{0}, 邮件内容{1}</zh_CN>
+    <en_US>Player:{0},  mail message {1}</en_US>
+    <zh_TW>玩家:{0}, 郵件內容{1}</zh_TW>
+    <zh_HK>玩家:{0}, 郵件內容{1}</zh_HK>
+    <jp_JP>プレイヤー:{0}、メール内容{1}</jp_JP>
+    <ko_KR>플레이어:{0}, 이메일 내용 {1}</ko_KR>
+    <nl>Speler:{0}, Mail bericht {1}</nl>
+    <de>Spieler: {0}, Nachricht {1}</de>
+    <it>Giocatore: {0}, messaggio mail {1} </it>
+    <pt>Jogador: {0}, mensagem de Email {1}</pt>
+    <vn>Người chơi:{0}, nội dung email{1}</vn>
+    <indo>pemain ; {0}, pesan {1}</indo>
+    <fr>Joueur: {0}, message {1}</fr>
+    <es>jugador {0}  casilla de mensajes: {1}</es>
+    <ar>الاعب {0} رسالة {1}</ar>
+    <ru>Почта: Nickname {0} text {1}</ru>
+    <se>Spelare: 0, mejl meddelande 1</se>
+    <heb>שחקן: {0}, הודעה {1}</heb>
+    <tr>Oyuncu:{0}  Posta mesajı {1}</tr>
+    <th>ผู้เล่น: {0}, ข้อความจดหมาย {1}</th>
+    <fi>Pelaaja:{0}, viesti {1}</fi>
+    <preEmoji>📬📬📬</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>3</id>
+    <zh_CN>您的建筑{1}已经建造完成，给我们再安排一些工作吧！</zh_CN>
+    <en_US>Your building {1} is finished. Give us some more work!</en_US>
+    <zh_TW>您的建築{1}已經建造完成，給我們再安排一些工作吧！</zh_TW>
+    <zh_HK>您的建築{1}已經建造完成，給我們再安排一些工作吧！</zh_HK>
+    <jp_JP>建物{1}を完成しました。もっと仕事ください！</jp_JP>
+    <ko_KR>건물 {1} 건설 완료,다른 일을 맡겨 주세요!</ko_KR>
+    <nl>Je gebouw {1} is voltooid. Geef ons nog meer werk!</nl>
+    <de>Dein Gebäude {1} ist abgeschlossen. gebe mehr Arbeit!</de>
+    <it>Il tuo edificio {1} è finito. Dacci più lavoro!</it>
+    <pt>Seu edifício {1} está terminado. Dê-nos um pouco mais de trabalho!</pt>
+    <vn>Kiến trúc của bạn {1} đã xây xong, hãy sắp xếp công việc khác cho chúng tôi!</vn>
+    <indo>Bangunanmu {1} telah selesai dibangun. Berikan kami kerjaan lain !</indo>
+    <fr>Votre bâtiment {1} est terminé. Donnez-nous plus de travail!</fr>
+    <es>Su construcción {1} está terminado. Danos más trabajo!</es>
+    <ar>بنايتك {1} قد انتهت اعطنا المزيد من العمل</ar>
+    <ru>Строительство {1} завершено. Дайте строителям больше работы!</ru>
+    <se>Din buggnad 1 är klar. Ge oss mer arbete!</se>
+    <heb>בניית {1} הסתיימה. תן לנו עוד עבודה!</heb>
+    <tr>{1} Binası tamamlandı. Bize biraz daha iş ver!</tr>
+    <th>สิ่งก่อสร้าง{1} ได้เสร็จแล้ว ของานเพิ่มให้เราด้วย</th>
+    <fi>Rakennuksesi {1} on valmis. Anna meille lisää töitä!</fi>
+    <preEmoji>☺☺☺</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>4</id>
+    <zh_CN>您的额外建筑队列时间已经到了,只需要{1}就可以让他们继续开工哦！</zh_CN>
+    <en_US>Your Golden Hammer time is almost up! You can keep them working for just {1}!</en_US>
+    <zh_TW>您的額外建築隊列時間已經到了,只需要{1}就可以讓他們繼續開工哦！</zh_TW>
+    <zh_HK>您的額外建築隊列時間已經到了,只需要{1}就可以讓他們繼續開工哦！</zh_HK>
+    <jp_JP>追加の建築隊列は期限切れしました。{1}だけで続けて働かせることができますよ！</jp_JP>
+    <ko_KR>추가 건축 대열이 만료되었습니다.{1}만 사용하면 계속 일할 수 있습니다.</ko_KR>
+    <nl>Je gouden hamer tijd raakt bijna op! Je kunt ze aan het werken houden voor slechts {1}!</nl>
+    <de>Deine goldenen Hammer Zeit ist fast abläuft! Du kannst sie am Laufen halten für {1}!</de>
+    <it>Il tempo del tuo martello d'oro è quasi scaduto! Puoi farli lavorare per {1} soltanto!</it>
+    <pt>Seu tempo de martelo de ouro está quase no fim! Você pode mantê-los funcionando por apenas {1}!</pt>
+    <vn>Thời gian xây dựng đội quân của bạn đã hết, chỉ cần {1} là có thể khiến họ tiếp tục làm việc!</vn>
+    <indo>Waktu Palu Emasmu hampir habis ! Anda dapat membuat mereka tetap bekerja untuk hanya {1}</indo>
+    <fr>Votre Marteau d'or a expiré! Vous pouvez le garder pour seulement {1}!</fr>
+    <es>el tiempo de su martillo de oro casi se ha acabado!Puedes dejarlo  funcionando por sólo {1}!</es>
+    <ar>المطرقة الذهبية قاربت على الانتهاء! يمكنك تجديدها ل {1}!</ar>
+    <ru>Время Золотого молота почти истекло! Продлите его время действия сейчас !</ru>
+    <se>`Din gyllende hammar tid är snart slut! Du kan fortsätta arbeta för bara 1!</se>
+    <heb>פטיש הזהב שלך כמעט הסתיים! אתה יכול להמשיך את עבודתם תמורת  {1} בלבד!</heb>
+    <tr>Altın Çekicin süresi neredeyse bitmek üzere! {1} daha vererek çalışmasını sağlayabilirsin.</tr>
+    <th>ฆ้อนทองใกล้หมดเวลา! ยังใช้ได้อีก{1}</th>
+    <fi>Kultainen vasara aikasi on lähes lopussa! Voit ylläpitää rakentamista vain {1}!</fi>
+    <preEmoji>😋😋😋</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>5</id>
+    <zh_CN>您的工人们已经很久没有工作了，给他们安排一些工作吧！</zh_CN>
+    <en_US>Your builders haven't had any work for a long time! Come give them something to do.</en_US>
+    <zh_TW>您的工人們已經很久沒有工作了，給他們安排一些工作吧！</zh_TW>
+    <zh_HK>您的工人們已經很久沒有工作了，給他們安排一些工作吧！</zh_HK>
+    <jp_JP>労働者たちは暇です。もっと仕事をやらせてください！</jp_JP>
+    <ko_KR>공인들이 너무 게으릅니다.일을 맡겨주세요!</ko_KR>
+    <nl>Je bouwvakkers hebben een lange tijd niks te doen gehad! Geef ze snel iets om te doen.</nl>
+    <de>Ihre Bauer haben keine Arbeit für eine lange Zeit! Komme und gebe ihnen einige Aufgabe!</de>
+    <it>I tuoi carpentieri non hanno lavorato per molto tempo! Dagli qualcosa da fare.</it>
+    <pt>Seus construtores não tiveram qualquer trabalho por um longo tempo! Vem dar-lhes algo para fazer.</pt>
+    <vn>Công nhân của bạn đã rất lâu không có công việc rồi, hãy sắp xếp công việc cho họ thôi!</vn>
+    <indo>pembangun Anda tidak memiliki kerjaan dalam waktu yang lama ! Datanglah dan berikan mereka kerjaan</indo>
+    <fr>Vos ouvriers ont pas eu de travail pendant une longue période! Donnez-leur quelque chose à faire.</fr>
+    <es>Sus constructores no han tenido ningún trabajo durante mucho tiempo! Ven darles algo que hacer.</es>
+    <ar>ليس هناك اي مهام لبنايتك منذ زمن طويل! تعال واعطهم عمل ليقوموا به.</ar>
+    <ru>Твои строители отдыхают уже длительное время! Зайди  в игру и дай им задание!</ru>
+    <se>Dina byggarbetare har inte jobbat på länge! Kom och ge dom något att göra.</se>
+    <heb>הבנאיים שלך לא בנו משהו כבר הרבה זמן! תן להם משהו לעשות.</heb>
+    <tr>İşçileriniz uzun zamandır çalışmıyor. Gel ve yapılacak birşeyler ver.</tr>
+    <th>นักก่อสร้างของท่านว่างงานมานานแล้ว</th>
+    <fi>Rakennuttajasi eivät ole rakentaneet mitään pitkään aikaan! Anna heille jotain tekemistä.</fi>
+    <preEmoji>💡💡💡</preEmoji>
+    <endEmoji>☺☺☺</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>6</id>
+    <zh_CN>科技力量正在攀升，{0}研究完成，快去研究下一项吧！</zh_CN>
+    <en_US>Technology power up! {0} research is complete. Start the next research now! </en_US>
+    <zh_TW>科技力量正在攀升，{0}研究完成，快去研究下一項吧！</zh_TW>
+    <zh_HK>科技力量正在攀升，{0}研究完成，快去研究下一項吧！</zh_HK>
+    <jp_JP>技術の力がどんどん上がっている、{0}完成、早く次の項目を研究してください！</jp_JP>
+    <ko_KR>과학 기술 파워 업그레이드중,{0} 연구 완성,빨리 다음 연구를 시작하세요!</ko_KR>
+    <nl>Technologie macht omhoog! Onderzoek naar {0} is voltooid. Start nu een nieuw onderzoek!</nl>
+    <de>Technologie eigeschalten! {0} Forschung ist abgeschlossen. Starte die nächste Forschung jetzt!</de>
+    <it>Power up della tecnologia! {0} ricerca è completa. Inizia la prossima ricerca ora! </it>
+    <pt>Tecnologia energizada! {0} A investigação está concluída. Iniciar a próxima pesquisa agora!</pt>
+    <vn>Lực lượng kỹ năng đang lên, hoàn thành nghiên cứu {0}, hãy mau nghiên cứu mục tiếp theo thôi!</vn>
+    <indo>teknologi bekerja ! {0} penelitian selesai. Mulai penelitian selanjutnya sekarang !</indo>
+    <fr>Technologie améliorée! {0} recherche est terminée. Commencez une nouvelle recherche maintenant!</fr>
+    <es>Energia de Tecnologia 100% {0} la investigación se ha completado. Iniciar la siguiente investigación ahora!</es>
+    <ar>ازدادت قوة التكنولوجيا {0} التطوير انتهىى ابدا التطوير التالي الان.</ar>
+    <ru>Исследование {0} завершено! Начни изучение другой технологии сейчас!</ru>
+    <se>Teknologi makt upp! 0 forskning är avklarad. Starta nästa forskning nu!</se>
+    <heb>שדרוג הטכנולוגיה! המחקר של {0} הושלם. התחל את המחקר הבא עכשיו!</heb>
+    <tr>Teknoloji gücü yükseldi! {0} araştırması tamamlandı. Şimdi sıradaki araştırmayı başlat!</tr>
+    <th>เทคโนโลยี {0} ได้ค้นคว้าเสร็จแล้ว </th>
+    <fi>Teknologian voima meni ylöspäin! {0} tutkimus on valmis. Aloita uusi tutkimus nyt!</fi>
+    <preEmoji>📈📈📈</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>7</id>
+    <zh_CN>您已经很久没有升级科技了，这样下去我们的科技就要落后了！</zh_CN>
+    <en_US>You haven't upgraded your technology for a long time. You're about to fall behind!</en_US>
+    <zh_TW>您已經很久沒有升級科技了，這樣下去我們的科技就要落後了！</zh_TW>
+    <zh_HK>您已經很久沒有升級科技了，這樣下去我們的科技就要落後了！</zh_HK>
+    <jp_JP>長い間に技術の研究をしていないから、このままにいくと後れてしまうぞ！</jp_JP>
+    <ko_KR>오래 동안 과학 기술을 업그레이드하지 않았습니다.이러다가는 과학 기술이 뒤떨어질 수도 있습니다!</ko_KR>
+    <nl>Je hebt je technologie een lange tijd niet opgewaardeerd. Je staat op het punt om achter te raken!</nl>
+    <de>Du hast die Technologie für eine lange Zeit nicht aktualisiert. Du bist im Begriff zurückfallen !</de>
+    <it>Non hai aggiornato la tua tecnologia da molto tempo. Stai soccombendo! </it>
+    <pt>Você não atualizou sua tecnologia por um longo tempo. Você está prestes a ficar para trás!</pt>
+    <vn>Bạn đã lâu không nâng cấp kỹ năng, cứ như vậy kỹ năng của chúng ta sẽ trở nên lạc hậu!</vn>
+    <indo>Anda belum mengupgrade teknologi untuk waktu yang lama. Anda segera tertinggal</indo>
+    <fr>Vous n'avez pas amélioré votre technologie depuis longtemps. Votre technologie est en retard!</fr>
+    <es>No ha mejorado su tecnología desde hace mucho tiempo. Estás a punto de quedarte atrás!</es>
+    <ar>لم تقم بتطوير التكنولوجيا منذ زمن بعيدز سوف تتاخرعن التقدم!</ar>
+    <ru>Вы давно уже ничего не исследовали. Вы можете отстать!</ru>
+    <se>Du har inte uppgraderat din teknologi på länge. Du håller på att halka efter!</se>
+    <heb>לא שידרגת את הטכנולוגיה שלך הרבה זמן. אתה עומד להיות בפיגור!</heb>
+    <tr>Uzun zamandır teknoloji araştırmadınız. Geride kalmak üzeresiniz!</tr>
+    <th>ท่านไม่ได้ค้นคว้าเทคโนโลยีใหม่ๆมานานแล้ว</th>
+    <fi>Et ole päivittänyt teknologiaasi pitkään aikaan. Olet jäämässä jälkeen!</fi>
+    <preEmoji>😥😥😥</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>8</id>
+    <zh_CN>士兵招募已经完成。想要强大就去招募更多的士兵吧！</zh_CN>
+    <en_US>Your recruitment has finished! Recruit more soldiers now to become even stronger!</en_US>
+    <zh_TW>士兵招募已經完成。想要強大就去招募更多的士兵吧！</zh_TW>
+    <zh_HK>士兵招募已經完成。想要強大就去招募更多的士兵吧！</zh_HK>
+    <jp_JP>兵士の募集は終わった、強力な兵士がほしければ募集をかけてください！</jp_JP>
+    <ko_KR>병사 모집 완료.강대하고 싶다면 더 많은 병사를 모집하세요!</ko_KR>
+    <nl>Je rekrutering is voltooid. Rekruteer nog meer troepen om zelfs nog sterker te worden!</nl>
+    <de>Rekrutierung ist beendet! Rekrutiere jetzt mehr Soldaten um noch stärker zu werden!</de>
+    <it>Il tuo reclotamento è finito! Recluta più soldati ora per diventare ancora più forte!</it>
+    <pt>Seu recrutamento terminou! Recrutar mais soldados agora a tornar-se ainda mais forte!</pt>
+    <vn>Đã hoàn thành binh sĩ chiêu mộ. Muốn trở nên hùng mạnh thì hãy chiêu mộ thêm nhiều binh sĩ nhé!</vn>
+    <indo>rekrutmen Anda telah selesai! Rekrutlah lebih banyak pasukan sekarang untuk menjadi lebih kuat!</indo>
+    <fr>Votre recrutement est terminée! Recrutez plus de soldats maintenant pour augmenter votre pouvoir!</fr>
+    <es>Su contratación ha terminado! Reclutar más soldados ahora para hacerse aún más fuerte!</es>
+    <ar>تعبئة الجنود قد انتهت! قم بتعبئة المزيد من الجنود لتصبح اكثر قوة.</ar>
+    <ru>Обучение войска завершено! Обучайте больше солдат что бы стать сильнее!</ru>
+    <se>Din rekrytering är klar! Rekrytera mer soldater nu för att bli ännu starkare!</se>
+    <heb>הגיוס שלך הושלם! גייס חיילים נוספים כדי להיות אפילו חזק יותר!</heb>
+    <tr>Asker üretimi tamamlandı! Daha güçlü olmak için daha fazla asker üret!</tr>
+    <th>สร้างทหารเสร็จแล้ว! สร้างเพิ่มตอนนี้เลย!</th>
+    <fi>Värväyksesi on valmis! Värvää lisää sotilaita tullaksesi voimakkaammaksi!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>9</id>
+    <zh_CN>您的装备已经合成成功，去看看吧！</zh_CN>
+    <en_US>Your equipment has been fused! Come and see!</en_US>
+    <zh_TW>您的裝備已經合成成功，去看看吧！</zh_TW>
+    <zh_HK>您的裝備已經合成成功，去看看吧！</zh_HK>
+    <jp_JP>装備の合成が成功した、見に行きましょう！</jp_JP>
+    <ko_KR>장비 합성 성공,확인해 보세요!</ko_KR>
+    <nl>Je uitrusting is gefuseerd! Kom snel kijken!</nl>
+    <de>Deine Ausrüstung wurde verschmolzen! Komme und sehe!</de>
+    <it>Il tuo equipaggiamento è stato fuso! Vieni a vedere!</it>
+    <pt>Seu equipamento foi fundido! Venha e veja!</pt>
+    <vn>Trang bị của bạn đã thành công hợp thành, hãy mau xem xem!</vn>
+    <indo>peralatan Anda telah menyatu! Datang dan lihat!</indo>
+    <fr>Votre équipement a été fusionné! Venez le voir!</fr>
+    <es>Su equipo ha sido fusionado! Ven a ver!</es>
+    <ar>معداتك قد تم تطويرها! تعال وانظر!</ar>
+    <ru>Твое снаряжение было расплавлено ! Зайди и посмотри!</ru>
+    <se>Din utrsutning har smält! Kom och kolla!</se>
+    <heb>הציוד שלך מוכן! בוא ותראה בעצמך!</heb>
+    <tr>Techizatınız parçalarına ayrıştırıldı! Gel ve gör!</tr>
+    <th>อุปกรณ์ของท่านได้รวมเสร็จแล้ว มาดูเร็ว</th>
+    <fi>Varusteesi on fuusioitu! Tule katsomaan!</fi>
+    <preEmoji>👏👏👏</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>10</id>
+    <zh_CN>您的装备已经打造完成，去试试它的威力吧！</zh_CN>
+    <en_US>Your equipment has been forged! Come test its power!</en_US>
+    <zh_TW>您的裝備已經打造完成，去試試它的威力吧！</zh_TW>
+    <zh_HK>您的裝備已經打造完成，去試試它的威力吧！</zh_HK>
+    <jp_JP>装備の鍛冶が完成した、その威力を試しに行きましょう！</jp_JP>
+    <ko_KR>장비 정련 성공,장비의 위력을 확인해 보세요!</ko_KR>
+    <nl>Je uitrusting is gesmeed! Kom snel de kracht testen!</nl>
+    <de>Deine Ausrüstung wurde geschmiedet! Komme und teste ihren Power!</de>
+    <it>Il tuo equipaggiamento è stato forgiato! Vieni a provarlo!</it>
+    <pt>Seu equipamento foi forjada! Venha testar o seu poder!</pt>
+    <vn>Trang bị của bạn đã tôi luyện thành công, hãy mau thử uy lực của nó!</vn>
+    <indo>peralatan Anda telah ditempa! Datang dan uji kekuatannya!</indo>
+    <fr>Votre équipement a été forgé! Venez tester sa puissance!</fr>
+    <es>Su equipo se ha forjado! Ven a probar su poder!</es>
+    <ar>معداتك قد تم تشكيلها! تعال وانظر!</ar>
+    <ru>Ковка снаряжение завершена! Зайди и испытай его!</ru>
+    <se>Din utrustning har smitts! Kom och testa dess makt!</se>
+    <heb>הציוד שלך חושל! בוא ותבחן את כוחו!</heb>
+    <tr>Techizat üretiminiz tamamlandı! Gelin ve gücünü test edin!</tr>
+    <th>อุปกรณ์ของท่านได้หลอมเสร็จแล้ว!</th>
+    <fi>Varusteesi on fuusioitu! Tule katsomaan kokeilemaan sen voimaa!</fi>
+    <preEmoji>👏👏👏</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>11</id>
+    <zh_CN>您的队伍带回了大量的资源，去慰问一下他们吧！</zh_CN>
+    <en_US>Your army has returned with a ton of resources! Go greet them! </en_US>
+    <zh_TW>您的隊伍帶回了大量的資源，去慰問一下他們吧！</zh_TW>
+    <zh_HK>您的隊伍帶回了大量的資源，去慰問一下他們吧！</zh_HK>
+    <jp_JP>採集部隊が大量の資源を持って帰った、慰問しに行きましょう！</jp_JP>
+    <ko_KR>채집 부대가 대량의 자원을 운송해 왔습니다.그들을 위문하러 가세요!</ko_KR>
+    <nl>Je leger is teruggekeerd met tonnen aan grondstoffen! Kom ze snel groeten!</nl>
+    <de>Deine Armee hat mit Tonnen von Ressourcen zurück! Begrüße sie!</de>
+    <it>La tua armata è tornata con un sacco di risorse! Va ad accoglierli!</it>
+    <pt>O seu exército voltou com uma tonelada de recursos! Vá cumprimentá-los!</pt>
+    <vn>Quân đội của bạn đã mang về nguồn tài nguyên lớn, hãy hỏi thăm họ nhé!</vn>
+    <indo>pasukan Anda telah kembali dengan satu ton sumber daya! sambutlah mereka!</indo>
+    <fr>Votre armée est revenue avec plein de ressources!</fr>
+    <es>Su ejército ha vuelto con una tonelada de recursos! ve y agradeceles!</es>
+    <ar>جنودك قد عادوا ومعهم اطنان من الموارد! تعال وحيهم!</ar>
+    <ru>Твоя армия вернулась с тонной ресурсов! Иди встреть их!</ru>
+    <se>Dina trupper har samlat massor av resurser! Välkomna dom tillbaks!</se>
+    <heb>החיילים שלך אספו טונות של משאבים! בוא וברך אותם בשובם!</heb>
+    <tr>Birlikleriniz tonlarca kaynak toplamış! Dönüşlerini karşılayın!</tr>
+    <th>ทหารได้กลับมาพร้อมทรัพยากร! ไปต้อนรับกัน!</th>
+    <fi>Armeijasi on palannut ja tuonut tonneittain resursseja! Mene tervehtimään heitä!</fi>
+    <preEmoji>🎉🎉🎉</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>12</id>
+    <zh_CN>您的哨兵已经返回城堡，他们正在等待向您报告敌情!</zh_CN>
+    <en_US>Your scout has returned! Their report is ready for you.</en_US>
+    <zh_TW>您的哨兵已經返回城堡，他們正在等待向您報告敵情!</zh_TW>
+    <zh_HK>您的哨兵已經返回城堡，他們正在等待向您報告敵情!</zh_HK>
+    <jp_JP>番兵が帰ってきた。敵の情報を報告するのを待っています！</jp_JP>
+    <ko_KR>초병은 이미 귀성하였습니다.그들은 당신의 정보를 기다리고 있습니다!</ko_KR>
+    <nl>Je verkenner is teruggekeerd! Hun rapport is klaar om gelezen te worden.</nl>
+    <de>Dein Kundschafter ist zurückgekehrt! Dein Bericht ist für Sie bereit.</de>
+    <it>Il tuo esploratore è ritornato! Il loro rapporto è pronto per te.</it>
+    <pt>Seu explorador voltou! O seu relatório está pronto para você.</pt>
+    <vn>Lính canh của bạn đã quay về thành lũy, bọn họ đang đợi báo cáo tình hình quân địch cho bạn!</vn>
+    <indo>seorang pasukan Anda telah kembali! Siap melapor kepada Anda.</indo>
+    <fr>Votre espion revient! Le rapport est prêt pour vous!</fr>
+    <es>Su explorador ha vuelto! Su informe está listo para usted.</es>
+    <ar>جاسوسك قد عاد! التقرير جاهزز</ar>
+    <ru>Твой разведчик вернулся! Отчёт разведки готов.</ru>
+    <se>Din spion har återvänt! Spion rapporten är redo för dig</se>
+    <heb>המרגל שלך חזר! הדיווח שלו מוכן בשבילך.</heb>
+    <tr>Casusunuz dönüş yaptı! Raporlar sizi bekliyor.</tr>
+    <th>หน่วยสอดแนมของท่านได้กลับมา</th>
+    <fi>Vakoojasi on palannut! Heillä on raportti sinulle valmiina</fi>
+    <preEmoji>📜📜📜</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>13</id>
+    <zh_CN>士兵们发现有敌军侦查了您的城堡，我们有没有什么对策？</zh_CN>
+    <en_US>Your soldiers found an enemy scouting your castle! How will you respond? </en_US>
+    <zh_TW>士兵們發現有敵軍偵查了您的城堡，我們有沒有什麼對策？</zh_TW>
+    <zh_HK>士兵們發現有敵軍偵查了您的城堡，我們有沒有什麼對策？</zh_HK>
+    <jp_JP>敵はあなたの城を偵察しました。何か対策ありますか？</jp_JP>
+    <ko_KR>적군이 당신의 성을 정찰하고 있습니다.대책이 있으십니까?</ko_KR>
+    <nl>Je troepen hebben een vijandelijke verkenner betrapt toen hij je kasteel verkende. Hoe ga je reageren?</nl>
+    <de>Ein Feind spähst dein Burg. Wie reagierst du?</de>
+    <it>I tuoi soldati hanno trovato un nemico ad esplorare il tuo castello! Come reagirai?</it>
+    <pt>Seus soldados encontraram um inimigo explorando o seu castelo! Como você vai responder?</pt>
+    <vn>Các binh sĩ phát hiện có quân địch đang kích sát thành lũy của bạn, chúng ta có sách lược gì không?</vn>
+    <indo>tentara Anda menemukan musuh sedang mencari istana Anda! Bagaimana Anda akan merespon?</indo>
+    <fr>Les soldats ont trouvé qu'un ennemi a espionné votre château! Avez-vous un plan?</fr>
+    <es>Sus soldados encontraron un enemigo de exploración en tu castillo! ¿Cómo vas a responder?</es>
+    <ar>جنودك وجدوا جاسوس من عدوك قد تجسس على قلعتك! كيف سوف تقوم بالرد!</ar>
+    <ru>Твои солдаты обнаружили шпиона! Как мы ответим?</ru>
+    <se>Dina soldater fann en fiende spionera på ditt slott! Hur kommer du att svara?</se>
+    <heb>החיילים שלך גילו מרגל בעיר שלך! איך תגיב לזה?</heb>
+    <tr>Askerleriniz bir düşman casusunun kalenizi keşfettiğini tespit etti! Nasıl karşılık verceksiniz?</tr>
+    <th>ทหารของท่านได้พบการสอดแนมของศัตรู!</th>
+    <fi>Sotilaasi löysivät vihollisen vakoojan linnastasi! Kuinka vastaat?</fi>
+    <preEmoji>😡😡😡</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>14</id>
+    <zh_CN>敌人的部队正在向您的城堡进军，请注意防御？</zh_CN>
+    <en_US>An enemy army is marching on your castle! Are your defenses ready?</en_US>
+    <zh_TW>敵人的部隊正在向您的城堡進軍，請注意防禦？</zh_TW>
+    <zh_HK>敵人的部隊正在向您的城堡進軍，請注意防禦？</zh_HK>
+    <jp_JP>敵の部隊があなたの城に進軍している、防御に気をつけてください。</jp_JP>
+    <ko_KR>적군 부대가 당신을 성을 향해 행군하고 있습니다.방어하세요</ko_KR>
+    <nl>Een vijandelijke leger marcheert richting jouw kasteel! Is je verdediging in orde?</nl>
+    <de>Eine feindliche Armee marschiert auf dem Schloss! Sind deine Verteidigung bereit?</de>
+    <it>Un'armata nemica sta marciando sul tuo castello! Le difese sono pronte?</it>
+    <pt>Um exército inimigo está em marcha ao seu castelo! Suas defesas estão pronto?</pt>
+    <vn>Quân đội của địch đang tiến quân hướng về thành lũy của bạn, hãy lưu ý phòng ngự?</vn>
+    <indo>sebuah pasukan musuh berbaris di istana Anda! Apakah pertahanan Anda siap?</indo>
+    <fr>Une armée de l'ennemie marche sur votre château! Vous êtes prêt à vous défendre?</fr>
+    <es>Un ejército enemigo está en marcha a su castillo! tus  defensas estan listas?</es>
+    <ar>جنود العدو متجهين نحو قلعتك! هل جهزت دفاعاتك؟</ar>
+    <ru>Вражеская армия марширует в сторону твоего замка! Твоя защита готова?</ru>
+    <se>En fiende armé attackerar ditt slott! Är ditt försvar redo?</se>
+    <heb>האויב צועד לעבר הטירה לשך! האם ההגנות שלך מוכנות?</heb>
+    <tr>Bir düşman ordusu kalenize doğru yürüyüşe geçti! Savunmanız hazır mı?</tr>
+    <th>กองทหารของศัตรูกพลังยกทัพมาที่เมืองของท่าน!</th>
+    <fi>Vihollinen marssii linnaasi kohti! Oletko valmis puolustautumaan?</fi>
+    <preEmoji>💢💢💢</preEmoji>
+    <endEmoji>👊👊👊</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>15</id>
+    <zh_CN>您的城堡被攻击了!</zh_CN>
+    <en_US>Your Castle is under attack! </en_US>
+    <zh_TW>您的城堡被攻擊了!</zh_TW>
+    <zh_HK>您的城堡被攻擊了!</zh_HK>
+    <jp_JP>あなたの城が攻撃されました！</jp_JP>
+    <ko_KR>당신의 성이 공격당하고 있습니다!</ko_KR>
+    <nl>Je kasteel word aangevallen!</nl>
+    <de>Deine Burg wird angegriffen!</de>
+    <it>Il tuo castello è sotto attacco! </it>
+    <pt>Seu castelo está sob ataque!</pt>
+    <vn>Thành lũy của bạn đã bị tấn công!</vn>
+    <indo>Istana Anda diserang !</indo>
+    <fr>Votre château est attaqué!</fr>
+    <es>Tu castillo está siendo atacado!</es>
+    <ar>قلعتك تحت الهجوم!</ar>
+    <ru>На твой замок напали!</ru>
+    <se>Ditt slott är under attack!</se>
+    <heb>הטירה שלך תחת מתקפה!</heb>
+    <tr>Kaleniz saldırı altında!</tr>
+    <th>ปราสาทของท่านกำลังถูกโจมตี</th>
+    <fi>Linnasi on hyökkäyksen alaisena!</fi>
+    <preEmoji>😱😱😱</preEmoji>
+    <endEmoji>🔥🔥🔥</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>16</id>
+    <zh_CN>有盟友支援了您的城市建设发展</zh_CN>
+    <en_US>An ally helped you build your city!</en_US>
+    <zh_TW>有盟友支援了您的城市建設發展</zh_TW>
+    <zh_HK>有盟友支援了您的城市建設發展</zh_HK>
+    <jp_JP>盟友はあなたの都市の建設発展に応援しました</jp_JP>
+    <ko_KR>맹우가 성의 발전을 지원하였습니다.</ko_KR>
+    <nl>Een Bondgenoot heeft geholpen met de constructie van je stad!</nl>
+    <de>Ein Verbündeter half dir deine Stadt zu bauen!</de>
+    <it>Un alleato ti ha aiutato a costruire la tua città!</it>
+    <pt>Um aliado o ajudou a construir sua cidade!</pt>
+    <vn>Có đồng minh viện trợ cho phát triển xây dựng thành phố của bạn</vn>
+    <indo>seorang sekutu menolongmu untuk membangun kotamu</indo>
+    <fr>Un allié vous a aidé à construire votre ville!</fr>
+    <es>Un aliado ayudó a construir su ciudad!</es>
+    <ar>حليفك قد ساعدك لبناء مدينتك!</ar>
+    <ru>Союзник помог тебе в постройке города!</ru>
+    <se>En allierad har hjälpt dig att bygga din stad!</se>
+    <heb>בן בריתך עזר לך לבנות את עירך!</heb>
+    <tr>Bir müttefikiniz şehrinizi kurmak üzere size yardım etti!</tr>
+    <th>เพื่อนๆได่ช่วยท่านสร้างเมือง!</th>
+    <fi>Liittolaisesi auttoi sinua rakentamaan kaupunkiasi!</fi>
+    <preEmoji>👬👫👭</preEmoji>
+    <endEmoji>🍻🍻🍻</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>17</id>
+    <zh_CN>玩家{0}发来邮件，内容为：{1}</zh_CN>
+    <en_US>Player {0} sent you a message: {1}</en_US>
+    <zh_TW>玩家{0}發來郵件，內容為：{1}</zh_TW>
+    <zh_HK>玩家{0}發來郵件，內容為：{1}</zh_HK>
+    <jp_JP>プレイヤー{0}からメールが送られてきて、内容：{1}</jp_JP>
+    <ko_KR>플레이어 {0}가 보낸 이메일,내용：{1}</ko_KR>
+    <nl>Speler {0} heeft je een bericht gestuurd: {1}</nl>
+    <de>Spieler {0} sandte dir eine Nachricht: {1}</de>
+    <it>Giocatore {0} ti ha mandato un messaggio: {1}</it>
+    <pt>Jogador {0} enviou-lhe uma mensagem: {1}</pt>
+    <vn>Người chơi{0} gửi email, nội dung là : {1}</vn>
+    <indo>pemain {0} mengirim pesan kepada Anda : {1}</indo>
+    <fr>Joueur {0} vous a envoyé un message: {1}</fr>
+    <es>Jugador {0} te ha enviado un mensaje: {1}</es>
+    <ar>اللاعب {0} ارسل اليك رسالة {1}</ar>
+    <ru>Игрок {0} отправил тебе сообщение {1}</ru>
+    <se>Spelare 0 skickade dig ett meddelande: 1</se>
+    <heb>השחקן  {0} שלח לך הודעה: {1}</heb>
+    <tr> {0} size bir mesaj gönderdi: {1}</tr>
+    <th>ผู้เล่น {0} ได้ส่งข้อความถึงท่าน {1}</th>
+    <fi>Pelaaja {0} lähetti sinulle viestin: {1}</fi>
+    <preEmoji>💌💌💌</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>18</id>
+    <zh_CN>活动{0}进行中，内容为：{1}</zh_CN>
+    <en_US>It's time for the {0} Event! Details: {1}</en_US>
+    <zh_TW>活動{0}進行中，內容為：{1}</zh_TW>
+    <zh_HK>活動{0}進行中，內容為：{1}</zh_HK>
+    <jp_JP>イベント{0}開催中、内容：{1}</jp_JP>
+    <ko_KR>이벤트 {0} 진행중,내용：{1}</ko_KR>
+    <nl>Het is tijd voor het {0} evenement! Details: {1}</nl>
+    <de>Es ist Zeit für den {0} Event! Details: {1}</de>
+    <it>E' l'ora per il {0} evento! Dettagli: {1}</it>
+    <pt>Esta na hora do {0} Evento! Detalhes: {1}</pt>
+    <vn>Đang tiến hành hoạt động {0}, nội dung là : {1}</vn>
+    <indo>waktunya untuk {0} acara ! {detil : {1}</indo>
+    <fr>Il est temps pour l'événement {0}! Détails: {1}</fr>
+    <es>Es hora de  {0}! Detalles del evento: {1}</es>
+    <ar>انه الوقت {0} تفاصيل الحدث {1}</ar>
+    <ru>Событие {0} Началось! {1}</ru>
+    <se>Det är dags för 0 Event! Detaljer: 1</se>
+    <heb>זה הזמן לאירוע {0}! פרטים: {1}</heb>
+    <tr>{0} Etkinliği zamanı! Detaylar: {1}</tr>
+    <th>ตอนนี้ได้เวลาของกิจกรรม{0} รายละเอียดกิจกรรม {1}</th>
+    <fi>Nyt on {0} tapahtuman aika! Yksityiskohdat: {1}</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>19</id>
+    <zh_CN>您有一块资源田产量已经达到上限，快去收取吧！</zh_CN>
+    <en_US>One of your resource fields is full! Harvest it now to start producing more!</en_US>
+    <zh_TW>您有一塊資源田產量已經達到上限，快去收取吧！</zh_TW>
+    <zh_HK>您有一塊資源田產量已經達到上限，快去收取吧！</zh_HK>
+    <jp_JP>資源ポイントの産量は上限になり、収集しに行ってください！</jp_JP>
+    <ko_KR>자원지의 생산량이 상한에 도달하였습니다.빨리 수령하세요!</ko_KR>
+    <nl>Een van je grondstofvelden is vol! Oogst nu om nog meer te produceren!</nl>
+    <de>Einer deiner Ressourcenfelder ist voll! Ernte es jetzt um mehr zu produzieren!</de>
+    <it>Uno dei tuoi campi di produzione è pieno! Raccogli le risorse per produrre di più!</it>
+    <pt>Um de seus campos de recursos está cheio! Recolha agora para começar a produzir mais!</pt>
+    <vn>Bạn có một lĩnh vực sản xuất tài nguyên đã đạt đến giới hạn trên, đi và thu thập nó!</vn>
+    <indo>Salah satu lahan sumber daya Anda penuh! Panen sekarang untuk mulai memproduksi lebih banyak!</indo>
+    <fr>L'un de vos champs de ressources est plein! Récoltez maintenant et  produisez plus!</fr>
+    <es>Uno de sus campos de recursos está lleno! Cosechar ahora para empezar a producir más!</es>
+    <ar>احد حقول الموارد لديك اصبح ممتلئ! حان الوقت لانتاج المزيد!</ar>
+    <ru>Ресурсное поле переполнено! Собери ресурсы для продолжение производства!</ru>
+    <se>Ett av dina resursfält är full! Skörda det nu för att producera mer!</se>
+    <heb>אחד משדות המשאבים שלך מלא! קצור אותם בשביל לייצר עוד</heb>
+    <tr>Tarlalarınızdan biri dolmuş durumdadır! Toplayın ve daha fazla üretmeye başlayın!</tr>
+    <th>เมื่อลานทรัพยากรของท่านเต็มแล้ว </th>
+    <fi>Yksi resurssipeltosi ovat täynnä! Kerää se nyt aloittaaksesi tuottamaan lisää!</fi>
+    <preEmoji>💡💡💡</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>20</id>
+    <zh_CN>您获得了一份新的奖励，快去看看到底是什么吧！</zh_CN>
+    <en_US>You have a new reward! Come check it out!</en_US>
+    <zh_TW>您獲得了一份新的獎勵，快去看看到底是什麼吧！</zh_TW>
+    <zh_HK>您獲得了一份新的獎勵，快去看看到底是什麼吧！</zh_HK>
+    <jp_JP>新しいボーナスが届いた、見に行きましょう！</jp_JP>
+    <ko_KR>새로운 보상을 획득하였습니다.빨리 확인해 보세요!</ko_KR>
+    <nl>Je hebt een nieuwe beloning! Kom snel kijken!</nl>
+    <de>Du hast eine neue Belohnung! Komme und sehe sie!</de>
+    <it>Hai una nuova ricompensa! Vieni a vedere!</it>
+    <pt>Você tem uma nova recompensa! Venha conferir!</pt>
+    <vn>Bạn nhận được một phần thưởng mới, mau đi xem đó là cái gì thôi!</vn>
+    <indo>Anda memiliki hadiah baru! Datang dan periksa!</indo>
+    <fr>Vous avez une nouvelle récompense! Venez le voir!</fr>
+    <es>Usted tiene una nueva recompensa! Ven echa y un vistazo!</es>
+    <ar>لديك مكافئة جديدة! تعال واستكشفها!</ar>
+    <ru>У тебя есть новая награда! Зайди и проверь!</ru>
+    <se>Du har en ny belöning! Kom och titta!</se>
+    <heb>יש לך תגמול חדש! בוא ותראה אותו!</heb>
+    <tr>Yeni bir ödül kazandınız! Kontrol etmek için gelin!</tr>
+    <th>ท่านได้รับรางวัลชิ้นใหม่ มาดูเร็วสิ</th>
+    <fi>Sinulle on uusi palkinto! Tule katsomaan!</fi>
+    <preEmoji>🎁🎁🎁</preEmoji>
+    <endEmoji>💝💝💝</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>21</id>
+    <zh_CN>GM{0}, 内容{1}</zh_CN>
+    <en_US>GM {0}, Content {1}</en_US>
+    <zh_TW>GM{0}, 內容{1}</zh_TW>
+    <zh_HK>GM{0}, 內容{1}</zh_HK>
+    <jp_JP>GM{0}、内容{1}</jp_JP>
+    <ko_KR>GM{0}, 내용{1}</ko_KR>
+    <nl>GM {0}, Inhoud {1}</nl>
+    <de>GM {0}, Inhalt {1}</de>
+    <it>GM {0}, Contenuto {1}</it>
+    <pt>GM {0}, conteúdo {1}</pt>
+    <vn>GM{0}, nội dung{1}</vn>
+    <indo>GM {0}, Isi {1}</indo>
+    <fr>GM {0}, Contenu {1}</fr>
+    <es>GM {0}, Contenido {1}</es>
+    <ar>جم {0} محتوى {1}</ar>
+    <ru>GM {0} Text {1} </ru>
+    <se>GM 0, Innehåll 1</se>
+    <heb>הודעת מערכת {0}, תוכן {1}</heb>
+    <tr>GM {0}, İçerik {1}</tr>
+    <th>ผู้เชี่ยวชาญเกมส์ {0} เนื้อหา {1}</th>
+    <fi>GM {0}, sisällys {1}</fi>
+    <preEmoji>📧📧📧</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>22</id>
+    <zh_CN>您城市的和平守护将于{0}分钟后到期。</zh_CN>
+    <en_US>Your Peace Shield expires in {0} minutes.</en_US>
+    <zh_TW>您城市的和平守護將於{0}分鐘後到期。</zh_TW>
+    <zh_HK>您城市的和平守護將於{0}分鐘後到期。</zh_HK>
+    <jp_JP>平和保護は{0}分後に期限切れします。</jp_JP>
+    <ko_KR>성의 평화 수호는 {0}분 후에 만료됩니다.</ko_KR>
+    <nl>Je vredeschild verloopt in {0} minuten.</nl>
+    <de>Dein Frieden Schild läuft in {0} Minuten ab.</de>
+    <it>Il tuo scudo della pace finisce in {0} minuti.</it>
+    <pt>Seu Escudo de Paz expira em {0} minutos.</pt>
+    <vn>Bảo vệ hòa bình thành phố của bạn sẽ hết hạn trong {0} phút</vn>
+    <indo>Pedang damai Anda tidak bisa digunakan lagi dalam {0}  menit</indo>
+    <fr>Votre Bouclier de Paix expire dans {0} minutes.</fr>
+    <es>Su escudo Paz expira en {0} minutos.</es>
+    <ar>سلام الحماية الخاص سوغ ينتهي {0} دقائق</ar>
+    <ru>Твой Щит Мира исчезнет через {0} минут!</ru>
+    <se>Din Freds Sköld upphör om 1 minut.</se>
+    <heb>מגן השלום שלך יפוג בעוד {0} דקות.</heb>
+    <tr>Kalkanınız {0} dakika sonra sona erecektir.</tr>
+    <th>เกราะป้องกันของท่านจะหมดลงในอีก {0} นาที</th>
+    <fi>Suojakilpesi vanhenee {0} minuutissa.</fi>
+    <preEmoji>🚨🚨🚨</preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>23</id>
+    <zh_CN>您的和平守护已经到期，请注意保护自己的城市！</zh_CN>
+    <en_US>Your Peace Shield has expired. Protect your city!</en_US>
+    <zh_TW>您的和平守護已經到期，請注意保護自己的城市！</zh_TW>
+    <zh_HK>您的和平守護已經到期，請注意保護自己的城市！</zh_HK>
+    <jp_JP>平和保護は期限切れしました、しっかり都市を守ってください！</jp_JP>
+    <ko_KR>당신의 평화 보호가 만료되었습니다.방어하세요!</ko_KR>
+    <nl>Je Vredeschild is verlopen! Bescherm je stad!</nl>
+    <de>Dein Frieden Schild ist abgelaufen. Schütze deine Stadt!</de>
+    <it>Il tuo scudo della pace è scaduto. Proteggi la tua città!</it>
+    <pt>Seu escudo de paz expirou. Proteja a sua cidade!</pt>
+    <vn>Bảo vệ hòa bình của bạn đã hết hạn, hãy lưu ý bảo vệ thành phố của mình!</vn>
+    <indo>Pedang damai Anda tidak bisa digunakan lagi. Lindungi kotamu !</indo>
+    <fr>Votre Bouclier de Paix a expiré. Protégez votre ville!</fr>
+    <es>u escudo de la Paz ha expirado. Protege tu ciudad!</es>
+    <ar>سلام الحماية الخاص بك انتهى! احمي مدينتك!</ar>
+    <ru>Время твоего Щита Мира истекло! Защищай свой город!</ru>
+    <se>Din Freds Sköld har upphört! Skydda din stad!</se>
+    <heb>מגן השלום שלך פג, הגן על העיר שלך!</heb>
+    <tr>Kalkanınız sona ermiştir. Şehrinizi koruyun!</tr>
+    <th>เกราะป้องกันเมืองได้หมดลงแล้ว </th>
+    <fi>Suojakilpesi on vanhentunut. Suojaa kaupunkiasi!</fi>
+    <preEmoji>❗❗❗</preEmoji>
+    <endEmoji>💖💖💖</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>24</id>
+    <zh_CN>领地守卫战已经开启啦!击杀入侵的怪物，赢取奖励</zh_CN>
+    <en_US>The Territory Defense event has begun! Defeat the invading monsters and earn rich rewards!</en_US>
+    <zh_TW>領地守衛戰已經開啟啦!擊殺入侵的怪物，贏取獎勵</zh_TW>
+    <zh_HK>領地守衛戰已經開啟啦!擊殺入侵的怪物，贏取獎勵</zh_HK>
+    <jp_JP>領地防衛戦が開始しました！モンスターを倒して報酬を入手しましゅう</jp_JP>
+    <ko_KR>영지방어전이 시작했습니다! 몬스터를 처치하여 보상을 받으세요</ko_KR>
+    <nl>Het territorium verdedig event is begonnen! Versla de binnenvallende monsters en word rijkelijk beloond!</nl>
+    <de>Die Verteidigung des Territoriums beginnt! Töte die Monster und erwerbe die Belohnung </de>
+    <it>L'evento Territorio difesa è iniziata! Sconfiggere i mostri invasori e guadagnare ricchi premi!</it>
+    <pt>O evento Defesa de Território começou! Derrota os monstros invasores e ganha ricas recompensas!</pt>
+    <vn>Trận bảo vệ lãnh thổ đã bắt đầu rồi đó! Kích sát quái vật xâm phạm, thắng được phần thưởng</vn>
+    <indo>Acara Wilayah Pertahanan telah dimulai! Mengalahkan monster menyerang dan mendapatkan imbalan kaya!</indo>
+    <fr>La Défense de territoire a déjà commencé! Tuez des monstres envahissants pour gagner des récompenses!</fr>
+    <es>El evento de  Defensa de Territorio ha comenzado! Derrotar a los monstruos invasores y ganar recompensas!</es>
+    <ar>حدث دفاع المستعمره قد بدا! اعزم الوحوش الغازية واحصل على مكاغئات مجزية!</ar>
+    <ru>Событие Защита Территории началось! </ru>
+    <se>Territorium Försvar Event har börjat! Besegra de invaderade monstren och tjäna rika belöningar!</se>
+    <heb>הגנת הטריטוריה החלה! הבס את המפלצות הפולשות וזכה בפרסים שווים!</heb>
+    <tr>Bölge Savunma etkinliği başladı! İşgalci yaratıkları mağlup edin ve ödülleri kazanın!</tr>
+    <th>กิจกรรมป้องกันอาณาเขตได้เริ่มแล้ว </th>
+    <fi>Reviirin puolustus tapahtuma on alkanut! Päihitä hyökkäävät hirviöt ja ansaitse rikkauksia!</fi>
+    <preEmoji>👹👹👹</preEmoji>
+    <endEmoji>🎖🎖🎖</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>25</id>
+    <zh_CN>与{0}的战斗即将打响,请做好准备</zh_CN>
+    <en_US>The war with {0} is about to begin! Get ready!</en_US>
+    <zh_TW>與{0}的戰鬥即將打響,請做好準備</zh_TW>
+    <zh_HK>與{0}的戰鬥即將打響,請做好準備</zh_HK>
+    <jp_JP>{0}との戦いが開始されます。準備してください</jp_JP>
+    <ko_KR>{0}하고의 전투가 시작할 것입니다. 준비하세요</ko_KR>
+    <nl>De oorlog met {0} begint bijna! Maak je klaar!</nl>
+    <de>Der Krieg gegen {0} wird beginnen! Sei bereit!</de>
+    <it>La guerra con {0} sta per iniziare! Preparati!</it>
+    <pt>A guerra com {0} vai começar! Prepara-te!</pt>
+    <vn>Cuộc chiến với {0} sắp sửa bắt đầu! Hãy chuẩn bị sẵn sàng!</vn>
+    <indo>Perang dengan {0} akan bermula sebentar lagi! Bersiap!</indo>
+    <fr>La guerre avec {0} sera commencé！Preparez-vous!</fr>
+    <es>¡La guerra con {0} está por comenzar! ¡Prepárense!</es>
+    <ar>الحرب مع {0} على وشك البدء! كن مستعدا!</ar>
+    <ru>Война с {0} почти началась! Приготовьтесь!</ru>
+    <se>Kriget med 0 börjar! Gör dig redo!</se>
+    <heb>המלחמה עם {0} עומדת להתחיל! תתכונן!</heb>
+    <tr>{0} ile savaşımız başladı! Hazır olun!</tr>
+    <th>การทำสงครามกับ{0} กำลังจะเริ่มขึ้น</th>
+    <fi>Eliitti sota {0} kanssa alkaa pian! Valmistaudu!</fi>
+    <preEmoji>⏰⏰⏰</preEmoji>
+    <endEmoji>🤝🤝🤝</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>26</id>
+    <zh_CN>尊敬的领主,联盟秘境即将开始,请上线做好准备!</zh_CN>
+    <en_US>My lord, your Alliance Adventure is about to begin! Login and get ready!</en_US>
+    <zh_TW>尊敬的領主,聯盟秘境即將開始,請上線做好準備!</zh_TW>
+    <zh_HK>尊敬的領主,聯盟秘境即將開始,請上線做好準備!</zh_HK>
+    <jp_JP>ご領主様、連盟挑戦がすぐにはじまります。準備してください！</jp_JP>
+    <ko_KR>영주님, 연맹도전 곧 시작할 것입니다. 준비하십시오!</ko_KR>
+    <nl>Mijn heer, uw alliantie avontuur begint bijna!</nl>
+    <de>Mein Lord, die Allianzabenteuer wird beginnen! Logge ein und sei bereit!</de>
+    <it>Mio Signore, la tua avventura dell'Alleanza sta per iniziare! Accedi e preparati!</it>
+    <pt>Meu senhor, </pt>
+    <vn>Thưa lãnh chúa, Cuộc thám hiểm của Liên minh của Ngài sắp bắt đầu! Hãy đăng nhập vào trò chơi và sẵn sàng!</vn>
+    <indo>Penguasa, petualangan perserikatan akan dimulai! Masuk dan bersiap-siap!</indo>
+    <fr>Mon seigneur , votre Adventure d'alliance est sur ​​le point de commencer! Connectez-vous et préparez-vous !</fr>
+    <es>¡Mi señor, su Aventura de Alianza está por comenzar! Inicie sesión y prepárese!</es>
+    <ar>سيدي، مغامرة حلفك على وشك البدء! سجل دخولك و كن مستعداً!</ar>
+    <ru>Мой Лорд,Приключения Альянса скоро начнутся! Логинтесь и будьте готовы!</ru>
+    <se>Min herre, din allians äventyr börjar! Logga in och gör dig redo!</se>
+    <heb>אדוני, הרפתקאת העלית של הברית שלך עומדת לתחיל! התחבר והתכונן לכך!</heb>
+    <tr>Lordum, İttifak Maceranız başlamak üzere! Giriş yapın ve hazırlanın!</tr>
+    <th>การผจญภัยของพันธมิตรท่านกำลังจะเริ่มขึ้นแล้ว </th>
+    <fi>Lordini, liittoumasi seikkailu on alkamaisillaan! Kirjaudu sisään ja valmistaudu!</fi>
+    <preEmoji>🙂🙂🙂</preEmoji>
+    <endEmoji>👆👆👆</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>27</id>
+    <zh_CN>您的部队攻陷了敌人的城堡，掠夺回了大量的资源，等待您下一步的命令！</zh_CN>
+    <en_US>Your army plundered a ton of enemy resources! Give them their next orders!</en_US>
+    <zh_TW>您的部隊攻陷了敵人的城堡，掠奪回了大量的資源，等待您下一步的命令！</zh_TW>
+    <zh_HK>您的部隊攻陷了敵人的城堡，掠奪回了大量的資源，等待您下一步的命令！</zh_HK>
+    <jp_JP>敵の城を攻撃成功!略奪した資源をチェックして次の指示をください!</jp_JP>
+    <ko_KR>적의 성을 공격 성공! 약탈해온 자원을 체크하시고 다음 지시를 주십시오!</ko_KR>
+    <nl>Uw leger heeft zeer veel vijandelijke grondstoffen geplunderd! Geef hen nieuwe orders!</nl>
+    <de>Deine Einsatztruppen haben einen Haufen von Ressourcen geplündert! Erlasse den nächsten Befehl!</de>
+    <it>Il tuo esercito ha saccheggiato un sacco di risorse al nemico! Da loro i prossimi ordini!</it>
+    <pt>O teu exército roubou muitos recursos! Dá-lhes outras ordens!</pt>
+    <vn>Đội quân của bạn đã cướp được rất nhiều tài nguyên của địch! Hãy cho họ biết nhiệm vụ tiếp theo!</vn>
+    <indo>Pasukan serangan kamu telah kembali dengan satu ton sumber daya! Beri arahan berikutnya!</indo>
+    <fr>Votre armée a pris la ville de l'ennemi!  Elle est revenue avec plein de ressources! Donnez-leur de nouveaux ordres!</fr>
+    <es>¡Tu ejército saqueó una tonelada de recursos del enemigo! ¡Déles sus próximas órdenes!</es>
+    <ar>جنودك قامو بالاستيلاء عل كم هائل من الموارد! اعطيهم أوامر قادمة!</ar>
+    <ru>Твои войска разграбили тонны ресурсов противника! </ru>
+    <se>Din armé plundrade massor av fiendens resurser! Ge dom deras nästa order!</se>
+    <heb>הצבא של בזז טונות של משאבים מהאויב! תן להם פקודות להמשך</heb>
+    <tr>Ordunuz tonlarca düşman kaynağı yağmaladı! Sıradaki görevlerinizi verin!</tr>
+    <th>ยินดีด้วย! ทหารท่านได้ปล้นทรัพยากรมาเป็นตัน!</th>
+    <fi>Armeijasi ryöväsi tonneittain vihollisen resursseja! Anna heille seuraavat ohjeet!</fi>
+    <preEmoji>🎉🎉🎉</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>28</id>
+    <zh_CN>联盟争霸赛已经开启，请各位领主踊跃参加</zh_CN>
+    <en_US>The Alliance Championship has begun! We hope all lords will participate actively. </en_US>
+    <zh_TW>聯盟爭霸賽已經開啟，請各位領主踴躍參加</zh_TW>
+    <zh_HK>聯盟爭霸賽已經開啟，請各位領主積極參與</zh_HK>
+    <jp_JP>連盟リーグスタート</jp_JP>
+    <ko_KR>연맹 리그가 시작했습니다, 참여하러 가십시오</ko_KR>
+    <nl>Het Alliantie Kampioenschap is begonnen! We hopen dat alle heren actief deel zullen nemen.</nl>
+    <de>Die Allianzmeisterschaft beginnt! Wir warten auf Ihre Teilnahme</de>
+    <it>Il torneo tra le Alleanze è iniziato! Championship Speriamo che tutti i lord possano partecipare attivamente. </it>
+    <pt>O campeonato da Aliança começou! Esperamos que todos participem.</pt>
+    <vn>liên minh tranh bá chủ đã bắt đầu khởi động, vui lòng tham gia trận chiến tích cực</vn>
+    <indo>Kejuaraan Perserikatan Telah  Dimulai! Kami berharap semua penguasa bisa berpartisipasi.</indo>
+    <fr>Le Championnat Alliance a commencé! Nous espérons que tous les seigneurs vont y participer activement.</fr>
+    <es>¡El Campeonato de la Alianza ha comenzado! Esperamos que todos los señores participen activamente.</es>
+    <ar>لقد بدأت بطولة التحالفات! نأمل أن يشارك جميع الأمراء بنشاط.</ar>
+    <ru> Чемпионат Альянсов начинается! </ru>
+    <se>Allians mästerskapet har börjat! Vi hoppas att alla herrar kommer att aktivt delta.</se>
+    <heb>אליפות הבריתות החלה! אנו מקווים שכל הלורדים ישתתפו אקטיבית.</heb>
+    <tr>İttifak şampiyonası başlamıştır ! Umut ediyoruz ki bütün lordlarımız katılacaklar! </tr>
+    <th>การชิงแชมป์ของพันธมิตรได้เริ่มขึ้นแล้ว </th>
+    <fi>Liittouman mestaruuskisat ovat alkaneet! Toivomme kaikkien lordien aktiivista osallistumista.</fi>
+    <preEmoji>⏰⏰⏰</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>29</id>
+    <zh_CN>远征战斗即将开始，请您上线为王国的荣誉而战！</zh_CN>
+    <en_US>The Realm Invastion battle is about to begin! Get online to fight for your Realm!</en_US>
+    <zh_TW>遠征戰鬥即將開始，請您上線為王國的榮譽而戰！</zh_TW>
+    <zh_HK>遠征戰鬥即將開始，請您上線為王國的榮譽而戰！</zh_HK>
+    <jp_JP>間もなく、遠征戦闘が始まります。王国の栄誉のため、お戦いましょう！</jp_JP>
+    <ko_KR>원정 전투가 곧 시작할 것입니다. 왕국의 영예를 위해 전투하십시오!</ko_KR>
+    <nl>Het Rijks Invasiegevecht staat op het punt te beginnen!Kom oplijn om te vechten voor jouw Rijk!</nl>
+    <de>Die Reichinvasion wird starten! Bleibe online und kämpfe für dein Reich!</de>
+    <it>La battaglia di invasione del Regno sta per iniziare! Vai online e lotta per il tuo Regno!</it>
+    <pt>La battaglia di invasione del Regno sta per iniziare! Vai online e lotta per il tuo Regno!</pt>
+    <vn>Cuộc chiến tranh xâm lược Vương quốc đã bắt đầu!</vn>
+    <indo>Pertempuran Invasi Wilayah akan segera dimulai! Bersiap untuk memperjuangkan untuk wilayah anda!</indo>
+    <fr>La bataille de l'Invasion de Royaume est sur le point de commencer! Connectez-vous et luttez pour votre Royaume!</fr>
+    <es>¡La batalla de la invasión del reino está a punto de comenzar! ¡Consiga en línea luchar para su reino!</es>
+    <ar>معركة غزو المعارك على وشك البدء! سجل دخولك الان للدفاع عن مملكتك!
+</ar>
+    <ru>Вторжение вот-вот начнется! Заходите в игру и сражайтесь за свое Царство!</ru>
+    <se>Sfären invasionen börjar! Kom online för att strida för din sfär!</se>
+    <heb>קרב הפלישה לממלכה עומד להתחיל! התחבר כדי להילחם בעבור הממלכה שלך!</heb>
+    <tr>Krallık savaşı başlamak üzere! Krallığın savaşı için çevrim içi ol!</tr>
+    <th>การบุกรุกอาณาจักรกำลังจะเริ่มขึ้นแล้ว </th>
+    <fi>Valtakunnan invaasiotaistelu on alkamaisillaan! Kirjaudu sisään taistellaksesi valtakuntasi puolsesta!</fi>
+    <preEmoji>⏰⏰⏰</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>30</id>
+    <zh_CN>{0}:{1}</zh_CN>
+    <en_US>{0}:{1}</en_US>
+    <zh_TW>{0}:{1}</zh_TW>
+    <zh_HK>{0}:{1}</zh_HK>
+    <jp_JP>{0}:{1}</jp_JP>
+    <ko_KR>{0}:{1}</ko_KR>
+    <nl>{0}:{1}</nl>
+    <de>{0}:{1}</de>
+    <it>{0}:{1}</it>
+    <pt>{0}:{1}</pt>
+    <vn>{0}:{1}</vn>
+    <indo>{0}:{1}</indo>
+    <fr>{0}:{1}</fr>
+    <es>{0}:{1}</es>
+    <ar>{0}:{1}</ar>
+    <ru>{0}:{1}</ru>
+    <se>{0}:{1}</se>
+    <heb>{0}:{1}</heb>
+    <tr>{0}:{1}</tr>
+    <th>{0}:{1}</th>
+    <fi>{0}:{1}</fi>
+    <preEmoji></preEmoji>
+    <endEmoji></endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>31</id>
+    <zh_CN>通往另一个王国的传送门已经打开，请火速前往战斗！</zh_CN>
+    <en_US>The portal to another Realm has opened! Come and fight! </en_US>
+    <zh_TW>通往另一個王國的傳送門已經打開，請火速前往戰鬥！</zh_TW>
+    <zh_HK>通往另一個王國的傳送門已經打開，請火速前往戰鬥！</zh_HK>
+    <jp_JP>他の王国に行くポータルがオープンしました。早く行って戦闘してください！</jp_JP>
+    <ko_KR>다른 왕국으로 가는 포탈이 오픈 되었습니다. 빨리 가서 전투하십시오!</ko_KR>
+    <nl>Het portaal naar het andere Rijk is geopend! Kom vechten!</nl>
+    <de>Das Portal zu anderen Reichen ist geöffnet! Komme und kämpfe!</de>
+    <it> Il portale per un altro reame è stato aperto!   Vai e combatti!</it>
+    <pt>O portal para outro reino abriu! Venha e lute!</pt>
+    <vn>Cánh cổng để dịch chuyển tới một Vương quốc khác đã được mở! Hãy đến và chiến đấu!</vn>
+    <indo>Portal ke wilayah lain telah buka! Datang dan melawan!</indo>
+    <fr>La porte qui donne entrée à un autre royaume est ouverte maintenant. Venez et combattez!</fr>
+    <es>¡El portal a otro Reino ha abierto! Ven y lucha!</es>
+    <ar>بوابة الانتقال لمملكة اخرى فتحت! فلتأتي وتحارب!</ar>
+    <ru>Портал в другое Царство открыт! Приходите и сражайтесь!</ru>
+    <se>Portalen till en annan sfär har öppnat! Kom och slåss!</se>
+    <heb>הפורטל לממלכה אחרת נפתח! בוא והילחם!</heb>
+    <tr>Başka bir Bölgeye giden kapı açıldı!Gel ve savaş !</tr>
+    <th>ประตูสู่อาณาจักรอื่นได้เปิดแล้ว ไปสู้กันเถอะ</th>
+    <fi>Portaali toiseen valtakuntaan on avattu! Tule ja taistele!</fi>
+    <preEmoji>⚠⚠⚠</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>32</id>
+    <zh_CN>王冠争夺战即将开始，请火速上线准备作战！</zh_CN>
+    <en_US>The Crown War is about to begin! Come online and prepare for battle!</en_US>
+    <zh_TW>王冠爭奪戰即將開始，請火速上線準備作戰！</zh_TW>
+    <zh_HK>王冠爭奪戰即將開始，請火速上線準備作戰！</zh_HK>
+    <jp_JP>まもなく、王冠争奪戦が始まります。 戦闘準備をしてください!</jp_JP>
+    <ko_KR>왕관쟁탈전이 곧 시작할 것입니다. 전투 준비하십시오!</ko_KR>
+    <nl>De Kroon Oorlog staat op het punt te beginnen! Kom oplijn en bereid je voor op de strijd! </nl>
+    <de>Der Elitekrieg beginnt! Sei bereit für den Kampf!</de>
+    <it>The Crown War is about to begin! Come online and prepare for battle!</it>
+    <pt>A Guerra da Coroa está prestes a começar! Venha online e prepare-se para a batalha!</pt>
+    <vn>Cuộc chiến Giành Ngôi vương sắp bắt đầu. Hãy online ngay và chuẩn bị cho cuộc chiến.</vn>
+    <indo>Perang Mahkota akan dimulai! Online sekarang dan bersiap untuk bertempur!</indo>
+    <fr>La guerre de Couronne est sur le point de commencer! Venez en ligne et préparez-vous à la bataille!</fr>
+    <es>La Guerra de la Corona está a punto de comenzar! ¡Venga en línea y prepárese para la batalla! </es>
+    <ar>حرب التاج على وشك البدء! سجل دخولك واستعد للمعركة!</ar>
+    <ru>Война за Корону скоро начнется! Заходите в игру и приготовьтесь к битве! </ru>
+    <se>Krongkriget är påväg att börja! Kom online och förbered för strid!</se>
+    <heb>המלחמה על הכתר תתחיל בכל רגע! היכנס והתכונן לקרב!</heb>
+    <tr>Kraliyet Savaşı başlamak üzeredir! Çevrimiçi olun ve savaşa hazırlanın! </tr>
+    <th>สงครามชิงมงกุฎกำลังจะเริ่มแล้ว</th>
+    <fi>Kruunusota on alkamaisillaan! Kirjaudu sisään ja valmistaudu taistoon!</fi>
+    <preEmoji>👑👑👑</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>33</id>
+    <zh_CN>您所在的王国{0}联盟{1}即将迎来一场跨服巅峰战役，快来和盟友一起参加。</zh_CN>
+    <en_US>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</en_US>
+    <zh_TW>您所在的王國{0}聯盟{1}即將迎來一場跨服巔峰戰役，快來和盟友一起參加。</zh_TW>
+    <zh_HK>您所在的王國{0}聯盟{1}即將迎來一場跨服巔峰戰役，快來和盟友一起參加。</zh_HK>
+    <jp_JP>所属の王国{0}の{1}連盟が遠征が始まりました。 盟友と一緒に準備してください。</jp_JP>
+    <ko_KR>소속하신 왕국{0}의 {1}연맹이 원정이 시작할 것입니다. 맹우와 함께 준비하십시오.</ko_KR>
+    <nl>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</nl>
+    <de>Die Allianz {1} im Reich {0} wird einen Elitekrieg haben, komm und nimm teil mit den Allianzmitgliedern.</de>
+    <it>Partecipa adesso! La tua alleanza {1} del Reame {0} sta per iniziare una Guerra Elite.</it>
+    <pt>Entrar! Sua aliança {1} no Realm {0} está prestes a começar uma Guerra Elite.</pt>
+    <vn>Tham gia ngay bay giờ! Liên minh của bạn {1} ở Quốc vương {0} sắp chuẩn bị bắt đầu Chiến tranh Liên minh.</vn>
+    <indo>Bergabung sekarang! Perserikatan Anda {1} di Wilayah {0} akan memulai Perang Elite.</indo>
+    <fr>Participez maintenant! Votre alliance {1} dans le royaume {0} est sur le point de commencer une guerre élite.</fr>
+    <es>¡Únete ahora! Su alianza {1} en Realm {0} está a punto de comenzar una Guerra de Elite.</es>
+    <ar>اشترك الان! تحالفك {1} في المملكة {0} على وشك ان يبدأ حرب نخبة.</ar>
+    <ru>Ваш альянс {1} в Королевстве {0} начинает Элитную Войну!</ru>
+    <se>Gå med nu! Din allians {1} i Rike {0} är påväg att påbörja ett Elitkrig.</se>
+    <heb>הצטרף עכשיו! הברית שלך {1} בממלכה {0} מיד מתחילה מלחמת עילית.</heb>
+    <tr>Şimdi Katıl! {0} ittifakınız{1} bir Elit Savaşa başlamaya hazırlanıyor.</tr>
+    <th>ร่วมตอนนี้! {1} กับพันธมิตรในอาณาจักร {0} กำลังจะเริ่มสงครามพิเศษ</th>
+    <fi>Liity nyt! Liittoumasi {1} valtakunnassa {0} on aloittamassa eliitti sotaa</fi>
+    <preEmoji>🌎🌎🌎</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>34</id>
+    <zh_CN>我国和王国{0}之间的远征战斗将于8小时后打响，请做好准备</zh_CN>
+    <en_US>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</en_US>
+    <zh_TW>我國和王國{0}之間的遠征戰鬥將於8小時後打響，請做好準備</zh_TW>
+    <zh_HK>我國和王國{0}之間的遠征戰鬥將於8小時後打響，請做好準備</zh_HK>
+    <jp_JP>王国{0}との遠征戦闘が8時間後に開始します。 よく準備してください。</jp_JP>
+    <ko_KR>왕국 {0}하고의 원정 전투가 8시간 후에 시작할 것입니다. 잘 준비하십시오.</ko_KR>
+    <nl>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</nl>
+    <de>Die Reichinvasion gegen Reich {0} wird in 8 Studen beginnen, bitte sei bereit.</de>
+    <it>Preparati! L'invasione del Reame tra te e Reame {0} inizierà tra 8 ore.</it>
+    <pt>Prepare-se! A Invasão do Reino entre você e o Reino {0} começará em 8 horas.</pt>
+    <vn>Hãy Chuẩn bị! Cuộc xâm lược Quốc vương giữa bạn và Quốc vương {0} sẽ bắt đầu trong 8 tiếng sau.</vn>
+    <indo>Bersiap! Invasi Wilayah antara Anda dengan Wilayah {0} akan dimulai dalam 8 jam.</indo>
+    <fr>Préparez-vous! L'invasion de royaume entre vous et le royaume {0} commencera dans 8 heures.</fr>
+    <es>¡Prepararse! La Invasión de Reinos entre tú y Realm {0} comenzará en 8 horas.</es>
+    <ar>كن مستعدا! غزو الممالك بينك و بين المملكة {0} سوف تبدأ خلال 8 ساعات.</ar>
+    <ru>Вторжение в Царство между вашим и {0} Царством начнётся через 8 часов.</ru>
+    <se>Gör dig redo! Rikesinvasionen mellan dig och Rike {0} kommer börja om 8 timmar.</se>
+    <heb>התכונן! פלישת הממלכות בינך לבין ממלכה {0} תחל בעוד 8 שעות.</heb>
+    <tr>Hazırlan! Sizinle Krallik {0} arasındaki Diyar Çatışması 8 saat içinde başlayacak.</tr>
+    <th>เตรียมตัว!การบุกรุกกับอาณาจักร {0} กำลังจะเริ่มใน 8 ชม.</th>
+    <fi>Valmistaudu! Valtakuntien invaasio sinun valtakuntasi ja {0} valtakunnan välillä alkaa 8:n tunnin kuluttua.</fi>
+    <preEmoji>⌛⌛⌛</preEmoji>
+    <endEmoji>🗡🗡🗡</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>35</id>
+    <zh_CN>您的王国在远征战斗中战胜了王国{0}，快来分享胜利奖励吧</zh_CN>
+    <en_US>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</en_US>
+    <zh_TW>您的王國在遠征戰鬥中戰勝了王國{0}，快來分享勝利獎勵吧</zh_TW>
+    <zh_HK>您的王國在遠征戰鬥中戰勝了王國{0}，快來分享勝利獎勵吧</zh_HK>
+    <jp_JP>王国{0}との遠征戦闘で勝利しました。 報酬をチェックしてください。</jp_JP>
+    <ko_KR>왕국 {0}하고의 원정 전투에서 승리했습니다. 보상을 체크하십시오.</ko_KR>
+    <nl>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</nl>
+    <de>Die Reichinvasion genge Reich {0} war siegreich! Sie können Ihre Belohung abholen!</de>
+    <it>Riscatta le tue ricompense! Il tuo Reame ha sconfitto il Reame {0} durante l'invasione del Reame.</it>
+    <pt>Reivindique suas recompensas! Seu reino derrotou o reino {0} na Invasão do reino.</pt>
+    <vn>Hãy nhận phần thưởng! Quốc vương của bạn đã đánh bại Quốc vương {0} trong Cuộc xâm lược Quốc vương.</vn>
+    <indo>Dapatkan penghargaanmu! Wilayah Anda mengalahkan Wilayah {0} dalam Invasi Wilatah.</indo>
+    <fr>Venez partager les fruits de la victoire! Votre royaume a vaincu le royaume {0} dans l'Invasion de royaume.</fr>
+    <es>¡Reclame sus recompensas! Su reino derrotó el reino {0} en la invasión del reino.</es>
+    <ar>احصل على مكافأتك! مملكتك انتصرت على المملكة {0} في غزو الممالك.</ar>
+    <ru>Получи свои награды! Твоё Королевство победило Королевство {0} во Вторжении.</ru>
+    <se>Ta del av dina belöningar! Ditt Rike besegrade Rike {0} i Rikesinvasionen.</se>
+    <heb>קבל את פרסך! הממלכה שלך הביסה את ממלכה {0} בפלישת הממלכות.</heb>
+    <tr>Ödüllerini al! Krallik {0}, Krallik savasin'da {0} alanını mağlup etti.</tr>
+    <th>รับรางวัล! อาณาจักรท่านได้ชนะอาณาจักร{0}ในการบุกรุกอาณาจักร</th>
+    <fi>Kerää palkintosi! Valtakuntasi päihitti valtakunnan {0} valtakuntien invaasiossa.</fi>
+    <preEmoji>🎊🎊🎊</preEmoji>
+    <endEmoji>🍺🎁🍺</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>36</id>
+    <zh_CN>蛮荒大陆第{0}阶段将在5分钟后开始，请做好准备，让其他王国的领主看看我们的厉害吧！</zh_CN>
+    <en_US>Phase {0} of the Savage Land will open in 5 minutes! Get ready to show the other Realms who's boss!</en_US>
+    <zh_TW>蠻荒大陸第{0}階段將在5分鐘後開始，請做好準備，讓其他王國的領主看看我們的厲害吧！</zh_TW>
+    <zh_HK>蠻荒大陸第{0}階段將在5分鐘後開始，請做好準備，讓其他王國的領主看看我們的厲害吧！</zh_HK>
+    <jp_JP>野蛮大陸段階{0}5分後にスタートします。 他の王国に我々の力を見せてください! </jp_JP>
+    <ko_KR>야만대륙 단계{0} 5분 후에 시작할 것입니다. 다른 왕국한테 우리 힘을 보여주십시오!</ko_KR>
+    <nl>Fase {0} van het Woeste Land zal binnen 5 minuten geopend worden! Wees klaar om de andere Rijken te laten zien wie de baas is!</nl>
+    <de>Wildland in Phase {0} wird auf in 5 Minuten! Sei bereit!</de>
+    <it>Fase {0} della terra selvaggia si aprirà tra 5 minuti! Preparatevi a mostrare agli altri Reami chi è il capo!</it>
+    <pt>A fase {0} da Terra Selva será aberta em 5 minutos! Prepare-se para mostrar aos outros Reinos quem é chefe!</pt>
+    <vn>Giai đoạn {0} của Vùng đất Hoang Vu sẽ mở trong 5 phút! </vn>
+    <indo>Tahap {0} dari Tanah Gurun akan dibuka dalam waktu 5 menit! Siap untuk menunjukkan siapa adalah bos di wilayah lain.</indo>
+    <fr>La phase {0} de la Terre sauvage s'ouvrira en 5 minutes! Préparez-vous à montrer aux autres qui est le boss!</fr>
+    <es> ¡La Fase {0} de la Tierra Salvaje se abrirá en 5 minutos! Prepárate para mostrar a los otros Reinos quién es el jefe!</es>
+    <ar>المرحلة {0} من الارض المتوحشة سوف تفتح في 5 دقائق!</ar>
+    <ru>Фаза {0} Земли Дикарей откроется через 5 минут! Будь готов! </ru>
+    <se>Fas {0} av Värstinglandet kommer öppna om 5 minuter! Gör dig redo för att visa de andra Rikena vem som är chef!</se>
+    <heb>שלב {0} של האדמה הפראית ייפתח בעוד 5 דקות! </heb>
+    <tr>Yaban Devletin'in {0} kademesi 5 dakika sonra faliyete girecek! Hazir ol ve herkese kimin patron oldugunu ispat et!</tr>
+    <th>ช่วงที่{0}ของดินแดนอำมหิตจะเริ่มใน5นาที! เตรียมตัวให้รู้ว่าใครคือเจ้านาย!</th>
+    <fi>Taso {0} avautuu 5 minuutissa! Valmistaudu näyttämään toisille valtakunnille kuka on pomo!</fi>
+    <preEmoji>⏰⏰⏰</preEmoji>
+    <endEmoji>🎈🏰🎈</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>48</id>
+    <zh_CN>您预约观看的{0}和{1}的巅峰之战即将开始直播，快来观战</zh_CN>
+    <en_US>The Elite War between {0} and {1} is about to stream live. Come watch!</en_US>
+    <zh_TW>您預約觀看的{0}和{1}的巔峰之戰即將開始直播，快來觀戰</zh_TW>
+    <zh_HK>您預約觀看的{0}和{1}的巔峰之戰即將開始直播，快來觀戰</zh_HK>
+    <jp_JP>予約した{0}vs{1}の連盟対戦ライブが、まもなくスタートします。 早く来てください</jp_JP>
+    <ko_KR>예약하신 {0}vs{1}의 연맹 대전 라이브가 곧 시작할 것입니다. 빨리 오세요!</ko_KR>
+    <nl>De Elite Oorlog tussen {0} en {1} zal zojuist live uitgezonden worden. Kom kijken!</nl>
+    <de>Der Elitekrieg zwischen {0} und {1} wird beginnen. Komm und Schau!</de>
+    <it>La Guerra Elite tra {0} e {1} sta per iniziare in diretta. Vieni a guardare!</it>
+    <pt>A Guerra Elite entre {0} e {1} está prestes a transmitir ao vivo. Venha assistir!</pt>
+    <vn>Chiến dịch đỉnh cao giữa {0} và {1} sắp được chiếu trực tiếp. Hãy đến xem!</vn>
+    <indo>Perang Elite antara {0} dan {1} akan memulai secara langsung. Ayo lihat!</indo>
+    <fr>La guerre élite entre {0} et {1} est sur le point de diffuser en direct. Venez regarder!</fr>
+    <es>La Guerra de Elite entre {0} y {1} está a punto de transmitirse en vivo. ¡Venga a ver!</es>
+    <ar>حرب النخبة بين {0} و {1} على وشك البث المباشر. تأتي مشاهدة!</ar>
+    <ru>Прямая трансляция Элитной Войны между {0} и {1} скоро начнётся!</ru>
+    <se>Elitkriget mellab {0} och {1} kommer strax sända live. Kom och kolla!</se>
+    <heb>מלחמת העילית בין {0} ל-{1} תעלה לשידור חי בקרוב. בוא לצפות!</heb>
+    <tr>{0} ile {1} arasındaki Elit   Savaş canlı yayın yapmak üzeredir. Gel izle!</tr>
+    <th>สงครามพิเศษระหว่าง {0} และ {1} กำลังจะเริ่มขึ้นแล้ว เข้าไปดูกันเถอะ!</th>
+    <fi>Eliitti sota {0} vastaan {1} on aloittamassa livelähetystä. Tule katsomaan!</fi>
+    <preEmoji>📺📺📺</preEmoji>
+    <endEmoji>👀👀👀</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>37</id>
+    <zh_CN>您的体力已经回满，王国探险在召唤您！</zh_CN>
+    <en_US>Your Stamina is full! The realm is ready for you to explore.</en_US>
+    <zh_TW>您的體力已經回滿，王國探險在召喚您！</zh_TW>
+    <zh_HK>您的體力已經回滿，王國探險在召喚您！</zh_HK>
+    <jp_JP>体力がすべて回復しました。 王国に戻ってください!</jp_JP>
+    <ko_KR>체력이 전부 회복했습니다. 왕국으로 돌아오십시오!</ko_KR>
+    <nl>Uw Conditie is vol! Het Rijk staat klaar om door u bezocht te worden</nl>
+    <de>Ihr Stamina ist voll. Der Abenteur wartet auf Sie.</de>
+    <it>La tua Stamina è piena! Il regno è pronto per essere esplorato.</it>
+    <pt>Sua resistência está cheia! O reino está pronto para você explorar.</pt>
+    <vn>Thể lực của bạn đã đầy. Các vùng đất mới đã sẵn sàng cho bạn khám khá.</vn>
+    <indo>Stamina Anda penuh! Wilayah bersiap untuk jelajahi.</indo>
+    <fr>Votre Endurance est pleine! Le royaume est prêt à explorer.</fr>
+    <es>¡Tu resistencia está llena! El reino está listo para su exploración.</es>
+    <ar>القدرة على التحمل الخاص بك هو الكامل! عالم جاهز لاستكشاف.</ar>
+    <ru>Твоя Выносливость Наполнена! Всё Королевство перед тобой, исследуй.</ru>
+    <se>Din Stamina är full! Riket är uppdaterat för dig att</se>
+    <heb>הסיבולת שלך מלאה! הממלכה מוכנה למסעות שלך.</heb>
+    <tr>Dayanıklısın! Bölgeyi keşfetmek için hazır.</tr>
+    <th>สเตมิน่าเต็มแล้ว! อาณาจักรรอท่านออกไปสำรวจอยู่</th>
+    <fi>Kestävyytesi on täysi! Valtakuntasi on valmis tutkailuillesi.</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>✨✨✨</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>38</id>
+    <zh_CN>神兽神采奕奕，已经做好出征准备！</zh_CN>
+    <en_US>Your Beast is feeling vigorous and ready to go on a march!</en_US>
+    <zh_TW>神獸神采奕奕，已經做好出征準備！</zh_TW>
+    <zh_HK>神獸神采奕奕，已經做好出征準備！</zh_HK>
+    <jp_JP>神獣が出征の準備ができました!</jp_JP>
+    <ko_KR>수호신이 출정의 준비를 다 했습니다!</ko_KR>
+    <nl>Uw Beest voelt zich fit en klaar genoeg om op pad te gaan!</nl>
+    <de>Ihr Tier füllt sich wohl und ist bereit für eine Marsch.</de>
+    <it>Il tuo Animale si sente vigoroso e pronto a fare una marcia!</it>
+    <pt>Sua fera está se sentindo vigorosa e pronta para ir em uma marcha!</pt>
+    <vn>Quái vật của bạn đang cảm thấy rất sung sức và sẵn sàng lên đường ra trận!</vn>
+    <indo>Binatang Anda merasa kuat dan siap untuk melanjutkan perjalanan!</indo>
+    <fr>Votre bête se sent vigoureuse et prête à partir!</fr>
+    <es>¡Tu Bestia se siente vigorosa y lista para marchar!</es>
+    <ar>الوحش الخاص بك هو شعور قوي وعلى استعداد للذهاب في مسيرة!</ar>
+    <ru>Твой Зверь чувствует себя полным энергии и готов сходить в поход!</ru>
+    <se>Din Best känner sig livlig och är redo att gå på en marsch!</se>
+    <heb>החיה שלך מרגישה חזקה ומוכנה ללכת לצעידה!</heb>
+    <tr>Canavar çok hareketli ve kendisini yürüyüşe hazır hissediyor!</tr>
+    <th>สัตว์เลี้ยงของท่านพร้อมแล้วที่ออกศึก!</th>
+    <fi>Petosi on täynnä virtaa ja valmis marssiin!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>✨✨✨</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>39</id>
+    <zh_CN>您的一位盟友发送了联盟红包，快来拼拼手气吧！</zh_CN>
+    <en_US>Your ally sent a Lucky Gems Gift. Come try your luck!</en_US>
+    <zh_TW>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_TW>
+    <zh_HK>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_HK>
+    <jp_JP>盟友が幸運宝石パックを発送しました。 チェックしてください!</jp_JP>
+    <ko_KR>맹우가 행운보석팩을 발송했습니다. 체크해보십시오!</ko_KR>
+    <nl>Uw Bondgenoot heeft een Gelukkige Edelsteen Geschenk verzonden. Kom je geluk testen!</nl>
+    <de>Ein Allianzmitglied hat ein Geschenk gesendet. Kommen Sie und holen Sie ab!</de>
+    <it>Il tuo alleato ha inviato un Regalo della Fortuna di Gemme. Vieni a provare la tua fortuna!</it>
+    <pt>Seu aliado enviou um presente de guloseimas de Lucky. Venha tentar a sua sorte!</pt>
+    <vn>Bạn đồng minh đã gửi 1 gói quà đá quý may mắn. Hãy thử sức may mắn của bạn!</vn>
+    <indo>Sekutu Anda telah mengirim Hadiah Permata Beruntung. Ayo coba peruntunganmu!</indo>
+    <fr>Votre allié a envoyé un cadeau de gemme. Bonne chance!</fr>
+    <es>Su aliado envió un regalo de Gemas de suerte. Ven a probar su suerte!</es>
+    <ar>حليفك أرسلت لاكي الأحجار الكريمة هدية. تعال جرب حظك!</ar>
+    <ru>Твой соклановец послал Подарок Счастливые Драгоценные Камни!</ru>
+    <se>Din allianskamrat skickade en Tursam Rubingåva. </se>
+    <heb>חברך שלח מתנת אבני חן. בוא ונסה את מזלך!</heb>
+    <tr>Müttefikleriniz Mutlu Elmas Hediyesini gönderdi. Şansınızı gelin deneyin!</tr>
+    <th>เพื่อนของท่านได้ส่งเพชรของขวัญ!</th>
+    <fi>Liittolaisesi lähetti onnen timantti lahjan. Kokeile onneasi!</fi>
+    <preEmoji>💰💰💰</preEmoji>
+    <endEmoji>🤑🤑🤑</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>40</id>
+    <zh_CN>您的战争迷雾即将失效，敌军间谍蠢蠢欲动，保护您的军事机密！</zh_CN>
+    <en_US>Your Battle Fog is about to expire, and your enemies could Scout at any moment! Protect your secrets!</en_US>
+    <zh_TW>您的戰爭迷霧即將失效，敵軍間諜蠢蠢欲動，保護您的軍事機密！</zh_TW>
+    <zh_HK>您的戰爭迷霧即將失效，敵軍間諜蠢蠢欲動，保護您的軍事機密！</zh_HK>
+    <jp_JP>戦争の霧の有効期間があまり残っていないです。軍事秘密を保護するため、延長しましょうか。</jp_JP>
+    <ko_KR>전쟁 안개의 유효 기간이 많이 남지 않습니다. 군사 비밀을 보호하기 위해 연장할까요?</ko_KR>
+    <nl>Uw Gevechtsmist verloopt bijna, zodat uw vijanden u ieder moment kunnen verkennen! Bescherm je geheimen!</nl>
+    <de>Ihr Schlachtnebel wird bald ablaufen, der Feind könnte jede Momente kommen! Schützen Sie Ihr Geheimnis!</de>
+    <it>La tua Nebbia di Battaglia sta per scadere e i tuoi nemici ti potrebbero scoprire in qualsiasi momento! </it>
+    <pt>Seu Battle Fog está prestes a expirar, e seus inimigos poderiam Scout em qualquer</pt>
+    <vn>Sương mù chiến tranh của bạn sắp hết hiệu lực, và kẻ thù có thể do thám bạn bất cứ lúc nào.Hãy cẩn thận để bảo vệ các bí mật của bạn!</vn>
+    <indo>Kabut Pertempuran kamu akan segera berakhir, dan musuh kamu bisa intai kastil anda! Lindungi rahasia Anda!</indo>
+    <fr>Votre brouillard de bataille est sur le point d'expirer, et vos ennemis pourraient vous espionner à tout moment! Protégez vos secrets!</fr>
+    <es>Su niebla de batalla está a punto de expirar, y sus enemigos podrían explorarte en cualquier momento!</es>
+    <ar>معركة الضباب على وشك أن تنتهي، وأعدائك يمكن الكشفية في أي لحظة! </ar>
+    <ru>Твой Туман Войны скоро отключится, и твои враги смогут отправить Разведку в любой момент!</ru>
+    <se>Din Stridsdimma är påväg att utgå, och dina fienden kan Spionera närsom! Skydda dina hemligheter!</se>
+    <heb>ערפל הקרב שלך יפוג בקרוב, והאויבים שלך יוכלו לרגל בכל רגע!</heb>
+    <tr>Savaş Sisi sona erecek ve düşmanları her an İzci yollayabilecek! Sırlarızıni koruyun!</tr>
+    <th>ระวัง!หมอกสงครามจะหมดแล้ว</th>
+    <fi>Taistelusumusi on vanhenemassa, ja vihollinen voi vakoilla minä hetkenä hyvänsä! Suojele salaisuuksiasi!</fi>
+    <preEmoji>🚨🚨🚨</preEmoji>
+    <endEmoji>👊👊👊</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>41</id>
+    <zh_CN>您的战争迷雾已经失效，敌军间谍蠢蠢欲动，保护您的军事机密！</zh_CN>
+    <en_US>Your Battle Fog has expired, and your enemies could Scout at any moment! Protect your secrets!</en_US>
+    <zh_TW>您的戰爭迷霧已經失效，敵軍間諜蠢蠢欲動，保護您的軍事機密！</zh_TW>
+    <zh_HK>您的戰爭迷霧已經失效，敵軍間諜蠢蠢欲動，保護您的軍事機密！</zh_HK>
+    <jp_JP>戦争の霧がなくなりました。 軍事秘密を保護するために、再び使いますか。</jp_JP>
+    <ko_KR>전쟁 안개가 없어졌습니다. 군사 비밀을 보호하기 위해 다시 사용할까요?</ko_KR>
+    <nl>Uw Gevechtsmist is verlopen, zodat uw vijanden u ieder moment kunnen verkennen! Bescherm je geheimen!</nl>
+    <de>Ihr Schlachtnebel ist abgelaufen, der Feind könnte jede Momente kommen! Schützen Sie Ihr Geheimnis!</de>
+    <it>La tua Nebbia di battaglia è scaduta e i tuoi nemici ti potrebbero scoprire in qualsiasi momento!</it>
+    <pt>Seu Battle Fog expirou, e seus inimigos poderiam Scout a qualquer momento! Proteja</pt>
+    <vn>Sương mù chiến tranh của bạn đã hết hiệu lực, và kẻ thù có thể do thám bạn bất cứ lúc nào.Hãy cẩn thận để bảo vệ các bí mật của bạn!</vn>
+    <indo>Kabut Pertempuran kamu telah berakhir, dan musuh kamu bisa intai kastil Anda! Lindungi rahasia Anda!</indo>
+    <fr>Votre brouillard de bataille a expiré, et vos ennemis pourraient vous espionner à tout moment! Protégez vos secrets!</fr>
+    <es>Tu niebla de batalla ha expirado, y tus enemigos podrían explorarte en cualquier momento!</es>
+    <ar>انتهت معركة الضباب الخاص بك، وأعدائك يمكن الكشفية في أي لحظة!</ar>
+    <ru>Твой Туман Войны отключился, и твои враги смогут отправить Разведку в любой момент!</ru>
+    <se>Din Stridsdimma har gått ut, och dina fienden kan Spionera närsom! Skydda dina hemligheter!</se>
+    <heb>ערפל הקרב שלך פג, והאויבים שלך יכולים לרגל בכל רגע!</heb>
+    <tr>Savaş Sisi süreniz doldu ve düşmanlarınız her an İzci yollayabilir! Sırrını koruyun!</tr>
+    <th>หมอกสงครามหมดแล้ว! รักษาความลับด่วน!</th>
+    <fi>Taistelusumusi on vanhentunut, ja viholliset voivat vakoilla minä hetkenä hyvänsä! Suojaa salaisuutesi!</fi>
+    <preEmoji>🚨🚨🚨</preEmoji>
+    <endEmoji>👊👊👊</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>42</id>
+    <zh_CN>城内粮食资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Food Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內糧食資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內糧食資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>食糧資源の生産量がまもなく一般水準に戻ります。 ボーナスを補充してください!</jp_JP>
+    <ko_KR>식량 자원 생산량이 일반 수준으로 돌아갈 것입니다. 보너스를 보충하십시오!</ko_KR>
+    <nl>Uw Voedsel Productie Bonus wordt bijna weer normaal. Geef je arbeiders opnieuw een zetje!</nl>
+    <de>Bonus von Nahrungsproduktion wird ablaufen. Geben Sie Ihre Arbeiter mehre Aufgaben!</de>
+    <it>Il tuo bonus di Produzione del Cibo sta per tornare alla normalità. Dai ai tuoi lavoratori un'ulteriore spinta!</it>
+    <pt>Seu bônus de produção de alimentos está prestes a reverter ao normal. Dê aos</pt>
+    <vn>Gia tăng sản lượng lương thực đã hết hiệu lực. </vn>
+    <indo>Bonus Produksi Makanan Anda akan kembali normal. Berikan dorongan pada pekerja Anda!</indo>
+    <fr>Votre bonus de production alimentaire est sur le point d'expirer. Donnez à vos travailleurs un autre!</fr>
+    <es>Su Bono de Producción de Alimentos está a punto de volver a la normalidad. ¡Da a tus trabajadores otro impulso!</es>
+    <ar>مكافأة الإنتاج الغذائي الخاصة بك على وشك العودة إلى وضعها الطبيعي.إ</ar>
+    <ru>Бонус Производства Пищи скоро вернется к обычному!</ru>
+    <se>Din Matproduktionsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>בונוס תוצרת האוכל עומד לחזור לרגיל. תן לעובדיך עוד בונוס!</heb>
+    <tr>Yiyecek Üretim Bonusunuz normale dönmek üzeredir. İşçilerinize bir yenilik daha verin!</tr>
+    <th>โบนัสการผลิตอาหารของท่านกำลังจะกลับไปเป็นปกติ!</th>
+    <fi>Ruoantuotannon bonuksesi on palautumassa normaaliksi. Anna työläisille toinen boosti!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>43</id>
+    <zh_CN>城内铁矿资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Iron Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內鐵礦資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內鐵礦資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>鉄鉱資源の生産量がまもなく一般水準に戻ります。 ボーナスを補充してください!</jp_JP>
+    <ko_KR>철광 자원 생산량이 일반 수준으로 돌아갈 것입니다. 보너스를 보충하십시오!</ko_KR>
+    <nl>Uw Staal Productie Bonus wordt bijna weer normaal. Geef je arbeiders opnieuw een zetje!</nl>
+    <de>Bonus von Einsenproduktion wird ablaufen. Geben Sie Ihre Arbeiter mehre Aufgaben!</de>
+    <it>Il tuo bonus di Produzione del Ferro sta per tornare alla normalità. Dai ai tuoi lavoratori un'ulteriore spinta!</it>
+    <pt>Seu bônus de produção de ferro está prestes a reverter ao normal. Dê aos seus</pt>
+    <vn>Gia tăng sản lượng Sắt đã hết hiệu lực.</vn>
+    <indo>Bonus Produksi Besi Anda akan kembali normal. Berikan dorongan pada pekerja Anda!</indo>
+    <fr>Le bonus de production de fer est sur le point d'expirer! Donnez à vos travailleurs un autre!</fr>
+    <es>Su bono de producción de hierro está a punto de volver a la normalidad. ¡Da a tus trabajadores otro impulso!</es>
+    <ar>مكافأة الإنتاج الحديد الخاص بك على وشك العودة إلى وضعها الطبيعي.</ar>
+    <ru>Твой Бонус Производства Железа скоро вернется к обычному!</ru>
+    <se>Din Järnproduktionsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>בונוס תוצרת הברזל עומד לחזור לרגיל. תן לעובדיך עוד בונוס!</heb>
+    <tr>Demir Üretim Bonusunuz normal hale geri dönmek üzeredir. İşçilerinize bir yenilik daha verin!</tr>
+    <th>โบนัสการผลิตเหล็กของท่านกำลังจะกลับไปเป็นปกติ!</th>
+    <fi>Raudantuotannon bonus on palautumassa normaaliksi. Anna työläisillesi toinen boosti!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>44</id>
+    <zh_CN>城内石料资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Stone Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內石料資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內石料資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>石資源の生産量がまもなく一般水準に戻ります。 ボーナスを補充してください!</jp_JP>
+    <ko_KR>돌 자원 생산량이 일반 수준으로 돌아갈 것입니다. 보너스를 보충하십시오!</ko_KR>
+    <nl>Uw Steen Productie Bonus wordt bijna weer normaal. Geef je arbeiders opnieuw een zetje!</nl>
+    <de>Bonus von Steineproduktion wird ablaufen. Geben Sie Ihre Arbeiter mehre Aufgaben!</de>
+    <it>Il tuo bonus di Produzione della Pietra sta per tornare alla normalità. Dai ai tuoi lavoratori un'ulteriore spinta!</it>
+    <pt>Seu bônus de produção de pedra está prestes a reverter ao normal. Dê aos seus</pt>
+    <vn>Gia tăng sản lượng Đá đã hết hiệu lực. </vn>
+    <indo>Bonus Produksi Batu Anda akan kembali normal. Berikan dorongan pada pekerja Anda!</indo>
+    <fr>Le bonus de production de pierre est sur le point d'expirer! Donnez à vos travailleurs un autre!</fr>
+    <es>Su bono de producción de piedra está a punto de volver a la normalidad. ¡Da a tus trabajadores otro impulso!</es>
+    <ar>مكافأة إنتاج الحجر الخاص بك على وشك العودة إلى وضعها الطبيعي.</ar>
+    <ru>Твой Бонус Производства Камня скоро вернется к обычному!</ru>
+    <se>Din Stenproduktionsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>בונוס תוצרת האבן עומד לחזור לרגיל. תן לעובדיך עוד בונוס!</heb>
+    <tr>Taş Üretimi Bonusunuz normale dönmek üzeredir. İşçilerinize bir yenilik daha verin!</tr>
+    <th>โบนัสการผลิตหินของท่านกำลังจะกลับไปเป็นปกติ!</th>
+    <fi>Kiventuotannon bonus on palautumassa normaaliksi. Anna työläisillesi toinen boosti!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>45</id>
+    <zh_CN>城内木材资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Wood Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內木材資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內木材資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>木材資源の生産量がまもなく一般水準に戻ります。 ボーナスを補充してください!</jp_JP>
+    <ko_KR>목재 자원 생산량이 일반 수준으로 돌아갈 것입니다. 보너스를 보충하십시오!</ko_KR>
+    <nl>Uw Hout Productie Bonus wordt bijna weer normaal. Geef je arbeiders opnieuw een zetje!</nl>
+    <de>Bonus von Holzproduktion wird ablaufen. Geben Sie Ihre Arbeiter mehre Aufgaben!</de>
+    <it>Il tuo bonus di Produzione del Legno sta per tornare alla normalità. Dai ai tuoi lavoratori un'ulteriore spinta!</it>
+    <pt>Seu bônus de produção de madeira está prestes a voltar ao normal. Dê aos seus</pt>
+    <vn>Gia tăng sản lượng Gỗ đã hết hiệu lực.</vn>
+    <indo>Bonus Produksi Kayu Anda akan kembali normal. Berikan dorongan pada pekerja Anda!</indo>
+    <fr>Le bonus de production de bois est sur le point d'expirer! Donnez à vos travailleurs un autre!</fr>
+    <es>Su bono de producción de madera está a punto de volver a la normalidad. ¡Da a tus trabajadores otro impulso!</es>
+    <ar>مكافأة إنتاج الخشب الخاص بك على وشك العودة إلى وضعها الطبيعي. إعطاء العمال دفعة أخرى!</ar>
+    <ru>Твой Бонус Производства Дерева скоро вернется к обычному. Дай своим рабочим другое ускорение!</ru>
+    <se>Din Träproduktionsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>בונוס תוצרת העץ שלך עומד לחזור לרגיל. תן לעובדיך עוד בונוס! 
+
+</heb>
+    <tr>Ahşap Üretim Bonusunuz normale dönmek üzeredir. İşçilerinize bir yenilik daha verin!</tr>
+    <th>โบนัสการผลิตไม้ของท่านกำลังจะกลับไปเป็นปกติ!</th>
+    <fi>Puuntuotannon bonus on palautumassa normaaliksi. Anna työläisellesi toinen boosti!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>46</id>
+    <zh_CN>城外采集速度即将降低到普通水平，您的采集部队需要一些激励！</zh_CN>
+    <en_US>Your Gather Speed Bonus is about to revert to normal. Give your gather army another boost!</en_US>
+    <zh_TW>城外採集速度即將降低到普通水準，您的採集部隊需要一些激勵！</zh_TW>
+    <zh_HK>城外採集速度即將降低到普通水準，您的採集部隊需要一些激勵！</zh_HK>
+    <jp_JP>採集速度がまもなく一般水準に戻ります。 ボーナスを補充してください!</jp_JP>
+    <ko_KR>채집 속도가 일반 수준으로 돌아갈 것입니다. 보너스를 보충하십시오!</ko_KR>
+    <nl>Uw Verzamelsnelheid Bonus wordt bijna weer normaal. Geef je verzameltroepen opnieuw een zetje!</nl>
+    <de>Bonus von Sammlung wird ablaufen. Geben Sie Ihre Truppen mehre Aufgaben!</de>
+    <it>Il tuo bonus Velocità di raccolta sta per tornare alla normalità. Dai a un esercito di raccolta un'ulteriore spinta!</it>
+    <pt>Seu bônus de velocidade de recolha está prestes a reverter ao normal. Dê ao seu</pt>
+    <vn>Gia tăng tốc độ thu thập đã hết hiệu lực.</vn>
+    <indo>Bonus Kecepatan Berkumpul Anda akan kembali normal. Berikan dorongan kepada tentera mengumpulkan Anda!</indo>
+    <fr>Boost de vitesse de récolte est sur le point d'expirer! Donnez à vos travailleurs un autre!</fr>
+    <es>Su Bono de Velocidad de Reunión está a punto de volver a la normalidad.</es>
+    <ar>مكافأة جمع السرعة على وشك العودة إلى وضعها الطبيعي.</ar>
+    <ru>Бонус Скорости Сбора скоро вернется к обычному. Дай своей армии сбора другое ускорение!</ru>
+    <se>Din Samlarhastighetsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>האצת מהירות האיסוף עומדת לחזור לרגיל. תן לצבא האיסוף שלך עוד בונוס!</heb>
+    <tr>Toplama Hız Bonusunuz normale dönmek üzeredir. Toplama ordunuza bir destek daha verin!</tr>
+    <th>โบนัสการเก็บเกี่ยวของท่านกำลังจะกลับไปเป็นปกติ!</th>
+    <fi>Keräämisnopeutesi bonus on palautumassa normaaliksi. Anna kerääville armeijoillesi toinen boosti!</fi>
+    <preEmoji>📣📣📣</preEmoji>
+    <endEmoji>💪💪💪</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>47</id>
+    <zh_CN>湾商带来超值货品，快来光顾吧！</zh_CN>
+    <en_US>Grab some incredible new deals from the Merchant!</en_US>
+    <zh_TW>灣商帶來超值貨品，快來光顧吧！</zh_TW>
+    <zh_HK>灣商帶來超值貨品，快來光顧吧！</zh_HK>
+    <jp_JP>海外商人が新鮮な物品を持って来ました。 チェックしてください!</jp_JP>
+    <ko_KR>해외상인이 신선한 물품을 가져왔습니다. 체크해 보십시오!</ko_KR>
+    <nl>Verkrijg enkele ongelooflijke nieuwe spullen van de Handelaar!</nl>
+    <de>Kommen Sie und Schauen Sie die neue Güte beim Seekaufmann</de>
+    <it>Afferra alcune nuove offerte incredibili dal Mercante!</it>
+    <pt>Pegue alguns novos e incríveis negócios do Merchant!</pt>
+    <vn>Hãy nhanh tay nhận lấy những vật phẩm tốt đang được giảm giá tại Thương Gia!</vn>
+    <indo>Ambil beberapa penawaran baru yang luar biasa dari Kapal Dagang!</indo>
+    <fr>Le marchand a de nouveaux produits! Venez voir!</fr>
+    <es>¡Coge algunos nuevos tratos increíbles del comerciante!</es>
+    <ar>الاستيلاء على بعض الصفقات الجديدة لا يصدق من التاجر!</ar>
+    <ru>Забери немного необыкновенных новых товаров у Торговца!</ru>
+    <se>Få tag i fantastiska erbjudanden från Sjöhandlarn!</se>
+    <heb>תפוס כמה מבצעים מיוחדים אצל הסוחר!</heb>
+    <tr>Tüccardan yeni inanılmaz fırsatlar alın!</tr>
+    <th>เลือกซื้อสินค้าดีๆจากร้านค้า!</th>
+    <fi>Nappaa itsellesi uskomattomia uusia tarjouksia kauppiaalta!</fi>
+    <preEmoji>🚤🚤🚤</preEmoji>
+    <endEmoji>🎁🎁🎁</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>49</id>
+    <zh_CN>您的盟友吹响了遗迹集结号，快来挑战更高层次</zh_CN>
+    <en_US>Your ally has set a Rally on the Ancient Ruins! Join and share the rewards!</en_US>
+    <zh_TW>您的盟友吹響了遺跡集結號，快來挑戰更高層次</zh_TW>
+    <zh_HK>您的盟友吹響了遺跡集結號，快來挑戰更高層次</zh_HK>
+    <jp_JP>盟友が遺跡への集結を開始しました。 一緒に挑戦してください!</jp_JP>
+    <ko_KR>맹우가 유적 집결을 시작했습니다. 같이 도전해 보십시오!</ko_KR>
+    <nl>Uw Bondgenoot heeft een groepsaaval op de Oude Ruines opgezet! Doe mee en val in de prijzen!</nl>
+    <de>Ihr Allianzmitglied hat ein Rally gestellt! Kommen Sie und teilen Sie die Belohnung!</de>
+    <it>Il tuo alleato ha messo un Rally nelle Rovine Antiche! Iscriviti e condividi i premi!</it>
+    <pt>Seu aliado estabeleceu um Rali nas Ruínas Antigas! Junte-se e compartilhe as reco</pt>
+    <vn>Liên minh của bạn tạo một cuộc tập kích Di tích cổ xưa!</vn>
+    <indo>Sekutu Anda telah menetapkan Rally di Reruntuhan Kuno! Bergabunglah dan bagikan hasilnya!</indo>
+    <fr>Votre allié a mis un rassemblement dans les ruines anciennes! Rejoignez et partagez les récompenses!</fr>
+    <es>¡Tu aliado ha establecido una batalla sobre las Ruinas Antiguas! Únete y comparte las recompensas!</es>
+    <ar>حليفك قد وضعت رالي على أطلال القديمة! تاريخ وتبادل المكافآت!</ar>
+    <ru>Соклановец установил поход на Древние Руины!</ru>
+    <se>Din allianskamrat har startat en Samlarattack mot de Antika Ruinerna! Gå med och dela på belöningarna!</se>
+    <heb>חברך החל התכנסות על החורבות העתיקות! הצטרף והתחלק בשלל!</heb>
+    <tr>Müttefikiniz Eski Harabeler üzerinde bir miting düzenledi! Katılın ve ödülleri paylaşın!</tr>
+    <th>เพื่อนของท่านได้จัดขบวนเข้าสำรวจซากเมืองโบราณ!</th>
+    <fi>Liittolaisesi on aloittanut joukkohyökkäyksen antiikkisia raunioita vastaan! Liity ja  jaa palkinnot!</fi>
+    <preEmoji>🔔🔔🔔</preEmoji>
+    <endEmoji>👊👊👊</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>55</id>
+    <zh_CN>贸易马车已经装卸完毕，快来收取你的奖励！</zh_CN>
+    <en_US>The Cargo Cart has finished unloading! Come collect your reward!</en_US>
+    <zh_TW>貿易馬車已經裝卸完畢，快來收取你的獎勵！</zh_TW>
+    <zh_HK>貿易馬車已經裝卸完畢，快來收取你的獎勵！</zh_HK>
+    <jp_JP>幌馬車の貨物が到着しました。 早く報酬を受領してください!</jp_JP>
+    <ko_KR>포장마차의 화물이 도착했습니다. 빨리 보상을 수령하십시오!</ko_KR>
+    <nl>De Vracht Kaart is klaar met lossen! Kom uw beloning ophalen!</nl>
+    <de>Die Ladung is voll geladen, bitte sammeln Sie Ihre Belohnung!</de>
+    <it>Il carrello del Cargo ha terminato lo scaricamento! Vieni a raccogliere la tua ricompensa!</it>
+    <pt>The Cargo Cart has finished unloading! Come collect your reward!</pt>
+    <vn>The Cargo Cart has finished unloading! Come collect your reward!</vn>
+    <indo>Kargo Keranjang sudah selesai bongkar! Ayo kumpulkan hadiahmu!</indo>
+    <fr>Le chariot de chargement a fini de décharger! Venez recueillir votre récompense!</fr>
+    <es>La carretilla de Cargo ha terminado de descargar. ¡Ven a cobrar tu recompensa!</es>
+    <ar>لقد انتهى تفريغ عربة البضائع! تعال جمع المكافأة الخاصة بك!</ar>
+    <ru>Закончена разгрузка Грузовой Тележки! Забирай свою награду!</ru>
+    <se>Lastvagnen har slutfört sin avlastning! Kom och samla din belöning!</se>
+    <heb>The Cargo Cart has finished unloading! Come collect your reward!</heb>
+    <tr>Kargo arabası yükünü boşaltmayı bitirdi! Gel ve ödülünü topla!</tr>
+    <th>รถเข็นสินค้าได้ระบายของออกหมดแล้ว! </th>
+    <fi>Rahtikuorma on purettu! Kerää palkinnot!</fi>
+    <preEmoji>🐎🐎🐎</preEmoji>
+    <endEmoji>🎁🎁🎁</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>58</id>
+    <zh_CN>敌人正向您的资源田发起进攻，请注意防御</zh_CN>
+    <en_US>Enemies are marching on your resource tile! Defend!</en_US>
+    <zh_TW>敵人正向您的資源田發起進攻，請注意防禦</zh_TW>
+    <zh_HK>敵人正向您的資源田發起進攻，請注意防禦</zh_HK>
+    <jp_JP>敵軍が資源地を攻撃しています。 防御準備をしてください</jp_JP>
+    <ko_KR>적군이 자원지로 공격하고 있습니다. 방어 준비를 하십시오</ko_KR>
+    <nl>Enemies are marching on your resource tile! Defend!</nl>
+    <de>Feinde marschieren auf deiner Ressourcenmine! Verteidigen Sie!</de>
+    <it>I nemici stanno marciando nel riquadro risorse! Difendere!</it>
+    <pt>Inimigos estão marchando em seu recurso de azulejo! Defender!</pt>
+    <vn>Kẻ thù đang tấn công vào mỏ tài nguyên mà bạn đang khai thác! Phòng thủ!</vn>
+    <indo>Musuh berbaris di tambang sumber daya Anda! Membela!</indo>
+    <fr>Les ennemis marchent vers votre mine de ressources! Défendez!</fr>
+    <es>¡Los enemigos marchan en tu mosaico de recursos! ¡Defender!</es>
+    <ar>الأعداء يسيرون على البلاط الموارد الخاصة بك! الدفاع!</ar>
+    <ru>Враги движутся на вашу плитку ресурсов! Защищайся!</ru>
+    <se>Fienden marsherar mot din resursruta! Försvara!</se>
+    <heb>האויבים צועדים אל עבר מכרה המשאבים שלך ! הגן עליו!</heb>
+    <tr>Düşmanlar kaynak bölgene doğru yürüyor! Savunma yap!</tr>
+    <th>ศัตรูกำลังมาที่แหล่งทรัพยากร! ป้องกัน!</th>
+    <fi>Vihollinen marssii resurssilaattaasi kohti! Puolustaudu!</fi>
+    <preEmoji>⚔⚔⚔</preEmoji>
+    <endEmoji>🛡🛡🛡</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>59</id>
+    <zh_CN>您的资源田被敌人攻击了</zh_CN>
+    <en_US>Your resource tile has been attacked</en_US>
+    <zh_TW>您的資源田被敵人攻擊了</zh_TW>
+    <zh_HK>您的資源田被敵人攻擊了！</zh_HK>
+    <jp_JP>資源地が攻撃されました!</jp_JP>
+    <ko_KR>자원지가 공격 당했습니다!</ko_KR>
+    <nl>Your resource tile has been attacked!</nl>
+    <de>Deine Ressourcenmine wurde angegriffen!Ein Feind marschiert auf dich! Sei vorsichtig und denke daran zu verteidigen.</de>
+    <it>Il riquadro delle risorse è stato attaccato!</it>
+    <pt>Sua telha de recursos foi atacada!</pt>
+    <vn>Mỏ tài nguyên mà bạn đang khai thác của bạn đã bị tấn công!</vn>
+    <indo>Tambang sumber daya Anda telah diserang!</indo>
+    <fr>Votre mine de ressource a été attaquée!</fr>
+    <es>¡Tu ficha de recurso ha sido atacada!</es>
+    <ar>وقد هاجم البلاط الموارد الخاصة بك!</ar>
+    <ru>Ваша плитка ресурсов была атакована!</ru>
+    <se>Din resursruta har blivit attackerad!</se>
+    <heb>מכרה המשאבים שלך מותקף!</heb>
+    <tr>Kaynak bölgen saldırıya uğradı!</tr>
+    <th>แหล่งทรัพยากรของท่านได้เคยถูกโจมตีไปแล้ว!</th>
+    <fi>Resurssilaattaasi on hyökätty</fi>
+    <preEmoji>😤😤😤</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>60</id>
+    <zh_CN>敌人正向您的联盟建筑发起进攻，请提高警惕，注意防御</zh_CN>
+    <en_US>An enemy is marching on you! Be cautious, and remember to defend.</en_US>
+    <zh_TW>敵人正向您的行軍發起進攻，請提高警惕，注意防禦</zh_TW>
+    <zh_HK>敵人正向您的行軍發起進攻，請提高警惕，注意防禦</zh_HK>
+    <jp_JP>敵軍が領主様の部隊に攻撃しています。防御準備をしてください</jp_JP>
+    <ko_KR>적군이 영주님의 부대로 공격하고 있습니다. 방어 준비를 하십시오</ko_KR>
+    <nl>An enemy is marching on you! Be cautious, and remember to defend.</nl>
+    <de>Ein Feind marschiert auf dich! Sei vorsichtig und denke daran zu verteidigen.</de>
+    <it>Un nemico sta marciando su di voi! Siate cauti e ricordatevi di difendere.</it>
+    <pt>Um inimigo está marchando em você! Seja cauteloso, e lembre-se de defender.</pt>
+    <vn>Một kẻ thù đang tấn công vào tòa nhà của bạn! Hãy thận trọng, và nhớ để bảo vệ.</vn>
+    <indo>Musuh sedang berbaris ke arahmu! Berhati-hatilah, dan ingatlah untuk membela.</indo>
+    <fr>Un ennemi marche vers vous! Soyez prudent et n'oubliez pas de défendre.</fr>
+    <es>¡Un enemigo marcha sobre ti! Tenga cuidado, y recuerde defenderse.</es>
+    <ar>عدو يسير عليك! كن حذرا، وتذكر أن تدافع عن.</ar>
+    <ru>На вас движется враг! Будьте осторожны и помните, что надо защититься.</ru>
+    <se>En fiende marscherar  mot dig! Var försiktig, och kom ihåg att försvara.</se>
+    <heb>האויב צועד אל עבר הטירה שלך! הזהר וזכור להגן.</heb>
+    <tr>Düşman sana doğru yürüyor! Tedbirli ol, ve savunma yapmayı unutma.</tr>
+    <th>ศัตรูกำลังยกทัพมาที่ปราสาทท่าน!โปรดระวัง,และเตรียมตัวป้องกัน</th>
+    <fi>Vihollinen marssii sinua kohti! Ole varuillasi ja muista puolustautua.</fi>
+    <preEmoji>⚔⚔⚔</preEmoji>
+    <endEmoji>🛡🛡🛡</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>61</id>
+    <zh_CN>您的联盟建筑被敌人攻击了，注意防御敌人再次来袭，及时灭火</zh_CN>
+    <en_US>Your Alliance Building was attacked by enemies. Defend against more attacks, and remember to extinguish the fire.</en_US>
+    <zh_TW>您的聯盟建築被敵人攻擊了，注意防禦敵人再次來襲，及時滅火</zh_TW>
+    <zh_HK>您的聯盟建築被敵人攻擊了，注意防禦敵人再次來襲，及時滅火</zh_HK>
+    <jp_JP>連盟建物が攻撃されました。敵軍がまた訪れることを注意して火を消してください</jp_JP>
+    <ko_KR>연맹 건물이 공격 당했습니다. 적군이 다시 올 것을 주의하시고 불을 끄십시오</ko_KR>
+    <nl>Your Alliance Building was attacked by enemies. Defend against more attacks, and remember to extinguish the fire.</nl>
+    <de>Ihr Allianzgebäude wurde von Feinden angegriffen. Verteidige dich gegen weitere Angriffe und denke daran, das Feuer zu löschen.</de>
+    <it>La costruzione di alleanze sta per essere attaccata dai nemici. Difendere contro ulteriori attacchi e ricordarsi di spegnere il fuoco.</it>
+    <pt>Seu Aliança foi atacado por inimigos. Defenda contra mais ataques e lembre-se de extinguir o fogo.</pt>
+    <vn>Các tòa nhà liên minh của bạn đã bị kẻ thù tấn công!</vn>
+    <indo>Bangunan Perserikatan Anda diserang oleh musuh. Pertahankan dan melawan serangan yang segera datang, dan ingatlah untuk memadamkan api.</indo>
+    <fr>Votre bâtiment de l'Alliance a été attaqué par des ennemis. Défendez-vous contre plus d'attaques, et n'oubliez pas d'éteindre le feu.</fr>
+    <es>Tu edificio de la Alianza fue atacado por enemigos. Defiéndete de más ataques y recuerda apagar el fuego.</es>
+    <ar>تعرضت مبنى التحالف لهجوم من قبل الأعداء. </ar>
+    <ru>Ваше Здание Альянса было атаковано врагами!</ru>
+    <se>Er alliansbyggnad blev anfallen av fiender. Försvara mot fler attacker, och kom ihåg att släcka elden.</se>
+    <heb>מבנה הברית שלך הותקף על ידי אויבים</heb>
+    <tr>İttifak Binası düşman tarafından saldırıya uğradı. Daha çok saldırıya karşı savunma yap, ve yangını yok etmeyi unutma.</tr>
+    <th>สิ่งก่อสร้างของพันธมิตรท่านได้เคยถูกโจมตีไปแล้วโดยศัตรู</th>
+    <fi>Liittoumasi rakennusta vastaan on hyökätty. Puolustaudu muilta hyökkäyksiltä ja muista sammuttaa palot.</fi>
+    <preEmoji>⚔⚔⚔</preEmoji>
+    <endEmoji>🔥🔥🔥</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>62</id>
+    <zh_CN>您的部队已经完成晋级!</zh_CN>
+    <en_US>Your troops have been Promoted!</en_US>
+    <zh_TW>您的部隊已經完成晉級!</zh_TW>
+    <zh_HK>您的部隊已經完成晉級!</zh_HK>
+    <jp_JP>部隊の昇進が完成しました!</jp_JP>
+    <ko_KR>부대 승진이 완성했습니다!</ko_KR>
+    <nl>Uw troepen zijn gepromoveerd!</nl>
+    <de>Ihre Truppen sind aufgestiegen!</de>
+    <it>Le Truppe sono state promosse!</it>
+    <pt>Your troops have been Promoted!</pt>
+    <vn>Quân đội của ngài đã thăng cấp thành công!</vn>
+    <indo>Pasukan kamu telah dinaikkan!</indo>
+    <fr>Vos troupes ont été promues!</fr>
+    <es>Your troops have been Promoted!</es>
+    <ar> وقد تم ترقية القوات الخاصة بك!</ar>
+    <ru>Ваши солдаты стали Продвинутыми!</ru>
+    <se>Dina trupper har blivit uppgraderade!</se>
+    <heb> החיילים שלך קודמו!</heb>
+    <tr>Birliklerin terfi ettirildi!</tr>
+    <th>ทหารของท่านอัพเกรดแล้ว!</th>
+    <fi>Joukkosi on ylennetty!</fi>
+    <preEmoji>👏👏👏</preEmoji>
+    <endEmoji>✊✊✊</endEmoji>
+    <sound></sound>
+  </item>
+  <item>
+    <id>63</id>
+    <zh_CN>受伤的部队已经完成治疗。召集他们去战斗吧！</zh_CN>
+    <en_US>Your Wounded troops are healed. Collect them and let the war rage on!</en_US>
+    <zh_TW>傷兵部隊已經完成治療，召集他們去戰鬥吧！</zh_TW>
+    <zh_HK>傷兵部隊已經完成治療，召集他們去戰鬥吧！</zh_HK>
+    <jp_JP> 負傷した部隊の治療が完成しました。 戦闘に帰りましょう! </jp_JP>
+    <ko_KR>부상한 부대의 치료가 완성했습나다. 전투에 돌아갑시다!</ko_KR>
+    <nl>Uw Gewonde Troepen zijn genezen. Verzamel ze en laat de oorlog razernij doorgaan!</nl>
+    <de>Die Verwundeten Truppen werden geheilt. Sammle sie und lass den Krieg weiterfahren!</de>
+    <it>Le tue truppe ferite sono guarite. Raccoglile e lascia che la guerra si accenda!</it>
+    <pt>Suas tropas feridas estão curadas. Recolha-os e deixe a guerra continuar!</pt>
+    <vn>Quân của bạn bị thương được chữa lành. Thu thập chúng và để cho cơn thịnh nộ chiến tranh!</vn>
+    <indo>Pasukan Anda yang terluka disembuhkan. Kumpulkan mereka dan biarkan perang berkecamuk!</indo>
+    <fr>Vos troupes blessées sont guéries. Appelez-les et lancez la guerre!</fr>
+    <es>Your Wounded troops are healed. Collect them and let the war rage on!</es>
+    <ar>قواتك الجرحى تلتئم جمعها والسماح للغضب الحرب على!</ar>
+    <ru>Ваши Раненые солдаты исцелены. Соберите их и пусть разгорится война!</ru>
+    <se>Dina sårade soldater är läkta. Hämta dem och låt kriget fortsätta</se>
+    <heb>החיילים הפצועים שלך החלימו. אסוף אותם ותן למלחמה לעלות!</heb>
+    <tr>Birliklerini topla ve savaş öfkeni göster!</tr>
+    <th>ทหารที่บาดเจ็บของท่านได้รับการักษาแล้ว</th>
+    <fi>Haavoittuneet joukkosi on parannettu. Kerää ne ja anna sodan raivota!</fi>
+    <preEmoji>✊✊✊</preEmoji>
+    <endEmoji>⚔⚔⚔</endEmoji>
+    <sound></sound>
+  </item>
+</root>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>16842784</gid>
+    <desc>高速机枪</desc>
+    <res></res>
+    <scale>120</scale>
+  </item>
+  <item>
+    <gid>16842785</gid>
+    <desc>火箭炮塔</desc>
+    <res></res>
+    <scale>110</scale>
+  </item>
+  <item>
+    <gid>16842786</gid>
+    <desc>雷达</desc>
+    <res></res>
+    <scale>110</scale>
+  </item>
+  <item>
+    <gid>16842787</gid>
+    <desc>发射井</desc>
+    <res></res>
+    <scale>120</scale>
+  </item>
+</root>

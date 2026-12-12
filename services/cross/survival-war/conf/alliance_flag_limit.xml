@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <minRange>0</minRange>
+    <maxRange>40</maxRange>
+    <limit>10</limit>
+  </item>
+  <item>
+    <minRange>41</minRange>
+    <maxRange>80</maxRange>
+    <limit>20</limit>
+  </item>
+  <item>
+    <minRange>81</minRange>
+    <maxRange>120</maxRange>
+    <limit>30</limit>
+  </item>
+  <item>
+    <minRange>121</minRange>
+    <maxRange>160</maxRange>
+    <limit>40</limit>
+  </item>
+  <item>
+    <minRange>161</minRange>
+    <maxRange>200</maxRange>
+    <limit>50</limit>
+  </item>
+  <item>
+    <minRange>201</minRange>
+    <maxRange>230</maxRange>
+    <limit>60</limit>
+  </item>
+</root>
