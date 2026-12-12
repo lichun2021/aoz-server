@@ -1,0 +1,37 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.academyTechs = mp.a_tech
+    self.badgeBuffs = mp.bb
+    self.battleUserTechCount = mp.butc
+    self.equipTechs = mp.e_tech
+    self.fromSWNodeId = mp.from_sw_nid
+    self.fromX = mp.from_x
+    self.fromY = mp.from_y
+    self.fromUser = mp.fusr
+    self.farmUserTechCount = mp.futc
+    self.id = mp.id
+    self.leaderTroopId = mp.l_id
+    self.lessThanMinPower = mp.ltmp
+    self.marchType = mp.mt
+    self.toNodeType = mp.nt
+    self.pet = mp.p
+    self.petName = mp.pn
+    self.petSkills = mp.ps
+    self.soliderCount = mp.s_c
+    self.soliderCountInterval = mp.s_c_i
+    self.soldiers = mp.slds
+    self.solidersInterval = mp.slds_i
+    self.transportRes = mp.t_res
+    self.totalTime = mp.t_t
+    self.titans = mp.titans
+    self.timeleft = mp.tleft
+    self.toSWNodeId = mp.to_sw_nid
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+    self.troopStatus = mp.ts
+    self.userTechs = mp.u_tech
+end
+
+return class

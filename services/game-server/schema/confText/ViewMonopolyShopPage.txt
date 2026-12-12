@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isNew = mp.i_n
+    self.items = mp.is
+    self.page = mp.p
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isNew = mp.b_n
+    self.emoji = mp.emoji
+    self.reciever = mp.rec
+end
+
+return class

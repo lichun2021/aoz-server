@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.iconGid = mp.icon
+    self.rewardConditions = mp.rew_condi
+    self.taskType = mp.t
+end
+
+return class

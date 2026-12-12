@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effects = mp.es
+    self.group = mp.g
+    self.gid = mp.gid
+    self.icon = mp.ic
+    self.skills = mp.s
+    self.nameStr = mp.s_s
+end
+
+return class

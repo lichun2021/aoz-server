@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.collect = mp.collect
+    self.festival = mp.f
+    self.attach = mp.vm_at
+    self.content = mp.vm_c
+    self.content2 = mp.vm_c2
+    self.extData = mp.vm_ed
+    self.id = mp.vm_id
+    self.language = mp.vm_lan
+    self.reward = mp.vm_r
+    self.canReward = mp.vm_s
+    self.sendTime = mp.vm_st
+    self.sender = mp.vm_su
+    self.title = mp.vm_ti
+    self.type = mp.vm_ty
+    self.userId = mp.vm_uid
+end
+
+return class

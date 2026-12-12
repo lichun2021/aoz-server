@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.army = mp.army
+    self.backHomeMojo = mp.bhm
+    self.battleLeftTime = mp.blt
+    self.battleReports = mp.brs
+    self.chats = mp.chats
+    self.killScore = mp.k_sc
+    self.personalScore = mp.p_sc
+    self.spyResult = mp.spy_result
+    self.teamScore = mp.t_sc
+    self.treatmentTime = mp.tr_t
+    self.treatment = mp.trm
+    self.usertroops = mp.v_tr
+    self.wounded = mp.wd
+end
+
+return class

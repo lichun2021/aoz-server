@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.ext0 = mp.ext0
+    self.ext1 = mp.ext1
+    self.ext2 = mp.ext2
+    self.id = mp.id
+    self.order = mp.order
+    self.text = mp.text
+    self.title = mp.title
+    self.v0 = mp.v0
+    self.v1 = mp.v1
+    self.v2 = mp.v2
+    self.v3 = mp.v3
+    self.v4 = mp.v4
+    self.v5 = mp.v5
+end
+
+return class

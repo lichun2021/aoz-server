@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.soliders = mp.soliders
+    self.user = mp.user
+end
+
+return class

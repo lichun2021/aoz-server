@@ -1,0 +1,8 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.min_power = mp.m_p
+end
+
+return class

@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.donateCount = mp.dc
+    self.gid = mp.gid
+    self.limit = mp.l
+    self.point = mp.p
+    self.sort = mp.s
+end
+
+return class

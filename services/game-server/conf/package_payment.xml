@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>134217730</gid>
+    <name>城市建设1</name>
+    <order>1</order>
+    <channel>google</channel>
+    <productId>com.camelgames.superking.pack1</productId>
+    <icon>pack1.png</icon>
+    <mojo>1500</mojo>
+    <rewards>67240022,1,100,67240092,1,2000</rewards>
+    <allianceRewards></allianceRewards>
+    <discount>1000</discount>
+    <text></text>
+    <price>0.99</price>
+  </item>
+  <item>
+    <gid>134217730</gid>
+    <name>城市建设2</name>
+    <order>2</order>
+    <channel>google</channel>
+    <productId>com.camelgames.superking.pack2</productId>
+    <icon>pack1.png</icon>
+    <mojo>3000</mojo>
+    <rewards>67240022,1,100,67240092,1,2000</rewards>
+    <allianceRewards></allianceRewards>
+    <discount>900</discount>
+    <text></text>
+    <price>1.99</price>
+  </item>
+</root>

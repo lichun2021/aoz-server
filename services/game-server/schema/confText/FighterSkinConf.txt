@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.skinLevelConfs = mp.lv_conf
+    self.type = mp.ty
+end
+
+return class

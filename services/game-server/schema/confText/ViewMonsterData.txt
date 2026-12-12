@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.viewItemData = mp.b_b
+    self.canSee = mp.cs
+    self.canSkip = mp.csk
+    self.gid = mp.gid
+    self.iconId = mp.i
+    self.level = mp.l
+    self.modelId = mp.m
+    self.monsterWarriorConfId = mp.m_w_c
+    self.power = mp.p
+    self.resName = mp.r_n
+    self.subId = mp.s
+    self.scale = mp.sc
+    self.subType = mp.st
+    self.type = mp.t
+end
+
+return class

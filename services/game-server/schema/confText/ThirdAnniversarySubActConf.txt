@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.aid
+    self.endTime = mp.et
+    self.endTimeStr = mp.ets
+    self.icon = mp.icon
+    self.jumpId = mp.jid
+    self.startTime = mp.st
+    self.startTimeStr = mp.sts
+    self.title = mp.t
+    self.type = mp.ty
+end
+
+return class

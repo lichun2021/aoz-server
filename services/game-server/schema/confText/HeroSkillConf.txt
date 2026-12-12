@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectList = mp.e_l
+    self.effectValues = mp.e_v
+    self.gid = mp.gid
+    self.maxLevel = mp.m_lv
+    self.pieceCount = mp.p_co
+    self.pieceId = mp.p_id
+    self.preview = mp.pr
+    self.quality = mp.qua
+    self.sort = mp.so
+    self.type = mp.t
+end
+
+return class

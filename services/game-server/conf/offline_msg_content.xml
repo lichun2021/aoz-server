@@ -1,0 +1,1935 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <zh_CN>盟友{0}说：{1}</zh_CN>
+    <en_US>Your ally {0} says: {1}</en_US>
+    <zh_TW>盟友{0}說：{1}</zh_TW>
+    <zh_HK>盟友{0}說：{1}</zh_HK>
+    <jp_JP>盟友{0}：{1}</jp_JP>
+    <ko_KR>{0} 연맹원: {1}</ko_KR>
+    <nl>Je bondgenoot {0} zegt: {1}</nl>
+    <de>Dein Verbündeter {0} sagt: {1}</de>
+    <it>Il tuo alleato {0} dice: {1}</it>
+    <pt>Seu aliado {0} diz: {1}</pt>
+    <vn>Đồng minh {0} nói: {1}</vn>
+    <indo>Your ally {0} says: {1}</indo>
+    <fr>Votre allié {0} dit: {1}</fr>
+    <es>Su aliado {0} dice: {1}</es>
+    <ar>حليفك {0} يقول {1}</ar>
+    <ru>Чат Альянса: игрок {0} оставил сообщение {1}</ru>
+    <se>Din allierad 0 säger: 1</se>
+    <heb>בן בריתך {0} אומר: {1}</heb>
+    <tr>Müttefik {0}: {1}</tr>
+    <th>พันธมิตร{0} ได้พูดว่า {1}</th>
+    <fi>Liittolaisesi {0} sanoo: {1}</fi>
+    <po>Your ally {0} says: {1}</po>
+    <my>Your ally {0} says: {1}</my>
+  </item>
+  <item>
+    <id>2</id>
+    <zh_CN>玩家:{0}, 邮件内容{1}</zh_CN>
+    <en_US>Commander: {0}, mail message {1}</en_US>
+    <zh_TW>玩家:{0}, 郵件內容{1}</zh_TW>
+    <zh_HK>玩家:{0}, 郵件內容{1}</zh_HK>
+    <jp_JP>プレイヤー:{0}、メール内容{1}</jp_JP>
+    <ko_KR>지휘관: {0}, 메일 내용 {1}</ko_KR>
+    <nl>Speler:{0}, Mail bericht {1}</nl>
+    <de>Spieler: {0}, Nachricht {1}</de>
+    <it>Giocatore: {0}, messaggio mail {1}</it>
+    <pt>Jogador: {0}, mensagem de Email {1}</pt>
+    <vn>Người chơi:{0}, nội dung email{1}</vn>
+    <indo>Player:{0}, mail message {1}</indo>
+    <fr>Joueur: {0}, message {1}</fr>
+    <es>jugador {0} casilla de mensajes: {1}</es>
+    <ar>اللاعب {0} رسالة {1}</ar>
+    <ru>Игрок {0} оставил сообщение {1}</ru>
+    <se>Spelare: 0, mejl meddelande 1</se>
+    <heb>שחקן: {0}, הודעה {1}</heb>
+    <tr>Oyuncu:{0} Posta mesajı {1}</tr>
+    <th>ผู้เล่น: {0}, ข้อความจดหมาย {1}</th>
+    <fi>Pelaaja:{0}, viesti {1}</fi>
+    <po>Player:{0}, mail message {1}</po>
+    <my>Player:{0}, mail message {1}</my>
+  </item>
+  <item>
+    <id>3</id>
+    <zh_CN>您的建筑{1}已经建设完成，给我们再安排一些工作吧！</zh_CN>
+    <en_US>Your building {1} is finished. Give us some more work!</en_US>
+    <zh_TW>您的建築{1}已經建設完成，給我們再安排一些工作吧！</zh_TW>
+    <zh_HK>您的建築{1}已經建設完成，給我們再安排一些工作吧！</zh_HK>
+    <jp_JP>建物{1}が完成しました。次のタスクは何ですか？</jp_JP>
+    <ko_KR>{1} 건물 완공! 어서 다른 지시를 내려주세요!</ko_KR>
+    <nl>Je gebouw {1} is klaar. Geef ons wat meer werk!</nl>
+    <de>Das Gebäude {1} wurde fertiggestellt. Gib uns einen neuen Auftrag!</de>
+    <it>Costruzione Edificio {1} completata, dacci altri lavori!</it>
+    <pt>Sua construção {1} terminou. Dê-nos mais trabalho!</pt>
+    <vn>Kiến trúc {1} của bạn đã xây xong, nhanh sắp xếp cho chúng tôi công việc mới thôi nào!</vn>
+    <indo>Bangunan anda {1} sudah siap dibina. Beri kami kerja baru!</indo>
+    <fr>Votre bâtiment {1} est terminé. Venez améliorer un autre!</fr>
+    <es>Su edificio {1} está terminado. ¡Denos más trabajo!</es>
+    <ar>تم الانتهاء من بناء {1} الخاص بك، قم بإعطائنا المزيد من العمل!</ar>
+    <ru>Постройка {1} уже возведена. Найдите нам работу!</ru>
+    <se>Din buggnad 1 är klar. Ge oss mer arbete!</se>
+    <heb>בניית {1} הסתיימה. תן לנו עוד עבודה!</heb>
+    <tr>{1} binası kurma işlemini tamamladınız. Bize başka görevler verin!</tr>
+    <th>สิ่งปลูกสร้าง{1}ของคุณก่อสร้างเสร็จแล้ว โปรดสั่งงานอื่นต่อได้เลย!</th>
+    <fi>Rakennuksesi {1} on valmis. Anna meille lisää töitä!</fi>
+    <po>Twój budynek {1} został ukończony. Daj nam więcej pracy!</po>
+    <my>Bangunan anda {1} sudah siap dibina. Beri kami kerja baru!</my>
+  </item>
+  <item>
+    <id>4</id>
+    <zh_CN>您的额外建筑队列时间已经到了,只需要{1}就可以让他们继续开工哦！</zh_CN>
+    <en_US>Your Golden Hammer time is almost up! You can keep them working for just {1}!</en_US>
+    <zh_TW>您的額外建築佇列時間已經到了,只需要{1}就可以讓他們繼續開工哦！</zh_TW>
+    <zh_HK>您的額外建築佇列時間已經到了,只需要{1}就可以讓他們繼續開工哦！</zh_HK>
+    <jp_JP>臨時建設枠が期限切れになりました。{1}で再度使用することができます！</jp_JP>
+    <ko_KR>추가 건축 대열 만료! {1} 사용으로 건설을 재개할 수 있습니다.</ko_KR>
+    <nl>Het is tijd voor je nieuwe Constructie wachtrij, {1} is alles wat nodig is om ze verder te laten werken!</nl>
+    <de>Die Zeit für deine zusätzliche Gebäude-Auftragsliste ist gekommen. Du benötigst nur {1} und schon kann die Arbeit weitergehen!</de>
+    <it>Raggiunto il tempo extra delle formazioni di costruzione, necessario {1} per farle continuare a lavorare!</it>
+    <pt>Uma fila de construção extra está disponível. Basta gastar {1} para mantê-las trabalhando.</pt>
+    <vn>Thời gian đội ngũ xây dựng thêm của ngài đã hết, chỉ cần {1} là có thể khiến họ tiếp tục làm việc!</vn>
+    <indo>Masa Pembinaan bonus anda telah sampai, hanya perlu {1} untuk membolehkan mereka terus bekerja!</indo>
+    <fr>Votre File de Construction supplementaire expir bientôt! Vous pouvez le garder pour seulement {1}!</fr>
+    <es>El tiempo de tu Cola de Construcción Extra se ha acabado, ¡sólo necesitas {1} para siga funcionando!</es>
+    <ar>وقت مطرقتك الذهبية شارف على الانتهاء! يمكنك ابقائهم يعملون ان قمت بتجديد الوفت {1}!</ar>
+    <ru>Время Золотого отряда почти истекло! Продлите его время действия сейчас!</ru>
+    <se>`Din gyllende hammar tid är snart slut! Du kan fortsätta arbeta för bara 1!</se>
+    <heb>פטיש הזהב שלך כמעט הסתיים! אתה יכול להמשיך את עבודתם תמורת {1} בלבד!</heb>
+    <tr>Ekstra inşaat kuyruğu süreniz doldu. Çalışmaya devam etmek için sadece {1} ihtiyacınız var!</tr>
+    <th>ถึงเวลาเพิ่มคิวสิ่งปลูกสร้างแล้ว เพียง{1}ก็สามารถให้พวกเขาเริ่มงานได้เลย!</th>
+    <fi>Kultainen vasara aikasi on lähes lopussa! Voit ylläpitää rakentamista vain {1}!</fi>
+    <po>Nadszedł czas dodatkowej kolejki budowli. Teraz trzeba tylko {1} i mogą pracować dalej!</po>
+    <my>Masa Pembinaan bonus anda telah sampai, hanya perlu {1} untuk membolehkan mereka terus bekerja!</my>
+  </item>
+  <item>
+    <id>5</id>
+    <zh_CN>您的工人们已经很久没有工作了，给他们安排一些工作吧！</zh_CN>
+    <en_US>Your builders haven't had any work for a long time! Come give them something to do.</en_US>
+    <zh_TW>您的工人們已經很久沒有工作了，給他們安排一些工作吧！</zh_TW>
+    <zh_HK>您的工人們已經很久沒有工作了，給他們安排一些工作吧！</zh_HK>
+    <jp_JP>労働者たちが暇そうにしていますよ！もっと仕事を与えてください！</jp_JP>
+    <ko_KR>지휘관님의 건설 현장 작업자들이 오랫동안 공사에 투입되지 못하고 있습니다. 어서 작업을 맡겨 주세요!</ko_KR>
+    <nl>Je bouwvakkers hebben een lange tijd niks te doen gehad! Geef ze snel iets om te doen.</nl>
+    <de>Ihre Bauer haben keine Arbeit für eine lange Zeit! Komme und gebe ihnen einige Aufgabe!</de>
+    <it>I tuoi carpentieri non hanno lavorato per molto tempo! Dagli qualcosa da fare.</it>
+    <pt>Seus construtores não tiveram qualquer trabalho por um longo tempo! Vem dar-lhes algo para fazer.</pt>
+    <vn>Công nhân của bạn đã rất lâu không có công việc rồi, hãy sắp xếp công việc cho họ thôi!</vn>
+    <indo>Your builders haven't had any work for a long time! Come give them something to do.</indo>
+    <fr>Vos ouvriers ont pas eu de travail depuis longtemps! Donnez-leur quelque chose à faire.</fr>
+    <es>Sus constructores no han tenido ningún trabajo durante mucho tiempo! Ven darles algo que hacer.</es>
+    <ar>ليس هناك اي مهام لعمال البناء منذ زمن طويل! تعال واعطهم عمل ليقوموا به.</ar>
+    <ru>Строители отдыхают уже длительное время! Зайдите в игру и дайте им задание!</ru>
+    <se>Dina byggarbetare har inte jobbat på länge! Kom och ge dom något att göra.</se>
+    <heb>הבנאיים שלך לא בנו משהו כבר הרבה זמן! תן להם משהו לעשות.</heb>
+    <tr>İşçileriniz uzun zamandır çalışmıyor. Gel ve yapılacak birşeyler ver.</tr>
+    <th>นักก่อสร้างของท่านว่างงานมานานแล้ว มาหาอะไรให้เค้าทำสักนิดเถอะ</th>
+    <fi>Rakennuttajasi eivät ole rakentaneet mitään pitkään aikaan! Anna heille jotain tekemistä.</fi>
+    <po>Your builders haven't had any work for a long time! Come give them something to do.</po>
+    <my>Your builders haven't had any work for a long time! Come give them something to do.</my>
+  </item>
+  <item>
+    <id>6</id>
+    <zh_CN>科技力量正在攀升，{0}研究完成，快去研究下一项吧！</zh_CN>
+    <en_US>Technology power up! {0} research is complete. Start the next research now!</en_US>
+    <zh_TW>科技力量正在攀升，{0}研究完成，快去研究下一項吧！</zh_TW>
+    <zh_HK>科技力量正在攀升，{0}研究完成，快去研究下一項吧！</zh_HK>
+    <jp_JP>テクノロジーレベルがどんどん上がっています。{0}の研究が完了しました。次の研究に着手してください！</jp_JP>
+    <ko_KR>과학 기술 파워 업! {0}에 대한 연구가 완료되었으니 어서 다음 연구에 착수해 주세요!</ko_KR>
+    <nl>Technologie kracht omhoog! {0} onderzoek is voltooid. Begin het volgende onderzoek nu!!</nl>
+    <de>Deine Technologiekraft steigt an! {0} wurde erforscht. Forsche weiter!</de>
+    <it>Capacità tecnologica in ascesa, {0} ricerca tecnologica completata, affrettati a fare la prossima ricerca!</it>
+    <pt>Tecnologia potencializada! A pesquisa {0} está completa. Comece a próxima pesquisa já!</pt>
+    <vn>Công nghệ lực lượng đang nâng cao, {0} đã nghiên cứu xong, nhanh tới nghiên cứu công nghệ tiếp theo nào!</vn>
+    <indo>Teknologi sedang meningkat! {0} penyelidikan dilengkapkan. Mulakan penyelidikan baru sekarang!</indo>
+    <fr>Technologie améliorée! La recherche de {0} est terminée. Commencez une nouvelle recherche sans tarder!</fr>
+    <es>¡El poder tecnológico aumenta! {0} investigación se ha completado. ¡Comience la próxima investigación ahora!</es>
+    <ar>ارتفعت قوة التقنيات، وتم الانتهاء من دراسة {0}، سارع لدراسة التقنية التالية!</ar>
+    <ru>Мощь технологий повышена! {0} исследовано. Начните исследование другой технологии!</ru>
+    <se>Teknologi makt upp! 0 forskning är avklarad. Starta nästa forskning nu!</se>
+    <heb>שדרוג הטכנולוגיה! המחקר של {0} הושלם. התחל את המחקר הבא עכשיו!</heb>
+    <tr>Teknoloji gücü yükseliyor. {0} araştırması tamamlandı. Hemen gidin ve araştırma yapın!</tr>
+    <th>พลังเทคโนโลยีกำลังเพิ่มขึ้น วิจัย{0}เสร็จแล้ว วิจัยรายการอื่นต่อสิ!</th>
+    <fi>Teknologian voima meni ylöspäin! {0} tutkimus on valmis. Aloita uusi tutkimus nyt!</fi>
+    <po>Technologia ulepszona! Badanie {0} zostało zakończone. Rozpocznij kolejne badanie już teraz!</po>
+    <my>Teknologi sedang meningkat! {0} penyelidikan dilengkapkan. Mulakan penyelidikan baru sekarang!</my>
+  </item>
+  <item>
+    <id>7</id>
+    <zh_CN>您已经很久没有升级科技了，这样下去我们的科技就要落后了！</zh_CN>
+    <en_US>You haven't upgraded your technology for a long time. You're about to fall behind!</en_US>
+    <zh_TW>您已經很久沒有升級科技了，這樣下去我們的科技就要落後了！</zh_TW>
+    <zh_HK>您已經很久沒有升級科技了，這樣下去我們的科技就要落後了！</zh_HK>
+    <jp_JP>長い間テクノロジー研究をしていないようです。このままでは周りに遅れを取ってしまいます！</jp_JP>
+    <ko_KR>과학 기술이 오랫동안 레벨업되지 않고 있습니다. 과학 기술의 낙후가 우려됩니다!</ko_KR>
+    <nl>Je hebt je technologie een lange tijd niet opgewaardeerd. Je staat op het punt om achter te raken!</nl>
+    <de>Du hast die Technologie für eine lange Zeit nicht aktualisiert. Du bist im Begriff zurückfallen !</de>
+    <it>Non hai aggiornato la tua tecnologia da molto tempo. Stai soccombendo!</it>
+    <pt>Você não atualizou sua tecnologia por um longo tempo. Você está prestes a ficar para trás!</pt>
+    <vn>Bạn đã lâu không nâng cấp kỹ năng, cứ như vậy kỹ năng của chúng ta sẽ trở nên lạc hậu!</vn>
+    <indo>You haven't upgraded your technology for a long time. You're about to fall behind!</indo>
+    <fr>Vous n'avez pas amélioré votre technologie depuis longtemps. Votre technologie prend du retard!</fr>
+    <es>No ha mejorado su tecnología desde hace mucho tiempo. Estás a punto de quedarte atrás!</es>
+    <ar>لم تقم بتطوير التقنية منذ زمن طويل سوف تتاخرعن التقدم!</ar>
+    <ru>Вы давно уже ничего не исследовали. Вы можете отстать!</ru>
+    <se>Du har inte uppgraderat din teknologi på länge. Du håller på att halka efter!</se>
+    <heb>לא שידרגת את הטכנולוגיה שלך הרבה זמן. אתה עומד להיות בפיגור!</heb>
+    <tr>Uzun zamandır teknoloji araştırmadınız. Geride kalmak üzeresiniz!</tr>
+    <th>ท่านไม่ได้ค้นคว้าเทคโนโลยีใหม่ๆมานานแล้ว ท่านกำลังถูกทิ้งไว้ข้างหลัง</th>
+    <fi>Et ole päivittänyt teknologiaasi pitkään aikaan. Olet jäämässä jälkeen!</fi>
+    <po>You haven't upgraded your technology for a long time. You're about to fall behind!</po>
+    <my>You haven't upgraded your technology for a long time. You're about to fall behind!</my>
+  </item>
+  <item>
+    <id>8</id>
+    <zh_CN>士兵招募已经完成。想要强大就去招募更多的士兵吧！</zh_CN>
+    <en_US>Your recruitment has finished! Recruit more soldiers now to become even stronger!</en_US>
+    <zh_TW>士兵招募已經完成。想要強大就去招募更多的士兵吧！</zh_TW>
+    <zh_HK>士兵招募已經完成。想要強大就去招募更多的士兵吧！</zh_HK>
+    <jp_JP>兵士の募集が終了しました。さらに強化したければ兵士をもっと集めましょう！</jp_JP>
+    <ko_KR>병사 모집 완료! 군사력을 증강을 위해 병사를 더 많이 모집해 주세요!</ko_KR>
+    <nl>Rekruteren voltooid! Rekruteer nog meer soldaten om nog sterker te worden!</nl>
+    <de>Deine Rekrutierung wurde abgeschlossen! Rekrutiere mehr Soldaten, um noch stärker zu werden!</de>
+    <it>Reclutamento soldati terminato. Recluta altri soldati se vuoi rinforzarti!</it>
+    <pt>Seu recrutamento terminou! Recrute mais soldados agora para se tornar ainda mais forte!</pt>
+    <vn>Đã hoàn thành chiêu mộ binh sĩ. Muốn hùng mạnh hơn nhớ đi chiêu mộ thêm càng nhiều binh sĩ nhé!</vn>
+    <indo>Perekrutan anda sudah tamat! Rekrut lagi tentera untuk menjadi lebih kuat!</indo>
+    <fr>Votre recrutement est terminé! Recrutez plus de soldats maintenant pour être plus puissant!</fr>
+    <es>¡Se ha terminado su reclutamiento! ¡Reclute más soldados ahora para que sea aún más poderoso!</es>
+    <ar>تم الانتهاء من تجنيد الجنود. إذا كنت تريد أن تصبح أقوى قم بتجنيد المزيد من الجنود!</ar>
+    <ru>Вербовка завершена. Хотите стать сильнее, завербуйте ещё бойцов!</ru>
+    <se>Din rekrytering är klar! Rekrytera mer soldater nu för att bli ännu starkare!</se>
+    <heb>הגיוס שלך הושלם! גייס חיילים נוספים כדי להיות אפילו חזק יותר!</heb>
+    <tr>Asker çağırma tamamlandı! Daha güçlü olmak için daha fazla asker işe alın!</tr>
+    <th>รับสมัครทหารเสร็จแล้ว หากอยากแข็งแกร่งขึ้นก็รับสมัครทหารเพิ่มอีกสิ!</th>
+    <fi>Värväyksesi on valmis! Värvää lisää sotilaita tullaksesi voimakkaammaksi!</fi>
+    <po>Twoja rekrutacja dobiegła końca! Rekrutuj więcej żołnierzy, aby stać się jeszcze silniejszym!</po>
+    <my>Perekrutan anda sudah tamat! Rekrut lagi tentera untuk menjadi lebih kuat!</my>
+  </item>
+  <item>
+    <id>9</id>
+    <zh_CN>您的装备已经合成成功，去看看吧！</zh_CN>
+    <en_US>Your equipment has been fused! Come and see!</en_US>
+    <zh_TW>您的裝備已經合成成功，去看看吧！</zh_TW>
+    <zh_HK>您的裝備已經合成成功，去看看吧！</zh_HK>
+    <jp_JP>装備の合成が完了しました。見てみましょう！</jp_JP>
+    <ko_KR>장비 합성 완료! 어서 장비를 확인해 보세요!</ko_KR>
+    <nl>Je uitrusting is gefuseerd! Kom snel kijken!</nl>
+    <de>Deine Ausrüstung wurde verschmolzen! Komme und sehe!</de>
+    <it>Il tuo equipaggiamento è stato fuso! Vieni a vedere!</it>
+    <pt>Seu equipamento foi fundido! Venha e veja!</pt>
+    <vn>Trang bị của bạn đã thành công hợp thành, hãy mau xem xem!</vn>
+    <indo>Your equipment has been fused! Come and see!</indo>
+    <fr>Votre équipement a été fusionné! Venez l'essayer!</fr>
+    <es>Su equipo ha sido fusionado! Ven a ver!</es>
+    <ar>معداتك تم تطويرها! تعال وانظر!</ar>
+    <ru>Ваше оборудование синтезировано! Зайдите проверить!</ru>
+    <se>Din utrsutning har smält! Kom och kolla!</se>
+    <heb>הציוד שלך מוכן! בוא ותראה בעצמך!</heb>
+    <tr>Techizatınız parçalarına ayrıştırıldı! Gel ve gör!</tr>
+    <th>อุปกรณ์ของท่านได้รวมเสร็จแล้ว มาดูเร็ว</th>
+    <fi>Varusteesi on fuusioitu! Tule katsomaan!</fi>
+    <po>Your equipment has been fused! Come and see!</po>
+    <my>Your equipment has been fused! Come and see!</my>
+  </item>
+  <item>
+    <id>10</id>
+    <zh_CN>您的新装置研发完成，去看看您的研发成果吧！</zh_CN>
+    <en_US>Your new Equipment has finished developing. Go check it out!</en_US>
+    <zh_TW>您的新裝置研發完成，去看看您的研發成果吧！</zh_TW>
+    <zh_HK>您的新裝置研發完成，去看看您的研發成果吧！</zh_HK>
+    <jp_JP>新装置の開発が完了しました！早速その成果を確かめてみましょう。</jp_JP>
+    <ko_KR>신규 장비 연구·개발 완료! 연구 성과를 어서 확인해 보세요!</ko_KR>
+    <nl>Je nieuwe uitrusting werd ontwikkeld. Ga het bekijken!</nl>
+    <de>Die Entwicklung deiner neuen Ausrüstung ist abgeschlossen. Sieh sie dir gleich mal an.</de>
+    <it>Il tuo nuovo dispositivo è stato sviluppato, vai a vederlo!</it>
+    <pt>Desenvolvimento do seu novo equipamento foi concluiído desenvolvido. Vá verfificar!</pt>
+    <vn>Thiết bị mới của ngài đã nghiên cứu xong, nhanh đi xem thử thành quả nghiên cứu của ngài nào!</vn>
+    <indo>Kelengkapan baru anda sudah siap. Lihatlah kelengkapan itu!</indo>
+    <fr>Le développement de votre nouvel équipement est terminé. Venez l'essayer!</fr>
+    <es>Ha finalizado el desarrollo de su nuevo Equipamiento. ¡Vaya a revisarlo!</es>
+    <ar>لقد اكتمل تطوير جهازك الجديد، اذهب لمشاهدة نتيجة التطوير!</ar>
+    <ru>Исследовано новое оборудование, посмотрите!</ru>
+    <se>Your new Equipment has finished developing. Go check it out!</se>
+    <heb>Your new Equipment has finished developing. Go check it out!</heb>
+    <tr>Yeni ekipman araştırma ve geliştirme sonuçlarınızı görmeniz için hazır!</tr>
+    <th>อุปกรณ์ใหม่ของคุณวิจัยเสร็จแล้ว ไปดูผลการวิจัยสิ!</th>
+    <fi>Your new Equipment has finished developing. Go check it out!</fi>
+    <po>Twój nowy Sprzęt ukończył rozwój. Sprawdź go!</po>
+    <my>Kelengkapan baru anda sudah siap. Lihatlah kelengkapan itu!</my>
+  </item>
+  <item>
+    <id>11</id>
+    <zh_CN>您的队伍带回了大量的资源，去慰问一下他们吧！</zh_CN>
+    <en_US>Your army has returned with a ton of resources! Go greet them!</en_US>
+    <zh_TW>您的隊伍帶回了大量的資源，去慰問一下他們吧！</zh_TW>
+    <zh_HK>您的隊伍帶回了大量的資源，去慰問一下他們吧！</zh_HK>
+    <jp_JP>部隊が大量の資源を持ち帰りました。早速ねぎらいに行きましょう！</jp_JP>
+    <ko_KR>대량의 자원을 싣고 우리군 무사 복귀! 아낌없는 격려를 보내주세요!</ko_KR>
+    <nl>Je leger is teruggekeert met een ton aan grondstoffen! Ga hen begroeten!</nl>
+    <de>Deine Armee ist mit einer großen Menge an Ressourcen zurückgekehrt!</de>
+    <it>L'esercito è ritornato con tantissime risorse, vai ad accoglierlo!</it>
+    <pt>Seu exército retornou com uma tonelada de recursos! Vá dá-lo as condolências.</pt>
+    <vn>Đội ngũ của ngài đã mang về lượng lớn tài nguyên, nhanh tới khích lệ bọn họ thôi nào!</vn>
+    <indo>Pasukan anda pulang bersama sumber yang banyak! Pergi menyapa mereka!</indo>
+    <fr>Votre armée est revenue avec plein de ressources! Allez les accueillir!</fr>
+    <es>¡Su ejército ha retornado con toneladas de recursos! ¡Vaya a recibirlo!</es>
+    <ar>جلب فريقك موارد كثيرة، اذهب لتكريمهم!</ar>
+    <ru>Ваш отряд привёз много ресурсов, посмотрите!</ru>
+    <se>Dina trupper har samlat massor av resurser! Välkomna dom tillbaks!</se>
+    <heb>החיילים שלך אספו טונות של משאבים! בוא וברך אותם בשובם!</heb>
+    <tr>Birliğiniz büyük miktarda kaynağı geri getirdi. Gidin ve onları teselli edin!</tr>
+    <th>กองทัพของคุณนำทรัพยากรกลับมาจำนวนมาก ไปทักทายพวกเขาสักหน่อยสิ!</th>
+    <fi>Armeijasi on palannut ja tuonut tonneittain resursseja! Mene tervehtimään heitä!</fi>
+    <po>Twoja armia powróciła z ogromną ilością surowców! Idź ich pozdrowić!</po>
+    <my>Pasukan anda pulang bersama sumber yang banyak! Pergi menyapa mereka!</my>
+  </item>
+  <item>
+    <id>12</id>
+    <zh_CN>您的哨兵已经返回，他们正在等待向您报告敌情!</zh_CN>
+    <en_US>Your scout has returned! Their report is ready for you.</en_US>
+    <zh_TW>您的哨兵已經返回，他們正在等待向您報告敵情!</zh_TW>
+    <zh_HK>您的哨兵已經返回，他們正在等待向您報告敵情!</zh_HK>
+    <jp_JP>番兵が戻ってきました。敵情についてあなたに報告したいことがあるようです。</jp_JP>
+    <ko_KR>정찰병 복귀! 지휘관님을 위해 적군 정찰 보고서가 준비되어 있습니다.</ko_KR>
+    <nl>Je verkenner is teruggekeerd! Zijn rapport is klaar voor je.</nl>
+    <de>Dein Späher ist zurückgekehrt! Sieh dir den Bericht an.</de>
+    <it>Sentinelle rientrate, ti attendono per farti un rapporto sul nemico!</it>
+    <pt>Seu espião voltou! O relatório dele está pronto para você.</pt>
+    <vn>Lính gác của ngài đã trở về, bọn họ đang đợi để hồi báo tình hình quân địch với ngài!</vn>
+    <indo>Peninjau anda sudah pulang! Laporan mereka sudah tersedia untuk anda.</indo>
+    <fr>Vos espions sont revenus. Jetez un œil sur le rapport!</fr>
+    <es>¡Sus espías han retornado! El reporte de espionaje está listo para usted.</es>
+    <ar>عادت فرقة الاستطلاع الخاصة بك، وهم في انتظارك لإبلاغك عن العدو!</ar>
+    <ru>Войска вернулись с разведки. Ознакомьтесь с разведданными!</ru>
+    <se>Din spion har återvänt! Spion rapporten är redo för dig</se>
+    <heb>המרגל שלך חזר! הדיווח שלו מוכן בשבילך.</heb>
+    <tr>Gözcüler geri döndü ve rapor vermek için sizi bekliyorlar!</tr>
+    <th>ทหารสอดแนมของคุณกลับมาแล้ว พวกเขากำลังรอรายงานข้อมูลศัตรูให้คุณทราบอยู่!</th>
+    <fi>Vakoojasi on palannut! Heillä on raportti sinulle valmiina</fi>
+    <po>Twój zwiad powrócił! Ich raport jest gotowy.</po>
+    <my>Peninjau anda sudah pulang! Laporan mereka sudah tersedia untuk anda.</my>
+  </item>
+  <item>
+    <id>13</id>
+    <zh_CN>发现敌军对你发起了侦察，您的城市信息即将暴露！</zh_CN>
+    <en_US>An enemy is scouting you! Your city's secrets are at risk!</en_US>
+    <zh_TW>發現敵軍對你發起了偵察，您的城市資訊即將暴露！</zh_TW>
+    <zh_HK>發現敵軍對你發起了偵察，您的城市資訊即將暴露！</zh_HK>
+    <jp_JP>敵軍に偵察されました。都市情報が漏れましたのでご注意を！</jp_JP>
+    <ko_KR>적군이 지휘관님의 도시에 대해 정찰을 시도하고 있습니다. 도시 정보 노출 위험!</ko_KR>
+    <nl>Een vijand verkent je! Je geheimen lopen gevaar!</nl>
+    <de>Ein Feind späht dich aus! Die Geheimnisse deiner Stadt sind in Gefahr!</de>
+    <it>Si è scoperto che truppe nemiche ti stanno perlustrando, informazioni sulla città stanno per essere svelate!</it>
+    <pt>Um inimigo está espionando você! Os segredos da sua cidade estão em risco!</pt>
+    <vn>Phát hiện có quân địch đang trinh sát ngài, thông tin về thành phố của ngài sắp bị bộc lộ!</vn>
+    <indo>Ada musuh sedang meninjau anda! Rahsia bandar anda bakal terdedah!</indo>
+    <fr>Un ennemi vous espionne! Les secrets de votre Ville sont en péril!</fr>
+    <es>¡Un enemigo lo está espiando! ¡Todos los secretos de su ciudad están en riesgo!</es>
+    <ar>تم اكتشاف قيام العدو بالاستطلاع عليك، وهو على وشك الكشف عن معلومات مدينتك!</ar>
+    <ru>Замечен вражеский разведотряд. Данные Города будут рассекречены!</ru>
+    <se>发现敌军对你发起了侦察，您的城市信息即将暴露！</se>
+    <heb>发现敌军对你发起了侦察，您的城市信息即将暴露！</heb>
+    <tr>Düşman ordusunun sana karşı bir tarama başlattığı tespit edildi. Şehir bilgileriniz açığa çıkmak üzere!</tr>
+    <th>ตรวจพบกองทัพศัตรูกำลังสอดแนมคุณ ข้อมูลเมืองของคุณกำลังจะรั่วไหล!</th>
+    <fi>发现敌军对你发起了侦察，您的城市信息即将暴露！</fi>
+    <po>Wróg cię obserwuje! Tajemnice twojego miasta są zagrożone!</po>
+    <my>Ada musuh sedang meninjau anda! Rahsia bandar anda bakal terdedah!</my>
+  </item>
+  <item>
+    <id>14</id>
+    <zh_CN>敌人的部队正在向您的城市进发！请保护您的市民和财产！</zh_CN>
+    <en_US>Enemies are marching on your City! Protect your citizens and resources!</en_US>
+    <zh_TW>敵人的部隊正在向您的城市進發！請保護您的市民和財產！</zh_TW>
+    <zh_HK>敵人的部隊正在向您的城市進發！請保護您的市民和財產！</zh_HK>
+    <jp_JP>敵部隊があなたの都市に向って進軍しています。市民や財産を奪われないように気をつけてください！</jp_JP>
+    <ko_KR>적군이 지휘관님의 도시를 향해 진격 중입니다. 시민과 도시 자원을 보호해야 합니다!</ko_KR>
+    <nl>Er macheren vijanden op je stad! Bescherm je burgers en je grondstoffen!</nl>
+    <de>Feinde marschieren zu deiner Stadt! Schütze deine Einwohner und Ressourcen!</de>
+    <it>Truppe nemiche si stanno dirigendo verso la tua città! Proteggi i cittadini e le proprietà!</it>
+    <pt>A tropa inimiga está marchando em sua cidade! Proteja seus cidadãos e recursos!</pt>
+    <vn>Quân đội của kẻ địch đang tiến về phía thành phố của ngài! Hãy bảo vệ thị dân và tài sản của ngài thật tốt!</vn>
+    <indo>Musuh sedang bergerak ke Bandar anda! Lindungilah rakyat dan sumber anda!</indo>
+    <fr>Des ennemis marchent vers votre Ville! Venez protéger vos troupes et vos ressources!</fr>
+    <es>¡Los enemigos están marchando hacia su Ciudad! ¡Proteja a sus ciudadanos y recursos!</es>
+    <ar>جاري قيام قوات العدو بمهاجمة مدينتك! يرجى منك حماية مواطنيك وثرواتك!</ar>
+    <ru>К вашему Городу движется вражеская армия! Защитите жителей и ресурсы!</ru>
+    <se>敌人的部队正在向您的城市进发！请保护您的市民和财产！</se>
+    <heb>敌人的部队正在向您的城市进发！请保护您的市民和财产！</heb>
+    <tr>Düşman birlikleri şehre doğru ilerliyor! Lütfen şehir halkını ve mülkiyetlerini koruyun!</tr>
+    <th>กองทัพศัตรูกำลังมุ่งตรงมายังเมืองของคุณ! จงปกป้องประชาชนและทรัพยากรของคุณ!</th>
+    <fi>敌人的部队正在向您的城市进发！请保护您的市民和财产！</fi>
+    <po>Wrogowie maszerują na twoje miasto! Chroń swoich obywateli i surowce!</po>
+    <my>Musuh sedang bergerak ke Bandar anda! Lindungilah rakyat dan sumber anda!</my>
+  </item>
+  <item>
+    <id>15</id>
+    <zh_CN>您的城市遭到了攻击!</zh_CN>
+    <en_US>Your city was attacked!</en_US>
+    <zh_TW>您的城市遭到了攻擊!</zh_TW>
+    <zh_HK>您的城市遭到了攻擊!</zh_HK>
+    <jp_JP>あなたの都市が攻撃を受けました！</jp_JP>
+    <ko_KR>지휘관님의 도시가 공격을 받았습니다!</ko_KR>
+    <nl>Je stad werd aangevallen!</nl>
+    <de>Deine Stadt wurde angegriffen!</de>
+    <it>La tua città è stata attaccata!</it>
+    <pt>Sua cidade foi atacada!</pt>
+    <vn>Thành phố của ngài đang bị tấn công!</vn>
+    <indo>Bandar anda telah diserang!</indo>
+    <fr>Votre Ville subit une ATTAQUE!</fr>
+    <es>¡Su ciudad fue atacada!</es>
+    <ar>تعرضت مدينتك للهجوم!</ar>
+    <ru>Ваш Город атакован!</ru>
+    <se>您的城市遭到了攻击!</se>
+    <heb>您的城市遭到了攻击!</heb>
+    <tr>Şehrin saldırıya uğradı!</tr>
+    <th>เมืองของคุณถูกโจมตีแล้ว!</th>
+    <fi>您的城市遭到了攻击!</fi>
+    <po>Twoje miasto zostało zaatakowane!</po>
+    <my>Bandar anda telah diserang!</my>
+  </item>
+  <item>
+    <id>16</id>
+    <zh_CN>有盟友支援了您的城市建设发展</zh_CN>
+    <en_US>An ally helped you build your city!</en_US>
+    <zh_TW>有盟友支援了您的城市建設發展</zh_TW>
+    <zh_HK>有盟友支援了您的城市建設發展</zh_HK>
+    <jp_JP>盟友があなたを応援しています！</jp_JP>
+    <ko_KR>연맹원 동료가 지휘관님의 도시 발전을 바라며 자원을 원조해 주었습니다.</ko_KR>
+    <nl>Een Bondgenoot heeft geholpen met de constructie van je stad!</nl>
+    <de>Ein Verbündeter half dir deine Stadt zu bauen!</de>
+    <it>Un alleato ti ha aiutato a costruire la tua città!</it>
+    <pt>Um aliado o ajudou a construir sua cidade!</pt>
+    <vn>Có đồng minh viện trợ cho phát triển xây dựng thành phố của bạn</vn>
+    <indo>An ally helped you build your city!</indo>
+    <fr>Un allié vous a aidé à construire votre ville!</fr>
+    <es>Un aliado ayudó a construir su ciudad!</es>
+    <ar>حليفك قد ساعدك في بناء مدينتك!</ar>
+    <ru>Союзник помог тебе в постройке Города!</ru>
+    <se>En allierad har hjälpt dig att bygga din stad!</se>
+    <heb>בן בריתך עזר לך לבנות את עירך!</heb>
+    <tr>Bir müttefikiniz şehrinizi kurmak üzere size yardım etti!</tr>
+    <th>เพื่อนพันธมิตรของท่านได้ช่วยสร้างสิ่งก่อสร้างของท่าน</th>
+    <fi>Liittolaisesi auttoi sinua rakentamaan kaupunkiasi!</fi>
+    <po>An ally helped you build your city!</po>
+    <my>An ally helped you build your city!</my>
+  </item>
+  <item>
+    <id>17</id>
+    <zh_CN>玩家{0}发来邮件，内容为：{1}</zh_CN>
+    <en_US>Commander {0} sent you a message: {1}</en_US>
+    <zh_TW>玩家{0}發來郵件，內容為：{1}</zh_TW>
+    <zh_HK>玩家{0}發來郵件，內容為：{1}</zh_HK>
+    <jp_JP>プレイヤー{0}からメールが届きました。内容は：{1}</jp_JP>
+    <ko_KR>{0} 지휘관 발송 메일 도착, 내용: {1}</ko_KR>
+    <nl>Speler {0} heeft je een bericht gestuurd: {1}</nl>
+    <de>Spieler {0} sandte dir eine Nachricht: {1}</de>
+    <it>Giocatore {0} ti ha mandato un messaggio: {1}</it>
+    <pt>Jogador {0} enviou-lhe uma mensagem: {1}</pt>
+    <vn>Người chơi{0} gửi email, nội dung là : {1}</vn>
+    <indo>Player {0} sent you a message: {1}</indo>
+    <fr>Joueur {0} vous a envoyé un message: {1}</fr>
+    <es>Jugador {0} te ha enviado un mensaje: {1}</es>
+    <ar>اللاعب {0} ارسل اليك رسالة {1}</ar>
+    <ru>Игрок {0} отправил вам сообщение: {1}</ru>
+    <se>Spelare 0 skickade dig ett meddelande: 1</se>
+    <heb>השחקן {0} שלח לך הודעה: {1}</heb>
+    <tr>{0} size bir mesaj gönderdi: {1}</tr>
+    <th>ผู้เล่น {0} ได้ส่งข้อความถึงท่าน {1}</th>
+    <fi>Pelaaja {0} lähetti sinulle viestin: {1}</fi>
+    <po>Player {0} sent you a message: {1}</po>
+    <my>Player {0} sent you a message: {1}</my>
+  </item>
+  <item>
+    <id>18</id>
+    <zh_CN>活动{0}进行中，内容为：{1}</zh_CN>
+    <en_US>It's time for the {0} Event! Details: {1}</en_US>
+    <zh_TW>活動{0}進行中，內容為：{1}</zh_TW>
+    <zh_HK>活動{0}進行中，內容為：{1}</zh_HK>
+    <jp_JP>イベント{0}が開催中です。内容：{1}</jp_JP>
+    <ko_KR>{0} 이벤트 진행 중, 내용: {1}</ko_KR>
+    <nl>Het is tijd voor het {0} evenement! Details: {1}</nl>
+    <de>Es ist Zeit für den {0} Event! Details: {1}</de>
+    <it>E' l'ora per il {0} evento! Dettagli: {1}</it>
+    <pt>Esta na hora do {0} Evento! Detalhes: {1}</pt>
+    <vn>Đang tiến hành hoạt động {0}, nội dung là : {1}</vn>
+    <indo>It's time for the {0} Event! Details: {1}</indo>
+    <fr>Il est temps pour l'événement {0}! Détails: {1}</fr>
+    <es>Es hora de {0}! Detalles del evento: {1}</es>
+    <ar>انه وقت حدث {0} تفاصيل الحدث {1}</ar>
+    <ru>Событие {0} началось! Детали: {1}</ru>
+    <se>Det är dags för 0 Event! Detaljer: 1</se>
+    <heb>זה הזמן לאירוע {0}! פרטים: {1}</heb>
+    <tr>{0} Etkinliği zamanı! Detaylar: {1}</tr>
+    <th>ตอนนี้ได้เวลาของกิจกรรม{0} รายละเอียดกิจกรรม {1}</th>
+    <fi>Nyt on {0} tapahtuman aika! Yksityiskohdat: {1}</fi>
+    <po>It's time for the {0} Event! Details: {1}</po>
+    <my>It's time for the {0} Event! Details: {1}</my>
+  </item>
+  <item>
+    <id>19</id>
+    <zh_CN>您有一块资源田产量已经达到上限，快去收取吧！</zh_CN>
+    <en_US>One of your resource fields is full! Harvest it now to start producing more!</en_US>
+    <zh_TW>您有一塊資源田產量已經達到上限，快去收取吧！</zh_TW>
+    <zh_HK>您有一塊資源田產量已經達到上限，快去收取吧！</zh_HK>
+    <jp_JP>生産量が上限に達した資源地があります。収集してください！</jp_JP>
+    <ko_KR>자원지 생산량 포화 상태! 어서 수확해 주세요!</ko_KR>
+    <nl>Een van je grondstofvelden is vol! Oogst nu om nog meer te produceren!</nl>
+    <de>Einer deiner Ressourcenfelder ist voll! Ernte es jetzt um mehr zu produzieren!</de>
+    <it>Uno dei tuoi campi di produzione è pieno! Raccogli le risorse per produrre di più!</it>
+    <pt>Um de seus campos de recursos está cheio! Recolha agora para começar a produzir mais!</pt>
+    <vn>Bạn có một lĩnh vực sản xuất tài nguyên đã đạt đến giới hạn trên, đi và thu thập nó!</vn>
+    <indo>One of your resource fields is full! Harvest it now to start producing more!</indo>
+    <fr>L'un de vos champs de ressources est plein! Récoltez maintenant et produisez plus!</fr>
+    <es>Uno de sus campos de recursos está lleno! Cosechar ahora para empezar a producir más!</es>
+    <ar>احد حقول الموارد لديك اصبح ممتلئ! حان الوقت لانتاج المزيد!</ar>
+    <ru>Один из рудников переполнен! Соберите ресурсы для продолжение производства!</ru>
+    <se>Ett av dina resursfält är full! Skörda det nu för att producera mer!</se>
+    <heb>אחד משדות המשאבים שלך מלא! קצור אותם בשביל לייצר עוד</heb>
+    <tr>Tarlalarınızdan biri dolmuş durumdadır! Toplayın ve daha fazla üretmeye başlayın!</tr>
+    <th>เมื่อลานทรัพยากรของท่านเต็มแล้ว จงเก็บเกี่ยวมันทันทีเพื่อสร้างผลผลิตชุดใหม่</th>
+    <fi>Yksi resurssipeltosi ovat täynnä! Kerää se nyt aloittaaksesi tuottamaan lisää!</fi>
+    <po>One of your resource fields is full! Harvest it now to start producing more!</po>
+    <my>One of your resource fields is full! Harvest it now to start producing more!</my>
+  </item>
+  <item>
+    <id>20</id>
+    <zh_CN>您获得了一份新的奖励，快去看看到底是什么吧！</zh_CN>
+    <en_US>You got a new reward! Come check it out!</en_US>
+    <zh_TW>您獲得了一份新的獎勵，快去看看到底是什麼吧！</zh_TW>
+    <zh_HK>您獲得了一份新的獎勵，快去看看到底是什麼吧！</zh_HK>
+    <jp_JP>新しい報酬を獲得しました。見てみましょう！</jp_JP>
+    <ko_KR>새로운 보상 획득! 어서 확인해 보세요!</ko_KR>
+    <nl>Je hebt een nieuwe beloning! Kom snel kijken!</nl>
+    <de>Du hast eine neue Belohnung! Komme und sehe sie!</de>
+    <it>Hai una nuova ricompensa! Vieni a vedere!</it>
+    <pt>Você tem uma nova recompensa! Venha conferir!</pt>
+    <vn>Bạn nhận được một phần thưởng mới, mau đi xem đó là cái gì thôi!</vn>
+    <indo>You have a new reward! Come check it out!</indo>
+    <fr>Vous avez une nouvelle récompense! Venez le récupérer!</fr>
+    <es>Usted tiene una nueva recompensa! Ven echa y un vistazo!</es>
+    <ar>لديك مكافئة جديدة! تعال واستكشفها!</ar>
+    <ru>У вас новая награда! Зайдите и проверьте!</ru>
+    <se>Du har en ny belöning! Kom och titta!</se>
+    <heb>יש לך תגמול חדש! בוא ותראה אותו!</heb>
+    <tr>Yeni bir ödül kazandınız! Kontrol etmek için gelin!</tr>
+    <th>ท่านได้รับรางวัลชิ้นใหม่ มาดูเร็วสิ</th>
+    <fi>Sinulle on uusi palkinto! Tule katsomaan!</fi>
+    <po>You have a new reward! Come check it out!</po>
+    <my>You have a new reward! Come check it out!</my>
+  </item>
+  <item>
+    <id>21</id>
+    <zh_CN>GM{0}, 内容{1}</zh_CN>
+    <en_US>GM {0}, Content {1}</en_US>
+    <zh_TW>GM{0}, 內容{1}</zh_TW>
+    <zh_HK>GM{0}, 內容{1}</zh_HK>
+    <jp_JP>GM{0}、内容{1}</jp_JP>
+    <ko_KR>GM {0}, 내용{1}</ko_KR>
+    <nl>GM {0}, Inhoud {1}</nl>
+    <de>GM {0}, Inhalt {1}</de>
+    <it>GM {0}, Contenuto {1}</it>
+    <pt>GM {0}, conteúdo {1}</pt>
+    <vn>GM{0}, nội dung{1}</vn>
+    <indo>GM {0}, Content {1}</indo>
+    <fr>GM {0}, Contenu {1}</fr>
+    <es>GM {0}, Contenido {1}</es>
+    <ar>GM{0} محتوى {1}</ar>
+    <ru>GM {0} текст {1}</ru>
+    <se>GM 0, Innehåll 1</se>
+    <heb>הודעת מערכת {0}, תוכן {1}</heb>
+    <tr>GM {0}, İçerik {1}</tr>
+    <th>ผู้เชี่ยวชาญเกมส์ {0} เนื้อหา {1}</th>
+    <fi>GM {0}, sisällys {1}</fi>
+    <po>GM {0}, Content {1}</po>
+    <my>GM {0}, Content {1}</my>
+  </item>
+  <item>
+    <id>22</id>
+    <zh_CN>您城市的和平守护将于{0}分钟后到期。</zh_CN>
+    <en_US>Your Peace Shield expires in {0} minutes.</en_US>
+    <zh_TW>您城市的和平守護將於{0}分鐘後到期。</zh_TW>
+    <zh_HK>您城市的和平守護將於{0}分鐘後到期。</zh_HK>
+    <jp_JP>平和の守護の有効期間があと{0}分で終了します。</jp_JP>
+    <ko_KR>도시에 대한 평화보호가 {0}분 후 종료됩니다.</ko_KR>
+    <nl>Je Vredesschild verloopt binnen {0} minuten.</nl>
+    <de>Dein Friedensschild läuft in {0} Min. ab.</de>
+    <it>La Protezione Pacifica della tua città scade tra {0} minuti.</it>
+    <pt>Seu escudo da paz expira em {0} minuto(s).</pt>
+    <vn>Lá chắn hòa bình của thành phố của ngài sẽ hết hạn sau {0} phút.</vn>
+    <indo>Perisai Keamanan anda luput dalam {0} minit.</indo>
+    <fr>Votre Bouclier de protection expire dans {0} minutes.</fr>
+    <es>Su Blindaje de Paz caducará en {0} minutos.</es>
+    <ar>سينتهي درع السلام الخاص بمدينتك بعد {0} دقائق.</ar>
+    <ru>Перемирие закончится через {0} мин.</ru>
+    <se>Din Freds Sköld upphör om 1 minut.</se>
+    <heb>מגן השלום שלך יפוג בעוד {0} דקות.</heb>
+    <tr>Şehrinizin barış koruması {0} dakika içinde sona erecek.</tr>
+    <th>โล่สันติภาพของคุณจะหมดอายุในอีก {0} นาที</th>
+    <fi>Suojakilpesi vanhenee {0} minuutissa.</fi>
+    <po>Twoja tarcza pokoju wygaśnie za {0} minut.</po>
+    <my>Perisai Keamanan anda luput dalam {0} minit.</my>
+  </item>
+  <item>
+    <id>23</id>
+    <zh_CN>您的和平守护已经到期，请注意保护自己的城市！</zh_CN>
+    <en_US>Your Peace Shield has expired. Protect your city!</en_US>
+    <zh_TW>您的和平守護已經到期，請注意保護自己的城市！</zh_TW>
+    <zh_HK>您的和平守護已經到期，請注意保護自己的城市！</zh_HK>
+    <jp_JP>平和の守護の有効期間が終了しました。引き続き都市の安全にご注意ください！</jp_JP>
+    <ko_KR>평화보호 종료! 도시를 잘 보호해 주세요!</ko_KR>
+    <nl>Je Vredesschild is verlopen. Bescherm je stad!</nl>
+    <de>Dein Friedensschild ist abgelaufen! Schütze deine Stadt!</de>
+    <it>Protezione Pacifica scaduta, proteggi la tua città!</it>
+    <pt>Seu escudo da paz expirou. Proteja sua cidade!</pt>
+    <vn>Lá chắn hòa bình đã hết hạn, hãy chú ý bảo vệ thành phố của mình!</vn>
+    <indo>Perisai Keamanan anda sudah luput. Lindungilah bandar anda!</indo>
+    <fr>Votre Bouclier de protection a expiré. Protégez votre Ville!</fr>
+    <es>Su Blindaje de Paz ha caducado. ¡Proteja su ciudad!</es>
+    <ar>إنتهى درع السلام الخاص بمدينتك. يرجى الانتباه وحماية المدينة الخاص بك</ar>
+    <ru>Время Перемирия уже вышло. Защитите свой Город!</ru>
+    <se>Din Freds Sköld har upphört! Skydda din stad!</se>
+    <heb>מגן השלום שלך פג, הגן על העיר שלך!</heb>
+    <tr>Barış korumanız sonlandı. Lütfen şehrinizi koruyun!</tr>
+    <th>โล่สันติภาพของคุณหมดอายุแล้ว จงเตรียมป้องกันเมือง!</th>
+    <fi>Suojakilpesi on vanhentunut. Suojaa kaupunkiasi!</fi>
+    <po>Twoja tarcza pokoju wygasła. Chroń swoje miasto!</po>
+    <my>Perisai Keamanan anda sudah luput. Lindungilah bandar anda!</my>
+  </item>
+  <item>
+    <id>24</id>
+    <zh_CN>丧尸突然暴动，联盟领地受到进攻，快上线防守吧！</zh_CN>
+    <en_US>Zombies have started uprising. Alliance territories are under attack. Come back and defend!</en_US>
+    <zh_TW>喪屍突然暴動，聯盟領地受到進攻，快上線防守吧！</zh_TW>
+    <zh_HK>喪屍突然暴動，聯盟領地受到進攻，快上線防守吧！</zh_HK>
+    <jp_JP>ゾンビ達が突然暴れ出し、同盟の領土が攻撃されています。今すぐ防衛戦に参加しよう！</jp_JP>
+    <ko_KR>연맹 영지가 폭주한 좀비들에게 공격받고 있습니다! 어서 접속하여 방어전에 가담해 주세요!</ko_KR>
+    <nl>Tijdens een plotselinge Zombie Opstand worden alliantie territoria aangevallen. Ga ze verdedigen!</nl>
+    <de>Zombies haben einen Aufstand gestartet. Das Territorium der Allianz wird angegriffen. Kehre zurück und verteidige es!</de>
+    <it>Gli zombi si sono improvvisamente rivoltati, i territori alleanza sono sotto attacco, vai online e proteggili!</it>
+    <pt>Zumbis começaram o tumulto. Os territórios da aliança estão sob ataque. Volte e defenda!</pt>
+    <vn>Zombies đột nhiên bạo động, lãnh địa liên minh bị tấn công, nhanh tới phòng thủ nào!</vn>
+    <indo>Zombi tiba-tiba bangkit, Wilayah Sekutu sedang diserang. Lekas pertahankannya!</indo>
+    <fr>La Révolte des Zombies a commencé. Les Territoires d'Alliance sont attaqués. Connectez-vous vite pour vous défendre!</fr>
+    <es>En este repentino Alzamiento Zombi los territorios de la alianza están en peligro. ¡Vaya a defenderlos!</es>
+    <ar>قام الزومبي بعصيان مفاجئ. وتعرضت أراضي التحالف للهجوم، سارع للدفاع عنها!</ar>
+    <ru>Разъярённые зомби напали на земли Альянса, спешите войти в игру и нанести ответный удар!</ru>
+    <se>Zombies have started uprising. Alliance territories are under attack. Come back and defend!</se>
+    <heb>Zombies have started uprising. Alliance territories are under attack. Come back and defend!</heb>
+    <tr>Zombiler aniden isyana başladılar ve birik toprağı saldırıya uğradı, hemen çevrim içi olun ve bölgeyi savunun!</tr>
+    <th>จู่ๆซอมบี้ก็ก่อจลาจลขึ้น ทำให้ดินแดนสมาพันธ์ถูกบุกโจมตี รีบออนไลน์เพื่อปกป้องโดยด่วน!</th>
+    <fi>Zombies have started uprising. Alliance territories are under attack. Come back and defend!</fi>
+    <po>W nagłym Powstaniu Zombie, terytoria sojuszu są atakowane. Idź ich bronić!</po>
+    <my>Zombi tiba-tiba bangkit, Wilayah Sekutu sedang diserang. Lekas pertahankannya!</my>
+  </item>
+  <item>
+    <id>25</id>
+    <zh_CN>与{0}的战斗即将打响,请做好准备</zh_CN>
+    <en_US>The war with {0} is about to begin! Get ready!</en_US>
+    <zh_TW>與{0}的戰鬥即將打響,請做好準備</zh_TW>
+    <zh_HK>與{0}的戰鬥即將打響,請做好準備</zh_HK>
+    <jp_JP>{0}との戦いが間もなく開始します。準備してください</jp_JP>
+    <ko_KR>{0} 연맹과의 전투 개시 임박! 어서 참전해 주세요!</ko_KR>
+    <nl>De oorlog met {0} begint bijna! Maak je klaar!</nl>
+    <de>Der Krieg gegen {0} wird beginnen! Sei bereit!</de>
+    <it>La guerra con {0} sta per iniziare! Preparati!</it>
+    <pt>A guerra com {0} vai começar! Prepara-te!</pt>
+    <vn>Cuộc chiến với {0} sắp sửa bắt đầu! Hãy chuẩn bị sẵn sàng!</vn>
+    <indo>Pertempuran dengan {0} akan bermula. Sila bersedia!</indo>
+    <fr>La guerre contre {0} va commencer！Preparez-vous!</fr>
+    <es>¡La guerra con {0} está por comenzar! ¡Prepárense!</es>
+    <ar>الحرب مع {0} على وشك البدء! كن مستعدا!</ar>
+    <ru>Война с {0} почти началась! Приготовьтесь!</ru>
+    <se>Kriget med 0 börjar! Gör dig redo!</se>
+    <heb>המלחמה עם {0} עומדת להתחיל! תתכונן!</heb>
+    <tr>{0} ile savaşımız başladı! Hazır olun!</tr>
+    <th>การทำสงครามกับ{0} กำลังจะเริ่มขึ้น โปรดเตรียมตัวให้พร้อม</th>
+    <fi>Eliitti sota {0} kanssa alkaa pian! Valmistaudu!</fi>
+    <po>Bitwa z {0} wkrótce się rozpocznie. Bądź gotowy!</po>
+    <my>Pertempuran dengan {0} akan bermula. Sila bersedia!</my>
+  </item>
+  <item>
+    <id>26</id>
+    <zh_CN>指挥官大人,末世战场即将开始,请上线做好准备!</zh_CN>
+    <en_US>Commanders, the Doom Arena is about to begin. Prepare yourselves!</en_US>
+    <zh_TW>指揮官大人,末世戰場即將開始,請上線做好準備!</zh_TW>
+    <zh_HK>指揮官大人,末世戰場即將開始,請上線做好準備!</zh_HK>
+    <jp_JP>指揮官、末世の戦場がまもなく開始します！今すぐログインして開戦に備えてください！</jp_JP>
+    <ko_KR>지휘관님! 말세의 전장이 곧 오픈됩니다! 어서 접속해 주세요!</ko_KR>
+    <nl>Geachte commandant, de Doom Arena gaat bijna open, zorg dat je
+online bent en bereid je voor!</nl>
+    <de>Kommandant, die Unheilsarena wird bald beginnen. Bereite dich
+auf den Kampf vor!</de>
+    <it>Comandante, la Battaglia della Fase Finale sta per iniziare,
+andare online e prepararsi!</it>
+    <pt>SenhorComandante,ofimdocampodebatalhaestáprestesacomeçar,porfavor,fiqueonlineeestejapronto!!</pt>
+    <vn>Chỉ huy kính mến! Chiến trường thận thế sắp khai mở, hãy làm tốt
+công tác chuẩn bị1</vn>
+    <indo>Komander, Medan Maut hampir bermula, sila bersedia untuk
+bertempur!</indo>
+    <fr>L'Arène Fatale va commencer. Preparez-vous!</fr>
+    <es>Comandante, ¡la Arena Fatal está a punto de comenzar! ¡Esté
+listo para pelear!</es>
+    <ar>سيدي القائد، ستبدأ حلبة النهاية قريباً، يرجى الاستعداد للحرب!</ar>
+    <ru>Командир, Апокалипсис начался! Войдите в игру и приготовьтесь к бою!</ru>
+    <se>Commanders, the Doom Arena is about to begin. Prepare yourselves!</se>
+    <heb>Commanders, the Doom Arena is about to begin. Prepare yourselves!</heb>
+    <tr>BüyükKomutanlar!KıyametGünüSavaşıbaşlamaküzere,lütfençevrimiçiolunvehazırlanın!</tr>
+    <th>ท่านผู้บัญชาการ!สมรภูมิวันสิ้นโลกกำลังจะเริ่มต้นขึ้นแล้วรีบออนไลน์เพื่อเตรียมรบเถอะ!</th>
+    <fi>Commanders, the Doom Arena is about to begin. Prepare yourselves!</fi>
+    <po>Dowódco, Arena Zatracenia zaraz się zacznie, bądź gotów do
+walki!</po>
+    <my>Komander, Medan Maut hampir bermula, sila bersedia untuk
+bertempur!</my>
+  </item>
+  <item>
+    <id>27</id>
+    <zh_CN>您的部队攻陷了敌人的城市，掠夺回了大量的资源，等待您下一步的命令！</zh_CN>
+    <en_US>Your army invaded your enemy's city and looted tons of resources! They're waiting for your next orders.</en_US>
+    <zh_TW>您的部隊攻陷了敵人的城市，掠奪回了大量的資源，等待您下一步的命令！</zh_TW>
+    <zh_HK>您的部隊攻陷了敵人的城市，掠奪回了大量的資源，等待您下一步的命令！</zh_HK>
+    <jp_JP>敵の都市を攻め落とした部隊が大量の資源を略奪してきました。次の指示をお願いします！</jp_JP>
+    <ko_KR>지휘관님의 부대가 적군 도시를 공략하고 대량의 자원을 싣고 복귀했습니다. 어서 다음 명령을 내려주십시오!</ko_KR>
+    <nl>Je leger viel de stad van je vijand binnen en plunderde een ton aan grondstoffen! Ze wachten op je volgende bevelen.</nl>
+    <de>Deine Armee hat die Stadt deines Feindes angegriffen und große Mengen an Ressourcen erbeutet! Sie wartet auf deine nächsten Befehle.</de>
+    <it>Le tue truppe hanno sopraffatto la città nemica e saccheggiato moltissime risorse, attendono tuoi nuovi ordini!</it>
+    <pt>Seu exército invadiu a cidade do seu inimigo e roubou toneladas de recursos! Eles estão esperando por seus próximos comandos.</pt>
+    <vn>Bộ đội của ngài đã công chiếm thành phố của kẻ địch và cướp được lượng tớn tài nguyên, họ hiện đang chờ mệnh lệnh tiếp theo của ngài!</vn>
+    <indo>Pasukan anda telah menakluki bandar musuh anda dan rampas banyak sumber! Mereka sedang tunggu arahan anda yang seterusnya.</indo>
+    <fr>Votre armée a envahi la ville de votre ennemi et pillé des ressources! Quelles sont vos nouveaux ordres?</fr>
+    <es>¡Su ejército ha invadido las ciudades enemigas y saqueado toneladas de recursos! Ellos ahora esperan por sus próximas órdenes.</es>
+    <ar>هاجمت قواتك مدينة العدو، ونهبت موارد كثيرة، وهم في انتظار تلقي الأوامر منك!</ar>
+    <ru>Ваша армия захватила вражеский Город, захватила много ресурсов и ждёт дальнейших приказаний!</ru>
+    <se>您的部队攻陷了敌人的城市，掠夺回了大量的资源，等待您下一步的命令！</se>
+    <heb>您的部队攻陷了敌人的城市，掠夺回了大量的资源，等待您下一步的命令！</heb>
+    <tr>Birlikler bir sonraki emrinizi beklerken, bir çok kaynağı yağmalayarak düşmanın şehrini ele geçirdi!</tr>
+    <th>กองทัพของคุณบุกยึดเมืองของศัตรู และปล้นทรัพยากรกลับมาได้มากมาย ตอนนี้พวกเขากำลังรอคำสั่งใหม่จากคุณอยู่!</th>
+    <fi>您的部队攻陷了敌人的城市，掠夺回了大量的资源，等待您下一步的命令！</fi>
+    <po>Twoja armia zaatakowała miasto wroga i zgrabiła mnóstwo surowców! Czekają na kolejne rozkazy.</po>
+    <my>Pasukan anda telah menakluki bandar musuh anda dan rampas banyak sumber! Mereka sedang tunggu arahan anda yang seterusnya.</my>
+  </item>
+  <item>
+    <id>28</id>
+    <zh_CN>联盟争霸赛已经开启，请各位指挥官踊跃参加</zh_CN>
+    <en_US>The Alliance Championship has begun! We hope all lords will participate actively.</en_US>
+    <zh_TW>聯盟爭霸賽已經開啟，請各位指揮官踴躍參加</zh_TW>
+    <zh_HK>聯盟爭霸賽已經開啟，請各位指揮官踴躍參加</zh_HK>
+    <jp_JP>同盟リーグがスタートしました。張り切って参加しましょう</jp_JP>
+    <ko_KR>연맹 쟁탈전가 시작했습니다, 참여하러 가십시오</ko_KR>
+    <nl>Het Alliantie Kampioenschap is begonnen! We hopen dat alle heren actief deel zullen nemen.</nl>
+    <de>Die Allianzmeisterschaft beginnt! Wir warten auf Ihre Teilnahme</de>
+    <it>Il torneo tra le Alleanze è iniziato! Championship Speriamo che tutti i lord possano partecipare attivamente.</it>
+    <pt>O campeonato da Aliança começou! Esperamos que todos participem.</pt>
+    <vn>liên minh tranh bá chủ đã bắt đầu khởi động, vui lòng tham gia trận chiến tích cực</vn>
+    <indo>The Alliance Championship has begun! We hope all lords will participate actively.</indo>
+    <fr>Le Championnat Alliance a commencé! Nous espérons que tous les seigneurs vont y participer activement.</fr>
+    <es>¡El Campeonato de la Alianza ha comenzado! Esperamos que todos los señores participen activamente.</es>
+    <ar>لقد بدأت بطولة التحالفات! نأمل أن يشارك جميع القادة بنشاط.</ar>
+    <ru>Чемпионат Альянсов начинается! Мы надеемся все лорды будут участвовать активно.</ru>
+    <se>Allians mästerskapet har börjat! Vi hoppas att alla herrar kommer att aktivt delta.</se>
+    <heb>אליפות הבריתות החלה! אנו מקווים שכל הלורדים ישתתפו אקטיבית.</heb>
+    <tr>İttifak şampiyonası başlamıştır ! Umut ediyoruz ki bütün lordlarımız katılacaklar!</tr>
+    <th>การชิงแชมป์ของพันธมิตรได้เริ่มขึ้นแล้ว หวังว่านักรบทุกท่านจะติดตามและให้ความสนใจ</th>
+    <fi>Liittouman mestaruuskisat ovat alkaneet! Toivomme kaikkien lordien aktiivista osallistumista.</fi>
+    <po>The Alliance Championship has begun! We hope all lords will participate actively.</po>
+    <my>The Alliance Championship has begun! We hope all lords will participate actively.</my>
+  </item>
+  <item>
+    <id>29</id>
+    <zh_CN>全球争霸战斗即将开始，请您上线为世界的荣誉而战！</zh_CN>
+    <en_US>Global Conquest battle is about to start. Go online to fight for the glory of the Nation!</en_US>
+    <zh_TW>全球爭霸戰鬥即將開始，請您上線為世界的榮譽而戰！</zh_TW>
+    <zh_HK>全球爭霸戰鬥即將開始，請您上線為世界的榮譽而戰！</zh_HK>
+    <jp_JP>グローバル覇権の争いが間もなく開始します。ワールドの名誉のために戦いましょう！</jp_JP>
+    <ko_KR>글로벌 쟁탈전 개시 임박! 어서 접속하여 세계의 명예를 위해 싸워 주세요!</ko_KR>
+    <nl>De Wereldstrijd staat op het punt te beginnen, kom snel online om te vechten voor de glorie van jouw wereld!</nl>
+    <de>Die Welteroberung wird bald beginnen. Komme online und kämpfe für den Ruhm deiner Welt!</de>
+    <it>La battaglia per l'Egemonia Globale sta per iniziare, vai online e lotta per l'onore del Mondo!</it>
+    <pt>A batalha da conquista global está prestes a começar. Por favor, vá online para lutar pela honra da nação!</pt>
+    <vn>Trận chiến tranh bá toàn cầu sắp bắt đầu, hãy đăng nhập và chiến đấu vì vinh quang thế giới của ngài!</vn>
+    <indo>Pertempuran Global akan bermula. Sila ke atas talian dan berjuang demi kebanggaan Negara!</indo>
+    <fr>La Bataille de la Conquête Globale vont commencer. Connectez-vous et combattez pour l'honneur de votre Nation!</fr>
+    <es>La batalla de la Conquista Global está a punto de comenzar. ¡Conéctese para pelear por la gloria de la Nación!</es>
+    <ar>لقد اوشك حدث معارك السيطرة العالمية على البدء. ادخل اللعبة لإقامة حروب شرسة و ممتعة من اجل المجد و السيطرة.</ar>
+    <ru>Скоро начнется Глобальное завоевание! Сражайтесь во славу своего мира!</ru>
+    <se>Sfären invasionen börjar! Kom online för att strida för din sfär!</se>
+    <heb>קרב הפלישה לממלכה עומד להתחיל! התחבר כדי להילחם בעבור הממלכה שלך!</heb>
+    <tr>Global Egemenlik Savaşı başlamak üzere. Lütfen çevrimiçi olun ve dünyanın onuru için savaşın!</tr>
+    <th>เวิลด์วอร์ใกล้เริ่มต้นขึ้นแล้ว ออนไลน์ต่อสู้เพื่อเกียรติยศของโลกสิ!</th>
+    <fi>Valtakunnan invaasiotaistelu on alkamaisillaan! Kirjaudu sisään taistellaksesi valtakuntasi puolsesta!</fi>
+    <po>Rozpocznie się bitwa o Globalny Podbój. Wejdź do sieci i walcz o chwałę Kraju!</po>
+    <my>Pertempuran Global akan bermula. Sila ke atas talian dan berjuang demi kebanggaan Negara!</my>
+  </item>
+  <item>
+    <id>30</id>
+    <zh_CN>{0}:{1}</zh_CN>
+    <en_US>{0}:{1}</en_US>
+    <zh_TW>{0}:{1}</zh_TW>
+    <zh_HK>{0}:{1}</zh_HK>
+    <jp_JP>{0}:{1}</jp_JP>
+    <ko_KR>{0}:{1}</ko_KR>
+    <nl>{0}:{1}</nl>
+    <de>{0}:{1}</de>
+    <it>{0}:{1}</it>
+    <pt>{0}:{1}</pt>
+    <vn>{0}:{1}</vn>
+    <indo>{0}:{1}</indo>
+    <fr>{0}:{1}</fr>
+    <es>{0}:{1}</es>
+    <ar>{0}:{1}</ar>
+    <ru>{0}:{1}</ru>
+    <se>{0}:{1}</se>
+    <heb>{0}:{1}</heb>
+    <tr>{0}:{1}</tr>
+    <th>{0}:{1}</th>
+    <fi>{0}:{1}</fi>
+    <po>{0}:{1}</po>
+    <my>{0}:{1}</my>
+  </item>
+  <item>
+    <id>31</id>
+    <zh_CN>时空之门活动开启！通往另一个世界的传送门已经打开，请火速前往战斗！</zh_CN>
+    <en_US>Void Portal event begins! The portal to other Nations is now open! To battle!</en_US>
+    <zh_TW>時空之門活動開啟！通往另一個世界的傳送門已經打開，請火速前往戰鬥！</zh_TW>
+    <zh_HK>時空之門活動開啟！通往另一個世界的傳送門已經打開，請火速前往戰鬥！</zh_HK>
+    <jp_JP>時空の門が開かれました！もう１つの世界で戦おう！</jp_JP>
+    <ko_KR>시공의 문 이벤트 오픈! 다른 세계로 통하는 시공의 문이 오픈되었습니다. 어서 참전해 주세요!</ko_KR>
+    <nl>Het Tijd-Ruimte Portaal evenement is begonnen! Het portaal dat je naar een andere wereld transporteert is open, ga als de bliksem de strijd aan!</nl>
+    <de>Das Weltentor-Ereignis beginnt! Die Tore zu einer anderen Welt stehen nun offen! Auf in den Kampf!</de>
+    <it>Abilitazione attività Portale Spazio-Tempo! Portale per trasportarsi in un altro mondo aperto, andare in battaglia a tutta velocità!</it>
+    <pt>O evento do portal do tempo e espaço começou! O portal para outro mundo já está aberto, por favor, vá para a batalha rapidamente!</pt>
+    <vn>Sự kiện Cửa không gian đã bắt đầu! Cánh cổng kết nối tới thế giới khác đã khai mở, hãy tiến về thế giới khác và chiến đấu!</vn>
+    <indo>Acara Portal Masa sudah mula! Portal untuk ke dunia sudah terbuka. Lekas sertai perjuangan!</indo>
+    <fr>La Porte Spatio-Temporelle est activée! Le portail menant vers un autre monde est déjà ouvert. Allez vite combattre!</fr>
+    <es>¡Comienza el evento Puerta Espaciotemporal! Se abre una puerta al otro mundo. ¡Apresúrese y únase a la lucha!</es>
+    <ar>تم افتتاح بوابة الفضاء! البوابة إلى عالم آخر مفتوحة الآن، يرجى الاستعداد و الدخول إلى المعركة!</ar>
+    <ru>Открыт Портал Бездны в другие миры! Переместитесь через телепорт в другой мир и нанесите сокрушительный удар!</ru>
+    <se>Portalen till en annan sfär har öppnat! Kom och slåss!</se>
+    <heb>הפורטל לממלכה אחרת נפתח! בוא והילחם!</heb>
+    <tr>Boşluk Kapısı Etkinliği Açıldı! Başka bir dünyanın portalı açık, lütfen gidin ve savaşın!</tr>
+    <th>กิจกรรมประตูมิติเปิดแล้ว! ประตูวาร์ปสู่ต่างโลกเปิดออกแล้ว ไปลุยกันเลย!</th>
+    <fi>Portaali toiseen valtakuntaan on avattu! Tule ja taistele!</fi>
+    <po>Rozpoczyna się wydarzenie Portal Otchłani! Portal do innego świata jest otwarty. Pospiesz się i dołącz do walki!</po>
+    <my>Acara Portal Masa sudah mula! Portal untuk ke dunia sudah terbuka. Lekas sertai perjuangan!</my>
+  </item>
+  <item>
+    <id>32</id>
+    <zh_CN>首都争夺战即将开始，请火速上线准备作战！</zh_CN>
+    <en_US>Capital War is about to start. Get ready to battle now!</en_US>
+    <zh_TW>首都爭奪戰即將開始，請火速上線準備作戰！</zh_TW>
+    <zh_HK>首都爭奪戰即將開始，請火速上線準備作戰！</zh_HK>
+    <jp_JP>首都争奪戦が間もなく始まります。今すぐ戦闘準備に取り掛かりましょう！</jp_JP>
+    <ko_KR>[수도 쟁탈전] 개전 임박! "전군, 긴급 전투태세!!"</ko_KR>
+    <nl>De Hoofdstad Oorlog staat op het punt te beginnen, ga online en bereid je voor op de strijd!</nl>
+    <de>Der Hauptstadtkrieg wird bald beginnen, komm online und bereite dich vor!</de>
+    <it>La Guerra della Capitale sta per iniziare, andare online e prepararsi alla lotta!</it>
+    <pt>A Guerra da Capital começará em breve! Entre e se prepare para o combate o quanto antes!</pt>
+    <vn>Trận chiến tranh đoạt thủ đô sắp bắt đầu, hãy làm tốt công tác chuẩn bị chiến đấu!</vn>
+    <indo>The Crown War is about to begin! Come online and prepare for battle!</indo>
+    <fr>La Guerre pour la Capitale commence bientôt. Soyez prêt pour la bataille!</fr>
+    <es>¡La Guerra Capital está a punto de comenzar, conéctate y prepara el combate!</es>
+    <ar>حرب العاصمة على وشك البدء. إستعد لخوض المعركة الآن!</ar>
+    <ru>Борьба за Столицу скоро начнется. Приготовьтесь к бою сейчас же!</ru>
+    <se>Krongkriget är påväg att börja! Kom online och förbered för strid!</se>
+    <heb>המלחמה על הכתר תתחיל בכל רגע! היכנס והתכונן לקרב!</heb>
+    <tr>Başkent Savaşı başlamak üzere, lütfen hemen gel ve savaşa katıl!</tr>
+    <th>สงครามเมืองหลวงกำลังจะเริ่มขึ้น รีบออนไลน์เตรียมสู้รบเร็วเข้า!</th>
+    <fi>Kruunusota on alkamaisillaan! Kirjaudu sisään ja valmistaudu taistoon!</fi>
+    <po>Bitwa o stolicę zaraz się zacznie, wejdź do gry i przygotuj się do walki!</po>
+    <my>Perang Ibu Negara akan bermula, sila ke atas talian dengan segera dan bersedia untuk berperang!</my>
+  </item>
+  <item>
+    <id>33</id>
+    <zh_CN>您所在的王国{0}联盟{1}即将迎来一场跨服巅峰战役，快来和盟友一起参加。</zh_CN>
+    <en_US>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</en_US>
+    <zh_TW>您所在的王國{0}聯盟{1}即將迎來一場跨服巔峰戰役，快來和盟友一起參加。</zh_TW>
+    <zh_HK>您所在的王國{0}聯盟{1}即將迎來一場跨服巔峰戰役，快來和盟友一起參加。</zh_HK>
+    <jp_JP>あなたが所属する{0}の同盟{1}は間もなく頂上戦争を開始します。 盟友と一緒に参戦しましょう。</jp_JP>
+    <ko_KR>소속하신 왕국{0}의 {1}연맹이 원정이 시작할 것입니다. 맹우와 함께 준비하십시오.</ko_KR>
+    <nl>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</nl>
+    <de>Die Allianz {1} im Reich {0} wird einen Elitekrieg haben, komm und nimm teil mit den Allianzmitgliedern.</de>
+    <it>Partecipa adesso! La tua alleanza {1} del Reame {0} sta per iniziare una Guerra Elite.</it>
+    <pt>Entrar! Sua aliança {1} no Realm {0} está prestes a começar uma Guerra Elite.</pt>
+    <vn>Tham gia ngay bay giờ! Liên minh của bạn {1} ở Quốc vương {0} sắp chuẩn bị bắt đầu Chiến tranh Liên minh.</vn>
+    <indo>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</indo>
+    <fr>Participez maintenant! Votre alliance {1} dans le royaume {0} est sur le point de commencer une guerre élite.</fr>
+    <es>¡Únete ahora! Su alianza {1} en Realm {0} está a punto de comenzar una Guerra de Elite.</es>
+    <ar>اشترك الان! تحالفك {1} في العالم {0} على وشك ان يبدأ حرب نخبة.</ar>
+    <ru>Присоединяйтесь сейчас! Ваш альянс {1} в Королевстве {0} начинает Элитную Войну.</ru>
+    <se>Gå med nu! Din allians {1} i Rike {0} är påväg att påbörja ett Elitkrig.</se>
+    <heb>הצטרף עכשיו! הברית שלך {1} בממלכה {0} מיד מתחילה מלחמת עילית.</heb>
+    <tr>Şimdi Katıl! {0} ittifakınız{1} bir Elit Savaşa başlamaya hazırlanıyor.</tr>
+    <th>เข้าร่วมตอนนี้ ! พันธมิตร {1} ของท่าน ในอาณาจักร {0} กำลังจะเริ่มสงครามพิเศษแล้ว</th>
+    <fi>Liity nyt! Liittoumasi {1} valtakunnassa {0} on aloittamassa eliitti sotaa</fi>
+    <po>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</po>
+    <my>Join now! Your alliance {1} in Realm {0} is about to begin an Elite War.</my>
+  </item>
+  <item>
+    <id>34</id>
+    <zh_CN>我国和王国{0}之间的远征战斗将于8小时后打响，请做好准备</zh_CN>
+    <en_US>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</en_US>
+    <zh_TW>我國和王國{0}之間的遠征戰鬥將於8小時後打響，請做好準備</zh_TW>
+    <zh_HK>我國和王國{0}之間的遠征戰鬥將於8小時後打響，請做好準備</zh_HK>
+    <jp_JP></jp_JP>
+    <ko_KR>왕국 {0}하고의 원정 전투가 8시간 후에 시작할 것입니다. 잘 준비하십시오.</ko_KR>
+    <nl>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</nl>
+    <de>Die Reichinvasion gegen Reich {0} wird in 8 Studen beginnen, bitte sei bereit.</de>
+    <it>Preparati! L'invasione del Reame tra te e Reame {0} inizierà tra 8 ore.</it>
+    <pt>Prepare-se! A Invasão do Reino entre você e o Reino {0} começará em 8 horas.</pt>
+    <vn>Hãy Chuẩn bị! Cuộc xâm lược Quốc vương giữa bạn và Quốc vương {0} sẽ bắt đầu trong 8 tiếng sau.</vn>
+    <indo>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</indo>
+    <fr>Préparez-vous! L'invasion de royaume entre vous et le royaume {0} commencera dans 8 heures.</fr>
+    <es>¡Prepararse! La Invasión de Reinos entre tú y Realm {0} comenzará en 8 horas.</es>
+    <ar>كن مستعدا! غزو العالم بينك و بين عالم {0} سوف تبدأ خلال 8 ساعات.</ar>
+    <ru>Приготовьтесь! Вторжение в Царство между вашим и {0} Царством начнётся через 8 часов.</ru>
+    <se>Gör dig redo! Rikesinvasionen mellan dig och Rike {0} kommer börja om 8 timmar.</se>
+    <heb>התכונן! פלישת הממלכות בינך לבין ממלכה {0} תחל בעוד 8 שעות.</heb>
+    <tr>Hazırlan! Sizinle Krallik {0} arasındaki Diyar Çatışması 8 saat içinde başlayacak.</tr>
+    <th>เตรียมพร้อม ! สงครามบุกรุกอาณาจักรระหว่างอาณาจักรของท่านกับอาณาจักร {0} จะเริ่มในอีก 8 ชั่วโมง</th>
+    <fi>Valmistaudu! Valtakuntien invaasio sinun valtakuntasi ja {0} valtakunnan välillä alkaa 8:n tunnin kuluttua.</fi>
+    <po>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</po>
+    <my>Get Ready! The Realm Invasion between you and Realm {0} will begin in 8 hours.</my>
+  </item>
+  <item>
+    <id>35</id>
+    <zh_CN>您的王国在远征战斗中战胜了王国{0}，快来分享胜利奖励吧</zh_CN>
+    <en_US>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</en_US>
+    <zh_TW>您的王國在遠征戰鬥中戰勝了王國{0}，快來分享勝利獎勵吧</zh_TW>
+    <zh_HK>您的王國在遠征戰鬥中戰勝了王國{0}，快來分享勝利獎勵吧</zh_HK>
+    <jp_JP></jp_JP>
+    <ko_KR>왕국 {0}하고의 원정 전투에서 승리했습니다. 보상을 체크하십시오.</ko_KR>
+    <nl>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</nl>
+    <de>Die Reichinvasion genge Reich {0} war siegreich! Sie können Ihre Belohung abholen!</de>
+    <it>Riscatta le tue ricompense! Il tuo Reame ha sconfitto il Reame {0} durante l'invasione del Reame.</it>
+    <pt>Reivindique suas recompensas! Seu reino derrotou o reino {0} na Invasão do reino.</pt>
+    <vn>Hãy nhận phần thưởng! Quốc vương của bạn đã đánh bại Quốc vương {0} trong Cuộc xâm lược Quốc vương.</vn>
+    <indo>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</indo>
+    <fr>Venez partager les fruits de la victoire! Votre royaume a vaincu le royaume {0} dans l'Invasion de royaume.</fr>
+    <es>¡Reclame sus recompensas! Su reino derrotó el reino {0} en la invasión del reino.</es>
+    <ar>احصل على مكافأتك! عالمك انتصر على عالم {0} في غزو العالم.</ar>
+    <ru>Получи свои награды! Твоё Королевство победило Королевство {0} во Вторжении.</ru>
+    <se>Ta del av dina belöningar! Ditt Rike besegrade Rike {0} i Rikesinvasionen.</se>
+    <heb>קבל את פרסך! הממלכה שלך הביסה את ממלכה {0} בפלישת הממלכות.</heb>
+    <tr>Ödüllerini al! Krallik {0}, Krallik savasin'da {0} alanını mağlup etti.</tr>
+    <th>รับรางวัลของท่าน! อาณาจักรของท่านได้เอาชนะอาณาจักร {0} ในสงครามบุกรุกอาณาจักร</th>
+    <fi>Kerää palkintosi! Valtakuntasi päihitti valtakunnan {0} valtakuntien invaasiossa.</fi>
+    <po>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</po>
+    <my>Claim your rewards! Your Realm defeated Realm {0} in the Realm Invasion.</my>
+  </item>
+  <item>
+    <id>36</id>
+    <zh_CN>无主之地第{0}阶段将在5分钟后开始，请做好准备，让其他世界的指挥官看看我们的厉害吧！</zh_CN>
+    <en_US>Chaosland Phase {0} will start in 5 minutes. Get ready to make Commanders of other Nations see our greatness!</en_US>
+    <zh_TW>無主之地第{0}階段將在5分鐘後開始，請做好準備，讓其他世界的指揮官看看我們的厲害吧！</zh_TW>
+    <zh_HK>無主之地第{0}階段將在5分鐘後開始，請做好準備，讓其他世界的指揮官看看我們的厲害吧！</zh_HK>
+    <jp_JP>「混沌の地」の第{0}回戦が5分後に開始します。万全の準備をして、勝負に挑みましょう！</jp_JP>
+    <ko_KR>카오스랜드 이벤트의 {0}단계가 5분 후 시작됩니다. 잘 준비하셔서 지휘관님의 실력을 보여 주세요!</ko_KR>
+    <nl>Niemandsland Stadium {0} begint over 5 minuten. Bereid je voor om commandanten van andere werelden te laten zien wat we waard zijn!</nl>
+    <de>Die {0}. Phase des Niemandslands wird in 5 Min. beginnen. Bereite dich gut vor und beweise den Kommandanten aus einer anderen Welt deine Stärke.</de>
+    <it>La Fase {0} Terra di Nessuno inizierà tra 5 minuti, prepariamoci, mostriamo la nostra grandezza ai comandanti degli altri mondi!</it>
+    <pt>A fase {0} de Terra de ninguém começará em 5 minutos. Por favor, esteja preparado e deixe que os comandantes de outros mundos vejam a nossa grandeza!</pt>
+    <vn>Vùng đất vô chủ giai đoạn {0} sẽ bắt đầu sau 5 phút, hãy chuẩn bị thật tốt để chỉ huy khác trên toàn thế giới biết sự lợi hại của chúng ta!</vn>
+    <indo>Tanah Tidak Berpunya Fasa {0} akan bermula dalam masa 5 minit. Bersedia untuk tunjukkan kekuatan anda kepada Komander-komander dari Negara lain!</indo>
+    <fr>La phase {0} de Chaosland va commencer dans 5 minutes! Préparez-vous à dominer les Commandants des autres Nations!</fr>
+    <es>Round {0} de Tierra de Nadie comenzará en 5 minutos. ¡Prepárese para mostrar su Poder a los Comandantes de otras Naciones!</es>
+    <ar>ستبدأ مرحلة أرض الفوضى {0} في غضون 5 دقائق. استعد جيداً لجعل قادة الأمم الأخرى يرون عظمتنا!</ar>
+    <ru>{0} этап Терра нулус откроется через 5 мин. Готовьтесь к бою! Покажем другим Командирам нашу силу!</ru>
+    <se>Fas {0} av Värstinglandet kommer öppna om 5 minuter! Gör dig redo för att visa de andra Rikena vem som är chef!</se>
+    <heb>שלב {0} של האדמה הפראית ייפתח בעוד 5 דקות! התכונן כדי להראות לשאר הממלכות מי הוא הבוס!</heb>
+    <tr>Sahipsiz Topraklar {0} aşaması 5 dakika içinde başlayacak, lütfen hazırlanın ve diğer dünya komutanlarına gücünüzü gösterin!</tr>
+    <th>แดนอิสระระดับ {0} จะเริ่มต้นใน 5 นาที เตรียมพร้อมแสดงฝีมือขั้นเทพได้เลย!</th>
+    <fi>Taso {0} avautuu 5 minuutissa! Valmistaudu näyttämään toisille valtakunnille kuka on pomo!</fi>
+    <po>Faza {0} Ziemi Niczyjej rozpocznie się za 5 minut. Przygotuj się, by pokazać swoją moc Dowódcom innych Krajów!</po>
+    <my>Tanah Tidak Berpunya Fasa {0} akan bermula dalam masa 5 minit. Bersedia untuk tunjukkan kekuatan anda kepada Komander-komander dari Negara lain!</my>
+  </item>
+  <item>
+    <id>48</id>
+    <zh_CN>您预约观看的{0}和{1}的巅峰之战即将开始直播，快来观战</zh_CN>
+    <en_US>The Elite War between {0} and {1} is about to stream live. Come watch!</en_US>
+    <zh_TW>您預約觀看的{0}和{1}的巔峰之戰即將開始直播，快來觀戰</zh_TW>
+    <zh_HK>您預約觀看的{0}和{1}的巔峰之戰即將開始直播，快來觀戰</zh_HK>
+    <jp_JP>予約した{0}vs{1}の頂上戦争対戦ライブが、まもなくスタートします。お見逃しなく！</jp_JP>
+    <ko_KR>예약하신 {0}vs{1}의 최강자전 라이브 스트리밍이 곧 시작합니다! 어서 접속해 주세요!</ko_KR>
+    <nl>De Elite Oorlog tussen {0} en {1} zal zojuist live uitgezonden worden. Kom kijken!</nl>
+    <de>Der Elitekrieg zwischen {0} und {1} wird beginnen. Komm und Schau!</de>
+    <it>La Guerra Elite tra {0} e {1} sta per iniziare in diretta. Vieni a guardare!</it>
+    <pt>A Guerra Elite entre {0} e {1} está prestes a transmitir ao vivo. Venha assistir!</pt>
+    <vn>Chiến dịch đỉnh cao giữa {0} và {1} sắp được chiếu trực tiếp. Hãy đến xem!</vn>
+    <indo>The Elite War between {0} and {1} is about to stream live. Come watch!</indo>
+    <fr>La Guerre d'Élite entre {0} et {1} est sur le point de diffuser en direct. Venez regarder!</fr>
+    <es>La Guerra de Elite entre {0} y {1} está a punto de transmitirse en vivo. ¡Venga a ver!</es>
+    <ar>حرب النخبة بين {0} و {1} على وشك البث المباشر. تأتي مشاهدة!</ar>
+    <ru>Прямая трансляция Борьбы за первенство между {0} и {1} скоро начнётся. Давайте смотреть!</ru>
+    <se>Elitkriget mellab {0} och {1} kommer strax sända live. Kom och kolla!</se>
+    <heb>מלחמת העילית בין {0} ל-{1} תעלה לשידור חי בקרוב. בוא לצפות!</heb>
+    <tr>{0} ile {1} arasındaki Elit Savaş canlı yayın yapmak üzeredir. Gel izle!</tr>
+    <th>สงครามพิเศษระหว่าง {0} และ {1} กำลังจะเริ่มขึ้นแล้ว เข้าไปดูกันเถอะ!</th>
+    <fi>Eliitti sota {0} vastaan {1} on aloittamassa livelähetystä. Tule katsomaan!</fi>
+    <po>The Elite War between {0} and {1} is about to stream live. Come watch!</po>
+    <my>The Elite War between {0} and {1} is about to stream live. Come watch!</my>
+  </item>
+  <item>
+    <id>37</id>
+    <zh_CN>您的行动力已经回满，部队等待您发号施令！</zh_CN>
+    <en_US>Your Mobility is full. Your army is ready for orders!</en_US>
+    <zh_TW>您的行動力已經回滿，部隊等待您發號施令！</zh_TW>
+    <zh_HK>您的行動力已經回滿，部隊等待您發號施令！</zh_HK>
+    <jp_JP>行動力が完全に回復しました。部隊は次の指示を待っています！</jp_JP>
+    <ko_KR>행동력 풀 충전 상태! 전 부대원이 지휘관님의 명령을 기다리고 있습니다!</ko_KR>
+    <nl>Je Mobiliteit is vol. Je leger wacht op je bevelen!</nl>
+    <de>Deine Aktionspunkte sind voll. Deine Armee wartet auf deine Befehle!</de>
+    <it>Forza Operativa al massimo, le truppe attendono i tuoi ordini!</it>
+    <pt>Sua mobilidade está cheia. Seu exército está pronto para os comandos.</pt>
+    <vn>Lực hành động của ngài đã hồi đầy, bộ đội đang đợi ngài hạ lệnh!</vn>
+    <indo>Pergerakan anda sudah penuh. Pasukan anda sedang tunggu arahan!</indo>
+    <fr>Votre Mobilité est pleine. Votre armée est prête pour vos ordres!</fr>
+    <es>Su Movilidad está a tope. ¡Su ejército aguarda por órdenes!</es>
+    <ar>قوة التنقل الخاصة بك ممتلئة، القوات تنتظر أوامرك!</ar>
+    <ru>Мобильность полностью восстановлена. Войска ждут приказов!</ru>
+    <se>您的行动力已经回满，部队等待您发号施令！</se>
+    <heb>您的行动力已经回满，部队等待您发号施令！</heb>
+    <tr>Hareket gücünüz doldu ve birlik emirlerinizi bekliyor!</tr>
+    <th>พลังเคลื่อนที่ของคุณเต็มแล้ว กองทัพของคุณกำลังรอรับคำสั่งอยู่!</th>
+    <fi>您的行动力已经回满，部队等待您发号施令！</fi>
+    <po>Twoja mobilność jest pełna. Twoja armia jest gotowa na rozkazy!</po>
+    <my>Pergerakan anda sudah penuh. Pasukan anda sedang tunggu arahan!</my>
+  </item>
+  <item>
+    <id>38</id>
+    <zh_CN>神兽神采奕奕，已经做好出征准备！</zh_CN>
+    <en_US>Your Beast is feeling vigorous and ready to go on a march!</en_US>
+    <zh_TW>神獸神采奕奕，已經做好出征準備！</zh_TW>
+    <zh_HK>神獸神采奕奕，已經做好出征準備！</zh_HK>
+    <jp_JP>神獣が出征の準備ができました!</jp_JP>
+    <ko_KR>수호신이 출정의 준비를 다 했습니다!</ko_KR>
+    <nl>Uw Beest voelt zich fit en klaar genoeg om op pad te gaan!</nl>
+    <de>Ihr Tier füllt sich wohl und ist bereit für eine Marsch.</de>
+    <it>Il tuo Animale si sente vigoroso e pronto a fare una marcia!</it>
+    <pt>Sua fera está se sentindo vigorosa e pronta para ir em uma marcha!</pt>
+    <vn>Quái vật của bạn đang cảm thấy rất sung sức và sẵn sàng lên đường ra trận!</vn>
+    <indo>Your Beast is feeling vigorous and ready to go on a march!</indo>
+    <fr>Votre bête se sent vigoureuse et prête à partir!</fr>
+    <es>¡Tu Bestia se siente vigorosa y lista para marchar!</es>
+    <ar>وحشك يشعر بحيوية قوية وعلى استعداد للذهاب في مسيرة!</ar>
+    <ru>Твой Зверь чувствует себя полным энергии и готов сходить в поход!</ru>
+    <se>Din Best känner sig livlig och är redo att gå på en marsch!</se>
+    <heb>החיה שלך מרגישה חזקה ומוכנה ללכת לצעידה!</heb>
+    <tr>Canavar çok hareketli ve kendisini yürüyüşe hazır hissediyor!</tr>
+    <th>สัตว์เลี้ยงของท่านมีพลังวิกเจอเต็มเปี่ยมและพร้อมออกไปเดินทัพแล้ว!</th>
+    <fi>Petosi on täynnä virtaa ja valmis marssiin!</fi>
+    <po>Your Beast is feeling vigorous and ready to go on a march!</po>
+    <my>Your Beast is feeling vigorous and ready to go on a march!</my>
+  </item>
+  <item>
+    <id>39</id>
+    <zh_CN>您的一位盟友发送了联盟红包，快来拼拼手气吧！</zh_CN>
+    <en_US>Your ally sent a Lucky Gift. Come try your luck!</en_US>
+    <zh_TW>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_TW>
+    <zh_HK>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_HK>
+    <jp_JP>盟友の1人が同盟ラッキーギフトを配りました。運試しに早速開けてみましょう！</jp_JP>
+    <ko_KR>연맹원 동료가 연맹 레드 패킷을 발송했습니다! 어서 대박 행운을 잡으세요!</ko_KR>
+    <nl>Je bontgenoot heeft een Geluksgeschenk gestuurd. Kom en beproef je geluk!</nl>
+    <de>Ein Alliierter hat dir ein Glücksgeschenk gesendet. Viel Glück!</de>
+    <it>Un tuo alleato ti ha inviato una busta fortunata, tenta la fortuna!</it>
+    <pt>Seu aliado enviou um envelope vermelho. Venha tentar a sua sorte!</pt>
+    <vn>Một vị minh hữu của ngài đang phát lì xì liên minh, nhanh tới thử vận may nào!</vn>
+    <indo>Sekutu anda hantar satu Hadiah Bertuah. Cubalah nasib anda!</indo>
+    <fr>Votre allié a envoyé un Cadeau de Chance. Allez vite l'ouvrir!</fr>
+    <es>Su aliado envió un Regalo de Fortuna. ¡Venga y pruebe su suerte!</es>
+    <ar>قام أحد حلفائك بإرسال مغلف التحالف، سارع لتجربة حظك!</ar>
+    <ru>Один из ваших союзников отправил Подарок Удачи Альянса. Спешите получить!</ru>
+    <se>Din allianskamrat skickade en Tursam Rubingåva.</se>
+    <heb>חברך שלח מתנת אבני חן. בוא ונסה את מזלך!</heb>
+    <tr>Birlik dostlarınızdan biri birlik kırmızı zarfı gönderdi. Gel ve şansını dene!</tr>
+    <th>พันธมิตรของคุณแจกอั่งเปาสมาพันธ์ รีบไปวัดดวงกันเถอะ!</th>
+    <fi>Liittolaisesi lähetti onnen timantti lahjan. Kokeile onneasi!</fi>
+    <po>Twój sojusznik wysłał szczęśliwy prezent. Idź i spróbuj szczęścia!</po>
+    <my>Sekutu anda hantar satu Hadiah Bertuah. Cubalah nasib anda!</my>
+  </item>
+  <item>
+    <id>40</id>
+    <zh_CN>您的战争迷雾即将失效，敌军间谍蠢蠢欲动，请注意保护您的军事机密！</zh_CN>
+    <en_US>Your Battle Fog is about to expire, and your enemies could Scout at any moment! Protect your secrets!</en_US>
+    <zh_TW>您的戰爭迷霧即將失效，敵軍間諜蠢蠢欲動，請注意保護您的軍事機密！</zh_TW>
+    <zh_HK>您的戰爭迷霧即將失效，敵軍間諜蠢蠢欲動，請注意保護您的軍事機密！</zh_HK>
+    <jp_JP>戦争の濃霧の有効期間がまもなく終了します。敵軍スパイの偵察が可能になりますので軍事機密が盗まれないようご注意ください！</jp_JP>
+    <ko_KR>전쟁 안개가 곧 종료됩니다. 적군 스파이로부터 군사 기밀이 누설되지 않도록 주의해 주세요!</ko_KR>
+    <nl>Je Veldslag Mist staat op het punt te verlopen, en je Vijanden kunnen je elk moment Verkennen! Bescherm je geheimen!</nl>
+    <de>Dein Kriegsnebel wird bald ablaufen und deine Feinde könnten deine Stadt dann ausspähen! Schütze deine Geheimnisse!</de>
+    <it>La Nebbia di Guerra sarà presto inefficace e il nemico inizierà a spiarti, proteggi i tuoi segreti militari!</it>
+    <pt>Sua névoa de batalha está prestes a expirar, e seus inimigos podem espioná-lo(a) a qualquer momento! Proteja seus segredos!</pt>
+    <vn>Sương mù chiến tranh của ngài sắp hết hiệu lực, trinh sát của kẻ địch đang chuẩn bị hành động. Hãy chú ý bảo vệ bí mật quân sự của ngài!</vn>
+    <indo>Kabus Pertempuran anda hampir luput tarikh, musuh anda boleh Meninjau bila-bila masa! Lindungilah kesulitan ketenteraan anda!</indo>
+    <fr>Votre Brume de Combat va expirer, et vos ennemis vont vous espionner. Protégez vos secrets!</fr>
+    <es>Su Niebla Bélica está a punto de caducar, y sus enemigos pueden Espiarlo en cualquier momento. ¡Proteja sus secretos!</es>
+    <ar>ضباب الحرب الخاص بك على وشك الانتهاء، وقد يتجسس عليك العدو في أي وقت، يرجى الانتباه وحماية الأسرار العسكرية الخاصة بك!</ar>
+    <ru>Дымовая завеса скоро будет снята. Враг пойдёт в атаку. Держите боевое построение!</ru>
+    <se>Din Stridsdimma är påväg att utgå, och dina fienden kan Spionera närsom! Skydda dina hemligheter!</se>
+    <heb>ערפל הקרב שלך יפוג בקרוב, והאויבים שלך יוכלו לרגל בכל רגע! הגן על סודותיך!</heb>
+    <tr>Savaş sisi sona ermek üzere ve düşman birliği köşede bekliyor. Ordu birliği sırlarını korumaya özen göster!</tr>
+    <th>หมอกสงครามของคุณกำลังจะหมดอายุ สายลับของกองทัพศัตรูมีการเคลื่อนไหว กรุณาป้องกันความลับทางการทหารของคุณไว้ให้ดี!</th>
+    <fi>Taistelusumusi on vanhenemassa, ja vihollinen voi vakoilla minä hetkenä hyvänsä! Suojele salaisuuksiasi!</fi>
+    <po>Twoja mgła wojny wkrótce wygaśnie, a twoi wrogowie mogą wysłać zwiad w każdej chwili! Chroń swoje sekrety!</po>
+    <my>Kabus Pertempuran anda hampir luput tarikh, musuh anda boleh Meninjau bila-bila masa! Lindungilah kesulitan ketenteraan anda!</my>
+  </item>
+  <item>
+    <id>41</id>
+    <zh_CN>您的战争迷雾已经失效，敌军间谍蠢蠢欲动，请注意保护您的军事机密！</zh_CN>
+    <en_US>Your Battle Fog has expired, and your enemies could Scout at any moment! Protect your secrets!</en_US>
+    <zh_TW>您的戰爭迷霧已經失效，敵軍間諜蠢蠢欲動，請注意保護您的軍事機密！</zh_TW>
+    <zh_HK>您的戰爭迷霧已經失效，敵軍間諜蠢蠢欲動，請注意保護您的軍事機密！</zh_HK>
+    <jp_JP>戦争の濃霧の有効期間が終了し、敵軍スパイが動き出したようです。軍事機密が盗まれないようご注意ください！</jp_JP>
+    <ko_KR>전쟁 안개 종료! 적군 스파이로부터 군사 기밀이 누설되지 않도록 주의해 주세요!</ko_KR>
+    <nl>Je Veldslag Mist is verlopen, en je Vijanden kunnen je elk moment Verkennen! Bescherm je geheimen!</nl>
+    <de>Dein Kriegsnebel ist abgelaufen und deine Feinde könnten deine Stadt nun ausspähen! Schütze deine Geheimnisse!</de>
+    <it>Nebbia di Guerra inefficace e il nemico inizierà a spiarti, proteggi i tuoi segreti militari!</it>
+    <pt>Sua névoa da batalha expirou e seus inimigos poderão espioná-lo(a) a qualquer momento! Proteja seus segredos!</pt>
+    <vn>Sương mù chiến tranh của ngài đã hết hiệu lực, trinh sát của kẻ địch đang chuẩn bị hành động. Hãy chú ý bảo vệ bí mật quân sự của ngài!</vn>
+    <indo>Kabus Pertempuran anda sudah luput, musuh anda boleh Meninjau bila-bila masa! Lindungilah kesulitan ketenteraan anda!</indo>
+    <fr>Votre Brume de Combat a expiré, et vos ennemis vont vous espionner à tout moment! Protégez vos secrets!</fr>
+    <es>Su Niebla Bélica ha caducado, y sus enemigos podrán Espiarlo en cualquier momento. ¡Proteja sus secretos!</es>
+    <ar>ضباب الحرب الخاص بك قد انتهى، وقد يتجسس عليك العدو في أي وقت، يرجى الانتباه وحماية الأسرار العسكرية الخاصة بك!</ar>
+    <ru>Дымовая завеса снята. Враг пойдёт в атаку. Держите боевое построение!</ru>
+    <se>Din Stridsdimma har gått ut, och dina fienden kan Spionera närsom! Skydda dina hemligheter!</se>
+    <heb>ערפל הקרב שלך פג, והאויבים שלך יכולים לרגל בכל רגע! הגן על סודותיך!</heb>
+    <tr>Savaş sisi sona erdi ve düşman birliği köşede bekliyor. Ordu birliği sırlarını korumaya özen göster!</tr>
+    <th>หมอกสงครามของคุณหมดอายุแล้ว สายลับของกองทัพศัตรูมีการเคลื่อนไหว กรุณาป้องกันความลับทางการทหารของคุณไว้ให้ดี!</th>
+    <fi>Taistelusumusi on vanhentunut, ja viholliset voivat vakoilla minä hetkenä hyvänsä! Suojaa salaisuutesi!</fi>
+    <po>Twoja mgła wojny wygasła, a twoi wrogowie mogą wysłać zwiad w każdej chwili! Chroń swoje sekrety!</po>
+    <my>Kabus Pertempuran anda sudah luput, musuh anda boleh Meninjau bila-bila masa! Lindungilah kesulitan ketenteraan anda!</my>
+  </item>
+  <item>
+    <id>42</id>
+    <zh_CN>城内粮食资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Food Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內糧食資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內糧食資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>都市内の食糧生産高がまもなく通常レベルまで下がります。労働者をねぎらいましょう！</jp_JP>
+    <ko_KR>도시 내 식량 생산량이 이제 곧 원래 수준으로 감소합니다. 농장 일꾼은 추가 버프가 필요합니다!</ko_KR>
+    <nl>Je Voedsel Productie Bonus staat op het punt weer normaal te worden. Geef je werkers een nieuwe boost!</nl>
+    <de>Deine Nahrungsproduktion ist wieder auf den normalen Wert gefallen. Stärke deine Arbeiter mit einem weiteren Boost!</de>
+    <it>La produzione di cibo in città sta per tornare ai livelli normali, bisogna motivare di più i lavoratori!</it>
+    <pt>Seu bônus de produção de comida está prestes a voltar ao normal. Dê uma força aos seus trabalhadores!</pt>
+    <vn>Sản lượng lương thực trong thành sắp hạ xuống mức bình thường, nông dân của ngài cần một chút khích lệ!</vn>
+    <indo>Bonus Penghasilan Makanan anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</indo>
+    <fr>Votre Production de Nourriture va retrouver son état normal. Donnez à vos travailleurs un autre boost!</fr>
+    <es>Su Bono de Producción de Alimentos está a punto de regresar al estado normal. ¡Dé a sus trabajadores otro estímulo!</es>
+    <ar>إنتاج الغذاء في المدينة على وشك الانخفاض إلى المستوى العادي. عمالك بحاجة إلى التشجيع!</ar>
+    <ru>Производство провизии в Городе снизится до обычного уровня. Поддержите своих рабочих!</ru>
+    <se>Din Matproduktionsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>בונוס תוצרת האוכל עומד לחזור לרגיל. תן לעובדיך עוד בונוס!</heb>
+    <tr>Şehrin gıda kaynağı üretimi normal seviyeye düşecek. Çalışan işçilerin bazı teşviklere ihtiyacı var!</tr>
+    <th>โบนัสการผลิตเสบียงในเมืองกำลังลดลงสู่ระดับปกติ แรงงานของคุณต้องการบูสเตอร์เพิ่ม!</th>
+    <fi>Ruoantuotannon bonuksesi on palautumassa normaaliksi. Anna työläisille toinen boosti!</fi>
+    <po>Twój bonus do produkcji żywności wkrótce powróci do normy. Daj swoim pracownikom kolejny bonus!</po>
+    <my>Bonus Penghasilan Makanan anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</my>
+  </item>
+  <item>
+    <id>43</id>
+    <zh_CN>城内稀土资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Mineral Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內稀土資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內稀土資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>都市内のレアアース生産高がまもなく通常レベルまで下がります。労働者をねぎらいましょう！</jp_JP>
+    <ko_KR>도시 내 희토 생산량이 이제 곧 원래 수준으로 감소합니다. 희토장 일꾼은 추가 버프가 필요합니다!</ko_KR>
+    <nl>Je Mineralen Productie Bonus staat op het punt weer normaal te worden. Geef je werkers een nieuwe boost!</nl>
+    <de>Deine Mineralproduktion ist wieder auf den normalen Wert gefallen. Stärke deine Arbeiter mit einem weiteren Boost!</de>
+    <it>La produzione di terre rare in città sta per tornare ai livelli normali, bisogna motivare di più i lavoratori!</it>
+    <pt>Seu bônus de produção de terra-rara está prestes a voltar ao normal. Dê uma força aos seus trabalhadores!</pt>
+    <vn>Sản lượng đất hiếm trong thành sắp hạ xuống mức bình thường, công nhân của ngài cần một chút khích lệ!</vn>
+    <indo>Bonus Penghasilan Mineral anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</indo>
+    <fr>Votre Production de Minerai va retrouver son état normal. Donnez à vos travailleurs un autre boost!</fr>
+    <es>Su Bono de Producción de Minerales está a punto de regresar al estado normal. ¡Dé a sus trabajadores otro estímulo!</es>
+    <ar>إنتاج المعادن في المدينة على وشك الانخفاض إلى المستوى العادي. عمالك بحاجة إلى التشجيع!</ar>
+    <ru>Производство РЗЭ в Городе снизится до обычного уровня. Поддержите своих рабочих!</ru>
+    <se>城内稀土资源产出即将降低到普通水平，您的劳动者需要一些激励！</se>
+    <heb>城内稀土资源产出即将降低到普通水平，您的劳动者需要一些激励！</heb>
+    <tr>Şehrin mineral kaynağı üretimi normal seviyeye düşecek. Çalışan işçilerin bazı teşviklere ihtiyacı var!</tr>
+    <th>โบนัสการผลิตหินแร่ในเมืองกำลังลดลงสู่ระดับปกติ แรงงานของคุณต้องการบูสเตอร์เพิ่ม!</th>
+    <fi>城内稀土资源产出即将降低到普通水平，您的劳动者需要一些激励！</fi>
+    <po>Twój bonus do produkcji minerałów wkrótce powróci do normy. Daj swoim pracownikom kolejny bonus!</po>
+    <my>Bonus Penghasilan Mineral anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</my>
+  </item>
+  <item>
+    <id>44</id>
+    <zh_CN>城内钢铁资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Steel Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內鋼鐵資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內鋼鐵資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>都市内の鉄生産高がまもなく通常レベルまで下がります。労働者をねぎらいましょう！</jp_JP>
+    <ko_KR>도시 내 철광 생산량이 이제 곧 원래 수준으로 감소합니다. 철광장 일꾼은 추가 버프가 필요합니다!</ko_KR>
+    <nl>Je Staal Productie Bonus staat op het punt weer normaal te worden. Geef je werkers een nieuwe boost!</nl>
+    <de>Deine Stahlproduktion ist wieder auf den normalen Wert gefallen. Stärke deine Arbeiter mit einem weiteren Boost!</de>
+    <it>La produzione di ferro in città sta per tornare ai livelli normali, bisogna motivare di più i lavoratori!</it>
+    <pt>Seu bônus de produção de aço está prestes a voltar ao normal. Dê uma força aos seus trabalhadores!</pt>
+    <vn>Sản lượng quặng sắt trong thành sắp hạ xuống mức bình thường, công nhân của ngài cần một chút khích lệ!</vn>
+    <indo>Bonus Penghasilan Besi anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</indo>
+    <fr>Votre Production d'Acier va retrouver son état normal. Donnez à vos travailleurs un autre boost!</fr>
+    <es>Su Bono de Producción de Acero está a punto de regresar al estado normal. ¡Dé a sus trabajadores otro estímulo!</es>
+    <ar>إنتاج الحديد في المدينة على وشك الانخفاض إلى المستوى العادي. عمالك بحاجة إلى التشجيع!</ar>
+    <ru>Производство железа в Городе снизится до обычного уровня. Поддержите своих рабочих!</ru>
+    <se>城内钢铁资源产出即将降低到普通水平，您的劳动者需要一些激励！</se>
+    <heb>城内钢铁资源产出即将降低到普通水平，您的劳动者需要一些激励！</heb>
+    <tr>Şehrin demir kaynağı üretimi normal seviyeye düşecek. Çalışan işçilerin bazı teşviklere ihtiyacı var!</tr>
+    <th>โบนัสการผลิตเหล็กในเมืองกำลังลดลงสู่ระดับปกติ แรงงานของคุณต้องการบูสเตอร์เพิ่ม!</th>
+    <fi>城内钢铁资源产出即将降低到普通水平，您的劳动者需要一些激励！</fi>
+    <po>Twój bonus do produkcji stali wkrótce powróci do normy. Daj swoim pracownikom kolejny bonus!</po>
+    <my>Bonus Penghasilan Besi anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</my>
+  </item>
+  <item>
+    <id>45</id>
+    <zh_CN>城内石油资源产出即将降低到普通水平，您的劳动者需要一些激励！</zh_CN>
+    <en_US>Your Oil Production Bonus is about to revert to normal. Give your workers another boost!</en_US>
+    <zh_TW>城內石油資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_TW>
+    <zh_HK>城內石油資源產出即將降低到普通水準，您的勞動者需要一些激勵！</zh_HK>
+    <jp_JP>都市内の石油資源生産高がまもなく通常レベルまで下がります。労働者をねぎらいましょう！</jp_JP>
+    <ko_KR>도시 내 석유 생산량이 이제 곧 원래 수준으로 감소합니다. 정유센터 일꾼은 추가 버프가 필요합니다!</ko_KR>
+    <nl>Je Olie Productie Bonus staat op het punt weer normaal te worden. Geef je werkers een nieuwe boost!</nl>
+    <de>Deine Erdölproduktion ist wieder auf den normalen Wert gefallen. Stärke deine Arbeiter mit einem weiteren Boost!</de>
+    <it>La produzione di petrolio in città sta per tornare ai livelli normali, bisogna motivare di più i lavoratori!</it>
+    <pt>Seu bônus de produção de petróleo está prestes a voltar ao normal. Dê uma força aos seus trabalhadores!</pt>
+    <vn>Sản lượng dầu mỏ trong thành sắp hạ xuống mức bình thường, công nhân của ngài cần một chút khích lệ!</vn>
+    <indo>Bonus Penghasilan Minyak anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</indo>
+    <fr>Votre Production de Pétrole va retrouver son état normal. Donnez à vos travailleurs un autre boost!</fr>
+    <es>Su Bono de Producción de Petróleo está a punto de regresar al estado normal. ¡Dé a sus trabajadores otro estímulo!</es>
+    <ar>إنتاج النفط في المدينة على وشك الانخفاض إلى المستوى العادي.عمالك بحاجة إلى التشجيع!</ar>
+    <ru>Производство нефти в Городе снизится до обычного уровня. Поддержите своих рабочих!</ru>
+    <se>城内石油资源产出即将降低到普通水平，您的劳动者需要一些激励！</se>
+    <heb>城内石油资源产出即将降低到普通水平，您的劳动者需要一些激励！</heb>
+    <tr>Şehrin petrol kaynağı üretimi normal seviyeye düşecek. Çalışan işçilerin bazı teşviklere ihtiyacı var!</tr>
+    <th>โบนัสการผลิตน้ำมันในเมืองกำลังลดลงสู่ระดับปกติ แรงงานของคุณต้องการบูสเตอร์เพิ่ม!</th>
+    <fi>城内石油资源产出即将降低到普通水平，您的劳动者需要一些激励！</fi>
+    <po>Twój bonus do produkcji ropy wkrótce powróci do normy. Daj swoim pracownikom kolejny bonus!</po>
+    <my>Bonus Penghasilan Minyak anda bakal turun ke tahap biasa. Beri pekerja anda rangsangan!</my>
+  </item>
+  <item>
+    <id>46</id>
+    <zh_CN>城外采集速度即将降低到普通水平，您的采集部队需要一些激励！</zh_CN>
+    <en_US>Your Gather Speed Bonus is about to revert to normal. Give your gather army another boost!</en_US>
+    <zh_TW>城外採集速度即將降低到普通水準，您的採集部隊需要一些激勵！</zh_TW>
+    <zh_HK>城外採集速度即將降低到普通水準，您的採集部隊需要一些激勵！</zh_HK>
+    <jp_JP>都市外での採集速度がまもなく通常レベルまで下がります。採集部隊をねぎらいましょう！</jp_JP>
+    <ko_KR>도시 밖 채집 속도가 이제 곧 기초 속도로 내려갑니다. 채집 부대에게 채집 가속 버프로 사기를 올려주세요!</ko_KR>
+    <nl>Je Verzamelsnelheid Bonus staat op het punt weer normaal te worden. Geef je werkers een nieuwe boost!</nl>
+    <de>Dein Sammeltempo ist wieder auf den normalen Wert gefallen. Stärke deine Sammler mit einem weiteren Boost!</de>
+    <it>La velocità di raccolta fuori città sta per tornare ai livelli normali, bisogna motivare di più la squadra di raccolta!</it>
+    <pt>Seu bônus de velocidade de coleta está prestes a voltar ao normal. Dê uma força à equipe de coleta!</pt>
+    <vn>Tốc độ thu thập tài nguyên ngoài thành sắp hạ xuống mức bình thường, bộ đội thu thập của ngài cần một chút khích lệ!</vn>
+    <indo>Bonus Kelajuan Pengumpulan anda bakal turun ke tahap biasa. Beri pasukan pengumpulan anda rangsangan!</indo>
+    <fr>Votre Vitesse de Collecte va retrouver son état normal. Donnez à vos travailleurs un autre boost!</fr>
+    <es>Su Bono de Velocidad de Recopilación está a punto de regresar al estado normal. ¡Dé a su ejército de recopilación otro estímulo!</es>
+    <ar>سرعة الجمع خارج المدينة على وشك الانخفاض إلى المستوى العادي. قوات الجمع الخاصة بك بحاجة إلى التشجيع!</ar>
+    <ru>Добыча ресурсов вне Городе снизится до обычного уровня. Поддержите свои добывающие войска!</ru>
+    <se>Din Samlarhastighetsbonus är påväg att gå tillbaka till normal. Ge dina arbetare en boost!</se>
+    <heb>האצת מהירות האיסוף עומדת לחזור לרגיל. תן לצבא האיסוף שלך עוד בונוס!</heb>
+    <tr>Şehrin dışındaki toplama hızı normal seviyeye düşecek. Toplayıcı birliğinizin bazı teşviklere ihtiyacı var!</tr>
+    <th>ความเร็วรวบรวมนอกเมืองกำลังลดลงสู่ระดับปกติ กองทัพรวบรวมของคุณต้องการบูสเตอร์เพิ่ม!</th>
+    <fi>Keräämisnopeutesi bonus on palautumassa normaaliksi. Anna kerääville armeijoillesi toinen boosti!</fi>
+    <po>Twój bonus szybkości zbierania wkrótce powróci do normy. Daj swojej armii kolejny bonus!</po>
+    <my>Bonus Kelajuan Pengumpulan anda bakal turun ke tahap biasa. Beri pasukan pengumpulan anda rangsangan!</my>
+  </item>
+  <item>
+    <id>47</id>
+    <zh_CN>黑市商人带来了超值的货品，快来光顾吧！</zh_CN>
+    <en_US>Amazing new inventory at the Docks! Check it out!</en_US>
+    <zh_TW>黑市商人帶來了超值的貨品，快來光顧吧！</zh_TW>
+    <zh_HK>黑市商人帶來了超值的貨品，快來光顧吧！</zh_HK>
+    <jp_JP>闇市商人がお得な商品を仕入れてきました。さっそく見に行ってみましょう！</jp_JP>
+    <ko_KR>블랙마켓에 초가성비 상품이 입고되었습니다. 어서 가서 둘러보세요!</ko_KR>
+    <nl>Fantastische nieuwe inventaris bij de Dokken! Neem een kijkje!</nl>
+    <de>Am Dock sind neue Waren eingetroffen! Sieh sie dir einmal an!</de>
+    <it>I commercianti del mercato nero hanno portato beni dal valore super, vieni a dare un'occhiata!</it>
+    <pt>O comerciante do mercado negro trouxe um produto de alto valor, vá dar uma olha!</pt>
+    <vn>Thương nhân chợ đen mang tới vật phẩm giá trị, mau tới xem thử!</vn>
+    <indo>Inventori baru yang menakjubkan di Dok! Mari melihat!</indo>
+    <fr>De nouveaux objets bénéfiques arrivent au Quai! Allez vite voir!</fr>
+    <es>¡Increíble nuevo inventario en los Muelles! ¡Revíselo!</es>
+    <ar>احضر تاجر السوق السوداء بضائع قيمة، اذهب لزيارته بسرعة!</ar>
+    <ru>У торговца на Чёрном рынке новый товар. Спешите посмотреть!</ru>
+    <se>黑市商人带来了超值的货品，快来光顾吧！</se>
+    <heb>黑市商人带来了超值的货品，快来光顾吧！</heb>
+    <tr>Karaborsacı tüccarlar çok değerli ürünler getirdi. Gelin ve bir göz atın!</tr>
+    <th>พ่อค้าตลาดมืดมีสินค้าสุดคุ้มมากมาย รีบมาดูกันสิ!</th>
+    <fi>黑市商人带来了超值的货品，快来光顾吧！</fi>
+    <po>Niesamowity nowy ekwipunek w dokach! Sprawdź go!</po>
+    <my>Inventori baru yang menakjubkan di Dok! Mari melihat!</my>
+  </item>
+  <item>
+    <id>49</id>
+    <zh_CN>您的盟友组织了一场废墟攻坚战的大军，快来参与挑战！</zh_CN>
+    <en_US>Your ally has set a Rally on the City Ruins! Join now!</en_US>
+    <zh_TW>您的盟友組織了一場廢墟攻堅戰的大軍，快來參與挑戰！</zh_TW>
+    <zh_HK>您的盟友組織了一場廢墟攻堅戰的大軍，快來參與挑戰！</zh_HK>
+    <jp_JP>盟友が廃墟攻撃戦を開始しました！今すぐ参戦しましょう！</jp_JP>
+    <ko_KR>연맹원이 폐허 공성전을 발동했습니다! 어서 집결 전투에 가담해 주세요!</ko_KR>
+    <nl>Je bondgenoot heeft een Verzameling ingesteld op de Stad Ruïnes! Doe nu mee!</nl>
+    <de>Ein Alliierter hat ein Versammeln für die Stadtruinen eingeleitet! Schließe dich ihm an!</de>
+    <it>Un tuo alleato ha orgnanizzato un grande contingente per la battaglia di attacco alle rovine, partecipa alla sfida!</it>
+    <pt>Seu aliado organizou um grande exército para a batalha das ruínas, venha e participe!</pt>
+    <vn>Minh hữu của ngài tổ chức một đại quân tấn công phế tích, nhanh tới tham chiến nào!</vn>
+    <indo>Sekutu anda telah hantar Perhimpunan dalam Pertempuran Runtuhan! Sertailah mereka sekarang!</indo>
+    <fr>Votre allié a initié un Ralliement contre les Ruines de Ville! Joignez-vous à la fête!</fr>
+    <es>¡Su aliado ha convocado una Movilización en las Ruinas de Ciudad! ¡Únase ahora!</es>
+    <ar>قام حليفك بالحشد لشن معركة الأنقاض، سارع بالمشاركة في التحدي!</ar>
+    <ru>Ваш союзник собрал армию для Штурма Руин. Скорее примите участие!</ru>
+    <se>您的盟友组织了一场废墟攻坚战的大军，快来参与挑战！</se>
+    <heb>您的盟友组织了一场废墟攻坚战的大军，快来参与挑战！</heb>
+    <tr>Müttefik dostlarınız harabe savaşı için büykü bir ordu oluşturdu. Gelin ve sizde savaşa katılın!</tr>
+    <th>พันธมิตรของคุณกำลังรวมพลในสงครามซากเมือง รีบไปร่วมท้ารบกันเถอะ!</th>
+    <fi>您的盟友组织了一场废墟攻坚战的大军，快来参与挑战！</fi>
+    <po>Twój sojusznik ustawił rajd na ruiny miasta! Dołącz teraz!</po>
+    <my>Sekutu anda telah hantar Perhimpunan dalam Pertempuran Runtuhan! Sertailah mereka sekarang!</my>
+  </item>
+  <item>
+    <id>55</id>
+    <zh_CN>贸易马车已经装卸完毕，快来收取你的奖励！</zh_CN>
+    <en_US>The Cargo Cart has finished unloading! Come collect your reward!</en_US>
+    <zh_TW>貿易馬車已經裝卸完畢，快來收取你的獎勵！</zh_TW>
+    <zh_HK>貿易馬車已經裝卸完畢，快來收取你的獎勵！</zh_HK>
+    <jp_JP></jp_JP>
+    <ko_KR>포장마차의 화물이 도착했습니다. 빨리 보상을 수령하십시오!</ko_KR>
+    <nl>De Vracht Kaart is klaar met lossen! Kom uw beloning ophalen!</nl>
+    <de>Die Ladung is voll geladen, bitte sammeln Sie Ihre Belohnung!</de>
+    <it>Il carrello del Cargo ha terminato lo scaricamento! Vieni a raccogliere la tua ricompensa!</it>
+    <pt>The Cargo Cart has finished unloading! Come collect your reward!</pt>
+    <vn>The Cargo Cart has finished unloading! Come collect your reward!</vn>
+    <indo>The Cargo Cart has finished unloading! Come collect your reward!</indo>
+    <fr>Le chariot de chargement a fini de décharger! Venez recueillir votre récompense!</fr>
+    <es>La carretilla de Cargo ha terminado de descargar. ¡Ven a cobrar tu recompensa!</es>
+    <ar>لقد انتهى تفريغ عربة البضائع! تعال واجمع المكافأة الخاصة بك!</ar>
+    <ru>Закончена разгрузка Грузовой Тележки! Забирай свою награду!</ru>
+    <se>Lastvagnen har slutfört sin avlastning! Kom och samla din belöning!</se>
+    <heb>The Cargo Cart has finished unloading! Come collect your reward!</heb>
+    <tr>Kargo arabası yükünü boşaltmayı bitirdi! Gel ve ödülünü topla!</tr>
+    <th>รถเข็นสินค้าได้ระบายของออกหมดแล้ว! มารับรางวัลของท่านเถอะ!</th>
+    <fi>Rahtikuorma on purettu! Kerää palkinnot!</fi>
+    <po>The Cargo Cart has finished unloading! Come collect your reward!</po>
+    <my>The Cargo Cart has finished unloading! Come collect your reward!</my>
+  </item>
+  <item>
+    <id>58</id>
+    <zh_CN>敌人正向您的资源田发起进攻，请注意防御</zh_CN>
+    <en_US>Enemies are marching on your resource tile! Defend!</en_US>
+    <zh_TW>敵人正向您的資源田發起進攻，請注意防禦</zh_TW>
+    <zh_HK>敵人正向您的資源田發起進攻，請注意防禦</zh_HK>
+    <jp_JP>敵があなたの資源地に向かって進撃をはじめました。防御態勢をとってください。</jp_JP>
+    <ko_KR>적군이 지휘관님의 지원지에 공격을 발동했습니다. 방어에 주의해 주세요!</ko_KR>
+    <nl>Vijanden marcheren op je grondstof tegel! Verdedig!</nl>
+    <de>Feinde marschieren zu deinem Ressourcenfeld! Verteidige es!</de>
+    <it>Il nemico sta attaccondo la tua area di risorse, difenditi</it>
+    <pt>Os inimigos estão marchando em seu campo de recursos! Defenda-se!</pt>
+    <vn>Kẻ địch đang phát động tấn công mỏ tài nguyên của ngài, hãy chú ý phòng ngự!</vn>
+    <indo>Musuh sedang menyerang lombong anda! Pertahankannya!</indo>
+    <fr>Des ennemis attaquent votre mine de ressources. Venez défendre!</fr>
+    <es>¡Los enemigos están marchando hacia su enclave de recursos! ¡Defiéndase!</es>
+    <ar>قام العدو بشن هجوم على حقول الموارد الخاصة بك، يرجى الانتباه والدفاع عنها</ar>
+    <ru>Враг атакует ваш ресурсный рудник. Защитите его!</ru>
+    <se>Fienden marsherar mot din resursruta! Försvara!</se>
+    <heb>האויבים צועדים אל עבר מכרה המשאבים שלך ! הגן עליו!</heb>
+    <tr>Düşman kaynak bölgene saldırı başlattı. Lütfen savunmaya dikkat edin</tr>
+    <th>ศัตรูกำลังจะบุกโจมตีแปลงทรัพยากรของคุณ จงเตรียมการป้องกันให้พร้อม!</th>
+    <fi>Vihollinen marssii resurssilaattaasi kohti! Puolustaudu!</fi>
+    <po>Wrogowie maszerują na twoje pole surowców! Broń go!</po>
+    <my>Musuh sedang menyerang lombong anda! Pertahankannya!</my>
+  </item>
+  <item>
+    <id>59</id>
+    <zh_CN>您的资源田被敌人攻击了</zh_CN>
+    <en_US>Your resource tile has been attacked</en_US>
+    <zh_TW>您的資源田被敵人攻擊了</zh_TW>
+    <zh_HK>您的資源田被敵人攻擊了</zh_HK>
+    <jp_JP>あなたの資源地が敵に攻撃されました。</jp_JP>
+    <ko_KR>지휘관님의 자원지가 적군의 공격을 받았습니다.</ko_KR>
+    <nl>Je grondstof tegel werrd aangevallen</nl>
+    <de>Dein Ressourcenfeld wurde angegriffen.</de>
+    <it>La tua area di risorse è stata attaccata dal nemico</it>
+    <pt>Seu campo de recursos foi atacado</pt>
+    <vn>Mỏ tài nguyên của ngài đã bị kẻ địch tấn công!</vn>
+    <indo>Lombong anda telah diserang</indo>
+    <fr>Votre mine de ressources a été attaquée.</fr>
+    <es>Su enclave de recursos ha sido atacado</es>
+    <ar>تعرضت حقول الموارد الخاص بك للهجوم من قبل العدو</ar>
+    <ru>Ваш ресурсный рудник атакован!</ru>
+    <se>Din resursruta har blivit attackerad!</se>
+    <heb>מכרה המשאבים שלך מותקף!</heb>
+    <tr>Kaynak bölgeniz düşman tarafından saldırıya uğradı</tr>
+    <th>แปลงทรัพยากรของคุณถูกศัตรูโจมตีแล้ว!</th>
+    <fi>Resurssilaattaasi on hyökätty</fi>
+    <po>Twoje pole surowców zostało zaatakowane</po>
+    <my>Lombong anda telah diserang</my>
+  </item>
+  <item>
+    <id>60</id>
+    <zh_CN>敌人正向您的联盟建筑发起进攻，请提高警惕，注意防御</zh_CN>
+    <en_US>An enemy is marching on you! Be cautious, and remember to defend.</en_US>
+    <zh_TW>敵人正向您的聯盟建築發起進攻，請提高警惕，注意防禦</zh_TW>
+    <zh_HK>敵人正向您的聯盟建築發起進攻，請提高警惕，注意防禦</zh_HK>
+    <jp_JP>敵があなたの同盟建造物に向かって進撃をはじめました。直ちに警戒を強め防御態勢をとってください。</jp_JP>
+    <ko_KR>적군이 지휘관님의 연맹 건물에 대해 공격을 발동했습니다. 경계를 늦추지 말고 철저히 방어해 주세요.</ko_KR>
+    <nl>Er marcheert een vijand naar je! Wees voorzichtig, en vergeet niet te verdedigen.</nl>
+    <de>Ein Feind marschiert zu dir! Sei vorsichtig und achte auf deine Verteidigung.</de>
+    <it>Il nemico sta attaccando un edificio della tua alleanza, stai attento e difenditi</it>
+    <pt>Um inimigo está marchando para atacar a construção do seu aliado, lembre-se de se defender.</pt>
+    <vn>Kẻ địch đang phát động tấn công kiến trúc liên minh của ngài, hãy đề cao cảnh giác và chú ý phòng ngự!</vn>
+    <indo>Seorang musuh sedang menyerang anda! Sila hati-hati dan pertahankannya.</indo>
+    <fr>Des troupes ennemies marchent vers votre Ville! Venez vite vous défendre.</fr>
+    <es>¡Un enemigo está marchando hacia usted! Sea cauteloso, no olvide defenderse.</es>
+    <ar>قام العدو بشن هجوم على مباني تحالفك، يرجى الحذر والدفاع عنها</ar>
+    <ru>Враг напал на постройку вашего Альянса. Общая тревога! Защитите её!</ru>
+    <se>En fiende marscherar mot dig! Var försiktig, och kom ihåg att försvara.</se>
+    <heb>האויב צועד אל עבר הטירה שלך! הזהר וזכור להגן.</heb>
+    <tr>Düşman birlik binalarınıza karşı saldırı başlattı. Dikkatli olun ve savunmaya dikkat edin</tr>
+    <th>ศัตรูกำลังมุ่งไปโจมตีสิ่งปลูกสร้างสมาพันธ์ของคุณ จงระวังภัย และเตรียมการป้องกันให้พร้อม!</th>
+    <fi>Vihollinen marssii sinua kohti! Ole varuillasi ja muista puolustautua.</fi>
+    <po>Wróg maszeruje na ciebie! Bądź ostrożny i pamiętaj, aby się bronić.</po>
+    <my>Seorang musuh sedang menyerang anda! Sila hati-hati dan pertahankannya.</my>
+  </item>
+  <item>
+    <id>61</id>
+    <zh_CN>您的联盟建筑被敌人攻击了，注意防御敌人再次来袭，及时灭火</zh_CN>
+    <en_US>Your Alliance Building was attacked by enemies. Defend against more attacks, and remember to extinguish the fire.</en_US>
+    <zh_TW>您的聯盟建築被敵人攻擊了，注意防禦敵人再次來襲，及時滅火</zh_TW>
+    <zh_HK>您的聯盟建築被敵人攻擊了，注意防禦敵人再次來襲，及時滅火</zh_HK>
+    <jp_JP>あなたの同盟建造物が敵に攻撃されました。直ちに消火し、防御態勢をとって次の攻撃に備えてください。</jp_JP>
+    <ko_KR>지휘관님의 연맹 건물이 적군에게 공격을 받았습니다. 재차 습격에 주의하며 적시에 화재를 진압해 주세요!</ko_KR>
+    <nl>Je Alliantie Gebouw werd aangevallen door vijanden. Verdedig het tegen meer aanvallen, en vergeet niet de brand te blussen.</nl>
+    <de>Dein Allianzgebäude wurde von Feinden angegriffen. Verteidige es gegen weitere Angriffe und lösche das Feuer.</de>
+    <it>Un edificio della tua alleanza è stato attaccato dal nemico, difenditi ancora dall'invasione nemica, estingui le fiamme in tempo</it>
+    <pt>Seu edifício da aliança foi atacado por inimigos. Defenda-se contra mais ataques e lembre-se de apagar o fogo a tempo.</pt>
+    <vn>Kiến trúc liên minh của ngài đã bị kẻ địch tấn công, hãy chú ý phòng ngự trước những lần tập kích sau của kẻ địch và dập lửa kịp thời!</vn>
+    <indo>Bangunan Sekutu anda diserang oleh musuh. Buatlah pertahanan sebelum mereka menyerang lagi, jangan lupa untuk memadamkan api.</indo>
+    <fr>Des ennemis ont attaqués Votre Bâtiment d'Alliance. Venez le défendre!</fr>
+    <es>Su Edificio de Alianza fue atacado por enemigos. Defiéndase de más ataques y recuerde extinguir el fuego.</es>
+    <ar>تعرضت مباني تحالفك للهجوم من قبل العدو، أحترس من هجمات العدو القادمة، وقم بإطفاء الحريق في أسرع وقت ممكن</ar>
+    <ru>Постройка вашего Альянса была атакована, защититесь от повторных атак и потушите пожар!</ru>
+    <se>Er alliansbyggnad blev anfallen av fiender. Försvara mot fler attacker, och kom ihåg att släcka elden.</se>
+    <heb>מבנה הברית שלך הותקף על ידי אויבים הגן מפני מתקפות נוספות וזכור לכבות את השרפה.</heb>
+    <tr>Müttefik binanız düşman tarafından saldırıya uğradı. Düşmanın tekrar saldırı ihtimaline karşı savunmaya dikkat et ve yangını zamanında söndür.</tr>
+    <th>สิ่งปลูกสร้างสมาพันธ์ของคุณถูกศัตรูโจมตีแล้ว จงเตรียมป้องกันการบุกโจมตีอีกครั้งของศัตรู และรีบดับไฟให้ทัน</th>
+    <fi>Liittoumasi rakennusta vastaan on hyökätty. Puolustaudu muilta hyökkäyksiltä ja muista sammuttaa palot.</fi>
+    <po>Twój budynek sojuszu został zaatakowany przez wrogów. Broń się przed kolejnymi atakami i pamiętaj, aby ugasić pożar.</po>
+    <my>Bangunan Sekutu anda diserang oleh musuh. Buatlah pertahanan sebelum mereka menyerang lagi, jangan lupa untuk memadamkan api.</my>
+  </item>
+  <item>
+    <id>62</id>
+    <zh_CN>您的部队已经完成晋级!</zh_CN>
+    <en_US>Your troops have been Promoted!</en_US>
+    <zh_TW>您的部隊已經完成晉級!</zh_TW>
+    <zh_HK>您的部隊已經完成晉級!</zh_HK>
+    <jp_JP>兵士の昇格が完了しました!</jp_JP>
+    <ko_KR>부대 진급이 완료되었습니다.</ko_KR>
+    <nl>Uw troepen zijn gepromoveerd!</nl>
+    <de>Ihre Truppen sind aufgestiegen!</de>
+    <it>Le Truppe sono state promosse!</it>
+    <pt>Your troops have been Promoted!</pt>
+    <vn>Your troops have been Promoted!</vn>
+    <indo>Your troops have been Promoted!</indo>
+    <fr>Vos troupes ont été promues!</fr>
+    <es>Your troops have been Promoted!</es>
+    <ar>تم ترقية القوات الخاصة بك!</ar>
+    <ru>Ваши солдаты стали продвинутыми!</ru>
+    <se>Dina trupper har blivit uppgraderade!</se>
+    <heb>החיילים שלך קודמו!</heb>
+    <tr>Birliklerin terfi ettirildi!</tr>
+    <th>ทหารของท่านอัพเกรดแล้ว!</th>
+    <fi>Joukkosi on ylennetty!</fi>
+    <po>Your troops have been Promoted!</po>
+    <my>Your troops have been Promoted!</my>
+  </item>
+  <item>
+    <id>63</id>
+    <zh_CN>受伤的部队已经完成治疗，召集他们去战斗吧！</zh_CN>
+    <en_US>Your Wounded troops are healed. Collect them and let the war rage on!</en_US>
+    <zh_TW>受傷的部隊已經完成治療，召集他們去戰鬥吧！</zh_TW>
+    <zh_HK>受傷的部隊已經完成治療，召集他們去戰鬥吧！</zh_HK>
+    <jp_JP>負傷部隊の治療が終了しました。早速出征させましょう！</jp_JP>
+    <ko_KR>부상병 치료를 완료했습니다. 어서 부대를 소집해 전투에 참가해 주세요!</ko_KR>
+    <nl>Je Gewonde troepen zijn genezen. Verzamel ze en laat de oorlog verder woeden!</nl>
+    <de>Deine verwundeten Truppen wurden geheilt. Sammle sie ein und sende sie wieder in die Schlacht!</de>
+    <it>Le truppe ferite sono state curate, convocale per andare a combattere!</it>
+    <pt>Suas tropas feridas estão curadas. Chame-as para participar da batalha!</pt>
+    <vn>Bộ đội bị thương đã được chữa trị, triệu tập bọn họ đi chiến đấu nào!</vn>
+    <indo>Pasukan anda yang Cedera sudah pulih. Himpukan mereka untuk berperang lagi!</indo>
+    <fr>Vos troupes blessées ont été soignées. Collectez-les et que la guerre fasse rage!</fr>
+    <es>Sus tropas Heridas han sido curadas. ¡Reúnalas y que comience la guerra!</es>
+    <ar>تم الانتهاء من علاج الجرحى من القوات. قم باستدعائهم للذهاب إلى القتال!</ar>
+    <ru>Все раненые бойцы вылечены. Призовите их в строй!</ru>
+    <se>Dina sårade soldater är läkta. Hämta dem och låt kriget fortsätta</se>
+    <heb>החיילים הפצועים שלך החלימו. אסוף אותם ותן למלחמה לעלות!</heb>
+    <tr>Yaralanan birliklerin tedavisi tamamladı ve tekrar savaşa çağrıldı!</tr>
+    <th>รักษากองทัพที่บาดเจ็บเสร็จแล้ว เรียกตัวพวกเขาไปสู้รบสิ!</th>
+    <fi>Haavoittuneet joukkosi on parannettu. Kerää ne ja anna sodan raivota!</fi>
+    <po>Twoje ranne jednoski są uzdrawiane. Zbierz je i pozwól się zemścić!</po>
+    <my>Pasukan anda yang Cedera sudah pulih. Himpukan mereka untuk berperang lagi!</my>
+  </item>
+  <item>
+    <id>64</id>
+    <zh_CN>您可以进行一次免费的副官招募了！</zh_CN>
+    <en_US>You can recruit a free Officer!</en_US>
+    <zh_TW>您可以進行一次免費的副官招募了！</zh_TW>
+    <zh_HK>您可以進行一次免費的副官招募了！</zh_HK>
+    <jp_JP>副官を無料で1回募集できます！</jp_JP>
+    <ko_KR>장교 모집을 무료로 1회 진행할 수 있습니다!</ko_KR>
+    <nl>Je kan een gratis Held rekruteren!</nl>
+    <de>Du kannst einen kostenlosen Offizier rekrutieren!</de>
+    <it>Puoi eseguire il reclutamento eroe gratis una volta!</it>
+    <pt>Você pode recrutar um herói grátis!</pt>
+    <vn>Ngài đã có thể tiến hành 1 lần chiêu mộ Hero miễn phí!</vn>
+    <indo>Anda boleh merekrut seorang Pegawai secara percuma!</indo>
+    <fr>Vous pouvez recruter un Héros gratuit!</fr>
+    <es>¡Puede reclutar un Oficial de gratis!</es>
+    <ar>يمكنك القيام بتجنيد الضابط لمرة واحدة مجاناً!</ar>
+    <ru>Вы можете бесплатно завербовать одного героя!</ru>
+    <se>您可以进行一次免费的副官招募了！</se>
+    <heb>您可以进行一次免费的副官招募了！</heb>
+    <tr>Ücretsiz olarak 1 defa kahraman işe alabilirsiniz!</tr>
+    <th>คุณสามารถรับสมัครเจ้าหน้าที่ฟรีได้ 1 ครั้ง!</th>
+    <fi>您可以进行一次免费的副官招募了！</fi>
+    <po>Możesz zrekrutować darmowego oficera!</po>
+    <my>Anda boleh merekrut seorang Pegawai secara percuma!</my>
+  </item>
+  <item>
+    <id>66</id>
+    <zh_CN>您的世界进入了新的阶段，重建人类文明的希望更大了！</zh_CN>
+    <en_US>Your Nation has entered a new Phase! Restore glory to human civilization!</en_US>
+    <zh_TW>您的世界進入了新的階段，重建人類文明的希望更大了！</zh_TW>
+    <zh_HK>您的世界進入了新的階段，重建人類文明的希望更大了！</zh_HK>
+    <jp_JP>あなたのワールドは新たな段階に入り、人類文明の再建にまた一歩近づきました！</jp_JP>
+    <ko_KR>지휘관님의 세계가 새로운 단계에 진입했습니다. 인류 문명 재건의 날이 머지않았습니다!</ko_KR>
+    <nl>Je Wereld is een nieuwe Fase ingegaan! Herstel de menselijke beschaving in zijn glorie!</nl>
+    <de>Deine Welt ist in eine neue Phase eingetreten! Führe die Menschheit zu einer neuen Blüte!</de>
+    <it>Il tuo mondo è entrato in una nuova fase, rendi la speranza della civiltà umana ancora più grande!</it>
+    <pt>Seu mundo entrou em uma nova fase! Restaure a glória da civilização humana!</pt>
+    <vn>Thế giới của ngài đã tiến vào giai đoạn mới, niềm hy vọng kiến tạo lại văn minh nhân loại ngày một lớn!</vn>
+    <indo>Dunia anda sudah masuk ke Fasa baru! Kembalikan kegemilangan tamadun manusia!</indo>
+    <fr>Votre monde est entré dans une nouvelle phase! Restaurez la gloire de la civilisation humaine!</fr>
+    <es>¡Su Mundo ha entrado en una nueva Etapa! ¡Restaure la gloria de la civilización humana!</es>
+    <ar>دخل عالمك في مرحلة جديدة، وأصبح الأمل في إعادة بناء الحضارة الإنسانية أكبر!</ar>
+    <ru>Вы вошли в новый этап мирового развития. Надежда на спасение человечества возросла!</ru>
+    <se>您的世界进入了新的阶段，重建人类文明的希望更大了！</se>
+    <heb>您的世界进入了新的阶段，重建人类文明的希望更大了！</heb>
+    <tr>Dünyanız yeni bir aşamaya girdi ve uygarlığı yeniden inşa etme umudu daha da yükseldi!</tr>
+    <th>โลกของคุณเข้าสู่ระดับใหม่แล้ว ความหวังในการกอบกู้อารยธรรมมนุษย์อยู่ไม่ไกลแล้ว!</th>
+    <fi>您的世界进入了新的阶段，重建人类文明的希望更大了！</fi>
+    <po>Twój świat wszedł w nową fazę! Przywróć chwałę cywilizacji!</po>
+    <my>Dunia anda sudah masuk ke Fasa baru! Kembalikan kegemilangan tamadun manusia!</my>
+  </item>
+  <item>
+    <id>67</id>
+    <zh_CN>在全世界指挥官的努力下，我们又达成了一个伟大的目标！</zh_CN>
+    <en_US>Thanks to the hard work of all commanders, we have accomplished an amazing goal!</en_US>
+    <zh_TW>在全世界指揮官的努力下，我們又達成了一個偉大的目標！</zh_TW>
+    <zh_HK>在全世界指揮官的努力下，我們又達成了一個偉大的目標！</zh_HK>
+    <jp_JP>ワールド全ての指揮官のたゆまぬ努力のおかげで、また一つ大きな目標が達成されました！</jp_JP>
+    <ko_KR>전 세계 지휘관님의 노고에 힙입어 위대한 목표를 또 한 번 달성하였습니다!</ko_KR>
+    <nl>Dankzij al het harde werk van alle commandanten, hebben we een geweldig doel bereikt!</nl>
+    <de>Dank der harten Arbeit aller Kommandanten haben wir ein fantastisches Ziel erreicht!</de>
+    <it>Grazie agli sforzi dei comandanti in tutto il mondo, abbiamo raggiunto un grande obiettivo!</it>
+    <pt>Graças ao trabalho duro de todos os comandantes, nós conseguimos alcançar um objetivo incrível!</pt>
+    <vn>Dưới sự nỗ lực và đoàn kết của chỉ huy trên toàn thế giới, chúng ta lại hoàn thành thêm 1 mục tiêu vĩ đại!</vn>
+    <indo>Di bawah usaha semua komander, kita telah mencapai satu matlamat yang menakjubkan!</indo>
+    <fr>Grâce au travail de tous les Commandants, vous avons atteint un objectif important!</fr>
+    <es>Gracias al arduo trabajo de todos los comandantes, ¡hemos alcanzado una meta increíble!</es>
+    <ar>بفضل الجهود التي يبذلها قادة العالم، تمكنا من تحقيق أهداف عظيمة!</ar>
+    <ru>Благодаря усилиям всех Командиров мы достигли великой цели!</ru>
+    <se>在全世界指挥官的努力下，我们又达成了一个伟大的目标！</se>
+    <heb>在全世界指挥官的努力下，我们又达成了一个伟大的目标！</heb>
+    <tr>Dünyanın dört bir yanındaki komutanların çabalarıyla büyük bir hedefe ulaştık!</tr>
+    <th>ด้วยความทุ่มเทของผู้บัญชาการจากทั่วโลก ทำให้พวกเราบรรลุเป้าหมายอันยิ่งใหญ่อีก 1 อย่างแล้ว!</th>
+    <fi>在全世界指挥官的努力下，我们又达成了一个伟大的目标！</fi>
+    <po>Dzięki ciężkiej pracy wszystkich dowódców udało nam się osiągnąć niesamowity cel!</po>
+    <my>Di bawah usaha semua komander, kita telah mencapai satu matlamat yang menakjubkan!</my>
+  </item>
+  <item>
+    <id>68</id>
+    <zh_CN>防御塔升级完成，您的城市更加固若金汤！</zh_CN>
+    <en_US>Defense Tower upgrade complete! Your city just got stronger!</en_US>
+    <zh_TW>防禦塔升級完成，您的城市更加固若金湯！</zh_TW>
+    <zh_HK>防禦塔升級完成，您的城市更加固若金湯！</zh_HK>
+    <jp_JP>防御塔のアップグレードが完了しました。あなたの都市はまた難攻不落に近づきました！</jp_JP>
+    <ko_KR>방어탑 레벨업 완료! 도시 방비가 철옹성처럼 견고해 집니다!</ko_KR>
+    <nl>Verdedigingstoren upgrade voltooid! Je stad is net sterker geworden!</nl>
+    <de>Die Aufwertung des Verteidigungsturms ist abgeschlossen! Deine Stadt ist stärker geworden!</de>
+    <it>Aggiornamento torre di difesa completato, la tua città si è fortificata!</it>
+    <pt>Atualização da torre de defesa concluída! Sua cidade ficou mais forte!</pt>
+    <vn>Tháp phòng ngự đã thăng cấp, thành phố của ngài đã được gia cố càng thêm vững chắc!</vn>
+    <indo>Menara Pertahanan sudah naik taraf! Bandar anda menjadi lebih kukuh!</indo>
+    <fr>Amélioration de Tour de Défense terminée! Votre Ville devient plus puissante!</fr>
+    <es>¡Actualización de la Torre Defensiva completa! ¡Su ciudad se ha fortalecido!</es>
+    <ar>تم الانتهاء من ترقية برج الدفاع، وأصبحت مدينتك محصنة بشكل أكبر!</ar>
+    <ru>Защитная башня улучшена. Ваш Город стал неприступной крепостью!</ru>
+    <se>防御塔升级完成，您的城市更加固若金汤！</se>
+    <heb>防御塔升级完成，您的城市更加固若金汤！</heb>
+    <tr>Savunma kulesi yükseltme işlemi tamamlandı. Şehriniz daha da sağlamlaştı!</tr>
+    <th>อัพเกรดหอป้องกันเสร็จสิ้น เมืองของคุณแข็งแกร่งขึ้นแล้ว!</th>
+    <fi>防御塔升级完成，您的城市更加固若金汤！</fi>
+    <po>Ulepszenie wieży obronnej zakończone! Twoje miasto stało się silniejsze!</po>
+    <my>Menara Pertahanan sudah naik taraf! Bandar anda menjadi lebih kukuh!</my>
+  </item>
+  <item>
+    <id>69</id>
+    <zh_CN>车场科技研究完成，快来看看您全新的车队！</zh_CN>
+    <en_US>Fleet Technology research complete. Come check out your new fleet!</en_US>
+    <zh_TW>車場科技研究完成，快來看看您全新的車隊！</zh_TW>
+    <zh_HK>車場科技研究完成，快來看看您全新的車隊！</zh_HK>
+    <jp_JP>車両工場テクノロジーのアップグレードが完了しました。早速新しい車列を確認してみましょう！</jp_JP>
+    <ko_KR>차고의 과학기술 연구 완료! 새로워진 차량 대열을 어서 확인해 보세요!</ko_KR>
+    <nl>Vloot Technologie onderzoek voltooid. Kom je nieuwe vloot bekijken!</nl>
+    <de>Die Verband-Technologieforschung ist abgeschlossen. Sieh dir deinen neuen Verband an!</de>
+    <it>Ricerca tecnologica garage completata, vieni a vedere la tua flotta completamente nuova!</it>
+    <pt>Pesquisa de tecnologia de frotas concluída. Confira sua nova frota!</pt>
+    <vn>Công nghệ bãi xe đã nghiên cứu xong, nhanh tới chiêm ngưỡng đội xe mới của ngài!</vn>
+    <indo>Penyelidikan Teknologi Armada sudah lengkap. Mari lihat armada baru anda!</indo>
+    <fr>Recherche de Technologie de Flotte terminée! Venez voir votre nouvelle flotte!</fr>
+    <es>Investigación de Tecnología de Flota completa. ¡Venga y revise su nueva flota!</es>
+    <ar>تم الانتهاء من دراسة تقنية المركبات، سارع لمشاهدة مركباتك الجديدة!</ar>
+    <ru>Изучение технологий на Автозаводе закончено, посмотрите обновлённую автоколонну!</ru>
+    <se>车场科技研究完成，快来看看您全新的车队！</se>
+    <heb>车场科技研究完成，快来看看您全新的车队！</heb>
+    <tr>Otopark teknolojisi araştırması tamamlandıktan sonra gelin ve yeni birliğinize bakın!</tr>
+    <th>วิจัยเทคโนโลยีโรงรถเสร็จสิ้นแล้ว ไปดูยานพาหนะใหม่ของคุณกันเถอะ!</th>
+    <fi>车场科技研究完成，快来看看您全新的车队！</fi>
+    <po>Zakończono badania technologii floty. Sprawdź swoją nową flotę!</po>
+    <my>Penyelidikan Teknologi Armada sudah lengkap. Mari lihat armada baru anda!</my>
+  </item>
+  <item>
+    <id>70</id>
+    <zh_CN>城市争夺战即将开始！士兵们在等待您的命令！</zh_CN>
+    <en_US>The Crown War is about to begin! Come online and prepare for battle!</en_US>
+    <zh_TW>城市爭奪戰即將開始！士兵們在等待您的命令！</zh_TW>
+    <zh_HK>城市爭奪戰即將開始！士兵們在等待您的命令！</zh_HK>
+    <jp_JP>都市争奪戦がまもなく開始します。 戦闘の準備をしてください!</jp_JP>
+    <ko_KR>도시 쟁탈전이 곧 시작됩니다! 병사들이 지휘관님의 출전 명령을 기다리고 있습니다!</ko_KR>
+    <nl>De Kroon Oorlog staat op het punt te beginnen! Kom oplijn en bereid je voor op de strijd!</nl>
+    <de>Der Elitekrieg beginnt! Sei bereit für den Kampf!</de>
+    <it>The Crown War is about to begin! Come online and prepare for battle!</it>
+    <pt>A Guerra da Coroa está prestes a começar! Venha online e prepare-se para a batalha!</pt>
+    <vn>Cuộc chiến Giành Ngôi vương sắp bắt đầu. Hãy online ngay và chuẩn bị cho cuộc chiến.</vn>
+    <indo>The Crown War is about to begin! Come online and prepare for battle!</indo>
+    <fr>La guerre de Couronne est sur le point de commencer! Venez en ligne et préparez-vous à la bataille!</fr>
+    <es>La Guerra de la Corona está a punto de comenzar! ¡Venga en línea y prepárese para la batalla!</es>
+    <ar>حرب التاج على وشك البدء! سجل دخولك واستعد للمعركة!</ar>
+    <ru>Война за Корону скоро начнется! Заходите в игру и приготовьтесь к битве!</ru>
+    <se>Krongkriget är påväg att börja! Kom online och förbered för strid!</se>
+    <heb>המלחמה על הכתר תתחיל בכל רגע! היכנס והתכונן לקרב!</heb>
+    <tr>Kraliyet Savaşı başlamak üzeredir! Çevrimiçi olun ve savaşa hazırlanın!</tr>
+    <th>สงครามชิงมงกุฎกำลังจะเริ่มแล้ว โปรดเตรียมตัวให้พร้อมสู้</th>
+    <fi>Kruunusota on alkamaisillaan! Kirjaudu sisään ja valmistaudu taistoon!</fi>
+    <po>The Crown War is about to begin! Come online and prepare for battle!</po>
+    <my>The Crown War is about to begin! Come online and prepare for battle!</my>
+  </item>
+  <item>
+    <id>71</id>
+    <zh_CN>您的联盟有新日程到期，请及时上线查看！</zh_CN>
+    <en_US>Your Alliance's scheduled event is starting soon. Check it out!</en_US>
+    <zh_TW>您的聯盟有新日程到期，請及時上線查看！</zh_TW>
+    <zh_HK>您的聯盟有新日程到期，請及時上線查看！</zh_HK>
+    <jp_JP>所属同盟に期限間近の日程があります、直ぐにログインして確認してください！</jp_JP>
+    <ko_KR>예정일이 임박한 연맹 일정이 있습니다. 어서 접속하여 확인해 주세요!</ko_KR>
+    <nl>Uw Alliantie heeft een nieuwe kalender herinnering, bekijk deze z.s.m. online!</nl>
+    <de>Ein geplantes Ereignis deiner Allianz wird bald stattfinden. Bitte komme rechtzeitig online.</de>
+    <it>La tua alleanza ha un nuovo programma in scadenza, vieni a controllare online!</it>
+    <pt>O evento programado da sua Aliança está começando em breve, venha dar uma olhada!</pt>
+    <vn>Liên minh của ngài có lịch trình sắp hết hạn, hãy nhanh tới kiểm tra!</vn>
+    <indo>Anda ada Jadual Sekutu baru, mari tengok!</indo>
+    <fr>Votre Alliance a un nouvel événement. Allez vite participer!</fr>
+    <es>El evento programado de su Alianza estará comenzando muy pronto, ¡vaya a echarle un vistazo!</es>
+    <ar>لديك جدول أعمال مع حلفك، اسرع في التواجد لفحص ذلك!</ar>
+    <ru>В Альянсе скоро начнется событие по расписанию. Войдите в игру и посмотрите!</ru>
+    <se>Your Alliance's scheduled event is starting soon, come take a look!</se>
+    <heb>Your Alliance's scheduled event is starting soon, come take a look!</heb>
+    <tr>Birliğinizin yeni bir programı var. Lütfen zamanında kontrol edin!</tr>
+    <th>สมาพันธ์ของคุณมีกำหนดการใหม่ที่ครบกําหนดแล้ว รีบออนไลน์เข้าไปดูกันเถอะ!</th>
+    <fi>Your Alliance's scheduled event is starting soon, come take a look!</fi>
+    <po>Planowane wydarzenie Twojego Sojuszu wkrótce się rozpocznie, przyjrzyj się uważnie!</po>
+    <my>Anda ada Jadual Sekutu baru, mari tengok!</my>
+  </item>
+  <item>
+    <id>72</id>
+    <zh_CN>指挥官，您的士兵在等待着您的命令，末日世界在等待着您的救赎！</zh_CN>
+    <en_US>Commander, your soldiers are waiting for your orders. This doomed world is waiting for its salvation!</en_US>
+    <zh_TW>指揮官，您的士兵在等待著您的命令，末日世界在等待著您的救贖！</zh_TW>
+    <zh_HK>指揮官，您的士兵在等待著您的命令，末日世界在等待著您的救贖！</zh_HK>
+    <jp_JP>指揮官、兵士達があなたの指令を待っています。この終末世界を救うために行動を起こしましょう！</jp_JP>
+    <ko_KR>지휘관님! 병사들이 지휘관님의 명령을 기다리고 있습니다. 종말의 세계가 당신의 구원을 기다립니다!</ko_KR>
+    <nl>Commandant, je soldaten wachten op je orders, deze verdoemde wereld wacht op zijn verlosser!</nl>
+    <de>Kommandant, deine Soldaten warten auf deine Befehle und diese Welt wartet auf ihren Erlöser!</de>
+    <it>Comandante, i tuoi soldati sono in attesa dei tuoi ordini, il mondo ormai alla fine sta aspettando la tua redenzione!</it>
+    <pt>Comandante, seus soldados estão esperando por suas ordens, e este mundo do juízo final está esperando sua salvação!</pt>
+    <vn>Chỉ huy, binh sĩ đang đợi mệnh lệnh của ngài, thế giới tận thế đang chờ ngài cứu thế!</vn>
+    <indo>Komander, askar anda sedang menunggu arahan anda, selamatkanlah dunia kiamat ini.</indo>
+    <fr>Commandant, vos soldats attendent vos ordres. Ce monde déchu a besoin de son sauveur!</fr>
+    <es>Comandante, sus soldados esperan por sus órdenes, ¡este mundo aguarda desesperado por su brazo redentor!</es>
+    <ar>سيدي القائد، جنودك ينتظرون أوامرك و تعليماتك. العالم يقاوم حتى تخلصه من عبودية الزومبي الأشرار</ar>
+    <ru>Командир, бойцы ждут ваших приказов. Постапокалиптический мир нуждается в спасении!</ru>
+    <se>Commander, your soilders are waithing for your orders, this doomed world is waiting for its redeemer!</se>
+    <heb>Commander, your soilders are waithing for your orders, this doomed world is waiting for its redeemer!</heb>
+    <tr>Komutanım! Askerleriniz emirlerinizi bekliyor! Lanetlenmiş dünya sizin tarafınızdan kurtarılmayı bekliyor!</tr>
+    <th>ทหารกำลังรอคำสั่งจากคุณเพื่อกอบกู้โลกที่เผชิญวิกฤตวันสิ้นโลกอยู่!</th>
+    <fi>Commander, your soilders are waithing for your orders, this doomed world is waiting for its redeemer!</fi>
+    <po>Dowódco, jednostki czekają na Twoje rozkazy, ten zatracony świat czeka na swojego odkupiciela!</po>
+    <my>Komander, askar anda sedang menunggu arahan anda, selamatkanlah dunia kiamat ini.</my>
+  </item>
+  <item>
+    <id>73</id>
+    <zh_CN>指挥官，发现大批丧尸正在向城市逼近，是否前往消灭丧尸！？</zh_CN>
+    <en_US>Commander, a large group of Zombies is approaching the City. Kill the Zombies?</en_US>
+    <zh_TW>指揮官，發現大批喪屍正在向城市逼近，是否前往消滅喪屍！？</zh_TW>
+    <zh_HK>指揮官，發現大批喪屍正在向城市逼近，是否前往消滅喪屍！？</zh_HK>
+    <jp_JP>指揮官、沢山のゾンビが都市に向かってきています。ゾンビ消滅に出撃しますか？</jp_JP>
+    <ko_KR>지휘관님! 좀비떼들이 도시를 향해 몰려오고 있습니다. 지금 바로 처치하러 가겠습니까?</ko_KR>
+    <nl>Commandant, er trekt een leger zombies op naar de stad, zullen we de aanval inzetten?</nl>
+    <de>Kommandant, eine große Horde von Zombies nähert sich der Stadt an, sollen wir sie vernichten!?</de>
+    <it>Comandante, abbiamo rilevato una ingente quantità di zombi che si sta avvicinando alla città, andiamo ad annientarli!?</it>
+    <pt>Comandante, um grande número de zumbis está se aproximando da cidade. Você quer eliminá-los?</pt>
+    <vn>Chỉ huy! Phát hiện lượng lớn Zombie đang tiến sát thành phố, ngài có muốn tiến lên tiêu diệt Zombie không?</vn>
+    <indo>Komander, sekumpulan besar Zombi sedang menghampiri bandar. Ingin bunuh zombi?</indo>
+    <fr>Commandant, un grand nombre de zombies se rapproche de la ville. Faut-il aller les exterminer?</fr>
+    <es>Comandante, un gran grupo de Zombis se acerca a la Ciudad. ¿Aniquilar Zombi?</es>
+    <ar>سيدي القائد، هناك العديد من الزومبي يقترب من مدينتنا، هل تريد الذهاب لإبادتهم!؟</ar>
+    <ru>Командир, обнаружена стая зомби, которая движется к городу. Уничтожить их!?</ru>
+    <se>Commander, a large group of Zombies is approaching the City. Kill Zombie?</se>
+    <heb>Commander, a large group of Zombies is approaching the City. Kill Zombie?</heb>
+    <tr>Komutan şehre çok sayıda zombinin yaklaştığını keşfetti ve onların yok edilip edilmeyeceklerini mi soruyor?</tr>
+    <th>พบซอมบี้ฝูงใหญ่กำลังเข้ามาประชิดเมือง ต้องการไปกำจัดซอมบี้หรือไม่!?</th>
+    <fi>Commander, a large group of Zombies is approaching the City. Kill Zombie?</fi>
+    <po>Dowódco, duża grupa Zombie zbliża się do miasta. Zabić Zombie?</po>
+    <my>Komander, sekumpulan besar Zombi sedang menghampiri bandar. Ingin bunuh zombi?</my>
+  </item>
+  <item>
+    <id>74</id>
+    <zh_CN>指挥官，感染者探索物资完成，请及时上线收取物资！</zh_CN>
+    <en_US>Commander, the Supply Exploration by the Infected is complete. Please collect your supplies now!</en_US>
+    <zh_TW>指揮官，感染者探索物資完成，請及時上線收取物資！</zh_TW>
+    <zh_HK>指揮官，感染者探索物資完成，請及時上線收取物資！</zh_HK>
+    <jp_JP>指揮官様、感染者の資源探索が完了しました。ログインして物資を受け取ってください！</jp_JP>
+    <ko_KR>지휘관님! 감염자가 물자 탐색을 완료하였습니다. 접속하여 물자를 빨리 수취해 주세요!</ko_KR>
+    <nl>Commandant, de geïnfecteerden hebben hun goederen verkenning voltooid, kom snel online om de goederen op te halen!</nl>
+    <de>Kommandant, die Infizierten-Erkundung ist abgeschlossen, komme online und sammle die neuen Vorräte ein!</de>
+    <it>Comandante, esplorazione beni persone infette completata, andare subito online per ritirare i beni!</it>
+    <pt>Comandante, a pessoa infectada terminou de explorar os itens. Por favor, entre on-line para coletar itens a tempo!</pt>
+    <vn>Chỉ huy, người bị lây nhiễm virus đã hoàn thành thăm dò vật tư, hãy chú ý thu nhận kịp thời!</vn>
+    <indo>Komander, Penerokaan Sumber oleh orang yang dijangkiti. Sila tuntut sumber segera!</indo>
+    <fr>Commandant, l'exploration de matériaux des infectés est terminée. Venez les récupérer!</fr>
+    <es>Comandante, se ha completado el Suministro de Exploración del Infectado. Por favor, ¡recoja ahora sus suministros!</es>
+    <ar>أيها القائد العظيم، لقد انتهى استكشاف الموارد، يرجى استلام الموارد في أسرع وقت!</ar>
+    <ru>Командир, поиск ресурсов завершён, войдите в игру и получите найденные ресурсы!</ru>
+    <se>指挥官，感染者探索物资完成，请及时上线收取物资！</se>
+    <heb>指挥官，感染者探索物资完成，请及时上线收取物资！</heb>
+    <tr>Komutanım! Virüs bulaşmış olan kişilerin malzeme arama işlemi tamamlandı. Lütfen malzemeleri toplamak için çevrim içi olun!</tr>
+    <th>ผู้ติดเชื้อสำรวจทรัพยากรเสร็จแล้ว ไปรับทรัพยากรสิ!</th>
+    <fi>指挥官，感染者探索物资完成，请及时上线收取物资！</fi>
+    <po>Dowódco, Eksploracja Zapasów przez Zainfekowanych jest zakończona. Proszę, odbierz teraz swoje zapasy!</po>
+    <my>Komander, Penerokaan Sumber oleh orang yang dijangkiti. Sila tuntut sumber segera!</my>
+  </item>
+  <item>
+    <id>75</id>
+    <zh_CN>您的一位盟友发送了联盟红包，快来拼拼手气吧！</zh_CN>
+    <en_US>Your ally sent a Lucky Gift. Come try your luck!</en_US>
+    <zh_TW>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_TW>
+    <zh_HK>您的一位盟友發送了聯盟紅包，快來拼拼手氣吧！</zh_HK>
+    <jp_JP>盟友の1人が同盟ラッキーギフトを配りました。早速運試しに開けてみましょう！</jp_JP>
+    <ko_KR>연맹원 동료가 연맹 레드 패킷을 발송했습니다! 어서 대박 행운을 잡으세요!</ko_KR>
+    <nl>Je bontgenoot heeft een Geluksgeschenk gestuurd. Kom en beproef je geluk!</nl>
+    <de>Ein Alliierter hat dir ein Glücksgeschenk gesendet. Viel Glück!</de>
+    <it>Un tuo alleato ti ha inviato una busta fortunata, tenta la fortuna!</it>
+    <pt>Seu aliado enviou um envelope vermelho. Venha tentar a sua sorte!</pt>
+    <vn>Một vị minh hữu của ngài đang phát lì xì liên minh, nhanh tới thử vận may nào!</vn>
+    <indo>Sekutu anda hantar satu Hadiah Bertuah. Cubalah nasib anda!</indo>
+    <fr>Votre allié a envoyé un Cadeau de Chance. Venez tenter votre chance.</fr>
+    <es>Su aliado envió un Regalo de Fortuna. ¡Venga y pruebe su suerte!</es>
+    <ar>قام أحد حلفائك بإرسال مغلف التحالف، سارع لتجربة حظك!</ar>
+    <ru>Один из ваших союзников отправил Подарок Удачи Альянса. Спешите получить!</ru>
+    <se>Din allianskamrat skickade en Tursam Rubingåva.</se>
+    <heb>חברך שלח מתנת אבני חן. בוא ונסה את מזלך!</heb>
+    <tr>Birlik dostlarınızdan biri birlik kırmızı zarfı gönderdi. Gel ve şansını dene!</tr>
+    <th>พันธมิตรของคุณแจกอั่งเปาสมาพันธ์ รีบไปวัดดวงกันเถอะ!</th>
+    <fi>Liittolaisesi lähetti onnen timantti lahjan. Kokeile onneasi!</fi>
+    <po>Twój sojusznik wysłał szczęśliwy prezent. Idź i spróbuj szczęścia!</po>
+    <my>Sekutu anda hantar satu Hadiah Bertuah. Cubalah nasib anda!</my>
+  </item>
+  <item>
+    <id>76</id>
+    <zh_CN>有一份丰厚的【回归礼物】等您上线领取</zh_CN>
+    <en_US>A rich Return Reward is waiting for you to collect online.</en_US>
+    <zh_TW>有一份豐厚的【回歸禮物】等您上線領取</zh_TW>
+    <zh_HK>有一份豐厚的【回歸禮物】等您上線領取</zh_HK>
+    <jp_JP>豪華な【リピーターギフト】をどうぞお受け取りください</jp_JP>
+    <ko_KR>푸짐한 [복귀 선물]이 지휘관님을 기다리고 있습니다. 어서 접속해 주세요!</ko_KR>
+    <nl>Er staat een Terugkomst Beloning klaar om te worden opgehaald voor wanneer je online komt!</nl>
+    <de>Auf dich wartet eine wertvolle RÜCKKEHR-BELOHNUNG im Spiel.</de>
+    <it>Una generosa Ricompensa di Ritorno ti aspetta per essere ritirata online</it>
+    <pt>Há um [presente de retorno] generoso esperando você ficar online</pt>
+    <vn>Có một phần [Lễ vật trở lại] đang đợi ngài đăng nhập để lĩnh nhận</vn>
+    <indo>[Ganjaran Kepulangan] yang lumayan sedang menanti anda untuk menuntutnya.</indo>
+    <fr>Une généreuse Récompense de Retour vous attend en jeu!</fr>
+    <es>Una valiosa [Devolución de Recompensa] espera por que usted la recopile en línea.</es>
+    <ar>هناك هدية ضخمة تسمى "هدية العودة" في انتظار دخولك من جديد على اللعبة.</ar>
+    <ru>Вас ждет [Награда за возвращение]</ru>
+    <se>有一份丰厚的【回归礼物】等您上线领取</se>
+    <heb>有一份丰厚的【回归礼物】等您上线领取</heb>
+    <tr>Cömert bir [İade Hediyesi] alman için seni bekliyor</tr>
+    <th>มี[รางวัลคัมแบ็ค]รอคุณอยู่ เข้ามารับได้เลย</th>
+    <fi>有一份丰厚的【回归礼物】等您上线领取</fi>
+    <po>Cenna [Nagroda Powrotu] czeka na ciebie do odebrania online.</po>
+    <my>[Ganjaran Kepulangan] yang lumayan sedang menanti anda untuk menuntutnya.</my>
+  </item>
+  <item>
+    <id>77</id>
+    <zh_CN>因您已离线，自动杀怪停止了！</zh_CN>
+    <en_US>Auto-Kill stopped because you are offline!</en_US>
+    <zh_TW>因您已離線，自動殺怪停止了！</zh_TW>
+    <zh_HK>因您已離線，自動殺怪停止了！</zh_HK>
+    <jp_JP>あなたがオフライン状態になったため、モンスター自動撃殺は停止しました！</jp_JP>
+    <ko_KR>지휘관님의 게임 이탈로 인해 몬스터 사냥이 중단되었습니다!</ko_KR>
+    <nl>Automatische aanval is gestopt omdat je offline bent!</nl>
+    <de>Auto-Angriff hat gestoppt weil du offline bist!</de>
+    <it>l'Attacco Automatico si è interrotto perché sei offline!</it>
+    <pt>o ataque automático parou porque você está offline!</pt>
+    <vn>Tự động-Tấn công đã dừng lại vì bạn đang ngoại tuyến!</vn>
+    <indo>Serangan Otomatis telah berhenti karena kamu meninggalkan permainan!</indo>
+    <fr>l'Attaque Automatique a cessé car vous étiez hors ligne! Rentrez dans le jeu pour réactiver.</fr>
+    <es>¡Ataques-automáticos se ha detenido porque estás fuera de línea!</es>
+    <ar>لم تم إيقاف مهاجمة الوحوش التلقائية. وذلك لعدم إتصالك بالإنترنت</ar>
+    <ru>Авто-Атака была остановлена, потому что вы оффлайн!</ru>
+    <se>Automatisk-Attack har stoppats för att du inte är ansluten!</se>
+    <heb>התקפה אוטומטית הפסיקה בגלל שאתה לא מחובר!</heb>
+    <tr>çevrimdışı olduğunuz için Otomatik Saldırı çalışmayı durdurdu!</tr>
+    <th>การโจมตีอัตโนมัติได้หยุดการทำงานลง เนื่องจากคุณไม่ได้เข้าสู่ระบบ!</th>
+    <fi>Auto-hyökkäys on pysähtynyt koska olet offline!</fi>
+    <po>Auto-Atak zatrzymał się, ponieważ straciłeś połączenie z siecią!</po>
+    <my>Serangan Otomatis telah berhenti karena kamu meninggalkan permainan!</my>
+  </item>
+  <item>
+    <id>78</id>
+    <zh_CN>激战狂欢日活动开启！战斗无死兵，狂欢盛宴开幕！</zh_CN>
+    <en_US>The Battle Frenzy event is here! No Troops will be killed in battle. Let the frenzied party begin!</en_US>
+    <zh_TW>激戰狂歡日活動開啟！戰鬥無死兵，狂歡盛宴開幕！</zh_TW>
+    <zh_HK>激戰狂歡日活動開啟！戰鬥無死兵，狂歡盛宴開幕！</zh_HK>
+    <jp_JP>激戦カーニバルイベントが開始しました！戦闘で兵士を損失することは一切ありません。さあ、熱狂の宴を楽しもう！</jp_JP>
+    <ko_KR>무손실 전투 [격전 페스티벌] 오픈! 치열한 격전의 전투를 즐겨보세요!</ko_KR>
+    <nl>De strijdvreugde activiteit begint! Een strijd zonder doden, de vreugde barst los!</nl>
+    <de>Das Ereignis Schlachtfieber hat begonnen! In Schlachten fallen keine getöteten Truppen an, möge das Gemetzel beginnen!</de>
+    <it>Avvio attività Giornata della Guerra! No morti in battaglia, diamo inizio alle danze!</it>
+    <pt>O evento Dia da Batalha Selvagem começa! Não há soldados mortos na batalha, e a festa do carnaval começa!</pt>
+    <vn>Khai mở sự kiện ngày kịch chiến! Chiến đấu không tử binh, kịch chiến không ngừng nghỉ!</vn>
+    <indo>Perang Kegila-gilaan bermula! Tiada pasukan akan terbunuh dalam pertempuran, pesta karnival bermula!</indo>
+    <fr>L'événement de Festival Guerrier commence! Il n'y a aucune perte de soldats en combat, alors que la fête commence!</fr>
+    <es>¡Comienza el evento Batalla Frenética! Sin muertos en la batalla, ¡el festín va a comenzar!</es>
+    <ar>سيبدأ حدث المعركة الساخنة هنا! لن يُقتل أي جنود في المعركة. فلتبدأ الحفلة الساخنة!</ar>
+    <ru>Событие Жаркое сражение уже здесь! Войска не погибнут в бою. Да начнется безумная вечеринка!</ru>
+    <se>The Battle Frenzy event is here! No Troops will be killed in battle. Let the frenzied party begin!</se>
+    <heb>The Battle Frenzy event is here! No Troops will be killed in battle. Let the frenzied party begin!</heb>
+    <tr>Lonca Savaşları Karnaval Günü başladı! Savaştan Kurtulanlar, karnaval şöleni başladı!</tr>
+    <th>เริ่มเทศกาลสงคราม!การสู้รบจะไม่มีทหารเสียชีวิต เริ่มต้นงานเลี้ยงคาร์นิวัล!</th>
+    <fi>The Battle Frenzy event is here! No Troops will be killed in battle. Let the frenzied party begin!</fi>
+    <po>Zaczyna się wydarzenie Szał Bitewny! Podczas walk żołnierze nie umierają, a karnawałowa uczta właśnie się rozpoczyna!</po>
+    <my>Perang Kegila-gilaan bermula! Tiada pasukan akan terbunuh dalam pertempuran, pesta karnival bermula!</my>
+  </item>
+  <item>
+    <id>79</id>
+    <zh_CN>{0}掠夺了你的铀矿。</zh_CN>
+    <en_US>{0} plundered your Uranium Mine.</en_US>
+    <zh_TW>{0}掠奪了你的鈾礦。</zh_TW>
+    <zh_HK>{0}掠奪了你的鈾礦。</zh_HK>
+    <jp_JP>{0}がウラン鉱区を略奪しました。</jp_JP>
+    <ko_KR>{0}님이 우라늄을 약탈했습니다.</ko_KR>
+    <nl>{0} heeft jouw Uranium geplunderd.</nl>
+    <de>{0} hat deine Uranmine geplündert.</de>
+    <it>{0} ha saccheggiato la tua Miniera Uranio.</it>
+    <pt>{0} saqueou sua mina de urânio.</pt>
+    <vn>{0} đã cướp đoạt quặng Urani của ngài.</vn>
+    <indo>{0} telah merampas Uranium anda.</indo>
+    <fr>{0} a pillé votre Uranium.</fr>
+    <es>{0} ha saqueado tu Mina de Uranio.</es>
+    <ar>قام {0} بنهب منجم اليورانيوم الخاص بك.</ar>
+    <ru>{0} разграбил ваш урановый рудник.</ru>
+    <se>{0}掠奪了你的鈾礦。</se>
+    <heb>{0}掠奪了你的鈾礦。</heb>
+    <tr>{0}, senin uranyum madenini yağmaladı.</tr>
+    <th>{0}ปล้นยูเรเนียมของคุณ</th>
+    <fi>{0}掠奪了你的鈾礦。</fi>
+    <po>Twoja kopalnia uranu została splądrowana przez {0}.</po>
+    <my>{0} telah merampas Uranium anda.</my>
+  </item>
+  <item>
+    <id>80</id>
+    <zh_CN>{0}抢占了你的铀矿场。</zh_CN>
+    <en_US>{0} occupied your Uranium Mine.</en_US>
+    <zh_TW>{0}搶佔了你的鈾礦場。</zh_TW>
+    <zh_HK>{0}搶佔了你的鈾礦場。</zh_HK>
+    <jp_JP>{0}がウラン鉱区を占領しました。</jp_JP>
+    <ko_KR>{0}님이 우라늄광을 점령했습니다.</ko_KR>
+    <nl>{0} heeft jouw Uranium Mijn bezet.</nl>
+    <de>{0} hat deine Uranmine besetzt.</de>
+    <it>{0} ha occupato la tua Miniera Uranio.</it>
+    <pt>{0} apreendeu sua mina de urânio.</pt>
+    <vn>{0} đã chiếm lĩnh mỏ Urani của ngài.</vn>
+    <indo>{0} telah merampas Lombong Uranium anda.</indo>
+    <fr>{0} a occupé votre Mine d'Uranium.</fr>
+    <es>{0} ha incautado tu Mina de Uranio.</es>
+    <ar>استولى {0} على منجم اليورانيوم الخاص بك.</ar>
+    <ru>Ваш урановый рудник захватил {0}.</ru>
+    <se>{0}搶佔了你的鈾礦場。</se>
+    <heb>{0}搶佔了你的鈾礦場。</heb>
+    <tr>{0}, senin uranyum madenine el koydu.</tr>
+    <th>{0}ยึดเหมืองยูเรเนียมของคุณแล้ว</th>
+    <fi>{0}搶佔了你的鈾礦場。</fi>
+    <po>Twoja kopalnia uranu została zajęta przez {0}.</po>
+    <my>{0} telah merampas Lombong Uranium anda.</my>
+  </item>
+  <item>
+    <id>83</id>
+    <zh_CN>铁血战场第{0}场战斗将在5分钟后开始，请做好准备！</zh_CN>
+    <en_US>Ironblood Battlefield’s Battle {0} will start in 5 minutes. Please get ready!</en_US>
+    <zh_TW>鐵血戰場第{0}場戰鬥將在5分鐘後開始，請做好準備！</zh_TW>
+    <zh_HK>鐵血戰場第{0}場戰鬥將在5分鐘後開始，請做好準備！</zh_HK>
+    <jp_JP>鉄血のバトルフィールド第{0}回戦が5分後に始まります。戦闘準備に入ってください！</jp_JP>
+    <ko_KR>[철혈 전장] 제{0}라운드 전투가 5분후 시작합니다. 어서 전투태세로 돌입해 주세요!</ko_KR>
+    <nl>Gevecht {0} in het Bloedijzer Slagveld begint over 5 minuten, bereid je voor.</nl>
+    <de>Die {0}. Schlacht des Eisenblut-Schlachtfelds wird in 5 Min. beginnen, bitte bereite dich gut vor!</de>
+    <it>La battaglia {0} Campo Bat Ferro Ignique inizierà tra 5 minuti, prepararsi</it>
+    <pt>A {0}ª Batalha de Sangue  Aço começará em 5 minutos. Fique a postos.</pt>
+    <vn>Trận chiến thứ {0} trong đấu trường thiết huyết sẽ bắt đầu sau 5 phút, hãy làm tốt công tác chuẩn bị.</vn>
+    <indo>Ironblood Battlefield’s Battle {0} will start in 5 minutes. Please get ready!</indo>
+    <fr>Bataille du Fer de Sang - Combat {0} commence dans 5 minutes. Préparez-vous!</fr>
+    <es>La batalla {0} de Batalla Sanguiférrica comenzará en 5 minutos. ¡Prepárense!</es>
+    <ar>ستبدأ معركة الحديد والدم - معركة {0} خلال 5 دقائق، يرجى الاستعداد</ar>
+    <ru>{0} бой на Кровавом поле боя начнется через 5 минут. Готовьтесь!</ru>
+    <se>Ironblood Battlefield’s Battle {0} will start in 5 minutes. Please get ready!</se>
+    <heb>Ironblood Battlefield’s Battle {0} will start in 5 minutes. Please get ready!</heb>
+    <tr>Demir Kan Savaş Alanı'nın {0}. savaşı 5 dakika sona başlayacak, lütfen iyice hazırlan!</tr>
+    <th>สนามรบเลือดเหล็ก รอบที่ {0} จะเริ่มในอีก 5 นาที เตรียมตัวให้ดี</th>
+    <fi>Ironblood Battlefield’s Battle {0} will start in 5 minutes. Please get ready!</fi>
+    <po>{0} bitwa na polu Żelaznej Krwi zacznie się za 5 minut, przygotuj się</po>
+    <my>Pusingan {0} pertempuran di medan perang berdarah besi akan bermula dalam masa 5 minit, sila bersedia</my>
+  </item>
+  <item>
+    <id>84</id>
+    <zh_CN>极地远征战斗将在5分钟后开始，请做好准备！</zh_CN>
+    <en_US>The Polar Invasion battle starts in 5 minutes. Get ready!</en_US>
+    <zh_TW>極地遠征戰鬥將在5分鐘後開始，請做好準備！</zh_TW>
+    <zh_HK>極地遠征戰鬥將在5分鐘後開始，請做好準備！</zh_HK>
+    <jp_JP>極地遠征の戦闘が5分後に始まります。戦闘態勢に入りましょう！</jp_JP>
+    <ko_KR>[극지 탐험] 전투가 5분 후 시작합니다!</ko_KR>
+    <nl>De Pool Expeditie strijd begint over 5 minuten, wees voorbereid!</nl>
+    <de>Die Schlacht der Polarexpedition beginnt in 5 Minuten. Sei bereit!</de>
+    <it>La battaglia Spedizione Polare inizierà tra 5 minuti, preparati!</it>
+    <pt>A batalha da Invasão Polar começará em 5 minutos. Prepare-se!</pt>
+    <vn>Khai mở viễn chinh địa cực</vn>
+    <indo>Pertempuran ekspedisi kutub akan bermula selepas 5 minit, sila buat persediaan!</indo>
+    <fr>L'Expédition Polaire commence dans 5 minutes. Êtes-vous prêt ?</fr>
+    <es>La batalla de Expedición Polar comenzará en 5 minutos. ¡Prepárense!</es>
+    <ar>ستبدأ معركة الغزو القطبي خلال 5 دقائق. يرجى الاستعداد!</ar>
+    <ru>Битва Полярной экспедиции начнется через 5 минут, приготовьтесь!</ru>
+    <se>The Polar Invasion battle starts in 5 minutes. Get ready!</se>
+    <heb>The Polar Invasion battle starts in 5 minutes. Get ready!</heb>
+    <tr>Kutup Seferi savaşı 5 dakika içinde başlayacak, hazırlığını iyi yap!</tr>
+    <th>การสู้รบยกทัพสู่ขั้วโลกจะเริ่มในอีก 5 นาที โปรดเตรียมตัวให้พร้อม!</th>
+    <fi>The Polar Invasion battle starts in 5 minutes. Get ready!</fi>
+    <po>Walka wyprawy na kraniec świata rozpocznie się za 5 minut, przygotuj się!</po>
+    <my>Pertempuran ekspedisi kutub akan bermula selepas 5 minit, sila buat persediaan!</my>
+  </item>
+</root>

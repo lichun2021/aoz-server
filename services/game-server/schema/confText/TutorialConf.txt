@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.areamark = mp.areamark
+    self.id = mp.id
+    self.isPosterity = mp.isPosterity
+    self.startType = mp.rt
+    self.startType2 = mp.rt2
+    self.showGid = mp.s_gid
+    self.startCount = mp.sc
+    self.startRequire = mp.sr
+    self.screenType = mp.st
+    self.story = mp.story
+    self.type = mp.t
+    self.tutorialContent = mp.tc
+    self.tutorialContent2 = mp.tc2
+end
+
+return class

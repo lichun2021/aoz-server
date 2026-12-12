@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.targetCount = mp.count
+    self.difficulty = mp.diff
+    self.targetGid = mp.gid
+    self.guide = mp.guide
+    self.id = mp.id
+    self.targetLevelClient = mp.lv
+    self.rewards = mp.rew
+    self.type = mp.t
+end
+
+return class

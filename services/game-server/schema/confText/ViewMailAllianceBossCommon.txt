@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.openUserName = mp.op_un
+    self.rank = mp.r
+    self.type = mp.t
+end
+
+return class

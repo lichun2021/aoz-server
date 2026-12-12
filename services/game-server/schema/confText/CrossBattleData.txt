@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackerAlliance = mp.a
+    self.defenderAlliance = mp.d
+    self.soliders = mp.s
+    self.users = mp.u
+end
+
+return class

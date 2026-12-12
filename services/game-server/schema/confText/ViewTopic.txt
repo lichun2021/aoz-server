@@ -1,0 +1,37 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliBattleReportId = mp.abr
+    self.battleChatFollow = mp.bcf
+    self.battleChatSvr = mp.bcs
+    self.content = mp.c
+    self.content2 = mp.c2
+    self.cityWarPoint = mp.c_p
+    self.cate = mp.cate
+    self.commentNum = mp.cn
+    self.drawId = mp.draw_id
+    self.extData = mp.ed
+    self.emoji = mp.emoji
+    self.festival = mp.f
+    self.followNum = mp.fn
+    self.follow = mp.fo
+    self.gif = mp.gif
+    self.isLiked = mp.il
+    self.lastCommentTime = mp.lct
+    self.likeNum = mp.ln
+    self.newCommentNum = mp.ncm
+    self.presidentPackageId = mp.p_p_id
+    self.presidentPackageGid = mp.pp_gid
+    self.presidentPackageStatus = mp.pp_st
+    self.sender = mp.sender
+    self.isShare = mp.share
+    self.sendTime = mp.st
+    self.title = mp.t
+    self.topicType = mp.t_t
+    self.textId = mp.text_id
+    self.ticker = mp.ti
+    self.id = mp.tid
+end
+
+return class

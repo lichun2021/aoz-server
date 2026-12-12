@@ -1,0 +1,2 @@
+INSERT INTO `server_function_forbidden` (`server_id`, `channel_list`, `function_list`, `forbidden_cn_server`)
+VALUES ('-1', 'camel_ios_cn,camel_google_cn,camel_google_cn_3839,camel_google_cn_taptap,camel_google_cn_tencent,camel_google_cn_baidu,camel_google_cn_baiduyuansheng,camel_google_cn_kuaishou', 'all', '0')

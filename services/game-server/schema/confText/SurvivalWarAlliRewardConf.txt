@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bigRank = mp.big_rank
+    self.buildingGid = mp.build_gid
+    self.inherit = mp.inh
+    self.popularity = mp.popu
+    self.prot = mp.pro
+    self.rewards = mp.r
+    self.rewardsR4R5 = mp.r_r4r5
+    self.rank = mp.rank
+    self.score = mp.s
+    self.star = mp.star
+    self.text = mp.text
+end
+
+return class

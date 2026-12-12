@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.level = mp.l
+    self.rewards = mp.r
+    self.take = mp.t
+end
+
+return class

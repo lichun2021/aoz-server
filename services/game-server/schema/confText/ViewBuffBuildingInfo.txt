@@ -1,0 +1,8 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliances = mp.allis
+end
+
+return class

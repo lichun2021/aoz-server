@@ -1,0 +1,26 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceRank = mp.a_rank
+    self.allianceScore = mp.a_score
+    self.addTech = mp.a_t
+    self.uRank = mp.au_rank
+    self.uScore = mp.au_score
+    self.bossBuildingX = mp.b_b_x
+    self.bossBuildingY = mp.b_b_y
+    self.currentLevel = mp.c_b_l
+    self.curretWave = mp.c_b_w
+    self.clickNextWaveTimer = mp.cnwt
+    self.flags = mp.flag
+    self.liveBossCount = mp.l_b_c
+    self.memberRanks = mp.m_ranks
+    self.nextCount = mp.n_b_c
+    self.nextWaveLevel = mp.n_b_l
+    self.nextWaveIndex = mp.n_b_w
+    self.nextWaveTime = mp.n_w_t
+    self.state = mp.state
+    self.wave10 = mp.w10
+end
+
+return class

@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.v1
+    self.demolish = mp.v10
+    self.memberCount = mp.v11
+    self.dismiss = mp.v12
+    self.powerRank = mp.v13
+    self.chiefId = mp.v14
+    self.name = mp.v2
+    self.shortName = mp.v3
+    self.language = mp.v4
+    self.flag = mp.v5
+    self.customFlag = mp.v6
+    self.customFlagEffect = mp.v7
+    self.power = mp.v8
+    self.serverId = mp.v9
+end
+
+return class

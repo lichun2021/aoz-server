@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.farmRes = mp.farm_res
+    self.farmTime = mp.farm_time
+end
+
+return class

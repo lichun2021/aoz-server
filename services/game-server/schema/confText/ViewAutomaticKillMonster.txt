@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.autoState = mp.as
+    self.fighterIds = mp.f_ids
+    self.items = mp.items
+    self.maxlevel = mp.max_l
+    self.maxQueue = mp.max_q
+    self.minLevel = mp.min_l
+    self.soliders1 = mp.s_1
+    self.soliders2 = mp.s_2
+    self.soliders3 = mp.s_3
+    self.soliders4 = mp.s_4
+    self.soliders5 = mp.s_5
+    self.timeLimit = mp.t_l
+    self.userId = mp.user_id
+end
+
+return class

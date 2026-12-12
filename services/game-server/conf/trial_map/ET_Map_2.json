@@ -1,0 +1,229 @@
+{
+  "elementDataList" : [
+    {
+      "id" : 0,
+      "type" : 1,
+      "dataType" : 0,
+      "dataId"   : 0,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        12
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 1,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1212,
+      "randomEventID" : 1004,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+        5
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 2,
+      "type" : 2,
+      "dataType" : 1,
+      "dataId"   : 1215,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        3
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 3,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1214,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 4,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1207,
+      "randomEventID" : 1004,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+        7
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 5,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1208,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        6
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 92
+    },
+    {
+      "id" : 6,
+      "type" : 0,
+      "dataType" : 2,
+      "dataId"   : 206,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 7,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1205,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        6
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 91
+    },
+    {
+      "id" : 8,
+      "type" : 0,
+      "dataType" : 6,
+      "dataId"   : 66,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        5
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 9,
+      "type" : 0,
+      "dataType" : 9,
+      "dataId"   : 902,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 10,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1211,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        9
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 11,
+      "type" : 0,
+      "dataType" : 8,
+      "dataId"   : 802,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        10,
+        1
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 12,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1201,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        6,
+        15
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 13,
+      "type" : 0,
+      "dataType" : 10,
+      "dataId"   : 1002,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        1,
+        3
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 14,
+      "type" : 0,
+      "dataType" : 5,
+      "dataId"   : 20,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        15,
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 15,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1203,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    }
+  ]
+}

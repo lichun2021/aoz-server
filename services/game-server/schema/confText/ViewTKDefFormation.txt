@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buffList = mp.buff_l
+    self.customIcon = mp.cus_icon
+    self.fighterAdvanceLevel = mp.f_a_l
+    self.fighterBattleInfo = mp.f_b_i
+    self.fighterSkinGid = mp.f_s_g
+    self.icon = mp.icon
+    self.inspire = mp.ins
+    self.nodeId = mp.n
+    self.name = mp.name
+    self.power = mp.power
+    self.soldiers = mp.soldiers
+    self.titanBattleInfo = mp.t_b_i
+    self.titanSkinInfo = mp.t_s_i
+    self.techs = mp.techs
+    self.userId = mp.userId
+end
+
+return class

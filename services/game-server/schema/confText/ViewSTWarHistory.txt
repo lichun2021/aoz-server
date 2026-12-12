@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.kingdom1 = mp.k1
+    self.kingdom2 = mp.k2
+    self.score1 = mp.s1
+    self.score2 = mp.s2
+    self.startTime = mp.t
+    self.win = mp.w
+    self.warId = mp.wid
+end
+
+return class

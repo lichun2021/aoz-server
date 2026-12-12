@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.minLvl = mp.Lvl
+    self.effects = mp.effs
+    self.fightPower = mp.p
+    self.peripheralType = mp.pt
+    self.rank = mp.rank
+end
+
+return class

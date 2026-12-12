@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.powerLose = mp.p
+    self.survivedSolider = mp.s
+    self.totalSolider = mp.t
+    self.woundedSolider = mp.w
+end
+
+return class

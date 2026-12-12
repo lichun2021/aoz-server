@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.exp = mp.exp
+    self.exp1 = mp.exp1
+    self.level = mp.lv
+end
+
+return class

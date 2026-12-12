@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.newName = mp.nn
+    self.oldName = mp.on
+end
+
+return class

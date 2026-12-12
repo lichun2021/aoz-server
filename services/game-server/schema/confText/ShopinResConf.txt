@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.food = mp.f
+    self.highEnergeOre = mp.h_o
+    self.level = mp.l
+    self.iron = mp.r
+    self.stone = mp.s
+    self.freeTimes = mp.t
+    self.wood = mp.w
+end
+
+return class

@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceWarConnectionList = mp.c
+    self.height = mp.height
+    self.rootId = mp.id
+    self.nodeConfList = mp.n
+    self.version = mp.v
+    self.width = mp.width
+end
+
+return class

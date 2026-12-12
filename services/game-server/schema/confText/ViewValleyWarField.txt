@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.canAttack = mp.c_a
+    self.endTime = mp.e_t
+    self.msg = mp.f
+    self.selfMsg = mp.s_f
+    self.startTime = mp.s_t
+    self.selfWin = mp.s_w
+    self.valleyWarStatus = mp.v_w_s
+end
+
+return class

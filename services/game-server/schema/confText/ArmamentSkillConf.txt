@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectType = mp.e_t
+    self.gid = mp.gid
+    self.levelConfs = mp.lv_confs
+    self.sort = mp.sort
+    self.type = mp.type
+end
+
+return class

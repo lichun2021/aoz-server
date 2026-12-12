@@ -1,0 +1,40 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackArmySourceId = mp.a_aid
+    self.attackerLastPathSWNodeId = mp.a_l_p_sw_nid
+    self.attackerWin = mp.a_w
+    self.attackerLastPathX = mp.a_x
+    self.attackerLastPathY = mp.a_y
+    self.alliBattleFirstAttackNodeId = mp.al_bt_fa_nid
+    self.attackRangeRate = mp.ar_r
+    self.attacker = mp.att
+    self.attackTitanHp = mp.attackTitanHp
+    self.battleType = mp.bt
+    self.defenceArmySourceId = mp.d_aid
+    self.defendProwerRadio = mp.d_pr
+    self.defender = mp.def
+    self.disableTech = mp.dis_t
+    self.enteringTroops = mp.enteringTroops
+    self.id = mp.id
+    self.isWorldBoss = mp.is_wb
+    self.joinedTroopDataList = mp.joinedTroopDataList
+    self.leftAttackBossHpRate = mp.leftAttackBossHp
+    self.leftBossHpRate = mp.leftBossHp
+    self.marchingTroops = mp.marchingTroops
+    self.maxWarriorInBattle = mp.max_w
+    self.noSideTech = mp.nos_t
+    self.pvpDamageRate = mp.p_r
+    self.randomSeed = mp.r_s
+    self.retreatedUserSoldiers = mp.retreatedUserSoldiers
+    self.retreatUsers = mp.retreatingUsers
+    self.scores = mp.scores
+    self.skipFrame = mp.skipFrame
+    self.snapData = mp.snap
+    self.specialArmyDamageSource = mp.specialArmyDamageSource
+    self.users = mp.users
+    self.worldBossDamager = mp.worldDamage
+end
+
+return class

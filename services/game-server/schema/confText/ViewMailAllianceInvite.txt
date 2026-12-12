@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceIcon = mp.aicon
+    self.allianceLanguage = mp.alan
+    self.alliancePower = mp.apower
+    self.cheifName = mp.cname
+    self.maxMemberCount = mp.max_c
+    self.memberCount = mp.memc
+end
+
+return class

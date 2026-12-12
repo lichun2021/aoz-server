@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.rewards = mp.r
+    self.times = mp.t
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.deadMap = mp.d
+    self.leftTime = mp.lt
+    self.rewarded = mp.r
+end
+
+return class

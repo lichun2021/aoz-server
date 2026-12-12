@@ -1,0 +1,1 @@
+delete from system_conf where `name` = 'bindPlatform_camel_google';

@@ -1,0 +1,1 @@
+delete from system_conf where `name` = 'manual_audit_open';

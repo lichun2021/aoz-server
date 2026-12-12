@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.historyTime = mp.curr_p
+    self.historyType = mp.h_t
+    self.id = mp.id
+    self.price = mp.price
+    self.rewards = mp.r
+end
+
+return class

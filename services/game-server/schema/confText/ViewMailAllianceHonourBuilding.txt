@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.duration = mp.d
+    self.gid = mp.g
+    self.textType = mp.text_type
+end
+
+return class

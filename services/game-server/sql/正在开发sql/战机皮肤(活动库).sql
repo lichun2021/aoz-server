@@ -1,0 +1,1 @@
+ALTER TABLE server_valve ADD COLUMN fighter_skin_ad_popup VARCHAR(1000) NOT NULL DEFAULT '' AFTER titan_ad_popup;

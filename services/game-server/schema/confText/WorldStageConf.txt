@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effects = mp.effs
+    self.rewardLevelLimit = mp.re_lv_li
+    self.stage = mp.stage
+    self.worldStageOpen = mp.stage_open
+    self.worldStageReward = mp.stage_reward
+end
+
+return class

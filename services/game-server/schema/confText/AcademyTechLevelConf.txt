@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.researchCost = mp.cost
+    self.destroyTime = mp.des_t
+    self.directComplete = mp.dir_c
+    self.effect = mp.eff
+    self.atLv = mp.lv
+    self.power = mp.power
+    self.perBuildingData = mp.pre_b
+    self.perTectData = mp.pre_t
+    self.showPreTect = mp.s_pre_t
+    self.needTime = mp.tm
+    self.uiIndex = mp.ui_i
+end
+
+return class

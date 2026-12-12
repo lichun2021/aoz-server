@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.baseId = mp.bg
+    self.gid = mp.g
+    self.id = mp.id
+    self.level = mp.l
+    self.units = mp.units
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

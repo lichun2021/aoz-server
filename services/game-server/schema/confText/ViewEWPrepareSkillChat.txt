@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.name = mp.n
+    self.skillGid = mp.s_g
+end
+
+return class

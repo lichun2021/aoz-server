@@ -1,0 +1,1 @@
+ALTER TABLE `channel_group_conf` ADD COLUMN `country_code_set` VARCHAR(300) NULL COMMENT '*表示匹配所有国家,其他情况匹配用,号分隔的countryCode列表';

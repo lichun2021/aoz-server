@@ -1,0 +1,41 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.legendReportId = mp.26
+    self.serverId = mp.sid
+    self.id = mp.v1
+    self.win = mp.v10
+    self.playBackId = mp.v11
+    self.deathSolider = mp.v12
+    self.woundedSolider = mp.v13
+    self.killSolider = mp.v14
+    self.survivalSolider = mp.v15
+    self.totalPower = mp.v16
+    self.losePower = mp.v17
+    self.locGid = mp.v18
+    self.locX = mp.v19
+    self.userId = mp.v2
+    self.locY = mp.v20
+    self.monsterLevel = mp.v21
+    self.bossLeftHp = mp.v22
+    self.bossTotalHp = mp.v23
+    self.dps = mp.v24
+    self.damagePersent = mp.v25
+    self.legendServer = mp.v27
+    self.legendWarId = mp.v28
+    self.legendBattleServer = mp.v29
+    self.sender = mp.v3
+    self.springBossPoint = mp.v30
+    self.worldBossPoint = mp.v31
+    self.wildBeastPoint = mp.v32
+    self.wildBeastPointKill = mp.v33
+    self.receiver = mp.v4
+    self.mailType = mp.v5
+    self.sendTime = mp.v6
+    self.titleId = mp.v7
+    self.contentId = mp.v8
+    self.reward = mp.v9
+end
+
+return class

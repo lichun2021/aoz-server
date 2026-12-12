@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.currentLevel = mp.c_l
+    self.currentScore = mp.c_s
+    self.jumpType = mp.j_t
+    self.jumpToWebLink = mp.j_t_l
+    self.payUserNumber = mp.u_n
+    self.allianceScores = mp.u_s
+    self.userTasks = mp.u_t
+end
+
+return class

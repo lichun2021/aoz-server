@@ -1,0 +1,1 @@
+delete from team_racing_join_request where team_id not in (select id from team_racing_team_info);

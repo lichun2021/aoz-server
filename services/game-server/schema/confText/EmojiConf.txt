@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.actId = mp.a
+    self.gid = mp.g
+    self.resId = mp.r_id
+    self.sort = mp.s
+    self.textId = mp.t
+end
+
+return class

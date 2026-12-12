@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.level = mp.l
+    self.id = mp.t
+end
+
+return class

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.mapConf = mp.m_cnf
+    self.revert = mp.revert
+end
+
+return class

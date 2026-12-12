@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.kingdomName = mp.kun
+    self.serverFlag = mp.s_f
+    self.score = mp.score
+    self.serverId = mp.server_id
+end
+
+return class

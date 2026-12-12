@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <min>1</min>
+    <max>1</max>
+    <reward>67174438,0,500;67436553,1,10;67240188,0,30;67240064,2,20;</reward>
+    <baseReward>67240146,0,15;</baseReward>
+    <alliance_popularity>5000</alliance_popularity>
+    <alliance_popularity1>8000</alliance_popularity1>
+    <alliance_popularity2>10000</alliance_popularity2>
+  </item>
+  <item>
+    <min>2</min>
+    <max>2</max>
+    <reward>67174438,0,400;67436553,1,8;67240188,0,20;67240064,2,14;</reward>
+    <baseReward>67240146,0,10;</baseReward>
+    <alliance_popularity>3000</alliance_popularity>
+    <alliance_popularity1>5000</alliance_popularity1>
+    <alliance_popularity2>6000</alliance_popularity2>
+  </item>
+  <item>
+    <min>3</min>
+    <max>3</max>
+    <reward>67174438,0,300;67436553,1,6;67240188,0,10;67240064,2,8;</reward>
+    <baseReward>67240146,0,7;</baseReward>
+    <alliance_popularity>2000</alliance_popularity>
+    <alliance_popularity1>3000</alliance_popularity1>
+    <alliance_popularity2>4000</alliance_popularity2>
+  </item>
+  <item>
+    <min>4</min>
+    <max>10</max>
+    <reward>67174438,0,250;67436553,1,5;67240188,0,5;67240064,2,4;</reward>
+    <baseReward>67240146,0,5;</baseReward>
+    <alliance_popularity>1000</alliance_popularity>
+    <alliance_popularity1>1500</alliance_popularity1>
+    <alliance_popularity2>2000</alliance_popularity2>
+  </item>
+</root>

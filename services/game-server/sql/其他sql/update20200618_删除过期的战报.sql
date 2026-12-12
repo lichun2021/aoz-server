@@ -1,0 +1,1 @@
+delete from battle_report;

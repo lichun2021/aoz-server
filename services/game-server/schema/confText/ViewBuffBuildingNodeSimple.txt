@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buffBuildingEffectList = mp.bu_ef_l
+    self.isCountLimit = mp.co_l
+    self.id = mp.id
+    self.level = mp.lvl
+    self.type = mp.ty
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.hospital = mp.hospital
+    self.otherData = mp.o_d
+    self.superCarnivalSeizeHallAttackClock = mp.s_c_a_c
+    self.selfData = mp.s_d
+    self.seizeHall = mp.s_h
+    self.stage = mp.stage
+    self.totalRank = mp.t_r
+    self.timeLeft = mp.tl
+    self.userRank = mp.u_r
+    self.userScore = mp.u_s
+    self.warId = mp.war_id
+end
+
+return class

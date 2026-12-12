@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.curNum = mp.c
+    self.status = mp.s
+    self.taskId = mp.t_id
+end
+
+return class

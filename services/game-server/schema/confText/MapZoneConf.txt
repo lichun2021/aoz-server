@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.blackLand = mp.black_l
+    self.maxRange = mp.max_r
+    self.minRange = mp.min_r
+    self.worldStage = mp.stage
+    self.centerX = mp.x
+    self.centerY = mp.y
+    self.zoneId = mp.zoneId
+end
+
+return class

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <zh_CN>您的姓名是？</zh_CN>
+    <en_US>Your name?</en_US>
+    <zh_TW>您的姓名是？</zh_TW>
+    <zh_HK>您的姓名是？</zh_HK>
+    <jp_JP>お名前は何ですか？</jp_JP>
+    <ko_KR>당신의 이름은?</ko_KR>
+    <nl>Uw Naam?</nl>
+    <de>Dein Name?</de>
+    <it>Il tuo nome?</it>
+    <pt>Seu nome?</pt>
+    <vn>Họ tên của bạn là?</vn>
+    <indo>Namamu?</indo>
+    <fr>Votre nom?</fr>
+    <es>¿Cómo se llama?</es>
+    <ar>اسمك؟</ar>
+    <ru>Ваше имя?</ru>
+    <se>Your name?</se>
+    <heb>מה השם שלך?</heb>
+    <tr>Adınız?</tr>
+    <th>ชื่อของท่าน?</th>
+    <fi>Nimesi? </fi>
+  </item>
+  <item>
+    <id>2</id>
+    <zh_CN>您的出生日期是？</zh_CN>
+    <en_US>Your date of birth?</en_US>
+    <zh_TW>您的出生日期是？</zh_TW>
+    <zh_HK>您的出生日期是？</zh_HK>
+    <jp_JP>お誕生日はいつですか？</jp_JP>
+    <ko_KR>당신의 생일은?</ko_KR>
+    <nl>Uw geboorte datum?</nl>
+    <de>Dein Geburtsdatum?</de>
+    <it>La tua data di nascita?</it>
+    <pt>Sua data de nascimento?</pt>
+    <vn>Ngày sinh của bạn là?</vn>
+    <indo>Tanggal lahirmu?</indo>
+    <fr>Votre date de naissance?</fr>
+    <es>¿Cuál es su fecha de nacimiento?</es>
+    <ar>تاريخ ميلادك؟</ar>
+    <ru>Ваша дата рождения?</ru>
+    <se>Your date of birth?</se>
+    <heb>מה תאריך הלידה שלך?</heb>
+    <tr>Senin doğum tarihin?</tr>
+    <th>วันเกิดของท่าน?</th>
+    <fi>Syntymäpäiväsi?</fi>
+  </item>
+  <item>
+    <id>3</id>
+    <zh_CN>您的出生城市是？</zh_CN>
+    <en_US>Which city were you born in?</en_US>
+    <zh_TW>您的出生城市是？</zh_TW>
+    <zh_HK>您的出生城市是？</zh_HK>
+    <jp_JP>生まれた都市はどこですか？</jp_JP>
+    <ko_KR>당신의 출생 도시는?</ko_KR>
+    <nl>Uw geboorte stad?</nl>
+    <de>In welcher Stadt bist du geboren?</de>
+    <it>La tua città di nascita?</it>
+    <pt>Qual a cidade que nasces-te?</pt>
+    <vn>Thành phố nơi bạn sinh ra là?</vn>
+    <indo>Anda lahir di mana?</indo>
+    <fr>Dans quelle ville êtes-vous né?</fr>
+    <es>¿Cuál es su ciudad natal?</es>
+    <ar>مدينتك مولود؟</ar>
+    <ru>Ваш город рождения?</ru>
+    <se>Which city were you born in?</se>
+    <heb>מהי העיר בה נולדת?</heb>
+    <tr>Doğum yeriniz?</tr>
+    <th>เมืองเกิดของท่าน?</th>
+    <fi>Syntymäkaupunkisi?</fi>
+  </item>
+  <item>
+    <id>4</id>
+    <zh_CN>您的出生国家是？</zh_CN>
+    <en_US>Your country of birth?</en_US>
+    <zh_TW>您的出生國家是？</zh_TW>
+    <zh_HK>您的出生國家是？</zh_HK>
+    <jp_JP>生まれた国はどこですか？</jp_JP>
+    <ko_KR>당신의 출신 국가는?</ko_KR>
+    <nl>Uw geboorte land?</nl>
+    <de>Dein Geburtsland?</de>
+    <it>Il tuo paese di nascita?</it>
+    <pt>Seu país de nascimento?</pt>
+    <vn>Quốc gia nơi bạn sinh ra là?</vn>
+    <indo>Negara kelahiranmu?</indo>
+    <fr>Votre pays de naissance?</fr>
+    <es>¿Cuál es su país de nacimiento?</es>
+    <ar>بلد ميلادك؟</ar>
+    <ru>Ваша страна рождения?</ru>
+    <se>Your country of birth?</se>
+    <heb>מהי הארץ בה נולדת?</heb>
+    <tr>Doğum ülken mi?</tr>
+    <th>ประเทศที่ท่านเกิด?</th>
+    <fi>Syntymämaasi?</fi>
+  </item>
+  <item>
+    <id>5</id>
+    <zh_CN>您母亲的姓名是？</zh_CN>
+    <en_US>Your mother's name?</en_US>
+    <zh_TW>您母親的姓名是？</zh_TW>
+    <zh_HK>您母親的姓名是？</zh_HK>
+    <jp_JP>お母さんのお名前は何ですか？</jp_JP>
+    <ko_KR>당신의 어머니 이름은?</ko_KR>
+    <nl>Uw moeders naam?</nl>
+    <de>Der Vorname deiner Mutter?</de>
+    <it>Il nome di tua madre?</it>
+    <pt>O nome da sua mãe?</pt>
+    <vn>Họ tên của mẹ bạn là?</vn>
+    <indo>Nama ibumu?</indo>
+    <fr>Le nom de votre mère?</fr>
+    <es>¿Cómo se llama su madre?</es>
+    <ar>اسم امك؟</ar>
+    <ru>Имя вашей матери?</ru>
+    <se>Your mother's name?</se>
+    <heb>מה שמה של אמך?</heb>
+    <tr>Annenin adı?</tr>
+    <th>ชื่อมารดาของท่าน?</th>
+    <fi>Äitisi nimi? </fi>
+  </item>
+  <item>
+    <id>6</id>
+    <zh_CN>您父亲的姓名是？</zh_CN>
+    <en_US>Your father's name?</en_US>
+    <zh_TW>您父親的姓名是？</zh_TW>
+    <zh_HK>您父親的姓名是？</zh_HK>
+    <jp_JP>お父さんのお名前は何ですか</jp_JP>
+    <ko_KR>당신의 아버지 이름은?</ko_KR>
+    <nl>Uw vaders naam?</nl>
+    <de>Der Vorname deines Vaters?</de>
+    <it>Il nome di tuo padre?</it>
+    <pt>O nome do seu pai?</pt>
+    <vn>Họ tên của cha bạn là?</vn>
+    <indo>Nama ayahmu?</indo>
+    <fr>Le nom de votre père?</fr>
+    <es>¿Cómo se llama su padre?</es>
+    <ar>اسم والدك؟</ar>
+    <ru>Имя вашего отца?</ru>
+    <se>Your father's name?</se>
+    <heb>מה שמו של אביך?</heb>
+    <tr>Babanın adı?</tr>
+    <th>ชื่อบิดาของท่าน?</th>
+    <fi>Isäsi nimi? </fi>
+  </item>
+  <item>
+    <id>7</id>
+    <zh_CN>您配偶的姓名是？</zh_CN>
+    <en_US>Your partner's name?</en_US>
+    <zh_TW>您配偶的姓名是？</zh_TW>
+    <zh_HK>您配偶的姓名是？</zh_HK>
+    <jp_JP>配偶者のお名前は何ですか？</jp_JP>
+    <ko_KR>당신의 배우자 이름은?</ko_KR>
+    <nl>Uw partners naam?</nl>
+    <de>Der Vorname Ihres Partners?</de>
+    <it>Il nome del tuo partner?</it>
+    <pt>Seu nome de família?</pt>
+    <vn>Họ tên của người yêu bạn là?</vn>
+    <indo>Nama pasangan Anda?</indo>
+    <fr>Le nom de votre partenaire?</fr>
+    <es>¿Cómo se llama su cónyuge?</es>
+    <ar>اسمك الجنوبى؟</ar>
+    <ru>Имя члена семьи?</ru>
+    <se>Your partner's name?</se>
+    <heb>מה שם בן/בת הזוג שלך?</heb>
+    <tr>Eşinizin adı?</tr>
+    <th>ชื่อคู่ของคุณหรือไม่?</th>
+    <fi>Partnerisi nimi?</fi>
+  </item>
+</root>

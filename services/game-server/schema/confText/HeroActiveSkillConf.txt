@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cd = mp.cd
+    self.cd1 = mp.cd1
+    self.duration = mp.duration
+    self.effectTypes = mp.eff_t
+    self.effectValues = mp.eff_v
+    self.gid = mp.gid
+    self.preview = mp.pr
+    self.upgradeCost = mp.up_c
+    self.upgradeType = mp.up_t
+end
+
+return class

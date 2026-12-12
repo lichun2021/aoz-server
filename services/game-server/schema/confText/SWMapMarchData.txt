@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.from = mp.from
+    self.fromAllianceId = mp.from_a
+    self.fromUserId = mp.from_u
+    self.fromUserName = mp.from_u_n
+    self.id = mp.id
+    self.itemGids = mp.item_gids
+    self.marchingType = mp.m_t
+    self.power = mp.power
+    self.isSpeedup = mp.spup
+    self.timeleft = mp.tl
+    self.to = mp.to
+    self.toAllianceId = mp.to_a
+    self.toUserId = mp.to_u
+    self.totalTime = mp.tot
+    self.withdraw = mp.wd
+end
+
+return class

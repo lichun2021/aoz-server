@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.addSpeed = mp.a_sp
+    self.baseSpeed = mp.b_sp
+    self.farmedCount = mp.f_c
+    self.soldierCount = mp.s_c
+    self.soldierLoad = mp.s_l
+    self.user = mp.usr
+end
+
+return class

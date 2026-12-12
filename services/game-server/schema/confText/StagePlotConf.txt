@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.stageAction = mp.a
+    self.flip = mp.f
+    self.gid = mp.gid
+    self.id = mp.id
+    self.left = mp.l
+    self.lightdark = mp.l_d
+    self.mid = mp.m
+    self.name = mp.n
+    self.nextScenario = mp.n_s
+    self.right = mp.r
+    self.scenario = mp.s
+    self.soundEffect = mp.s_e
+    self.text = mp.text
+end
+
+return class

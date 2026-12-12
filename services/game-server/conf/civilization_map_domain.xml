@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <baseid>9</baseid>
+    <domainid>1,2,3,4,5,6,7,8,59</domainid>
+  </item>
+  <item>
+    <baseid>18</baseid>
+    <domainid>10,11,12,13,14,15,16,17,57</domainid>
+  </item>
+  <item>
+    <baseid>54</baseid>
+    <domainid>46,47,48,49,50,51,52,53,61</domainid>
+  </item>
+  <item>
+    <baseid>27</baseid>
+    <domainid>19,20,21,22,23,24,25,26,55</domainid>
+  </item>
+  <item>
+    <baseid>45</baseid>
+    <domainid>37,38,39,40,41,42,43,44,63</domainid>
+  </item>
+  <item>
+    <baseid>36</baseid>
+    <domainid>28,29,30,31,32,33,34,35,65</domainid>
+  </item>
+</root>

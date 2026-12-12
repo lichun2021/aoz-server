@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atkDead = mp.atk_d
+    self.atkKill = mp.atk_k
+    self.atkSurvive = mp.atk_s
+    self.atkWound = mp.atk_w
+    self.defDead = mp.def_d
+    self.defKill = mp.def_k
+    self.defSurvive = mp.def_s
+    self.defWound = mp.def_w
+    self.itemId = mp.item
+    self.nodeId = mp.n
+    self.star = mp.star
+    self.stageId = mp.stg
+    self.timestamp = mp.t
+    self.playBackId = mp.v
+    self.isWin = mp.w
+end
+
+return class

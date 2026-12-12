@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.desc = mp.desc
+    self.endTime = mp.et
+    self.icon = mp.i
+    self.id = mp.id
+    self.recommend = mp.r
+    self.rankRewards = mp.r_rwd
+    self.scores = mp.scores
+    self.startTime = mp.st
+    self.subActivity = mp.sub_acts
+    self.type = mp.t
+    self.title = mp.title
+    self.extData = mp.vm_ed
+    self.weight = mp.w
+end
+
+return class

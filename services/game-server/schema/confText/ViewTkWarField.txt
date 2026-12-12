@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.tkWarAlliMsgs = mp.a_m_g_s
+    self.endTime = mp.e_t
+    self.startTime = mp.s_t
+    self.selfWin = mp.s_w
+    self.threeKingdomStatus = mp.v_w_s
+    self.warId = mp.w_id
+end
+
+return class

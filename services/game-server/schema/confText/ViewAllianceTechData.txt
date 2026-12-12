@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.techBuildings = mp.b
+    self.donateInfo = mp.di
+    self.techs = mp.tec
+end
+
+return class

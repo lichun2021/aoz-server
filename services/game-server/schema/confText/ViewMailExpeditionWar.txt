@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.battleIdx = mp.bi
+    self.category = mp.c
+    self.looopIdx = mp.li
+    self.str1 = mp.s1
+    self.str2 = mp.s2
+    self.str3 = mp.s3
+    self.str4 = mp.s4
+    self.seasonIdx = mp.si
+    self.warType = mp.wt
+end
+
+return class

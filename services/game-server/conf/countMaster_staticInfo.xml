@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <dataName>soldiersMoveSpeed</dataName>
+    <dataValue>100</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersLimit</dataName>
+    <dataValue>300</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersAttackFrequency</dataName>
+    <dataValue>1.5</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersShotRange</dataName>
+    <dataValue>200</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersHitPoints</dataName>
+    <dataValue>1</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersDamage</dataName>
+    <dataValue>1</dataValue>
+  </item>
+  <item>
+    <dataName>soldiersResource</dataName>
+    <dataValue></dataValue>
+  </item>
+  <item>
+    <dataName>soldiersResourceScale</dataName>
+    <dataValue>0.7</dataValue>
+  </item>
+</root>

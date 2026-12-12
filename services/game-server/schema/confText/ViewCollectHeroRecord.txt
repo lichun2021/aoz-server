@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allGid = mp.all
+    self.heroGid = mp.h_gid
+    self.id = mp.id
+    self.rewards = mp.r
+    self.state = mp.s
+    self.desc = mp.txt_d
+    self.title = mp.txt_t
+end
+
+return class

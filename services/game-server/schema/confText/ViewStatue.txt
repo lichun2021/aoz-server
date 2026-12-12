@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buffs = mp.buff
+    self.state = mp.s
+    self.skills = mp.skill
+    self.soliderType = mp.st
+    self.totalLvl = mp.tl
+    self.totalPower = mp.tp
+end
+
+return class

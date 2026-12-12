@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.act = mp.act
+    self.gid = mp.gid
+    self.name = mp.name
+    self.petGid = mp.p_gid
+    self.soundEffect = mp.s_e
+    self.text = mp.text
+end
+
+return class

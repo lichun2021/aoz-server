@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.inviterServerId = mp.i_sr_id
+    self.isPay = mp.is_pay
+    self.inviterName = mp.iv_n
+    self.level = mp.lv
+    self.nextLevel = mp.nlv
+end
+
+return class

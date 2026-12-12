@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attributeEffect = mp.att_eff
+    self.castData = mp.cast_data
+    self.costItem = mp.cost_i
+    self.level = mp.lv
+    self.needLv = mp.need_lv
+    self.power = mp.power
+    self.preview = mp.pr
+    self.titanType = mp.t_type
+end
+
+return class

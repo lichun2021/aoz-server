@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceName = mp.a_n
+    self.allianceShortName = mp.a_s_n
+    self.content = mp.c
+    self.flagBoostGid = mp.f_b
+    self.gold = mp.g
+    self.hallBoostGid = mp.h_b
+    self.milestoneLevel = mp.m
+    self.title = mp.t
+end
+
+return class

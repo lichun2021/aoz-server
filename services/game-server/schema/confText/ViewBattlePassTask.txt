@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.finish = mp.f
+    self.gid = mp.gid
+    self.icon = mp.i
+    self.id = mp.id
+    self.progress = mp.pr
+    self.score = mp.s
+    self.target = mp.target
+    self.type = mp.type
+end
+
+return class

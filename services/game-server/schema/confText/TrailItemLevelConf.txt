@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectValue = mp.e
+    self.gid = mp.g
+    self.level = mp.l
+    self.gold = mp.p
+end
+
+return class

@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.researchCost = mp.cost
+    self.effect = mp.eff
+    self.atLv = mp.lv
+    self.order = mp.o
+    self.power = mp.power
+    self.perBuildingData = mp.pre_b
+    self.needTime = mp.tm
+end
+
+return class

@@ -1,0 +1,8 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.expireTime = mp.e_t
+end
+
+return class

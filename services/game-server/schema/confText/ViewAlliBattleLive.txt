@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.appointmented = mp.a
+    self.atk = mp.atk
+    self.def = mp.def
+    self.inBattle = mp.inb
+    self.live = mp.li
+    self.mapIndex = mp.m_ind
+    self.timeLeft = mp.tl
+    self.warId = mp.wid
+    self.win = mp.win
+    self.watchNum = mp.wn
+end
+
+return class

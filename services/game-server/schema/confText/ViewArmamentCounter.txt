@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.canRewardCount = mp.c_r_c
+    self.monthBoxCount = mp.m_b_c
+end
+
+return class

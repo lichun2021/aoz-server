@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.dname = mp.dname
+    self.gid = mp.gid
+    self.level = mp.lv
+    self.name = mp.name
+    self.targetGid = mp.tgid
+end
+
+return class

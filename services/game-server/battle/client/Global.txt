@@ -1,0 +1,13 @@
+import "UnityEngine"
+import "CamelHot"
+
+require "Utils/Class"
+require "Utils/List"
+require "Utils/Map"
+require "Utils/GlobalFunction"
+require "Utils/MathUtils"
+require "EventType"
+require "EventHandler"
+require "EventManager"
+require "Utils/GlobalType"
+require "Utils/RandomHelper"

@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.defAlliShortName = mp.def_a_sn
+    self.flagIcon = mp.f_i
+    self.flag = mp.flag
+    self.id = mp.id
+    self.name = mp.name
+    self.robScore = mp.r_s
+    self.rank = mp.rank
+    self.startAttackTime = mp.s_a_t
+    self.shortName = mp.s_name
+    self.serverId = mp.server_id
+    self.buildingStatus = mp.status
+    self.warStartTime = mp.w_s_t
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

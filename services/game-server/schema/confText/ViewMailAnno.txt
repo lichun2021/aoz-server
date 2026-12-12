@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityId = mp.anno_act_id
+    self.beginTime = mp.anno_bt
+    self.endTime = mp.anno_et
+    self.url = mp.anno_u
+    self.version = mp.anno_v
+    self.photoBanner = mp.ph_b
+    self.photoContent = mp.ph_c
+end
+
+return class

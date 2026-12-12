@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endMarchTime = mp.edt
+    self.fromNode = mp.from
+    self.id = mp.id
+    self.timeleft = mp.tl
+    self.toNode = mp.to
+    self.totalTime = mp.tot
+    self.user = mp.user
+    self.withdraw = mp.wdr
+end
+
+return class

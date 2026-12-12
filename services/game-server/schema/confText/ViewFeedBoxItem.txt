@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.count
+    self.exp = mp.exp
+    self.gid = mp.gid
+    self.randomRewards1 = mp.r_r_1
+    self.randomRewards2 = mp.r_r_2
+    self.useCount1 = mp.u_c_1
+    self.useCount2 = mp.u_c_2
+    self.weights1 = mp.w_1
+    self.weights2 = mp.w_2
+end
+
+return class

@@ -1,0 +1,23 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attLostCount = mp.a_l_c
+    self.attMemberCount = mp.a_m_c
+    self.attScore = mp.a_score
+    self.customFlagEffect = mp.c_f_e
+    self.customFlag = mp.customFlag
+    self.defScore = mp.d_score
+    self.flag = mp.flag
+    self.id = mp.id
+    self.memberCount = mp.mc
+    self.memberNumeber = mp.mn
+    self.name = mp.name
+    self.power = mp.power
+    self.shortName = mp.s_name
+    self.serverId = mp.server_id
+    self.totalScore = mp.t_score
+    self.warId = mp.war_id
+end
+
+return class

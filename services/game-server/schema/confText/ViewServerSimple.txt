@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.applied = mp.a
+    self.commonRankIndex = mp.cri
+    self.commnRankScore = mp.crs
+    self.id = mp.id
+    self.kingdomFlag = mp.kf
+    self.kingName = mp.kingn
+    self.kingdomName = mp.kn
+    self.power = mp.p
+    self.revengeTime = mp.r_t
+end
+
+return class

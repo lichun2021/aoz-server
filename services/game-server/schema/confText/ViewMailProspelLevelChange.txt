@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.newLevel = mp.n_lv
+    self.newEffectList = mp.new_effs
+    self.oldEffectList = mp.o_effs
+    self.oldLevel = mp.o_lv
+end
+
+return class

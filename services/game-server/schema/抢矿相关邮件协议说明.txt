@@ -1,0 +1,16 @@
+﻿1. 增加邮件类型,这4种邮件都没有任何奖励附件
+        CrossMineFarm(1122), //铀矿争夺收获
+        CrossMineOccupyEmpty(1123), //铀矿争夺占领空矿
+        CrossMineRobBattle(1124), //铀矿争夺掠夺
+        CrossMineOccupyBattle(1125), //铀矿争夺占领
+
+2. CrossMineFarm邮件
+收矿的邮件额外数据
+Message ViewMailCrossMineFarm
+{
+    int farm_res(farmRes); //采矿得到的资源
+    int farm_time(farmTime); //采矿的事件，单位是秒
+}
+
+3. CrossMineOccupyEmpty
+没有任何额外数据，看客户端界面提供

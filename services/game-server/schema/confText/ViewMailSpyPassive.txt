@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackerSpyLvl = mp.asl
+    self.attacker = mp.atk
+    self.spyNodeGid = mp.gid
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

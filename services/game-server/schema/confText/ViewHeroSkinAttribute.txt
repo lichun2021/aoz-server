@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectGid = mp.e_gid
+    self.effectValue = mp.e_v
+end
+
+return class

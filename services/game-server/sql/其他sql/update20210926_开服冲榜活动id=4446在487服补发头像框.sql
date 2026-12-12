@@ -1,0 +1,3 @@
+insert into city_buff (user_id, gid, `level`, expire_time, default_skin, permanent_skin, from_user_name, from_alliance_name, effect_value) values (44910300, 67240335, 3, 1000*UNIX_TIMESTAMP()+604800000, 0, 0, null, null, 0);
+insert into city_buff (user_id, gid, `level`, expire_time, default_skin, permanent_skin, from_user_name, from_alliance_name, effect_value) values (44913808, 67240335, 2, 1000*UNIX_TIMESTAMP()+432000000, 0, 0, null, null, 0);
+insert into city_buff (user_id, gid, `level`, expire_time, default_skin, permanent_skin, from_user_name, from_alliance_name, effect_value) values (45042908, 67240335, 1, 1000*UNIX_TIMESTAMP()+259200000, 0, 0, null, null, 0);

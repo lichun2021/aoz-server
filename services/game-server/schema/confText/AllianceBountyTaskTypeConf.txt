@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.taskDetailId = mp.det
+    self.taskPicId = mp.pic
+    self.taskTextId = mp.txt
+    self.taskTypeId = mp.ty
+end
+
+return class

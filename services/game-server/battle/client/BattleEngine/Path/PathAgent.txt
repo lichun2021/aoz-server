@@ -1,0 +1,292 @@
+require 'Global'
+require 'BattleEngine/Path/PathUtils'
+
+local class = class()
+
+local MaxWaitCount = 2
+
+function class:ctor()
+	self.interpolateX = 0	
+	self.interpolateY = 0
+	self.width = 0
+	self.height = 0
+	
+	self.leftTop = PathLeftTop.new() 	
+	self.nextLeftTop = PathLeftTop.new()
+	
+	self.targetLeftTop = PathLeftTop.new()
+	
+	self.path = {}
+end 
+
+function class:Initiate(left, top, size, attackRange, manager, isAttackSide)
+    self.leftTop:SetLeftTop(left, top)
+	
+	self.distanceX = 0
+	self.distanceY = isAttackSide and 1 or -1
+	
+    self.width = size;
+    self.height = size;
+    self.attackRange = attackRange;
+    self.manager = manager;
+    self.waitCount = MaxWaitCount - 1;
+
+    self:InterpolateLeftTop(self.leftTop.left, self.leftTop.top)
+	self:Paint(true);
+end 
+
+
+function class:GetX()
+	return (self.running and self.nextLeftTop.left or self.leftTop.left) + self.width / 2
+end 
+
+function class:GetY()
+	return (self.running and self.nextLeftTop.top or self.leftTop.top) + self.height / 2
+end
+
+function class:GetLeft()
+	return (self.running and self.nextLeftTop.left or self.leftTop.left)
+end
+
+function class:GetRight()
+	return (self.running and self.nextLeftTop.left or self.leftTop.left) + self.width
+end
+
+function class:GetTop()
+	return (self.running and self.nextLeftTop.top or self.leftTop.top)
+end
+
+function class:GetBottom()
+	return (self.running and self.nextLeftTop.top or self.leftTop.top) + self.height
+end
+
+function class:Run()
+	if self.running then 
+		return true
+	end
+	
+	if not self.targetAgent then 
+		return true
+	end 
+	
+	if #self.path > 0 then 
+	    if self.manager:CanPass(self, self.path[1]) then 
+		    self:MoveNextStep()
+			return true
+		end 
+        self:ClearPath()
+	end 
+	
+	if self.manager:MoveStraightTo(self, self.targetAgent) then 
+		self:StartNextStep()
+		return true
+	end
+	
+	self.waitCount = self.waitCount + 1
+	if self.waitCount > MaxWaitCount then 
+		self.waitCount = 0
+	    if self.manager:GetAvailableSlot(self, self.targetAgent, self.targetLeftTop) then
+		    self.path = self.manager:GetPath(self, self.targetLeftTop)
+		    if #self.path > 0 then
+			    self:Book(true)
+				self:MoveNextStep()
+				return true
+			end 
+		end 
+	end
+end
+
+function class:HasTarget()
+    return self.targetAgent and not self.targetAgent.dead;
+end
+
+function class:MoveNextStep()
+	local nextIndex = self.path[1];
+	if #self.path == 1 then 
+	    self:ClearPath()
+	else 
+	    table.remove(self.path, 1)
+	end
+	
+	local top = self.manager:GetTop(nextIndex)
+	local left = self.manager:GetLeft(nextIndex)
+	
+	self:SetNextStep(left, top)
+	
+	self:StartNextStep();
+end
+
+function class:SetNextStep(left, top)
+	self.nextLeftTop.left = left
+	self.nextLeftTop.top = top
+	
+	local distanceX = left - self.leftTop.left
+	local distanceY = top - self.leftTop.top
+	if self.distanceX ~= distanceX or self.distanceY ~= distanceY then 
+		self.moveAngleChange = true
+		self.distanceChangeX = distanceX - self.distanceX
+		self.distanceChangeY = distanceY - self.distanceY
+		self.distanceX = distanceX
+		self.distanceY = distanceY
+	end
+end 
+
+function class:StartNextStep()
+	self.process = 0
+	self.running = true
+   -- self.speedScale = (self.nextLeftTop.left ~= self.leftTop.left and self.nextLeftTop.top ~= self.leftTop.top) and 2 or 3
+	
+	self:Paint(false)
+	self:PaintNext(true)	
+end
+
+function class:GetCenterDistance(targetAgent)
+	return targetAgent:GetX() - self:GetX(), targetAgent:GetY() - self:GetY()
+end 
+
+
+function class:GetDistance(targetAgent)
+	local targetLeftTop = targetAgent.running and targetAgent.nextLeftTop or targetAgent.leftTop
+	
+	local distanceX = targetLeftTop.left - self.leftTop.left
+	if distanceX > 0 then 
+        distanceX = distanceX - self.width - self.attackRange
+		if distanceX < 0 then 
+			distanceX = 0
+		end	
+			
+	elseif distanceX < 0 then 
+		distanceX = distanceX + targetAgent.width + self.attackRange
+		if distanceX > 0 then 
+		    distanceX = 0
+		end 
+	end
+	
+	local distanceY = targetLeftTop.top - self.leftTop.top
+	if distanceY > 0 then 
+		distanceY = distanceY - self.height - self.attackRange
+		if distanceY < 0 then 
+		    distanceY = 0
+		end 
+	elseif distanceY < 0 then 
+		distanceY = distanceY + targetAgent.height + self.attackRange
+		if distanceY > 0 then 
+            distanceY = 0
+        end
+	end
+
+	return distanceX, distanceY
+end 
+
+
+local MaxProcess = 1000;
+local FrameProcess = math.floor(MaxProcess / BattleHelper.FPS)
+function class:Update()
+	if self.locked then 
+		return 
+	end
+	
+	if self.running then 		
+		if self.process < MaxProcess then
+		    self.process = self.process + self.speed * FrameProcess
+			if self.process >= MaxProcess then 
+				self:Finish()
+			else 
+			    local rate = self.process / MaxProcess
+				self:InterpolateLeftTop(
+					self.leftTop.left + (self.nextLeftTop.left - self.leftTop.left) * rate,
+					self.leftTop.top + (self.nextLeftTop.top - self.leftTop.top) * rate);
+			end 
+		end
+	else
+		if self.targetAgent and self.targetAgent.dead then 
+			self:ChangeTarget()
+			self.locked = true
+			return
+		end
+		
+		if not self.targetAgent then 
+			self.nextLeftTop:SetLeftTop(self.leftTop.left + 1, self.leftTop.top)
+			self:StartNextStep()
+			return
+		end 
+		
+		if #self.path > 0 then 
+            if self.manager:CanPass(self, self.path[1]) then 
+		        self:MoveNextStep()
+			else 
+			    self.locked = true
+			end 
+	    else 
+		    if self.manager:MoveStraightTo(self, self.targetAgent) then 
+			    self:StartNextStep()
+			else 
+			    self.locked = true
+			end
+		end 
+	end  
+end 
+
+function class:Paint(add)
+    self.manager:Paint(self.leftTop, self.width, self.height, add);
+end
+
+function class:PaintNext(add)
+    self.manager:Paint(self.nextLeftTop, self.width, self.height, add);
+end 
+
+function class:Book(add)
+    self.manager:Paint(self.targetLeftTop, self.width, self.height, add, true);
+end 
+
+function class:Finish()	
+    self.running = false;
+	self.process = 0;
+	self.leftTop:Set(self.nextLeftTop);
+
+	self:InterpolateLeftTop(self.leftTop.left, self.leftTop.top);
+end 
+
+function class:InterpolateLeftTop(left, top)
+    self.interpolateX = left + 0.5 * self.width
+	self.interpolateY = top + 0.5 * self.height
+end 
+
+
+function class:SetTarget(toAgent)
+	if toAgent and toAgent.dead then 
+		toAgent = nil
+	end
+	
+	if self.targetAgent ~= toAgent then 
+		self:ChangeTarget(toAgent)
+	end  
+end
+
+function class:ChangeTarget(targetAgent)
+	self.targetAgent = targetAgent
+	self:ClearPath()
+end
+
+
+function class:Remove()
+	if self.manager:RemoveAgent(self) then 
+		if self.running then 
+			self:PaintNext(false)
+		else 
+		    self:Paint(false)
+		end
+		
+		self:ClearPath()
+	end
+	self.dead = true
+end
+
+function class:ClearPath()
+	if #self.path > 0 then 
+		self:Book(false)
+		self.path = {}
+	end
+end
+
+return class

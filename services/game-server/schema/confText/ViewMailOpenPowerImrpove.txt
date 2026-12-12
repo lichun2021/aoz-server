@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.contentId = mp.c
+    self.leftCol = mp.left
+    self.names = mp.names
+    self.rank = mp.r
+    self.rightCol = mp.right
+    self.score = mp.s
+    self.scores = mp.scores
+    self.titleId = mp.t
+    self.taskType = mp.tt
+end
+
+return class

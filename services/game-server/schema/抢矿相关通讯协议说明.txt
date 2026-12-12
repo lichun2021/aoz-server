@@ -1,0 +1,308 @@
+﻿1. 全局变量增加相关配置
+    List<int> cm_b_c(crossMineBuyCosts); //抢矿次数购买的金额
+
+2. ViewUser/ViewUpdate 增加字段
+    int m_b_a_c(mineBuyAttackCount); //玩家当天已经购买的抢矿次数
+    int m_f_a_c(mineFreeAttackCount); //玩家当前还有多少次抢矿进攻次数
+    boolean m_r(mineRemind); //抢矿提醒，只有在玩家没有占矿，并且有进攻次数，或者还有当天购买次数的时候为true, 战报相关的提醒需要客户端自己判断
+
+3. 查询api
+查询矿区区域
+Message RPCQueryMineRegion.Request<action=891001>
+{
+    CommonRequestMessage commReq(commonRequest);
+    int action(action);
+}
+
+Message RPCQueryMineRegion.Response<action=891001>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+    List<ViewMineRegion> regions(regionList); //矿区区域数据
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+Message ViewMineRegion
+{
+    int m_c(miningCount); //正在采矿的矿点数量
+    int rid(regionId); //region编号
+    int s_r_c(selfResourceCount); //玩家在这个区域已经采的资源	
+    int t_c(totalCount); //总的矿数量
+    int max_lv(maxMineLevel); //本区域矿配置最高等级
+    int min_lv(minMineLevel); //本区域矿配置最低等级
+    int open_lv(openMineLevel); //本区域矿当前开启等级
+}
+
+4. 进入某矿区的列表
+Message RPCListMineNodes.Request<action=891002>
+{
+    int c(count); //列表数量，如果不传服务器会使用默认值14
+    CommonRequestMessage commReq(commonRequest);
+    int d(direction); //0表示寻找比start_id大的, 1表示寻找比start_id小的
+    List<int> filterz(filter); //等级列表，如果为空表示不过滤等级
+    boolean include_start(includeStart); //返回结果是否包含start_id,0表示不包含，1表示包含
+    int rid(regionId); //region的编号
+    long start_id(startId); //列表开始的id,第一次的时候可以不传
+    int action(action);
+}
+
+Message RPCListMineNodes.Response<action=891002>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+    List<ViewCrossMineNode> nodes(nodes); //列表的矿节点
+    ViewCrossMineNode self(selfNode); //自己占的矿节点
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+Message ViewCrossMineNode
+{
+    long id(id); //矿的id
+    int lv(level); //等级
+    int m_c(miningCount); //已经采的矿石
+    int m_t(miningTime); //已经采的时间
+    int o(output); //矿每小时产出
+    long p(power); //防守玩家的战斗力
+    int t_p(troopPop); //部队的人口
+    ViewUserSimple user(user); //占矿的玩家信息
+}
+
+5. 查看某个矿的详细信息
+Message RPCViewMineNode.Request<action=891003>
+{
+    CommonRequestMessage commReq(commonRequest);
+    long id(id); //矿节点id
+    int action(action);
+}
+
+Message RPCViewMineNode.Response<action=891003>
+{
+    int ai(antiIndulged);
+    boolean can_rob(canRob); //该节点玩家今日被攻击次数是否达到上限	
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+    boolean h_r_c(hasRobCount); //当前玩家进攻该节点玩家次数是否达到上限
+    ViewCrossMineNode node(node); //查看矿节点的情况
+    int r_c(resourceCount); //玩家自己当前采矿的数量
+    long self_id(selfMineNodeId); //玩家自己占领的矿的id,如果没有则为0	
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+6. 购买战斗次数次数
+Message RPCCrossMineBuyAttackCount.Request<action=891005>
+{
+    int c(cost); //消耗的钻石数量，用于校验
+    CommonRequestMessage commReq(commonRequest);
+    int action(action);
+}
+
+（返回结果通过ViewUser.mineFreeAttackCount)
+Message RPCCrossMineBuyAttackCount.Response<action=891005>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+7. 占领矿点
+Message RPCOccupyMineNode.Request<action=891006>
+{
+    CommonRequestMessage commReq(commonRequest);
+    List<int> effects(effects); //客户端忽略
+    long id(id); //矿点id
+    List<int> soldiers(soldiers); //进攻士兵
+    long userid(userId); //矿点的主人userId，用于校验
+    int action(action);
+}
+
+Message RPCOccupyMineNode.Response<action=891006>
+{
+    int ai(antiIndulged);
+	
+	//战斗录像，只有在battleResult>0的时候有效
+    BattleData battle(battle);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+	
+	
+	/**
+	 * 只有在battleResult=0的时候有效
+	 * 
+	 * 0 ： 目标正在战斗，请稍后重试
+	 * 
+	 * 1 ： 无法攻击在保护期的目标
+	 * 
+	 * 2 ： 节点目标用户已经改变，请稍后再试
+	 * 
+	 * 3 : 目标用户和玩家属于同一个联盟，无法攻击
+	 */
+    int fail_type(battleFaildedType);
+    ViewCrossMineNode node(node); //操作完成以后节点信息
+    int resource(robResource); //掠夺的资源
+	
+	/**
+	 * 战斗结果 0： 战斗没有发生
+	 * 
+	 * 战斗结果1： 占领成功
+	 * 
+	 * 战斗结果2: 占领失败
+	 */
+    int result(battleResult);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+8. 掠夺矿点
+
+Message RPCRobMineNode.Request<action=891007>
+{
+    CommonRequestMessage commReq(commonRequest);
+    List<int> effects(effects); //客户端忽略
+    long id(id); //矿点id
+    List<int> soldiers(soldiers); //进攻士兵
+    long userid(userId); //矿点的主人userId，用于校验
+    int action(action);
+}
+
+Message RPCRobMineNode.Response<action=891007>
+{
+    int ai(antiIndulged);
+	
+    BattleData battle(battle);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+	
+	/**
+	 * 只有在battleResult=0的时候有效
+	 * 
+	 * 0 ： 目标正在战斗，请稍后重试
+	 * 
+	 * 1 ： 无法攻击在保护期的目标
+	 * 
+	 * 2 ： 节点目标用户已经改变，请稍后再试
+	 * 
+	 * 3 : 目标用户和玩家属于同一个联盟，无法攻击
+	 * 
+	 * 4 : 玩家当日被多次攻击，无法被掠夺
+	 * 
+	 * 5 : 玩家当日被自己多次攻击，无法被掠夺
+	 */	
+    int fail_type(battleFaildedType);
+    ViewCrossMineNode node(node);//操作完成以后节点信息
+    int resource(robResource); //掠夺的资源
+	
+	/**
+	 * 战斗结果 0： 战斗没有发生，玩家和对手是同一个联盟
+	 * 
+	 * 战斗结果1： 占领成功
+	 * 
+	 * 战斗结果2: 占领失败
+	 */
+    int result(battleResult);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+9. 调整矿点驻兵
+Message RPCAdjustMineNode.Request<action=891008>
+{
+    CommonRequestMessage commReq(commonRequest);
+    List<int> effects(effects); //客户端忽略
+    long id(id); //矿点id
+    List<int> soldiers(soldiers);  //士兵
+    int action(action);
+}
+
+Message RPCAdjustMineNode.Response<action=891008>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+	
+	/**
+	 * 只有在adjustResult=0的时候有效
+	 * 
+	 * 0 ： 目标正在战斗，请稍后重试
+	 * 
+	 * 2 ： 节点目标用户已经改变，请刷新重试
+	 */
+    int fail_type(adjustFaildedType);
+    ViewCrossMineNode node(node); //操作完成以后节点信息
+	
+	/**
+	 * 返回结果 0：调整失败
+	 * 
+	 * 返回结果1： 调整成功
+	 * 
+	 */
+    int result(adjustResult);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+10. 收矿
+
+Message RPCHarvestMineNode.Request<action=891009>
+{
+    CommonRequestMessage commReq(commonRequest);
+    long id(id); //矿点id
+    int action(action);
+}
+
+Message RPCHarvestMineNode.Response<action=891009>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+	
+	/**
+	 * 只有在harvestResult=0的时候有效
+	 * 
+	 * 0 ： 目标正在战斗，请稍后重试
+	 * 
+	 * 2 ： 节点目标用户已经改变
+	 */
+    int fail_type(harvestFaildedType);
+    ViewCrossMineNode node(node); //操作以后的节点
+    int resource(harvestResource); //收获的矿石
+	
+	/**
+	 * 返回结果 0：收获失败
+	 * 
+	 * 返回结果1： 收获成功
+	 */
+    int result(harvestResult);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}

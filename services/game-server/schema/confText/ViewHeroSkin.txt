@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.heroGid = mp.h_gid
+    self.rank = mp.r
+end
+
+return class

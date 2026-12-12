@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.mojoLeftTimes = mp.m_l_t
+    self.mojoRefreshTime = mp.m_r_t
+    self.resLeftTimes = mp.r_l_t
+    self.resRefreshTime = mp.r_r_t
+end
+
+return class

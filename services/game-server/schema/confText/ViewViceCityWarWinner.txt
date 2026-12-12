@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliance = mp.alliance
+    self.chiefName = mp.c_n
+    self.winTime = mp.w_time
+end
+
+return class

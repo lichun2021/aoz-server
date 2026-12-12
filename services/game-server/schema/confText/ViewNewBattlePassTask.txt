@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.commonReward = mp.c_r
+    self.reward_1 = mp.c_rd
+    self.finish = mp.f
+    self.groupTitleId = mp.g_t
+    self.groupId = mp.gid
+    self.id = mp.id
+    self.progress = mp.pr
+    self.requireType = mp.r_t
+    self.seniorReward = mp.s_r
+    self.reward_2 = mp.s_rd
+    self.taskContent = mp.t_c
+    self.targetGid = mp.t_g
+    self.targetLevel = mp.t_l
+    self.taskName = mp.t_n
+    self.target = mp.target
+end
+
+return class

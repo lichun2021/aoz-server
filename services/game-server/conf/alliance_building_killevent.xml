@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>16973847</gid>
+    <level>1</level>
+    <name>联盟争夺殿</name>
+    <point>100000000</point>
+    <rate>210</rate>
+    <troop>4000000</troop>
+    <duration>86400</duration>
+    <text>联盟争夺殿（暂不翻译）</text>
+  </item>
+  <item>
+    <gid>16973847</gid>
+    <level>2</level>
+    <name>联盟争夺殿</name>
+    <point>250000000</point>
+    <rate>340</rate>
+    <troop>4000000</troop>
+    <duration>86400</duration>
+    <text>联盟争夺殿（暂不翻译）</text>
+  </item>
+  <item>
+    <gid>16973847</gid>
+    <level>3</level>
+    <name>联盟争夺殿</name>
+    <point>500000000</point>
+    <rate>460</rate>
+    <troop>4000000</troop>
+    <duration>86400</duration>
+    <text>联盟争夺殿（暂不翻译）</text>
+  </item>
+</root>

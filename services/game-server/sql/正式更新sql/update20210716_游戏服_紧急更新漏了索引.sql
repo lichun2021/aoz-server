@@ -1,0 +1,1 @@
+ALTER TABLE `operate_zombie_log` ADD INDEX `user` (`user_id` ASC),ALGORITHM=INPLACE, LOCK=NONE;

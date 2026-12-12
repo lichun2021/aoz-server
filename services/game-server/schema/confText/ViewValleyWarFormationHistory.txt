@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.formationUserId = mp.f_uid
+    self.formationUserName = mp.f_uname
+    self.itemBuffs = mp.i_b_s
+    self.memberName1 = mp.m_na1
+    self.memberName2 = mp.m_na2
+    self.nodeId = mp.n_i
+    self.newNodeId = mp.n_n_i
+    self.nodeScore1 = mp.n_s1
+    self.nodeScore2 = mp.n_s2
+    self.name = mp.name
+    self.opperateUser = mp.op_u
+    self.time = mp.t
+    self.type = mp.type
+end
+
+return class

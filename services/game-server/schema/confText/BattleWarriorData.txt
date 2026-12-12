@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.angelCD = mp.ang_cd
+    self.attackBuff = mp.atk_buf
+    self.attackTargetId = mp.atk_t
+    self.currentStateIndex = mp.c_stat
+    self.currentSpellId = mp.cur_spid
+    self.defenceBuff = mp.def_buf
+    self.id = mp.id
+    self.attacked = mp.is_atkd
+    self.moveTargetId = mp.mov_t
+    self.originalCoun = mp.org_ct
+    self.soldiers = mp.so
+    self.spells = mp.spells
+    self.state = mp.state
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

@@ -1,0 +1,74 @@
+1. 全局配置增加字段
+    int zombie_p2_lv(zombiePet2OpenLevel);
+当1号宝宝健康等级达到这个值的时候自动开启2号宝宝
+这个值是显示等级数，在和内部健康度做比较时候要做-1处理
+
+2. ZombiePetConf.ZombiePetHealthLevelConf 增加字段
+        @MessageField(name = "skill", comments = "健康等级开启的技能，如果为空或者长度为0表示该等级没有开启技能，格式是gid,level,gid,level,.... 其中level如果显示需要做+1处理")
+
+3.  下发配置中增加新字段
+    List<ZombiePetSkillLevelConf> zom_p_skill_c(zombiePetSkillLevelConfs);
+定义是
+Message ZombiePetSkillLevelConf
+{
+    int cd(cd); //对应的CD，单位是秒，只对主动技能有意义
+    List<int> effect(effectOriginalData); //原始的效果数据，具体含义取决于不同的技能
+    int gid(gid); //技能的gid
+    int lv(level); //等级
+    int pet_gid(petGid); //宠物gid
+}
+
+4. 使用技能的api
+编号是    useZombiePetSkill(892101), //使用宝宝的技能
+public class RPCUseZombiePetSkill {
+
+    @MessageAction(action = RPCAction.useZombiePetSkill, comments = "使用宝宝技能")
+    public static class Request extends CrossRequestMessage {
+        @MessageField(name = "gid", comments = "技能的gid")
+        public Integer gid;
+        
+        @MessageField(name = "pet_gid", comments = "宝宝的gid")
+        public Integer petGid;
+
+
+    }
+
+    @MessageAction(action = RPCAction.useZombiePetSkill)
+    public static class Response extends CrossResponseMessage {
+        @MessageField(name = "r", comments = "使用完技能获得的奖励")
+        public List<Reward> rewards;
+
+        @MessageField(name = "s", comments = "使用完技能增加的士兵，格式是gid,count,gid,count,.....")
+        public List<Integer> soldiers;
+
+    }
+}
+
+
+5. ViewCreate/ViewUpdate/ViewUser增加新字段
+    List<ViewZombiePetSkill> zombie_skills(zombiePetSkills); //玩家的所有宝宝技能列表
+public class ViewZombiePetSkill extends MessageBase implements ArrayView {
+
+    @MessageField(name = "gid", comments = "技能gid")
+    public Integer gid;
+
+    @MessageField(name = "p_gid", comments = "宝宝的gid")
+    public Integer petGid;
+
+    @MessageField(name = "lv", comments = "技能等级")
+    public Integer level;
+
+    @MessageField(name = "s", comments = "技能的状态,0表示被动技能，1表示可以使用，2表示cd状态")
+    public Integer status;
+
+    @MessageField(name = "ft", comments = "当status=2(cd状态)的时候有效，表示cd的结束时间,其余状态直接忽略")
+    public Integer finishTime;
+
+    @Override
+    public Object getUniqueKey() {
+        return gid + "_" + petGid;
+    }
+
+}
+
+

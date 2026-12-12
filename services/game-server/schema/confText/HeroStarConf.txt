@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.ability = mp.abi
+    self.pieceCount = mp.c
+end
+
+return class

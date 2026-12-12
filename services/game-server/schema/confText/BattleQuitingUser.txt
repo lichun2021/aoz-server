@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.armySourceId = mp.asid
+    self.time = mp.time
+    self.userId = mp.uid
+end
+
+return class

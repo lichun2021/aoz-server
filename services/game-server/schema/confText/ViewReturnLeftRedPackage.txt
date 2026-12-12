@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.leftMojo = mp.lm
+    self.leftRedPackageCount = mp.lr
+end
+
+return class

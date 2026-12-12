@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endTime = mp.et
+    self.status = mp.s
+    self.survivalConfId = mp.sci
+    self.survivalWarLoop = mp.sw_l
+    self.survivalWarSeason = mp.sw_s
+    self.survivalWarId = mp.swi
+    self.timeLeft = mp.t
+    self.warTime = mp.wt
+end
+
+return class

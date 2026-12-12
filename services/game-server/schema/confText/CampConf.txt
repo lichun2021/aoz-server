@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cityLevel = mp.ci_lv
+    self.hp = mp.hp
+    self.rebuildCD = mp.reb_cd
+    self.resCapacity = mp.res_cp
+end
+
+return class

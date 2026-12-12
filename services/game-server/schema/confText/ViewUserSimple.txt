@@ -1,0 +1,35 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceRank = mp.a_r
+    self.allianceFlag = mp.af
+    self.allianceFullName = mp.afn
+    self.allianceId = mp.aid
+    self.armySourceId = mp.asid
+    self.allianceShortName = mp.asn
+    self.allianceX = mp.ax
+    self.allianceY = mp.ay
+    self.commonRankIndex = mp.cri
+    self.commnRankScore = mp.crs
+    self.customIcon = mp.cus_icon
+    self.dead = mp.dead
+    self.honorTitle = mp.h_tit
+    self.historyGift = mp.hg
+    self.icon = mp.icon
+    self.id = mp.id
+    self.killed = mp.kill
+    self.language = mp.lang
+    self.lastOnlineTime = mp.last_o
+    self.nickName = mp.nick
+    self.powerRank = mp.p_r
+    self.power = mp.power
+    self.rankScore = mp.score
+    self.troopPower = mp.t_power
+    self.uploadTime = mp.u_t
+    self.vip = mp.v_lv
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

@@ -1,0 +1,19 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.groupId = mp.g_i
+    self.icon = mp.ic
+    self.jumpId = mp.j_id
+    self.paymentGid = mp.p_gid
+    self.paymentLevel = mp.p_l
+    self.requirement = mp.r
+    self.status = mp.s
+    self.showReward = mp.s_r
+    self.taskDesc = mp.t_d
+    self.taskId = mp.t_id
+    self.taskType = mp.t_t
+end
+
+return class

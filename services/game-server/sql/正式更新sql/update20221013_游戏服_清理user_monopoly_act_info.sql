@@ -1,0 +1,1 @@
+drop table if exists `user_monopoly_act_info`;

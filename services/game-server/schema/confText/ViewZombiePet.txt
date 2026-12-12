@@ -1,0 +1,35 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.changeNameCount = mp.c_n_c
+    self.canDateCount = mp.can_date_count
+    self.collectGids = mp.coll_gids
+    self.exploreCount = mp.ex_c
+    self.exploreEndTime = mp.ex_et
+    self.exploreFreeRefreshCount = mp.ex_f_r_c
+    self.exploreGoldRefreshCount = mp.ex_gold_r_c
+    self.exploreRewardGid = mp.ex_re_gid
+    self.exploreRewardQuality = mp.ex_re_qu
+    self.exploreRewards = mp.ex_rewards
+    self.exploreStatus = mp.ex_s
+    self.exploreStartTime = mp.ex_st
+    self.freeHealCount = mp.f_h_c
+    self.freeIntimacyCount = mp.f_in_cout
+    self.goldHealCount = mp.g_h_c
+    self.gid = mp.gid
+    self.giftIntimacyCount = mp.gift_in_co
+    self.groupRewardStatus = mp.gro_rew
+    self.healthExp = mp.h_exp
+    self.healthLevel = mp.h_lv
+    self.intimacyExp = mp.in_exp
+    self.intimacyLevel = mp.in_lv
+    self.lastFreeHealTime = mp.l_f_h_t
+    self.lastFreeIntimacyTime = mp.l_f_in_time
+    self.lastExploreRewardRefreshTime = mp.la_ex_r_rf_t
+    self.name = mp.name
+    self.todayDateCount = mp.to_date_cou
+    self.touchExp = mp.tou_exp
+end
+
+return class

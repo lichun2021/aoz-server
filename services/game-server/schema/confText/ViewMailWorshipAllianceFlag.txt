@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.ind = mp.i
+    self.score = mp.s
+    self.times = mp.t
+end
+
+return class

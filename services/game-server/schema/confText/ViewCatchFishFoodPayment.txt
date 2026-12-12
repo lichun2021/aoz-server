@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.aOZCoinPrice = mp.aoz_coin_p
+    self.count = mp.c
+    self.dailyCount = mp.cnt
+    self.fishFoodNum = mp.f_f_n
+    self.gid = mp.gid
+    self.icon = mp.icon
+    self.price = mp.p
+    self.paymentChannel = mp.p_ch
+    self.productId = mp.pid
+    self.visible = mp.v
+end
+
+return class

@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildQueue = mp.b_q
+    self.canRequestHelp = mp.c_h
+    self.gid = mp.gid
+    self.id = mp.id
+    self.level = mp.lv
+    self.position = mp.pos
+    self.productions = mp.prod_l
+    self.status = mp.sta
+    self.timeLeft = mp.tm_l
+    self.unharvestList = mp.uunharvest_list
+end
+
+return class

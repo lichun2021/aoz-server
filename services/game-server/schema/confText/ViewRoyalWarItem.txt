@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buyCount = mp.buy_count
+    self.count = mp.count
+    self.gid = mp.gid
+    self.id = mp.id
+    self.level = mp.level
+    self.useCount = mp.use_count
+end
+
+return class

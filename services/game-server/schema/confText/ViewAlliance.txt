@@ -1,0 +1,54 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliAnnualPopularity = mp.a_a_popu
+    self.alliIndiAnnualPopularity = mp.a_indi_a_popu
+    self.alliIndiSeasonPopularity = mp.a_indi_s_popu
+    self.alliPopularityRewardStage = mp.a_popu_r_stage
+    self.alliRaidDuration = mp.a_r_d
+    self.alliSeasonPopularity = mp.a_s_popu
+    self.allianceDailyBigBossDamageScore = mp.adc
+    self.announcement = mp.announce
+    self.allivsEliminate = mp.ave
+    self.betMojo = mp.bm
+    self.betTotalMojo = mp.btm
+    self.chiefInfo = mp.c_i
+    self.commonRankIndex = mp.cri
+    self.commnRankScore = mp.crs
+    self.commonRankType = mp.crt
+    self.dailyBossHpPercent = mp.db_hp
+    self.dailyBossIndex = mp.db_i
+    self.dailyBossKillCount = mp.db_kc
+    self.flagBuffIconGid = mp.f_bi_gid
+    self.flagIconBox = mp.f_ib
+    self.flagIconBoxExpireTime = mp.f_ib_e_t
+    self.flag = mp.flag
+    self.globalChallengerRank = mp.gcr
+    self.globalPeakRank = mp.gpr
+    self.honorBuildingGid = mp.hnr
+    self.id = mp.id
+    self.language = mp.lang
+    self.memberCount = mp.m_c
+    self.mainCityLevel = mp.m_c_l
+    self.minCityLevel = mp.mcl
+    self.maxMemberCount = mp.mmc
+    self.minPower = mp.mp
+    self.name = mp.name
+    self.power = mp.power
+    self.requestStatus = mp.r_s
+    self.rank = mp.rank
+    self.shortName = mp.s_name
+    self.serverId = mp.server_id
+    self.serverName = mp.sname
+    self.swLadderXp = mp.sw_ladder_xp
+    self.todayWorship = mp.tdw
+    self.territory = mp.terri
+    self.totalWorship = mp.tow
+    self.needVerify = mp.veri
+    self.crossWarRank = mp.w_r
+    self.crossWarScore = mp.w_s
+    self.crossWarTime = mp.w_t
+end
+
+return class

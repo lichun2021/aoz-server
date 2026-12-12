@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackLose = mp.att_l
+    self.attackWin = mp.att_w
+    self.cureCount = mp.cure
+    self.defenceWin = mp.def_w
+    self.deathCount = mp.die
+    self.detectCount = mp.dtc
+    self.killCount = mp.kil
+    self.loseCount = mp.lose
+    self.winCount = mp.win
+end
+
+return class

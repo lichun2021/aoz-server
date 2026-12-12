@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.pickColor = mp.p_c
+    self.pickEffect = mp.p_e
+end
+
+return class

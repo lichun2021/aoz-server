@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliance = mp.a
+    self.maxServer = mp.max_s
+    self.minServer = mp.min_s
+    self.warGroup = mp.wg
+    self.warIndex = mp.wi
+    self.warStage = mp.ws
+end
+
+return class

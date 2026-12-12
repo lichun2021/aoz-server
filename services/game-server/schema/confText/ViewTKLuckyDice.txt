@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buffGids = mp.bu_gids
+    self.diceGid = mp.d_gid
+    self.dropTime = mp.dr_time
+    self.dropUserId = mp.dr_uid
+    self.nodeId = mp.n
+    self.openUserId = mp.op_uid
+    self.refreshCount = mp.r_c
+    self.selectBuffGid = mp.s_b_gid
+end
+
+return class

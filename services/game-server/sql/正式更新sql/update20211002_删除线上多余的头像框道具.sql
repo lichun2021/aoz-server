@@ -1,0 +1,1 @@
+delete from item_info where gid=67240334 or gid=67240304;

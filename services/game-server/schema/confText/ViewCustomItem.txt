@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.g
+    self.list = mp.l
+    self.max = mp.m
+end
+
+return class

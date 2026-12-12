@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project default="create_run_jar" name="Create Runnable Jar for Project highlord-demo">
+    <!--this file was created by Eclipse Runnable JAR Export Wizard-->
+    <!--ANT 1.7 is required                                        -->
+    <target name="create_run_jar">
+        <jar destfile="config_exporter.jar" >
+            <manifest>
+                <attribute name="Main-Class" value="com.camelgames.superkingserver.configs.ConfigExporter"/>
+                <attribute name="Class-Path" value="."/>
+            </manifest>
+            <fileset dir="target/classes"/>
+
+            <fileset dir="../SLGServerFramework/target/classes"/>
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/bouncycastle/bcprov-jdk16/140/bcprov-jdk16-140.jar"/>        	
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/org/springframework/spring/2.5.6/spring-2.5.6.jar"/>        	        	
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/net/sf/json-lib/json-lib/2.4/json-lib-2.4-jdk15.jar"/>
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/com/googlecode/protobuf-java-format/protobuf-java-format/1.2/protobuf-java-format-1.2.jar"/>        	
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/commons-lang/commons-lang/2.5/commons-lang-2.5.jar"/>        	
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/dom4j/dom4j/1.6.1/dom4j-1.6.1.jar"/>
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/org/slf4j/slf4j-api/1.6.2/slf4j-api-1.6.2.jar"/>
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/org/slf4j/slf4j-log4j12/1.6.2/slf4j-log4j12-1.6.2.jar"/>
+            <zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/log4j/log4j/1.2.16/log4j-1.2.16.jar"/>
+        	<zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/org/javassist/javassist/3.16.1-GA/javassist-3.16.1-GA.jar"/>
+        	<zipfileset excludes="META-INF/*.SF" src="C:/Users/camelgames/.m2/repository/org/msgpack/msgpack/0.6.6/msgpack-0.6.6.jar"/>
+        </jar>
+    </target>
+</project>

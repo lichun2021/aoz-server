@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.kingdomFlag = mp.k_f
+    self.kingInfo = mp.k_i
+    self.kingdomName = mp.k_n
+    self.winAlliance = mp.w_a
+end
+
+return class

@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.id = mp.id
+    self.limit = mp.lm
+    self.product = mp.p
+    self.rewards = mp.rwd
+end
+
+return class

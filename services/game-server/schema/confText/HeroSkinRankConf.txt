@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attributeEffect = mp.attr
+    self.attributeEffect1 = mp.attr1
+    self.attributeEffectShow = mp.attr_s
+    self.effectLocation = mp.e_l
+    self.effectLocationText = mp.e_l_t
+    self.effecticon = mp.eff_icon
+    self.gid = mp.gid
+    self.itemNum = mp.i_num
+    self.attributeEffectName1 = mp.name1
+    self.power = mp.power
+    self.rank = mp.rank
+    self.text = mp.text
+    self.attributeEffectText1 = mp.text1
+end
+
+return class

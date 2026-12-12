@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.battleId = mp.bid
+    self.marchingTroop = mp.troop
+end
+
+return class

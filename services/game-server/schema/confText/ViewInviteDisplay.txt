@@ -1,0 +1,8 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.displayText = mp.dis_text
+end
+
+return class

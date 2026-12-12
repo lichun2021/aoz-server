@@ -1,0 +1,35 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atkVictory = mp.atkv
+    self.damage = mp.d
+    self.damage = mp.damage
+    self.defenders = mp.defs
+    self.extReward = mp.e_r
+    self.firstKillReward = mp.f_r
+    self.gid = mp.gid
+    self.location = mp.loc
+    self.level = mp.lv
+    self.monsterLevel = mp.m_lvl
+    self.attWoundedSolider = mp.n_ai
+    self.attDeathSolider = mp.n_alo
+    self.attLosePower = mp.n_alp
+    self.attSurvivalSolider = mp.n_als
+    self.attTotalPower = mp.n_atp
+    self.defLoss = mp.n_dl
+    self.defLeftSolider = mp.n_dls
+    self.attKillSolider = mp.n_ki
+    self.playBackId = mp.pbid
+    self.pveChapterGid = mp.pcg
+    self.petXp = mp.pxp
+    self.score = mp.score
+    self.totalScore = mp.t_score
+    self.visitSuccess = mp.v_s
+    self.wave = mp.wave
+    self.x = mp.x
+    self.xp = mp.xp
+    self.y = mp.y
+end
+
+return class

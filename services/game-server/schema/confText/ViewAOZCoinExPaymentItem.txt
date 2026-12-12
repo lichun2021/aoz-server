@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.coin = mp.c
+    self.gid = mp.gid
+    self.icon = mp.ic
+    self.payCount = mp.p_c
+    self.paymentChannel = mp.p_ch
+    self.paid = mp.pa
+    self.productId = mp.pid
+    self.price = mp.pr
+    self.rewards = mp.r
+    self.visibleMojo = mp.vib_m
+    self.weeklyCount = mp.w_c
+end
+
+return class

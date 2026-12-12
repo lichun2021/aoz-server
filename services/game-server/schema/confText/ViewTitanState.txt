@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.idle = mp.idle
+    self.type = mp.ty
+end
+
+return class

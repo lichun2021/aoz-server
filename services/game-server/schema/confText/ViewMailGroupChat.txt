@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atUserName = mp.at_user
+    self.closed = mp.closed
+    self.createUser = mp.create_u
+    self.emoji = mp.emoji
+    self.groupId = mp.group_id
+    self.groupName = mp.group_name
+    self.isGroup = mp.is_group
+    self.joinUser = mp.join_u
+    self.leaveUser = mp.leave_u
+    self.topicId = mp.tid
+end
+
+return class

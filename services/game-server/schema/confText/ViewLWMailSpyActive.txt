@@ -1,0 +1,56 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.equips = mp.equips
+    self.fighters = mp.fighters
+    self.heros = mp.heros
+    self.matrix = mp.matrix
+    self.serverId = mp.sid
+    self.titans = mp.titans
+    self.id = mp.v1
+    self.level = mp.v10
+    self.result = mp.v11
+    self.targetId = mp.v12
+    self.nodeId = mp.v13
+    self.nodeGid = mp.v14
+    self.nodeLevel = mp.v15
+    self.totalRes = mp.v16
+    self.unchargeRes = mp.v17
+    self.wallMax = mp.v18
+    self.wallCur = mp.v19
+    self.userId = mp.v2
+    self.solider = mp.v20
+    self.puppet = mp.v21
+    self.academyTech = mp.v22
+    self.userTech = mp.v23
+    self.userEquip = mp.v24
+    self.reinforceUser = mp.v25
+    self.pet = mp.v26
+    self.petSkills = mp.v27
+    self.badgeBuffs = mp.v28
+    self.petName = mp.v29
+    self.sender = mp.v3
+    self.targetInfo = mp.v30
+    self.legendReportId = mp.v31
+    self.legendServer = mp.v32
+    self.legendWarId = mp.v33
+    self.legendBattleServer = mp.v34
+    self.nodex = mp.v35
+    self.nodey = mp.v36
+    self.magics = mp.v37
+    self.artifacts = mp.v38
+    self.excellentEquips = mp.v39
+    self.receiver = mp.v4
+    self.statues = mp.v40
+    self.pet2 = mp.v41
+    self.petSkills2 = mp.v42
+    self.petName2 = mp.v43
+    self.mailType = mp.v5
+    self.sendTime = mp.v6
+    self.titleId = mp.v7
+    self.contentId = mp.v8
+    self.reward = mp.v9
+end
+
+return class

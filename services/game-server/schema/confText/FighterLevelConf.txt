@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effects = mp.ef
+    self.costExp = mp.exp
+    self.gid = mp.gid
+    self.level = mp.lv
+    self.skillLevelMax = mp.slm
+    self.wtype = mp.wty
+end
+
+return class

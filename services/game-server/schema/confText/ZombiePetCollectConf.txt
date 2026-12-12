@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.groupGid = mp.gr_gid
+    self.healthLevel = mp.hea_lv
+    self.intimacyLevel = mp.inti_lv
+    self.petGid = mp.p_gid
+    self.rewards = mp.reward
+    self.scenarioName1 = mp.s_na1
+    self.scenario1 = mp.scena1
+    self.scenario2 = mp.scena2
+    self.scenario3 = mp.scena3
+    self.scenario4 = mp.scena4
+    self.storyGid = mp.st_gid
+    self.storyName = mp.story_name
+end
+
+return class

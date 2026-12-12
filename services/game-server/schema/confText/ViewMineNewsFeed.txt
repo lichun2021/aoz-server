@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackUser = mp.a_user
+    self.attackWin = mp.a_w
+    self.defendUser = mp.d_user
+    self.id = mp.id
+    self.newsType = mp.n_t
+    self.time = mp.t
+end
+
+return class

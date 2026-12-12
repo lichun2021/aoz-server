@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.status = mp.s
+    self.stWarEnemySvrId = mp.stes
+    self.stWarTime = mp.stt
+    self.timeLeft = mp.tl
+    self.warId = mp.wid
+end
+
+return class

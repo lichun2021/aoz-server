@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.curCount = mp.cc
+    self.item = mp.i
+    self.itemId = mp.id
+    self.level = mp.l
+    self.maxCount = mp.mc
+    self.newPrice = mp.np
+    self.oldPrice = mp.op
+end
+
+return class

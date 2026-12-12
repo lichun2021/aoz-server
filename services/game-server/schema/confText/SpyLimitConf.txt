@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cityLevel = mp.c_lv
+    self.spyCityLevel = mp.sc_lv
+end
+
+return class

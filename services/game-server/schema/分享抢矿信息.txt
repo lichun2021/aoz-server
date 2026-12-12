@@ -1,0 +1,40 @@
+1. 增加分享矿信息的协议
+信息的编号是70004
+public class RPCShareCrossMine {
+
+    @MessageAction(action = RPCAction.shareCrossMine)
+    public static class Request extends RequestMessage {
+        @MessageField(name = "id", comments = "铀矿节点id")
+        public long nodeId;
+
+        @MessageField(name = "lv", comments = "铀矿的等级")
+        public int level;
+
+        @MessageField(name = "d", comments = "玩家的名字描述，格式是 (serverId)(allianceName)name ,如果为空表示没有人占领")
+        public String desc;
+
+        @MessageField(name = "m_c", comments = "已经采矿的数量,空矿不需要传")
+        public int miningCount;
+    }
+}
+
+2. 聊天增加一种新类型
+        ShareCrossMine(35) // 分享铀矿争夺的矿点
+ViewChat.t = 35
+
+3. 聊天的额外数据增加一种新类型
+ViewChat.ed 是如下数据结构
+public class ViewShareCrossMine extends MessageBase {
+
+    @MessageField(name = "lv", comments = "铀矿等级")
+    public int level;
+
+    @MessageField(name = "id", comments = "矿的唯一id")
+    public long nodeId;
+
+    @MessageField(name = "d", comments = "矿的主人的描述,格式是 (serverId)(allianceName)name, 如果这个字段为空那么表示空矿")
+    public String desc;
+    
+    @MessageField(name = "m_c", comments = "已经采矿的数量,空矿可以忽略")
+    public int miningCount;
+}

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.rwds = mp.rds
+    self.starNum = mp.s_n
+end
+
+return class

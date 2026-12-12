@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.finishEventCount = mp.f_e_c
+    self.status = mp.s
+end
+
+return class

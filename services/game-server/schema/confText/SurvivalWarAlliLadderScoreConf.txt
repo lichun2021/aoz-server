@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.matchRate = mp.match
+    self.rank = mp.rank
+    self.score = mp.score
+end
+
+return class

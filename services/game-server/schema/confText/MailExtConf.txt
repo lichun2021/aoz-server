@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.banner = mp.banner
+    self.icon = mp.icon
+end
+
+return class

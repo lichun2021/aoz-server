@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.anonymousSendGift = mp.an
+    self.expirationDurationSeconds = mp.e_d
+    self.id = mp.id
+    self.layer = mp.layer
+    self.outOfDateFlag = mp.o_o_d
+    self.packageName = mp.p_n
+    self.rewardTime = mp.r_t
+    self.rewards = mp.rewards
+    self.sendAction = mp.s_a
+    self.sendTime = mp.s_t
+    self.sendUser = mp.send_u
+end
+
+return class

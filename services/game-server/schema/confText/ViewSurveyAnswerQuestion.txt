@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.answerAdvice = mp.aa
+    self.answerIds = mp.aids
+    self.questId = mp.qid
+end
+
+return class

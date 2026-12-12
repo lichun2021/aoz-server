@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.end = mp.e
+    self.go = mp.g
+    self.groupId = mp.gr
+    self.taskId = mp.id
+    self.open = mp.o
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.gid = mp.gid
+    self.level = mp.lv
+    self.wtype = mp.wty
+end
+
+return class

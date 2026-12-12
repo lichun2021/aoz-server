@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activeSkill = mp.ac_skill
+    self.heroGid = mp.gid
+    self.heroSkins = mp.h_s
+    self.level = mp.lv
+    self.wearSkinGidRank = mp.s_g_r
+    self.wearSkinGid = mp.s_gid
+    self.stage = mp.s_stage
+    self.superAttributes = mp.sa
+    self.skills = mp.skills
+    self.star = mp.st
+end
+
+return class

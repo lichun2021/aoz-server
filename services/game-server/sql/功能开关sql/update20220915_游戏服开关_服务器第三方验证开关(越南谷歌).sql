@@ -1,0 +1,1 @@
+INSERT INTO `system_conf` (`name`, `string_value1`) VALUES ('bindPlatform_camel_google_vn', 'ggplus');

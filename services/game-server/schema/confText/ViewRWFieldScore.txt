@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.field = mp.f
+    self.userScoreAndRank = mp.usar
+end
+
+return class

@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cost = mp.c
+    self.dicePoint = mp.d_p
+    self.freshLimit = mp.f_l
+    self.freshPoint = mp.f_p
+    self.fresh = mp.fresh
+    self.gid = mp.gid
+    self.icon_res = mp.i_r
+    self.privateTime = mp.p_t
+    self.weight = mp.w
+end
+
+return class

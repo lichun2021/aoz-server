@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceId = mp.aid
+    self.customIcon = mp.cus_icon
+    self.icon = mp.icon
+    self.userId = mp.id
+    self.kingdomMemberGid = mp.kmgs
+    self.nick = mp.nick
+    self.serverId = mp.server_id
+end
+
+return class

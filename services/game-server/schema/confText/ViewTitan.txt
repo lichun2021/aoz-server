@@ -1,0 +1,27 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activeSkills = mp.a_skills
+    self.advanceLevel = mp.al
+    self.advanceStage = mp.as
+    self.equipParts = mp.equ_parts
+    self.equipSkills = mp.equ_skills
+    self.goldBuyStaminaCount = mp.g_b_ts_c
+    self.gid = mp.gid
+    self.idle = mp.idle
+    self.name = mp.n
+    self.passiveSkills = mp.p_skills
+    self.power = mp.power
+    self.status = mp.s
+    self.stamina = mp.sta
+    self.titanEquips = mp.t_equips
+    self.titanSkins = mp.t_skins
+    self.titanActivePayment = mp.ta_p
+    self.timeLeft = mp.tl
+    self.type = mp.type
+    self.wearSkin = mp.we_sk
+    self.xp = mp.xp
+end
+
+return class

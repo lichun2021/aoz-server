@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.g
+    self.level = mp.lv
+    self.point = mp.p
+    self.rate = mp.r
+    self.text = mp.t
+    self.troopLimit = mp.t_l
+end
+
+return class

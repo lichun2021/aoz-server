@@ -1,0 +1,42 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliance = mp.alan
+    self.alliBattleNodeId = mp.anid
+    self.badgeBuffs = mp.bb
+    self.defenceTowerTech = mp.de_to_tech
+    self.solider = mp.dss
+    self.soliderCount = mp.dss_c
+    self.soliderInterval = mp.dss_i
+    self.equipsWithDiamond = mp.equips_d
+    self.fighters = mp.fighters
+    self.failedReason = mp.fr
+    self.heros = mp.heros
+    self.resourceLoc = mp.loc
+    self.matrix = mp.mat
+    self.pet = mp.p
+    self.petName = mp.pn
+    self.petSkills = mp.ps
+    self.activeSpyLvl = mp.sasl
+    self.spySuccess = mp.ss
+    self.target = mp.tar
+    self.techs = mp.techs
+    self.titans = mp.titans
+    self.totalTechs = mp.to_techs
+    self.totalRes = mp.tres
+    self.totalResInterval = mp.tres_i
+    self.troopCount = mp.tro_c
+    self.troopTotalNum = mp.tro_n
+    self.troopUser = mp.tro_u
+    self.userEquips = mp.u_equips
+    self.userTechs = mp.u_techs
+    self.unchargeRes = mp.ures
+    self.wallCur = mp.wc
+    self.defence = mp.wds
+    self.defenceInterval = mp.wds_i
+    self.wallMax = mp.wm
+    self.zombie_techs = mp.zombie_techs
+end
+
+return class

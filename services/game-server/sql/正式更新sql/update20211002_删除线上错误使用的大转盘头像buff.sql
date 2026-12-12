@@ -1,0 +1,1 @@
+delete from city_buff where gid=67240304;

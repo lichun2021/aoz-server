@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.current = mp.c
+    self.guide = mp.gud
+    self.processType = mp.pt
+    self.status = mp.s
+    self.target = mp.t
+    self.targetGid = mp.tg
+    self.taskId = mp.tid
+    self.targetLevel = mp.tl
+    self.taskRewards = mp.tr
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.invalidGrids = mp.inv_g
+    self.obstacles = mp.obs
+    self.waterMonsters = mp.water
+end
+
+return class

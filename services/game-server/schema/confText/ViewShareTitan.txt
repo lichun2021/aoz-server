@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.advanceLevel = mp.al
+    self.advanceStage = mp.as
+    self.effects = mp.effects
+    self.equipGid = mp.equip_gid
+    self.equipPartsList = mp.equip_parts_list
+    self.equipSkillList = mp.equip_skill_list
+    self.equipsList = mp.equips_list
+    self.gid = mp.gid
+    self.name = mp.n
+    self.power = mp.power
+    self.skills = mp.skills
+    self.type = mp.type
+    self.xp = mp.xp
+end
+
+return class

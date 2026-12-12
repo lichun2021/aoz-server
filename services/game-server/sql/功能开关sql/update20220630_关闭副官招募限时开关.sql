@@ -1,0 +1,1 @@
+delete from system_conf where name='new_hero_recruit_time';

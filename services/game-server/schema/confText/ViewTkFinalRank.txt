@@ -1,0 +1,8 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.viewAlliances = mp.v_a_s
+end
+
+return class

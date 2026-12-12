@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attack = mp.att
+    self.serverStr = mp.sstr
+    self.declareTime = mp.time
+end
+
+return class

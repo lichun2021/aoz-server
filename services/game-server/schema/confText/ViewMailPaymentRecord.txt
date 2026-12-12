@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.aozCoin = mp.aoz_coin
+    self.freeMojo = mp.f_mojo
+    self.mojo = mp.mojo
+    self.packageName = mp.p_name
+    self.paymentType = mp.p_type
+    self.weekCardType = mp.wct
+end
+
+return class

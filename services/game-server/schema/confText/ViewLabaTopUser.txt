@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.count
+    self.time = mp.t
+    self.user = mp.usr
+end
+
+return class

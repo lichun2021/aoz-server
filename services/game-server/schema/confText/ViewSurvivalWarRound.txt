@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endTime = mp.e_t
+    self.preparationTime = mp.p_t
+    self.previewTime = mp.pre_t
+    self.showcaseTime = mp.show_t
+    self.warTime = mp.w_t
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.fight = mp.fight
+    self.governor = mp.gov
+    self.strategy = mp.strategy
+    self.training = mp.training
+end
+
+return class

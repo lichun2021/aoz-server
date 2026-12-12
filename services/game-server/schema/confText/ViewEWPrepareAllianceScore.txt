@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.icon = mp.ic
+    self.prepareBuff = mp.p_b
+    self.prepareLevel = mp.p_l
+    self.prepareSkill = mp.p_s
+    self.prepareScoreRequire = mp.p_s_r
+end
+
+return class

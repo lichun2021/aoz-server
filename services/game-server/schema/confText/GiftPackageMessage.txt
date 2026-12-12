@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.level = mp.l
+    self.name = mp.n
+    self.l10nName = mp.ns
+    self.rewards = mp.rwd
+    self.type = mp.t
+end
+
+return class

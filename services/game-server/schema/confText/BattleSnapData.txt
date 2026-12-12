@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.armies = mp.armies
+    self.frameCount = mp.frame_c
+    self.itemId = mp.item_id
+    self.randomSeed = mp.r_s
+    self.startTime = mp.start_t
+    self.timeNotCounted = mp.time_nc
+end
+
+return class

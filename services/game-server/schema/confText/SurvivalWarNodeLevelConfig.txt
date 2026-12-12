@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.extraPoint = mp.ext_p
+    self.firstPoint = mp.first_p
+    self.garrison = mp.gar
+    self.level = mp.lv
+    self.soldiers = mp.soldiers
+    self.timePoint = mp.time_p
+end
+
+return class

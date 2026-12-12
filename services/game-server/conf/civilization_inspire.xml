@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <effect>50462870</effect>
+    <lvValue>6000</lvValue>
+    <text>pubg_E_text17</text>
+  </item>
+  <item>
+    <id>2</id>
+    <effect>50397378,50397380,50397462,50397463</effect>
+    <lvValue>30</lvValue>
+    <text>civilization_text6</text>
+  </item>
+</root>

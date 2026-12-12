@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bloodAdd = mp.b
+    self.group = mp.g
+    self.monsters = mp.m
+    self.time = mp.t
+end
+
+return class

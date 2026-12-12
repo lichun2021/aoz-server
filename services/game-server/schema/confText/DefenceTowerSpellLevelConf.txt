@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cd = mp.cd
+    self.damage = mp.d
+    self.doTime = mp.d_t
+    self.initCD = mp.i_cd
+    self.level = mp.lv
+    self.pveRatio = mp.p_ratio
+    self.restrainRatio = mp.r_ratio
+    self.restrainType = mp.r_types
+    self.range = mp.ran
+end
+
+return class

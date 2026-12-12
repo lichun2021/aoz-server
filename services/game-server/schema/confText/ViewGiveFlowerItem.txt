@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.charm = mp.ch
+    self.cost = mp.co
+    self.costItemGid = mp.co_i
+    self.gid = mp.g
+    self.iconName = mp.i_n
+    self.notice = mp.no
+end
+
+return class

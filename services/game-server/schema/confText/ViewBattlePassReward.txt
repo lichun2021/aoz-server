@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.battlePass = mp.b_p
+    self.id = mp.id
+    self.level = mp.lv
+    self.rewards = mp.r
+    self.score = mp.s
+    self.specialShow = mp.s_s
+    self.take = mp.take
+end
+
+return class

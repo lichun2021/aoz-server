@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.exchangeGet = mp.ex_g
+    self.exchangeItemId = mp.ex_id
+    self.exchangeLimit = mp.ex_l
+    self.exchangeNumber = mp.ex_n
+    self.number = mp.n
+    self.userNum = mp.u_n
+end
+
+return class

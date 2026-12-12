@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.currentRoundId = mp.curr_r
+    self.viewRoundInfos = mp.view_r
+end
+
+return class

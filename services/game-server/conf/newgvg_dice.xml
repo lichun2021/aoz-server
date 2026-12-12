@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <weight>100</weight>
+    <cost>60</cost>
+    <fresh>50</fresh>
+    <fresh_limit>99999</fresh_limit>
+    <private_time>60</private_time>
+    <icon_res>tk_icon_dice</icon_res>
+    <dice_point>6000</dice_point>
+    <fresh_point>5000</fresh_point>
+  </item>
+  <item>
+    <id>2</id>
+    <weight>0</weight>
+    <cost>200</cost>
+    <fresh>400</fresh>
+    <fresh_limit>50</fresh_limit>
+    <private_time>60</private_time>
+    <icon_res>tk_icon_dice</icon_res>
+    <dice_point>20000</dice_point>
+    <fresh_point>40000</fresh_point>
+  </item>
+</root>

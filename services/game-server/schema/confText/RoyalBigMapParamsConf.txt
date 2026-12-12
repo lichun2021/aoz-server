@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildings = mp.b
+    self.blackPlaneSize = mp.bps
+    self.gid = mp.gid
+    self.height = mp.h
+    self.kingdomSize = mp.kds
+    self.unusableRate = mp.ur
+    self.width = mp.w
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.loopIdx = mp.li
+    self.ewServerSimple = mp.s
+    self.seasonIdx = mp.si
+    self.warType = mp.wt
+end
+
+return class

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceId = mp.aid
+    self.allianceName = mp.an
+end
+
+return class

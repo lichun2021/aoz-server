@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.group = mp.g
+    self.progress1 = mp.p1
+    self.progress2 = mp.p2
+    self.progress3 = mp.p3
+    self.reward1 = mp.r1
+    self.reward2 = mp.r2
+    self.reward3 = mp.r3
+    self.star1 = mp.s1
+    self.star2 = mp.s2
+    self.star3 = mp.s3
+    self.target1 = mp.t1
+    self.target2 = mp.t2
+    self.target3 = mp.t3
+end
+
+return class

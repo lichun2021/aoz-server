@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.conditionType = mp.c_t
+    self.condition = mp.condi
+    self.effect = mp.eff
+    self.gid = mp.gid
+    self.groupId = mp.gr_id
+    self.sort = mp.sort
+end
+
+return class

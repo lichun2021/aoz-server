@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliRank = mp.a_r
+    self.alliScore = mp.a_s
+    self.atkWin = mp.a_w
+    self.deadCount = mp.d_c
+    self.defWin = mp.d_w
+    self.killCount = mp.k_c
+    self.lastKing = mp.l_k
+    self.otherData = mp.o_d
+    self.selfData = mp.s_d
+    self.stage = mp.stage
+    self.totalRank = mp.t_r
+    self.timeLeft = mp.tl
+    self.userRank = mp.u_r
+    self.userScore = mp.u_s
+    self.warId = mp.wid
+end
+
+return class

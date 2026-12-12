@@ -1,0 +1,21 @@
+CREATE TABLE `success_record_flame_refund` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) DEFAULT '0',
+  `server_id` int(11) DEFAULT '0',
+  `source_order_id` varchar(200) CHARACTER SET latin1 DEFAULT '',
+  `game_order_id` varchar(200) DEFAULT '',
+  `source_create_time` bigint(20) DEFAULT '0',
+  `source_refund_time` bigint(20) DEFAULT '0',
+  `refund_source_order_id` varchar(200) DEFAULT '',
+  `refund_game_order_id` varchar(200) DEFAULT '',
+  `refund_create_time` bigint(20) DEFAULT '0',
+  `amount_new` float DEFAULT '0',
+  `record_flame` int(11) DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `server_id` (`server_id`),
+  KEY `source_order_id` (`source_order_id`),
+  KEY `game_order_id` (`game_order_id`),
+  KEY `refund_source_order_id` (`refund_source_order_id`),
+  KEY `refund_game_order_id` (`refund_game_order_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

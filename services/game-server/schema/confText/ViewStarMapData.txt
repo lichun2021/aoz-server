@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.realmServerId = mp.rw
+    self.starKing = mp.sk
+    self.starName = mp.sn
+    self.starId = mp.star_id
+    self.starWinner = mp.sw
+end
+
+return class

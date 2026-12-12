@@ -1,0 +1,1 @@
+ALTER TABLE cross_mine_node ADD fighter_id BIGINT(20) DEFAULT -1 AFTER fighter_advance_level;

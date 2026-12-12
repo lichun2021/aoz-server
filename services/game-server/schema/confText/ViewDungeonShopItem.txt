@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.actualEachNum = mp.a_e_n
+    self.buyNum = mp.bn
+    self.count = mp.c
+    self.discount = mp.d
+    self.gid = mp.gid
+    self.icon = mp.i
+    self.level = mp.l
+    self.prices = mp.p
+    self.targets = mp.t
+end
+
+return class

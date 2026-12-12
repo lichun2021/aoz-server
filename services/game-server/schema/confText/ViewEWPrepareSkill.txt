@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.leftCount = mp.l_c
+    self.skillGid = mp.s_g
+    self.status = mp.st
+    self.timeLeft = mp.t_l
+end
+
+return class

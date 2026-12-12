@@ -1,0 +1,50 @@
+package com.camelgames.doomsdayserver.messagepack.messages.view;
+
+import com.camelgames.doomsdayserver.configs.PaymentConf;
+import com.camelgames.messages.MessageBase;
+import com.camelgames.messages.MessageField;
+
+public class ViewFourthAnniversaryBpPayment extends MessageBase {
+
+    protected PaymentConf conf;
+    protected float price;
+    protected Integer aozCoinPrice;
+
+    public void setConf(PaymentConf conf) {
+        this.conf = conf;
+    }
+
+    @MessageField(name = "gid")
+    public Integer getGid() {
+        return conf == null ? null : conf.getGid();
+    }
+
+    @MessageField(name = "p_ch")
+    public String getPaymentChannel() {
+        return conf == null ? null : conf.getPaymentChannel();
+    }
+
+    @MessageField(name = "pid")
+    public String getProductId() {
+        return conf == null ? null : conf.getProductId();
+    }
+
+    @MessageField(name = "pr")
+    public Float getPrice() {
+        return price;
+    }
+
+    public void setPrice(float price) {
+        this.price = price;
+    }
+
+    @MessageField(name = "aoz_coin_p")
+    public Integer getAOZCoinPrice() {
+        return aozCoinPrice;
+    }
+
+    public void setAOZCoinPrice(Integer aozCoinPrice) {
+        this.aozCoinPrice = aozCoinPrice;
+    }
+
+}

@@ -1,0 +1,58 @@
+require 'Global'
+
+BattleRandom = class()
+
+function BattleRandom:ctor()
+	self.seed = 0
+end
+
+function BattleRandom:ResetRandomSeed()
+	self:SetRandomSeed(os.clock() * 1000);
+	return self.seed;
+end
+
+function BattleRandom:SetRandomSeed(seed)
+	self.seed = seed
+end
+
+function BattleRandom:GetRandomSeed()
+	return self.seed
+end
+
+function BattleRandom:Random(max)
+	return Random() * max;
+end
+
+function BattleRandom:RandomFloat(min, max)
+	return (self:Random() * (max - min)) + min
+end
+
+function BattleRandom:RandomInt(min, max)
+	return math.floor(self:Random() * (max - min) + min)
+end
+
+function BattleRandom:RandomBoolean(possibility)
+	return self:Random() < possibility
+end
+
+local Temp = 2^31 
+
+function BattleRandom:Random()
+	self.seed = 214013 * self.seed + 2531011
+	
+	if self.seed >= Temp then
+		self.seed = self.seed - Temp * math.floor(self.seed / Temp)
+	end 
+	
+	local value = self.seed / Temp
+
+	if value < 0 then 
+		value = -value
+	end
+
+	if 1 - value < 0.0000001 then 
+		value = value - self:RandomFloat(0.1, 0.5)
+	end 
+	
+	return value
+end

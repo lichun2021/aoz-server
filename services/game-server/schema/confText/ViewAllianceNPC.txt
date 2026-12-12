@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.totalHp = mp.b_all_life
+    self.fromX = mp.b_fromX
+    self.fromY = mp.b_fromY
+    self.gid = mp.b_gid
+    self.hp = mp.b_life
+    self.level = mp.lv
+end
+
+return class

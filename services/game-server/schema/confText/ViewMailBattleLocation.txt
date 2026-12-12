@@ -1,0 +1,24 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceFlag = mp.a_flag
+    self.allianceId = mp.a_id
+    self.burnTime = mp.b_t
+    self.curHp = mp.c_hp
+    self.gid = mp.l_gid
+    self.level = mp.l_lvl
+    self.belongUser = mp.l_uid
+    self.x = mp.l_x
+    self.y = mp.l_y
+    self.maxHp = mp.m_hp
+    self.refugeeLoss = mp.r_c
+    self.refugeeLossLimit = mp.r_l
+    self.refugeeCapacity = mp.r_max
+    self.refugeeRemain = mp.r_r
+    self.res = mp.res
+    self.allianceShortName = mp.s_name
+    self.serverId = mp.sid
+end
+
+return class

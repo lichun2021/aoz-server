@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.id
+    self.rewards = mp.r
+    self.type = mp.t
+    self.targetCount = mp.tc
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.nodeInfos = mp.n_infos
+    self.occupiedAlliances = mp.occ_alls
+    self.status = mp.s
+    self.timeLeft = mp.tf
+end
+
+return class

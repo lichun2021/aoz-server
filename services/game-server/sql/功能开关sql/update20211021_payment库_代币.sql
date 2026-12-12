@@ -1,0 +1,42 @@
+CREATE TABLE `success_record_flame` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) DEFAULT NULL,
+  `payment_channel` varchar(45) CHARACTER SET latin1 DEFAULT NULL,
+  `user_channel` varchar(45) CHARACTER SET latin1 DEFAULT NULL,
+  `source_order_id` varchar(1000) CHARACTER SET latin1 DEFAULT NULL,
+  `create_time` bigint(20) DEFAULT NULL,
+  `record_flame` int(11) DEFAULT '0',
+  `record_free_flame` int(11) DEFAULT '0',
+  `record_gm_flame` int(11) DEFAULT '0',
+  `user_flame` int(11) DEFAULT '0',
+  `user_free_flame` int(11) DEFAULT '0',
+  `user_gm_flame` int(11) DEFAULT '0',
+  `amount_new` float DEFAULT NULL,
+  `server_id` int(11) DEFAULT '0',
+  `gid` int(11) DEFAULT '0',
+  `game_order_id` varchar(100) DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`),
+  KEY `source_order_id` (`source_order_id`(767)),
+  KEY `c_t` (`create_time`)
+) ENGINE=InnoDB AUTO_INCREMENT=47059 DEFAULT CHARSET=utf8;
+
+CREATE TABLE `user_flame_log_payment` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `user_id` bigint(20) DEFAULT '0',
+  `flame` int(11) DEFAULT '0',
+  `free_flame` int(11) DEFAULT '0',
+  `gm_flame` int(11) DEFAULT '0',
+  `date_id` int(11) DEFAULT '0',
+  `create_time` bigint(20) DEFAULT '0',
+  `game_order_id` varchar(1000) DEFAULT '',
+  `server_id` int(11) DEFAULT '0',
+  `uuid_str` varchar(32) DEFAULT '',
+  `sync_state` tinyint(4) DEFAULT '0',
+  PRIMARY KEY (`id`),
+  KEY `user_id` (`user_id`) USING BTREE,
+  KEY `date_id` (`date_id`) USING BTREE,
+  KEY `game_order_id` (`game_order_id`(255)),
+  KEY `server_id` (`server_id`),
+  KEY `uuid_str` (`uuid_str`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

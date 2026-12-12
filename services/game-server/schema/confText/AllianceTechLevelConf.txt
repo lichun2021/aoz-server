@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effGid = mp.eg
+    self.effValue = mp.ev
+    self.level = mp.lvl
+    self.minDonateLevel = mp.mdl
+    self.needResourceGid = mp.nr
+    self.singleDonateMojo = mp.sdm
+    self.singleDonateRes = mp.sdr
+    self.xp = mp.xp
+end
+
+return class

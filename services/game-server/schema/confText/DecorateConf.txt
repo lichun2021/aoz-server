@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.aroundput = mp.a_p
+    self.buildLimit = mp.bl
+    self.cost = mp.c
+    self.gid = mp.g
+    self.height = mp.h
+    self.limit = mp.l
+    self.levels = mp.lv
+    self.quality = mp.q
+    self.res = mp.res
+    self.suits = mp.s
+    self.suitBaseGid = mp.s_b_g
+    self.suitGid = mp.s_g
+    self.text = mp.t
+    self.width = mp.w
+end
+
+return class

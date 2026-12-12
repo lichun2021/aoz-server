@@ -1,0 +1,26 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.boxType = mp.box
+    self.canBuy = mp.c
+    self.cityLvl = mp.cl
+    self.duration = mp.dura
+    self.effectValue1 = mp.ev1
+    self.effectValue2 = mp.ev2
+    self.effectValue3 = mp.ev3
+    self.fragCountClient = mp.fc
+    self.fragGidClient = mp.fg
+    self.fragLevelClient = mp.fl
+    self.gid = mp.gid
+    self.legendAddPriceClient = mp.lap
+    self.legendPriceClient = mp.lp
+    self.level = mp.lv
+    self.mojo = mp.m
+    self.quality = mp.q
+    self.showRatioList = mp.s_ratio
+    self.sequencing = mp.seq
+    self.type = mp.ty
+end
+
+return class

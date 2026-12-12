@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildingEffects = mp.b_ef
+    self.cellGid = mp.cgid
+    self.cellGidLv = mp.cgl
+    self.viewItemData = mp.i_d
+    self.floorIconId = mp.ic
+    self.viewMonsterData = mp.m_d
+    self.viewShopData = mp.s_d
+    self.state = mp.st
+    self.type = mp.ty
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.offset = mp.o
+    self.timeleft = mp.tl
+    self.totalTime = mp.tt
+    self.withdraw = mp.w
+end
+
+return class

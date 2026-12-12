@@ -1,0 +1,33 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attAlliShortName = mp.a_a_sn
+    self.attServerId = mp.a_s
+    self.attUserName = mp.a_u_n
+    self.isAttackerWin = mp.a_w
+    self.attackerLostPower = mp.at_lo_power
+    self.attackerCustomIcon = mp.att_cus_icon
+    self.attackerDie = mp.att_die
+    self.attkIconBox = mp.att_ib
+    self.attackerOldPower = mp.att_old_power
+    self.attackerSystemIcon = mp.att_sys_icon
+    self.attUserId = mp.att_uid
+    self.battleTime = mp.b_t
+    self.defAlliShortName = mp.d_a_sn
+    self.defkillCount = mp.d_k_c
+    self.defServerId = mp.d_s
+    self.defUserName = mp.d_u_n
+    self.defenderLostPower = mp.de_lo_power
+    self.defenderCustomIcon = mp.def_cus_icon
+    self.defIconBox = mp.def_ib
+    self.defenderSystemIcon = mp.def_sys_icon
+    self.defUserId = mp.def_uid
+    self.itemBuffs = mp.i_b_s
+    self.killCount = mp.k_c
+    self.nodeId = mp.n_i
+    self.vm = mp.vm
+    self.winCount = mp.win_count
+end
+
+return class

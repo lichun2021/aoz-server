@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.lvl = mp.lvl
+    self.fightPower = mp.p
+    self.rewards = mp.r
+    self.techCount = mp.tc
+    self.totalTechCount = mp.ttc
+    self.xp = mp.xp
+end
+
+return class

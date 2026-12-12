@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.condition = mp.c
+    self.level = mp.l
+    self.maxTimes = mp.m
+    self.rewards = mp.r
+    self.takeTimes = mp.t
+end
+
+return class

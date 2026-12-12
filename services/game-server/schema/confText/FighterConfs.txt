@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.fighterAdvanceConfs = mp.adv
+    self.fighterLevelConfs = mp.lv
+    self.fighterSkillConfMap = mp.sk
+    self.fighterSkinConfMap = mp.skin
+end
+
+return class

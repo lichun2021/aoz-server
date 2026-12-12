@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effs = mp.effs
+    self.petLevel = mp.plv
+    self.powerLose = mp.power
+    self.resource = mp.res
+    self.soliders = mp.soliders
+    self.titanStaminaCost = mp.t_s_c
+    self.user = mp.user
+end
+
+return class

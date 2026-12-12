@@ -1,0 +1,140 @@
+package com.camelgames.doomsdayserver.bean;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import com.camelgames.storage.CacheAnnotation;
+import com.camelgames.storage.EntryObject;
+import com.camelgames.storage.OwnerType;
+import com.camelgames.storage.SqlObject;
+
+@CacheAnnotation(prefix = "artifact_boss_node_")
+public class ArtifactBossNodeInfo extends EntryObject implements SqlObject {
+
+    private static final long serialVersionUID = 7296295084705805108L;
+
+    public static final transient String EntryTableName = "artifact_boss_node";
+
+    private long id;
+    private int gid;
+    private int level;
+    private long nodeId;
+    private long activityId;
+
+    private transient Object[] oldColumnValue;
+
+    @Override
+    public void processRow(ResultSet rs) throws SQLException {
+        this.id = rs.getLong("id");
+        this.gid = rs.getInt("gid");
+        this.level = rs.getInt("level");
+        this.nodeId = rs.getLong("node_id");
+        this.activityId = rs.getLong("activity_id");
+    }
+
+    @Override
+    public String getEntryObjectIdColunm() {
+        return "id";
+    }
+
+    @Override
+    public String[] getEntryColunms() {
+        return new String[] { "id", "gid", "level", "node_id", "activity_id" };
+    }
+
+    @Override
+    public Object[] getEntryColunmValues() {
+        return new Object[] { this.id, this.gid, this.level, this.nodeId, this.activityId };
+    }
+
+    @Override
+    public Object[] getOldColumnValue() {
+        return this.oldColumnValue;
+    }
+
+    @Override
+    public void setOldColumnValue(Object[] oldColumnValue) {
+        this.oldColumnValue = oldColumnValue;
+    }
+
+    @Override
+    public String[] getSqlOwnerFields() {
+        return new String[] { "node_id" };
+    }
+
+    @Override
+    public String[] getIncrementColunmNames() {
+        return null;
+    }
+
+    @Override
+    public boolean isArrayElement() {
+        return true;
+    }
+
+    @Override
+    public long[] getOwners() {
+        return new long[] { this.nodeId };
+    }
+
+    @Override
+    public void setEntryObjectId(long id) {
+        this.id = id;
+    }
+
+    @Override
+    public long getEntryObjectId() {
+        return this.id;
+    }
+
+    @Override
+    public String getEntryTableName() {
+        return EntryTableName;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public int getGid() {
+        return gid;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public long getNodeId() {
+        return nodeId;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public void setGid(int gid) {
+        this.gid = gid;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+    }
+
+    public void setNodeId(long nodeId) {
+        this.nodeId = nodeId;
+    }
+
+    public long getActivityId() {
+        return activityId;
+    }
+
+    public void setActivityId(long activityId) {
+        this.activityId = activityId;
+    }
+
+    @Override
+    public OwnerType getOwnerType() {
+        return OwnerType.None;
+    }
+
+}

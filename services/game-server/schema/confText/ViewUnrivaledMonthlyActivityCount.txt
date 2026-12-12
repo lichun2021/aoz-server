@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buyCount = mp.b_c
+    self.buyCostGold = mp.b_c_g
+    self.buyTotalCount = mp.b_t_c
+    self.leftCount = mp.f_l_c
+    self.totalCount = mp.f_t_c
+    self.itemBuyCount = mp.i_b_c
+end
+
+return class

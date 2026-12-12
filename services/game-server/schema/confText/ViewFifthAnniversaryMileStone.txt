@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buyNum = mp.b_n
+    self.currentLevel = mp.c_l
+    self.currentNum = mp.c_n
+    self.viewTasks = mp.v_t
+end
+
+return class

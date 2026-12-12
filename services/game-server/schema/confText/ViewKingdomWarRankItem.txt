@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceCityPosX = mp.a_c_p_x
+    self.allianceCityPosY = mp.a_c_p_y
+    self.alliance = mp.ali
+    self.rank = mp.r
+    self.score = mp.sc
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.rwds = mp.r
+    self.status = mp.s
+    self.score = mp.sc
+end
+
+return class

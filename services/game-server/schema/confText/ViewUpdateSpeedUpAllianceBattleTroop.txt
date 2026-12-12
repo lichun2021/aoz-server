@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.arriveTime = mp.at
+    self.id = mp.id
+    self.totalTime = mp.t_t
+    self.timeleft = mp.tleft
+end
+
+return class

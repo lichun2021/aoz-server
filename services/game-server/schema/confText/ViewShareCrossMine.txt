@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.desc = mp.d
+    self.nodeId = mp.id
+    self.level = mp.lv
+    self.miningCount = mp.m_c
+end
+
+return class

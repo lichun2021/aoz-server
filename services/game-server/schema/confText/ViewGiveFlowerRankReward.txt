@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endIndex = mp.e_i
+    self.rewardList = mp.r_l
+    self.startIndex = mp.s_i
+end
+
+return class

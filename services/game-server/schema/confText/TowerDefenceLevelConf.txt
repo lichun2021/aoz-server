@@ -1,0 +1,25 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackAddMax = mp.a_a
+    self.bloodAdd = mp.b_a
+    self.cityLevel = mp.c_lv
+    self.firstRewards = mp.f_r
+    self.hp = mp.hp
+    self.starHps = mp.hps
+    self.level = mp.lv
+    self.startMoney = mp.money
+    self.needAlliance = mp.n_a
+    self.normalRewards = mp.n_r
+    self.mapName = mp.name
+    self.preLevel = mp.p_lv
+    self.star1Rewards = mp.s1_r
+    self.star2Rewards = mp.s2_r
+    self.star3Rewards = mp.s3_r
+    self.showMonster = mp.s_m
+    self.type = mp.t
+    self.towerLevels = mp.t_lvs
+end
+
+return class

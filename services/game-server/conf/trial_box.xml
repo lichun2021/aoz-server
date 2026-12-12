@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Id>901</Id>
+    <value1>67240126,5,2,100;</value1>
+    <value2>67436553,1,1,100;</value2>
+    <value3></value3>
+  </item>
+  <item>
+    <Id>902</Id>
+    <value1>67240387,1,1,100;</value1>
+    <value2>67436553,1,1,100;67240064,2,1,100;</value2>
+    <value3></value3>
+  </item>
+  <item>
+    <Id>903</Id>
+    <value1>67239999,1,1,100;</value1>
+    <value2>67436553,1,1,100;67240126,5,2,100;</value2>
+    <value3></value3>
+  </item>
+  <item>
+    <Id>908</Id>
+    <value1>67240126,5,2,100;</value1>
+    <value2>67436553,1,1,100;</value2>
+    <value3></value3>
+  </item>
+  <item>
+    <Id>909</Id>
+    <value1>67240126,5,2,100;67240387,1,1,100;</value1>
+    <value2>67436553,1,1,100;</value2>
+    <value3></value3>
+  </item>
+</root>

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attributeEffect = mp.att_eff
+    self.power = mp.power
+    self.starLv = mp.s_lv
+    self.text = mp.text
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.condition = mp.condi
+    self.gid = mp.gid
+    self.power = mp.power
+    self.conditionType = mp.type
+end
+
+return class

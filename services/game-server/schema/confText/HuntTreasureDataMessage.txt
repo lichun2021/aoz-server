@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cellId = mp.c_id
+    self.count = mp.cnt
+    self.gid = mp.gid
+    self.level = mp.lv
+end
+
+return class

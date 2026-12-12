@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activeSkillGid = mp.a_s_g
+    self.basicSkillGid = mp.b_s_g
+    self.growthRate = mp.g_r
+    self.gid = mp.gid
+    self.maxLevel = mp.m_lv
+    self.maxStar = mp.m_star
+    self.pieceId = mp.p_id
+    self.pieces = mp.pi
+    self.rank = mp.rank
+    self.starConfs = mp.s_lvs
+    self.powerGroups = mp.sp_g
+    self.type = mp.t
+    self.unlockSkillID = mp.ul_sk_id
+    self.unlockCost = mp.unl_c
+    self.universalPieceId = mp.up_id
+end
+
+return class

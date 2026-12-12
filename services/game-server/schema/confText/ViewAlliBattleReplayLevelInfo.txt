@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.configs = mp.config
+    self.endFrame = mp.etf
+    self.initialData = mp.initialData
+    self.revert = mp.revert
+    self.startFrame = mp.stf
+    self.upates = mp.updates
+end
+
+return class

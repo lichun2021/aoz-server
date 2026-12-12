@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.taskIndex = mp.t_i
+    self.targetNum = mp.t_n
+end
+
+return class

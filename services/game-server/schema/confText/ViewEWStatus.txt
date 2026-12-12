@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityId = mp.ai
+    self.activityFinishTime = mp.ait
+    self.battleIdx = mp.bi
+    self.endTime = mp.et
+    self.freeJoin = mp.fj
+    self.join = mp.j
+    self.loopIdx = mp.li
+    self.warStatus = mp.s
+    self.seasonIdx = mp.si
+    self.serverId = mp.sv
+    self.timeLeft = mp.t
+    self.warId = mp.w
+    self.warType = mp.wt
+end
+
+return class

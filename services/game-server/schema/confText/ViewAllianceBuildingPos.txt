@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.inPosList = mp.i_p
+    self.outPosList = mp.o_p
+end
+
+return class

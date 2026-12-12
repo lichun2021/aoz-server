@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.city = mp.ct
+    self.id = mp.id
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

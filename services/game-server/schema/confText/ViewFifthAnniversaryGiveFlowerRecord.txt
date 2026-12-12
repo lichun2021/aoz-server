@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceName = mp.a_n
+    self.allianceShortName = mp.a_s_n
+    self.customIcon = mp.c_i
+    self.iconbox = mp.i_c
+    self.name = mp.n
+    self.giveReward = mp.r
+    self.sender = mp.s
+    self.systemIcon = mp.s_i
+    self.serverId = mp.s_id
+    self.senderTime = mp.s_t
+end
+
+return class

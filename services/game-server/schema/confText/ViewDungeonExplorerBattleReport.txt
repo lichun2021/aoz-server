@@ -1,0 +1,24 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackCellType = mp.a_c_t
+    self.finalBossDamage = mp.f_b_d
+    self.id = mp.id
+    self.killEnemyPop = mp.k_e
+    self.layer = mp.l
+    self.loseSoldierPop = mp.l_n
+    self.losePower = mp.l_p
+    self.monsterId = mp.m_i
+    self.monsterLevel = mp.m_l
+    self.rewards = mp.rs
+    self.soldierPop = mp.s_n
+    self.soldierPower = mp.s_p
+    self.happenTime = mp.t
+    self.type = mp.ty
+    self.playBackId = mp.v
+    self.isWin = mp.w
+    self.woundedPop = mp.w_n
+end
+
+return class

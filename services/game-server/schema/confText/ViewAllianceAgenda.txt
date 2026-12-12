@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.content = mp.c
+    self.content1 = mp.c1
+    self.isNew = mp.i_s
+    self.id = mp.id
+    self.istop = mp.istop
+    self.needOfflineMsg = mp.n_off
+    self.timeLeft = mp.t_l
+    self.title = mp.ti
+    self.title1 = mp.ti1
+end
+
+return class

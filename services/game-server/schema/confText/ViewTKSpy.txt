@@ -1,0 +1,27 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliShortName = mp.a_s_i
+    self.buffList = mp.buff_l
+    self.customIcon = mp.cus_icon
+    self.destroy = mp.des
+    self.solider = mp.dss
+    self.focusCount = mp.fcs_c
+    self.itemBuffs = mp.i_b
+    self.icon = mp.icon
+    self.inheritCount = mp.inh_c
+    self.inspire = mp.ins
+    self.name = mp.name
+    self.power = mp.power
+    self.serverId = mp.s_i
+    self.spyNeed = mp.s_n
+    self.spyCount = mp.s_t
+    self.spyUser = mp.s_u
+    self.spyTimes = mp.t
+    self.spyTotalTimes = mp.t_t
+    self.techs = mp.techs
+    self.userId = mp.user_id
+end
+
+return class

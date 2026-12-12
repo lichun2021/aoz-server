@@ -1,0 +1,1 @@
+ALTER TABLE cross_mine_node ADD fighter_skin_gid int(11) NOT NULL DEFAULT 0;

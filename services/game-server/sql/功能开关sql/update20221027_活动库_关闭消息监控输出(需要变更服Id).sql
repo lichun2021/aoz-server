@@ -1,0 +1,1 @@
+update server_valve set stack_monitor = 0 where server_id server_id in (?,?); -- 需要调整serverId,?换成相应的服Id

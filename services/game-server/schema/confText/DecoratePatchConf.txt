@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.piecesGid = mp.p_gid
+    self.quantity = mp.q
+end
+
+return class

@@ -1,0 +1,3292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>16842755</id>
+    <zh_CN>主城府</zh_CN>
+    <en_US>Main Hall</en_US>
+    <zh_TW>主城府</zh_TW>
+    <zh_HK>主城府</zh_HK>
+    <jp_JP>メインホール</jp_JP>
+    <ko_KR>메인홀</ko_KR>
+    <nl>Grote Hal</nl>
+    <de>Haupthalle</de>
+    <it>Edificio Principale</it>
+    <pt>Salão principal</pt>
+    <vn>Chủ thành</vn>
+    <indo>Dewan Utama</indo>
+    <th>ศาลากลาง</th>
+    <ru>Мэрия</ru>
+    <fr>Hall Principal</fr>
+    <es>Salón Principal</es>
+    <ar>القصر الرئاسي</ar>
+    <tr>Ana Şehir</tr>
+    <po>Hala główna</po>
+    <my>Dewan Utama</my>
+  </item>
+  <item>
+    <id>16842757</id>
+    <zh_CN>后勤中心</zh_CN>
+    <en_US>Hospital</en_US>
+    <zh_TW>後勤中心</zh_TW>
+    <zh_HK>後勤中心</zh_HK>
+    <jp_JP>病院</jp_JP>
+    <ko_KR>병원</ko_KR>
+    <nl>Ziekenhuis</nl>
+    <de>Krankenhaus</de>
+    <it>Centro Logistico</it>
+    <pt>Centro de suporte</pt>
+    <vn>Trung tâm hậu cần</vn>
+    <indo>Hospital</indo>
+    <th>โรงพยาบาล</th>
+    <ru>Служба тыла</ru>
+    <fr>Hôpital</fr>
+    <es>Hospital</es>
+    <ar>المستشفى</ar>
+    <tr>Lojistik Merkezi</tr>
+    <po>Szpital</po>
+    <my>Hospital</my>
+  </item>
+  <item>
+    <id>16842759</id>
+    <zh_CN>科研中心</zh_CN>
+    <en_US>Academy</en_US>
+    <zh_TW>科研中心</zh_TW>
+    <zh_HK>科研中心</zh_HK>
+    <jp_JP>テクノロジーセンター</jp_JP>
+    <ko_KR>과학기술센터</ko_KR>
+    <nl>Academie</nl>
+    <de>Akademie</de>
+    <it>Centro di Ricerca</it>
+    <pt>Centro científico</pt>
+    <vn>Trung tâm khoa học</vn>
+    <indo>Akademi</indo>
+    <th>ศูนย์วิจัย</th>
+    <ru>Академия</ru>
+    <fr>Académie</fr>
+    <es>Academia</es>
+    <ar>الأكاديمية</ar>
+    <tr>Araştırma Merkezi</tr>
+    <po>Akademia</po>
+    <my>Akademi</my>
+  </item>
+  <item>
+    <id>16842761</id>
+    <zh_CN>勇士营地</zh_CN>
+    <en_US>Camp</en_US>
+    <zh_TW>勇士營地</zh_TW>
+    <zh_HK>勇士營地</zh_HK>
+    <jp_JP>兵舎</jp_JP>
+    <ko_KR>병영</ko_KR>
+    <nl>Kamp</nl>
+    <de>Kaserne</de>
+    <it>Accampamento Guerrieri</it>
+    <pt>Acampamento de guerreiros</pt>
+    <vn>Doanh trại dũng sĩ</vn>
+    <indo>Kem</indo>
+    <th>ค่ายทหาร</th>
+    <ru>Военный лагерь</ru>
+    <fr>Camp</fr>
+    <es>Campamento</es>
+    <ar>المعسكر</ar>
+    <tr>Savaşçı Kampı</tr>
+    <po>Obóz</po>
+    <my>Kem</my>
+  </item>
+  <item>
+    <id>16842765</id>
+    <zh_CN>外交中心</zh_CN>
+    <en_US>Embassy</en_US>
+    <zh_TW>外交中心</zh_TW>
+    <zh_HK>外交中心</zh_HK>
+    <jp_JP>外交センター</jp_JP>
+    <ko_KR>외교센터</ko_KR>
+    <nl>Ambassade</nl>
+    <de>Botschaft</de>
+    <it>Ambasciata</it>
+    <pt>Centro diplomático</pt>
+    <vn>Trung tâm ngoại giao</vn>
+    <indo>Kedutaan</indo>
+    <th>สถานทูต</th>
+    <ru>Посольство</ru>
+    <fr>Ambassade</fr>
+    <es>Embajada</es>
+    <ar>السفارة</ar>
+    <tr>Elçilik</tr>
+    <po>Ambasada</po>
+    <my>Kedutaan</my>
+  </item>
+  <item>
+    <id>16842767</id>
+    <zh_CN>仓库</zh_CN>
+    <en_US>Depot</en_US>
+    <zh_TW>倉庫</zh_TW>
+    <zh_HK>倉庫</zh_HK>
+    <jp_JP>倉庫</jp_JP>
+    <ko_KR>창고</ko_KR>
+    <nl>Depot</nl>
+    <de>Lagerhaus</de>
+    <it>Deposito</it>
+    <pt>Depósito</pt>
+    <vn>Nhà kho</vn>
+    <indo>Gudang</indo>
+    <th>โกดัง</th>
+    <ru>Склад</ru>
+    <fr>Entrepôt</fr>
+    <es>Almacén</es>
+    <ar>المستودع</ar>
+    <tr>Depo</tr>
+    <po>Magazyn</po>
+    <my>Gudang</my>
+  </item>
+  <item>
+    <id>16842769</id>
+    <zh_CN>隔离墙</zh_CN>
+    <en_US>City Wall</en_US>
+    <zh_TW>隔離牆</zh_TW>
+    <zh_HK>隔離牆</zh_HK>
+    <jp_JP>防御壁</jp_JP>
+    <ko_KR>방어벽</ko_KR>
+    <nl>Stadsmuur</nl>
+    <de>Stadtmauer</de>
+    <it>Mura Città</it>
+    <pt>Parede da cidade</pt>
+    <vn>Tường cách ly</vn>
+    <indo>Tembok Bandar</indo>
+    <th>กำแพงเมือง</th>
+    <ru>Стена</ru>
+    <fr>Mur de Ville</fr>
+    <es>Muralla de Ciudad</es>
+    <ar>سور المدينة</ar>
+    <tr>Şehir Duvarı</tr>
+    <po>Mur miejski</po>
+    <my>Tembok Bandar</my>
+  </item>
+  <item>
+    <id>16842772</id>
+    <zh_CN>调度中心</zh_CN>
+    <en_US>Dispatch Center</en_US>
+    <zh_TW>調度中心</zh_TW>
+    <zh_HK>調度中心</zh_HK>
+    <jp_JP>指令センター</jp_JP>
+    <ko_KR>집결센터</ko_KR>
+    <nl>Verzendingscentrum</nl>
+    <de>Einsatzzentrum</de>
+    <it>Centro di Spedizione</it>
+    <pt>Centro de despacho</pt>
+    <vn>Trung tâm điều hành</vn>
+    <indo>Pusat Penghantaran</indo>
+    <th>ศูนย์ปฏิบัติการ</th>
+    <ru>Диспетчерская</ru>
+    <fr>Centre de Déploiement</fr>
+    <es>Centro de Despliegue</es>
+    <ar>مركز الإرسال</ar>
+    <tr>Sevk Merkezi</tr>
+    <po>Centrum ekspedycyjne</po>
+    <my>Pusat Penghantaran</my>
+  </item>
+  <item>
+    <id>16842774</id>
+    <zh_CN>情报中心</zh_CN>
+    <en_US>Recon Center</en_US>
+    <zh_TW>情報中心</zh_TW>
+    <zh_HK>情報中心</zh_HK>
+    <jp_JP>情報センター</jp_JP>
+    <ko_KR>정보센터</ko_KR>
+    <nl>Verkenningscentrum</nl>
+    <de>Spionagezentrum</de>
+    <it>Centro Informazioni</it>
+    <pt>Centro de inteligência</pt>
+    <vn>Trung tâm tình báo</vn>
+    <indo>Pusat Tinjauan</indo>
+    <th>ศูนย์ข่าวกรอง</th>
+    <ru>Разведцентр</ru>
+    <fr>Centre de Reconnaissance</fr>
+    <es>Centro de Reconocimiento</es>
+    <ar>مركز المخابرات</ar>
+    <tr>Bilgi Merkezi</tr>
+    <po>Centrum zwiadu</po>
+    <my>Pusat Tinjauan</my>
+  </item>
+  <item>
+    <id>16842775</id>
+    <zh_CN>政务中心</zh_CN>
+    <en_US>City Hall</en_US>
+    <zh_TW>政務中心</zh_TW>
+    <zh_HK>政務中心</zh_HK>
+    <jp_JP>政務センター</jp_JP>
+    <ko_KR>행정센터</ko_KR>
+    <nl>Stadhuis</nl>
+    <de>Rathaus</de>
+    <it>Centro Governativo</it>
+    <pt>Centro governamental</pt>
+    <vn>Trung tâm hành chính</vn>
+    <indo>Dewan Bandar</indo>
+    <th>ศูนย์ราชการ</th>
+    <ru>Центр управления</ru>
+    <fr>Mairie</fr>
+    <es>Ayuntamiento</es>
+    <ar>مقر الحكومة</ar>
+    <tr>Şehir Merkezi</tr>
+    <po>Ratusz</po>
+    <my>Dewan Bandar</my>
+  </item>
+  <item>
+    <id>16842780</id>
+    <zh_CN>车厂</zh_CN>
+    <en_US>Garage</en_US>
+    <zh_TW>車廠</zh_TW>
+    <zh_HK>車廠</zh_HK>
+    <jp_JP>車両工場</jp_JP>
+    <ko_KR>차고</ko_KR>
+    <nl>Garage</nl>
+    <de>Garage</de>
+    <it>Garage</it>
+    <pt>Garagem</pt>
+    <vn>Xưởng xe</vn>
+    <indo>Garaj</indo>
+    <th>โรงรถ</th>
+    <ru>Автозавод</ru>
+    <fr>Garage</fr>
+    <es>Aparcamiento</es>
+    <ar>الكراج</ar>
+    <tr>Garaj</tr>
+    <po>Garaż</po>
+    <my>Garaj</my>
+  </item>
+  <item>
+    <id>16842781</id>
+    <zh_CN>指挥中心</zh_CN>
+    <en_US>Command Center</en_US>
+    <zh_TW>指揮中心</zh_TW>
+    <zh_HK>指揮中心</zh_HK>
+    <jp_JP>指揮センター</jp_JP>
+    <ko_KR>지휘본부</ko_KR>
+    <nl>Commandocentrum</nl>
+    <de>Kommandozentrum</de>
+    <it>Centro di Comando</it>
+    <pt>Centro de comando</pt>
+    <vn>Trung tâm chỉ huy</vn>
+    <indo>Pusat Kawalan</indo>
+    <th>ศูนย์บัญชาการ</th>
+    <ru>Штаб</ru>
+    <fr>Centre de Commandement</fr>
+    <es>Centro de Mando</es>
+    <ar>مركز القيادة</ar>
+    <tr>Komuta Merkezi</tr>
+    <po>Centrum dowodzenia</po>
+    <my>Pusat Kawalan</my>
+  </item>
+  <item>
+    <id>16842782</id>
+    <zh_CN>机械工厂</zh_CN>
+    <en_US>Factory</en_US>
+    <zh_TW>機械工廠</zh_TW>
+    <zh_HK>機械工廠</zh_HK>
+    <jp_JP>機械工場</jp_JP>
+    <ko_KR>기계 공장</ko_KR>
+    <nl>Fabriek</nl>
+    <de>Fabrik</de>
+    <it>Fabbrica Macchinari</it>
+    <pt>Fábrica de máquinas</pt>
+    <vn>Xưởng cơ giới</vn>
+    <indo>Kilang</indo>
+    <th>โรงงานจักรกล</th>
+    <ru>Машзавод</ru>
+    <fr>Usine</fr>
+    <es>Fábrica</es>
+    <ar>مصنع الآلات</ar>
+    <tr>Makine Fabrikası</tr>
+    <po>Fabryka</po>
+    <my>Kilang</my>
+  </item>
+  <item>
+    <id>16842783</id>
+    <zh_CN>科技车间</zh_CN>
+    <en_US>Workshop</en_US>
+    <zh_TW>科技車間</zh_TW>
+    <zh_HK>科技車間</zh_HK>
+    <jp_JP>テクノロジー工場</jp_JP>
+    <ko_KR>과학기술 작업장</ko_KR>
+    <nl>Werkplaats</nl>
+    <de>Werkstatt</de>
+    <it>Officina Tecnologica</it>
+    <pt>Oficina tecnológica</pt>
+    <vn>Xưởng công nghệ</vn>
+    <indo>Bengkel</indo>
+    <th>โรงงานไฮเทค</th>
+    <ru>Техцех</ru>
+    <fr>Atelier Mécanique</fr>
+    <es>Taller</es>
+    <ar>الورشة</ar>
+    <tr>Teknoloji Atölyesi</tr>
+    <po>Warsztat</po>
+    <my>Bengkel</my>
+  </item>
+  <item>
+    <id>16908301</id>
+    <zh_CN>康复基地</zh_CN>
+    <en_US>Medic Station</en_US>
+    <zh_TW>康復基地</zh_TW>
+    <zh_HK>康復基地</zh_HK>
+    <jp_JP>リハビリ拠点</jp_JP>
+    <ko_KR>회복기지</ko_KR>
+    <nl>Hospik Station</nl>
+    <de>Lazarett</de>
+    <it>Base di Riabilitazione</it>
+    <pt>Estação médica</pt>
+    <vn>Căn cứ phục hồi</vn>
+    <indo>Stesen Perubatan</indo>
+    <th>แคมป์พยาบาล</th>
+    <ru>Лазарет</ru>
+    <fr>Station Médicale</fr>
+    <es>Centro de Salud</es>
+    <ar>المركز الطبي</ar>
+    <tr>Tedavi Üssü</tr>
+    <po>Stacja medyczna</po>
+    <my>Stesen Perubatan</my>
+  </item>
+  <item>
+    <id>16908299</id>
+    <zh_CN>训练场</zh_CN>
+    <en_US>Training Grounds</en_US>
+    <zh_TW>訓練場</zh_TW>
+    <zh_HK>訓練場</zh_HK>
+    <jp_JP>訓練所</jp_JP>
+    <ko_KR>훈련장</ko_KR>
+    <nl>Oefenterreinen</nl>
+    <de>Exerzierplatz</de>
+    <it>Campo di Addestramento</it>
+    <pt>Campo de treinamento</pt>
+    <vn>Bãi tập luyện</vn>
+    <indo>Padang Latihan</indo>
+    <th>สนามฝึกซ้อม</th>
+    <ru>Полигон</ru>
+    <fr>Terrain d'Entraînement</fr>
+    <es>Campos de Entrenamiento</es>
+    <ar>ميدان التدريب</ar>
+    <tr>İdman Sahası</tr>
+    <po>Pola treningowe</po>
+    <my>Padang Latihan</my>
+  </item>
+  <item>
+    <id>16842784</id>
+    <zh_CN>高速机枪</zh_CN>
+    <en_US>Machine Gun</en_US>
+    <zh_TW>高速機槍</zh_TW>
+    <zh_HK>高速機槍</zh_HK>
+    <jp_JP>高速機関銃</jp_JP>
+    <ko_KR>고속 머신건</ko_KR>
+    <nl>Machinegeweer</nl>
+    <de>Maschinengewehr</de>
+    <it>Mitragliatrice</it>
+    <pt>Metralhadora</pt>
+    <vn>Súng máy</vn>
+    <indo>Mesingan</indo>
+    <th>ปืนกล</th>
+    <ru>Пулемёт</ru>
+    <fr>Mitraillette</fr>
+    <es>Ametralladora</es>
+    <ar>رشاش سريع</ar>
+    <tr>Makineli Tüfek</tr>
+    <po>Karabin maszynowy</po>
+    <my>Mesingan</my>
+  </item>
+  <item>
+    <id>16842785</id>
+    <zh_CN>火箭炮塔</zh_CN>
+    <en_US>Rocket Turret</en_US>
+    <zh_TW>火箭炮塔</zh_TW>
+    <zh_HK>火箭炮塔</zh_HK>
+    <jp_JP>ロケット砲</jp_JP>
+    <ko_KR>로켓터렛</ko_KR>
+    <nl>Raket Geschutstoren</nl>
+    <de>Raketenturm</de>
+    <it>Torretta Razzi</it>
+    <pt>Torreta de foguete</pt>
+    <vn>Tháp pháo phản lực</vn>
+    <indo>Turet Roket</indo>
+    <th>ป้อมปืนยิงจรวด</th>
+    <ru>Ракетница</ru>
+    <fr>Tourelle de Roquette</fr>
+    <es>Torreta para Cohete</es>
+    <ar>برج صاروخي</ar>
+    <tr>Roket Kulesi</tr>
+    <po>Wieżyczka rakietowa</po>
+    <my>Turet Roket</my>
+  </item>
+  <item>
+    <id>16842786</id>
+    <zh_CN>高能炮塔</zh_CN>
+    <en_US>High Energy Turret</en_US>
+    <zh_TW>高能炮塔</zh_TW>
+    <zh_HK>高能炮塔</zh_HK>
+    <jp_JP>高エネルギー砲</jp_JP>
+    <ko_KR>고에너지터렛</ko_KR>
+    <nl>Hoge energie geschutstoren</nl>
+    <de>Strahlenturm</de>
+    <it>Torretta ad Alta Energia</it>
+    <pt>Torreta de alta energia</pt>
+    <vn>Tháp năng lượng</vn>
+    <indo>Turet Bertenaga Tinggi</indo>
+    <th>ป้อมปืนไฟฟ้า</th>
+    <ru>Энергопушка</ru>
+    <fr>Tourelle d'Énergie</fr>
+    <es>Torreta de Alta Energía</es>
+    <ar>برج الطاقة</ar>
+    <tr>Yüksek Enerji Kulesi</tr>
+    <po>Wieżyczka wysokiej mocy</po>
+    <my>Turet Bertenaga Tinggi</my>
+  </item>
+  <item>
+    <id>16842787</id>
+    <zh_CN>发射架</zh_CN>
+    <en_US>Bomb Launchpad</en_US>
+    <zh_TW>發射架</zh_TW>
+    <zh_HK>發射架</zh_HK>
+    <jp_JP>発射台</jp_JP>
+    <ko_KR>발사대</ko_KR>
+    <nl>Bom Lanceerplatform</nl>
+    <de>Abschussrampe</de>
+    <it>Piattaforma Lancio Bombe</it>
+    <pt>Estrutura de lançamento</pt>
+    <vn>Bệ phóng</vn>
+    <indo>Landas Pelancaran Bom</indo>
+    <th>แท่นยิงมิสไซล์</th>
+    <ru>Станок</ru>
+    <fr>Lanceur de Bombe</fr>
+    <es>Plataforma de Lanzamiento de Bombas</es>
+    <ar>راجمة صواريخ</ar>
+    <tr>Fırlatıcı</tr>
+    <po>Wyrzutnia bomb</po>
+    <my>Landas Pelancaran Bom</my>
+  </item>
+  <item>
+    <id>16842788</id>
+    <zh_CN>码头</zh_CN>
+    <en_US>Dock</en_US>
+    <zh_TW>碼頭</zh_TW>
+    <zh_HK>碼頭</zh_HK>
+    <jp_JP>港</jp_JP>
+    <ko_KR>항구</ko_KR>
+    <nl>Dok</nl>
+    <de>Dock</de>
+    <it>Molo</it>
+    <pt>Cais</pt>
+    <vn>Bến cảng</vn>
+    <indo>Dok</indo>
+    <th>ท่าเรือ</th>
+    <ru>Порт</ru>
+    <fr>Quai marchand</fr>
+    <es>Muelle</es>
+    <ar>الرصيف البحري</ar>
+    <tr>Rıhtım</tr>
+    <po>Dok</po>
+    <my>Dok</my>
+  </item>
+  <item>
+    <id>16908293</id>
+    <zh_CN>铁矿场</zh_CN>
+    <en_US>Steel Mill</en_US>
+    <zh_TW>鐵礦場</zh_TW>
+    <zh_HK>鐵礦場</zh_HK>
+    <jp_JP>製鉄所</jp_JP>
+    <ko_KR>철광장</ko_KR>
+    <nl>IJzerertsfabriek</nl>
+    <de>Stahlwerk</de>
+    <it>Miniera di Ferro</it>
+    <pt>Campo de minério de ferro</pt>
+    <vn>Mỏ quặng sắt</vn>
+    <indo>Kilang Besi</indo>
+    <th>เหมืองเหล็ก</th>
+    <ru>Железный рудник</ru>
+    <fr>Aciérie</fr>
+    <es>Mina de Hierro</es>
+    <ar>منجم الحديد</ar>
+    <tr>Demir Madeni</tr>
+    <po>Kopalnia Żelaza</po>
+    <my>Lapangan Bijih Besi</my>
+  </item>
+  <item>
+    <id>16908295</id>
+    <zh_CN>稀土矿场</zh_CN>
+    <en_US>Mineral Mine</en_US>
+    <zh_TW>稀土礦場</zh_TW>
+    <zh_HK>稀土礦場</zh_HK>
+    <jp_JP>レアアース工場</jp_JP>
+    <ko_KR>희토장</ko_KR>
+    <nl>Mineraal mijn</nl>
+    <de>Mineralmine</de>
+    <it>Miniera Terre Rare</it>
+    <pt>Mina de terra-rara</pt>
+    <vn>Mỏ đất hiếm</vn>
+    <indo>Lombong Mineral</indo>
+    <th>เหมืองแร่</th>
+    <ru>Рудник РЗЭ</ru>
+    <fr>Mine de Minerai</fr>
+    <es>Mina de Minerales</es>
+    <ar>منجم المعادن</ar>
+    <tr>Mineral Madeni</tr>
+    <po>Kopalnia minerałów</po>
+    <my>Lombong Mineral</my>
+  </item>
+  <item>
+    <id>16908297</id>
+    <zh_CN>农场</zh_CN>
+    <en_US>Farm</en_US>
+    <zh_TW>農場</zh_TW>
+    <zh_HK>農場</zh_HK>
+    <jp_JP>農場</jp_JP>
+    <ko_KR>농장</ko_KR>
+    <nl>Boerderij</nl>
+    <de>Farm</de>
+    <it>Fattoria</it>
+    <pt>Fazenda</pt>
+    <vn>Nông trường</vn>
+    <indo>Ladang</indo>
+    <th>ฟาร์ม</th>
+    <ru>Ферма</ru>
+    <fr>Ferme</fr>
+    <es>Granja</es>
+    <ar>مزرعة</ar>
+    <tr>Çiftlik</tr>
+    <po>Farma</po>
+    <my>Ladang</my>
+  </item>
+  <item>
+    <id>16908291</id>
+    <zh_CN>炼油厂</zh_CN>
+    <en_US>Oil Refinery</en_US>
+    <zh_TW>煉油廠</zh_TW>
+    <zh_HK>煉油廠</zh_HK>
+    <jp_JP>石油精製工場</jp_JP>
+    <ko_KR>정유센터</ko_KR>
+    <nl>Olieraffinaderij</nl>
+    <de>Ölraffinerie</de>
+    <it>Raffineria</it>
+    <pt>Refinaria de petróleo</pt>
+    <vn>Xưởng luyện dầu</vn>
+    <indo>Kilang Penapis Minyak</indo>
+    <th>โรงกลั่นน้ำมัน</th>
+    <ru>Нефтезавод</ru>
+    <fr>Raffinerie de Pétrole</fr>
+    <es>Refinería de Petróleo</es>
+    <ar>مصفاة النفط</ar>
+    <tr>Rafineri</tr>
+    <po>Rafineria ropy</po>
+    <my>Kilang Penapis Minyak</my>
+  </item>
+  <item>
+    <id>17039365</id>
+    <zh_CN>油田</zh_CN>
+    <en_US>Oil Field</en_US>
+    <zh_TW>油田</zh_TW>
+    <zh_HK>油田</zh_HK>
+    <jp_JP>油田</jp_JP>
+    <ko_KR>유전</ko_KR>
+    <nl>Olieveld</nl>
+    <de>Ölfeld</de>
+    <it>Giacimento Petrolifero</it>
+    <pt>Campo petrolífero</pt>
+    <vn>Mỏ dầu</vn>
+    <indo>Padang Minyak</indo>
+    <th>บ่อน้ำมัน</th>
+    <ru>Нефтяной промысел</ru>
+    <fr>Champ Pétrolier</fr>
+    <es>Yacimiento de Petróleo</es>
+    <ar>حقل نفط</ar>
+    <tr>Petrol Sahası</tr>
+    <po>Pole naftowe</po>
+    <my>Padang Minyak</my>
+  </item>
+  <item>
+    <id>17039367</id>
+    <zh_CN>炼铁厂</zh_CN>
+    <en_US>Steel Mill</en_US>
+    <zh_TW>煉鐵廠</zh_TW>
+    <zh_HK>煉鐵廠</zh_HK>
+    <jp_JP>製鉄工場</jp_JP>
+    <ko_KR>제철장</ko_KR>
+    <nl>Staalfabriek</nl>
+    <de>Hüttenwerk</de>
+    <it>Fonderia di Ferro</it>
+    <pt>Fábrica de aço</pt>
+    <vn>Xưởng luyện kim</vn>
+    <indo>Kilang Besi</indo>
+    <th>โรงถลุงเหล็ก</th>
+    <ru>Доменный завод</ru>
+    <fr>Aciérie</fr>
+    <es>Herrería</es>
+    <ar>منجم الحديد</ar>
+    <tr>Demir Fabrikası</tr>
+    <po>Huta stali</po>
+    <my>Kilang Besi</my>
+  </item>
+  <item>
+    <id>17039369</id>
+    <zh_CN>稀土矿场</zh_CN>
+    <en_US>Mineral Mine</en_US>
+    <zh_TW>稀土礦場</zh_TW>
+    <zh_HK>稀土礦場</zh_HK>
+    <jp_JP>レアアース工場</jp_JP>
+    <ko_KR>희토장</ko_KR>
+    <nl>Mineraal mijn</nl>
+    <de>Mineralmine</de>
+    <it>Miniera Terre Rare</it>
+    <pt>Mina de terra-rara</pt>
+    <vn>Mỏ đất hiếm</vn>
+    <indo>Lombong Mineral</indo>
+    <th>เหมืองแร่</th>
+    <ru>Рудник РЗЭ</ru>
+    <fr>Mine de Minerai</fr>
+    <es>Mina de Minerales</es>
+    <ar>منجم المعادن</ar>
+    <tr>Mineral Madeni</tr>
+    <po>Kopalnia minerałów</po>
+    <my>Lombong Mineral</my>
+  </item>
+  <item>
+    <id>17039371</id>
+    <zh_CN>金矿</zh_CN>
+    <en_US>Gold Mine</en_US>
+    <zh_TW>金礦</zh_TW>
+    <zh_HK>金礦</zh_HK>
+    <jp_JP>金鉱</jp_JP>
+    <ko_KR>금광</ko_KR>
+    <nl>Goudmijn</nl>
+    <de>Goldmine</de>
+    <it>Miniera d'Oro</it>
+    <pt>Mina de ouro</pt>
+    <vn>Quặng vàng</vn>
+    <indo>Lombong Emas</indo>
+    <th>เหมืองทองคำ</th>
+    <ru>Золотой прииск</ru>
+    <fr>Mine d'Or</fr>
+    <es>Mina de Oro</es>
+    <ar>منجم الذهب</ar>
+    <tr>Altın Madeni</tr>
+    <po>Kopalnia złota</po>
+    <my>Lombong Emas</my>
+  </item>
+  <item>
+    <id>17039363</id>
+    <zh_CN>农庄</zh_CN>
+    <en_US>Farmstead</en_US>
+    <zh_TW>農莊</zh_TW>
+    <zh_HK>農莊</zh_HK>
+    <jp_JP>農場</jp_JP>
+    <ko_KR>농장</ko_KR>
+    <nl>Hoeve</nl>
+    <de>Farm</de>
+    <it>Proprietà Agricola</it>
+    <pt>Fazenda</pt>
+    <vn>Nông trang</vn>
+    <indo>Ladang dan sekitarnya</indo>
+    <th>แปลงนา</th>
+    <ru>Ранчо</ru>
+    <fr>Ferme</fr>
+    <es>Finca Agrícola</es>
+    <ar>حقل الغذاء</ar>
+    <tr>Çiftlik</tr>
+    <po>Gospodarstwo</po>
+    <my>Ladang dan sekitarnya</my>
+  </item>
+  <item>
+    <id>17039373</id>
+    <zh_CN>超级农庄</zh_CN>
+    <en_US>Elite Farmstead</en_US>
+    <zh_TW>超級農莊</zh_TW>
+    <zh_HK>超級農莊</zh_HK>
+    <jp_JP>メガ農場</jp_JP>
+    <ko_KR>슈퍼 농장</ko_KR>
+    <nl>Elite Hoeve</nl>
+    <de>Elite-Farm</de>
+    <it>Proprietà Agricola Élite</it>
+    <pt>Fazenda super</pt>
+    <vn>Nông trang siêu cấp</vn>
+    <indo>Ladang dan sekitar elit</indo>
+    <th>แปลงนาพรีเมี่ยม</th>
+    <ru>Суперранчо</ru>
+    <fr>Ferme (Élite)</fr>
+    <es>Finca Agrícola Élite</es>
+    <ar>حقل الغذاء الخارق</ar>
+    <tr>Süper Çiftlik</tr>
+    <po>Elitarne gospodarstwo</po>
+    <my>Ladang dan sekitar elit</my>
+  </item>
+  <item>
+    <id>17039375</id>
+    <zh_CN>超级油田</zh_CN>
+    <en_US>Elite Oil Field</en_US>
+    <zh_TW>超級油田</zh_TW>
+    <zh_HK>超級油田</zh_HK>
+    <jp_JP>メガ油田</jp_JP>
+    <ko_KR>슈퍼 유전</ko_KR>
+    <nl>Elite Olieveld</nl>
+    <de>Elite-Ölfeld</de>
+    <it>Giacimento Petrolifero Élite</it>
+    <pt>Campo de petróleo super</pt>
+    <vn>Mỏ dầu siêu cấp</vn>
+    <indo>Padang Minyak Elit</indo>
+    <th>บ่อน้ำมันพรีเมี่ยม</th>
+    <ru>Нефтяной суперпромысел</ru>
+    <fr>Champ Pétrolier (Élite)</fr>
+    <es>Yacimiento de Petróleo Élite</es>
+    <ar>حقل النفط الخارق</ar>
+    <tr>Süper Petrol Sahası</tr>
+    <po>Elitarne pole naftowe</po>
+    <my>Padang Minyak Elit</my>
+  </item>
+  <item>
+    <id>17039377</id>
+    <zh_CN>超级炼铁厂</zh_CN>
+    <en_US>Elite Steel Mill</en_US>
+    <zh_TW>超級煉鐵廠</zh_TW>
+    <zh_HK>超級煉鐵廠</zh_HK>
+    <jp_JP>メガ製鉄工場</jp_JP>
+    <ko_KR>슈퍼 제철장</ko_KR>
+    <nl>Elite Staalfabriek</nl>
+    <de>Elite-Hüttenwerk</de>
+    <it>Fonderia Ferro Élite</it>
+    <pt>Fábrica de aço super</pt>
+    <vn>Xưởng luyện kim siêu cấp</vn>
+    <indo>Kilang Besi Elit</indo>
+    <th>โรงถลุงเหล็กพรีเมี่ยม</th>
+    <ru>Доменный суперзавод</ru>
+    <fr>Aciérie (Élite)</fr>
+    <es>Herrería Élite</es>
+    <ar>منجم الحديد الخارق</ar>
+    <tr>Elit Demir Fabrikası</tr>
+    <po>Elitarna Huta Stali</po>
+    <my>Kilang Besi Elit</my>
+  </item>
+  <item>
+    <id>17039379</id>
+    <zh_CN>超级稀土矿场</zh_CN>
+    <en_US>Elite Mineral Mine</en_US>
+    <zh_TW>超級稀土礦場</zh_TW>
+    <zh_HK>超級稀土礦場</zh_HK>
+    <jp_JP>メガレアアース工場</jp_JP>
+    <ko_KR>슈퍼 희토장</ko_KR>
+    <nl>Elite Mineraal mijn</nl>
+    <de>Elite-Mineralmine</de>
+    <it>Miniera Terre Rare Élite</it>
+    <pt>Mina de terra-rara super</pt>
+    <vn>Mỏ đất hiếm siêu cấp</vn>
+    <indo>Lombong Mineral Elit</indo>
+    <th>เหมืองแร่พรีเมี่ยม</th>
+    <ru>Суперрудник РЗЭ</ru>
+    <fr>Mine de Minerai (Élite)</fr>
+    <es>Mina de Minerales Élite</es>
+    <ar>منجم المعادن الخارق</ar>
+    <tr>Süper Mineral Madeni</tr>
+    <po>Elitarna kopalnia minerałów</po>
+    <my>Lombong Mineral Elit</my>
+  </item>
+  <item>
+    <id>16973827</id>
+    <zh_CN>联盟主城</zh_CN>
+    <en_US>Alliance Hall</en_US>
+    <zh_TW>聯盟主城</zh_TW>
+    <zh_HK>聯盟主城</zh_HK>
+    <jp_JP>同盟本拠地</jp_JP>
+    <ko_KR>연맹 홀</ko_KR>
+    <nl>Alliantie Hal</nl>
+    <de>Allianzhalle</de>
+    <it>Edificio dell'Alleanza</it>
+    <pt>Principal cidade da aliança</pt>
+    <vn>Chủ thành liên minh</vn>
+    <indo>Dewan Sekutu</indo>
+    <th>อาคารสมาพันธ์</th>
+    <ru>Цитадель Альянса</ru>
+    <fr>Hall d'Alliance</fr>
+    <es>Salón de Alianza</es>
+    <ar>مقر التحالف</ar>
+    <tr>Ana Birlik Şehri</tr>
+    <po>Hala sojuszu</po>
+    <my>Dewan Sekutu</my>
+  </item>
+  <item>
+    <id>16973829</id>
+    <zh_CN>联盟要塞</zh_CN>
+    <en_US>Alliance Fort</en_US>
+    <zh_TW>聯盟要塞</zh_TW>
+    <zh_HK>聯盟要塞</zh_HK>
+    <jp_JP>同盟要塞</jp_JP>
+    <ko_KR>연맹 요새</ko_KR>
+    <nl>Alliantie Fort</nl>
+    <de>Allianzfeste</de>
+    <it>Fortezza dell'Alleanza</it>
+    <pt>Fortaleza da aliança</pt>
+    <vn>Cứ điểm liên minh</vn>
+    <indo>Kubu Sekutu</indo>
+    <th>ป้อมสมาพันธ์</th>
+    <ru>Форт Альянса</ru>
+    <fr>Fort d'Alliance</fr>
+    <es>Fuerte de Alianza</es>
+    <ar>قلعة التحالف</ar>
+    <tr>Birlik Kalesi</tr>
+    <po>Fort sojuszu</po>
+    <my>Kubu Sekutu</my>
+  </item>
+  <item>
+    <id>16973837</id>
+    <zh_CN>联盟旗帜</zh_CN>
+    <en_US>Alliance Flag</en_US>
+    <zh_TW>聯盟旗幟</zh_TW>
+    <zh_HK>聯盟旗幟</zh_HK>
+    <jp_JP>同盟フラッグ</jp_JP>
+    <ko_KR>연맹 플래그</ko_KR>
+    <nl>Alliantie Vlag</nl>
+    <de>Allianzbanner</de>
+    <it>Bandiera dell'Alleanza</it>
+    <pt>Bandeira da aliança</pt>
+    <vn>Cờ liên minh</vn>
+    <indo>Bendera Sekutu</indo>
+    <th>ธงสมาพันธ์</th>
+    <ru>Знамя Альянса</ru>
+    <fr>Drapeau d'Alliance</fr>
+    <es>Bandera de Alianza</es>
+    <ar>راية التحالف</ar>
+    <tr>Birlik Bayrağı</tr>
+    <po>Flaga sojuszu</po>
+    <my>Bendera Sekutu</my>
+  </item>
+  <item>
+    <id>17039383</id>
+    <zh_CN>丧尸</zh_CN>
+    <en_US>Zombie</en_US>
+    <zh_TW>喪屍</zh_TW>
+    <zh_HK>喪屍</zh_HK>
+    <jp_JP>ゾンビ</jp_JP>
+    <ko_KR>좀비</ko_KR>
+    <nl>Zombie</nl>
+    <de>Zombie</de>
+    <it>Zombie</it>
+    <pt>Zumbi</pt>
+    <vn>Zombie</vn>
+    <indo>Zombi</indo>
+    <th>ซอมบี้</th>
+    <ru>Зомби</ru>
+    <fr>Zombie</fr>
+    <es>Zombi</es>
+    <ar>الزومبي</ar>
+    <tr>Zombi</tr>
+    <po>Zombie</po>
+    <my>Zombi</my>
+  </item>
+  <item>
+    <id>17039382</id>
+    <zh_CN>城市废墟</zh_CN>
+    <en_US>City Ruins</en_US>
+    <zh_TW>城市廢墟</zh_TW>
+    <zh_HK>城市廢墟</zh_HK>
+    <jp_JP>都市廃墟</jp_JP>
+    <ko_KR>도시폐허</ko_KR>
+    <nl>Stad Ruïnes</nl>
+    <de>Stadtruinen</de>
+    <it>Rovine della Città</it>
+    <pt>Ruínas da cidade</pt>
+    <vn>Thành phố hoang tàn</vn>
+    <indo>Runtuhan Bandar</indo>
+    <th>ซากเมืองร้าง</th>
+    <ru>Руины города</ru>
+    <fr>Ruines de Ville</fr>
+    <es>Ruinas de Ciudad</es>
+    <ar>أنقاض المدينة</ar>
+    <tr>Şehir Kalıntıları</tr>
+    <po>Ruiny miasta</po>
+    <my>Runtuhan Bandar</my>
+  </item>
+  <item>
+    <id>17104904</id>
+    <zh_CN>主城</zh_CN>
+    <en_US>Main City</en_US>
+    <zh_TW>主城</zh_TW>
+    <zh_HK>主城</zh_HK>
+    <jp_JP>都市</jp_JP>
+    <ko_KR>메인 도시</ko_KR>
+    <nl>Voornaamste Stad</nl>
+    <de>Hauptstadt</de>
+    <it>Città Principale</it>
+    <pt>Cidade Principal</pt>
+    <vn>Chủ thành</vn>
+    <indo>Kota Utama</indo>
+    <th>เมือง</th>
+    <ru>Город</ru>
+    <fr>Ville Principale</fr>
+    <es>Ciudad Principal</es>
+    <ar>المدينة الرئيسية</ar>
+    <tr>Ana Şehir</tr>
+    <po>Główne miasto</po>
+    <my>Bandar Utama</my>
+  </item>
+  <item>
+    <id>17170434</id>
+    <zh_CN>首都</zh_CN>
+    <en_US>Capital</en_US>
+    <zh_TW>首都</zh_TW>
+    <zh_HK>首都</zh_HK>
+    <jp_JP>首都</jp_JP>
+    <ko_KR>수도</ko_KR>
+    <nl>Hoofdstad</nl>
+    <de>Hauptstadt</de>
+    <it>Capitale</it>
+    <pt>Capital</pt>
+    <vn>Thủ đô</vn>
+    <indo>Ibu Negara</indo>
+    <th>เมืองหลวง</th>
+    <ru>Столица</ru>
+    <fr>Capitale</fr>
+    <es>Capital</es>
+    <ar>العاصمة</ar>
+    <tr>Başkent</tr>
+    <po>Stolica</po>
+    <my>Ibu Negara</my>
+  </item>
+  <item>
+    <id>83886084</id>
+    <zh_CN>粮食产量I</zh_CN>
+    <en_US>Food Production I</en_US>
+    <zh_TW>糧食產量I</zh_TW>
+    <zh_HK>糧食產量I</zh_HK>
+    <jp_JP>食糧生産高I</jp_JP>
+    <ko_KR>식량 생산량 I</ko_KR>
+    <nl>Voedselproductie I</nl>
+    <de>Nahrungsausstoß I</de>
+    <it>Produzione Cibo I</it>
+    <pt>Produção de Comida I</pt>
+    <vn>Sản lượng lương thực I</vn>
+    <indo>Pengeluaran Makanan I</indo>
+    <th>ปริมาณผลิตเสบียง I</th>
+    <ru>Выпуск провизии I</ru>
+    <fr>Production de Nourriture I</fr>
+    <es>Rendimiento de Alimentos I</es>
+    <ar>إنتاج الغذاء I</ar>
+    <tr>Gıda Üretimi I</tr>
+    <po>Produkcja żywności I</po>
+    <my>Pengeluaran Makanan I</my>
+  </item>
+  <item>
+    <id>83886105</id>
+    <zh_CN>石油产量I</zh_CN>
+    <en_US>Oil Output I</en_US>
+    <zh_TW>石油產量I</zh_TW>
+    <zh_HK>石油產量I</zh_HK>
+    <jp_JP>石油生産高 I</jp_JP>
+    <ko_KR>석유 생산량 I</ko_KR>
+    <nl>Olie Output I</nl>
+    <de>Erdölausstoß I</de>
+    <it>Produzione Petrolio I</it>
+    <pt>Produção de petróleo I</pt>
+    <vn>Sản lượng dầu mỏ I</vn>
+    <indo>Pengeluaran Minyak I</indo>
+    <th>ปริมาณผลิตน้ำมัน I</th>
+    <ru>Выпуск нефти I</ru>
+    <fr>Production de Pétrole I</fr>
+    <es>Rendimiento de Petróleo I</es>
+    <ar>إنتاج النفط I</ar>
+    <tr>Petrol Üretimi I</tr>
+    <po>Produkcja ropy I</po>
+    <my>Pengeluaran Minyak I</my>
+  </item>
+  <item>
+    <id>83886086</id>
+    <zh_CN>负重提升I</zh_CN>
+    <en_US>Load Boost I</en_US>
+    <zh_TW>負重提升I</zh_TW>
+    <zh_HK>負重提升I</zh_HK>
+    <jp_JP>積載量アップ I</jp_JP>
+    <ko_KR>적재량 상승 I</ko_KR>
+    <nl>Lading Toename I</nl>
+    <de>Traglasterhöhung I</de>
+    <it>Aumento Carico I</it>
+    <pt>Aumento de carga I</pt>
+    <vn>Tăng trọng tải I</vn>
+    <indo>Rangsang Muatan I</indo>
+    <th>เพิ่มน้ำหนักบรรทุก I</th>
+    <ru>Повышение тоннажа I</ru>
+    <fr>Boost de Charge I</fr>
+    <es>Estímulo de Carga I</es>
+    <ar>زيادة الحمولة I</ar>
+    <tr>Yük Artışı I</tr>
+    <po>Bonus udźwigu I</po>
+    <my>Rangsang Muatan I</my>
+  </item>
+  <item>
+    <id>83886095</id>
+    <zh_CN>粮食采集I</zh_CN>
+    <en_US>Food Gather I</en_US>
+    <zh_TW>糧食採集I</zh_TW>
+    <zh_HK>糧食採集I</zh_HK>
+    <jp_JP>食糧採集 I</jp_JP>
+    <ko_KR>식량 채집 I</ko_KR>
+    <nl>Voedsel Verzamelen I</nl>
+    <de>Nahrung-Sammlung I</de>
+    <it>Raccolta Cibo I</it>
+    <pt>Coleta de comida I</pt>
+    <vn>Thu thập lương thực I</vn>
+    <indo>Pengumpulan Makanan I</indo>
+    <th>รวบรวมเสบียง I</th>
+    <ru>Добыча провизии I</ru>
+    <fr>Collecte de Nourriture I</fr>
+    <es>Recopilación de Alimentos I</es>
+    <ar>جمع الغذاء I</ar>
+    <tr>Gıda Toplama I</tr>
+    <po>Zbieranie żywności I</po>
+    <my>Pengumpulan Makanan I</my>
+  </item>
+  <item>
+    <id>83886085</id>
+    <zh_CN>石油采集I</zh_CN>
+    <en_US>Oil Gather I</en_US>
+    <zh_TW>石油採集I</zh_TW>
+    <zh_HK>石油採集I</zh_HK>
+    <jp_JP>石油採集 I</jp_JP>
+    <ko_KR>석유 채집 I</ko_KR>
+    <nl>Olie Verzamelen I</nl>
+    <de>Erdöl-Sammlung I</de>
+    <it>Raccolta Petrolio I</it>
+    <pt>Coleta de Petróleo I</pt>
+    <vn>Thu thập dầu mỏ I</vn>
+    <indo>Pengumpulan Minyak I</indo>
+    <th>รวบรวมน้ำมัน I</th>
+    <ru>Добыча нефти I</ru>
+    <fr>Collecte de Pétrole I</fr>
+    <es>Recopilación de Petróleo I</es>
+    <ar>جمع النفط I</ar>
+    <tr>Petrol Toplama I</tr>
+    <po>Zbieranie ropy I</po>
+    <my>Pengumpulan Minyak I</my>
+  </item>
+  <item>
+    <id>83886087</id>
+    <zh_CN>仓库</zh_CN>
+    <en_US>Depot</en_US>
+    <zh_TW>倉庫</zh_TW>
+    <zh_HK>倉庫</zh_HK>
+    <jp_JP>倉庫</jp_JP>
+    <ko_KR>창고</ko_KR>
+    <nl>Depot</nl>
+    <de>Lagerhaus</de>
+    <it>Deposito</it>
+    <pt>Depósito</pt>
+    <vn>Nhà kho</vn>
+    <indo>Gudang</indo>
+    <th>โกดัง</th>
+    <ru>Склад</ru>
+    <fr>Entrepôt</fr>
+    <es>Almacén</es>
+    <ar>المستودع</ar>
+    <tr>Depo</tr>
+    <po>Magazyn</po>
+    <my>Gudang</my>
+  </item>
+  <item>
+    <id>83886096</id>
+    <zh_CN>铁矿产量I</zh_CN>
+    <en_US>Steel Production I</en_US>
+    <zh_TW>鐵礦產量I</zh_TW>
+    <zh_HK>鐵礦產量I</zh_HK>
+    <jp_JP>鉄生産高 I</jp_JP>
+    <ko_KR>철광 생산량 I</ko_KR>
+    <nl>Staalproductie I</nl>
+    <de>Stahlausstoß I</de>
+    <it>Produzione Acciaio I</it>
+    <pt>Produção de Minério de ferro I</pt>
+    <vn>Sản lượng quặng sắt I</vn>
+    <indo>Pengeluaran Besi I</indo>
+    <th>ปริมาณผลิตเหล็ก I</th>
+    <ru>Выпуск железа I</ru>
+    <fr>Production d'Acier I</fr>
+    <es>Rendimiento de Acero I</es>
+    <ar>إنتاج الحديد I</ar>
+    <tr>Demir Cevheri Üretimi I</tr>
+    <po>Produkcja stali I</po>
+    <my>Pengeluaran Besi I</my>
+  </item>
+  <item>
+    <id>83886125</id>
+    <zh_CN>铁矿采集I</zh_CN>
+    <en_US>Steel Gather I</en_US>
+    <zh_TW>鐵礦採集I</zh_TW>
+    <zh_HK>鐵礦採集I</zh_HK>
+    <jp_JP>鉄採集 I</jp_JP>
+    <ko_KR>철광 채집 I</ko_KR>
+    <nl>Staal Verzamelen I</nl>
+    <de>Stahl-Sammlung I</de>
+    <it>Produzione Acciaio I</it>
+    <pt>Coleta de Minério de ferro I</pt>
+    <vn>Thu thập quặng sắt I</vn>
+    <indo>Pengumpulan Besi I</indo>
+    <th>รวบรวมเหล็ก I</th>
+    <ru>Добыча железа I</ru>
+    <fr>Collecte d'Acier I</fr>
+    <es>Recopilación de Acero I</es>
+    <ar>جمع الحديد I</ar>
+    <tr>Demir Cevheri Toplama I</tr>
+    <po>Zbieranie stali I</po>
+    <my>Pengumpulan Besi I</my>
+  </item>
+  <item>
+    <id>83886119</id>
+    <zh_CN>探矿术I</zh_CN>
+    <en_US>Spelunking I</en_US>
+    <zh_TW>探礦術I</zh_TW>
+    <zh_HK>探礦術I</zh_HK>
+    <jp_JP>鉱脈調査術 I</jp_JP>
+    <ko_KR>채광술 I</ko_KR>
+    <nl>Grotonderzoek I</nl>
+    <de>Prospektion I</de>
+    <it>Speleologia I</it>
+    <pt>Prospecção I</pt>
+    <vn>Thăm dò khoáng sản I</vn>
+    <indo>Expidisi Gua I</indo>
+    <th>ค้นหาแหล่งแร่ I</th>
+    <ru>Геологоразведка I</ru>
+    <fr>Spéléologie I</fr>
+    <es>Espeleología I</es>
+    <ar>التنقيب I</ar>
+    <tr>Maden İşleme I</tr>
+    <po>Poszukiwana technika I</po>
+    <my>Expidisi Gua I</my>
+  </item>
+  <item>
+    <id>83886101</id>
+    <zh_CN>负重提升II</zh_CN>
+    <en_US>Load Boost II</en_US>
+    <zh_TW>負重提升II</zh_TW>
+    <zh_HK>負重提升II</zh_HK>
+    <jp_JP>積載量アップ II</jp_JP>
+    <ko_KR>적재량 증가 II</ko_KR>
+    <nl>Lading Toename II</nl>
+    <de>Traglasterhöhung II</de>
+    <it>Aumento Carico II</it>
+    <pt>Aumento de carga II</pt>
+    <vn>Tăng trọng tải II</vn>
+    <indo>Rangsang Muatan II</indo>
+    <th>เพิ่มน้ำหนักบรรทุก II</th>
+    <ru>Повышение тоннажа II</ru>
+    <fr>Boost de Charge II</fr>
+    <es>Estímulo de Carga II</es>
+    <ar>زيادة الحمولة II</ar>
+    <tr>Yük Artışı II</tr>
+    <po>Bonus udźwigu II</po>
+    <my>Rangsang Muatan II</my>
+  </item>
+  <item>
+    <id>83886124</id>
+    <zh_CN>稀土产量I</zh_CN>
+    <en_US>Mineral Output I</en_US>
+    <zh_TW>稀土產量I</zh_TW>
+    <zh_HK>稀土產量I</zh_HK>
+    <jp_JP>レアアース生産高 I</jp_JP>
+    <ko_KR>희토 생산량 I</ko_KR>
+    <nl>Mineralen Output I</nl>
+    <de>Mineralausstoß I</de>
+    <it>Produzione Minerali I</it>
+    <pt>Produção de Terra-rara I</pt>
+    <vn>Sản lượng đất hiếm I</vn>
+    <indo>Pengeluaran Mineral I</indo>
+    <th>ปริมาณผลิตหินแร่ I</th>
+    <ru>Выпуск РЗЭ I</ru>
+    <fr>Production de Minerai I</fr>
+    <es>Rendimiento de Minerales I</es>
+    <ar>إنتاج المعادن I</ar>
+    <tr>Mineral Üretimi I</tr>
+    <po>Produkcja minerałów I</po>
+    <my>Pengeluaran Mineral I</my>
+  </item>
+  <item>
+    <id>83886113</id>
+    <zh_CN>稀土采集I</zh_CN>
+    <en_US>Mineral Gather I</en_US>
+    <zh_TW>稀土採集I</zh_TW>
+    <zh_HK>稀土採集I</zh_HK>
+    <jp_JP>レアアース採集 I</jp_JP>
+    <ko_KR>희토 채집 I</ko_KR>
+    <nl>Mineralen Verzamelen I</nl>
+    <de>Mineral-Sammlung I</de>
+    <it>Produzione Minerali I</it>
+    <pt>Coleta de Terra-rara I</pt>
+    <vn>Thu thập đất hiếm I</vn>
+    <indo>Pengumpulan Mineral I</indo>
+    <th>รวบรวมหินแร่ I</th>
+    <ru>Добыча РЗЭ I</ru>
+    <fr>Collecte de Minerai I</fr>
+    <es>Recopilación de Minerales I</es>
+    <ar>جمع المعادن I</ar>
+    <tr>Mineral Toplama I</tr>
+    <po>Zbieranie minerałów I</po>
+    <my>Pengumpulan Mineral I</my>
+  </item>
+  <item>
+    <id>83886257</id>
+    <zh_CN>粮食产量II</zh_CN>
+    <en_US>Food Production II</en_US>
+    <zh_TW>糧食產量II</zh_TW>
+    <zh_HK>糧食產量II</zh_HK>
+    <jp_JP>食糧生産高 II</jp_JP>
+    <ko_KR>식량 생산량 II</ko_KR>
+    <nl>Voedselproductie II</nl>
+    <de>Nahrungsausstoß II</de>
+    <it>Produzione Cibo II</it>
+    <pt>Produção de Comida II</pt>
+    <vn>Sản lượng lương thực II</vn>
+    <indo>Pengeluaran Makanan II</indo>
+    <th>ปริมาณผลิตเสบียง II</th>
+    <ru>Выпуск провизии II</ru>
+    <fr>Production de Nourriture II</fr>
+    <es>Rendimiento de Alimentos II</es>
+    <ar>إنتاج الغذاء II</ar>
+    <tr>Gıda Üretimi II</tr>
+    <po>Produkcja żywności II</po>
+    <my>Pengeluaran Makanan II</my>
+  </item>
+  <item>
+    <id>83886252</id>
+    <zh_CN>石油产量II</zh_CN>
+    <en_US>Oil Output II</en_US>
+    <zh_TW>石油產量II</zh_TW>
+    <zh_HK>石油產量II</zh_HK>
+    <jp_JP>石油生産高 II</jp_JP>
+    <ko_KR>석유 생산량 II</ko_KR>
+    <nl>Olie Output II</nl>
+    <de>Erdölausstoß II</de>
+    <it>Produzione Petrolio II</it>
+    <pt>Produção de Petróleo II</pt>
+    <vn>Sản lượng dầu mỏ II</vn>
+    <indo>Pengeluaran Minyak II</indo>
+    <th>ปริมาณผลิตน้ำมัน II</th>
+    <ru>Выпуск нефти II</ru>
+    <fr>Production de Pétrole II</fr>
+    <es>Rendimiento de Petróleo II</es>
+    <ar>إنتاج النفط II</ar>
+    <tr>Petrol Üretimi II</tr>
+    <po>Produkcja ropy II</po>
+    <my>Pengeluaran Minyak II</my>
+  </item>
+  <item>
+    <id>83886102</id>
+    <zh_CN>粮食采集II</zh_CN>
+    <en_US>Food Gather II</en_US>
+    <zh_TW>糧食採集II</zh_TW>
+    <zh_HK>糧食採集II</zh_HK>
+    <jp_JP>食糧採集 II</jp_JP>
+    <ko_KR>식량 채집 II</ko_KR>
+    <nl>Voedsel Verzamelen II</nl>
+    <de>Nahrung-Sammlung II</de>
+    <it>Raccolta Cibo II</it>
+    <pt>Coleta de Comida II</pt>
+    <vn>Thu thập lương thực II</vn>
+    <indo>Pengumpulan Makanan II</indo>
+    <th>รวบรวมเสบียง II</th>
+    <ru>Добыча провизии II</ru>
+    <fr>Collecte de Nourriture II</fr>
+    <es>Recopilación de Alimentos II</es>
+    <ar>جمع الغذاء II</ar>
+    <tr>Gıda Toplama II</tr>
+    <po>Zbieranie żywności II</po>
+    <my>Pengumpulan Makanan II</my>
+  </item>
+  <item>
+    <id>83886103</id>
+    <zh_CN>石油采集II</zh_CN>
+    <en_US>Oil Gather II</en_US>
+    <zh_TW>石油採集II</zh_TW>
+    <zh_HK>石油採集II</zh_HK>
+    <jp_JP>石油採集 II</jp_JP>
+    <ko_KR>석유 채집 II</ko_KR>
+    <nl>Olie Verzamelen II</nl>
+    <de>Erdöl-Sammlung II</de>
+    <it>Raccolta Petrolio II</it>
+    <pt>Coleta de Petróleo II</pt>
+    <vn>Thu thập dầu mỏ II</vn>
+    <indo>Pengumpulan Minyak II</indo>
+    <th>รวบรวมน้ำมัน II</th>
+    <ru>Добыча нефти II</ru>
+    <fr>Collecte de Pétrole II</fr>
+    <es>Recopilación de Petróleo II</es>
+    <ar>جمع النفط II</ar>
+    <tr>Petrol Toplama II</tr>
+    <po>Zbieranie ropy II</po>
+    <my>Pengumpulan Minyak II</my>
+  </item>
+  <item>
+    <id>83886262</id>
+    <zh_CN>仓库II</zh_CN>
+    <en_US>Depot II</en_US>
+    <zh_TW>倉庫II</zh_TW>
+    <zh_HK>倉庫II</zh_HK>
+    <jp_JP>倉庫 II</jp_JP>
+    <ko_KR>창고 II</ko_KR>
+    <nl>Depot II</nl>
+    <de>Lagerhaus II</de>
+    <it>Deposito II</it>
+    <pt>Depósito II</pt>
+    <vn>Nhà kho II</vn>
+    <indo>Gudang II</indo>
+    <th>โกดัง II</th>
+    <ru>Склад II</ru>
+    <fr>Entrepôt II</fr>
+    <es>Almacén II</es>
+    <ar>المستودع II</ar>
+    <tr>Depo II</tr>
+    <po>Magazyn II</po>
+    <my>Gudang II</my>
+  </item>
+  <item>
+    <id>83886114</id>
+    <zh_CN>铁矿产量II</zh_CN>
+    <en_US>Steel Production II</en_US>
+    <zh_TW>鐵礦產量II</zh_TW>
+    <zh_HK>鐵礦產量II</zh_HK>
+    <jp_JP>鉄生産高 II</jp_JP>
+    <ko_KR>철광 생산량 II</ko_KR>
+    <nl>Staalproductie II</nl>
+    <de>Stahlausstoß II</de>
+    <it>Produzione Acciaio II</it>
+    <pt>Produção de Minério de ferro II</pt>
+    <vn>Sản lượng quặng sắt II</vn>
+    <indo>Pengeluaran Besi II</indo>
+    <th>ปริมาณผลิตเหล็ก II</th>
+    <ru>Выпуск железа II</ru>
+    <fr>Production d'Acier II</fr>
+    <es>Rendimiento de Acero II</es>
+    <ar>إنتاج الحديد II</ar>
+    <tr>Demir Cevheri Üretimi II</tr>
+    <po>Produkcja stali II</po>
+    <my>Pengeluaran Besi II</my>
+  </item>
+  <item>
+    <id>83886123</id>
+    <zh_CN>探矿术II</zh_CN>
+    <en_US>Spelunking II</en_US>
+    <zh_TW>探礦術II</zh_TW>
+    <zh_HK>探礦術II</zh_HK>
+    <jp_JP>鉱脈調査術 II</jp_JP>
+    <ko_KR>채광술 II</ko_KR>
+    <nl>Grotonderzoek II</nl>
+    <de>Prospektion II</de>
+    <it>Speleologia II</it>
+    <pt>Prospecção II</pt>
+    <vn>Thăm dò khoáng sản II</vn>
+    <indo>Expidisi Gua II</indo>
+    <th>ค้นหาแหล่งแร่ II</th>
+    <ru>Геологоразведка II</ru>
+    <fr>Spéléologie II</fr>
+    <es>Espeleología II</es>
+    <ar>التنقيب II</ar>
+    <tr>Maden İşleme II</tr>
+    <po>Poszukiwana technika II</po>
+    <my>Expidisi Gua II</my>
+  </item>
+  <item>
+    <id>83886122</id>
+    <zh_CN>稀土产量II</zh_CN>
+    <en_US>Mineral Output II</en_US>
+    <zh_TW>稀土產量II</zh_TW>
+    <zh_HK>稀土產量II</zh_HK>
+    <jp_JP>レアアース生産高 II</jp_JP>
+    <ko_KR>희토 생산량 II</ko_KR>
+    <nl>Mineralen Output II</nl>
+    <de>Mineralausstoß II</de>
+    <it>Produzione Minerali II</it>
+    <pt>Produção de Terra-rara II</pt>
+    <vn>Sản lượng đất hiếm II</vn>
+    <indo>Pengeluaran Mineral II</indo>
+    <th>ปริมาณผลิตหินแร่ II</th>
+    <ru>Выпуск РЗЭ II</ru>
+    <fr>Production de Minerai II</fr>
+    <es>Rendimiento de Minerales II</es>
+    <ar>إنتاج المعادن II</ar>
+    <tr>Mineral Üretimi II</tr>
+    <po>Produkcja minerałów II</po>
+    <my>Pengeluaran Mineral II</my>
+  </item>
+  <item>
+    <id>83886253</id>
+    <zh_CN>铁矿采集II</zh_CN>
+    <en_US>Steel Gather II</en_US>
+    <zh_TW>鐵礦採集II</zh_TW>
+    <zh_HK>鐵礦採集II</zh_HK>
+    <jp_JP>鉄採集 II</jp_JP>
+    <ko_KR>철광 채집 II</ko_KR>
+    <nl>Staal Verzamelen II</nl>
+    <de>Stahl-Sammlung II</de>
+    <it>Produzione Acciaio II</it>
+    <pt>Coleta de Minério de ferro II</pt>
+    <vn>Thu thập quặng sắt II</vn>
+    <indo>Pengumpulan Besi II</indo>
+    <th>รวบรวมเหล็ก II</th>
+    <ru>Добыча железа II</ru>
+    <fr>Collecte d'Acier II</fr>
+    <es>Recopilación de Acero II</es>
+    <ar>جمع الحديد II</ar>
+    <tr>Demir Cevheri Toplama II</tr>
+    <po>Zbieranie stali II</po>
+    <my>Pengumpulan Besi II</my>
+  </item>
+  <item>
+    <id>83886254</id>
+    <zh_CN>稀土采集II</zh_CN>
+    <en_US>Mineral Gather II</en_US>
+    <zh_TW>稀土採集II</zh_TW>
+    <zh_HK>稀土採集II</zh_HK>
+    <jp_JP>レアアース採集 II</jp_JP>
+    <ko_KR>희토 채집 II</ko_KR>
+    <nl>Mineralen Verzamelen II</nl>
+    <de>Mineral-Sammlung II</de>
+    <it>Produzione Minerali II</it>
+    <pt>Coleta de Terra-rara II</pt>
+    <vn>Thu thập đất hiếm II</vn>
+    <indo>Pengumpulan Mineral II</indo>
+    <th>รวบรวมหินแร่ II</th>
+    <ru>Добыча РЗЭ II</ru>
+    <fr>Collecte de Minerai II</fr>
+    <es>Recopilación de Minerales II</es>
+    <ar>جمع المعادن II</ar>
+    <tr>Mineral Toplama II</tr>
+    <po>Zbieranie minerałów II</po>
+    <my>Pengumpulan Mineral II</my>
+  </item>
+  <item>
+    <id>83886273</id>
+    <zh_CN>建筑学I</zh_CN>
+    <en_US>Architecture I</en_US>
+    <zh_TW>建築學I</zh_TW>
+    <zh_HK>建築學I</zh_HK>
+    <jp_JP>建築学 I</jp_JP>
+    <ko_KR>건축학 I</ko_KR>
+    <nl>Architectuur I</nl>
+    <de>Architektur I</de>
+    <it>Architettura I</it>
+    <pt>Arquitetura I</pt>
+    <vn>Kiến trúc học I</vn>
+    <indo>Seni Bina I</indo>
+    <th>สถาปัตยกรรม I</th>
+    <ru>Архитектура I</ru>
+    <fr>Architecture I</fr>
+    <es>Arquitectura I</es>
+    <ar>الهندسة المعمارية I</ar>
+    <tr>Mimari I</tr>
+    <po>Architektura I</po>
+    <my>Seni Bina I</my>
+  </item>
+  <item>
+    <id>83886269</id>
+    <zh_CN>燃料补充I</zh_CN>
+    <en_US>Fuel Up I</en_US>
+    <zh_TW>燃料補充I</zh_TW>
+    <zh_HK>燃料補充I</zh_HK>
+    <jp_JP>燃料補充 I</jp_JP>
+    <ko_KR>연료보충 I</ko_KR>
+    <nl>Brandstof Omhoog I</nl>
+    <de>Auftanken I</de>
+    <it>Supplemento Carburante I</it>
+    <pt>Suplemento de combustível I</pt>
+    <vn>Bổ sung nhiên liệu II</vn>
+    <indo>Bahan Bakar Naik I</indo>
+    <th>เติมเชื้อเพลิง I</th>
+    <ru>Заправка топливом I</ru>
+    <fr>Carburateur I</fr>
+    <es>Abastecimiento de Combustible I</es>
+    <ar>تعويض الوقود I</ar>
+    <tr>Yakıt ikmali I</tr>
+    <po>Tankowanie I</po>
+    <my>Bahan Bakar Naik I</my>
+  </item>
+  <item>
+    <id>83886270</id>
+    <zh_CN>急行军I</zh_CN>
+    <en_US>Rapid Fleet I</en_US>
+    <zh_TW>急行軍I</zh_TW>
+    <zh_HK>急行軍I</zh_HK>
+    <jp_JP>強行軍 I</jp_JP>
+    <ko_KR>급행군 I</ko_KR>
+    <nl>Snelle Vloot I</nl>
+    <de>Eilmarsch I</de>
+    <it>Marcia Urgente I</it>
+    <pt>Frota Rápida I</pt>
+    <vn>Hành quân cấp tốc I</vn>
+    <indo>Armada Pantas I</indo>
+    <th>เร่งเดินทัพ I</th>
+    <ru>Марш бросок I</ru>
+    <fr>Flotte Rapide I</fr>
+    <es>Flota Rápida I</es>
+    <ar>المسيرة السريعة I</ar>
+    <tr>Acil İlerleyen Ordu I</tr>
+    <po>Szybka flota I</po>
+    <my>Armada Pantas I</my>
+  </item>
+  <item>
+    <id>83886083</id>
+    <zh_CN>医疗设施I</zh_CN>
+    <en_US>Medical Facilities I</en_US>
+    <zh_TW>醫療設施I</zh_TW>
+    <zh_HK>醫療設施I</zh_HK>
+    <jp_JP>医療施設 I</jp_JP>
+    <ko_KR>의료시설 I</ko_KR>
+    <nl>Medische faciliteiten I</nl>
+    <de>Medizinische Einrichtungen I</de>
+    <it>Struttura Medica I</it>
+    <pt>Instalações médicas I</pt>
+    <vn>Thiết bị trị liệu I</vn>
+    <indo>Kemudahan Perubatan I</indo>
+    <th>เครื่องมือแพทย์ I</th>
+    <ru>Медоборудование I</ru>
+    <fr>Installations Médicales I</fr>
+    <es>Instalaciones Médicas I</es>
+    <ar>منشأة طبية I</ar>
+    <tr>Tedavi Donanımı I</tr>
+    <po>Obiekty medyczne I</po>
+    <my>Kemudahan Perubatan I</my>
+  </item>
+  <item>
+    <id>83886082</id>
+    <zh_CN>科研I</zh_CN>
+    <en_US>Research I</en_US>
+    <zh_TW>科研I</zh_TW>
+    <zh_HK>科研I</zh_HK>
+    <jp_JP>テクノロジー研究 I</jp_JP>
+    <ko_KR>과학연구 I</ko_KR>
+    <nl>Onderzoeksmethoden I</nl>
+    <de>Forschungsmethoden I</de>
+    <it>Ricerca Scientifica I</it>
+    <pt>Pesquisa científica I</pt>
+    <vn>Khoa học I</vn>
+    <indo>Kaedah Penyelidikan I</indo>
+    <th>วิจัยเทคโนโลยี I</th>
+    <ru>Научные исследования I</ru>
+    <fr>Méthodes de Recherche I</fr>
+    <es>Métodos de Investigación I</es>
+    <ar>بحث علمي I</ar>
+    <tr>Araştırma I</tr>
+    <po>Metody badawcze I</po>
+    <my>Kaedah Penyelidikan I</my>
+  </item>
+  <item>
+    <id>83886088</id>
+    <zh_CN>医药学I</zh_CN>
+    <en_US>Medicine I</en_US>
+    <zh_TW>醫藥學I</zh_TW>
+    <zh_HK>醫藥學I</zh_HK>
+    <jp_JP>医薬学 I</jp_JP>
+    <ko_KR>의약학 I</ko_KR>
+    <nl>Medicijn I</nl>
+    <de>Medizin I</de>
+    <it>Medicina I</it>
+    <pt>Medicina I</pt>
+    <vn>Y học I</vn>
+    <indo>Ubat I</indo>
+    <th>แพทยศาสตร์ I</th>
+    <ru>Медицина I</ru>
+    <fr>Médicament I</fr>
+    <es>Medicina I</es>
+    <ar>الطب I</ar>
+    <tr>Tıp Eğitimi I</tr>
+    <po>Lekarstwo I</po>
+    <my>Ubat I</my>
+  </item>
+  <item>
+    <id>83886089</id>
+    <zh_CN>税率I</zh_CN>
+    <en_US>Tax Rate I</en_US>
+    <zh_TW>稅率I</zh_TW>
+    <zh_HK>稅率I</zh_HK>
+    <jp_JP>税率 I</jp_JP>
+    <ko_KR>세율 I</ko_KR>
+    <nl>Belasting Reductie I</nl>
+    <de>Steuerrate I</de>
+    <it>Tasse I</it>
+    <pt>Taxa de imposto I</pt>
+    <vn>Thuế suất I</vn>
+    <indo>Kadar Cukai I</indo>
+    <th>อัตราภาษี I</th>
+    <ru>Налог I</ru>
+    <fr>Taux de Taxe I</fr>
+    <es>Tasa de Impuestos I</es>
+    <ar>الضريبة I</ar>
+    <tr>Vergi Oranı I</tr>
+    <po>Stopa podatku I</po>
+    <my>Kadar Cukai I</my>
+  </item>
+  <item>
+    <id>83886097</id>
+    <zh_CN>急救术I</zh_CN>
+    <en_US>First Aid I</en_US>
+    <zh_TW>急救術I</zh_TW>
+    <zh_HK>急救術I</zh_HK>
+    <jp_JP>救急術 I</jp_JP>
+    <ko_KR>응급술 I</ko_KR>
+    <nl>Eerste Hulp I</nl>
+    <de>Erste Hilfe I</de>
+    <it>Pronto Soccorso I</it>
+    <pt>Primeiros socorros I</pt>
+    <vn>Kỹ thuật cấp cứu I</vn>
+    <indo>Pertolongan Cemas I</indo>
+    <th>ปฐมพยาบาล I</th>
+    <ru>Первая помощь I</ru>
+    <fr>Premier Secours I</fr>
+    <es>Primeros Auxilios I</es>
+    <ar>الإسعافات الأولية I</ar>
+    <tr>İlk Yardım I</tr>
+    <po>Pierwsza pomoc I</po>
+    <my>Pertolongan Cemas I</my>
+  </item>
+  <item>
+    <id>83886098</id>
+    <zh_CN>建筑学II</zh_CN>
+    <en_US>Architecture II</en_US>
+    <zh_TW>建築學II</zh_TW>
+    <zh_HK>建築學II</zh_HK>
+    <jp_JP>建築学 II</jp_JP>
+    <ko_KR>건축학 II</ko_KR>
+    <nl>Architectuur II</nl>
+    <de>Architektur II</de>
+    <it>Architettura II</it>
+    <pt>Arquitetura II</pt>
+    <vn>Kiến trúc học II</vn>
+    <indo>Seni Bina II</indo>
+    <th>สถาปัตยกรรม II</th>
+    <ru>Архитектура II</ru>
+    <fr>Architecture II</fr>
+    <es>Arquitectura II</es>
+    <ar>الهندسة المعمارية II</ar>
+    <tr>Mimari II</tr>
+    <po>Architektura II</po>
+    <my>Seni Bina II</my>
+  </item>
+  <item>
+    <id>83886099</id>
+    <zh_CN>燃料补充II</zh_CN>
+    <en_US>Fuel Up II</en_US>
+    <zh_TW>燃料補充II</zh_TW>
+    <zh_HK>燃料補充II</zh_HK>
+    <jp_JP>燃料補充 II</jp_JP>
+    <ko_KR>연료보충 II</ko_KR>
+    <nl>Brandstof Omhoog II</nl>
+    <de>Auftanken II</de>
+    <it>Supplemento Carburante II</it>
+    <pt>Suplemento de combustível II</pt>
+    <vn>Bổ sung nhiên liệu II</vn>
+    <indo>Bahan Bakar Naik II</indo>
+    <th>เติมเชื้อเพลิง II</th>
+    <ru>Заправка топливом II</ru>
+    <fr>Carburateur II</fr>
+    <es>Abastecimiento de Combustible II</es>
+    <ar>تعويض الوقود II</ar>
+    <tr>Yakıt ikmali II</tr>
+    <po>Tankowanie II</po>
+    <my>Bahan Bakar Naik II</my>
+  </item>
+  <item>
+    <id>83886250</id>
+    <zh_CN>急行军II</zh_CN>
+    <en_US>Rapid Fleet II</en_US>
+    <zh_TW>急行軍II</zh_TW>
+    <zh_HK>急行軍II</zh_HK>
+    <jp_JP>強行軍 II</jp_JP>
+    <ko_KR>급행군 II</ko_KR>
+    <nl>Snelle Vloot II</nl>
+    <de>Eilmarsch II</de>
+    <it>Marcia Urgente II</it>
+    <pt>Frota Rápida II</pt>
+    <vn>Hành quân cấp tốc II</vn>
+    <indo>Armada Pantas II</indo>
+    <th>เร่งเดินทัพ II</th>
+    <ru>Марш бросок II</ru>
+    <fr>Flotte Rapide II</fr>
+    <es>Flota Rápida II</es>
+    <ar>المسيرة السريعة II</ar>
+    <tr>Acil İlerleyen Ordu II</tr>
+    <po>Szybka flota II</po>
+    <my>Armada Pantas II</my>
+  </item>
+  <item>
+    <id>83886106</id>
+    <zh_CN>医疗设施II</zh_CN>
+    <en_US>Medical Facilities II</en_US>
+    <zh_TW>醫療設施II</zh_TW>
+    <zh_HK>醫療設施II</zh_HK>
+    <jp_JP>医療施設 II</jp_JP>
+    <ko_KR>의료시설 II</ko_KR>
+    <nl>Medische faciliteiten II</nl>
+    <de>Medizinische Einrichtungen II</de>
+    <it>Struttura Medica II</it>
+    <pt>Instalações médicas II</pt>
+    <vn>Thiết bị trị liệu II</vn>
+    <indo>Kemudahan Perubatan II</indo>
+    <th>เครื่องมือแพทย์ II</th>
+    <ru>Медоборудование II</ru>
+    <fr>Installations Médicales II</fr>
+    <es>Instalaciones Médicas II</es>
+    <ar>منشأة طبية II</ar>
+    <tr>Tedavi Donanımı II</tr>
+    <po>Obiekty medyczne II</po>
+    <my>Kemudahan Perubatan II</my>
+  </item>
+  <item>
+    <id>83886107</id>
+    <zh_CN>科研II</zh_CN>
+    <en_US>Research II</en_US>
+    <zh_TW>科研II</zh_TW>
+    <zh_HK>科研II</zh_HK>
+    <jp_JP>テクノロジー研究 II</jp_JP>
+    <ko_KR>과학연구 II</ko_KR>
+    <nl>Onderzoeksmethoden II</nl>
+    <de>Forschungsmethoden II</de>
+    <it>Ricerca Scientifica II</it>
+    <pt>Pesquisa científica II</pt>
+    <vn>Khoa học II</vn>
+    <indo>Kaedah Penyelidikan II</indo>
+    <th>วิจัยเทคโนโลยี II</th>
+    <ru>Научные исследования II</ru>
+    <fr>Méthodes de Recherche II</fr>
+    <es>Métodos de Investigación II</es>
+    <ar>بحث علمي II</ar>
+    <tr>Araştırma II</tr>
+    <po>Metody badawcze II</po>
+    <my>Kaedah Penyelidikan II</my>
+  </item>
+  <item>
+    <id>83886248</id>
+    <zh_CN>医药学II</zh_CN>
+    <en_US>Medicine II</en_US>
+    <zh_TW>醫藥學II</zh_TW>
+    <zh_HK>醫藥學II</zh_HK>
+    <jp_JP>医薬学 II</jp_JP>
+    <ko_KR>의약학 II</ko_KR>
+    <nl>Medicijn II</nl>
+    <de>Medizin II</de>
+    <it>Medicina II</it>
+    <pt>Medicina II</pt>
+    <vn>Y học I</vn>
+    <indo>Ubat II</indo>
+    <th>แพทยศาสตร์ II</th>
+    <ru>Медицина II</ru>
+    <fr>Médicament II</fr>
+    <es>Medicina II</es>
+    <ar>الطب II</ar>
+    <tr>Tıp Eğitimi II</tr>
+    <po>Lekarstwo II</po>
+    <my>Ubat II</my>
+  </item>
+  <item>
+    <id>83886115</id>
+    <zh_CN>税率II</zh_CN>
+    <en_US>Tax Rate II</en_US>
+    <zh_TW>稅率II</zh_TW>
+    <zh_HK>稅率II</zh_HK>
+    <jp_JP>税率 II</jp_JP>
+    <ko_KR>세율 II</ko_KR>
+    <nl>Belasting Reductie II</nl>
+    <de>Steuerrate II</de>
+    <it>Tasse II</it>
+    <pt>Taxa de imposto II</pt>
+    <vn>Thuế suất II</vn>
+    <indo>Kadar Cukai II</indo>
+    <th>อัตราภาษี II</th>
+    <ru>Налог II</ru>
+    <fr>Taux de Taxe II</fr>
+    <es>Tasa de Impuestos II</es>
+    <ar>الضريبة II</ar>
+    <tr>Vergi Oranı II</tr>
+    <po>Stopa podatku II</po>
+    <my>Kadar Cukai II</my>
+  </item>
+  <item>
+    <id>83886116</id>
+    <zh_CN>急救术II</zh_CN>
+    <en_US>Wounded Conversion II</en_US>
+    <zh_TW>急救術II</zh_TW>
+    <zh_HK>急救術II</zh_HK>
+    <jp_JP>救急術 II</jp_JP>
+    <ko_KR>응급술 II</ko_KR>
+    <nl>Gewonden Conversie II</nl>
+    <de>Erste Hilfe II</de>
+    <it>Pronto Soccorso II</it>
+    <pt>Primeiros socorros II</pt>
+    <vn>Kỹ thuật cấp cứu II</vn>
+    <indo>Pertolongan Cemas II</indo>
+    <th>ปฐมพยาบาล II</th>
+    <ru>Первая помощь II</ru>
+    <fr>Premier Secours II</fr>
+    <es>Primeros Auxilios II</es>
+    <ar>الإسعافات الأولية II</ar>
+    <tr>İlk Yardım II</tr>
+    <po>Pierwsza pomoc II</po>
+    <my>Pertolongan Cemas II</my>
+  </item>
+  <item>
+    <id>83886258</id>
+    <zh_CN>征兵I</zh_CN>
+    <en_US>Draft I</en_US>
+    <zh_TW>徵兵I</zh_TW>
+    <zh_HK>徵兵I</zh_HK>
+    <jp_JP>徴兵 I</jp_JP>
+    <ko_KR>징병 I</ko_KR>
+    <nl>Dienstplicht I</nl>
+    <de>Einberufung I</de>
+    <it>Coscrizione I</it>
+    <pt>Alistamento I</pt>
+    <vn>Trưng binh I</vn>
+    <indo>Kerahan I</indo>
+    <th>เกณฑ์ทหาร I</th>
+    <ru>Воинская повинность I</ru>
+    <fr>Conscription I</fr>
+    <es>Alistamiento I</es>
+    <ar>الحملة I</ar>
+    <tr>Zorunlu Asker I</tr>
+    <po>Pobór do wojska I</po>
+    <my>Kerahan I</my>
+  </item>
+  <item>
+    <id>83886255</id>
+    <zh_CN>近程武器I</zh_CN>
+    <en_US>Melee Weapons I</en_US>
+    <zh_TW>近程武器I</zh_TW>
+    <zh_HK>近程武器I</zh_HK>
+    <jp_JP>近距離武器 I</jp_JP>
+    <ko_KR>근거리 무기 I</ko_KR>
+    <nl>Melee Wapens I</nl>
+    <de>Nahkampfwaffen I</de>
+    <it>Arma Corto Raggio I</it>
+    <pt>Arma de curto alcance I</pt>
+    <vn>Vũ khí cận chiến I</vn>
+    <indo>Senjata Jarak Dekat I</indo>
+    <th>อาวุธระยะใกล้ I</th>
+    <ru>Оружие для ближнего боя I</ru>
+    <fr>Armes de Mêlée I</fr>
+    <es>Armas de Cuerpo a Cuerpo I</es>
+    <ar>سلاح المدى القريب I</ar>
+    <tr>Yakın Menzil Silahı I</tr>
+    <po>Broń do walki wręcz I</po>
+    <my>Senjata Jarak Dekat I</my>
+  </item>
+  <item>
+    <id>83886256</id>
+    <zh_CN>中程武器I</zh_CN>
+    <en_US>Mid-Range Weapons I</en_US>
+    <zh_TW>中程武器I</zh_TW>
+    <zh_HK>中程武器I</zh_HK>
+    <jp_JP>中距離武器 I</jp_JP>
+    <ko_KR>중거리 무기 I</ko_KR>
+    <nl>Midden-bereik Wapens I</nl>
+    <de>Mittelkampfwaffen I</de>
+    <it>Arma Medio Raggio I</it>
+    <pt>Arma de médio alcance I</pt>
+    <vn>Vũ khí tầm trung I</vn>
+    <indo>Senjata Jarak Pertengahan I</indo>
+    <th>อาวุธระยะกลาง I</th>
+    <ru>Оружие для среднего боя I</ru>
+    <fr>Armes de Milieu I</fr>
+    <es>Armas de Rango Medio I</es>
+    <ar>سلاح المدى المتوسط I</ar>
+    <tr>Orta Menzil Silah I</tr>
+    <po>Bronie średniego zasięgu I</po>
+    <my>Senjata Jarak Pertengahan I</my>
+  </item>
+  <item>
+    <id>83886260</id>
+    <zh_CN>远程武器I</zh_CN>
+    <en_US>Long-Range Weapons I</en_US>
+    <zh_TW>遠端武器I</zh_TW>
+    <zh_HK>遠端武器I</zh_HK>
+    <jp_JP>長距離武器 I</jp_JP>
+    <ko_KR>원거리 무기 I</ko_KR>
+    <nl>Lange Afstand Wapens I</nl>
+    <de>Fernkampfwaffen I</de>
+    <it>Arma Lungo Raggio I</it>
+    <pt>Arma de longo alcance I</pt>
+    <vn>Vũ khí đánh xa I</vn>
+    <indo>Senjata Jarak Jauh I</indo>
+    <th>อาวุธระยะไกล I</th>
+    <ru>Оружие для дальнего боя I</ru>
+    <fr>Armes de Distance I</fr>
+    <es>Armas a Distancia I</es>
+    <ar>سلاح المدى البعيد I</ar>
+    <tr>Uzak Menzil Silahı</tr>
+    <po>Broń dalekiego zasięgu I</po>
+    <my>Senjata Jarak Jauh I</my>
+  </item>
+  <item>
+    <id>83886261</id>
+    <zh_CN>扩编I</zh_CN>
+    <en_US>Expansion I</en_US>
+    <zh_TW>擴編I</zh_TW>
+    <zh_HK>擴編I</zh_HK>
+    <jp_JP>増員 I</jp_JP>
+    <ko_KR>증원 I</ko_KR>
+    <nl>Uitbreiding I</nl>
+    <de>Erweiterung I</de>
+    <it>Espansione I</it>
+    <pt>Expansão I</pt>
+    <vn>Khuếch trương I</vn>
+    <indo>Pengembangan I</indo>
+    <th>ขยายใหญ่ I</th>
+    <ru>Расширение I</ru>
+    <fr>Expansion I</fr>
+    <es>Expansión I</es>
+    <ar>التوسع I</ar>
+    <tr>Genişletme I</tr>
+    <po>Rozszerzenie I</po>
+    <my>Pengembangan I</my>
+  </item>
+  <item>
+    <id>83886406</id>
+    <zh_CN>科技爆炸</zh_CN>
+    <en_US>Tech Explosion</en_US>
+    <zh_TW>科技爆炸</zh_TW>
+    <zh_HK>科技爆炸</zh_HK>
+    <jp_JP>テクノロジー爆発</jp_JP>
+    <ko_KR>과학기술 폭발</ko_KR>
+    <nl>Tech Ontploffing</nl>
+    <de>Durchbruch</de>
+    <it>Esplosione Tecnologica</it>
+    <pt>Explosão Tecnológica</pt>
+    <vn>Vụ nổ công nghệ</vn>
+    <indo>Letusan Teknologi</indo>
+    <th>ระเบิดเทคโนโลยี</th>
+    <ru>Научный взрыв</ru>
+    <fr>Pyrotech</fr>
+    <es>Explosión Tecnológica</es>
+    <ar>انفجار التقنيات</ar>
+    <tr>Teknolojik Patlama</tr>
+    <po>Technologia eksplozji</po>
+    <my>Letusan Teknologi</my>
+  </item>
+  <item>
+    <id>83886407</id>
+    <zh_CN>装甲</zh_CN>
+    <en_US>Armor</en_US>
+    <zh_TW>裝甲</zh_TW>
+    <zh_HK>裝甲</zh_HK>
+    <jp_JP>装甲</jp_JP>
+    <ko_KR>아머</ko_KR>
+    <nl>Harnas</nl>
+    <de>Panzerung</de>
+    <it>Armatura</it>
+    <pt>Armadura</pt>
+    <vn>Thiết giáp</vn>
+    <indo>Perisai</indo>
+    <th>เกราะ</th>
+    <ru>Броня</ru>
+    <fr>Armure</fr>
+    <es>Armadura</es>
+    <ar>الدرع</ar>
+    <tr>Zırh</tr>
+    <po>Pancerz</po>
+    <my>Perisai</my>
+  </item>
+  <item>
+    <id>83886408</id>
+    <zh_CN>激光</zh_CN>
+    <en_US>Laser</en_US>
+    <zh_TW>鐳射</zh_TW>
+    <zh_HK>鐳射</zh_HK>
+    <jp_JP>レーザー</jp_JP>
+    <ko_KR>레이저</ko_KR>
+    <nl>Laser</nl>
+    <de>Laser</de>
+    <it>Laser</it>
+    <pt>Laser</pt>
+    <vn>Laser</vn>
+    <indo>Laser</indo>
+    <th>เลเซอร์</th>
+    <ru>Лазер</ru>
+    <fr>Laser</fr>
+    <es>Láser</es>
+    <ar>الليزر</ar>
+    <tr>Lazer</tr>
+    <po>Laser</po>
+    <my>Laser</my>
+  </item>
+  <item>
+    <id>83886409</id>
+    <zh_CN>磁爆</zh_CN>
+    <en_US>Magnet Grenade</en_US>
+    <zh_TW>磁爆</zh_TW>
+    <zh_HK>磁爆</zh_HK>
+    <jp_JP>磁気爆発</jp_JP>
+    <ko_KR>마그넷 폭발</ko_KR>
+    <nl>Magneet Granaat</nl>
+    <de>EM-Waffen</de>
+    <it>Esplosione Magnetica</it>
+    <pt>Granada magnética</pt>
+    <vn>Từ bạo</vn>
+    <indo>Bom Tangan Magnet</indo>
+    <th>ระเบิดEMP</th>
+    <ru>Магнетизм</ru>
+    <fr>Grenade d'Aimant</fr>
+    <es>Granada Magnética</es>
+    <ar>المغناطيس</ar>
+    <tr>Mıknatıslı Bomba</tr>
+    <po>Granat magnetyczny</po>
+    <my>Bom Tangan Magnet</my>
+  </item>
+  <item>
+    <id>83886410</id>
+    <zh_CN>护盾</zh_CN>
+    <en_US>Shield</en_US>
+    <zh_TW>護盾</zh_TW>
+    <zh_HK>護盾</zh_HK>
+    <jp_JP>シールド</jp_JP>
+    <ko_KR>실드</ko_KR>
+    <nl>Schild</nl>
+    <de>Schild</de>
+    <it>Scudo</it>
+    <pt>Escudo</pt>
+    <vn>Khiên bảo vệ</vn>
+    <indo>Perisai</indo>
+    <th>โล่ป้องกัน</th>
+    <ru>Щит</ru>
+    <fr>Bouclier</fr>
+    <es>Blindaje</es>
+    <ar>الدرع</ar>
+    <tr>Kalkan</tr>
+    <po>Tarcza</po>
+    <my>Perisai</my>
+  </item>
+  <item>
+    <id>83886247</id>
+    <zh_CN>领导力I</zh_CN>
+    <en_US>Leadership I</en_US>
+    <zh_TW>領導力I</zh_TW>
+    <zh_HK>領導力I</zh_HK>
+    <jp_JP>指導力 I</jp_JP>
+    <ko_KR>리더십 II</ko_KR>
+    <nl>Leiderschap I</nl>
+    <de>Führung I</de>
+    <it>Leadership I</it>
+    <pt>Liderança I</pt>
+    <vn>Lực lãnh đạo I</vn>
+    <indo>Kepimpinan I</indo>
+    <th>ภาวะผู้นำ I</th>
+    <ru>Лидерство I</ru>
+    <fr>Leadership I</fr>
+    <es>Liderazgo I</es>
+    <ar>القيادة I</ar>
+    <tr>Liderlik I</tr>
+    <po>Przywództwo I</po>
+    <my>Kepimpinan I</my>
+  </item>
+  <item>
+    <id>83886263</id>
+    <zh_CN>近程生命I</zh_CN>
+    <en_US>Melee HP I</en_US>
+    <zh_TW>近程生命I</zh_TW>
+    <zh_HK>近程生命I</zh_HK>
+    <jp_JP>近距離HP I</jp_JP>
+    <ko_KR>근거리 HP I</ko_KR>
+    <nl>Melee HP I</nl>
+    <de>Nahkampfleben I</de>
+    <it>Punti Vita a Corto Raggio I</it>
+    <pt>HP de curto alcance I</pt>
+    <vn>Sinh mệnh cận chiến I</vn>
+    <indo>Nyawa Jarak Dekat I</indo>
+    <th>HPระยะใกล้ I</th>
+    <ru>Здоровье в ближнем бою I</ru>
+    <fr>PV de Mêlée I</fr>
+    <es>PV Cuerpo a Cuerpo I</es>
+    <ar>صحة المدى القريب I</ar>
+    <tr>Yakın Menzil HP I</tr>
+    <po>HP w walce wręcz I</po>
+    <my>Nyawa Jarak Dekat I</my>
+  </item>
+  <item>
+    <id>83886264</id>
+    <zh_CN>中程生命I</zh_CN>
+    <en_US>Mid-Range HP I</en_US>
+    <zh_TW>中程生命I</zh_TW>
+    <zh_HK>中程生命I</zh_HK>
+    <jp_JP>中距離HP I</jp_JP>
+    <ko_KR>중거리 HP I</ko_KR>
+    <nl>Midden-bereik HP I</nl>
+    <de>Mittelkampfleben I</de>
+    <it>Punti Vita a Medio Raggio I</it>
+    <pt>HP de médio alcance I</pt>
+    <vn>Sinh mệnh tầm trung I</vn>
+    <indo>Nyawa Jarak Pertengahan I</indo>
+    <th>HP ระยะกลาง I</th>
+    <ru>Здоровье в среднем бою I</ru>
+    <fr>PV de Milieu I</fr>
+    <es>PV de Rango Medio I</es>
+    <ar>صحة المدى المتوسط I</ar>
+    <tr>Orta Menzil HP I</tr>
+    <po>HP średniego zasięgu I</po>
+    <my>Nyawa Jarak Pertengahan I</my>
+  </item>
+  <item>
+    <id>83886271</id>
+    <zh_CN>远程生命I</zh_CN>
+    <en_US>Long-Range HP I</en_US>
+    <zh_TW>遠程生命I</zh_TW>
+    <zh_HK>遠程生命I</zh_HK>
+    <jp_JP>長距離HP I</jp_JP>
+    <ko_KR>원거리 HP I</ko_KR>
+    <nl>Lange Afstand HP I</nl>
+    <de>Fernkampfleben I</de>
+    <it>Punti Vita a Lungo Raggio I</it>
+    <pt>HP de longo alcance I</pt>
+    <vn>Sinh mệnh tầm xa I</vn>
+    <indo>Nyawa Unit Jarak Jauh I</indo>
+    <th>HPระยะไกล I</th>
+    <ru>Здоровье в дальнем бою I</ru>
+    <fr>PV de Distance I</fr>
+    <es>PV a Distancia I</es>
+    <ar>صحة المدى البعيد I</ar>
+    <tr>Uzak Menzil HP I</tr>
+    <po>HP dalekiego zasięgu I</po>
+    <my>Nyawa Jarak Jauh I</my>
+  </item>
+  <item>
+    <id>83886272</id>
+    <zh_CN>奔袭I</zh_CN>
+    <en_US>Raid I</en_US>
+    <zh_TW>奔襲I</zh_TW>
+    <zh_HK>奔襲I</zh_HK>
+    <jp_JP>急襲 I</jp_JP>
+    <ko_KR>기습 I</ko_KR>
+    <nl>Inval I</nl>
+    <de>Überfall I</de>
+    <it>Imboscata I</it>
+    <pt>Emboscada I</pt>
+    <vn>Tập kích I</vn>
+    <indo>Serang Hendap I</indo>
+    <th>บุกจู่โจม I</th>
+    <ru>Штурм I</ru>
+    <fr>Embuscade I</fr>
+    <es>Emboscada I</es>
+    <ar>الغارة I</ar>
+    <tr>Baskın I</tr>
+    <po>Zasadzka I</po>
+    <my>Serang Hendap I</my>
+  </item>
+  <item>
+    <id>83886109</id>
+    <zh_CN>征兵II</zh_CN>
+    <en_US>Draft II</en_US>
+    <zh_TW>徵兵II</zh_TW>
+    <zh_HK>徵兵II</zh_HK>
+    <jp_JP>徴兵 II</jp_JP>
+    <ko_KR>징병 II</ko_KR>
+    <nl>Dienstplicht II</nl>
+    <de>Einberufung II</de>
+    <it>Coscrizione II</it>
+    <pt>Alistamento II</pt>
+    <vn>Trưng binh II</vn>
+    <indo>Kerahan II</indo>
+    <th>เกณฑ์ทหาร II</th>
+    <ru>Воинская повинность II</ru>
+    <fr>Conscription II</fr>
+    <es>Alistamiento II</es>
+    <ar>الحملة II</ar>
+    <tr>Zorunlu Asker II</tr>
+    <po>Pobór do wojska II</po>
+    <my>Kerahan II</my>
+  </item>
+  <item>
+    <id>83886126</id>
+    <zh_CN>近程护甲I</zh_CN>
+    <en_US>Melee Armor I</en_US>
+    <zh_TW>近程護甲I</zh_TW>
+    <zh_HK>近程護甲I</zh_HK>
+    <jp_JP>近距離鎧 I</jp_JP>
+    <ko_KR>근거리 아머 I</ko_KR>
+    <nl>Melee Harnas I</nl>
+    <de>Nahkampf-Panzerung I</de>
+    <it>Armatura Corto Raggio I</it>
+    <pt>Armadura de curto alcance I</pt>
+    <vn>Giáp cận chiến I</vn>
+    <indo>Perisai Jarak Dekat I</indo>
+    <th>เกราะระยะใกล้ I</th>
+    <ru>Броня для ближнего боя I</ru>
+    <fr>Armure de Mêlée I</fr>
+    <es>Armadura de Cuerpo a Cuerpo I</es>
+    <ar>درع المدى القريب I</ar>
+    <tr>Yakın Menzil Zırh I</tr>
+    <po>Zbroja do walki wręcz I</po>
+    <my>Perisai Jarak Dekat I</my>
+  </item>
+  <item>
+    <id>83886090</id>
+    <zh_CN>中程护甲I</zh_CN>
+    <en_US>Mid-Range Armor I</en_US>
+    <zh_TW>中程護甲I</zh_TW>
+    <zh_HK>中程護甲I</zh_HK>
+    <jp_JP>中距離鎧 I</jp_JP>
+    <ko_KR>중거리 아머 I</ko_KR>
+    <nl>Midden-bereik Harnas I</nl>
+    <de>Mittelkampf-Panzerung I</de>
+    <it>Armatura Medio Raggio I</it>
+    <pt>Armadura de médio alcance I</pt>
+    <vn>Áo giáp tầm trung I</vn>
+    <indo>Perisai Aras Pertengahan I</indo>
+    <th>เกราะระยะกลาง I</th>
+    <ru>Броня для среднего боя I</ru>
+    <fr>Armure de Milieu I</fr>
+    <es>Armadura de Rango Medio I</es>
+    <ar>درع المدى المتوسط I</ar>
+    <tr>Orta Menzil Zırh I</tr>
+    <po>Zbroja średniego zasięgu I</po>
+    <my>Perisai Aras Pertengahan I</my>
+  </item>
+  <item>
+    <id>83886094</id>
+    <zh_CN>远程护甲I</zh_CN>
+    <en_US>Long-Range Armor I</en_US>
+    <zh_TW>遠程護甲I</zh_TW>
+    <zh_HK>遠程護甲I</zh_HK>
+    <jp_JP>長距離鎧 I</jp_JP>
+    <ko_KR>원거리 아머 I</ko_KR>
+    <nl>Lange Afstand Harnas I</nl>
+    <de>Fernkampf-Panzerung I</de>
+    <it>Armatura Lungo Raggio I</it>
+    <pt>Armadura de longo alcance I</pt>
+    <vn>Áo giáp đánh xa I</vn>
+    <indo>Perisai Jarak Jauh I</indo>
+    <th>เกราะระยะไกล I</th>
+    <ru>Броня для дальнего боя I</ru>
+    <fr>Armure de Distance I</fr>
+    <es>Armadura a Distancia I</es>
+    <ar>درع المدى البعيد I</ar>
+    <tr>Uzak Menzil Zırh I</tr>
+    <po>Zbroja dalekiego zasięgu I</po>
+    <my>Perisai Jarak Jauh I</my>
+  </item>
+  <item>
+    <id>83886275</id>
+    <zh_CN>扩编II</zh_CN>
+    <en_US>Expansion II</en_US>
+    <zh_TW>擴編II</zh_TW>
+    <zh_HK>擴編II</zh_HK>
+    <jp_JP>増員 II</jp_JP>
+    <ko_KR>증원 II</ko_KR>
+    <nl>Uitbreiding II</nl>
+    <de>Erweiterung II</de>
+    <it>Espansione II</it>
+    <pt>Expansão II</pt>
+    <vn>Khuếch trương II</vn>
+    <indo>Pengembangan II</indo>
+    <th>ขยายใหญ่ II</th>
+    <ru>Расширение II</ru>
+    <fr>Expansion II</fr>
+    <es>Expansión II</es>
+    <ar>التوسع II</ar>
+    <tr>Genişletme II</tr>
+    <po>Rozszerzenie II</po>
+    <my>Pengembangan II</my>
+  </item>
+  <item>
+    <id>83886274</id>
+    <zh_CN>领导力II</zh_CN>
+    <en_US>Leadership II</en_US>
+    <zh_TW>領導力II</zh_TW>
+    <zh_HK>領導力II</zh_HK>
+    <jp_JP>指導力 II</jp_JP>
+    <ko_KR>리더십 II</ko_KR>
+    <nl>Leiderschap II</nl>
+    <de>Führung II</de>
+    <it>Leadership II</it>
+    <pt>Liderança II</pt>
+    <vn>Lực lãnh đạo II</vn>
+    <indo>Kepimpinan II</indo>
+    <th>ภาวะผู้นำ II</th>
+    <ru>Лидерство II</ru>
+    <fr>Leadership II</fr>
+    <es>Liderazgo II</es>
+    <ar>القيادة II</ar>
+    <tr>Liderlik II</tr>
+    <po>Przywództwo II</po>
+    <my>Kepimpinan II</my>
+  </item>
+  <item>
+    <id>83886092</id>
+    <zh_CN>近程武器II</zh_CN>
+    <en_US>Melee Weapons II</en_US>
+    <zh_TW>近程武器II</zh_TW>
+    <zh_HK>近程武器II</zh_HK>
+    <jp_JP>近距離武器 II</jp_JP>
+    <ko_KR>근거리 무기 II</ko_KR>
+    <nl>Melee Wapens II</nl>
+    <de>Nahkampfwaffen II</de>
+    <it>Arma Corto Raggio II</it>
+    <pt>Arma de curto alcance II</pt>
+    <vn>Vũ khí cận chiến II</vn>
+    <indo>Senjata Jarak Dekat II</indo>
+    <th>อาวุธระยะใกล้ II</th>
+    <ru>Оружие для ближнего боя II</ru>
+    <fr>Armes de Mêlée II</fr>
+    <es>Armas de Cuerpo a Cuerpo II</es>
+    <ar>سلاح المدى القريب II</ar>
+    <tr>Yakın Menzil Silahı II</tr>
+    <po>Broń do walki wręcz II</po>
+    <my>Senjata Jarak Dekat II</my>
+  </item>
+  <item>
+    <id>83886110</id>
+    <zh_CN>中程武器II</zh_CN>
+    <en_US>Mid-Range Weapons II</en_US>
+    <zh_TW>中程武器II</zh_TW>
+    <zh_HK>中程武器II</zh_HK>
+    <jp_JP>中距離武器 II</jp_JP>
+    <ko_KR>중거리 무기 II</ko_KR>
+    <nl>Midden-bereik Wapens II</nl>
+    <de>Mittelkampfwaffen II</de>
+    <it>Arma Medio Raggio II</it>
+    <pt>Arma de médio alcance II</pt>
+    <vn>Vũ khí tầm trung II</vn>
+    <indo>Senjata Jarak Pertengahan II</indo>
+    <th>อาวุธระยะกลาง II</th>
+    <ru>Оружие для среднего боя II</ru>
+    <fr>Armes de Milieu II</fr>
+    <es>Armas de Rango Medio II</es>
+    <ar>سلاح المدى المتوسط II</ar>
+    <tr>Orta Menzil Silah II</tr>
+    <po>Bronie średniego zasięgu II</po>
+    <my>Senjata Jarak Pertengahan II</my>
+  </item>
+  <item>
+    <id>83886093</id>
+    <zh_CN>远程武器II</zh_CN>
+    <en_US>Long-Range Weapons II</en_US>
+    <zh_TW>遠端武器II</zh_TW>
+    <zh_HK>遠端武器II</zh_HK>
+    <jp_JP>長距離武器 II</jp_JP>
+    <ko_KR>원거리 무기 II</ko_KR>
+    <nl>Lange Afstand Wapens II</nl>
+    <de>Fernkampfwaffen II</de>
+    <it>Arma Lungo Raggio II</it>
+    <pt>Arma de longo alcance II</pt>
+    <vn>Vũ khí đánh xa II</vn>
+    <indo>Senjata Jarak Jauh II</indo>
+    <th>อาวุธระยะไกล II</th>
+    <ru>Оружие для дальнего боя II</ru>
+    <fr>Armes de Distance II</fr>
+    <es>Armas a Distancia II</es>
+    <ar>سلاح المدى البعيد II</ar>
+    <tr>Uzak Menzil Silahı II</tr>
+    <po>Broń dalekiego zasięgu II</po>
+    <my>Senjata Jarak Jauh II</my>
+  </item>
+  <item>
+    <id>83886111</id>
+    <zh_CN>奔袭II</zh_CN>
+    <en_US>Raid II</en_US>
+    <zh_TW>奔襲II</zh_TW>
+    <zh_HK>奔襲II</zh_HK>
+    <jp_JP>急襲 II</jp_JP>
+    <ko_KR>기습 II</ko_KR>
+    <nl>Inval II</nl>
+    <de>Überfall II</de>
+    <it>Imboscata II</it>
+    <pt>Emboscada II</pt>
+    <vn>Tập kích II</vn>
+    <indo>Serang Hendap II</indo>
+    <th>บุกจู่โจม II</th>
+    <ru>Штурм II</ru>
+    <fr>Embuscade II</fr>
+    <es>Emboscada II</es>
+    <ar>الغارة II</ar>
+    <tr>Baskın II</tr>
+    <po>Zasadzka II</po>
+    <my>Serang Hendap II</my>
+  </item>
+  <item>
+    <id>83886405</id>
+    <zh_CN>征兵III</zh_CN>
+    <en_US>Draft III</en_US>
+    <zh_TW>徵兵III</zh_TW>
+    <zh_HK>徵兵III</zh_HK>
+    <jp_JP>徴兵 III</jp_JP>
+    <ko_KR>징병 III</ko_KR>
+    <nl>Dienstplicht III</nl>
+    <de>Einberufung III</de>
+    <it>Coscrizione III</it>
+    <pt>Alistamento III</pt>
+    <vn>Trưng binh III</vn>
+    <indo>Kerahan III</indo>
+    <th>เกณฑ์ทหาร III</th>
+    <ru>Воинская повинность III</ru>
+    <fr>Conscription III</fr>
+    <es>Alistamiento III</es>
+    <ar>الحملة III</ar>
+    <tr>Zorunlu Asker III</tr>
+    <po>Pobór do wojska III</po>
+    <my>Kerahan III</my>
+  </item>
+  <item>
+    <id>83886127</id>
+    <zh_CN>近程生命II</zh_CN>
+    <en_US>Melee HP II</en_US>
+    <zh_TW>近程生命II</zh_TW>
+    <zh_HK>近程生命II</zh_HK>
+    <jp_JP>近距離HP II</jp_JP>
+    <ko_KR>근거리 HP II</ko_KR>
+    <nl>Melee HP II</nl>
+    <de>Nahkampfleben II</de>
+    <it>Punti Vita a Corto Raggio II</it>
+    <pt>HP de curto alcance II</pt>
+    <vn>Sinh mệnh cận chiến II</vn>
+    <indo>Nyawa Jarak Dekat II</indo>
+    <th>HPระยะใกล้ II</th>
+    <ru>Здоровье в ближнем бою II</ru>
+    <fr>PV de Mêlée II</fr>
+    <es>PV Cuerpo a Cuerpo II</es>
+    <ar>صحة المدى القريب II</ar>
+    <tr>Yakın Menzil HP II</tr>
+    <po>HP w walce w wręcz II</po>
+    <my>Nyawa Jarak Dekat II</my>
+  </item>
+  <item>
+    <id>83886265</id>
+    <zh_CN>中程生命II</zh_CN>
+    <en_US>Mid-Range HP II</en_US>
+    <zh_TW>中程生命II</zh_TW>
+    <zh_HK>中程生命II</zh_HK>
+    <jp_JP>中距離HP II</jp_JP>
+    <ko_KR>중거리 HP II</ko_KR>
+    <nl>Midden-bereik HP II</nl>
+    <de>Mittelkampfleben II</de>
+    <it>Punti Vita a Medio Raggio II</it>
+    <pt>HP de médio alcance II</pt>
+    <vn>Sinh mệnh tầm trung II</vn>
+    <indo>Nyawa Jarak Pertengahan II</indo>
+    <th>HP ระยะกลาง II</th>
+    <ru>Здоровье в среднем бою II</ru>
+    <fr>PV de Milieu II</fr>
+    <es>PV de Rango Medio II</es>
+    <ar>صحة المدى المتوسط II</ar>
+    <tr>Orta Menzil HP II</tr>
+    <po>HP średniego zasięgu II</po>
+    <my>Nyawa Jarak Pertengahan II</my>
+  </item>
+  <item>
+    <id>83886128</id>
+    <zh_CN>远程生命II</zh_CN>
+    <en_US>Long-Range HP II</en_US>
+    <zh_TW>遠程生命II</zh_TW>
+    <zh_HK>遠程生命II</zh_HK>
+    <jp_JP>長距離HP II</jp_JP>
+    <ko_KR>원거리 HP II</ko_KR>
+    <nl>Lange Afstand HP II</nl>
+    <de>Fernkampfleben II</de>
+    <it>Punti Vita a Lungo Raggio II</it>
+    <pt>HP de longo alcance II</pt>
+    <vn>Sinh mệnh tầm xa II</vn>
+    <indo>Nyawa Unit Jarak Jauh II</indo>
+    <th>HPระยะไกล II</th>
+    <ru>Здоровье в дальнем бою II</ru>
+    <fr>PV de Distance II</fr>
+    <es>PV a Distancia II</es>
+    <ar>صحة المدى البعيد II</ar>
+    <tr>Uzak Menzil HP II</tr>
+    <po>HP dalekiego zasięgu II</po>
+    <my>Nyawa Jarak Jauh II</my>
+  </item>
+  <item>
+    <id>83886420</id>
+    <zh_CN>扩编III</zh_CN>
+    <en_US>Expansion III</en_US>
+    <zh_TW>擴編III</zh_TW>
+    <zh_HK>擴編III</zh_HK>
+    <jp_JP>増員 III</jp_JP>
+    <ko_KR>증원 III</ko_KR>
+    <nl>Uitbreiding III</nl>
+    <de>Erweiterung III</de>
+    <it>Espansione III</it>
+    <pt>Expansão III</pt>
+    <vn>Khuếch trương III</vn>
+    <indo>Pengembangan III</indo>
+    <th>ขยายใหญ่ III</th>
+    <ru>Расширение III</ru>
+    <fr>Expansion III</fr>
+    <es>Expansión III</es>
+    <ar>التوسع III</ar>
+    <tr>Genişletme III</tr>
+    <po>Rozszerzenie III</po>
+    <my>Pengembangan III</my>
+  </item>
+  <item>
+    <id>83886130</id>
+    <zh_CN>领导力III</zh_CN>
+    <en_US>Leadership III</en_US>
+    <zh_TW>領導力III</zh_TW>
+    <zh_HK>領導力III</zh_HK>
+    <jp_JP>指導力 III</jp_JP>
+    <ko_KR>리더십 III</ko_KR>
+    <nl>Leiderschap III</nl>
+    <de>Führung III</de>
+    <it>Leadership III</it>
+    <pt>Liderança III</pt>
+    <vn>Lực lãnh đạo III</vn>
+    <indo>Kepimpinan III</indo>
+    <th>ภาวะผู้นำ III</th>
+    <ru>Лидерство III</ru>
+    <fr>Leadership III</fr>
+    <es>Liderazgo III</es>
+    <ar>القيادة III</ar>
+    <tr>Liderlik III</tr>
+    <po>Przywództwo III</po>
+    <my>Kepimpinan III</my>
+  </item>
+  <item>
+    <id>83886276</id>
+    <zh_CN>近程护甲II</zh_CN>
+    <en_US>Melee Armor II</en_US>
+    <zh_TW>近程護甲II</zh_TW>
+    <zh_HK>近程護甲II</zh_HK>
+    <jp_JP>近距離鎧 II</jp_JP>
+    <ko_KR>근거리 아머 II</ko_KR>
+    <nl>Melee Harnas II</nl>
+    <de>Nahkampf-Panzerung II</de>
+    <it>Armatura Corto Raggio II</it>
+    <pt>Armadura de curto alcance II</pt>
+    <vn>Giáp cận chiến II</vn>
+    <indo>Perisai Jarak Dekat II</indo>
+    <th>เกราะระยะใกล้ II</th>
+    <ru>Броня для ближнего боя II</ru>
+    <fr>Armure de Mêlée II</fr>
+    <es>Armadura de Cuerpo a Cuerpo II</es>
+    <ar>درع المدى القريب II</ar>
+    <tr>Yakın Menzil Zırh II</tr>
+    <po>Zbroja do walki wręcz II</po>
+    <my>Perisai Jarak Dekat II</my>
+  </item>
+  <item>
+    <id>83886129</id>
+    <zh_CN>中程护甲II</zh_CN>
+    <en_US>Mid-Range Armor II</en_US>
+    <zh_TW>中程護甲II</zh_TW>
+    <zh_HK>中程護甲II</zh_HK>
+    <jp_JP>中距離鎧 II</jp_JP>
+    <ko_KR>중거리 아머 II</ko_KR>
+    <nl>Midden-bereik Harnas II</nl>
+    <de>Mittelkampf-Panzerung II</de>
+    <it>Armatura Medio Raggio II</it>
+    <pt>Armadura de médio alcance II</pt>
+    <vn>Áp giáp tấm trung II</vn>
+    <indo>Perisai Aras Pertengahan II</indo>
+    <th>เกราะระยะกลาง II</th>
+    <ru>Броня для среднего боя II</ru>
+    <fr>Armure de Milieu II</fr>
+    <es>Armadura de Rango Medio II</es>
+    <ar>درع المدى المتوسط II</ar>
+    <tr>Orta Menzil Zırh II</tr>
+    <po>Zbroja średniego zasięgu II</po>
+    <my>Perisai Aras Pertengahan II</my>
+  </item>
+  <item>
+    <id>83886121</id>
+    <zh_CN>远程护甲II</zh_CN>
+    <en_US>Long-Range Armor II</en_US>
+    <zh_TW>遠程護甲II</zh_TW>
+    <zh_HK>遠程護甲II</zh_HK>
+    <jp_JP>長距離鎧 II</jp_JP>
+    <ko_KR>원거리 아머 II</ko_KR>
+    <nl>Lange Afstand Harnas II</nl>
+    <de>Fernkampf-Panzerung II</de>
+    <it>Armatura Lungo Raggio II</it>
+    <pt>Armadura de longo alcance II</pt>
+    <vn>Áo giáp tầm xa II</vn>
+    <indo>Perisai Jarak Jauh II</indo>
+    <th>เกราะระยะไกล II</th>
+    <ru>Броня для дальнего боя II</ru>
+    <fr>Armure de Distance II</fr>
+    <es>Armadura a Distancia II</es>
+    <ar>درع المدى البعيد II</ar>
+    <tr>Uzak Menzil Zırh II</tr>
+    <po>Zbroja dalekiego zasięgu II</po>
+    <my>Perisai Jarak Jauh II</my>
+  </item>
+  <item>
+    <id>83886421</id>
+    <zh_CN>奔袭III</zh_CN>
+    <en_US>Raid III</en_US>
+    <zh_TW>奔襲III</zh_TW>
+    <zh_HK>奔襲III</zh_HK>
+    <jp_JP>急襲 III</jp_JP>
+    <ko_KR>기습 III</ko_KR>
+    <nl>Inval III</nl>
+    <de>Überfall III</de>
+    <it>Imboscata III</it>
+    <pt>Emboscada III</pt>
+    <vn>Tập kích III</vn>
+    <indo>Serang Hendap III</indo>
+    <th>บุกจู่โจม III</th>
+    <ru>Штурм III</ru>
+    <fr>Embuscade III</fr>
+    <es>Emboscada III</es>
+    <ar>الغارة III</ar>
+    <tr>Baskın III</tr>
+    <po>Zasadzka III</po>
+    <my>Serang Hendap III</my>
+  </item>
+  <item>
+    <id>83886268</id>
+    <zh_CN>防御加固I</zh_CN>
+    <en_US>Sturdy Defense I</en_US>
+    <zh_TW>防禦加固I</zh_TW>
+    <zh_HK>防禦加固I</zh_HK>
+    <jp_JP>防御力強化 I</jp_JP>
+    <ko_KR>방어 보강 I</ko_KR>
+    <nl>Robuuste Verdediging I</nl>
+    <de>Harte Verteidigung I</de>
+    <it>Rinforzo Difesa I</it>
+    <pt>Reforço de defesa I</pt>
+    <vn>Gia cố phòng ngự I</vn>
+    <indo>Pertahanan Kukuh I</indo>
+    <th>ป้องกันหนาแน่น I</th>
+    <ru>Укрепление защиты I</ru>
+    <fr>Défense Solide I</fr>
+    <es>Férrea Defensa I</es>
+    <ar>تعزيز الدفاع I</ar>
+    <tr>Savunma Güçlendirme I</tr>
+    <po>Solidna obrona I</po>
+    <my>Pertahanan Kukuh I</my>
+  </item>
+  <item>
+    <id>83886424</id>
+    <zh_CN>机枪扫射冷却I</zh_CN>
+    <en_US>Machine Gun Cooldown I</en_US>
+    <zh_TW>機槍掃射冷卻I</zh_TW>
+    <zh_HK>機槍掃射冷卻I</zh_HK>
+    <jp_JP>機銃掃射クールダウン I</jp_JP>
+    <ko_KR>머신건 난사 쿨타임 I</ko_KR>
+    <nl>Machinegeweer Cooldown I</nl>
+    <de>Maschinengewehr-Abklingzeit I</de>
+    <it>Recupero Mitragliatrice I</it>
+    <pt>Resfriamento da metralhadora I</pt>
+    <vn>Súng máy liên thanh CD I</vn>
+    <indo>Masa Pemulihan Mesingan I</indo>
+    <th>คูลดาวน์กราดยิงปืนกล I</th>
+    <ru>Кулдаун пулемётного обстрела I</ru>
+    <fr>Recharge d'Orbe de Mitraillette I</fr>
+    <es>Recuperación de Ametralladora I</es>
+    <ar>رشاش سريع I</ar>
+    <tr>Silahlı Baskın Bekleme SüresiI</tr>
+    <po>Czas odnowienia działa maszynowego I</po>
+    <my>Masa Pemulihan Mesingan I</my>
+  </item>
+  <item>
+    <id>83886426</id>
+    <zh_CN>火箭轰击冷却I</zh_CN>
+    <en_US>Rocket Cooldown I</en_US>
+    <zh_TW>火箭轟擊冷卻I</zh_TW>
+    <zh_HK>火箭轟擊冷卻I</zh_HK>
+    <jp_JP>ロケット砲撃クールダウン I</jp_JP>
+    <ko_KR>로켓 폭격 쿨타임 I</ko_KR>
+    <nl>Raket Cooldown I</nl>
+    <de>Raketen-Abklingzeit I</de>
+    <it>Recupero Bombardamento Razzi I</it>
+    <pt>Resfriamento do bombardeio de foguete I</pt>
+    <vn>Hỏa tiễn oanh kích CD I</vn>
+    <indo>Masa Pemulihan Roket I</indo>
+    <th>คูลดาวน์ถล่มยิงจรวด I</th>
+    <ru>Кулдаун ракетного обстрела I</ru>
+    <fr>Recharge de Roquette I</fr>
+    <es>Recuperación de Cohete I</es>
+    <ar>البرج الصاروخي I</ar>
+    <tr>Roket Bekleme SüresiI</tr>
+    <po>Czas odnowienia rakiety I</po>
+    <my>Masa Pemulihan Roket I</my>
+  </item>
+  <item>
+    <id>83886432</id>
+    <zh_CN>球状闪电冷却I</zh_CN>
+    <en_US>Lightning Orb Cooldown I</en_US>
+    <zh_TW>球狀閃電冷卻I</zh_TW>
+    <zh_HK>球狀閃電冷卻I</zh_HK>
+    <jp_JP>球状稲妻クールダウン I</jp_JP>
+    <ko_KR>원형 플래시 쿨타임 I</ko_KR>
+    <nl>Bliksem Orb Cooldown I</nl>
+    <de>Blitzkugel-Abklingzeit I</de>
+    <it>Recupero Sfera Luminosa I</it>
+    <pt>Resfriamento da esfera do relâmpago I</pt>
+    <vn>Tăng tốc I</vn>
+    <indo>Masa Pemulihan Bebola Kilat I</indo>
+    <th>คูลดาวน์บอลไฟฟ้า I</th>
+    <ru>Кулдаун шаровой молнии I</ru>
+    <fr>Recharge d'Orbe de Lumière I</fr>
+    <es>Recuperación de Órbita de Rayos I</es>
+    <ar>تهدئة برج الطاقة I</ar>
+    <tr>Işık Çarpması Bekleme SüresiI</tr>
+    <po>Czas odnowienia błyskawicznej kuli I</po>
+    <my>Masa Pemulihan Bebola Kilat I</my>
+  </item>
+  <item>
+    <id>83886434</id>
+    <zh_CN>对地导弹冷却I</zh_CN>
+    <en_US>Missile Cooldown I</en_US>
+    <zh_TW>對地導彈冷卻I</zh_TW>
+    <zh_HK>對地導彈冷卻I</zh_HK>
+    <jp_JP>対地ミサイルクールダウン I</jp_JP>
+    <ko_KR>지대지 미사일 쿨타임 I</ko_KR>
+    <nl>Ballistische Raket Cooldown I</nl>
+    <de>Geschoss-Abklingzeit I</de>
+    <it>Recupero Missile I</it>
+    <pt>Tempo de recarga do míssil guiado I</pt>
+    <vn>Tên lửa đối đất CD I</vn>
+    <indo>Masa Pemulihan Peluru Berpandu I</indo>
+    <th>คูลดาวน์มิสไซล์ภาคพื้น I</th>
+    <ru>Кулдаун ракет 'воздух-земля' I</ru>
+    <fr>Recharge de Missile I</fr>
+    <es>Recuperación de Misil I</es>
+    <ar>تهدئة الصواريخ الأرضية I</ar>
+    <tr>Karaya Misil Bekleme SüresiI</tr>
+    <po>Czas odnowienia pocisku I</po>
+    <my>Masa Pemulihan Peluru Berpandu I</my>
+  </item>
+  <item>
+    <id>83886300</id>
+    <zh_CN>联军守护</zh_CN>
+    <en_US>Alliance Defense</en_US>
+    <zh_TW>聯軍守護</zh_TW>
+    <zh_HK>聯軍守護</zh_HK>
+    <jp_JP>同盟軍守護</jp_JP>
+    <ko_KR>동맹군 수호</ko_KR>
+    <nl>Alliantie Verdediging</nl>
+    <de>Allianzverteidigung</de>
+    <it>Difesa Alleanza</it>
+    <pt>Defesa da aliança</pt>
+    <vn>Bảo vệ liên quân</vn>
+    <indo>Pertahanan Persekutuan</indo>
+    <th>ป้องกันสมาพันธ์</th>
+    <ru>Охрана союзной армии</ru>
+    <fr>Défense d'Alliance</fr>
+    <es>Defensa de Alianza</es>
+    <ar>حماية التحالف</ar>
+    <tr>Müttefik Savunması</tr>
+    <po>Obrona sojuszu</po>
+    <my>Pertahanan Persekutuan</my>
+  </item>
+  <item>
+    <id>83886422</id>
+    <zh_CN>机枪扫射强化I</zh_CN>
+    <en_US>Fortify Machine Gun I</en_US>
+    <zh_TW>機槍掃射強化I</zh_TW>
+    <zh_HK>機槍掃射強化I</zh_HK>
+    <jp_JP>機銃掃射パワーアップ I</jp_JP>
+    <ko_KR>머신건 난사 강화 I</ko_KR>
+    <nl>Machinegeweer Verbetering I</nl>
+    <de>Maschinengewehr-Verstärkung I</de>
+    <it>Intensificazione Mitragliatrice I</it>
+    <pt>Aprimoramento da metralhadora I</pt>
+    <vn>Cường hóa súng máy liên thanh I</vn>
+    <indo>Pengukuhan Mesingan I</indo>
+    <th>เสริมกราดยิงปืนกล I</th>
+    <ru>Усиление пулемётного обстрела I</ru>
+    <fr>Renforcement de Mitraillette I</fr>
+    <es>Mejora de Ametralladora I</es>
+    <ar>تقوية بندقية الإطلاق I</ar>
+    <tr>Silahlı Baskın GüçlendirmeI</tr>
+    <po>Ulepszenie karabinu maszynowego I</po>
+    <my>Pengukuhan Mesingan I</my>
+  </item>
+  <item>
+    <id>83886428</id>
+    <zh_CN>火箭轰击强化I</zh_CN>
+    <en_US>Fortify Rocket I</en_US>
+    <zh_TW>火箭轟擊強化I</zh_TW>
+    <zh_HK>火箭轟擊強化I</zh_HK>
+    <jp_JP>ロケット砲撃パワーアップ I</jp_JP>
+    <ko_KR>로켓 폭격 강화 I</ko_KR>
+    <nl>Raket Verbetering I</nl>
+    <de>Raketen-Verstärkung I</de>
+    <it>Intensificazione Bombardamento Razzi I</it>
+    <pt>Aprimoramento do bombardeio de foguete I</pt>
+    <vn>Cường hóa hỏa tiễn oanh kích I</vn>
+    <indo>Pengukuhan Roket I</indo>
+    <th>เสริมถล่มยิงจรวด I</th>
+    <ru>Усиление ракетного обстрела I</ru>
+    <fr>Renforcement de Roquette I</fr>
+    <es>Mejora de Cohete I</es>
+    <ar>القصف الصاروخي I</ar>
+    <tr>Roket GüçlendirmeI</tr>
+    <po>Ulepszenie rakiet I</po>
+    <my>Pengukuhan Roket I</my>
+  </item>
+  <item>
+    <id>83886430</id>
+    <zh_CN>球状闪电强化I</zh_CN>
+    <en_US>Fortify Lightning Orbs I</en_US>
+    <zh_TW>球狀閃電強化I</zh_TW>
+    <zh_HK>球狀閃電強化I</zh_HK>
+    <jp_JP>球状稲妻パワーアップ I</jp_JP>
+    <ko_KR>원형 플래시 강화 I</ko_KR>
+    <nl>Bliksem Orb Verbetering I</nl>
+    <de>Blitzkugel-Verstärkung I</de>
+    <it>Intensificazione Sfera Luminosa I</it>
+    <pt>Aprimoramento da Esfera Elétrica I</pt>
+    <vn>Cường hóa cầu sét I</vn>
+    <indo>Pengukuhan Bebola Kilat I</indo>
+    <th>เสริมบอลไฟฟ้า I</th>
+    <ru>Усиление шаровой молнии I</ru>
+    <fr>Renforcement d'Orbe de Lumière I</fr>
+    <es>Mejora de Órbita de Rayos I</es>
+    <ar>كرة البرق I</ar>
+    <tr>Işık Çarpması GüçlendirmeI</tr>
+    <po>Ulepszenie błyskawicznej kuli I</po>
+    <my>Pengukuhan Bebola Kilat I</my>
+  </item>
+  <item>
+    <id>83886436</id>
+    <zh_CN>对地导弹强化I</zh_CN>
+    <en_US>Fortify Missile I</en_US>
+    <zh_TW>對地導彈強化I</zh_TW>
+    <zh_HK>對地導彈強化I</zh_HK>
+    <jp_JP>対地ミサイルパワーアップ I</jp_JP>
+    <ko_KR>지대지 미사일 강화 I</ko_KR>
+    <nl>Ballistische Raket Verbetering I</nl>
+    <de>Geschoss-Verstärkung I</de>
+    <it>Intensificazione Missile I</it>
+    <pt>Aprimoramento do míssil guiado I</pt>
+    <vn>Cường hóa tên lửa đối đất I</vn>
+    <indo>Pengukuhan Peluru Berpandu I</indo>
+    <th>เสริมมิสไซล์ภาคพื้น I</th>
+    <ru>Усиление ракет 'воздух-земля' I</ru>
+    <fr>Renforcement de Missile I</fr>
+    <es>Mejora de Misil I</es>
+    <ar>الصواريخ الأرضية I</ar>
+    <tr>Karaya Misil GüçlendirmeI</tr>
+    <po>Ulepszenie pocisku I</po>
+    <my>Pengukuhan Peluru Berpandu I</my>
+  </item>
+  <item>
+    <id>83886301</id>
+    <zh_CN>防御加固II</zh_CN>
+    <en_US>Sturdy Defense II</en_US>
+    <zh_TW>防禦加固II</zh_TW>
+    <zh_HK>防禦加固II</zh_HK>
+    <jp_JP>防御力強化 II</jp_JP>
+    <ko_KR>방어 보강 II</ko_KR>
+    <nl>Robuuste Verdediging II</nl>
+    <de>Harte Verteidigung II</de>
+    <it>Rinforzo Difesa II</it>
+    <pt>Reforço de defesa II</pt>
+    <vn>Gia cố phòng ngự II</vn>
+    <indo>Pertahanan Kukuh II</indo>
+    <th>ป้องกันหนาแน่น II</th>
+    <ru>Укрепление защиты II</ru>
+    <fr>Défense Solide II</fr>
+    <es>Férrea Defensa II</es>
+    <ar>تعزيز الدفاع II</ar>
+    <tr>Savunma Güçlendirme II</tr>
+    <po>Solidna obrona II</po>
+    <my>Pertahanan Kukuh II</my>
+  </item>
+  <item>
+    <id>83886425</id>
+    <zh_CN>机枪扫射冷却II</zh_CN>
+    <en_US>Machine Gun Cooldown II</en_US>
+    <zh_TW>機槍掃射冷卻II</zh_TW>
+    <zh_HK>機槍掃射冷卻II</zh_HK>
+    <jp_JP>機銃掃射クールダウン II</jp_JP>
+    <ko_KR>머신건 난사 쿨타임 II</ko_KR>
+    <nl>Machinegeweer Cooldown II</nl>
+    <de>Maschinengewehr-Abklingzeit II</de>
+    <it>Recupero Mitragliatrice II</it>
+    <pt>Resfriamento da metralhadora II</pt>
+    <vn>Súng máy liên thanh CD II</vn>
+    <indo>Masa Pemulihan Mesingan II</indo>
+    <th>คูลดาวน์กราดยิงปืนกล II</th>
+    <ru>Кулдаун пулемётного обстрела II</ru>
+    <fr>Recharge d'Orbe de Mitraillette II</fr>
+    <es>Recuperación de Ametralladora II</es>
+    <ar>رشاش سريع II</ar>
+    <tr>Silahlı Baskın Bekleme Süresi II</tr>
+    <po>Czas odnowienia działa maszynowego II</po>
+    <my>Masa Pemulihan Mesingan II</my>
+  </item>
+  <item>
+    <id>83886427</id>
+    <zh_CN>火箭轰击冷却II</zh_CN>
+    <en_US>Rocket Cooldown II</en_US>
+    <zh_TW>火箭轟擊冷卻II</zh_TW>
+    <zh_HK>火箭轟擊冷卻II</zh_HK>
+    <jp_JP>ロケット砲撃クールダウン II</jp_JP>
+    <ko_KR>로켓 폭격 쿨타임 II</ko_KR>
+    <nl>Raket Cooldown II</nl>
+    <de>Raketen-Abklingzeit II</de>
+    <it>Recupero Bombardamento Razzi II</it>
+    <pt>Resfriamento do bombardeio de foguete II</pt>
+    <vn>Hỏa tiễn oanh kích CDn II</vn>
+    <indo>Masa Pemulihan Roket II</indo>
+    <th>คูลดาวน์ถล่มยิงจรวด II</th>
+    <ru>Кулдаун ракетного обстрела II</ru>
+    <fr>Recharge de Roquette II</fr>
+    <es>Recuperación de Cohete II</es>
+    <ar>البرج الصاروخي II</ar>
+    <tr>Roket Bekleme Süresi II</tr>
+    <po>Czas odnowienia rakiety II</po>
+    <my>Masa Pemulihan Roket II</my>
+  </item>
+  <item>
+    <id>83886433</id>
+    <zh_CN>球状闪电冷却II</zh_CN>
+    <en_US>Lightning Orb Cooldown II</en_US>
+    <zh_TW>球狀閃電冷卻II</zh_TW>
+    <zh_HK>球狀閃電冷卻II</zh_HK>
+    <jp_JP>球状稲妻クールダウン II</jp_JP>
+    <ko_KR>원형 플래시 쿨타임 II</ko_KR>
+    <nl>Bliksem Orb Cooldown II</nl>
+    <de>Blitzkugel-Abklingzeit II</de>
+    <it>Recupero Sfera Luminosa II</it>
+    <pt>Resfriamento da esfera do relâmpago II</pt>
+    <vn>Cầu sét CD II</vn>
+    <indo>Masa Pemulihan Bebola Kilat II</indo>
+    <th>คูลดาวน์บอลไฟฟ้า II</th>
+    <ru>Кулдаун шаровой молнии II</ru>
+    <fr>Recharge d'Orbe de Lumière II</fr>
+    <es>Recuperación de Órbita de Rayos II</es>
+    <ar>تهدئة برج الطاقة II</ar>
+    <tr>Işık Çarpması Bekleme Süresi II</tr>
+    <po>Czas odnowienia błyskawicznej kuli II</po>
+    <my>Masa Pemulihan Bebola Kilat II</my>
+  </item>
+  <item>
+    <id>83886435</id>
+    <zh_CN>对地导弹冷却II</zh_CN>
+    <en_US>Missile Cooldown II</en_US>
+    <zh_TW>對地導彈冷卻II</zh_TW>
+    <zh_HK>對地導彈冷卻II</zh_HK>
+    <jp_JP>対地ミサイルクールダウン II</jp_JP>
+    <ko_KR>지대지 미사일 쿨타임 II</ko_KR>
+    <nl>Ballistische Raket Cooldown II</nl>
+    <de>Geschoss-Abklingzeit II</de>
+    <it>Recupero Missile II</it>
+    <pt>Tempo de recarga do míssil guiado II</pt>
+    <vn>Tên lửa đối đất CD II</vn>
+    <indo>Masa Pemulihan Peluru Berpandu II</indo>
+    <th>คูลดาวน์มิสไซล์ภาคพื้น II</th>
+    <ru>Кулдаун ракет 'воздух-земля' II</ru>
+    <fr>Recharge de Missile II</fr>
+    <es>Recuperación de Misil II</es>
+    <ar>تهدئة الصواريخ الأرضية II</ar>
+    <tr>Karaya Misil Bekleme Süresi II</tr>
+    <po>Czas odnowienia pocisku II</po>
+    <my>Masa Pemulihan Peluru Berpandu II</my>
+  </item>
+  <item>
+    <id>83886307</id>
+    <zh_CN>联军守护II</zh_CN>
+    <en_US>Alliance Defense II</en_US>
+    <zh_TW>聯軍守護II</zh_TW>
+    <zh_HK>聯軍守護II</zh_HK>
+    <jp_JP>同盟軍守護 II</jp_JP>
+    <ko_KR>동맹군 수호 II</ko_KR>
+    <nl>Alliantie Verdediging II</nl>
+    <de>Allianzverteidigung II</de>
+    <it>Difesa Alleanza II</it>
+    <pt>Defesa da aliança II</pt>
+    <vn>Bảo vệ liên quân II</vn>
+    <indo>Pertahanan Persekutuan II</indo>
+    <th>ป้องกันสมาพันธ์ II</th>
+    <ru>Охрана союзной армии II</ru>
+    <fr>Défense d'Alliance II</fr>
+    <es>Defensa de Alianza II</es>
+    <ar>حماية التحالف II</ar>
+    <tr>Müttefik Savunması II</tr>
+    <po>Obrona sojuszu II</po>
+    <my>Pertahanan Persekutuan II</my>
+  </item>
+  <item>
+    <id>83886423</id>
+    <zh_CN>机枪扫射强化II</zh_CN>
+    <en_US>Fortify Machine Gun II</en_US>
+    <zh_TW>機槍掃射強化II</zh_TW>
+    <zh_HK>機槍掃射強化II</zh_HK>
+    <jp_JP>機銃掃射パワーアップ II</jp_JP>
+    <ko_KR>머신건 난사 강화 II</ko_KR>
+    <nl>Machinegeweer Verbetering II</nl>
+    <de>Maschinengewehr-Verstärkung II</de>
+    <it>Intensificazione Mitragliatrice II</it>
+    <pt>Aprimoramento da metralhadora II</pt>
+    <vn>Cường hóa súng máy liên thanh II</vn>
+    <indo>Pengukuhan Mesingan II</indo>
+    <th>เสริมกราดยิงปืนกล II</th>
+    <ru>Усиление пулемётного обстрела II</ru>
+    <fr>Renforcement de Mitraillette II</fr>
+    <es>Mejora de Ametralladora II</es>
+    <ar>تقوية بندقية الإطلاق II</ar>
+    <tr>Silahlı Baskın Güçlendirme II</tr>
+    <po>Ulepszenie karabinu maszynowego II</po>
+    <my>Pengukuhan Mesingan II</my>
+  </item>
+  <item>
+    <id>83886429</id>
+    <zh_CN>火箭轰击强化II</zh_CN>
+    <en_US>Fortify Rocket II</en_US>
+    <zh_TW>火箭轟擊強化II</zh_TW>
+    <zh_HK>火箭轟擊強化II</zh_HK>
+    <jp_JP>ロケット砲撃パワーアップ II</jp_JP>
+    <ko_KR>로켓 폭격 강화 II</ko_KR>
+    <nl>Raket Verbetering II</nl>
+    <de>Raketen-Verstärkung II</de>
+    <it>Intensificazione Bombardamento Razzi II</it>
+    <pt>Aprimoramento do bombardeio de foguete II</pt>
+    <vn>Cường hóa hỏa tiễn oanh kích I</vn>
+    <indo>Pengukuhan Roket II</indo>
+    <th>เสริมถล่มยิงจรวด II</th>
+    <ru>Усиление ракетного обстрела II</ru>
+    <fr>Renforcement de Roquette II</fr>
+    <es>Mejora de Cohete II</es>
+    <ar>القصف الصاروخي II</ar>
+    <tr>Roket Güçlendirme II</tr>
+    <po>Ulepszenie rakiet II</po>
+    <my>Pengukuhan Roket II</my>
+  </item>
+  <item>
+    <id>83886431</id>
+    <zh_CN>球状闪电强化II</zh_CN>
+    <en_US>Fortify Lightning Orbs II</en_US>
+    <zh_TW>球狀閃電強化II</zh_TW>
+    <zh_HK>球狀閃電強化II</zh_HK>
+    <jp_JP>球状稲妻パワーアップ II</jp_JP>
+    <ko_KR>원형 플래시 강화 II</ko_KR>
+    <nl>Bliksem Orb Verbetering II</nl>
+    <de>Blitzkugel-Verstärkung II</de>
+    <it>Intensificazione Sfera Luminosa II</it>
+    <pt>Aprimoramento da Esfera Elétrica II</pt>
+    <vn>Cường hóa cầu sét II</vn>
+    <indo>Pengukuhan Bebola Kilat II</indo>
+    <th>เสริมบอลไฟฟ้า II</th>
+    <ru>Усиление шаровой молнии II</ru>
+    <fr>Renforcement d'Orbe de Lumière II</fr>
+    <es>Mejora de Órbita de Rayos II</es>
+    <ar>كرة البرق II</ar>
+    <tr>Işık Çarpması Güçlendirme II</tr>
+    <po>Ulepszenie błyskawicznej kuli II</po>
+    <my>Pengukuhan Bebola Kilat II</my>
+  </item>
+  <item>
+    <id>83886437</id>
+    <zh_CN>对地导弹强化II</zh_CN>
+    <en_US>Fortify Missile II</en_US>
+    <zh_TW>對地導彈強化II</zh_TW>
+    <zh_HK>對地導彈強化II</zh_HK>
+    <jp_JP>対地ミサイルパワーアップ II</jp_JP>
+    <ko_KR>지대지 미사일 강화 II</ko_KR>
+    <nl>Ballistische Raket Verbetering II</nl>
+    <de>Geschoss-Verstärkung II</de>
+    <it>Intensificazione Missile II</it>
+    <pt>Aprimoramento do míssil guiado II</pt>
+    <vn>Cường hóa tên lửa đối đất II</vn>
+    <indo>Pengukuhan Peluru Berpandu II</indo>
+    <th>เสริมมิสไซล์ภาคพื้น II</th>
+    <ru>Усиление ракет 'воздух-земля' II</ru>
+    <fr>Renforcement de Missile II</fr>
+    <es>Mejora de Misil II</es>
+    <ar>الصواريخ الأرضية II</ar>
+    <tr>Karaya Misil Güçlendirme II</tr>
+    <po>Ulepszenie pocisku II</po>
+    <my>Pengukuhan Peluru Berpandu II</my>
+  </item>
+  <item>
+    <id>83951618</id>
+    <zh_CN>车队2</zh_CN>
+    <en_US>Fleet 2</en_US>
+    <zh_TW>車隊2</zh_TW>
+    <zh_HK>車隊2</zh_HK>
+    <jp_JP>車列2</jp_JP>
+    <ko_KR>차량2</ko_KR>
+    <nl>Vloot 2</nl>
+    <de>Verband 2</de>
+    <it>Flotta 2</it>
+    <pt>Frota 2</pt>
+    <vn>Đội xe 2</vn>
+    <indo>Armada 2</indo>
+    <th>ยานพาหนะ 2</th>
+    <ru>Автоколонна 2</ru>
+    <fr>Flotte 2</fr>
+    <es>Flota 2</es>
+    <ar>المركبات 2</ar>
+    <tr>Konvoy 2</tr>
+    <po>Flota 2</po>
+    <my>Armada 2</my>
+  </item>
+  <item>
+    <id>83951619</id>
+    <zh_CN>车队3</zh_CN>
+    <en_US>Fleet 3</en_US>
+    <zh_TW>車隊3</zh_TW>
+    <zh_HK>車隊3</zh_HK>
+    <jp_JP>車列3</jp_JP>
+    <ko_KR>차량3</ko_KR>
+    <nl>Vloot 3</nl>
+    <de>Verband 3</de>
+    <it>Flotta 3</it>
+    <pt>Frota 3</pt>
+    <vn>Đội xe 3</vn>
+    <indo>Armada 3</indo>
+    <th>ยานพาหนะ 3</th>
+    <ru>Автоколонна 3</ru>
+    <fr>Flotte 3</fr>
+    <es>Flota 3</es>
+    <ar>المركبات 3</ar>
+    <tr>Konvoy 3</tr>
+    <po>Flota 3</po>
+    <my>Armada 3</my>
+  </item>
+  <item>
+    <id>83951620</id>
+    <zh_CN>车队4</zh_CN>
+    <en_US>Fleet 4</en_US>
+    <zh_TW>車隊4</zh_TW>
+    <zh_HK>車隊4</zh_HK>
+    <jp_JP>車列4</jp_JP>
+    <ko_KR>차량4</ko_KR>
+    <nl>Vloot 4</nl>
+    <de>Verband 4</de>
+    <it>Flotta 4</it>
+    <pt>Frota 4</pt>
+    <vn>Đội xe 4</vn>
+    <indo>Armada 4</indo>
+    <th>ยานพาหนะ 4</th>
+    <ru>Автоколонна 4</ru>
+    <fr>Flotte 4</fr>
+    <es>Flota 4</es>
+    <ar>المركبات 4</ar>
+    <tr>Konvoy 4</tr>
+    <po>Flota 4</po>
+    <my>Armada 4</my>
+  </item>
+  <item>
+    <id>83951626</id>
+    <zh_CN>负重</zh_CN>
+    <en_US>Load</en_US>
+    <zh_TW>負重</zh_TW>
+    <zh_HK>負重</zh_HK>
+    <jp_JP>積載量</jp_JP>
+    <ko_KR>적재량</ko_KR>
+    <nl>Lading</nl>
+    <de>Traglast</de>
+    <it>Carico</it>
+    <pt>Carga</pt>
+    <vn>Trọng tải</vn>
+    <indo>Muatan</indo>
+    <th>น้ำหนักบรรทุก</th>
+    <ru>Тоннаж</ru>
+    <fr>Charge</fr>
+    <es>Carga</es>
+    <ar>الحمولة</ar>
+    <tr>Yük</tr>
+    <po>Udźwig</po>
+    <my>Muatan</my>
+  </item>
+  <item>
+    <id>83951628</id>
+    <zh_CN>采集装置</zh_CN>
+    <en_US>Gather Equipment</en_US>
+    <zh_TW>採集裝置</zh_TW>
+    <zh_HK>採集裝置</zh_HK>
+    <jp_JP>採集装置</jp_JP>
+    <ko_KR>채집 장비</ko_KR>
+    <nl>Verzameling Machines</nl>
+    <de>Ressourcenmaschinerie</de>
+    <it>Dispositivo di raccolta</it>
+    <pt>Dispositivo de coleta</pt>
+    <vn>Thu thập trang bị</vn>
+    <indo>Mengumpul Mesin-Mesin</indo>
+    <th>อุปกรณ์รวบรวม</th>
+    <ru>Добывающее оборудование</ru>
+    <fr>Machine de Ressource</fr>
+    <es>Máquina de Recopilación</es>
+    <ar>جهاز الجمع</ar>
+    <tr>Toplama Makinesi</tr>
+    <po>Zbieranie maszyn</po>
+    <my>Mengumpul Mesin-Mesin</my>
+  </item>
+  <item>
+    <id>83951625</id>
+    <zh_CN>导航</zh_CN>
+    <en_US>GPS</en_US>
+    <zh_TW>導航</zh_TW>
+    <zh_HK>導航</zh_HK>
+    <jp_JP>ナビ</jp_JP>
+    <ko_KR>GPS</ko_KR>
+    <nl>GPS</nl>
+    <de>GPS</de>
+    <it>GPS</it>
+    <pt>GPS</pt>
+    <vn>Dẫn đường</vn>
+    <indo>GPS</indo>
+    <th>GPS</th>
+    <ru>Навигатор</ru>
+    <fr>GPS</fr>
+    <es>GPS</es>
+    <ar>الملاحة</ar>
+    <tr>GPS</tr>
+    <po>GPS</po>
+    <my>GPS</my>
+  </item>
+  <item>
+    <id>83951624</id>
+    <zh_CN>发动机</zh_CN>
+    <en_US>Engine</en_US>
+    <zh_TW>發動機</zh_TW>
+    <zh_HK>發動機</zh_HK>
+    <jp_JP>エンジン</jp_JP>
+    <ko_KR>엔진</ko_KR>
+    <nl>Motor</nl>
+    <de>Motor</de>
+    <it>Motore</it>
+    <pt>Motor</pt>
+    <vn>Phát động cơ</vn>
+    <indo>Engin</indo>
+    <th>เครื่องยนต์</th>
+    <ru>Двигатель</ru>
+    <fr>Moteur</fr>
+    <es>Motor</es>
+    <ar>المحرك</ar>
+    <tr>Motor</tr>
+    <po>Silnik</po>
+    <my>Engin</my>
+  </item>
+  <item>
+    <id>83951627</id>
+    <zh_CN>救援</zh_CN>
+    <en_US>Rescue</en_US>
+    <zh_TW>救援</zh_TW>
+    <zh_HK>救援</zh_HK>
+    <jp_JP>救援</jp_JP>
+    <ko_KR>구조</ko_KR>
+    <nl>Red</nl>
+    <de>Retten</de>
+    <it>Socorri</it>
+    <pt>Resgate</pt>
+    <vn>Cứu viện</vn>
+    <indo>Menyelamat</indo>
+    <th>หนุนช่วย</th>
+    <ru>Спасение</ru>
+    <fr>Sauvetage</fr>
+    <es>Rescate</es>
+    <ar>الإنقاذ</ar>
+    <tr>Kurtarma</tr>
+    <po>Ratować</po>
+    <my>Menyelamat</my>
+  </item>
+  <item>
+    <id>83951623</id>
+    <zh_CN>医疗设施</zh_CN>
+    <en_US>Medical Facilities</en_US>
+    <zh_TW>醫療設施</zh_TW>
+    <zh_HK>醫療設施</zh_HK>
+    <jp_JP>医療施設</jp_JP>
+    <ko_KR>의료시설</ko_KR>
+    <nl>Medische faciliteiten</nl>
+    <de>Medizinische Einrichtungen</de>
+    <it>Struttura Medica</it>
+    <pt>Instalações médicas</pt>
+    <vn>Thiết bị trị liệu</vn>
+    <indo>Kemudahan Perubatan</indo>
+    <th>เครื่องมือแพทย์</th>
+    <ru>Медоборудование</ru>
+    <fr>Installations Médicales</fr>
+    <es>Instalaciones Médicas</es>
+    <ar>منشأة طبية</ar>
+    <tr>Tedavi Donanımı</tr>
+    <po>Obiekty medyczne</po>
+    <my>Kemudahan Perubatan</my>
+  </item>
+</root>

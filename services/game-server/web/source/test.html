@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>jQuery.getJSON demo</title>
+  <style>
+  img {
+    height: 100px;
+    float: left;
+  }
+  </style>
+  <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+</head>
+<body>
+ 
+<div id="images"></div>
+ 
+  <link rel="stylesheet" href="jquery.jsonview.css" />
+  <script type="text/javascript" src="http://code.jquery.com/jquery.min.js"></script>
+  <script type="text/javascript" src="jquery.jsonview.js"></script>
+
+<script>
+(function() {
+	$.post("/source/login.txt", {}, function(result)
+			{
+		$("#result").JSONView(result, { collapsed: true, nl2br: true, recursive_collapser: false });
+	
+			}
+			
+	);
+	/*
+  var flickerAPI = "http://api.flickr.com/services/feeds/photos_public.gne?jsoncallback=?";
+  $.getJSON( flickerAPI, {
+    tags: "mount rainier",
+    tagmode: "any",
+    format: "json"
+  })
+    .done(function( data ) {
+//		$("#result").JSONView(data, { collapsed: true, nl2br: true, recursive_collapser: false });
+      });
+  */
+})();
+</script>
+ <div id="result">
+</div>
+</body>
+</html>

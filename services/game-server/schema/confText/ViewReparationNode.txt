@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.customIcon = mp.c_icon
+    self.cityLevel = mp.ct_lvl
+    self.iconBox = mp.i_box
+    self.name = mp.nick
+    self.systemIcon = mp.s_icon
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+    self.userId = mp.u_id
+end
+
+return class

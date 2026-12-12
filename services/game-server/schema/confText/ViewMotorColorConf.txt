@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.color = mp.c
+    self.confId = mp.cid
+    self.gid = mp.g
+    self.growHP = mp.ghp
+    self.growSpeed = mp.gsp
+    self.oil = mp.oil
+    self.retItem = mp.r
+    self.skillIds = mp.s
+    self.speed = mp.sp
+end
+
+return class

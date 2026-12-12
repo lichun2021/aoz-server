@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <ind>1,1</ind>
+    <rank>20</rank>
+  </item>
+  <item>
+    <ind>2,2</ind>
+    <rank>15</rank>
+  </item>
+  <item>
+    <ind>3,3</ind>
+    <rank>12</rank>
+  </item>
+  <item>
+    <ind>4,5</ind>
+    <rank>9</rank>
+  </item>
+  <item>
+    <ind>6,10</ind>
+    <rank>6</rank>
+  </item>
+  <item>
+    <ind>11,20</ind>
+    <rank>4</rank>
+  </item>
+  <item>
+    <ind>21,40</ind>
+    <rank>3</rank>
+  </item>
+  <item>
+    <ind>41,70</ind>
+    <rank>2</rank>
+  </item>
+  <item>
+    <ind>71,120</ind>
+    <rank>1</rank>
+  </item>
+</root>

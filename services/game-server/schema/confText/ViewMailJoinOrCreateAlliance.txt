@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.creator = mp.creator
+    self.name = mp.name
+    self.shortName = mp.s_name
+end
+
+return class

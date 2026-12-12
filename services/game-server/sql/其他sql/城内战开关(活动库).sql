@@ -1,0 +1,1 @@
+UPDATE server_valve SET incitywar_check = '0,1,0,1';

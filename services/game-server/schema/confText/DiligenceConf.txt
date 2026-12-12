@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.coe = mp.coe
+    self.icon = mp.icon
+    self.id = mp.id
+    self.maxnum = mp.maxnum
+    self.type = mp.type
+end
+
+return class

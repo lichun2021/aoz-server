@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cellBuffs = mp.bd
+    self.count = mp.c
+    self.itemGid = mp.igid
+    self.level = mp.lv
+    self.refreshCost = mp.r_c
+    self.showRate = mp.show_rate
+    self.type = mp.t
+end
+
+return class

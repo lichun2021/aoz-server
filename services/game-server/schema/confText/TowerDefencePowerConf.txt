@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildingPower = mp.b_p
+    self.devicePower = mp.d_p
+    self.heroPower = mp.h_p
+    self.rate = mp.rate
+    self.techPower = mp.t_p
+end
+
+return class

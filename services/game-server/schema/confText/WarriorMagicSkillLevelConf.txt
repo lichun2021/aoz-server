@@ -1,0 +1,19 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.costs = mp.c
+    self.costItemsClient = mp.ci
+    self.costTime = mp.ct
+    self.effectGid = mp.eg
+    self.effectValue1 = mp.ev1
+    self.effectValue2Client = mp.ev2
+    self.fightPower = mp.fp
+    self.icon = mp.i
+    self.level = mp.lv
+    self.preBuildingClient = mp.pb
+    self.preSkillClient = mp.ps
+    self.soliderType = mp.st
+end
+
+return class

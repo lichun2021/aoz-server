@@ -1,0 +1,1 @@
+alter table alliance_daily_boss_progress modify battle_users varchar(10000) null

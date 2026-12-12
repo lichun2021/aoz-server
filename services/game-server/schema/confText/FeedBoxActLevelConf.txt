@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.exp = mp.exp
+    self.gemPrice = mp.gem_price
+    self.level = mp.lvl
+    self.modelLevel = mp.model_level
+    self.reward1 = mp.rwd1
+    self.reward2 = mp.rwd2
+end
+
+return class

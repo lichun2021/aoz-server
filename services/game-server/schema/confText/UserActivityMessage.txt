@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityId = mp.aid
+    self.data = mp.data
+    self.isFinish = mp.fin
+    self.activityType = mp.t
+    self.userId = mp.uid
+    self.value1 = mp.v1
+    self.value2 = mp.v2
+    self.value3 = mp.v3
+    self.value4 = mp.v4
+end
+
+return class

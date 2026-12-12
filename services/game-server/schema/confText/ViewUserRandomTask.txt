@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.rewardId = mp.rwid
+    self.extStatus = mp.rws
+    self.taskList = mp.task
+    self.timeLeft = mp.tl
+end
+
+return class

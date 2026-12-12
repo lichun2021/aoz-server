@@ -1,0 +1,19 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackMarchingCount = mp.a_c
+    self.allianceInBattle = mp.aib
+    self.alliance = mp.alli
+    self.battleId = mp.bid
+    self.buffs = mp.buff
+    self.defenceMarchingCount = mp.d_c
+    self.defenders = mp.def
+    self.hasDefend = mp.h_d
+    self.inBattle = mp.ib
+    self.id = mp.id
+    self.level = mp.lv
+    self.spyTime = mp.s_t
+end
+
+return class

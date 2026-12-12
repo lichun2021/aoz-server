@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1000</id>
+    <res_id>MiniGameVideo_bridge</res_id>
+    <text_id>play_bridge</text_id>
+    <flame>150</flame>
+    <x>0</x>
+    <y>0</y>
+  </item>
+</root>

@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.blueAbility = mp.b_a
+    self.blueExp = mp.b_e
+    self.greenAbility = mp.g_a
+    self.greenExp = mp.g_e
+    self.level = mp.lv
+    self.purpleAbility = mp.p_a
+    self.purpleExp = mp.p_e
+    self.blueTrainingAbility = mp.t_b_a
+    self.blueTrainingExp = mp.t_b_e
+    self.purpleTrainingAbility = mp.t_p_a
+    self.purpleTrainingExp = mp.t_p_e
+end
+
+return class

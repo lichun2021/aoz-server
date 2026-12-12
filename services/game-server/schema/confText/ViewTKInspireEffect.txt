@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.destroyLevel = mp.d_l
+    self.destroyValue = mp.d_v
+    self.id = mp.id
+    self.level = mp.l
+    self.msg = mp.msg
+    self.resource = mp.r
+    self.value = mp.v
+end
+
+return class

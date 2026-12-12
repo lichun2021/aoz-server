@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.desc = mp.desc
+    self.icon = mp.icon
+    self.id = mp.id
+    self.index = mp.idx
+    self.jump = mp.j
+    self.rewards = mp.r
+    self.state = mp.s
+    self.star = mp.star
+    self.target = mp.t
+    self.title = mp.title
+end
+
+return class

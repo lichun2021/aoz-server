@@ -1,0 +1,1 @@
+delete from system_conf where name='titan_ad_popup';

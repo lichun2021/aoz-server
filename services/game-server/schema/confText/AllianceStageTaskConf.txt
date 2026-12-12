@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cityLevel = mp.city_lv
+    self.groupId = mp.group_id
+    self.requireType = mp.re_type
+    self.taskRewards = mp.rewards
+    self.targetCount = mp.tar_count
+    self.targetGid = mp.target_gid
+    self.targetLevel = mp.target_lv
+    self.taskId = mp.taskId
+end
+
+return class

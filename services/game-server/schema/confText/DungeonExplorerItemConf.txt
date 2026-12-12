@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectValue = mp.ev
+    self.effectValue1 = mp.ev1
+    self.gid = mp.gid
+    self.iconId = mp.i
+    self.level = mp.lv
+    self.mojos = mp.ms
+    self.monsterType = mp.mt
+    self.subType = mp.st
+    self.type = mp.ty
+end
+
+return class

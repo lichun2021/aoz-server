@@ -1,0 +1,40 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliBattleNodeId = mp.anid
+    self.attackers = mp.atks
+    self.atkVictory = mp.atkv
+    self.defenders = mp.defs
+    self.guardianType = mp.gt
+    self.guardianXp = mp.gxp
+    self.heroDeadToWoundUsers = mp.h_w_dtw_u
+    self.heroWoundToDeathCount = mp.h_w_t_d_c
+    self.heroWoundToDeath = mp.h_w_to_d
+    self.heroWoundToSurvivedUsers = mp.h_w_wts_u
+    self.itemGid = mp.item_gid
+    self.legendWarId = mp.legend_warid
+    self.location = mp.loc
+    self.massacre = mp.m
+    self.massacreCount = mp.mc
+    self.playBackId = mp.pbid
+    self.petXp = mp.pxp
+    self.quickFight = mp.qf
+    self.royalWarId = mp.r_w_id
+    self.survivalNodeId = mp.s_n_id
+    self.survivalWarId = mp.s_w_id
+    self.slaughterCarnivalId = mp.sc_id
+    self.sos = mp.sos
+    self.tkWarId = mp.tk_wid
+    self.totalRes = mp.tres
+    self.v1 = mp.v1
+    self.v2 = mp.v2
+    self.v3 = mp.v3
+    self.v4 = mp.v4
+    self.v5 = mp.v5
+    self.v6 = mp.v6
+    self.valleyWarId = mp.valley_wid
+    self.zombieHospitalUsers = mp.zom_h_u
+end
+
+return class

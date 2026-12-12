@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.betType = mp.b
+    self.oppose = mp.o
+    self.support = mp.s
+    self.win = mp.w
+end
+
+return class

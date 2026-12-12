@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.fa = mp.fa
+    self.customIcon = mp.it_u_ci
+    self.icon = mp.it_u_i
+    self.name = mp.it_u_n
+    self.itemUserId = mp.it_u_user
+    self.itemBuffs = mp.item_buffs
+end
+
+return class

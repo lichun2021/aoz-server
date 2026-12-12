@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliancePopularity = mp.a_p
+    self.alliancePopularity1 = mp.a_p1
+    self.alliancePopularity2 = mp.a_p2
+    self.chiefRewards = mp.crs
+    self.endRank = mp.e_rk
+    self.rank = mp.rk
+    self.rewards = mp.rs
+end
+
+return class

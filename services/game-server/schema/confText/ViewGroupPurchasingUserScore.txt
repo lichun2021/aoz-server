@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.actId = mp.act_id
+    self.alliancePay = mp.alli_pay
+    self.allianceId = mp.alliance_id
+    self.lottery = mp.lottery
+    self.score = mp.score
+    self.serverPay = mp.svr_pay
+    self.userId = mp.user_id
+end
+
+return class

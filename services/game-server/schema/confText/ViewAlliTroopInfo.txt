@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allSoldiers = mp.a_soldiers
+    self.curSoldiers = mp.c_soldiers
+    self.customIcon = mp.cus_icon
+    self.iconBox = mp.i_box
+    self.icon = mp.icon
+    self.joinTime = mp.joinTime
+    self.killSoldiers = mp.k_soldiers
+    self.name = mp.name
+    self.power = mp.power
+    self.userId = mp.userId
+end
+
+return class

@@ -1,0 +1,40 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.action = mp.act
+    self.winAllianceId = mp.aid
+    self.attackWin = mp.atw
+    self.batchSyncUserIds = mp.b_uids
+    self.batchSyncWarId = mp.b_wid
+    self.battleId = mp.bid
+    self.buffs = mp.buffs
+    self.deadType = mp.dt
+    self.endMarchTime = mp.edt
+    self.soldiers = mp.f_d
+    self.fromNode = mp.from
+    self.groupId = mp.gr_id
+    self.id = mp.id
+    self.losers = mp.losers
+    self.losePoint = mp.lp
+    self.loseScore = mp.ls
+    self.pveUseTime = mp.pve_ut
+    self.removeTroops = mp.rtids
+    self.selfInBattle = mp.sin
+    self.troopId = mp.tid
+    self.timeLeft = mp.tl
+    self.toNode = mp.to
+    self.totalTime = mp.tot
+    self.troop = mp.troop
+    self.troops = mp.troops
+    self.type = mp.ty
+    self.uid = mp.uid
+    self.uidInBattle = mp.uid_in_battle
+    self.user = mp.user
+    self.effectValue = mp.va
+    self.withdraw = mp.wdr
+    self.winPoint = mp.wp
+    self.winScore = mp.ws
+end
+
+return class

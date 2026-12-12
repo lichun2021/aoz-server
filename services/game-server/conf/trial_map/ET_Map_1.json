@@ -1,0 +1,129 @@
+{
+  "elementDataList" : [
+    {
+      "id" : 0,
+      "type" : 1,
+      "dataType" : 0,
+      "dataId"   : 0,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 1,
+      "type" : 0,
+      "dataType" : 7,
+      "dataId"   : 704,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        6
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 2,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1101,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 3,
+      "type" : 2,
+      "dataType" : 1,
+      "dataId"   : 1113,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 4,
+      "type" : 0,
+      "dataType" : 10,
+      "dataId"   : 1001,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        3
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 5,
+      "type" : 0,
+      "dataType" : 5,
+      "dataId"   : 21,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        6,
+        2
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 6,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1105,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 7,
+      "type" : 0,
+      "dataType" : 9,
+      "dataId"   : 902,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        2,
+        0
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 8,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1109,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        1,
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    }
+  ]
+}

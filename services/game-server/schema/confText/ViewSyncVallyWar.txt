@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.v1
+    self.weekStart = mp.v2
+    self.startTime = mp.v3
+    self.endTime = mp.v4
+    self.warStatus = mp.v5
+    self.actId = mp.v6
+    self.actGroup = mp.v7
+    self.battleServerId = mp.v8
+end
+
+return class

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.phase = mp.p
+    self.rewards = mp.r
+    self.status = mp.s
+    self.target = mp.t
+end
+
+return class

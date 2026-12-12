@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isNew = mp.i_n
+    self.rewards = mp.r
+    self.status = mp.s
+    self.target = mp.t
+    self.ticket = mp.tck
+end
+
+return class

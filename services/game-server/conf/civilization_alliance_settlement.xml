@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <ind>1</ind>
+    <rank>3</rank>
+    <match>0.08</match>
+  </item>
+  <item>
+    <ind>2</ind>
+    <rank>2</rank>
+    <match>0.048</match>
+  </item>
+  <item>
+    <ind>3</ind>
+    <rank>1</rank>
+    <match>0.016</match>
+  </item>
+  <item>
+    <ind>4</ind>
+    <rank>0</rank>
+    <match>-0.016</match>
+  </item>
+  <item>
+    <ind>5</ind>
+    <rank>-1</rank>
+    <match>-0.048</match>
+  </item>
+  <item>
+    <ind>6</ind>
+    <rank>-2</rank>
+    <match>-0.08</match>
+  </item>
+</root>

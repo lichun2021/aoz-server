@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.battle_army = mp.b_army
+    self.buffs = mp.buffs
+    self.fromNode = mp.fr_n
+    self.lastNodeId = mp.ln
+    self.status = mp.sta
+    self.totalTime = mp.t_t
+    self.troopId = mp.tid
+    self.timeleft = mp.tleft
+    self.toNode = mp.to_n
+    self.withdraw = mp.wdr
+end
+
+return class

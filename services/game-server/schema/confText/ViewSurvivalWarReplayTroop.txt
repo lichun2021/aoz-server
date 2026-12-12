@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.from = mp.fn
+    self.speedups = mp.s
+    self.troopId = mp.t
+    self.to = mp.tn
+    self.uuid = mp.u
+end
+
+return class

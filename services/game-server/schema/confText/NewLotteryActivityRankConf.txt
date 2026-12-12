@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.maxRank = mp.e_ind
+    self.rewards = mp.r
+    self.minRank = mp.s_ind
+end
+
+return class

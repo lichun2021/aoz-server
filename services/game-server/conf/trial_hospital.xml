@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Id>401</Id>
+    <value>200,1000;</value>
+  </item>
+  <item>
+    <Id>402</Id>
+    <value>200,500;300,500;</value>
+  </item>
+  <item>
+    <Id>403</Id>
+    <value>300,1000;</value>
+  </item>
+  <item>
+    <Id>404</Id>
+    <value>300,1000;</value>
+  </item>
+  <item>
+    <Id>405</Id>
+    <value>300,1000;</value>
+  </item>
+</root>

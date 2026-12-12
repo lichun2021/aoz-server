@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buffs = mp.buffs
+    self.id = mp.id
+    self.soldiers = mp.slds
+    self.user = mp.user
+end
+
+return class

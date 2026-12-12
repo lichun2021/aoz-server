@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.duration = mp.dur
+    self.openLevel = mp.o_lv
+    self.stage = mp.stage
+end
+
+return class

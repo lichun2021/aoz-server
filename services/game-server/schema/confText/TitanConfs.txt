@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.titianAdvanceConfigs = mp.adv
+    self.titanConfigs = mp.lvl
+    self.buildings = mp.tsc
+end
+
+return class

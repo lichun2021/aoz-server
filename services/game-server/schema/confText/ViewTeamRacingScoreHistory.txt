@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.runIdx = mp.r_i
+    self.runScore = mp.r_s
+end
+
+return class

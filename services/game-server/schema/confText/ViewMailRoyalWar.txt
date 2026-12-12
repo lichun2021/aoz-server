@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.category = mp.c
+    self.rank = mp.rank
+    self.status = mp.s
+    self.userScore = mp.score
+    self.upState = mp.state
+    self.upLimit = mp.ul
+    self.upScore = mp.us
+    self.v1 = mp.v1
+    self.v2 = mp.v2
+    self.v3 = mp.v3
+end
+
+return class

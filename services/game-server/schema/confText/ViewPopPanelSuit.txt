@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endTime = mp.e_t
+    self.get = mp.get
+    self.gid = mp.gid
+    self.jump = mp.jump
+    self.startTime = mp.s_t
+    self.type = mp.t
+end
+
+return class

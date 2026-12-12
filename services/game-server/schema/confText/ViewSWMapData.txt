@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.additive = mp.adtv
+    self.serverId = mp.id
+    self.nodes = mp.nds
+    self.nodeId = mp.nid
+    self.removedTroopIds = mp.rm_trps
+    self.troops = mp.trps
+end
+
+return class

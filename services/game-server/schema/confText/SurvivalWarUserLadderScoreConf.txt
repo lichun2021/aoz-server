@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.max = mp.max
+    self.min = mp.min
+    self.score = mp.s
+end
+
+return class

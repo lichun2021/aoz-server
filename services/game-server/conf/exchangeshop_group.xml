@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <group1Rate>0,0;1,600;2,300;3,100;</group1Rate>
+    <group2Rate>0,0;1,800;2,200;</group2Rate>
+    <group3Rate>0,0;1,500;2,500;</group3Rate>
+    <group4Rate>0,600;1,300;2,100;</group4Rate>
+    <group5Rate>0,0;1,600;2,300;3,100;</group5Rate>
+  </item>
+</root>

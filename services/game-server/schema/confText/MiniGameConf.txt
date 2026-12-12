@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.chapterConfList = mp.chapter
+    self.levelConfList = mp.level
+    self.rewardConfList = mp.reward
+end
+
+return class

@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.miningCount = mp.m_c
+    self.maxMineLevel = mp.max_lv
+    self.maxNodeUser = mp.max_user
+    self.minMineLevel = mp.min_lv
+    self.openMineLevel = mp.open_lv
+    self.mineOutput = mp.output
+    self.regionId = mp.rid
+    self.selfNodeLevel = mp.s_n_lv
+    self.selfResourceCount = mp.s_r_c
+    self.totalCount = mp.t_c
+end
+
+return class

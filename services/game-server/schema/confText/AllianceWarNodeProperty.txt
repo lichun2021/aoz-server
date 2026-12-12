@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.cnt
+    self.effect = mp.eft
+    self.formations = mp.fs
+    self.speed = mp.sp
+    self.type = mp.t
+end
+
+return class

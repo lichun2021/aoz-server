@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceId = mp.aid
+    self.currentStage = mp.c_s
+    self.frameTime = mp.frc
+    self.marches = mp.mas
+    self.nodeList = mp.nds
+    self.totalStage = mp.t_s
+    self.userId = mp.uid
+    self.warId = mp.wid
+    self.warType = mp.wt
+end
+
+return class

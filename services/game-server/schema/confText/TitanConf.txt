@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activeCityLv = mp.ac_ci_lv
+    self.costItem = mp.c_i
+    self.costExp = mp.exp
+    self.gid = mp.gid
+    self.level = mp.lv
+    self.payType = mp.p_t
+    self.skillMaxLevel = mp.s_max_lv
+    self.wtype = mp.wty
+end
+
+return class

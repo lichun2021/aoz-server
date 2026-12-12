@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cost = mp.c
+    self.effect = mp.e
+    self.level = mp.lv
+    self.fightPower = mp.p
+    self.type = mp.t
+end
+
+return class

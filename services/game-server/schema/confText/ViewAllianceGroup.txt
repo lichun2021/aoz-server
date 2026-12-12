@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.createTime = mp.create_time
+    self.id = mp.id
+    self.name = mp.name
+    self.organiser = mp.organise
+    self.participants = mp.participants
+end
+
+return class

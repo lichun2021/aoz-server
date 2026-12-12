@@ -1,0 +1,1 @@
+update zombie_tech set techs = '';

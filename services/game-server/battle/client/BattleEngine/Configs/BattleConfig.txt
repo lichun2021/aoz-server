@@ -1,0 +1,72 @@
+require 'Global'
+
+--config for client 
+local SpellConfig = class()
+function SpellConfig:FromMp(mp)
+	self.gid = mp.gid
+	self.effectGid = mp.e_id
+	self.effectData = mp.e_va
+end
+
+
+WarriorPBConfig = class()
+function WarriorPBConfig:FromMp(mp)
+	self.hp = mp.hp
+	self.power = mp.pwr
+	self.attackCD = mp.at_cd
+	self.attackDo = mp.a_d
+	self.canCure = mp.can_c
+	self.buildingLevel = mp.b_lv
+	self.wtype = mp.wty
+	self.recruitTime = mp.rec_t
+	self.level = mp.lv
+	self.costData = mp.cost
+	self.recruitBuilding = mp.rec_b
+	self.attack = mp.atk
+	self.defence = mp.def
+	self.upkeep = mp.upk
+	self.load = mp.ld
+	self.weaponSpeed = mp.w_sp
+	self.attackRange = mp.atr
+	
+	self.gid = mp.gid
+	self.moveSpeed = mp.m_sp
+    self.battleSpeed = mp.b_sp
+	self.model = self.wtype * 10 + mp.mo			-- 外观			士兵类型和model
+	self.rank = self.wtype * 10 + self.level		
+
+	--  skills
+	self.spells = {}
+	for _, item in ipairs(mp.p_spe) do
+		local spellConfig = SpellConfig.new()
+		spellConfig:FromMp(item)
+		
+		table.insert(self.spells, spellConfig)
+	end
+end
+
+
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+--config for battle enegine config 
+WarriorEngineConfig = class()
+
+function WarriorEngineConfig:IsFarRange()
+    return self.weaponSpeed ~= 0
+end
+
+function WarriorEngineConfig:SetSpellData(spells)
+
+	self.spellDatas = {}
+	
+	for i = 1, #spells do
+		local spell = spells[i]
+		table.insert(self.spellDatas, spell.effectGid)
+		table.insert(self.spellDatas, spell.effectData)
+	end
+end 
+
+
+

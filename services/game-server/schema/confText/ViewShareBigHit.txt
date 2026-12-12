@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.hitMojo = mp.m
+    self.userId = mp.u
+end
+
+return class

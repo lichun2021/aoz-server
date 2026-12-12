@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.left = mp.l
+    self.lastLevel = mp.lv
+    self.max = mp.m
+    self.unlock = mp.unlock
+end
+
+return class

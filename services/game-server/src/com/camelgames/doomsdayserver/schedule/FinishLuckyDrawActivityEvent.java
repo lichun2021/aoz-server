@@ -1,0 +1,36 @@
+package com.camelgames.doomsdayserver.schedule;
+
+import com.camelgames.doomsdayserver.bean.activity.ActivityLuckyDrawState;
+import com.camelgames.doomsdayserver.service.LoggerService;
+import com.camelgames.doomsdayserver.service.LuckyDrawActivityService;
+import com.camelgames.tools.Time;
+
+public class FinishLuckyDrawActivityEvent extends ScheduleEvent {
+    long activityId;
+
+    public FinishLuckyDrawActivityEvent(long activityId, long delay) {
+        super(delay);
+        this.activityId = activityId;
+    }
+
+    @Override
+    public String getId() {
+        return String.format("%s%d", this.getClass().getName(), activityId);
+    }
+
+    @Override
+    public void exec() {
+        ActivityLuckyDrawState state = LuckyDrawActivityService.instance.getLuckyDrawState(activityId);
+        if (state == null) {
+            LoggerService.error("FinishLuckyDrawActivityEvent. can not find state!id={}", activityId);
+        } else if (state.isSendMail()) {
+            LoggerService.error("FinishLuckyDrawActivityEvent. already send mail!id={}", activityId);
+        } else if (Time.nowInt() < state.getFinishTime()) {
+            long delay = Math.max(0, state.getFinishTime() * 1000L - Time.nowLong() + 5 * 60 * 1000L);
+            ScheduleEventManager.instance.submit(new FinishLuckyDrawActivityEvent(activityId, delay));
+            LoggerService.error("FinishLuckyDrawActivityEvent. not finished! id={}, delaytime={}", activityId, delay);
+        } else {
+            LuckyDrawActivityService.instance.finishActivity(state);
+        }
+    }
+}

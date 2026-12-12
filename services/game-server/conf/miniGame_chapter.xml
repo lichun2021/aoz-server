@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Type>1</Type>
+    <chapterId>101</chapterId>
+    <SceneId>1</SceneId>
+    <chapterName>miniGameChapterName01</chapterName>
+    <unlock>0</unlock>
+    <frontLevel>0</frontLevel>
+    <order>1</order>
+  </item>
+</root>

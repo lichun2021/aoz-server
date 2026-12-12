@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cost = mp.c
+    self.effect = mp.e
+    self.effect1 = mp.e1
+    self.gid = mp.g
+    self.luxury = mp.l
+    self.level = mp.lv
+    self.needLv = mp.nl
+    self.power = mp.p
+    self.resLevel = mp.r_l
+    self.unlockDecorate = mp.ul
+end
+
+return class

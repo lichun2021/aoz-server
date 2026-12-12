@@ -1,0 +1,36 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.blackLandIntersection = mp.bl_i
+    self.city = mp.ct
+    self.fighterAdvanceLevel = mp.f_a_l
+    self.fightAllianceBoss = mp.f_ab
+    self.formationData = mp.f_d
+    self.fighterSkinGid = mp.f_s_g
+    self.fromAllianceId = mp.from_a
+    self.fromNodeType = mp.from_n_t
+    self.fromUserId = mp.from_u
+    self.fromX = mp.from_x
+    self.fromY = mp.from_y
+    self.id = mp.id
+    self.itemGids = mp.item_gids
+    self.marchingType = mp.m_t
+    self.marchSkin = mp.ms
+    self.nodeSize = mp.n_s
+    self.pathNodes = mp.p_n
+    self.power = mp.power
+    self.resource = mp.res
+    self.isSpeedup = mp.spup
+    self.titanSkinInfo = mp.t_s_i
+    self.timeleft = mp.tl
+    self.toAllianceId = mp.to_a
+    self.toNodeType = mp.to_n_t
+    self.toUserId = mp.to_u
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+    self.totalTime = mp.tot
+    self.withdraw = mp.wd
+end
+
+return class

@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.condList = mp.c_l
+    self.desc = mp.desc
+    self.detail = mp.detail
+    self.icon = mp.icon
+    self.id = mp.id
+    self.order = mp.order
+    self.progress = mp.p
+    self.progressMax = mp.p_m
+    self.rewardList = mp.r_l
+    self.state = mp.s
+    self.type = mp.t
+end
+
+return class

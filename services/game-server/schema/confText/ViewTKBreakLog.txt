@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliName = mp.aname
+    self.id = mp.did
+    self.msg = mp.msg
+    self.name = mp.n
+    self.type = mp.t
+    self.time = mp.ts
+    self.userName = mp.uname
+    self.value = mp.v
+end
+
+return class

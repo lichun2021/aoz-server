@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.techCategory = mp.c
+    self.gid = mp.gid
+    self.levelConfs = mp.lvs
+end
+
+return class

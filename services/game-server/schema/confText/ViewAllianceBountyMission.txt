@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bounty = mp.b
+    self.content = mp.content
+    self.index = mp.idx
+    self.jumpId = mp.jump
+    self.missionLeftTime = mp.left
+    self.pic = mp.pic
+    self.requirement = mp.req
+    self.star = mp.star
+    self.status = mp.stat
+    self.taskTime = mp.t
+    self.bountyTaskId = mp.tid
+    self.title = mp.title
+    self.bountyTaskTypeId = mp.ty
+    self.currentValue = mp.val
+end
+
+return class

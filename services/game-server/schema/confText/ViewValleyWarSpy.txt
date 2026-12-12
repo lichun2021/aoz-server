@@ -1,0 +1,24 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliShortName = mp.a_s_i
+    self.buffList = mp.buff_l
+    self.customIcon = mp.cus_icon
+    self.solider = mp.dss
+    self.itemBuffs = mp.i_b
+    self.icon = mp.icon
+    self.inspire = mp.ins
+    self.nodeScore = mp.n_s
+    self.name = mp.name
+    self.power = mp.power
+    self.serverId = mp.s_i
+    self.spyCount = mp.s_t
+    self.spyUser = mp.s_u
+    self.spyTimes = mp.t
+    self.spyTotalTimes = mp.t_t
+    self.techs = mp.techs
+    self.userId = mp.user_id
+end
+
+return class

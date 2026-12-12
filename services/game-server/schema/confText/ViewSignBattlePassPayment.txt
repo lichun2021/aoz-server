@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.aozPrice = mp.aoz_coin_p
+    self.gid = mp.gid
+    self.paymentChannel = mp.p_ch
+    self.productId = mp.pid
+    self.price = mp.pr
+    self.reward = mp.re
+end
+
+return class

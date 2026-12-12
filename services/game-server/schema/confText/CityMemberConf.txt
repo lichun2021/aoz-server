@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cityGid = mp.c_gid
+    self.effectList = mp.e_l
+    self.gid = mp.gid
+end
+
+return class

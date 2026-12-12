@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.currentScore = mp.c_s
+    self.viewTasks = mp.v_t
+end
+
+return class

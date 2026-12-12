@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.equipPartLevel = mp.e_l
+    self.equipSkillLevel = mp.es_l
+    self.id = mp.i
+    self.gid = mp.lg
+    self.power = mp.p
+    self.stage = mp.s
+    self.skillLevel = mp.s_l
+    self.typeId = mp.t
+end
+
+return class

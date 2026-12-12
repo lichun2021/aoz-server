@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Id>701</Id>
+    <randomGroup>2,100;3,100;</randomGroup>
+    <random2>206,100;</random2>
+    <random3>301,100;302,100;</random3>
+    <random4></random4>
+  </item>
+  <item>
+    <Id>702</Id>
+    <randomGroup>2,100;3,30;</randomGroup>
+    <random2>206,100;</random2>
+    <random3>301,100;302,100;</random3>
+    <random4></random4>
+  </item>
+  <item>
+    <Id>703</Id>
+    <randomGroup>2,30;3,100;</randomGroup>
+    <random2>206,100;</random2>
+    <random3>301,100;302,100;</random3>
+    <random4></random4>
+  </item>
+  <item>
+    <Id>704</Id>
+    <randomGroup>3,100;</randomGroup>
+    <random2></random2>
+    <random3>301,100;302,100;</random3>
+    <random4></random4>
+  </item>
+</root>

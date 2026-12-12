@@ -1,0 +1,2 @@
+ALTER TABLE `decorate_chris_tree_user_log` 
+CHANGE COLUMN `cost_reward` `cost_reward` LONGTEXT NULL;

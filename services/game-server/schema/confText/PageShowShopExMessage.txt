@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.pageShow = mp.p_s
+    self.rewards = mp.r_s
+end
+
+return class

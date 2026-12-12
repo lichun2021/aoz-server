@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.realmList = mp.rl
+    self.warId = mp.wid
+end
+
+return class

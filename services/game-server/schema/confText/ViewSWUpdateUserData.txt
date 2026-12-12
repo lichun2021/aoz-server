@@ -1,0 +1,31 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.airdrops = mp.air_d
+    self.allArmy = mp.all_army
+    self.army = mp.army
+    self.battleLeftTime = mp.blt
+    self.coupons = mp.c
+    self.curValue = mp.cur_v
+    self.fighterStates = mp.f_st
+    self.itemBuffs = mp.ib
+    self.attackBuffs = mp.ib2
+    self.inspireAddTroopLimit = mp.ins_a_tl
+    self.inspireCount = mp.ins_c
+    self.killScore = mp.k_sc
+    self.personalScore = mp.p_sc
+    self.score = mp.score
+    self.taskNum = mp.sn
+    self.teamScore = mp.t_sc
+    self.titanStates = mp.t_st
+    self.targetValue = mp.tar_v
+    self.treatmentTime = mp.tr_t
+    self.treatment = mp.trm
+    self.rankIndex = mp.u_rank_idx
+    self.userStageRewardFinished = mp.u_stage_r_f
+    self.userStageRewardTip = mp.u_stage_r_tip
+    self.wounded = mp.wd
+end
+
+return class

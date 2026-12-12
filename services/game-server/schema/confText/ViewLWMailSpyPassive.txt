@@ -1,0 +1,30 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.v1
+    self.attackerId = mp.v10
+    self.allianceId = mp.v11
+    self.attackerX = mp.v12
+    self.attackerY = mp.v13
+    self.atkSpyLvl = mp.v14
+    self.spyNode = mp.v15
+    self.nodeId = mp.v16
+    self.attackerInfo = mp.v17
+    self.legendReportId = mp.v18
+    self.legendServer = mp.v19
+    self.userId = mp.v2
+    self.legendWarId = mp.v20
+    self.legendBattleServer = mp.v21
+    self.nodex = mp.v22
+    self.nodey = mp.v23
+    self.sender = mp.v3
+    self.receiver = mp.v4
+    self.mailType = mp.v5
+    self.sendTime = mp.v6
+    self.titleId = mp.v7
+    self.contentId = mp.v8
+    self.reward = mp.v9
+end
+
+return class

@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.badgeBuffs = mp.bb
+    self.cityLevel = mp.c_lvl
+    self.customIcon = mp.cus_icon
+    self.icon = mp.icon
+    self.id = mp.id
+    self.level = mp.lvl
+    self.name = mp.nick
+    self.pet = mp.p
+    self.petName = mp.pn
+    self.petSkills = mp.ps
+    self.soliderTotalCount = mp.sc
+    self.soliderTotalCountInterval = mp.sci
+    self.soliders = mp.soliders
+    self.soliderIntervals = mp.soliders_i
+end
+
+return class

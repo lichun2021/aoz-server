@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attack = mp.att
+    self.cost = mp.co
+    self.health = mp.he
+    self.level = mp.le
+    self.scoreRate = mp.s_r
+end
+
+return class

@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atUserName = mp.at_user
+    self.content = mp.c
+    self.content2 = mp.c2
+    self.commentId = mp.cid
+    self.emoji = mp.emoji
+    self.festival = mp.f
+    self.gif = mp.gif
+    self.sender = mp.sender
+    self.sendTime = mp.st
+    self.textId = mp.text_id
+    self.topicId = mp.tid
+end
+
+return class

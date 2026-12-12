@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations"><list><value>classpath:system.conf</value></list></property>
+	</bean>
+
+	<!-- 1. doomsday_game1 -->
+	<bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_game1?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="5"/><property name="maxPoolSize" value="30"/><property name="initialPoolSize" value="5"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="5"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="dataSource"/></bean>
+	<bean id="dbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="jdbcTemplate"/></bean>
+
+	<!-- 2. doomsday_activity -->
+	<bean id="activityDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${activity_db_url}/doomsday_activity?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="2"/><property name="maxPoolSize" value="20"/><property name="initialPoolSize" value="2"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="2"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/>
+	</bean>
+	<bean id="activityJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="activityDataSource"/></bean>
+	<bean id="activityDBTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="activityJdbcTemplate"/></bean>
+	<bean id="feedbackDBTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="activityJdbcTemplate"/></bean>
+
+	<!-- 3. doomsday_log -->
+	<bean id="logDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${log_db_url}/doomsday_log?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/><property name="maxPoolSize" value="5"/><property name="initialPoolSize" value="1"/>
+	</bean>
+	<bean id="logJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="logDataSource"/></bean>
+
+	<!-- 4. doomsday_sso -->
+	<bean id="sso_dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_sso?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="2"/><property name="maxPoolSize" value="20"/><property name="initialPoolSize" value="2"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="2"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="ssoJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="sso_dataSource"/></bean>
+	<bean id="ssoDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="ssoJdbcTemplate"/></bean>
+
+	<!-- 5. doomsday_cross_kingdom_war -->
+	<bean id="crossKingdomWarDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_cross_kingdom_war?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="2"/><property name="maxPoolSize" value="15"/><property name="initialPoolSize" value="2"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="2"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="crossKingdomWarJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="crossKingdomWarDataSource"/></bean>
+	<bean id="crossKingdomWarDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossKingdomWarJdbcTemplate"/></bean>
+	<bean id="readCrossKingdomWarDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossKingdomWarJdbcTemplate"/></bean>
+	<bean id="allivsDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossKingdomWarJdbcTemplate"/></bean>
+
+	<!-- 6. doomsday_cross_alli_battle -->
+	<bean id="crossAlliBattleDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_cross_alli_battle?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/><property name="maxPoolSize" value="10"/><property name="initialPoolSize" value="1"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="2"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="crossAlliBattleJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="crossAlliBattleDataSource"/></bean>
+	<bean id="crossDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossAlliBattleJdbcTemplate"/></bean>
+	<bean id="readCrossAlliBattleDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossAlliBattleJdbcTemplate"/></bean>
+
+	<!-- 7. doomsday_cross_mine -->
+	<bean id="crossMineDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_cross_mine?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
+		<property name="user" value="root"/><property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/><property name="maxPoolSize" value="10"/><property name="initialPoolSize" value="1"/>
+		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="2"/><property name="idleConnectionTestPeriod" value="60"/>
+		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="crossMineJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"><property name="dataSource" ref="crossMineDataSource"/></bean>
+	<bean id="writeCrossMineDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossMineJdbcTemplate"/></bean>
+	<bean id="readCrossMineDbTool" class="com.camelgames.storage.mysql.JdbcDBTool"><property name="jdbcTemplate" ref="crossMineJdbcTemplate"/></bean>
+</beans>

@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.lv = mp.lv
+    self.needLv = mp.n_l
+    self.needPoints = mp.n_p
+    self.needWeaponLv = mp.n_w_lv
+end
+
+return class

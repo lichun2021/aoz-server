@@ -1,0 +1,34 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceRewards = mp.a_r
+    self.aOZCoinPrice = mp.aoz_coin_p
+    self.discount = mp.dis
+    self.free = mp.f
+    self.gid = mp.gid
+    self.heroImageGid = mp.h_i_g
+    self.icon = mp.icon
+    self.leftTime = mp.lt
+    self.mojo = mp.m
+    self.mailIcon = mp.mail_ic
+    self.mainUIIcon = mp.main_ui
+    self.name = mp.name
+    self.order = mp.order
+    self.price = mp.p
+    self.paymentChannel = mp.p_ch
+    self.packIcon = mp.p_icon
+    self.productId = mp.pid
+    self.popWeight = mp.pop_w
+    self.packText = mp.pt
+    self.rewards = mp.r
+    self.showTab = mp.s_t
+    self.saleText = mp.s_txt
+    self.showHot = mp.sh
+    self.titanQuality = mp.t_q
+    self.text = mp.txt
+    self.type = mp.ty
+    self.fighterQuality = mp.w_q
+end
+
+return class

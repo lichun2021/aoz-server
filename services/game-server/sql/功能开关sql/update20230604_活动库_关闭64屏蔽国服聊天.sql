@@ -1,0 +1,1 @@
+DELETE FROM `server_function_forbidden` WHERE server_id = '-1';

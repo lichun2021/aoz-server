@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isCountLimit = mp.co_l
+    self.type = mp.t
+    self.value = mp.v
+end
+
+return class

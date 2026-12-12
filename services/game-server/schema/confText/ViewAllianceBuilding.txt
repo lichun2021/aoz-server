@@ -1,0 +1,28 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.burningTimeLeft = mp.b_t
+    self.buildingTimeLeft = mp.bu_t
+    self.burning = mp.burn
+    self.cityEffect = mp.ce
+    self.demolished = mp.demol
+    self.effectSkin = mp.es
+    self.effectSkinExpireTime = mp.es_et
+    self.expireTime = mp.et
+    self.flagIconBox = mp.f_ib
+    self.flagIconBoxExpireTime = mp.f_ib_et
+    self.gid = mp.gid
+    self.hp = mp.hp
+    self.hpPercent = mp.hpp
+    self.inAllianceBoss = mp.i_a_b
+    self.id = mp.id
+    self.level = mp.lv
+    self.rebuildTimeLeft = mp.r_t
+    self.type = mp.t
+    self.territory = mp.terr
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

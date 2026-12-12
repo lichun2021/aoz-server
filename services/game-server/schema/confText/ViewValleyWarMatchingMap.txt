@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.group1 = mp.g_1
+    self.group16 = mp.g_16
+    self.group2 = mp.g_2
+    self.group32 = mp.g_32
+    self.group4 = mp.g_4
+    self.group8 = mp.g_8
+end
+
+return class

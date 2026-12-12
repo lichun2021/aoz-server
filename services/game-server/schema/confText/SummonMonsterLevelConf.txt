@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.severDay = mp.s_d
+    self.summonMonsterJoinAlliTime = mp.smat
+    self.summonMonsterCountLimit = mp.smcl
+    self.summonMonsterCityLevel = mp.smct
+    self.summonMonsterExpireTime = mp.smet
+end
+
+return class

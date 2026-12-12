@@ -1,0 +1,26 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceBuildingConf = mp.alli
+    self.demolish = mp.cand
+    self.category = mp.cate
+    self.destroyRes = mp.destroy_res
+    self.buffEffectList = mp.eff_l
+    self.resourceConf = mp.farm_point
+    self.gid = mp.gid
+    self.height = mp.h
+    self.level = mp.lv
+    self.nameHeight = mp.n_h
+    self.npc1Conf = mp.npc1
+    self.npc4Conf = mp.npc4
+    self.npc6Conf = mp.npc6
+    self.offset = mp.offset
+    self.res = mp.res
+    self.rotate = mp.rotate
+    self.scale = mp.scal
+    self.type = mp.ty
+    self.width = mp.w
+end
+
+return class

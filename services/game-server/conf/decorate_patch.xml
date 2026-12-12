@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <piecesGid>67698793</piecesGid>
+    <name>酒吧碎片</name>
+    <quantity>10</quantity>
+    <gid>402653198</gid>
+  </item>
+  <item>
+    <piecesGid>67698794</piecesGid>
+    <name>水上乐园碎片</name>
+    <quantity>10</quantity>
+    <gid>402653199</gid>
+  </item>
+  <item>
+    <piecesGid>67698795</piecesGid>
+    <name>电影院碎片</name>
+    <quantity>10</quantity>
+    <gid>402653202</gid>
+  </item>
+  <item>
+    <piecesGid>67698796</piecesGid>
+    <name>海洋馆碎片</name>
+    <quantity>10</quantity>
+    <gid>402653210</gid>
+  </item>
+</root>

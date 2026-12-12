@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.commonRankIndex = mp.cri
+    self.commnRankScore = mp.crs
+    self.id = mp.id
+end
+
+return class

@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.current = mp.c
+    self.index = mp.i
+    self.max = mp.m
+    self.rewards = mp.r
+    self.rewards1 = mp.r1
+    self.status = mp.s
+    self.total = mp.to
+end
+
+return class

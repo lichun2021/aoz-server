@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gotCount = mp.gc
+    self.gotUsers = mp.gusr
+    self.packageGid = mp.p_gid
+    self.totalCount = mp.tc
+    self.user = mp.usr
+end
+
+return class

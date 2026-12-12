@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alligiftType = mp.all_g_t
+    self.productId = mp.p_id
+    self.price = mp.pri
+    self.zcoin = mp.zcoin
+end
+
+return class

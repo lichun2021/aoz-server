@@ -1,0 +1,30 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.citySkinEffect = mp.c_s_e
+    self.chooseTime = mp.c_t_i
+    self.initMatchScore = mp.init_ma_sc
+    self.mainCityLevel = mp.m_c_l
+    self.matchScore = mp.ma_sc
+    self.rank = mp.rank
+    self.serverOpenTime = mp.s_op_t
+    self.top5Power = mp.t5_power
+    self.top5TroopPower = mp.t5_t_power
+    self.troopPower = mp.t_power
+    self.id = mp.v1
+    self.demolish = mp.v10
+    self.memberCount = mp.v11
+    self.dismiss = mp.v12
+    self.familys = mp.v13
+    self.name = mp.v2
+    self.shortName = mp.v3
+    self.language = mp.v4
+    self.flag = mp.v5
+    self.customFlag = mp.v6
+    self.customFlagEffect = mp.v7
+    self.power = mp.v8
+    self.serverId = mp.v9
+end
+
+return class

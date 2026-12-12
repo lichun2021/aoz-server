@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.totalRank = mp.t_r
+    self.userRank = mp.u_r
+    self.userScore = mp.u_s
+end
+
+return class

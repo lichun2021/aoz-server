@@ -22,3 +22,14 @@ Thumbs.db
 
 # Large GeoIP binary (download separately if needed)
 GeoLite2-City.mmdb
+
+# Credentials, certificates, and cloud service account keys (redacted for public Git)
+*.p8
+*.p12
+*.pem
+*.key
+*.jks
+*.keystore
+**/conf/credentials
+*Void-Purchase*.json
+*titan-throne*.json

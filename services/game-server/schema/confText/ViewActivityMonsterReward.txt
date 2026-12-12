@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.killedRewards = mp.k_rs
+    self.levelRewards = mp.lv_rs
+end
+
+return class

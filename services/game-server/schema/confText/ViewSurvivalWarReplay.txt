@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alli = mp.a
+    self.rank = mp.r
+    self.loopIdx = mp.sw_l
+    self.seasonIdx = mp.sw_s
+    self.warId = mp.wid
+end
+
+return class

@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceId = mp.aid
+    self.buffGid = mp.b
+    self.gid = mp.g
+    self.inBattle = mp.ib
+    self.occupySvr = mp.o_s
+    self.occupyAlliName = mp.oan
+    self.occupyUserName = mp.oun
+    self.selfOccupy = mp.so
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

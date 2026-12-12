@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cost = mp.c
+    self.isNew = mp.i_n
+    self.id = mp.id
+    self.left = mp.l
+    self.unlockBuy = mp.ub
+    self.wares = mp.w
+end
+
+return class

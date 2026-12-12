@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.fromX = mp.from_x
+    self.fromY = mp.from_y
+    self.id = mp.id
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+end
+
+return class

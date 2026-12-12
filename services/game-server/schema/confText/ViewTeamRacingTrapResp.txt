@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.failRwds = mp.f_rwds
+    self.succRwds = mp.s_rwds
+end
+
+return class

@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endTimes = mp.et
+    self.leftDays = mp.ld
+    self.rewardTimeLeft = mp.rew_lt
+    self.aOZCoinPrice = mp.aoz_coin_p
+    self.extRewards = mp.e_r
+    self.gems = mp.gems
+    self.gid = mp.gid
+    self.paymentChannel = mp.p_ch
+    self.productId = mp.pid
+    self.price = mp.pr
+    self.rewards = mp.r
+    self.weekCardType = mp.ty
+    self.vipRewards = mp.v_r
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.monday = mp.m
+    self.ranks = mp.r
+    self.selfRank = mp.s_r
+end
+
+return class

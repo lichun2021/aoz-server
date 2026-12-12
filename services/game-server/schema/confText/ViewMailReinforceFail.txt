@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.reason = mp.r
+    self.solider = mp.solider
+    self.target = mp.target
+end
+
+return class

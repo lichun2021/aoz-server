@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityId = mp.aid
+    self.count = mp.count
+    self.endTime = mp.et
+    self.gid = mp.gid
+    self.id = mp.id
+    self.level = mp.level
+    self.type = mp.type
+end
+
+return class

@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.boolValue1 = mp.b1
+    self.intValue1 = mp.i1
+    self.intValue2 = mp.i2
+    self.intValue3 = mp.i3
+    self.intValue4 = mp.i4
+    self.id = mp.id
+    self.longValue1 = mp.l1
+    self.longValue2 = mp.l2
+    self.playBackId = mp.pbi
+    self.stringValue1 = mp.s1
+    self.stringValue2 = mp.s2
+    self.stringValue3 = mp.s3
+    self.stringValue4 = mp.s4
+    self.time = mp.ti
+    self.type = mp.ty
+end
+
+return class

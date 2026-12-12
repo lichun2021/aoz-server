@@ -1,0 +1,1 @@
+update team_racing_activity_state set group_id=22 where activity_id=5214;

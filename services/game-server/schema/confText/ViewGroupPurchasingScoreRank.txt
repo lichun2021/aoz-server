@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bLike = mp.bl
+    self.like = mp.l
+    self.user = mp.u
+end
+
+return class

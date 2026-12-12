@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.action = mp.action
+    self.createTime = mp.createTime
+    self.error = mp.error
+    self.ioType = mp.ioType
+    self.message = mp.message
+    self.userId = mp.uid
+end
+
+return class

@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.farmScore = mp.f_s
+    self.killScore = mp.k_s
+    self.kingdomName = mp.kun
+    self.npcScore = mp.n_s
+    self.powerScore = mp.p_s
+    self.recruitScore = mp.r_s
+    self.serverFlag = mp.s_f
+    self.serverId = mp.server_id
+    self.totalScore = mp.t_s
+end
+
+return class

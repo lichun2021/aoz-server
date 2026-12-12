@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.commentNum = mp.cn
+    self.followNum = mp.fn
+    self.follow = mp.fo
+    self.isLiked = mp.il
+    self.lastCommentTime = mp.lct
+    self.likeNum = mp.ln
+    self.id = mp.tid
+end
+
+return class

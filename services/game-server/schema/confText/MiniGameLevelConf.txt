@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.banner = mp.b
+    self.chapterId = mp.c_i
+    self.frontLevel = mp.f_level
+    self.levelId = mp.l_i
+    self.levelIcon = mp.l_icon
+    self.levelName = mp.l_name
+    self.miniLevel = mp.mini_l
+    self.position = mp.p
+    self.rewards = mp.r
+    self.type = mp.t
+    self.unlock = mp.u
+end
+
+return class

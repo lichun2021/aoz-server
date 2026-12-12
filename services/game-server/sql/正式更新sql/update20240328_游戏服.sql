@@ -1,0 +1,2 @@
+ALTER TABLE `user_new_mini_game` ADD COLUMN `tips` VARCHAR(1000) DEFAULT '' NULL AFTER `rewarded_task`;
+ALTER TABLE `user_unrivaled_challenge` ADD COLUMN `tips` VARCHAR(1000) DEFAULT '' NULL AFTER `group_rewarded`; 

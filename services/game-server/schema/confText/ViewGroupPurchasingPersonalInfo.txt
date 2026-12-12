@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliancePay = mp.alli_p
+    self.alli = mp.b_a
+    self.lottery = mp.l
+    self.lotteryResult = mp.l_r
+    self.lotteryReward = mp.lrd
+    self.rewards = mp.r
+    self.score = mp.s
+    self.serverPay = mp.svr_p
+    self.tasks = mp.t
+end
+
+return class

@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.components = mp.c
+    self.groupId = mp.g_id
+    self.gid = mp.gid
+    self.rank = mp.r
+    self.res = mp.res
+    self.skills = mp.s
+    self.type = mp.type
+end
+
+return class

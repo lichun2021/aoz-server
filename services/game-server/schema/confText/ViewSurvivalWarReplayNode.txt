@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.battleTimelines = mp.b_t_l
+    self.baseAllianceId = mp.baid
+    self.nodeId = mp.nid
+    self.occupyTimelines = mp.t_l
+end
+
+return class

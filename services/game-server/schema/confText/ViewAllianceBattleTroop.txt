@@ -1,0 +1,32 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.arriveTime = mp.at
+    self.fromNodeType = mp.fnt
+    self.fromSWNodeId = mp.from_sw_nid
+    self.fromX = mp.from_x
+    self.fromY = mp.from_y
+    self.id = mp.id
+    self.isAttacker = mp.is_att
+    self.maxDefenceSoldierCount = mp.m_dsc
+    self.maxRallySoldierCount = mp.m_rsc
+    self.maxRallyTroopCount = mp.m_rtc
+    self.marchType = mp.mt
+    self.power = mp.power
+    self.rallyLeaderTroopId = mp.r_tid
+    self.soldiers = mp.slds
+    self.status = mp.sta
+    self.totalTime = mp.t_t
+    self.targetAlliance = mp.ta_ali
+    self.targetUser = mp.ta_usr
+    self.timeleft = mp.tleft
+    self.toNodeLevel = mp.tnl
+    self.toNodeType = mp.tnt
+    self.toSWNodeId = mp.to_sw_nid
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+    self.user = mp.usr
+end
+
+return class

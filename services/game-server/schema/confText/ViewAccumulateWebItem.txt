@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.co
+    self.gid = mp.gid
+    self.icon = mp.ic
+    self.level = mp.lv
+    self.name = mp.na
+    self.quality = mp.qua
+    self.rule = mp.ru
+end
+
+return class

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <lv>1</lv>
+    <needWeaponLv>0</needWeaponLv>
+    <needLv>0</needLv>
+    <needPoints>0</needPoints>
+    <CD>0</CD>
+  </item>
+  <item>
+    <lv>2</lv>
+    <needWeaponLv>18</needWeaponLv>
+    <needLv>0</needLv>
+    <needPoints>0</needPoints>
+    <CD>0</CD>
+  </item>
+</root>

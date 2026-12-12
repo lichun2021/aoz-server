@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.group = mp.g
+    self.icon = mp.ic
+    self.id = mp.id
+    self.levelConfs = mp.lc
+    self.name = mp.n
+end
+
+return class

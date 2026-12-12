@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.score = mp.score
+    self.soldiers = mp.soldiers
+    self.total = mp.t
+end
+
+return class

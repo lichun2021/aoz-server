@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isNew = mp.i_n
+    self.level = mp.l
+    self.levelRewards = mp.l_r
+    self.status = mp.s
+    self.shineRewards = mp.s_r
+end
+
+return class

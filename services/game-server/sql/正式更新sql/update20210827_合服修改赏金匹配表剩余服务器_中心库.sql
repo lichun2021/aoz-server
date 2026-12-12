@@ -1,0 +1,1 @@
+update cross_alli_bounty set server_group_id=253 where activity_id=4487 and server_id in (434,435,436,437,443,444,445,447) and id>0;

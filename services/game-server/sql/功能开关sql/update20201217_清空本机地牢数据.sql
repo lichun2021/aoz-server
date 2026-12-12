@@ -1,0 +1,9 @@
+delete from dungeon_explorer_activity_state;
+delete from user_dungeon_explorer_layer;
+delete from operation_attack_dungeon_item_stat;
+delete from operation_hp_dungeon_item_stat;
+delete from user_dungeon_explorer_act;
+delete from user_dungeon_explorer_army;
+delete from user_dungeon_explorer_battle_report;
+delete from user_dungeon_explorer_item_log;
+delete from user_dungeon_explorer_layer;

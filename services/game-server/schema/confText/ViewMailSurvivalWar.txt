@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.category = mp.c
+    self.v1 = mp.v1
+    self.v10 = mp.v10
+    self.v2 = mp.v2
+    self.v3 = mp.v3
+    self.v4 = mp.v4
+    self.v5 = mp.v5
+    self.v6 = mp.v6
+    self.v7 = mp.v7
+    self.v8 = mp.v8
+    self.v9 = mp.v9
+end
+
+return class

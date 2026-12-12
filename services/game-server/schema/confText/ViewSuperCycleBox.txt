@@ -1,0 +1,24 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.curRank = mp.c_r
+    self.curStage = mp.c_s
+    self.scorePoints = mp.points
+    self.scorePointsType = mp.points_t
+    self.reward1 = mp.r1
+    self.reward2 = mp.r2
+    self.reward3 = mp.r3
+    self.reward4 = mp.r4
+    self.reward5 = mp.r5
+    self.score = mp.s
+    self.score1 = mp.s1
+    self.score2 = mp.s2
+    self.score3 = mp.s3
+    self.score4 = mp.s4
+    self.score5 = mp.s5
+    self.totalRank = mp.t_r
+    self.totalStage = mp.t_s
+end
+
+return class

@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+	<bean id="constantConfig" class="com.camelgames.doomsdayserver.configs.ConstantConfig" init-method="init" />
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig" init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+
+	<bean id="cache" class="com.camelgames.storage.RamCache" autowire="byName">
+		<constructor-arg value="common" />
+	</bean>
+
+	<bean id="tokenMemcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="2" />
+		<constructor-arg value="${token_memcached_server}" />
+	</bean>
+
+	<bean id="tokenManager" class="com.camelgames.doomsdayserver.rpc.RPCTokenManager">
+		<property name="cache" ref="tokenMemcachedClientFactory"></property>
+		<property name="timeout" value="7200"></property>
+	</bean>
+
+	<bean id="memcachedClientFactory" class="com.camelgames.storage.MemcachedClientPool">
+		<constructor-arg value="4" />
+		<constructor-arg value="${memcached_server}" />
+	</bean>
+
+	<bean id="rpcserver" init-method="init" class="com.camelgames.doomsdayserver.rpc.RequestProcessor" depends-on="loggerService">
+		<property name="tokenManager" ref="tokenManager"></property>
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.doomsdayserver.rpc.impl</value>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.TokenFilter" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.CrossKingdomWarForwardFilter" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.SyncFilter" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.LegendWarForwardFilter" autowire="byName"></bean>
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.ExpeditionWarForwardFilter" autowire="byName"></bean>
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.RoyalWarForwardFilter" autowire="byName"></bean>
+				<bean class="com.camelgames.doomsdayserver.rpc.filter.SurvivalWarForwardFilter" autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="scheduleEventManager" class="com.camelgames.doomsdayserver.schedule.ScheduleEventManager"
+		  autowire="byName"/>
+
+	<bean id="storageManager" class="com.camelgames.doomsdayserver.GameStorageManager" autowire="byName"
+		  init-method="init"/>
+
+
+	<bean id="mysqlStorageProvider" class="com.camelgames.doomsdayserver.GameMysqlProvider" autowire="byName">
+		<property name="disableMemcache" value="true"/>
+	</bean>
+	<bean id="acClService" class="com.camelgames.doomsdayserver.service.actcollectionfornewuser.AcClActivityService" autowire="byName"/>
+	<bean id="acClActManager" class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.AcClActivityManager" autowire="byName"/>
+	<bean id="actCollectionService" class="com.camelgames.doomsdayserver.service.actcollectionfornewuser.ActCollectionService" autowire="byName"/>
+	<bean id="actCollectionManager" class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.ActCollectionActivityManager" autowire="byName"/>
+	<bean id="acCumuLoginService" class="com.camelgames.doomsdayserver.service.actcollectionfornewuser.AcCumuLoginActivityService" autowire="byName"/>
+	<bean id="acCumuLoginActManager" class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.AcCumuLoginActivityManager" autowire="byName"/>
+	<bean id="userSafeCodeService" class="com.camelgames.doomsdayserver.service.safecode.UserSafeCodeService" autowire="byName"/>
+	<bean id="noviceGuidanceStatusService" class="com.camelgames.doomsdayserver.service.noviceguidance.NoviceGuidanceStatusService" autowire="byName"/>
+	<bean id="blackFridayConnectService"
+		  class="com.camelgames.doomsdayserver.service.blackfriday.ConnectLineActivityService" autowire="byName"/>
+	<bean id="blackFridayConnectActivityManager"
+		  class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.ConnectLineActivityManager"
+		  autowire="byName"/>
+	<bean id="bigHitService"
+		  class="com.camelgames.doomsdayserver.service.blackfriday.BigHitActivityService" autowire="byName"/>
+	<bean id="bigHitActivityManager"
+		  class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.BigHitActivityManager"
+		  autowire="byName"/>
+
+	<bean id="CumuLoginActivityManager"
+		  class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.CumuLoginActivityManager"
+		  autowire="byName"/>
+
+	<bean id="CumuLoginService"
+		  class="com.camelgames.doomsdayserver.service.blackfriday.CumuLoginActivityService"
+		  autowire="byName"/>
+
+	<bean id="configManager" class="com.camelgames.doomsdayserver.configs.ConfigManager" init-method="init"
+		  autowire="byName"/>
+	<bean id="worldEntityManager" class="com.camelgames.doomsdayserver.world.WorldEntityManager" autowire="byName"/>
+	<bean id="worldMapManager" class="com.camelgames.doomsdayserver.world.WorldMapManager" autowire="byName"/>
+	<bean id="worldMessageManager" class="com.camelgames.doomsdayserver.world.WorldMessageManager" autowire="byName"/>
+	<bean id="troopService" class="com.camelgames.doomsdayserver.service.TroopService" autowire="byName"/>
+	<bean id="loggerService" class="com.camelgames.doomsdayserver.service.LoggerService" autowire="byName"/>
+	<bean id="battleService" class="com.camelgames.doomsdayserver.service.battle.BattleService" autowire="byName"/>
+	<bean id="viewService" class="com.camelgames.doomsdayserver.service.ViewService" autowire="byName"/>
+	<bean id="rewardService" class="com.camelgames.doomsdayserver.service.RewardService" autowire="byName"/>
+	<bean id="cityService" class="com.camelgames.doomsdayserver.service.CityService" autowire="byName"/>
+	<bean id="accountService" class="com.camelgames.doomsdayserver.service.AccountService" depends-on="storageManager" init-method="init" autowire="byName" />
+	<bean id="armyService" class="com.camelgames.doomsdayserver.service.ArmyService" autowire="byName"/>
+	<bean id="farmService" class="com.camelgames.doomsdayserver.service.FarmService" autowire="byName"/>
+	<bean id="wallService" class="com.camelgames.doomsdayserver.service.WallService" autowire="byName"/>
+	<bean id="academyTechService" class="com.camelgames.doomsdayserver.service.AcademyTechService" autowire="byName"/>
+	<bean id="vehicleTechService" class="com.camelgames.doomsdayserver.service.VehicleTechService" autowire="byName" />
+	<bean id="defenceTowerService" class="com.camelgames.doomsdayserver.service.DefenceTowerService" autowire="byName" />	
+	<bean id="allianceService" class="com.camelgames.doomsdayserver.service.alliance.AllianceService" autowire="byName"/>
+	<bean id="allianceExtService" class="com.camelgames.doomsdayserver.service.AllianceExtService" autowire="byName"/>
+	<bean id="allianceBuildingService" class="com.camelgames.doomsdayserver.service.alliance.AllianceBuildingService" autowire="byName"/>
+	<bean id="territoryManager" class="com.camelgames.doomsdayserver.world.TerritoryManager" autowire="byName"/>
+	<bean id="worldMapRegionManager" class="com.camelgames.doomsdayserver.world.WorldMapRegionManager" autowire="byName"/>
+	<bean id="userStatisticService" class="com.camelgames.doomsdayserver.service.UserStatisticService" autowire="byName"/>
+	<bean id="userTaskService" class="com.camelgames.doomsdayserver.service.UserTaskService" autowire="byName"/>
+	<bean id="mailService" class="com.camelgames.doomsdayserver.service.MailService" autowire="byName"/>
+	<bean id="allianceRequestService" class="com.camelgames.doomsdayserver.service.alliance.AllianceRequestService" autowire="byName"/>
+	<bean id="allianceHelpService" class="com.camelgames.doomsdayserver.service.alliance.AllianceHelpService" autowire="byName"/>
+	<bean id="userTechService" class="com.camelgames.doomsdayserver.service.UserTechService" autowire="byName"/>
+	<bean id="materialService" class="com.camelgames.doomsdayserver.service.MaterialService" autowire="byName"/>
+	<bean id="equipService" class="com.camelgames.doomsdayserver.service.EquipService" autowire="byName"/>
+	<bean id="itemService" class="com.camelgames.doomsdayserver.service.items.ItemService" autowire="byName"/>
+	<bean id="activityService" class="com.camelgames.doomsdayserver.service.activity.ActivityService" autowire="byName"/>
+	<bean id="chatService" class="com.camelgames.doomsdayserver.service.ChatService" autowire="byName"/>
+	<bean id="banService" class="com.camelgames.doomsdayserver.service.BanService" autowire="byName"/>
+	<bean id="npcService" class="com.camelgames.doomsdayserver.service.battle.NpcService" autowire="byName"/>
+	<bean id="battleResultService" class="com.camelgames.doomsdayserver.service.battle.BattleResultService" autowire="byName"/>
+	<bean id="allianceTechService" class="com.camelgames.doomsdayserver.service.alliance.AllianceTechService" autowire="byName"/>
+	<bean id="cityEffectService" class="com.camelgames.doomsdayserver.service.CityBuffService" autowire="byName"/>
+	<bean id="textService" class="com.camelgames.doomsdayserver.service.TextService" autowire="byName"/>
+	<bean id="tutorialService" class="com.camelgames.doomsdayserver.service.TutorialService" autowire="byName"/>
+	<bean id="allianceRallyService" class="com.camelgames.doomsdayserver.service.alliance.AllianceRallyService" autowire="byName"/>
+	<bean id="userIconService" class="com.camelgames.doomsdayserver.service.UserIconService" autowire="byName"/>
+	<bean id="allianceItemService" class="com.camelgames.doomsdayserver.service.AllianceItemService" autowire="byName"/>
+	<bean id="userLandService" class="com.camelgames.doomsdayserver.service.UserLandService" autowire="byName"/>
+	<bean id="allianceRelationService" class="com.camelgames.doomsdayserver.service.alliance.AllianceRelationService" autowire="byName"/>
+	<bean id="userSwitchService" class="com.camelgames.doomsdayserver.service.UserSwitchService" autowire="byName"/>
+	<bean id="userVipService" class="com.camelgames.doomsdayserver.service.UserVipService" autowire="byName"/>
+	<bean id="SSOService" class="com.camelgames.doomsdayserver.service.SSOService" autowire="byName"/>
+	<bean id="offlineMsgService" class="com.camelgames.doomsdayserver.service.OfflineMsgService" autowire="byName"/>
+	<bean id="gSService" class="com.camelgames.doomsdayserver.service.GSService" autowire="byName"/>
+	<bean id="onlineRewardService" class="com.camelgames.doomsdayserver.service.OnlineRewardService" autowire="byName"/>
+	<bean id="checkCodeService" class="com.camelgames.doomsdayserver.service.CheckCodeService" autowire="byName"/>
+	<bean id="paymentService" class="com.camelgames.doomsdayserver.service.PaymentService" autowire="byName"/>
+	<bean id="allianceTaxLogService" class="com.camelgames.doomsdayserver.service.AllianceTaxLogService" autowire="byName"/>
+	<bean id="heroService" class="com.camelgames.doomsdayserver.service.HeroService" autowire="byName"/>
+	<bean id="refugeeService" class="com.camelgames.doomsdayserver.service.RefugeeService" autowire="byName"/>
+	<bean id="allianceBossService" class="com.camelgames.doomsdayserver.service.alliance.AllianceBossService" autowire="byName"/>
+	<bean id="continuePayService" class="com.camelgames.doomsdayserver.service.ContinuePayService" autowire="byName"></bean>
+	<bean id="automaticKMService" class="com.camelgames.doomsdayserver.service.AutomaticKMService" autowire="byName"></bean>
+	<bean id="rankBoardDailyRewardService" class="com.camelgames.doomsdayserver.service.RankBoardDailyRewardService" autowire="byName"></bean>
+	<bean id="weekCardVipService" class="com.camelgames.doomsdayserver.service.WeekCardVipService" autowire="byName"></bean>
+	<bean id="botDetectService" class="com.camelgames.doomsdayserver.service.BotDetectService" autowire="byName"/>
+	<bean id="botDetectV2Service" class="com.camelgames.doomsdayserver.service.antibot.BotDetectV2Service" autowire="byName"/>
+	<bean id="botDetectV3Service" class="com.camelgames.doomsdayserver.service.antibot.BotDetectV3Service" autowire="byName"/>	
+	<bean id="botDetectV4Service" class="com.camelgames.doomsdayserver.service.antibot.BotDetectV4Service" autowire="byName"/>
+	<bean id="tdCheaterDetectService" class="com.camelgames.doomsdayserver.service.TDCheaterDetectService" autowire="byName"/>
+	<bean id="offlineUserDetectService" class="com.camelgames.doomsdayserver.service.OfflineUserDetectService" autowire="byName"/>
+	<bean id="offlineUserDetectServiceV2" class="com.camelgames.doomsdayserver.service.OfflineUserDetectServiceV2" autowire="byName"/>
+	<bean id="simulatorUserDetectService" class="com.camelgames.doomsdayserver.service.SimulatorUserDetectService" autowire="byName"/>
+	<bean id="popPanelActivityService" class="com.camelgames.doomsdayserver.service.PopPanelActivityService" autowire="byName"/>
+	<bean id="updateVersionActivityService" class="com.camelgames.doomsdayserver.service.UpdateVersionActivityService" autowire="byName"/>
+	<bean id="catchFishActivityService" class="com.camelgames.doomsdayserver.service.CatchFishActivityService" autowire="byName"/>
+	<bean id="catchFishHistoryService" class="com.camelgames.doomsdayserver.service.CatchFishHistoryService" autowire="byName"/>
+	<bean id="fourthAnniversaryActivityService" class="com.camelgames.doomsdayserver.service.FourthAnniversaryActivityService" autowire="byName"/>
+	<bean id="fourthAnniversaryBpActivityService" class="com.camelgames.doomsdayserver.service.FourthAnniversaryBpActivityService" autowire="byName"/>
+	<bean id="fourthAnniversaryAnnalsActivityService" class="com.camelgames.doomsdayserver.service.FourthAnniversaryAnnalsActivityService" autowire="byName"/>
+	<bean id="collectHeroActivityService" class="com.camelgames.doomsdayserver.service.CollectHeroActivityService" autowire="byName"/>
+	<bean id="popPanelSuitActivityService" class="com.camelgames.doomsdayserver.service.PopPanelSuitActivityService" autowire="byName"/>
+	<bean id="emergencyTrainingActivityService" class="com.camelgames.doomsdayserver.service.EmergencyTrainingActivityService" autowire="byName"/>
+	<bean id="emergencyTrainingArmyService" class="com.camelgames.doomsdayserver.service.EmergencyTrainingArmyService" autowire="byName"/>
+	<bean id="uraniumWishCardActivityService" class="com.camelgames.doomsdayserver.service.UraniumWishCardActivityService" autowire="byName"/>
+	<bean id="commonPopPanelActivityService" class="com.camelgames.doomsdayserver.service.CommonPopPanelActivityService" autowire="byName"/>
+	<bean id="heroLotteryActivityService" class="com.camelgames.doomsdayserver.service.HeroLotteryActivityService" autowire="byName"/>
+	
+	<bean id="activityConfManager" class="com.camelgames.doomsdayserver.service.activity.ActivityConfManager" autowire="byName" init-method="init">
+		<property name="managerList">
+			<list>
+				<bean class="com.camelgames.doomsdayserver.service.activity.cycle.CycleGroupRankActManager"/>
+				<bean class="com.camelgames.doomsdayserver.configs.PaymentConfManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CityMineAddActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.MapMineAddActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.KillMonsterAddActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CityMineExtraActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.MapMineExtraActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.KillMonsterExtraActivityManager"/>
+
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AccumulatePaymentActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.item.ExchangeActivityManager"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.item.LotteryActivityManager"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.InviteDisplayManager"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.ActivityMonsterManager"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.TextActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.NPC4ExtraActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LoginRewardActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.VisitNpcActivityManager"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.HotSaleManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.cumulativelogin.CumulativeLoginActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.ActCollectionActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.AcCumuLoginActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.actcollectionfornewuser.AcClActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.dungeonexplorer.DungeonExplorerActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.teamracing.TeamRacingActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.ConnectLineActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.BigHitActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.blackfriday.CumuLoginActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WaterMonsterActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AccumulateConsumeActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AlliVsActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LabaActivityManager"
+					  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CrossLabaActivityManager"
+					  autowire="byName"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.OpenServerActivityManager"
+                      autowire="byName"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.Npc6ActivityManager"
+                      autowire="byName"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.SpaceWarActivityManager"
+                      autowire="byName"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.QuestionSurveyActivityManager"
+                      autowire="byName"/>
+                <bean class="com.camelgames.doomsdayserver.service.activity.common.UserPromoteTaskActivityManager"
+                      autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.OpenFundActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.OpenWishActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LoopPaymentActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LoopConsumeActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.OpenCustomActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.OpenPowerActManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.RealmTaskActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FirstPayActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WorldBossActivityManager" autowire="byName" init-method="init" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WorldBossNewActivityManager" autowire="byName" init-method="init"/>		
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ArtifactBossActivityManager" autowire="byName"/>			
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CastleUpgradeActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.RealmExciteActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LuckyDrawActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AccumulatePaymentItemActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SlaughterCarnivalActivityManager" autowire="byName"/>				
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FollowCamelActivityManager"></bean>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ContinuePayActivityManager"></bean>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AuctionActivityManager"></bean>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.Lottery10ActivityManager"></bean>				
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SurveyQueAnsActivityManager"></bean>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ChristmasGiftActivityManager" autowire="byName"/>				
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ImageTextActivityManager"></bean>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.BattlePassActivityManager" autowire="byName"/>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.LegendWarActivityManager" autowire="byName"/>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AllianceRechargeActivityManager" autowire="byName"/>					
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.DecorateChrisTreeActivityManager"></bean>
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.NewBattlePassActivityManager" autowire="byName"/>	
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.FeedBoxActivityManager"></bean>
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.ExpeditionWarActivityManager"></bean>
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.InCityWarActivityManager"/>
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.AllianceTreasureActivityManager" autowire="byName"/>
+			    <bean class="com.camelgames.doomsdayserver.service.activity.common.NewLotteryActivityManager"  autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SuperCarnivalActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SuperCarnivalIndependentActivityManager" autowire="byName"/>				
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SuperCycleActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SuperCycleTextActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AllianceBountyActivityManager" autowire="byName"/>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.OpenPowerImproveActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ThirdAnniversaryActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ValleyWarActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.threekingdom.ThreeKingdomActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ThirdAnniversaryActivityManager" autowire="byName"/>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FestivalOrnamentActivityManager" autowire="byName"/>	
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.GroupPurchasingActivityManager" autowire="byName"/>		
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.PopPanelActivityManager" autowire="byName"/>		
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.UpdateVersionActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CatchFishActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.BuildActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FourthAnniversaryBpActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FourthAnniversaryAnnalsActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AnniversaryCakeActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.MonopolyManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CollectHeroActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.MainCityBPActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPayBonusActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.RoyalWarActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.PopPanelSuitActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CommunityActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.EmergencyTrainingActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.ExpireNotificationActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.AccumulateWebActivityManager" autowire="byName"/>
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FifthAnniversaryBpActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.UraniumWishCardActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.HeroLotteryActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.CommonPopPanelActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.FifthAnniversaryGiveFlowerActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SurpriseBoxActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SurvivalWarActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPosterActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.UnrivaledMonthlyActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.SurpriseBoxNewActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPaymentMonthlyActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPaymentInvitationActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPaymentLotteryActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebPaymentPackActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.WebWelfareActivityManager" autowire="byName" />
+				<bean class="com.camelgames.doomsdayserver.service.activity.common.DigTreasureActivityManager" autowire="byName" />
+			</list>
+		</property>
+	</bean>
+	
+	<bean id="modMailChecker" class="com.camelgames.doomsdayserver.service.mod.ModMailCheckManager" autowire="byName" init-method="init"/>
+	<bean id="modUserChecker" class="com.camelgames.doomsdayserver.service.mod.ModUserCheckManager" autowire="byName" init-method="init"/>
+	<bean id="systemConfigService" class="com.camelgames.doomsdayserver.service.SystemConfigService" autowire="byName"/>
+	<bean id="groupActRankBoardService" class="com.camelgames.doomsdayserver.service.activity.cycle.rankborad.CycleRankBoardService" autowire="byName"/>
+	<bean id="towerManager" class="com.camelgames.doomsdayserver.world.TowerManager" autowire="byName"/>
+
+	<bean id="eventLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="event_log" />
+	</bean>
+
+	<bean id="requestLogger" class="com.camelgames.doomsdayserver.log.EventLogger" autowire="byName">
+		<property name="tableName" value="request_log" />
+	</bean>
+	<bean id="rewardLogger" class="com.camelgames.doomsdayserver.log.RewardLogger" autowire="byName">
+		<property name="tableName" value="reward_log" />
+	</bean>
+	<bean id="snapshotLogger" class="com.camelgames.doomsdayserver.log.SnapshotLogger" autowire="byName">
+		<property name="tableName" value="snapshot" />
+	</bean>
+	<bean id="allianceDonateLogService" class="com.camelgames.doomsdayserver.service.AllianceDonateLogService" autowire="byName"/>
+	<bean id="battleLogger" class="com.camelgames.doomsdayserver.log.BattleLogger" autowire="byName">
+		<property name="tableName" value="battle_log" />
+	</bean>
+	
+	<bean id="battleStatLogger" class="com.camelgames.doomsdayserver.log.BattleStatLogger" autowire="byName">
+		<property name="tableName" value="battle_stat_log" />
+	</bean>
+
+	<bean id="battleStatPveLogger" class="com.camelgames.doomsdayserver.log.BattleStatPveLogger" autowire="byName">
+		<property name="tableName" value="battle_stat_pve_log" />
+	</bean>
+
+	<bean id="ioDebugLogger" class="com.camelgames.doomsdayserver.log.IODebugLogger" autowire="byName">
+		<property name="tableName" value="io_debug_log" />
+	</bean>
+	
+	<bean id="crossMessageTimeLogger" class="com.camelgames.doomsdayserver.log.CrossMessageTimeLogger" autowire="byName">
+		<property name="tableName" value="cross_message_time_log" />
+	</bean>
+	
+	<bean id="scheduleEventTimeLogger" class="com.camelgames.doomsdayserver.log.ScheduleEventTimeLogger" autowire="byName">
+		<property name="tableName" value="schedule_event_time_log" />
+	</bean>
+	
+	<bean id="entryObjectStatLogger" class="com.camelgames.doomsdayserver.log.EntryObjectStatLogger" autowire="byName">
+		<property name="tableName" value="entry_object_stat_log" />
+	</bean>
+
+	<bean id="tickerNoticeService" class="com.camelgames.doomsdayserver.service.TickerNoticeService" autowire="byName"/>
+	<bean id="userDataService" class="com.camelgames.doomsdayserver.service.UserDataService" autowire="byName"/>
+	<bean id="pushNotificationService" class="com.camelgames.doomsdayserver.service.PushNotificationService" autowire="byName" init-method="init"/>
+
+	<bean id="userProtectService" class="com.camelgames.doomsdayserver.service.UserProtectService" autowire="byName"/>
+	<bean id="userDailyTaskService" class="com.camelgames.doomsdayserver.service.UserDailyTaskService" autowire="byName"/>
+	<bean id="skillService" class="com.camelgames.doomsdayserver.service.skills.SkillService" autowire="byName"/>
+	<bean id="accountExtService" class="com.camelgames.doomsdayserver.service.AccountExtService" autowire="byName"/>
+
+	<bean id="kingdomWarService" class="com.camelgames.doomsdayserver.service.kingdomwar.KingdomWarService" autowire="byName"/>
+	<bean id="worshipService" class="com.camelgames.doomsdayserver.service.WorshipService" autowire="byName"/>
+	<bean id="kingdomService" class="com.camelgames.doomsdayserver.service.kingdomwar.KingdomService" autowire="byName"/>
+	<bean id="userTagService" class="com.camelgames.doomsdayserver.service.UserTagService" autowire="byName"/>
+	<bean id="inviteService" class="com.camelgames.doomsdayserver.service.InviteService" autowire="byName"/>
+	<bean id="userReviewPopService" class="com.camelgames.doomsdayserver.service.UserReviewPopService" autowire="byName"/>
+	<bean id="reportService" class="com.camelgames.doomsdayserver.service.ReportService" autowire="byName"/>
+	<bean id="allianceRelationRequestService" class="com.camelgames.doomsdayserver.service.alliance.AllianceRelationRequestService" autowire="byName"/>
+	<bean id="userSeaShopService" class="com.camelgames.doomsdayserver.service.UserSeaShopService" autowire="byName"/>
+	<bean id="modService" class="com.camelgames.doomsdayserver.service.mod.ModService" autowire="byName"/>
+	<bean id="userDonateLogService" class="com.camelgames.doomsdayserver.service.UserDonateLogService" autowire="byName"/>
+	<bean id="allianceGroupService" class="com.camelgames.doomsdayserver.service.AllianceGroupService" autowire="byName"/>
+	<bean id="feedbackService" class="com.camelgames.doomsdayserver.service.FeedbackService" autowire="byName"/>
+	<bean id="drawService" class="com.camelgames.doomsdayserver.service.DrawService" autowire="byName"/>
+	<bean id="bindservice" class="com.camelgames.doomsdayserver.service.BindPhoneService" autowire="byName"/>
+	<bean id="gmService" class="com.camelgames.doomsdayserver.service.GMService" autowire="byName"/>
+	<bean id="antiBotCaptchaService" class="com.camelgames.doomsdayserver.service.AntiBotCaptchaService" autowire="byName"/>
+	<bean id="cheaterService" class="com.camelgames.doomsdayserver.service.CheaterService" autowire="byName"/>
+	<bean id="alliBattleFlagService" class="com.camelgames.doomsdayserver.service.AlliBattleFlagService" autowire="byName"/>
+	<bean id="alliBattleSpyService" class="com.camelgames.doomsdayserver.service.AlliBattleSpyService" autowire="byName"/>
+	<bean id="alliBattleItemService" class="com.camelgames.doomsdayserver.service.AlliBattleItemService" autowire="byName"/>
+
+	<bean id="allianceRaidService" class="com.camelgames.doomsdayserver.raid.AllianceRaidService" autowire="byName"/>
+	<bean id="allianceRaidFlagService" class="com.camelgames.doomsdayserver.raid.AllianceRaidFlagService" autowire="byName"/>
+	<bean id="allianceRaidArmyService" class="com.camelgames.doomsdayserver.raid.AllianceRaidArmyService" autowire="byName"/>
+	<bean id="alliPveWarService" class="com.camelgames.doomsdayserver.raid.AlliancePveWarService" autowire="byName"/>
+	<bean id="battleLogic" class="com.camelgames.doomsdayserver.raid.battlelogic.AlliPveBattleLogic" autowire="byName"/>
+
+	<bean id="pveWatcherManager" class="com.camelgames.doomsdayserver.world.WorldAlliPveWatcherManager" autowire="byName"/>
+	<bean id="battleFieldLoader" class="com.camelgames.doomsdayserver.raid.battlelogic.BattleFieldWorldLoarder" autowire="byName"/>
+
+
+	<bean id="battleFiledMarchService" class="com.camelgames.doomsdayserver.raid.battlelogic.AlliPveMarchingService" autowire="byName"/>
+	<bean id="battleFiledBattleService" class="com.camelgames.doomsdayserver.raid.battlelogic.AlliPveBattleService" autowire="byName"/>
+	<bean id="battleFiledBattleResultService" class="com.camelgames.doomsdayserver.raid.battlelogic.AlliPveBattleResultService" autowire="byName"/>
+	<bean id="alliTroopService" class="com.camelgames.doomsdayserver.service.AlliPveTroopService" autowire="byName"/>
+	<bean id="battleFiledWarService" class="com.camelgames.doomsdayserver.raid.AlliancePveWarService" autowire="byName"/>
+	<bean id="battleFieldReplayService" class="com.camelgames.doomsdayserver.raid.AlliancePveReplayService" autowire="byName"/>
+	<bean id="battleViewService" class="com.camelgames.doomsdayserver.raid.BattleFieldViewService" autowire="byName"/>
+	<bean id="visitNpcService" class="com.camelgames.doomsdayserver.service.VisitNpcService" autowire="byName"/>
+	<bean id="alliVsFlagService" class="com.camelgames.doomsdayserver.race.AlliVsFlagService" autowire="byName"/>
+	<bean id="UserPrayerDonateLogService" class="com.camelgames.doomsdayserver.service.UserPrayerDonateLogService" autowire="byName"/>
+	<bean id="allianceSkillService" class="com.camelgames.doomsdayserver.service.alliance.AllianceSkillService" autowire="byName"/>
+	<bean id="allianceBuffService" class="com.camelgames.doomsdayserver.service.alliance.AllianceBuffService" autowire="byName"/>	
+	<bean id="userUndeadSoldierService" class="com.camelgames.doomsdayserver.service.UserUndeadSoldierService" autowire="byName"/>
+	<bean id="randomTaskService" class="com.camelgames.doomsdayserver.service.RandomTaskService" autowire="byName"/>
+
+	<bean id="crossKingdomWarFlagService" class="com.camelgames.doomsdayserver.crosskingdomwar.CrossKingdomWarFlagService" autowire="byName"/>
+	<bean id="crossKingdomWarUserService" class="com.camelgames.doomsdayserver.crosskingdomwar.CrossKingdomWarUserService" autowire="byName"/>
+	<bean id="labaService" class="com.camelgames.doomsdayserver.service.LabaService" autowire="byName"/>
+	<bean id="petService" class="com.camelgames.doomsdayserver.service.PetService" autowire="byName"/>
+	<bean id="openServerActivityService" class="com.camelgames.doomsdayserver.service.OpenServerActivityService" autowire="byName"/>
+	<bean id="npc6ActivityService" class="com.camelgames.doomsdayserver.service.Npc6ActivityService" autowire="byName"/>
+	<bean id="remKillService" class="com.camelgames.doomsdayserver.service.RemKillService" autowire="byName"/>
+
+	<bean id="userBadgeItemService" class="com.camelgames.doomsdayserver.service.UserBadgeItemService" autowire="byName"/>
+	<bean id="userBadgeBuffService" class="com.camelgames.doomsdayserver.service.UserBadgeBuffService" autowire="byName"/>
+	<bean id="kingdomMemberRequestService" class="com.camelgames.doomsdayserver.service.kingdomwar.KingdomMemberRequestService" autowire="byName"/>
+	<bean id="userMarketDataService" class="com.camelgames.doomsdayserver.service.UserMarketDataService" autowire="byName"/>
+
+	<bean id="spaceWarFlagService" class="com.camelgames.doomsdayserver.spacewar.SpaceWarFlagService" autowire="byName"/>
+
+	<bean id="allianceMissionService" class="com.camelgames.doomsdayserver.service.alliance.AllianceMissionService" autowire="byName"/>
+	<bean id="allianceSummonService" class="com.camelgames.doomsdayserver.service.alliance.AllianceSummonService" autowire="byName"/>
+	<bean id="allianceRedPackageService" class="com.camelgames.doomsdayserver.service.AllianceRedPackageService" autowire="byName"/>
+	<bean id="treasureService" class="com.camelgames.doomsdayserver.service.TreasureService" autowire="byName"/>
+	<bean id="openFundActivityService" class="com.camelgames.doomsdayserver.service.OpenFundActivityService" autowire="byName"/>
+	<bean id="openWishActivityService" class="com.camelgames.doomsdayserver.service.OpenWishActivityService" autowire="byName"/>
+	<bean id="loopMojoActivityService" class="com.camelgames.doomsdayserver.service.LoopMojoActivityService" autowire="byName"/>
+	<bean id="userPveChapterService" class="com.camelgames.doomsdayserver.service.UserPveChapterService" autowire="byName"/>
+	<bean id="userBindIDCardService" class="com.camelgames.doomsdayserver.service.UserBindIDCardService" autowire="byName"/>
+	<bean id="openCustomActivityService" class="com.camelgames.doomsdayserver.service.OpenCustomActivityService" autowire="byName"/>
+	<bean id="systemPushNotificationService" class="com.camelgames.doomsdayserver.service.SystemPushNotificationService" autowire="byName"/>
+	<bean id="worldStageService" class="com.camelgames.doomsdayserver.service.WorldStageService" autowire="byName"/>
+	<bean id="userStageTaskService" class="com.camelgames.doomsdayserver.service.UserStageTaskService" autowire="byName"></bean>
+	<bean id="openPowerActService" class="com.camelgames.doomsdayserver.service.OpenPowerActService" autowire="byName"/>
+	<bean id="userRealmTaskService" class="com.camelgames.doomsdayserver.service.UserRealmTaskService" autowire="byName"/>	
+	<bean id="viceCityWarService" class="com.camelgames.doomsdayserver.service.citywar.ViceCityWarService" autowire="byName"/>		
+	<bean id="UserAchieveService" class="com.camelgames.doomsdayserver.service.UserAchieveService" autowire="byName"/>
+	<bean id="weekCardService" class="com.camelgames.doomsdayserver.service.WeekCardService" autowire="byName"/>
+	<bean id="operateLogService" class="com.camelgames.doomsdayserver.service.OperateLogService" autowire="byName"/>
+	<bean id="userFirstPayService" class="com.camelgames.doomsdayserver.service.UserFirstPayService"	autowire="byName"/>					
+	<bean id="UserDiligenceService" class="com.camelgames.doomsdayserver.service.UserDiligenceService"	autowire="byName"/>					
+	<bean id="batchOperationService" class="com.camelgames.doomsdayserver.service.BatchOperationService"	autowire="byName"/>
+	<bean id="serverShieldLogService" class="com.camelgames.doomsdayserver.service.ServerShieldLogService" autowire="byName"/>
+	<bean id="worldBossService" class="com.camelgames.doomsdayserver.service.WorldBossService" autowire="byName"/>	
+	<bean id="userSeaShopService2" class="com.camelgames.doomsdayserver.service.UserSeaShopService2" autowire="byName"/>
+	<bean id="userPackageGiftService" class="com.camelgames.doomsdayserver.service.UserPackageGiftService" autowire="byName"/>
+	<bean id="artifactBossService" class="com.camelgames.doomsdayserver.service.ArtifactBossService" autowire="byName"/>
+	<bean id="allianceDailyBossService" class="com.camelgames.doomsdayserver.service.AllianceDailyBossService" autowire="byName"/>	
+	<bean id="castleUpgradeActivityService" class="com.camelgames.doomsdayserver.service.CastleUpgradeActivityService" autowire="byName"/>
+	<bean id="allianceStageTaskService" class="com.camelgames.doomsdayserver.service.AllianceStageTaskService" autowire="byName"/>
+	<bean id="userRealmExciteService" class="com.camelgames.doomsdayserver.service.UserRealmExciteService" autowire="byName"/>
+	<bean id="fadeCardService" class="com.camelgames.doomsdayserver.service.FadeCardService" autowire="byName"/>
+	<bean id="monthCardService" class="com.camelgames.doomsdayserver.service.MonthCardService" autowire="byName"/>
+	<bean id="uraniumCardService" class="com.camelgames.doomsdayserver.service.UraniumCardService" autowire="byName"/>
+	<bean id="luckyDrawActivityService" class="com.camelgames.doomsdayserver.service.LuckyDrawActivityService" autowire="byName"/>
+	<bean id="allianceAgendaService" class="com.camelgames.doomsdayserver.service.AllianceAgendaService" autowire="byName"/>
+	<bean id="alliBattleLiveService" class="com.camelgames.doomsdayserver.service.AlliBattleLiveService" autowire="byName"/>
+	<bean id="slaughterCarnivalActivityService" class="com.camelgames.doomsdayserver.service.SlaughterCarnivalActivityService" autowire="byName"/>	
+	<bean id="followCamelService" class="com.camelgames.doomsdayserver.service.FollowCamelService" autowire="byName"/>
+	<bean id="activityAuctionService" class="com.camelgames.doomsdayserver.service.ActivityAuctionService" autowire="byName"/>
+	<bean id="towerDefenceService" class="com.camelgames.doomsdayserver.service.TowerDefenceService" autowire="byName"/>
+	<bean id="lottery10Service" class="com.camelgames.doomsdayserver.service.Lottery10Service" autowire="byName"></bean>
+	<bean id="userSurveyQueAnsService" class="com.camelgames.doomsdayserver.service.UserSurveyQueAnsService" autowire="byName"></bean>
+	<bean id="zombiePetService" class="com.camelgames.doomsdayserver.service.ZombiePetService" autowire="byName"></bean>
+	<bean id="inCityTDService" class="com.camelgames.doomsdayserver.service.InCityTDService" autowire="byName"></bean>	
+	<bean id="AllianceMarchSpeedPackageService" class="com.camelgames.doomsdayserver.service.AllianceMarchSpeedPackageService" autowire="byName"/>
+	<bean id="battlePassService" class="com.camelgames.doomsdayserver.service.BattlePassService" autowire="byName"/>
+	<bean id="legendService" class="com.camelgames.doomsdayserver.legendwar.LegendService" autowire="byName"></bean>
+	<bean id="decorateChrisTreeService" class="com.camelgames.doomsdayserver.service.newPortfolioActivities.DecorateChrisTreeService" autowire="byName"></bean>
+	<bean id="crossMineLocalService" class="com.camelgames.doomsdayserver.crossmine.CrossMineLocalService" autowire="byName"/>	
+	<bean id="newBattlePassService" class="com.camelgames.doomsdayserver.service.NewBattlePassService" autowire="byName"/>
+	<bean id="feedBoxActivityService" class="com.camelgames.doomsdayserver.service.FeedBoxActivityService" autowire="byName"/>
+	<bean id="messageAuditService" class="com.camelgames.doomsdayserver.service.MessageAuditService"	autowire="byName"/>
+    <bean id="userBindEmailService" class="com.camelgames.doomsdayserver.service.UserBindEmailService"
+          autowire="byName"/>
+    <bean id="dungeonExplorerService"
+          class="com.camelgames.doomsdayserver.service.dungeonexplorer.DungeonExplorerService" autowire="byName"/>
+    <bean id="dungeonExplorerBattleResultService"
+          class="com.camelgames.doomsdayserver.service.dungeonexplorer.DungeonExplorerBattleResultService"
+          autowire="byName"/>
+    <bean id="cumulativeLoginService"
+          class="com.camelgames.doomsdayserver.service.cumulativelogin.CumulativeLoginService" autowire="byName"/>
+    <bean id="inCityWarActivityService" class="com.camelgames.doomsdayserver.service.InCityWarActivityService"
+          autowire="byName"/>
+    <bean id="AllianceTreasureActivityService"
+          class="com.camelgames.doomsdayserver.service.AllianceTreasureActivityService" autowire="byName"/>
+    <bean id="titanService" class="com.camelgames.doomsdayserver.service.TitanService" autowire="byName"/>
+    <bean id="NewLotteryActivityService" class="com.camelgames.doomsdayserver.service.NewLotteryActivityService"
+          autowire="byName"/>
+    <bean id="AllianceBountyActivityService" class="com.camelgames.doomsdayserver.service.AllianceBountyActivityService"
+          autowire="byName"/>
+    <bean id="matrixService" class="com.camelgames.doomsdayserver.service.MatrixService" autowire="byName"/>
+    <bean id="teamRacingActivityService" class="com.camelgames.doomsdayserver.service.teamracing.TeamRacingService"
+          autowire="byName"/>
+    <bean id="teamRacingActivityMotorService"
+          class="com.camelgames.doomsdayserver.service.teamracing.TeamRacingMotorService" autowire="byName"/>
+    <bean id="armamentService" class="com.camelgames.doomsdayserver.service.ArmamentService" autowire="byName"/>
+    <bean id="openPowerImproveActivityService" class="com.camelgames.doomsdayserver.service.OpenPowerImproveActivityService" autowire="byName"/>
+	<bean id="userBindGiftcardService" class="com.camelgames.doomsdayserver.service.UserBindGiftcardService" autowire="byName"/>
+	<bean id="userPowerAssessService" class="com.camelgames.doomsdayserver.service.UserPowerAssessService" autowire="byName"/>
+	<bean id="userMergeChangeNameService" class="com.camelgames.doomsdayserver.service.UserMergeChangeNameService" autowire="byName"/>
+	<bean id="uraniumMonsterService" class="com.camelgames.doomsdayserver.service.UraniumMonsterService" autowire="byName"/>
+	<bean id="AnniversaryService" class="com.camelgames.doomsdayserver.service.AnniversaryService" autowire="byName"/>
+	<bean id="valleyWarService" class="com.camelgames.doomsdayserver.valleywar.ValleyWarService" autowire="byName" />
+	<bean id="threeKingdomService" class="com.camelgames.doomsdayserver.threekingdom.ThreeKingdomService" autowire="byName" />
+	<bean id="decorateService" class="com.camelgames.doomsdayserver.service.DecorateService" autowire="byName"/>
+	<bean id="groupPurchasingService" class="com.camelgames.doomsdayserver.grouppurchasing.GroupPurchasingService" autowire="byName" />
+	<bean id="kingdomBuffService" class="com.camelgames.doomsdayserver.service.kingdomwar.KingdomBuffService" autowire="byName"/>	
+	<bean id="gmMessageService" class="com.camelgames.doomsdayserver.service.GmMessageService" autowire="byName"/>
+	<bean id="buildActivityService" class="com.camelgames.doomsdayserver.buildActivity.BuildActivityService" autowire="byName" />
+	<bean id="monopolyService" class="com.camelgames.doomsdayserver.service.MonopolyService" autowire="byName" />
+	<bean id="popularityService" class="com.camelgames.doomsdayserver.service.PopularityService" autowire="byName" />
+	<bean id="mainCityBPActivityService" class="com.camelgames.doomsdayserver.service.MainCityBPActivityService" autowire="byName"/>
+	<bean id="webPayBonusActivityService" class="com.camelgames.doomsdayserver.service.WebPayBonusActivityService" autowire="byName"/>
+	<bean id="fighterService" class="com.camelgames.doomsdayserver.service.FighterService" autowire="byName"/>
+	<bean id="royalWarService" class="com.camelgames.doomsdayserver.royalwar.RoyalWarService" autowire="byName" />
+	<bean id="UserNewMiniGameService" class="com.camelgames.doomsdayserver.service.newminigame.UserNewMiniGameService" autowire="byName" />
+	<bean id="UnrivaledCheaterDetectService" class="com.camelgames.doomsdayserver.service.newminigame.UnrivaledCheaterDetectService" autowire="byName" />
+	<bean id="userDeviceService" class="com.camelgames.doomsdayserver.service.UserDeviceService" autowire="byName" />
+	<bean id="userDeviceXpService" class="com.camelgames.doomsdayserver.service.UserDeviceXpService" autowire="byName" />
+	<bean id="userCityCodeService" class="com.camelgames.doomsdayserver.service.UserCityCodeService" autowire="byName" />
+	<bean id="userCityCodeXpService" class="com.camelgames.doomsdayserver.service.UserCityCodeXpService" autowire="byName" />
+	<bean id="fifthAnniversaryBpActivityService" class="com.camelgames.doomsdayserver.service.FifthAnniversaryBpActivityService" autowire="byName" />
+	<bean id="FifthAnniversaryGiveFlowerService" class="com.camelgames.doomsdayserver.service.FifthAnniversaryGiveFlowerService" autowire="byName" />
+	<bean id="SurpriseBoxService" class="com.camelgames.doomsdayserver.service.SurpriseBoxService" autowire="byName" />
+	<bean id="SurpriseBoxNewService" class="com.camelgames.doomsdayserver.service.SurpriseBoxNewService" autowire="byName" />
+	<bean id="survivalWarService" class="com.camelgames.doomsdayserver.survivalwar.SurvivalWarService" autowire="byName" />
+	<bean id="UnrivaledMonthlyActivityService" class="com.camelgames.doomsdayserver.service.newminigame.UnrivaledMonthlyActivityService" autowire="byName" />
+	<bean id="WebPaymentLotteryService" class="com.camelgames.doomsdayserver.service.WebPaymentLotteryActivityService" autowire="byName" />
+	<bean id="WebPaymentPackService" class="com.camelgames.doomsdayserver.service.WebPaymentPackActivityService" autowire="byName" />
+	<bean id="ExpeditionWarPrepareService" class="com.camelgames.doomsdayserver.service.ExpeditionWarPrepareService" autowire="byName" />
+	<bean id="expeditionWarService" class="com.camelgames.doomsdayserver.expeditionwar.ExpeditionWarService" autowire="byName" />
+</beans>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>68419592</gid>
+    <pickColor>1,2,3,4,5,6</pickColor>
+    <pickEffect>1</pickEffect>
+  </item>
+  <item>
+    <gid>68419593</gid>
+    <pickColor>1,2,3,4,5,6</pickColor>
+    <pickEffect>1,2</pickEffect>
+  </item>
+  <item>
+    <gid>68419594</gid>
+    <pickColor>1,2,3,4,5,6</pickColor>
+    <pickEffect>1,2,3</pickEffect>
+  </item>
+  <item>
+    <gid>68419595</gid>
+    <pickColor>1,2,3,4,5,6</pickColor>
+    <pickEffect>1,2,3,4</pickEffect>
+  </item>
+</root>

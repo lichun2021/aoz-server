@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.v1 = mp.v1
+    self.v2 = mp.v2
+    self.v3 = mp.v3
+end
+
+return class

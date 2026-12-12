@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.discount = mp.d
+    self.off = mp.o
+    self.price = mp.p
+    self.score = mp.s
+end
+
+return class

@@ -1,0 +1,27 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliBattleCommandType = mp.abct
+    self.alliBattleReportId = mp.abr
+    self.allianceId = mp.aid
+    self.atUserName = mp.at_user
+    self.cityWarPoint = mp.c_p
+    self.id = mp.cid
+    self.drawId = mp.draw_id
+    self.extData = mp.ed
+    self.emoji = mp.emoji
+    self.festival = mp.f
+    self.gif = mp.gif
+    self.message = mp.msg
+    self.message2 = mp.msg2
+    self.redPackageId = mp.rp_id
+    self.redPackageStatus = mp.rp_st
+    self.sharePos = mp.s
+    self.sender = mp.sender
+    self.type = mp.t
+    self.teamId = mp.tid
+    self.sendTime = mp.time
+end
+
+return class

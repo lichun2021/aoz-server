@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attack = mp.a
+    self.str1 = mp.s1
+    self.str2 = mp.s2
+    self.win = mp.w
+    self.xp = mp.x
+end
+
+return class

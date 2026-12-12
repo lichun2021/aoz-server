@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.burningTimeLeft = mp.b_t
+    self.burning = mp.burn
+    self.hp = mp.hp
+    self.puppetMap = mp.p_m
+end
+
+return class

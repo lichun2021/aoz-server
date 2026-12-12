@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.g
+    self.minLevel = mp.l
+    self.rewrads = mp.r
+    self.soldierCount = mp.s_c
+    self.soliderStr = mp.s_o
+    self.soldierPower = mp.s_pow
+    self.totalRewards = mp.tr
+end
+
+return class

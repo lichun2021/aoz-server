@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.boxId = mp.b_i
+    self.chapterId = mp.c_i
+    self.rewards = mp.r
+    self.star = mp.s
+end
+
+return class

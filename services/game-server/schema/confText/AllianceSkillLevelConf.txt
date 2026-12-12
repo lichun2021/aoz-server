@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.coolDown = mp.cd
+    self.costPoints = mp.cp
+    self.effectId = mp.eid
+    self.effectTime = mp.et
+    self.effectValue = mp.ev
+    self.level = mp.l
+    self.xp = mp.xp
+end
+
+return class

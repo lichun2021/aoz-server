@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildCostData = mp.bc
+    self.buildCostItemData = mp.bci
+    self.directComplete = mp.dc
+    self.destroyTime = mp.dt
+    self.effects = mp.effs
+    self.buildLv = mp.lv
+    self.preBuildingData = mp.preb
+    self.preTechData = mp.pret
+    self.power = mp.pwr
+    self.useTime = mp.ut
+end
+
+return class

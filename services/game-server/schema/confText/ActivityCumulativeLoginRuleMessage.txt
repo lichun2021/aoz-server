@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.days = mp.d
+    self.hero = mp.h
+    self.image1 = mp.i1
+    self.image2 = mp.i2
+    self.keyWords1 = mp.k1
+    self.keyWords2 = mp.k2
+    self.rewards = mp.rwd
+end
+
+return class

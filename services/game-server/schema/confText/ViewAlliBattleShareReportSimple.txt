@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atkStr = mp.a_s
+    self.defStr = mp.d_s
+    self.reportId = mp.rid
+    self.win = mp.win
+end
+
+return class

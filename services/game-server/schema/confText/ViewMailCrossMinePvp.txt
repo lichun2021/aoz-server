@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackerNodeId = mp.a_n_id
+    self.attackers = mp.atks
+    self.atkVictory = mp.atkv
+    self.defenderNodeId = mp.d_n_id
+    self.defenders = mp.defs
+    self.playBackId = mp.pbid
+    self.robResource = mp.rob
+end
+
+return class

@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effects = mp.effs
+    self.exp = mp.exp
+    self.fightPower = mp.f_p
+    self.healthLvel = mp.hea_lv
+    self.level = mp.lv
+    self.newFunction = mp.n_f
+    self.name = mp.name
+    self.openConditon = mp.open_con
+    self.stage = mp.stage
+    self.totalTechCount = mp.to_t_c
+    self.value = mp.va
+end
+
+return class

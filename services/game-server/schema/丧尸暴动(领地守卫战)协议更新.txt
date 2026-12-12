@@ -1,0 +1,39 @@
+1. GlobalConf增加字段
+    int abjm(allianceBossJumpMinWave); //可以自动开启下一波的最少波数
+
+2. 增加api开启领地守卫战下一波
+Message RPCAllianceBossStartNext.Request<action=881030>
+{
+    CommonRequestMessage commReq(commonRequest);
+    int action(action);
+}
+
+Message RPCAllianceBossStartNext.Response<action=881030>
+{
+    int ai(antiIndulged);
+    CommonResponseMessage commResp(commonResponse);
+    int err(error);
+    int err_t(errorTime);
+    string err_text(errorText);
+    int sid(sid);
+    boolean succ(success);
+    int action(action);
+}
+
+
+3. ViewAllianceBossState 增加字段
+    long cnwt(clickNextWaveTimer); //离可以进行下一次点击还有多少秒
+    int w10(wave10);  //所在联盟打到过的最远波数
+
+4. 聊天增加
+ViewChat.t(type) 增加一个新的类型（注意这个类型和wao不同）
+        AllianceBossNext(34) // 开启下一轮领地boss
+
+同时针对AllianceBossNext这个类型
+ViewChat.ed是下面新添加的聊天结构，具体的定义和wao完全一致
+Message ViewAllianceChatExt
+{
+    string v1(v1);
+    string v2(v2);
+    string v3(v3);
+}

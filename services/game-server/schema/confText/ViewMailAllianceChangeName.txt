@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cheifName = mp.cn
+    self.fullName = mp.fn
+    self.shortName = mp.sn
+end
+
+return class

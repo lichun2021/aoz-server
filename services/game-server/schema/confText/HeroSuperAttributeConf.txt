@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectValues = mp.ev
+    self.fightPowers = mp.fp
+    self.gid = mp.gid
+    self.group = mp.grp
+    self.id = mp.id
+    self.rank = mp.rnk
+    self.tag = mp.tag
+    self.rankWeight = mp.wgt
+end
+
+return class

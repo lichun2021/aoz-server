@@ -1,0 +1,19 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.airdropTime = mp.air_dt
+    self.appearTime = mp.app_t
+    self.investigatePrice = mp.inv_price
+    self.investigateTime = mp.inv_time
+    self.joinLimit = mp.j_lim
+    self.joinRankRequirement = mp.j_r_req
+    self.marchTime = mp.mar_ti
+    self.airdropPoints = mp.ow_a_d_s
+    self.queue = mp.queue
+    self.soldierMax = mp.s_m
+    self.royalCureTimePercent = mp.sw_c_time_per
+    self.survivalWarFightTime = mp.sw_fight_time_len
+end
+
+return class

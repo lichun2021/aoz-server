@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.history = mp.his
+    self.leftCount = mp.lc
+    self.maxReward = mp.mr
+    self.maxRewardCount = mp.mrc
+    self.maxRewardGSCnt = mp.mrgscnt
+    self.maxRewardGSGid = mp.mrgsgid
+    self.maxRewardGSLvl = mp.mrgslvl
+    self.totalMojo = mp.tm
+    self.viewRewards = mp.vrwd
+    self.viewRewardsGS = mp.vrwdgs
+end
+
+return class

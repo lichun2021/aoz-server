@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.id
+    self.type = mp.t
+    self.time = mp.time
+    self.value1 = mp.v1
+    self.value2 = mp.v2
+    self.value3 = mp.v3
+    self.value4 = mp.v4
+    self.value5 = mp.v5
+    self.value6 = mp.v6
+end
+
+return class

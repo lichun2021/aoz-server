@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.exchanged = mp.ed
+    self.exchangeItems = mp.ei
+    self.exchangeTargetItem = mp.eti
+    self.id = mp.id
+end
+
+return class

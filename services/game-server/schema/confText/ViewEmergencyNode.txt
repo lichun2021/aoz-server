@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.eventType = mp.e_t
+    self.isChallenged = mp.ic
+    self.monster = mp.m
+    self.nodeId = mp.n
+    self.stageId = mp.s
+    self.status = mp.st
+end
+
+return class

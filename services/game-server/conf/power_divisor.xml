@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <building>9</building>
+    <equip>4</equip>
+    <titan>6</titan>
+    <zombie>3</zombie>
+    <hero>6</hero>
+    <fighter>3</fighter>
+  </item>
+</root>

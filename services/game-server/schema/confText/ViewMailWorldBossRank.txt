@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityNum = mp.num
+    self.rank = mp.rank
+    self.activityType = mp.type
+end
+
+return class

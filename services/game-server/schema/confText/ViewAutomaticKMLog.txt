@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.autoState = mp.auto
+    self.monsterLv = mp.m_lv
+    self.time = mp.time
+end
+
+return class

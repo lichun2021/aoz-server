@@ -1,0 +1,1 @@
+ALTER TABLE cross_user_army ADD fighter_skin_gid varchar(100) DEFAULT '';

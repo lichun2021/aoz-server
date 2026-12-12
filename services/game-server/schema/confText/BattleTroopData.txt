@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.armyId = mp.aid
+    self.arriveFrame = mp.ar_f
+    self.arriveTime = mp.ar_t
+    self.armySourceId = mp.asid
+    self.isAttack = mp.is_att
+    self.troopId = mp.tid
+    self.userView = mp.u_v
+    self.userId = mp.uid
+    self.warriors = mp.warrs
+end
+
+return class

@@ -1,0 +1,1 @@
+update `server_valve` set apple_sign_in=1;

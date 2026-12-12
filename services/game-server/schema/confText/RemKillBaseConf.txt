@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.gid = mp.gid
+    self.levelConfs = mp.lvs
+    self.levelMin = mp.m_lv
+    self.displayRewards = mp.r
+end
+
+return class

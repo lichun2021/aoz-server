@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.isHttpRequest = mp.httpRequest
+    self.id = mp.id
+    self.name = mp.name
+    self.params = mp.params
+    self.rewardExts = mp.rew_exts
+    self.rewards = mp.rewards
+    self.time = mp.t
+    self.timestamp = mp.ts
+    self.type = mp.ty
+    self.userId = mp.uid
+end
+
+return class

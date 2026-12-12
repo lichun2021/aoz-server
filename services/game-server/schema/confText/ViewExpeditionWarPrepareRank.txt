@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.commonRankIndex = mp.cri
+    self.commnRankScore = mp.crs
+    self.userId = mp.id
+    self.name = mp.n
+    self.thumbStatus = mp.st
+    self.thumbs = mp.th
+end
+
+return class

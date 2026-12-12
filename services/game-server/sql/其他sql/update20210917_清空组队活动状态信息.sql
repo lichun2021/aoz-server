@@ -1,0 +1,1 @@
+delete from team_racing_activity_state where activity_id > 0;

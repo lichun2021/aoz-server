@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceCityNodes = mp.acnds
+    self.additive = mp.adtv
+    self.activityMonster = mp.am
+    self.height = mp.height
+    self.serverId = mp.id
+    self.mineNodes = mp.mn
+    self.nodes = mp.nds
+    self.portalLines = mp.plns
+    self.removedPortalLineIds = mp.rm_plns
+    self.removedTroopIds = mp.rm_trps
+    self.simpleCities = mp.sc
+    self.troops = mp.trps
+    self.width = mp.width
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

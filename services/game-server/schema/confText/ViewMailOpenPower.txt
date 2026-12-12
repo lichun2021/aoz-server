@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cate = mp.c
+    self.v1 = mp.v1
+end
+
+return class

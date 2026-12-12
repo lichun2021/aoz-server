@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.hero1Gid = mp.h1_g
+    self.hero1SkinGid = mp.h1_sg
+    self.hero2Gid = mp.h2_g
+    self.hero2SkinGid = mp.h2_sg
+    self.hero2Unlock = mp.h2_u
+    self.hero3Gid = mp.h3_g
+    self.hero3SkinGid = mp.h3_sg
+    self.hero4Gid = mp.h4_g
+    self.hero4SkinGid = mp.h4_sg
+end
+
+return class

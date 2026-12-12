@@ -1,0 +1,58 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bossInfo = mp.a_b_info
+    self.attackMarchingCount = mp.a_c
+    self.allianceRelation = mp.a_r
+    self.actived = mp.act
+    self.allianceFlag = mp.af
+    self.ak = mp.ak
+    self.alliPortalGateStatus = mp.apgs
+    self.battleUsers = mp.b_users
+    self.belongAllianceId = mp.baid
+    self.battleId = mp.bid
+    self.buildLeftTime = mp.blt
+    self.burning = mp.bu
+    self.canAllianceTeleport = mp.cap
+    self.cityDecorationEffect = mp.cde
+    self.cityEffect = mp.ce
+    self.city = mp.ct
+    self.defenceMarchingCount = mp.d_c
+    self.defenceTroops = mp.d_t
+    self.enemyMarchingCount = mp.ec
+    self.effectSkin = mp.es
+    self.effectSkinExpireTime = mp.es_et
+    self.expireTime = mp.et
+    self.fog = mp.f
+    self.flagIconBox = mp.f_ib
+    self.flagIconBoxExpireTime = mp.f_ib_et
+    self.firstKillReward = mp.f_k_r
+    self.friendMarchingCount = mp.fc
+    self.heroCityBuffs = mp.h_c_b
+    self.hasKing = mp.h_k
+    self.hpPercent = mp.hpp
+    self.inBattle = mp.ib
+    self.id = mp.id
+    self.inAlliBattle = mp.in_ab
+    self.inAllianceBoss = mp.in_boss
+    self.isSelfAlliance = mp.isa
+    self.leftHp = mp.l_hp
+    self.level = mp.lv
+    self.royalNuclearCount = mp.r_nucl_c
+    self.recovering = mp.rec
+    self.royalCityBuffs = mp.royal_c_b
+    self.royalRank = mp.rw_r
+    self.shield = mp.s
+    self.score = mp.score
+    self.towerBuffs = mp.t_b
+    self.totalHp = mp.t_hp
+    self.titleEffect = mp.te
+    self.type = mp.ty
+    self.waitingAttackUsers = mp.wa_t
+    self.worshipData = mp.wd
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

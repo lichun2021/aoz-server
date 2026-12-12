@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.expireTime = mp.e
+    self.gid = mp.g
+    self.hasTip = mp.h_t
+    self.use = mp.u
+    self.unlock = mp.ul
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.index = mp.id
+    self.users = mp.users
+end
+
+return class

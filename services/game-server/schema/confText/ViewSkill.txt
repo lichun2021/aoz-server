@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.finishTime = mp.ft
+    self.gid = mp.gid
+    self.id = mp.id
+    self.status = mp.s
+    self.startTime = mp.st
+end
+
+return class

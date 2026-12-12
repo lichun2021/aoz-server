@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.canBuy = mp.cb
+    self.effectType = mp.e_t
+    self.effect = mp.eff
+    self.effect1 = mp.eff1
+    self.gid = mp.g
+    self.points = mp.p
+    self.price = mp.price
+    self.quality = mp.q
+    self.revive = mp.revive
+    self.sort = mp.s
+    self.type = mp.t
+    self.useInEmpty = mp.ue
+    self.useLimit = mp.use_limit
+    self.win = mp.win
+    self.winEffect = mp.win_eff
+end
+
+return class

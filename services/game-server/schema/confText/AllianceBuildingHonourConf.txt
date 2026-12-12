@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.duration = mp.d
+    self.effect = mp.e
+    self.gid = mp.g
+    self.serie = mp.s
+    self.text = mp.t
+end
+
+return class

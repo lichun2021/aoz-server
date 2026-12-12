@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.actId = mp.act_id
+    self.teamId = mp.id
+    self.limitColor = mp.l_c
+    self.limitLv = mp.l_l
+    self.colorAndLvs = mp.m
+    self.name = mp.n
+end
+
+return class

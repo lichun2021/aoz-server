@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.channels = mp.c
+    self.channelsId = mp.cid
+    self.eachTimeMojo = mp.etm
+    self.firstTimeMojo = mp.ftm
+    self.gid = mp.gid
+    self.mojo = mp.mojo
+    self.name = mp.n
+    self.oneDayMojo = mp.odm
+    self.rmbPrice = mp.rmb
+    self.type = mp.t
+    self.usdPrice = mp.usd
+end
+
+return class

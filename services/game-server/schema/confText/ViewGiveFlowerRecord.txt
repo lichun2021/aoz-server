@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.co
+    self.effectId = mp.e_i
+    self.isNew = mp.i_n
+    self.id = mp.id
+    self.sendTime = mp.s_t
+    self.viewUserSimple = mp.v_u_s
+end
+
+return class

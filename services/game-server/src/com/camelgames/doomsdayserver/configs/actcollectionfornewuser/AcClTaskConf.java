@@ -1,0 +1,58 @@
+package com.camelgames.doomsdayserver.configs.actcollectionfornewuser;
+
+import java.util.Collections;
+import java.util.List;
+
+import com.camelgames.doomsdayserver.bean.Reward;
+import com.camelgames.doomsdayserver.configs.ConfUtil;
+import com.camelgames.doomsdayserver.configs.Row;
+
+
+public class AcClTaskConf {
+
+    private int id;
+    private int type;
+    private int requirement;
+    private String icon;
+    private int location;
+    private int jump;
+    private List<Reward> rwds;
+
+    public void init(Row row) {
+        id = row.getCellByName("id").getInt();
+        type = row.getCellByName("type").getInt();
+        requirement = row.getCellByName("requirement").getInt();
+        icon = row.getCellByName("icon").getString();
+        location = row.getCellByName("location").getInt();
+        jump = row.getCellByName("jump").getInt();
+        rwds = Collections.unmodifiableList(ConfUtil.parseRewardStr(row.getCellByName("rewards").getString()));
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getType() {
+        return type;
+    }
+
+    public int getRequirement() {
+        return requirement;
+    }
+
+    public String getIcon() {
+        return icon;
+    }
+
+    public int getLocation() {
+        return location;
+    }
+
+    public int getJump() {
+        return jump;
+    }
+
+    public List<Reward> getRwds() {
+        return rwds;
+    }
+}

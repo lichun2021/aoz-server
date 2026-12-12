@@ -1,0 +1,1 @@
+delete from alli_battle_match_flag where server_id>490;

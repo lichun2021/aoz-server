@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.armament = mp.arm
+    self.academyTech = mp.atp
+    self.badge = mp.badge
+    self.building = mp.bp
+    self.decorate = mp.deco
+    self.defence = mp.dp
+    self.equip = mp.ep
+    self.fighter = mp.fi
+    self.hero = mp.h
+    self.lord = mp.lp
+    self.pet = mp.pet
+    self.troop = mp.tp
+    self.zombieGenePower = mp.z_g_p
+end
+
+return class

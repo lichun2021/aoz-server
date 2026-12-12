@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.buildGid = mp.bg
+    self.gid = mp.gid
+    self.icon = mp.icon
+    self.levelConfs = mp.lcf
+end
+
+return class

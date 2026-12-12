@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.burningTimeLeft = mp.b_t
+    self.burning = mp.burn
+    self.demolished = mp.demol
+    self.food = mp.food
+    self.id = mp.gid
+    self.hp = mp.hp
+    self.iron = mp.iron
+    self.rebuildTimeLeft = mp.r_t
+    self.sieged = mp.sg
+    self.soldiers = mp.slds
+    self.stone = mp.stone
+    self.type = mp.ty
+    self.wood = mp.wood
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.achieveCount = mp.achieve_c
+    self.currFinishCount = mp.curr_f_c
+    self.currVal = mp.curr_v
+    self.desc = mp.desc
+    self.id = mp.id
+    self.jump = mp.j
+    self.jumpType = mp.j_t
+    self.order = mp.order
+    self.score = mp.s
+    self.target = mp.t
+end
+
+return class

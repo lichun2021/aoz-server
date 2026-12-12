@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.id
+    self.levelValue1 = mp.l_v1
+    self.levelValue2 = mp.l_v2
+    self.levelValue3 = mp.l_v3
+    self.openLevel = mp.o_l
+    self.resource = mp.re
+    self.text = mp.text
+    self.text1 = mp.text1
+end
+
+return class

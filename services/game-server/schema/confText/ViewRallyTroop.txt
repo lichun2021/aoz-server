@@ -1,0 +1,33 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.automaticKillMonsterIndex = mp.akmi
+    self.blackLand = mp.bl
+    self.count = mp.c
+    self.fighterId = mp.f_id
+    self.from = mp.from
+    self.fromX = mp.from_x
+    self.fromY = mp.from_y
+    self.fromUser = mp.fusr
+    self.id = mp.id
+    self.leaderTroopId = mp.l_id
+    self.marchType = mp.mt
+    self.nodeSize = mp.n_s
+    self.pathNodes = mp.p_n
+    self.power = mp.power
+    self.resource = mp.res
+    self.scene = mp.scn
+    self.soldiers = mp.slds
+    self.status = mp.sta
+    self.totalTime = mp.t_t
+    self.timeleft = mp.tleft
+    self.targetNodeGid = mp.tn_gid
+    self.to = mp.to
+    self.toX = mp.to_x
+    self.toY = mp.to_y
+    self.toUser = mp.tusr
+    self.withdraw = mp.wdr
+end
+
+return class

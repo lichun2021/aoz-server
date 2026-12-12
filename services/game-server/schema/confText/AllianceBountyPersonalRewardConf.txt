@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bounty = mp.b
+    self.freeRewards = mp.free
+    self.level = mp.lv
+    self.paidRewards = mp.paid
+end
+
+return class

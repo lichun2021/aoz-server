@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.soldiers = mp.slds
+    self.undeads = mp.undeads
+    self.wounded = mp.wounded
+end
+
+return class

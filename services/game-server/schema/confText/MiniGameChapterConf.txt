@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.chapterId = mp.c_i
+    self.chapterName = mp.c_n
+    self.frontLevel = mp.f_l
+    self.order = mp.o
+    self.sceneId = mp.s_i
+    self.type = mp.t
+    self.unlock = mp.u
+end
+
+return class

@@ -1,0 +1,315 @@
+{
+  "elementDataList" : [
+    {
+      "id" : 0,
+      "type" : 1,
+      "dataType" : 0,
+      "dataId"   : 0,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 1,
+      "type" : 0,
+      "dataType" : 7,
+      "dataId"   : 701,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 2,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1311,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        1
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 3,
+      "type" : 0,
+      "dataType" : 10,
+      "dataId"   : 1001,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 4,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1309,
+      "randomEventID" : 1004,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 5,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1306,
+      "randomEventID" : 1004,
+      "randomConnection" : -1,
+      "connections"      : [
+        7,
+        13
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 6,
+      "type" : 0,
+      "dataType" : 2,
+      "dataId"   : 206,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 7,
+      "type" : 0,
+      "dataType" : 8,
+      "dataId"   : 802,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        8
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 8,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1308,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        3
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 9,
+      "type" : 2,
+      "dataType" : 1,
+      "dataId"   : 1315,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        12
+      ],
+      "children"         : [
+        13,
+        15,
+        11,
+        14
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 10,
+      "type" : 0,
+      "dataType" : 5,
+      "dataId"   : 21,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        2
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 11,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1303,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        19,
+        6
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 96
+    },
+    {
+      "id" : 12,
+      "type" : 0,
+      "dataType" : 9,
+      "dataId"   : 903,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        2
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 13,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1308,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 95
+    },
+    {
+      "id" : 14,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1314,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        10
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 98
+    },
+    {
+      "id" : 15,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1313,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        3
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 94
+    },
+    {
+      "id" : 16,
+      "type" : 0,
+      "dataType" : 5,
+      "dataId"   : 20,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 17,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1312,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        16,
+        4
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 18,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1304,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        20
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 19,
+      "type" : 0,
+      "dataType" : 1,
+      "dataId"   : 1301,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        0
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 20,
+      "type" : 0,
+      "dataType" : 6,
+      "dataId"   : 66,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        5
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    },
+    {
+      "id" : 21,
+      "type" : 0,
+      "dataType" : 3,
+      "dataId"   : 301,
+      "randomEventID" : 0,
+      "randomConnection" : -1,
+      "connections"      : [
+        18,
+        6
+      ],
+      "children"         : [
+      ],
+      "childBuffID"      : 0
+    }
+  ]
+}

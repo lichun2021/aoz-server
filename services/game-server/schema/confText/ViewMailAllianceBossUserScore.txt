@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceScore = mp.as
+    self.closeType = mp.c_t
+    self.score = mp.s
+    self.wave = mp.w
+end
+
+return class

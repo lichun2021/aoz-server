@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.awakeStory = mp.aw_s
+    self.displayEffects = mp.effs
+    self.exp = mp.exp
+    self.fightPower = mp.f_p
+    self.icon = mp.icon
+    self.level = mp.lv
+    self.newFunction = mp.n_f
+    self.name = mp.name
+    self.operation = mp.op
+    self.openConditon = mp.open_con
+    self.res = mp.res
+    self.skills = mp.skill
+    self.stage = mp.stage
+    self.story = mp.story
+    self.value = mp.va
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.levelConfs = mp.lcf
+    self.skillType = mp.t
+end
+
+return class

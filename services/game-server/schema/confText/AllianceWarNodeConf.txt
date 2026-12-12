@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.id
+    self.typeStr = mp.ty
+    self.left = mp.x
+    self.top = mp.y
+end
+
+return class

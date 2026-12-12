@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliName = mp.a_n
+    self.alliSid = mp.a_s_id
+    self.alliShortName = mp.a_s_n
+    self.alliId = mp.aid
+    self.totalAttackCount = mp.t_a_c
+    self.tkUserKillList = mp.u_k_l
+end
+
+return class

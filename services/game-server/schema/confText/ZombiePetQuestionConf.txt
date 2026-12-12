@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.answer1 = mp.ans1
+    self.answer2 = mp.ans2
+    self.answer3 = mp.ans3
+    self.gid = mp.gid
+    self.petGid = mp.p_gid
+    self.question = mp.que
+    self.rightAction = mp.r_act
+    self.rightFeedback = mp.r_fb
+    self.rightSound = mp.r_sou
+    self.reward = mp.reward
+    self.rightAnswer = mp.ri_ans
+    self.wrongAction = mp.w_act
+    self.wrongFeedback = mp.w_fb
+    self.wrongSound = mp.w_sou
+end
+
+return class

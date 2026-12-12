@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.safeCodeId = mp.scid
+    self.safeCodeStr = mp.scs
+end
+
+return class

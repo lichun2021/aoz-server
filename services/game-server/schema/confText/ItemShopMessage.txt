@@ -1,0 +1,25 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activePoints = mp.ap
+    self.activeScore = mp.as
+    self.buy = mp.buy
+    self.dec = mp.dec
+    self.gid = mp.gid
+    self.itemBuy = mp.i_b
+    self.id = mp.id
+    self.limitScore = mp.l_s
+    self.limitBuy = mp.lb
+    self.lootItems = mp.lt
+    self.lv = mp.lv
+    self.isNewAddGoods = mp.n_a
+    self.name = mp.name
+    self.num = mp.num
+    self.price = mp.p
+    self.pageShow = mp.p_s
+    self.useTextRandom = mp.utr
+    self.weights = mp.w
+end
+
+return class

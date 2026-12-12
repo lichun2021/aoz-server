@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.costItem = mp.c
+    self.gid = mp.g
+    self.level = mp.l
+    self.scale = mp.s
+    self.skillLevels = mp.s_l
+end
+
+return class

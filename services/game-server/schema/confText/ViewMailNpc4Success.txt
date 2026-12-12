@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackRemGid = mp.a_rem_g
+    self.attackRemLevel = mp.a_rem_lv
+    self.attackRemWin = mp.a_rem_w
+    self.extReward = mp.e_r
+    self.levels = mp.l
+    self.type = mp.npc4_t
+    self.playBackId = mp.pbid
+    self.self = mp.s
+    self.total = mp.t
+    self.winLevel = mp.w
+    self.x = mp.x
+    self.xp = mp.xp
+    self.y = mp.y
+end
+
+return class

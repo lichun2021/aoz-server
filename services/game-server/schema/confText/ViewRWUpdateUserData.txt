@@ -1,0 +1,41 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.airdrops = mp.air_d
+    self.allArmy = mp.all_army
+    self.army = mp.army
+    self.backHomeMojo = mp.bhm
+    self.battleLeftTime = mp.blt
+    self.coupons = mp.c
+    self.curHp = mp.chp
+    self.curEndTime = mp.curEndTime
+    self.curStatus = mp.curStatus
+    self.curValue = mp.cur_v
+    self.fighterStates = mp.f_st
+    self.itemBuffs = mp.ib
+    self.attackBuffs = mp.ib2
+    self.inspire = mp.ins
+    self.inspireCost = mp.ins_c
+    self.isPromoted = mp.isout
+    self.isWatch = mp.iswatch
+    self.killScore = mp.k_sc
+    self.maxHp = mp.mhp
+    self.personalScore = mp.p_sc
+    self.petIdle = mp.pi
+    self.petIdle2 = mp.pi2
+    self.puppet = mp.puppet
+    self.survialCoupons = mp.sc
+    self.score = mp.score
+    self.taskNum = mp.sn
+    self.teamScore = mp.t_sc
+    self.titanStates = mp.t_st
+    self.targetValue = mp.tar_v
+    self.treatCur = mp.tc
+    self.treatEndTime = mp.tet
+    self.treatmentTime = mp.tr_t
+    self.treatment = mp.trm
+    self.wounded = mp.wd
+end
+
+return class

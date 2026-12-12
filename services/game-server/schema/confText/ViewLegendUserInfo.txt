@@ -1,0 +1,22 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.v1
+    self.userLevel = mp.v10
+    self.allianceRank = mp.v11
+    self.iconBox = mp.v12
+    self.cityLevel = mp.v13
+    self.kingdomHelperGid = mp.v14
+    self.queen = mp.v15
+    self.name = mp.v2
+    self.language = mp.v3
+    self.allianceId = mp.v4
+    self.systemIcon = mp.v5
+    self.customIcon = mp.v6
+    self.serverId = mp.v7
+    self.kingdomMemberGid = mp.v8
+    self.power = mp.v9
+end
+
+return class

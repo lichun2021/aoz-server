@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.id
+    self.item = mp.item
+    self.reward = mp.r
+    self.ratio = mp.ratio
+    self.ratioList = mp.ratio_l
+    self.type = mp.t
+end
+
+return class

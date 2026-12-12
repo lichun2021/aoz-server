@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.lineId = mp.l_id
+    self.starCount = mp.s_c
+end
+
+return class

@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.i = mp.i
+    self.kingdomMemberLeftTime = mp.k_t
+    self.kingdomMemberGid = mp.kmg
+    self.kingdomQueen = mp.queen
+    self.isReq = mp.r
+    self.reqNum = mp.r_n
+    self.user = mp.user
+    self.waitList = mp.wt
+end
+
+return class

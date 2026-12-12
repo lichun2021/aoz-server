@@ -1,0 +1,1 @@
+update user_team_racing_act set hang_up_cnt = 0, hang_up_time = 0 where id > 0;

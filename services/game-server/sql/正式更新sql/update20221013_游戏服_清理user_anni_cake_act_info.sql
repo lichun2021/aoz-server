@@ -1,0 +1,1 @@
+drop table if exists `user_anni_cake_act_info`;

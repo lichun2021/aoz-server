@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.animSpeed = mp.a_s
+    self.deathCallData = mp.d_cd
+    self.energy = mp.e
+    self.gid = mp.gid
+    self.hp = mp.hp
+    self.moveSpeed = mp.m_s
+    self.resName = mp.name
+    self.priority = mp.p
+    self.pointsDeduct = mp.p_d
+    self.points = mp.po
+    self.radius = mp.radius
+    self.scale = mp.s
+    self.type = mp.t
+end
+
+return class

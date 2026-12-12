@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Id>1001</Id>
+    <probability>100000</probability>
+    <value>1,100;2,100;3,30;4,1000;</value>
+    <mini>0</mini>
+  </item>
+  <item>
+    <Id>1002</Id>
+    <probability>100000</probability>
+    <value>1,100;2,500;3,100;4,100;</value>
+    <mini>0</mini>
+  </item>
+  <item>
+    <Id>1003</Id>
+    <probability>100000</probability>
+    <value>1,100</value>
+    <mini>1</mini>
+  </item>
+  <item>
+    <Id>1004</Id>
+    <probability>100000</probability>
+    <value>2,300;3,100;4,300;</value>
+    <mini>0</mini>
+  </item>
+  <item>
+    <Id>1005</Id>
+    <probability>100000</probability>
+    <value>5,30</value>
+    <mini>0</mini>
+  </item>
+  <item>
+    <Id>1006</Id>
+    <probability>100000</probability>
+    <value>6,50</value>
+    <mini>0</mini>
+  </item>
+</root>

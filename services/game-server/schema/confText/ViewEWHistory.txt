@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.loopIdx = mp.li
+    self.maxSvr = mp.max
+    self.minSvr = mp.min
+    self.rank = mp.r
+    self.s = mp.s
+    self.seasonIdx = mp.si
+    self.userList = mp.u_l
+    self.warType = mp.wt
+end
+
+return class

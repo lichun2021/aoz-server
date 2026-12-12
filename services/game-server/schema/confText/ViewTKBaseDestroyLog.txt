@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attAlliName = mp.a_a_n
+    self.attServerId = mp.a_s
+    self.battleTime = mp.b_t
+    self.defAlliName = mp.d_a_n
+    self.defServerId = mp.d_s
+    self.mvpUserName = mp.mvp_u_n
+    self.score = mp.score
+    self.score2 = mp.score2
+    self.score3 = mp.score3
+    self.type = mp.t
+end
+
+return class

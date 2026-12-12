@@ -1,0 +1,1 @@
+DELETE FROM `system_config` WHERE `name` = 'is_enc_all_1000'; 

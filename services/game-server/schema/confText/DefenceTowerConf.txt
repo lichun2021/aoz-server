@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.levelConfs = mp.lvs
+    self.buildPosition = mp.pos
+    self.res = mp.rd_res
+    self.scale = mp.rd_scl
+end
+
+return class

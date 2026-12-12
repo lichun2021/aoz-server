@@ -1,0 +1,41 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackDo = mp.a_d
+    self.attackPriority = mp.a_p
+    self.attackCD = mp.at_cd
+    self.attack = mp.atk
+    self.attackShow = mp.atk_s
+    self.attackRange = mp.atr
+    self.buildingLevel = mp.b_lv
+    self.battleRow = mp.b_r
+    self.battleSpeed = mp.b_sp
+    self.canCure = mp.can_c
+    self.costGlory = mp.cos_gl
+    self.costData = mp.cost
+    self.defense = mp.def
+    self.defenseShow = mp.def_s
+    self.fluidCost = mp.fluid_c
+    self.gid = mp.gid
+    self.hp = mp.hp
+    self.hpShow = mp.hp_s
+    self.load = mp.ld
+    self.level = mp.lv
+    self.moveSpeed = mp.m_sp
+    self.groupId = mp.mo
+    self.order = mp.order
+    self.population = mp.pop
+    self.preTechData = mp.pret
+    self.power = mp.pwr
+    self.recruitBuilding = mp.rec_b
+    self.recruitTime = mp.rec_t
+    self.seekRange = mp.s_r
+    self.skillAdd = mp.sk_a
+    self.skillData = mp.spe
+    self.upkeep = mp.upk
+    self.weaponSpeed = mp.w_sp
+    self.wtype = mp.wty
+end
+
+return class

@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.killEnemyPop = mp.k_e
+    self.losePower = mp.l_p
+    self.soldierPop = mp.s_n
+    self.soldierPower = mp.s_p
+    self.playBackId = mp.v
+    self.isWin = mp.w
+    self.woundedPop = mp.w_n
+end
+
+return class

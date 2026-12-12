@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.advanceLevel = mp.al
+    self.gid = mp.gid
+    self.idle = mp.idle
+    self.name = mp.n
+    self.status = mp.s
+    self.stamina = mp.sta
+    self.timeLeft = mp.tl
+    self.xp = mp.xp
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effectValues = mp.evs
+    self.idx = mp.idx
+    self.pointValue = mp.pv
+end
+
+return class

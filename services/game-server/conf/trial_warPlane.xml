@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <Id>601</Id>
+    <typeId>66</typeId>
+    <levelGid>33620583</levelGid>
+    <stage>15</stage>
+    <skillLevel>10</skillLevel>
+    <power>36333</power>
+  </item>
+  <item>
+    <Id>602</Id>
+    <typeId>66</typeId>
+    <levelGid>33620593</levelGid>
+    <stage>29</stage>
+    <skillLevel>15</skillLevel>
+    <power>72666</power>
+  </item>
+  <item>
+    <Id>603</Id>
+    <typeId>66</typeId>
+    <levelGid>33620603</levelGid>
+    <stage>43</stage>
+    <skillLevel>20</skillLevel>
+    <power>96888</power>
+  </item>
+  <item>
+    <Id>604</Id>
+    <typeId>66</typeId>
+    <levelGid>33620613</levelGid>
+    <stage>65</stage>
+    <skillLevel>25</skillLevel>
+    <power>136249</power>
+  </item>
+  <item>
+    <Id>605</Id>
+    <typeId>66</typeId>
+    <levelGid>33620623</levelGid>
+    <stage>81</stage>
+    <skillLevel>30</skillLevel>
+    <power>181665</power>
+  </item>
+</root>

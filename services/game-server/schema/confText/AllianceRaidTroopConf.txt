@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.difficulty = mp.d
+    self.id = mp.id
+    self.npcList = mp.npc_list
+    self.startActionTime = mp.sat
+    self.aiType = mp.t
+end
+
+return class

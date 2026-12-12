@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.desc = mp.d
+    self.jump = mp.j
+    self.requirementNum = mp.r
+    self.taskType = mp.t
+    self.taskId = mp.t_id
+end
+
+return class

@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackAllianceId = mp.aid1
+    self.defendAllianceId = mp.aid2
+    self.attackBet = mp.bet1
+    self.defendBet = mp.bet2
+    self.selfAttackBet = mp.bet3
+    self.selfDefendBet = mp.bet4
+    self.battleId = mp.bid
+    self.reportId = mp.relds
+end
+
+return class

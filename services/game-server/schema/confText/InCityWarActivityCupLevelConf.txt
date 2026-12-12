@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackRastio = mp.ar
+    self.level = mp.l
+end
+
+return class

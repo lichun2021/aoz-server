@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.costItem = mp.c_i
+    self.effects = mp.effects
+    self.level = mp.lv
+    self.power = mp.power
+end
+
+return class

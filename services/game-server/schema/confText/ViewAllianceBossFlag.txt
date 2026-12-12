@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bossGid = mp.b_gid
+    self.defencerList = mp.def
+    self.id = mp.id
+    self.leftHp = mp.left_hp
+    self.level = mp.lv
+    self.timeLeft = mp.tl
+    self.totalHp = mp.total_hp
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

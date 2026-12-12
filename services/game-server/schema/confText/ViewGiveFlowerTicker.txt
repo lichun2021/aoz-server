@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.count = mp.c
+    self.effectId = mp.e_id
+    self.receiver = mp.r
+    self.sender = mp.se
+end
+
+return class

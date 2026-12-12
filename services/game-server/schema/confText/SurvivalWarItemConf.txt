@@ -1,0 +1,20 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.addPoints = mp.add_p
+    self.effect = mp.e
+    self.effect1 = mp.e1
+    self.gid = mp.g
+    self.canGoldBuy = mp.g_sold
+    self.gold = mp.gold
+    self.minutes = mp.m
+    self.price = mp.p
+    self.quality = mp.q
+    self.sort = mp.s
+    self.canBuy = mp.sold
+    self.type = mp.t
+    self.useLimit = mp.ul
+end
+
+return class

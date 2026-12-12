@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.effect = mp.e
+    self.id = mp.id
+    self.lvValue = mp.lv
+    self.resource = mp.r
+    self.text = mp.t
+    self.text1 = mp.t1
+end
+
+return class

@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.powerLevel = mp.b
+    self.powerScore = mp.j
+    self.remindRate = mp.re
+    self.rext = mp.t
+    self.titleText = mp.tt
+end
+
+return class

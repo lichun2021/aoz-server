@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.crew = mp.cr
+    self.enhanceLevel = mp.e_l
+    self.historyMaxScore = mp.h_m_s
+    self.initItem = mp.i_i
+    self.levelId = mp.l_i
+    self.moveSpeed = mp.m_s
+    self.pickRange = mp.p_r
+end
+
+return class

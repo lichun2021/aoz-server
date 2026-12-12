@@ -1,0 +1,57 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.heroWoundToSurvivedUsers = mp.h_w_wts_u
+    self.itemGid = mp.item_gid
+    self.royalWarId = mp.r_w_id
+    self.survivalNodeId = mp.s_n_id
+    self.survivalWarId = mp.s_w_id
+    self.serverId = mp.sid
+    self.id = mp.v1
+    self.playBackId = mp.v10
+    self.locX = mp.v11
+    self.locY = mp.v12
+    self.locUser = mp.v13
+    self.locGid = mp.v14
+    self.locLevel = mp.v15
+    self.locAllianceId = mp.v16
+    self.locAllianceFlag = mp.v17
+    self.locAllianceShortName = mp.v18
+    self.locAllianceFullName = mp.v19
+    self.userId = mp.v2
+    self.curHp = mp.v20
+    self.maxHp = mp.v21
+    self.burnTime = mp.v22
+    self.win = mp.v23
+    self.totalRes = mp.v24
+    self.attackers = mp.v25
+    self.defenders = mp.v26
+    self.quickFight = mp.v27
+    self.guardianShow = mp.v28
+    self.guardianXp = mp.v29
+    self.sender = mp.v3
+    self.guardianType = mp.v30
+    self.sos = mp.v31
+    self.petXp = mp.v32
+    self.locPvpUser = mp.v33
+    self.legendReportId = mp.v34
+    self.legendServer = mp.v35
+    self.legendWarId = mp.v36
+    self.legendBattleServer = mp.v37
+    self.legendTip = mp.v38
+    self.massacreCount = mp.v39
+    self.receiver = mp.v4
+    self.petXps = mp.v40
+    self.valleyWarId = mp.v41
+    self.valleyWarName = mp.v42
+    self.tkWarId = mp.v43
+    self.tkWarName = mp.v44
+    self.mailType = mp.v5
+    self.sendTime = mp.v6
+    self.titleId = mp.v7
+    self.contentId = mp.v8
+    self.reward = mp.v9
+end
+
+return class

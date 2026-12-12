@@ -1,0 +1,55 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.armamentBattleInfo = mp.arm_b_i
+    self.artifacts = mp.arti
+    self.battleEffects = mp.b
+    self.chatBox = mp.c_box
+    self.cityTitle = mp.c_title
+    self.cityDecorationEffect = mp.cde
+    self.cityEffect = mp.ce
+    self.cityLevel = mp.cl
+    self.excellentEquips = mp.eet
+    self.equips = mp.equips
+    self.fog = mp.f
+    self.firstJoin = mp.f_j
+    self.fighterSkills = mp.fighterSkills
+    self.fighterSkins = mp.fighter_skins
+    self.fighters = mp.fighters
+    self.heros = mp.heros
+    self.maxHp = mp.hp
+    self.magics = mp.m
+    self.matrix = mp.mat
+    self.marchEffect = mp.me
+    self.maxReinforce = mp.mrf
+    self.maxRallySolider = mp.mrs
+    self.maxRallyTroop = mp.mrt
+    self.petAdvanceLevel = mp.pal
+    self.petAdvanceLevel2 = mp.pal2
+    self.petGid = mp.pgid
+    self.petGid2 = mp.pgid2
+    self.petName = mp.pn
+    self.petName2 = mp.pn2
+    self.petSkill = mp.ps
+    self.petSkill2 = mp.ps2
+    self.puppets = mp.puttets
+    self.shield = mp.s
+    self.soldiers = mp.soldiers
+    self.spyFighters = mp.spyFighters
+    self.spyTitans = mp.spytitans
+    self.statues = mp.statues
+    self.academyTechs = mp.t_a
+    self.badgeTechs = mp.t_b
+    self.equipTechs = mp.t_e
+    self.titleEffect = mp.t_effs
+    self.userTechs = mp.t_u
+    self.titans = mp.titans
+    self.towerLevel = mp.tl
+    self.userId = mp.userId
+    self.viewAlli = mp.va
+    self.viewUser = mp.vu
+    self.warId = mp.warId
+end
+
+return class

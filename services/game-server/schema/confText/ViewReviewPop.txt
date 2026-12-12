@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackers = mp.atks
+    self.defenders = mp.defs
+    self.desc = mp.desc
+    self.gid = mp.gid
+    self.rewards = mp.rewards
+    self.selfRes = mp.sres
+    self.totalRes = mp.tres
+end
+
+return class

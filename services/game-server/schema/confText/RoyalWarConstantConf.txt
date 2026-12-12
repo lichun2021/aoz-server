@@ -1,0 +1,16 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bigBattleLimit = mp.big_b_l
+    self.maxMarchTime = mp.m_mt
+    self.needScore = mp.ns
+    self.nuclearLimit = mp.nuc_li
+    self.royalCureTimePercentClient = mp.rctp
+    self.soldierMax = mp.s_m
+    self.superUserCost = mp.su_c
+    self.superUserDuration = mp.su_d
+    self.ticket = mp.t
+end
+
+return class

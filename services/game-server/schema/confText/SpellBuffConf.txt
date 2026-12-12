@@ -1,0 +1,18 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.multiCount = mp.c
+    self.effectIdList = mp.e_l
+    self.effectId = mp.eg
+    self.effectValue = mp.ev
+    self.effectValueList = mp.ev_l
+    self.effectValuePve = mp.ev_pe
+    self.effectValuePveList = mp.ev_pe_l
+    self.effectValuePvPList = mp.ev_pe_p
+    self.gid = mp.gid
+    self.time = mp.t
+    self.timePve = mp.t_pe
+end
+
+return class

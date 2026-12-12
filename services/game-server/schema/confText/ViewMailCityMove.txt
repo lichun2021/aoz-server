@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.x = mp.X
+    self.y = mp.Y
+    self.defAlliName = mp.dan
+end
+
+return class

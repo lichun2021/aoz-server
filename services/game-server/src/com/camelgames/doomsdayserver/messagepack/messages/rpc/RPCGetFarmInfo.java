@@ -1,0 +1,27 @@
+package com.camelgames.doomsdayserver.messagepack.messages.rpc;
+
+import com.camelgames.doomsdayserver.messagepack.messages.RequestMessage;
+import com.camelgames.doomsdayserver.messagepack.messages.ResponseMessage;
+import com.camelgames.doomsdayserver.messagepack.messages.view.ViewFarmInfo;
+import com.camelgames.messages.MessageAction;
+import com.camelgames.messages.MessageField;
+import com.camelgames.rpc.RPCAction;
+
+public class RPCGetFarmInfo {
+
+    @MessageAction(action = RPCAction.getFarmInfo)
+    public static class Request extends RequestMessage {
+        @MessageField(name = "id", required = true)
+        public long nodeId;
+        public boolean isLog() {
+            return false;
+        }
+    }
+
+    @MessageAction(action = RPCAction.getFarmInfo)
+    public static class Response extends ResponseMessage {
+        @MessageField(name = "vfm")
+        public ViewFarmInfo farmInfo;
+    }
+
+}

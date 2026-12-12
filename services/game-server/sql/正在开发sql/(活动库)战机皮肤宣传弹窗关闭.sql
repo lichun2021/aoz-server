@@ -1,0 +1,1 @@
+update server_valve set fighter_skin_ad_popup = '' WHERE `server_id` > 0;

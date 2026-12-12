@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gold = mp.go
+    self.id = mp.id
+    self.price = mp.pr
+end
+
+return class

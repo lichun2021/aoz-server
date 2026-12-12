@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <round>1</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>2</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>3</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>4</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>5</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>6</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>7</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+  <item>
+    <round>8</round>
+    <seed>3</seed>
+    <interval>1</interval>
+  </item>
+</root>

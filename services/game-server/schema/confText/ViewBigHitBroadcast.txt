@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.mojoVal = mp.m
+    self.userName = mp.u_n
+end
+
+return class

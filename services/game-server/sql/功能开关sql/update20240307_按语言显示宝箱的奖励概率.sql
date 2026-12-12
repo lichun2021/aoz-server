@@ -1,0 +1,1 @@
+UPDATE `server_valve` SET `show_item_rate` = 'ko_KR';

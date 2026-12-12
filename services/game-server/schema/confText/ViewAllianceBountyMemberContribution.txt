@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bounty = mp.b
+    self.canThumb = mp.can
+    self.index = mp.idx
+    self.name = mp.name
+    self.thumbs = mp.th
+    self.userId = mp.uid
+end
+
+return class

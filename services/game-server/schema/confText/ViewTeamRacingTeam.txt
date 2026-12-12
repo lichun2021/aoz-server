@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.applyUser = mp.a_l
+    self.teamScore = mp.crs
+    self.lang = mp.l
+    self.limitColor = mp.l_c
+    self.limitLevel = mp.l_l
+    self.teamName = mp.n
+    self.members = mp.r_l
+    self.serverId = mp.sid
+    self.teamRankIndex = mp.t_r_i
+    self.teamId = mp.tid
+end
+
+return class

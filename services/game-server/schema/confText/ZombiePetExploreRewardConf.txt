@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.baseItem = mp.ba_it
+    self.gid = mp.gid
+    self.healthLevel = mp.he_lv
+    self.id = mp.id
+    self.item1 = mp.it1
+    self.item2 = mp.it2
+    self.num = mp.num
+    self.quality = mp.qua
+    self.time = mp.time
+    self.weight = mp.w
+end
+
+return class

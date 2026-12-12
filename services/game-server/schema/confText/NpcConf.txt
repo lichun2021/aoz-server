@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.type = mp.nt
+    self.populationCount = mp.s_c
+    self.soldierPower = mp.s_pow
+    self.xp = mp.xp
+end
+
+return class

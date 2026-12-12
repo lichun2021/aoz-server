@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.materials = mp.materials
+    self.preBuilding = mp.preBuildings
+    self.resourceCost = mp.r_c
+    self.resourceReturn = mp.r_r
+    self.type = mp.t
+    self.time = mp.time
+end
+
+return class

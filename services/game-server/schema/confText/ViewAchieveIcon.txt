@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.g
+    self.icon = mp.i
+    self.star = mp.s
+    self.unlock = mp.u
+end
+
+return class

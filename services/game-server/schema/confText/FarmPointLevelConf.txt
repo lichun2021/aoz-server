@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.limitTime = mp.limit_t
+    self.limitUser = mp.limit_u
+    self.level = mp.lv
+    self.speed = mp.sp
+    self.stock = mp.stock
+end
+
+return class

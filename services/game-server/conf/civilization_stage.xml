@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <stage>1</stage>
+    <lv>0</lv>
+    <stageMinute>5</stageMinute>
+  </item>
+  <item>
+    <stage>2</stage>
+    <lv>2</lv>
+    <stageMinute>5</stageMinute>
+  </item>
+  <item>
+    <stage>3</stage>
+    <lv>3</lv>
+    <stageMinute>10</stageMinute>
+  </item>
+  <item>
+    <stage>4</stage>
+    <lv>4</lv>
+    <stageMinute>20</stageMinute>
+  </item>
+  <item>
+    <stage>5</stage>
+    <lv>6</lv>
+    <stageMinute>30</stageMinute>
+  </item>
+</root>

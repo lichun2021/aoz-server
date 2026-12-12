@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.desc = mp.desc
+    self.gid = mp.gid
+    self.illustration = mp.illu
+    self.cityLevel = mp.lv
+    self.title = mp.title
+end
+
+return class

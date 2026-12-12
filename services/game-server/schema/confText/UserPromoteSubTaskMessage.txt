@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.desc = mp.desc
+    self.icon = mp.i
+    self.id = mp.id
+    self.maxScore = mp.ms
+    self.score = mp.s
+    self.title = mp.title
+end
+
+return class

@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.frameTime = mp.frameTime
+    self.info = mp.info
+    self.levels = mp.levels
+    self.totalTime = mp.tot
+    self.users = mp.users
+    self.warType = mp.wt
+end
+
+return class

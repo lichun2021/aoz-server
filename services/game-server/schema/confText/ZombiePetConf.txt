@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.gid = mp.gid
+    self.healthLevelConfs = mp.he_lvls
+    self.intimacyLevelConfs = mp.inti_lvls
+    self.name = mp.name
+    self.touchLevelConfs = mp.touch_lvls
+end
+
+return class

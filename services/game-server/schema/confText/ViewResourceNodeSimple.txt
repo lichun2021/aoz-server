@@ -1,0 +1,19 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.curUserNum = mp.cu
+    self.distince = mp.d
+    self.expireTime = mp.et
+    self.id = mp.id
+    self.leftCount = mp.l_c
+    self.level = mp.lvl
+    self.maxUserNum = mp.mu
+    self.recoverTime = mp.r_t
+    self.sortValue = mp.s
+    self.type = mp.ty
+    self.x = mp.x
+    self.y = mp.y
+end
+
+return class

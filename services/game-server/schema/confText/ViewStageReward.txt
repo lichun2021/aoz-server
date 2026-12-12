@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.point = mp.p
+    self.rewards = mp.r
+    self.state = mp.s
+    self.stageId = mp.s_id
+    self.unlock = mp.un
+end
+
+return class

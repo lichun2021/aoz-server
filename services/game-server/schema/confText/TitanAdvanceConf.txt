@@ -1,0 +1,25 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activateSkill = mp.act_skill
+    self.advanceLevel = mp.al
+    self.cost = mp.cost
+    self.effectId1 = mp.eff_id1
+    self.effectId2 = mp.eff_id2
+    self.effectId3 = mp.eff_id3
+    self.effectValue1 = mp.eff_va1
+    self.effectValue2 = mp.eff_va2
+    self.effectValue3 = mp.eff_va3
+    self.equipGid = mp.equip_gid
+    self.equipUnlock = mp.equip_ul
+    self.model = mp.mo
+    self.passiveSkill = mp.pas_skill
+    self.passiveUnlock = mp.pass_unlo
+    self.fightPower = mp.power
+    self.rankNum = mp.ran_n
+    self.ultimateSkill = mp.ul_skill
+    self.wtype = mp.wty
+end
+
+return class

@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.aid
+    self.endTimeSec = mp.e_t
+    self.icon = mp.icon
+    self.minCityLv = mp.m_c_l
+    self.rwds = mp.rwds
+    self.state = mp.s
+    self.subActRedPoint = mp.s_a_r_p
+    self.startTimeSec = mp.s_t
+    self.tile = mp.t
+    self.type = mp.ty
+end
+
+return class

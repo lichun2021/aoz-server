@@ -1,0 +1,2 @@
+create table dungeon_explorer_attack_zombie_monster_max_global_score_22_03_17 select * from dungeon_explorer_attack_zombie_monster_max_global_score;
+delete from dungeon_explorer_attack_zombie_monster_max_global_score where id > 0;

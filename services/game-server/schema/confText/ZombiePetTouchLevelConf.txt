@@ -1,0 +1,28 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.action1 = mp.action1
+    self.action2 = mp.action2
+    self.action3 = mp.action3
+    self.action4 = mp.action4
+    self.action5 = mp.action5
+    self.level = mp.lv
+    self.soundEffect1 = mp.so_ef1
+    self.soundEffect2 = mp.so_ef2
+    self.soundEffect3 = mp.so_ef3
+    self.soundEffect4 = mp.so_ef4
+    self.soundEffect5 = mp.so_ef5
+    self.touch1Exp = mp.t1_exp
+    self.touch2Exp = mp.t2_exp
+    self.touch3Exp = mp.t3_exp
+    self.touch4Exp = mp.t4_exp
+    self.touch5Exp = mp.t5_exp
+    self.text1 = mp.text1
+    self.text2 = mp.text2
+    self.text3 = mp.text3
+    self.text4 = mp.text4
+    self.text5 = mp.text5
+end
+
+return class

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.appointment = mp.app
+    self.officerGid = mp.og
+end
+
+return class

@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.allianceBuffGid = mp.alli_rewards
+    self.count = mp.count
+    self.rewards = mp.rewards
+end
+
+return class

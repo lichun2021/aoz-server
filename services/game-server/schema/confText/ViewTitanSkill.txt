@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.active = mp.act
+    self.gid = mp.gid
+    self.id = mp.id
+    self.level = mp.l
+    self.titanType = mp.titan_type
+    self.type = mp.ty
+    self.xp = mp.xp
+end
+
+return class

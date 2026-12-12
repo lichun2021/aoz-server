@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cd = mp.cd
+    self.effectOriginalData = mp.effect
+    self.gid = mp.gid
+    self.level = mp.lv
+    self.petGid = mp.pet_gid
+end
+
+return class

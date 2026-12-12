@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.season = mp.sea
+    self.servers = mp.servers
+    self.type = mp.type
+end
+
+return class

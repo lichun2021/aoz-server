@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.canRewardLevel = mp.c_r_l
+    self.canRewardUnlockedLevel = mp.c_r_ul_l
+    self.level = mp.lvl
+    self.unlockMojoLevel = mp.mojo_lvl
+    self.xp = mp.xp
+end
+
+return class

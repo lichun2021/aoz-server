@@ -1,0 +1,2 @@
+delete from user_power_improve_act_info;
+delete from user_power_improve_act_rank;

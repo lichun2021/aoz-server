@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.alliances = mp.allis
+    self.items = mp.it
+    self.leftCount = mp.l_c
+    self.recoverTime = mp.r_t
+    self.tax = mp.tax
+end
+
+return class

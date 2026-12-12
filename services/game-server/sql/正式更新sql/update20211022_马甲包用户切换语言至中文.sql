@@ -1,0 +1,1 @@
+update `user_info` set `language` = 1 where `register_channel`='camel_google_zhaoz' and `language` <> 1;

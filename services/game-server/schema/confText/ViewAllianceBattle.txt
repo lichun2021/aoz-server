@@ -1,0 +1,21 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.attackerAllianceShortName = mp.att_asn
+    self.attacherName = mp.att_n
+    self.attackerNodeType = mp.att_nt
+    self.attackerX = mp.att_x
+    self.attackerY = mp.att_y
+    self.defencerAllianceShortName = mp.def_asn
+    self.defencerName = mp.def_n
+    self.defencerNodeType = mp.def_nt
+    self.defencerX = mp.def_x
+    self.defencerY = mp.def_y
+    self.id = mp.id
+    self.inBattle = mp.in_b
+    self.isAttacker = mp.is_att
+    self.timeLeft = mp.tl
+end
+
+return class

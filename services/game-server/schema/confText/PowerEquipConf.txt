@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.jumpId = mp.j
+    self.maxScore = mp.ms
+    self.rate = mp.r
+    self.remindRate = mp.re
+    self.rext = mp.t
+    self.titleText = mp.tt
+    self.level = mp.ty
+    self.value = mp.v
+end
+
+return class

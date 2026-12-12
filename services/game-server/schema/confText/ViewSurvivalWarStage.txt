@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.endTime = mp.e_time
+    self.fightEndTime = mp.fight_e_time
+    self.fightStartTime = mp.fight_s_begin
+    self.id = mp.id
+    self.startTime = mp.s_time
+end
+
+return class

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.proportion = mp.p
+    self.rewards = mp.rs
+end
+
+return class

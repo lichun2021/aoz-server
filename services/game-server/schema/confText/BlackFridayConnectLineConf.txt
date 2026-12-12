@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.id = mp.l_id
+    self.rwds = mp.rs
+end
+
+return class

@@ -1,0 +1,14 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.canBatchUse = mp.can_bu
+    self.canUseInPack = mp.can_uip
+    self.effectGid = mp.e_gid
+    self.gid = mp.gid
+    self.levelConfs = mp.lvs
+    self.canOneKeyUse = mp.oku
+    self.useTipFlag = mp.utf
+end
+
+return class

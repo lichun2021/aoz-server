@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.activityId = mp.act_id
+    self.myRank = mp.m_r
+    self.ranks = mp.r
+end
+
+return class

@@ -1,0 +1,2 @@
+delete from system_conf where `name` = 'is_appname_service_open';
+INSERT INTO `system_conf` (server_id,`name`,long_value1,int_value1,string_value1,text_value1) VALUES (null, 'is_appname_service_open', null, '1', null, null);

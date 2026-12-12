@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.firstUser = mp.f_u
+    self.myRank = mp.m_r
+    self.ranks = mp.r
+    self.rewards = mp.rwd
+    self.selfRank = mp.s_r
+end
+
+return class

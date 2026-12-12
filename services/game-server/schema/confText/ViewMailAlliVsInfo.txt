@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.maxServer = mp.max_s
+    self.minServer = mp.min_s
+    self.warIndex = mp.n
+    self.noticeType = mp.nt
+    self.winner = mp.w
+end
+
+return class

@@ -1,0 +1,9 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.periodId = mp.p_id
+    self.ranks = mp.r
+end
+
+return class

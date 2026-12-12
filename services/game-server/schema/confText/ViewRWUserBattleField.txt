@@ -1,0 +1,12 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.curEndTime = mp.curEndTime
+    self.curStartTime = mp.curStartTime
+    self.curStatus = mp.curStatus
+    self.rank = mp.rank
+    self.score = mp.score
+end
+
+return class

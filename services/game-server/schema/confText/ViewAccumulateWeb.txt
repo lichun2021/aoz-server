@@ -1,0 +1,11 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.bonusReward = mp.b_r
+    self.channel = mp.ch
+    self.mojo = mp.mo
+    self.order = mp.ord
+end
+
+return class

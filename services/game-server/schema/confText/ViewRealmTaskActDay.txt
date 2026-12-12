@@ -1,0 +1,10 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.cur = mp.c_d
+    self.day = mp.d
+    self.tasks = mp.t
+end
+
+return class

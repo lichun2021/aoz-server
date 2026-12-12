@@ -1,0 +1,15 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.nodeGid = mp.f_n_id
+    self.nodeLevel = mp.f_n_l
+    self.resGid = mp.f_n_t
+    self.nodeX = mp.f_n_x
+    self.nodeY = mp.f_n_y
+    self.tax = mp.f_tax
+    self.total = mp.f_to
+    self.farmRes = mp.farm_res
+end
+
+return class

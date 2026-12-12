@@ -1,0 +1,2 @@
+alter table alliance_agenda_comment_text row_format=DYNAMIC;
+alter table alliance_agenda_title_text row_format=DYNAMIC;

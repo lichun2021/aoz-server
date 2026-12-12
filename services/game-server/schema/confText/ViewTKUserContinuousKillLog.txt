@@ -1,0 +1,13 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.atkAllianceShortName = mp.a_a_n
+    self.atkServerId = mp.a_s
+    self.atkUserName = mp.a_u
+    self.atkUserId = mp.a_u_id
+    self.count = mp.c
+    self.updateTime = mp.t
+end
+
+return class

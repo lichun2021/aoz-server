@@ -1,0 +1,17 @@
+require "Global"
+local class = class()
+
+function class:FromMp(mp)
+    self.animTime = mp.a_t
+    self.castData = mp.c_d
+    self.castLimit = mp.c_l
+    self.castType = mp.c_t
+    self.castWait = mp.c_w
+    self.dmgTime = mp.d_t
+    self.effects = mp.effs
+    self.gid = mp.gid
+    self.sideType = mp.side_t
+    self.skillType = mp.skill_t
+end
+
+return class
