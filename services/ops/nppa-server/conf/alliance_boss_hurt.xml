@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <score>200000</score>
+    <resources>67174403,0,700000;67174409,0,700000;67174413,0,1800;67436553,1,50;</resources>
+  </item>
+  <item>
+    <score>160000</score>
+    <resources>67174403,0,600000;67174409,0,600000;67174413,0,1500;67436553,1,40;</resources>
+  </item>
+  <item>
+    <score>120000</score>
+    <resources>67174403,0,500000;67174409,0,500000;67174413,0,1200;67436553,1,30;</resources>
+  </item>
+  <item>
+    <score>90000</score>
+    <resources>67174403,0,400000;67174409,0,400000;67174413,0,1000;67436553,1,25;</resources>
+  </item>
+  <item>
+    <score>66000</score>
+    <resources>67174403,0,350000;67174409,0,350000;67174413,0,800;67436553,1,20;</resources>
+  </item>
+  <item>
+    <score>45000</score>
+    <resources>67174403,0,300000;67174409,0,300000;67174413,0,600;67436553,1,16;</resources>
+  </item>
+  <item>
+    <score>33000</score>
+    <resources>67174403,0,250000;67174409,0,250000;67174413,0,400;67436553,1,12;</resources>
+  </item>
+  <item>
+    <score>22000</score>
+    <resources>67174403,0,200000;67174409,0,200000;67174413,0,300;67436553,1,8;</resources>
+  </item>
+  <item>
+    <score>12000</score>
+    <resources>67174403,0,150000;67174409,0,150000;67174413,0,200;67436553,1,5;</resources>
+  </item>
+  <item>
+    <score>7000</score>
+    <resources>67174403,0,100000;67174409,0,100000;67174413,0,100;</resources>
+  </item>
+  <item>
+    <score>1</score>
+    <resources>67174403,0,50000;67174409,0,50000;</resources>
+  </item>
+</root>

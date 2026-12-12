@@ -1,0 +1,38 @@
+<#include "head.html">
+
+<a href="/api/monitor?id=703&template=attack_resource" target="_blank">所有服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_0" target="_blank">国际服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_1" target="_blank">国服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_2" target="_blank">泰奇服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_3" target="_blank">泰奇隔离服</a>
+<div>
+<table class="hovertable">
+<tr>
+<#list data.column as col><td>${col}</td></#list>
+</tr>
+
+<#list data.data as row>
+<tr>
+	<td>${row[0]}</td>
+	<td>${row[1]}</td>
+	<td><a href="/api/monitor?id=698&user_ids=${row[2]}&date=${row[0]}&template=relate_account" target="_blank">${row[2]}</a></td>
+	<td>${row[3]}</td>
+	<td>${row[4]}</td>
+	<td><a href="/api/monitor?id=698&user_ids=${row[5]}&date=${row[0]}&template=relate_account" target="_blank">${row[5]}</a></td>
+	<td>${row[6]}</td>
+	<td>${row[7]}</td>
+	<td>${row[8]}</td>
+	<td>${row[9]}</td>
+	<td>${row[10]}</td>
+	<td>${row[11]}</td>
+	<td>${row[12]}</td>
+	<td>${row[13]}</td>
+</tr>
+</#list>
+</table>
+<a href="/api/monitor?id=703&template=attack_resource" target="_blank">所有服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_0" target="_blank">国际服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_1" target="_blank">国服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_2" target="_blank">泰奇服</a>||
+<a href="/api/monitor?id=703&template=attack_resource&servers=group_3" target="_blank">泰奇隔离服</a>
+</div>

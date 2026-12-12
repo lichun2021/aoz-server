@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <min_level>1</min_level>
+    <max_level>10</max_level>
+    <rewards>67240092,1,1;67240110,1,1;</rewards>
+    <monsterGids>17039397;17039396;17039412;17039414;17039413;17039415;17039420;17039422;17039421;17039423;</monsterGids>
+  </item>
+  <item>
+    <min_level>11</min_level>
+    <max_level>21</max_level>
+    <rewards>67240092,1,2;67240110,1,2;</rewards>
+    <monsterGids>17039397;17039396;17039412;17039414;17039413;17039415;17039420;17039422;17039421;17039423;</monsterGids>
+  </item>
+  <item>
+    <min_level>22</min_level>
+    <max_level>29</max_level>
+    <rewards>67240126,1,1;67240092,1,2;67240110,1,2;</rewards>
+    <monsterGids>17039397;17039396;17039412;17039414;17039413;17039415;17039420;17039422;17039421;17039423;</monsterGids>
+  </item>
+  <item>
+    <min_level>30</min_level>
+    <max_level>40</max_level>
+    <rewards>67240126,1,2;67240092,1,3;67240110,1,3;</rewards>
+    <monsterGids>17039397;17039396;17039412;17039414;17039413;17039415;17039420;17039422;17039421;17039423;</monsterGids>
+  </item>
+  <item>
+    <min_level>1</min_level>
+    <max_level>40</max_level>
+    <rewards>67240126,1,1;67240092,1,1;67240110,1,1;</rewards>
+    <monsterGids>17039431;17039432;17039433;</monsterGids>
+  </item>
+</root>

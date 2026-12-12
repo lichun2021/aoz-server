@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <num>5</num>
+    <sec>1500</sec>
+    <min>150</min>
+    <max>360</max>
+    <lastMax>480</lastMax>
+  </item>
+  <item>
+    <id>2</id>
+    <num>4</num>
+    <sec>2280</sec>
+    <min>360</min>
+    <max>720</max>
+    <lastMax>900</lastMax>
+  </item>
+  <item>
+    <id>3</id>
+    <num>3</num>
+    <sec>4800</sec>
+    <min>900</min>
+    <max>1800</max>
+    <lastMax>2400</lastMax>
+  </item>
+  <item>
+    <id>4</id>
+    <num>3</num>
+    <sec>8100</sec>
+    <min>1800</min>
+    <max>3600</max>
+    <lastMax>4500</lastMax>
+  </item>
+</root>

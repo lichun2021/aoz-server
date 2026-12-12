@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <nodeGid>88010001</nodeGid>
+    <name>兵营</name>
+    <nodeType>1</nodeType>
+    <npcGid>1</npcGid>
+    <changeCost>30</changeCost>
+    <changeTime>15</changeTime>
+    <res></res>
+  </item>
+  <item>
+    <nodeGid>88020001</nodeGid>
+    <name>武器库</name>
+    <nodeType>2</nodeType>
+    <npcGid>1</npcGid>
+    <changeCost>30</changeCost>
+    <changeTime>15</changeTime>
+    <res></res>
+  </item>
+  <item>
+    <nodeGid>88030001</nodeGid>
+    <name>防御塔</name>
+    <nodeType>3</nodeType>
+    <npcGid>1</npcGid>
+    <changeCost>30</changeCost>
+    <changeTime>15</changeTime>
+    <res></res>
+  </item>
+</root>

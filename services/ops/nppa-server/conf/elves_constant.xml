@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>elfProducePrecent</name>
+    <value>0.3;0.6;0.8;1;</value>
+  </item>
+  <item>
+    <name>elfModifierProduce</name>
+    <value>1;0.9;0.8;0.65;</value>
+  </item>
+  <item>
+    <name>modifierElfAtk</name>
+    <value>1</value>
+  </item>
+  <item>
+    <name>modifierElfDef</name>
+    <value>1</value>
+  </item>
+  <item>
+    <name>ArmoryBuffRatio</name>
+    <value>1;0.75;0.6;</value>
+  </item>
+</root>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>67240247</gid>
+    <unlockMissionLvl>1</unlockMissionLvl>
+    <growTime>86400</growTime>
+    <activeHarvest>67240247,0,3000</activeHarvest>
+    <inactiveHarvest>67240247,0,300</inactiveHarvest>
+  </item>
+  <item>
+    <gid>67240248</gid>
+    <unlockMissionLvl>2</unlockMissionLvl>
+    <growTime>172800</growTime>
+    <activeHarvest>67240248,0,3004</activeHarvest>
+    <inactiveHarvest>67240248,0,300</inactiveHarvest>
+  </item>
+  <item>
+    <gid>67240249</gid>
+    <unlockMissionLvl>3</unlockMissionLvl>
+    <growTime>345600</growTime>
+    <activeHarvest>67240249,0,3003</activeHarvest>
+    <inactiveHarvest>67240249,0,300</inactiveHarvest>
+  </item>
+  <item>
+    <gid>67240250</gid>
+    <unlockMissionLvl>4</unlockMissionLvl>
+    <growTime>460800</growTime>
+    <activeHarvest>67240250,0,3001</activeHarvest>
+    <inactiveHarvest>67240250,0,300</inactiveHarvest>
+  </item>
+  <item>
+    <gid>67240251</gid>
+    <unlockMissionLvl>5</unlockMissionLvl>
+    <growTime>590400</growTime>
+    <activeHarvest>67240251,0,3002</activeHarvest>
+    <inactiveHarvest>67240251,0,300</inactiveHarvest>
+  </item>
+  <item>
+    <gid>67240252</gid>
+    <unlockMissionLvl>6</unlockMissionLvl>
+    <growTime>720000</growTime>
+    <activeHarvest>67240252,0,3005</activeHarvest>
+    <inactiveHarvest>67240252,0,300</inactiveHarvest>
+  </item>
+</root>

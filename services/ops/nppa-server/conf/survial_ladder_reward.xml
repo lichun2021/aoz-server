@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <rank>1</rank>
+    <reward>67240234,1,6000;</reward>
+  </item>
+  <item>
+    <rank>2</rank>
+    <reward>67240234,1,20000;</reward>
+  </item>
+  <item>
+    <rank>3</rank>
+    <reward>67240234,1,80000;</reward>
+  </item>
+  <item>
+    <rank>4</rank>
+    <reward>67240234,1,200000;</reward>
+  </item>
+</root>

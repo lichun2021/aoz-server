@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>3000</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>非常抱歉，该功能暂时无法使用</zh_CN>
+    <en_US>Sorry, this feature is temporarily unavailable.</en_US>
+    <zh_TW>非常抱歉，該功能暫時無法使用</zh_TW>
+    <zh_HK>非常抱歉，該功能暫時無法使用</zh_HK>
+    <jp_JP>申し訳ありませんが、今この機能が使用できません。</jp_JP>
+    <ko_KR>죄송합니다. 해당 기능 지금 사용할 수 없습니다.</ko_KR>
+    <nl>Excuses, deze functie is tijdelijk onbeschikbaar.</nl>
+    <de>Diese Funktion ist momentan leider nicht verfügbar.</de>
+    <it>Spiacenti, questa funzionalità non è temporaneamente disponibile.</it>
+    <pt>Desculpe, este recurso está temporariamente indisponível. </pt>
+    <vn>Xin cáo lỗi, tính năng này hiện giờ tạm thời không được sử dụng.</vn>
+    <indo>Maaf, fitur ini tidak tersedia untuk sementara waktu</indo>
+    <fr>Désolé, cette fonction est temporairement indisponible.</fr>
+    <es>Lo sentimos, esta función está temporalmente no disponible.</es>
+    <ar>عذرا، هذه الميزة غير متاحة مؤقتا.</ar>
+    <ru>Извините, эта функция временно недоступна.</ru>
+    <se>Ursäkta, denna funktion är temporärt otillgänglig</se>
+    <heb>מצטערים, אפשרות זו זמנית לא זמינה.</heb>
+    <tr>Maalesef bu özellik geçici olarak kullanılamıyor.</tr>
+    <th>เสียใจด้วย, คุณสมบัตินี้ปิดใช้เป็นการชั่วคราว</th>
+    <po>Sorry, this feature is temporarily unavailable.</po>
+    <fi>Sorry, this feature is temporarily unavailable.</fi>
+  </item>
+  <item>
+    <id>3001</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>发生异常情况，请重新登陆</zh_CN>
+    <en_US>Something went wrong, please relogin</en_US>
+    <zh_TW>發生異常情況，請重新登陸</zh_TW>
+    <zh_HK>發生異常情況，請重新登陸</zh_HK>
+    <jp_JP>異常状況が発生しました。もう一度ログインしてください。</jp_JP>
+    <ko_KR>이상 상황이 발생했습니다. 다시 로그인하십시오.</ko_KR>
+    <nl>Iets ging fout, log alstublieft opnieuw in</nl>
+    <de>Fehlgeschlagen, bitte einloggen Sie sich erneut.</de>
+    <it>Qualcosa è andato storto, per favore riloggati</it>
+    <pt>Algo deu errado, por favor relogine</pt>
+    <vn>Đã có lỗi khi thực hiện thao tác này, Vui lòng đăng nhập lại</vn>
+    <indo>Terdapat kesalahan, silahkan login sekali lagi</indo>
+    <fr>Ça ne marche pas bien, reconnectez-vous s'il vous plaît</fr>
+    <es>Algo salió mal, por favor realizar</es>
+    <ar>حدث خطأ ما، يرجى ريلوجين </ar>
+    <ru>Что-то пошло не так, пожалуйста, перелогиньтесь</ru>
+    <se>Något gick fel, var god logga in igen</se>
+    <heb>התרחשה שגיאה, אנא התחבר מחדש</heb>
+    <tr>Bir şeyler ters gitti, lütfen tekrar deneyin</tr>
+    <th>มีบางอย่างผิดพลาด โปรดลองเข้าระบบอีกครั้ง</th>
+    <po>Something went wrong, please relogin</po>
+    <fi>Something went wrong, please relogin</fi>
+  </item>
+  <item>
+    <id>3003</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>活动已结束，不能进行此操作。如果5分钟之后限制还存在，请及时联系客服。</zh_CN>
+    <en_US>The event is over. You can't perform this operation. If this restriction persists after 5 minutes, please contact customer support.</en_US>
+    <zh_TW>該活動已結束。 您無法執行此操作。 如果5分鐘後此限制仍然存在，請聯繫客服。</zh_TW>
+    <zh_HK>該活動已結束。 您無法執行此操作。 如果5分鐘後此限制仍然存在，請聯繫客服。</zh_HK>
+    <jp_JP>このイベントは終了しました。この操作は実行できません。5分後もこの制限が継続する場合は、カスタマーサポートにお問い合わせください。</jp_JP>
+    <ko_KR>이벤트는 종료되었습니다. 이 기능은 잠기게 됩니다.  이 제한이 5분 후에도 지속되면, 고객 지원을 요청하십시오.</ko_KR>
+    <nl>Het evenement is voorbij. U kunt deze bewerking niet uitvoeren. Neem contact op met de klantenservice als deze beperking na 5 minuten blijft bestaan.</nl>
+    <de>Das Event ist vorbei. Du kannst diese Aktion nicht ausführen. Wenn diese Einschränkung nach 5 Minuten noch da ist, bitte kontaktiere den Kundendienst.</de>
+    <it>L'evento si è concluso.  Non è possibile eseguire questa operazione.  Se questa restrizione persiste per i prossimi 5 minuti, contattare l'assistenza clienti.</it>
+    <pt>O evento acabou.  Você não pode executar esta operação.  Se essa restrição persistir após 5 minutos, entre em contato com o suporte ao cliente.</pt>
+    <vn>Sự kiện đã kết thúc. Bạn không thể thực hiện hoạt động này. Nếu sự hạn chế này vẫn còn sau 5 phút, vui lòng liên hệ với bộ phận hỗ trợ khách hàng.</vn>
+    <indo>Acara telah berakhir. Anda tidak dapat melakukan operasi ini. Bila pembatasan ini tetap ada setelah 5 menit, silakan hubungi dukungan pelanggan.</indo>
+    <fr>L'événement est terminé. Vous ne pouvez effectuer cette opération. Si cette restriction persiste plus de 5 minutes, veuillez contacter le support client.</fr>
+    <es>El evento ha terminado. No puedes realizar esta operación. Si esta restricción persiste después de 5 minutos, por favor comuníquese con nuestro servicio de  atención al cliente.</es>
+    <ar>لقد انتهى الحدث. لا يمكنك القيام بهذه العملية. إذا استمر هذا المنع بعد 5 دقائق ، فيرجى الاتصال بالدعم الفني.</ar>
+    <ru>Событие завершилось. Вы не можете выполнить эту операцию. Если это ограничение сохраняется в течение 5 минут, обратитесь в службу поддержки.</ru>
+    <se>Händelsen är över. Du kan inte utföra denna åtgärden. Om denna restriktion kvarstår efter 5 minuter, var god kontakta kundservice. </se>
+    <heb>אירוע זה הסתיים. אתה לא יכול לבצע פעולה זו. אם הגבלה זו ממשיכה לאחר 5 דקות, בבקשה צור קשר עם שירות הלקוחות.</heb>
+    <tr>Etkinlik sona erdi. Bu işlemi gerçekleştiremezsiniz. Kısıtlama 5 dakikadan daha fazla süre devam ederse, lütfen müşteri destek hizmetine başvurun.</tr>
+    <th>กิจกรรมนี้ได้สิ้นสุดลงแล้ว คุณไม่สามารถดำเนินการต่อในกิจกรรมนี้ได้อีก หลังจาก 5 นาที หากข้อจำกัดนี้ยังคงมีอยู่ กรุณาติดต่อฝ่ายดูแลลูกค้า</th>
+    <po>Wydarzenie się zakończyło. Nie możesz wykonać tej operacji. Jeśli to ograniczenie będzie się utrzymywać po upływie 5 minut, prosimy skontaktować się z działem obsługi klienta.</po>
+    <fi>Tapahtuma on ohi. Et voi suorittaa tätä toimintoa. Mikäli rajoitus jatkuu vielä 5 minuutin jälkeen, otathan yhteyttä asiakaspalveluumme.</fi>
+  </item>
+  <item>
+    <id>3004</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>为提供更好的体验，聊天功能临时维护，维护期间暂时无法发送聊天信息。</zh_CN>
+    <en_US>Community System upgrade, Chat function is unavailable now.</en_US>
+    <zh_TW>Community System upgrade, Chat function is unavailable now.</zh_TW>
+    <zh_HK>Community System upgrade, Chat function is unavailable now.</zh_HK>
+    <jp_JP>Community System upgrade, Chat function is unavailable now.</jp_JP>
+    <ko_KR>Community System upgrade, Chat function is unavailable now.</ko_KR>
+    <nl>Community System upgrade, Chat function is unavailable now.</nl>
+    <de>Community System upgrade, Chat function is unavailable now.</de>
+    <it>Community System upgrade, Chat function is unavailable now.</it>
+    <pt>Community System upgrade, Chat function is unavailable now.</pt>
+    <vn>Community System upgrade, Chat function is unavailable now.</vn>
+    <indo>Community System upgrade, Chat function is unavailable now.</indo>
+    <fr>Community System upgrade, Chat function is unavailable now.</fr>
+    <es>Community System upgrade, Chat function is unavailable now.</es>
+    <ar>Community System upgrade, Chat function is unavailable now.</ar>
+    <ru>Community System upgrade, Chat function is unavailable now.</ru>
+    <se>Community System upgrade, Chat function is unavailable now.</se>
+    <heb>Community System upgrade, Chat function is unavailable now.</heb>
+    <tr>Community System upgrade, Chat function is unavailable now.</tr>
+    <th>Community System upgrade, Chat function is unavailable now.</th>
+    <po>Community System upgrade, Chat function is unavailable now.</po>
+    <fi>Community System upgrade, Chat function is unavailable now.</fi>
+  </item>
+  <item>
+    <id>3005</id>
+    <antiIndulged>1</antiIndulged>
+    <zh_CN>您必须实名认证之后才可充值哦！</zh_CN>
+    <en_US>必须实名认证之后才可充值！</en_US>
+    <zh_TW>必须实名认证之后才可充值！</zh_TW>
+    <zh_HK>必须实名认证之后才可充值！</zh_HK>
+    <jp_JP>必须实名认证之后才可充值！</jp_JP>
+    <ko_KR>必须实名认证之后才可充值！</ko_KR>
+    <nl>必须实名认证之后才可充值！</nl>
+    <de>必须实名认证之后才可充值！</de>
+    <it>必须实名认证之后才可充值！</it>
+    <pt>必须实名认证之后才可充值！</pt>
+    <vn>必须实名认证之后才可充值！</vn>
+    <indo>必须实名认证之后才可充值！</indo>
+    <fr>必须实名认证之后才可充值！</fr>
+    <es>必须实名认证之后才可充值！</es>
+    <ar>必须实名认证之后才可充值！</ar>
+    <ru>必须实名认证之后才可充值！</ru>
+    <se>必须实名认证之后才可充值！</se>
+    <heb>必须实名认证之后才可充值！</heb>
+    <tr>必须实名认证之后才可充值！</tr>
+    <th>必须实名认证之后才可充值！</th>
+    <po>必须实名认证之后才可充值！</po>
+    <fi>必须实名认证之后才可充值！</fi>
+  </item>
+  <item>
+    <id>3006</id>
+    <antiIndulged>2</antiIndulged>
+    <zh_CN>亲爱的领主，由于您未满16周岁，单笔充值不可超过50元！</zh_CN>
+    <en_US>8周岁以上未满16周岁的用户，单笔不可超过50元</en_US>
+    <zh_TW>8周岁以上未满16周岁的用户，单笔不可超过50元</zh_TW>
+    <zh_HK>8周岁以上未满16周岁的用户，单笔不可超过50元</zh_HK>
+    <jp_JP>8周岁以上未满16周岁的用户，单笔不可超过50元</jp_JP>
+    <ko_KR>8周岁以上未满16周岁的用户，单笔不可超过50元</ko_KR>
+    <nl>8周岁以上未满16周岁的用户，单笔不可超过50元</nl>
+    <de>8周岁以上未满16周岁的用户，单笔不可超过50元</de>
+    <it>8周岁以上未满16周岁的用户，单笔不可超过50元</it>
+    <pt>8周岁以上未满16周岁的用户，单笔不可超过50元</pt>
+    <vn>8周岁以上未满16周岁的用户，单笔不可超过50元</vn>
+    <indo>8周岁以上未满16周岁的用户，单笔不可超过50元</indo>
+    <fr>8周岁以上未满16周岁的用户，单笔不可超过50元</fr>
+    <es>8周岁以上未满16周岁的用户，单笔不可超过50元</es>
+    <ar>8周岁以上未满16周岁的用户，单笔不可超过50元</ar>
+    <ru>8周岁以上未满16周岁的用户，单笔不可超过50元</ru>
+    <se>8周岁以上未满16周岁的用户，单笔不可超过50元</se>
+    <heb>8周岁以上未满16周岁的用户，单笔不可超过50元</heb>
+    <tr>8周岁以上未满16周岁的用户，单笔不可超过50元</tr>
+    <th>8周岁以上未满16周岁的用户，单笔不可超过50元</th>
+    <po>8周岁以上未满16周岁的用户，单笔不可超过50元</po>
+    <fi>8周岁以上未满16周岁的用户，单笔不可超过50元</fi>
+  </item>
+  <item>
+    <id>3007</id>
+    <antiIndulged>2</antiIndulged>
+    <zh_CN>亲爱的领主，由于您未满18周岁，单笔充值不可超过100元！</zh_CN>
+    <en_US>16周岁以上未满18周岁的用户，单笔不可超过100元</en_US>
+    <zh_TW>16周岁以上未满18周岁的用户，单笔不可超过100元</zh_TW>
+    <zh_HK>16周岁以上未满18周岁的用户，单笔不可超过100元</zh_HK>
+    <jp_JP>16周岁以上未满18周岁的用户，单笔不可超过100元</jp_JP>
+    <ko_KR>16周岁以上未满18周岁的用户，单笔不可超过100元</ko_KR>
+    <nl>16周岁以上未满18周岁的用户，单笔不可超过100元</nl>
+    <de>16周岁以上未满18周岁的用户，单笔不可超过100元</de>
+    <it>16周岁以上未满18周岁的用户，单笔不可超过100元</it>
+    <pt>16周岁以上未满18周岁的用户，单笔不可超过100元</pt>
+    <vn>16周岁以上未满18周岁的用户，单笔不可超过100元</vn>
+    <indo>16周岁以上未满18周岁的用户，单笔不可超过100元</indo>
+    <fr>16周岁以上未满18周岁的用户，单笔不可超过100元</fr>
+    <es>16周岁以上未满18周岁的用户，单笔不可超过100元</es>
+    <ar>16周岁以上未满18周岁的用户，单笔不可超过100元</ar>
+    <ru>16周岁以上未满18周岁的用户，单笔不可超过100元</ru>
+    <se>16周岁以上未满18周岁的用户，单笔不可超过100元</se>
+    <heb>16周岁以上未满18周岁的用户，单笔不可超过100元</heb>
+    <tr>16周岁以上未满18周岁的用户，单笔不可超过100元</tr>
+    <th>16周岁以上未满18周岁的用户，单笔不可超过100元</th>
+    <po>16周岁以上未满18周岁的用户，单笔不可超过100元</po>
+    <fi>16周岁以上未满18周岁的用户，单笔不可超过100元</fi>
+  </item>
+  <item>
+    <id>3008</id>
+    <antiIndulged>2</antiIndulged>
+    <zh_CN>亲爱的领主，您本月充值金额已经累计200元，暂时不可充值了！</zh_CN>
+    <en_US>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</en_US>
+    <zh_TW>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</zh_TW>
+    <zh_HK>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</zh_HK>
+    <jp_JP>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</jp_JP>
+    <ko_KR>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</ko_KR>
+    <nl>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</nl>
+    <de>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</de>
+    <it>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</it>
+    <pt>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</pt>
+    <vn>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</vn>
+    <indo>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</indo>
+    <fr>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</fr>
+    <es>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</es>
+    <ar>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</ar>
+    <ru>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</ru>
+    <se>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</se>
+    <heb>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</heb>
+    <tr>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</tr>
+    <th>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</th>
+    <po>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</po>
+    <fi>8周岁以上未满16周岁的用户，每月充值金额累计不得超过200元人民币</fi>
+  </item>
+  <item>
+    <id>3009</id>
+    <antiIndulged>2</antiIndulged>
+    <zh_CN>亲爱的领主，您本月充值金额已经累计400元啦，暂时不可充值了！</zh_CN>
+    <en_US>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</en_US>
+    <zh_TW>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</zh_TW>
+    <zh_HK>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</zh_HK>
+    <jp_JP>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</jp_JP>
+    <ko_KR>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</ko_KR>
+    <nl>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</nl>
+    <de>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</de>
+    <it>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</it>
+    <pt>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</pt>
+    <vn>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</vn>
+    <indo>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</indo>
+    <fr>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</fr>
+    <es>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</es>
+    <ar>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</ar>
+    <ru>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</ru>
+    <se>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</se>
+    <heb>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</heb>
+    <tr>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</tr>
+    <th>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</th>
+    <po>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</po>
+    <fi>16周岁以上未满18周岁的用户，每月充值金额累计不得超过400元人民币</fi>
+  </item>
+  <item>
+    <id>3010</id>
+    <antiIndulged>1</antiIndulged>
+    <zh_CN>亲爱的领主，您的年龄太小，还不能充值哦！</zh_CN>
+    <en_US>亲爱的领主，您本月充值金额已经累计402元啦，暂时不可充值了！</en_US>
+    <zh_TW>亲爱的领主，您本月充值金额已经累计403元啦，暂时不可充值了！</zh_TW>
+    <zh_HK>亲爱的领主，您本月充值金额已经累计404元啦，暂时不可充值了！</zh_HK>
+    <jp_JP>亲爱的领主，您本月充值金额已经累计405元啦，暂时不可充值了！</jp_JP>
+    <ko_KR>亲爱的领主，您本月充值金额已经累计406元啦，暂时不可充值了！</ko_KR>
+    <nl>亲爱的领主，您本月充值金额已经累计407元啦，暂时不可充值了！</nl>
+    <de>亲爱的领主，您本月充值金额已经累计408元啦，暂时不可充值了！</de>
+    <it>亲爱的领主，您本月充值金额已经累计409元啦，暂时不可充值了！</it>
+    <pt>亲爱的领主，您本月充值金额已经累计410元啦，暂时不可充值了！</pt>
+    <vn>亲爱的领主，您本月充值金额已经累计411元啦，暂时不可充值了！</vn>
+    <indo>亲爱的领主，您本月充值金额已经累计412元啦，暂时不可充值了！</indo>
+    <fr>亲爱的领主，您本月充值金额已经累计413元啦，暂时不可充值了！</fr>
+    <es>亲爱的领主，您本月充值金额已经累计414元啦，暂时不可充值了！</es>
+    <ar>亲爱的领主，您本月充值金额已经累计415元啦，暂时不可充值了！</ar>
+    <ru>亲爱的领主，您本月充值金额已经累计416元啦，暂时不可充值了！</ru>
+    <se>亲爱的领主，您本月充值金额已经累计417元啦，暂时不可充值了！</se>
+    <heb>亲爱的领主，您本月充值金额已经累计418元啦，暂时不可充值了！</heb>
+    <tr>亲爱的领主，您本月充值金额已经累计419元啦，暂时不可充值了！</tr>
+    <th>亲爱的领主，您本月充值金额已经累计420元啦，暂时不可充值了！</th>
+    <po>亲爱的领主，您本月充值金额已经累计421元啦，暂时不可充值了！</po>
+    <fi>亲爱的领主，您本月充值金额已经累计422元啦，暂时不可充值了！</fi>
+  </item>
+  <item>
+    <id>3011</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>虚拟号码段不能进行账号绑定操作!</zh_CN>
+    <en_US>虚拟号码段不能进行账号绑定操作!</en_US>
+    <zh_TW>虚拟号码段不能进行账号绑定操作!</zh_TW>
+    <zh_HK>虚拟号码段不能进行账号绑定操作!</zh_HK>
+    <jp_JP>虚拟号码段不能进行账号绑定操作!</jp_JP>
+    <ko_KR>虚拟号码段不能进行账号绑定操作!</ko_KR>
+    <nl>虚拟号码段不能进行账号绑定操作!</nl>
+    <de>虚拟号码段不能进行账号绑定操作!</de>
+    <it>虚拟号码段不能进行账号绑定操作!</it>
+    <pt>虚拟号码段不能进行账号绑定操作!</pt>
+    <vn>虚拟号码段不能进行账号绑定操作!</vn>
+    <indo>虚拟号码段不能进行账号绑定操作!</indo>
+    <fr>虚拟号码段不能进行账号绑定操作!</fr>
+    <es>虚拟号码段不能进行账号绑定操作!</es>
+    <ar>虚拟号码段不能进行账号绑定操作!</ar>
+    <ru>虚拟号码段不能进行账号绑定操作!</ru>
+    <se>虚拟号码段不能进行账号绑定操作!</se>
+    <heb>虚拟号码段不能进行账号绑定操作!</heb>
+    <tr>虚拟号码段不能进行账号绑定操作!</tr>
+    <th>虚拟号码段不能进行账号绑定操作!</th>
+    <po>虚拟号码段不能进行账号绑定操作!</po>
+    <fi>虚拟号码段不能进行账号绑定操作!</fi>
+  </item>
+  <item>
+    <id>3012</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>全国哀悼日，暂停登录游戏，剩余时间: {0}</zh_CN>
+    <en_US>全国哀悼日，暂停登录游戏，剩余时间: {0}</en_US>
+    <zh_TW>全國哀悼日，暫停登錄遊戲，剩餘時間: {0}</zh_TW>
+    <zh_HK>全國哀悼日，暫停登錄遊戲，剩餘時間: {0}</zh_HK>
+    <jp_JP>全国哀悼日，暂停登录游戏，剩余时间: {0}</jp_JP>
+    <ko_KR>全国哀悼日，暂停登录游戏，剩余时间: {0}</ko_KR>
+    <nl>全国哀悼日，暂停登录游戏，剩余时间: {0}</nl>
+    <de>全国哀悼日，暂停登录游戏，剩余时间: {0}</de>
+    <it>全国哀悼日，暂停登录游戏，剩余时间: {0}</it>
+    <pt>全国哀悼日，暂停登录游戏，剩余时间: {0}</pt>
+    <vn>全国哀悼日，暂停登录游戏，剩余时间: {0}</vn>
+    <indo>全国哀悼日，暂停登录游戏，剩余时间: {0}</indo>
+    <fr>全国哀悼日，暂停登录游戏，剩余时间: {0}</fr>
+    <es>全国哀悼日，暂停登录游戏，剩余时间: {0}</es>
+    <ar>全国哀悼日，暂停登录游戏，剩余时间: {0}</ar>
+    <ru>全国哀悼日，暂停登录游戏，剩余时间: {0}</ru>
+    <se>全国哀悼日，暂停登录游戏，剩余时间: {0}</se>
+    <heb>全国哀悼日，暂停登录游戏，剩余时间: {0}</heb>
+    <tr>全国哀悼日，暂停登录游戏，剩余时间: {0}</tr>
+    <th>全国哀悼日，暂停登录游戏，剩余时间: {0}</th>
+    <po>全国哀悼日，暂停登录游戏，剩余时间: {0}</po>
+    <fi>全国哀悼日，暂停登录游戏，剩余时间: {0}</fi>
+  </item>
+  <item>
+    <id>3013</id>
+    <antiIndulged>0</antiIndulged>
+    <zh_CN>队伍名已存在</zh_CN>
+    <en_US>Team name already exists</en_US>
+    <zh_TW>隊伍名已存在</zh_TW>
+    <zh_HK>隊伍名已存在</zh_HK>
+    <jp_JP>チーム名は既に存在します</jp_JP>
+    <ko_KR>파티 명 이미 존재 합 니 다</ko_KR>
+    <nl>Naam van het team bestaat al</nl>
+    <de>Team name existiert bereits</de>
+    <it>Nome del gruppo esiste già</it>
+    <pt>O nome da fila já existe</pt>
+    <vn>Tên của đội đã tồn tại</vn>
+    <indo>Nama timnya sudah ada</indo>
+    <fr>Le nom de l’équipe existe déjà</fr>
+    <es>El nombre de la fila ya existe</es>
+    <ar>اسم الفريق موجود بالفعل</ar>
+    <ru>Имя команды уже существует</ru>
+    <se>Teamets namn finns redan</se>
+    <heb>שם צוות כבר קיים</heb>
+    <tr>Takım adı zaten var.</tr>
+    <th>ชื่อทีมอยู่แล้ว</th>
+    <po>Nazwa zespołu już istnieje</po>
+    <fi>Tiimin nimi on jo olemassa</fi>
+  </item>
+</root>

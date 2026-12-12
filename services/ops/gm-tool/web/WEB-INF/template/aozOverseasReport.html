@@ -1,0 +1,1086 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td1CenterBlack {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+	font-weight:bold;
+}
+.td1Right {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1RightBlack {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+	font-weight:bold;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+}
+.td2_grey {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: grey;
+}
+.td2_brown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC99;
+}
+.td2_orange {
+	border: 1px solid black;
+	padding: 1px;
+	text-align: center;
+	background-color: orange;
+}
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdbrown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+}
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFFF00;
+}
+.tdsuntan {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC33;
+}
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC33FF;	
+}
+.tdlightGreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #99FF33;	
+}
+.tdlightpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC66CC;	
+}
+</style>
+
+<script type="text/javascript">
+
+</script>
+</HEAD>
+<#if LTVTable1_1??>
+<TABLE class="hovertable" width="650">
+	<TR>
+		<TH style="width:100%"  colspan="6"  class="tdBlack">近7日花费</TH>
+	</TR>
+	<TR>
+		
+	    <TD  class="tdbrown">date</TD>
+	    <TD  class="tdbrown">Installs</TD>
+	    <TD  class="tdbrown">Cost</TD>
+	    <TD  class="tdbrown">Level_5</TD>
+	    <TD  class="tdbrown">五级成本</TD>
+	    <TD  class="tdbrown">登录率</TD>
+	</TR>
+	<#list LTVTable1_1 as row>
+	<TR>
+		<#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.install_date??>${row.install_date}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.installs??>${row.installs}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.lv5??>${row.lv5}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	   	 </#if>
+	   	  <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.login_count??>${row.login_count}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.login_count??>${row.login_count}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.login_count??>${row.login_count}</#if></TD>
+	   	 </#if>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if LTVTable1??>
+<TABLE class="hovertable" width="700">
+	<TR>
+		<TH style="width:100%"  colspan="6"  class="tdBlack">近3日花费（细分渠道）</TH>
+	</TR>
+	<TR>
+	    <TD  class="tdbrown">date</TD>
+	    <TD  class="tdbrown">Installs</TD>
+	    <TD  class="tdbrown">Cost</TD>
+	    <TD  class="tdbrown">Level_5</TD>
+	    <TD  class="tdbrown">五级成本</TD>
+	    <TD  class="tdbrown">五级率</TD>
+	    
+	</TR>
+	<#list LTVTable1 as row>
+	<TR>
+		<#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.install_date??>${row.install_date}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.installs??>${row.installs}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.lv5??>${row.lv5}</#if></TD>
+	   	 </#if>
+	   	 
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	   	 </#if>
+	   	 
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	   	  </#if>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if ltvTableface??>
+<TABLE class="hovertable" width="700">
+	<TR>
+		<TH style="width:100%"  colspan="6"  class="tdBlack">近3日花费（facebook）</TH>
+	</TR>
+	<TR>
+	    <TD  class="tdbrown">date</TD>
+	    <TD  class="tdbrown">Installs</TD>
+	    <TD  class="tdbrown">Cost</TD>
+	    <TD  class="tdbrown">Level_5</TD>
+	    <TD  class="tdbrown">五级成本</TD>
+	     <TD  class="tdbrown">五级率</TD>
+	    
+	</TR>
+	<#list ltvTableface as row>
+	<TR>
+		<#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.install_date??>${row.install_date}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.installs??>${row.installs}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.installs??>${row.installs}</#if></TD>
+	   	 </#if>
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.total_cost??>${row.total_cost}</#if></TD>
+	   	 </#if>
+	   	 
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.lv5??>${row.lv5}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.lv5??>${row.lv5}</#if></TD>
+	   	 </#if>
+	   	 
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><span>$</span><#if row.lv5Per??>${row.lv5Per}</#if></TD>
+	    </#if>
+	    
+	   	 <#if row.install_date == "ios">
+	    	<TD class="td1Right"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	    <#elseif row.install_date == "android">
+	    	<TD class="td1Right"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	    <#else>
+	   	 	<TD class="td1RightBlack"><#if row.lv5Rate??>${row.lv5Rate}</#if></TD>
+	   	 </#if>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+
+
+
+
+
+
+
+
+<#if LTVTable2??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体roi</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list LTVTable2 as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable2_Android??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体roi(Android)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list LTVTable2_Android as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if LTVTable2_ios??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体roi(ios)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list LTVTable2_ios as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if ltvTable2_bigger??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量roi</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list ltvTable2_bigger as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+<#if ltvTable2_bigger_Android??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量roi(Android)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list ltvTable2_bigger_Android as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if ltvTable2_bigger_ios??>
+<TABLE class="hovertable" width="750">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量roi(ios)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">Roi day1</TD>
+	    <TD  class="td2">Roi day2</TD>
+	    <TD  class="td2">Roi day3</TD>
+	    <TD  class="td2">Roi day4</TD>
+	    <TD  class="td2">Roi day5</TD>
+	    <TD  class="td2">Roi day6</TD>
+	    <TD  class="td2">Roi day7</TD>
+	    <TD  class="td2">Roi day14</TD>
+	    <TD  class="td2">Roi day20</TD>
+	    <TD  class="td2">Roi day30</TD>
+
+	</TR>
+	<#list ltvTable2_bigger_ios as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day1a??>${row.Roi_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day2a??>${row.Roi_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day3a??>${row.Roi_day3a}</#if></TD>
+      	<TD class="td1"><#if row.Roi_day4a??>${row.Roi_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day5a??>${row.Roi_day5a}</#if></TD>
+     	<TD class="td1"><#if row.Roi_day6a??>${row.Roi_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day7a??>${row.Roi_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day14a??>${row.Roi_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day20a??>${row.Roi_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Roi_day30a??>${row.Roi_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable2_1??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体LTV</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1 as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable2_1_Android??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体LTV(Android)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1_Android as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+<#if LTVTable2_1_ios??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日整体LTV(ios)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1_ios as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable2_1_filtterMed??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量LTV</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1_filtterMed as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if LTVTable2_1_filtterMed_Android??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量LTV(Android)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1_filtterMed_Android as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if LTVTable2_1_filtterMed_ios??>
+<TABLE class="hovertable" width="950">
+	<TR>
+		<TH style="width:100%"  colspan="12"  class="tdBlack">近30日买量LTV(ios)</TH>
+	</TR>
+	<TR>
+		<TD  class="td2">install date</TD>
+	    <TD  class="td2">Cost</TD>
+	    <TD  class="td2">LTV day1</TD>
+	    <TD  class="td2">LTV day2</TD>
+	    <TD  class="td2">LTV day3</TD>
+	    <TD  class="td2">LTV day4</TD>
+	    <TD  class="td2">LTV day5</TD>
+	    <TD  class="td2">LTV day6</TD>
+	    <TD  class="td2">LTV day7</TD>
+	    <TD  class="td2">LTV day14</TD>
+	    <TD  class="td2">LTV day20</TD>
+	    <TD  class="td2">LTV day30</TD>
+
+	</TR>
+	<#list LTVTable2_1_filtterMed_ios as row>
+	<TR>
+	    <TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day4a??>${row.Rev_day4a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day6a??>${row.Rev_day6a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	    
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable3??>
+<TABLE class="hovertable" width="1000">
+	
+	<TR>
+		<TD class="td2">Month</TD>
+		<TD class="td2">install date</TD>
+		<TD class="td2">Cost</TD>
+		<TD  class="td2">Rev day1</TD>
+	    <TD  class="td2">Rev day2</TD>
+	    <TD  class="td2">Rev day3</TD>
+	    <TD  class="td2">Rev day5</TD>
+	    <TD  class="td2">Rev day7</TD>
+	    <TD  class="td2">Rev day14</TD>
+	    <TD  class="td2">Rev day20</TD>
+	    <TD  class="td2">Rev day30</TD>
+		
+	</TR>
+	<#list LTVTable3 as row>
+    <TR>
+   		 <TD class="td1"><#if row.M??>${row.M}</#if></TD>																	
+ 		<TD class="td1"><#if row.install_date??>${row.install_date}</#if></TD>
+	    <TD class="td1"><#if row.total_cost??>${row.total_cost}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day1a??>${row.Rev_day1a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day2a??>${row.Rev_day2a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day3a??>${row.Rev_day3a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day5a??>${row.Rev_day5a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day7a??>${row.Rev_day7a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day14a??>${row.Rev_day14a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day20a??>${row.Rev_day20a}</#if></TD>
+	    <TD class="td1"><#if row.Rev_day30a??>${row.Rev_day30a}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if LTVTable4??>
+<TABLE class="hovertable" width="1700">
+	<TR>
+		<TH style="width:100%"  colspan="11"  class="tdBlack">近7日前五个国家明细</TH>
+	</TR>
+	<TR>				
+		<TD class="td2">Country</TD>
+		<TD class="td2">平台</TD>
+		<TD class="td2">Media Source (pid)</TD>
+		<#list  ltvTable4Date as i>
+			<TD class="td2"><#if i??>${i}</#if></TD>
+		</#list>
+		<TD class="td2">总计</TD>
+		
+	</TR>
+	<#list LTVTable4 as row>
+    <TR>
+  
+	   	 <#if row.country?contains("汇总") >
+	    	<TD class="td1CenterBlack"><#if row.country??>${row.country}</#if></TD>
+			<TD class="td1CenterBlack"><#if row.platform??>${row.platform}</#if></TD>
+			<TD class="td1CenterBlack"><#if row.media_source??>${row.media_source}</#if></TD>
+			<#list  ltvTable4Date as i>
+				<TD class="td1CenterBlack"><#if row["installs_"+i]??>${row["installs_"+i]}</#if></TD>
+			</#list>
+			<TD class="td1CenterBlack"><#if row.installs_total??>${row.installs_total}</#if></TD>
+	    <#else>
+			<TD class="td1Center"><#if row.country??>${row.country}</#if></TD>
+			<TD  class="td1Center"><#if row.platform??>${row.platform}</#if></TD>
+			<TD  class="td1Center"><#if row.media_source??>${row.media_source}</#if></TD>
+			<#list  ltvTable4Date as i>
+				<TD class="td1Center"><#if row["installs_"+i]??>${row["installs_"+i]}</#if></TD>
+			</#list>
+			<TD class="td1Center"><#if row.installs_total??>${row.installs_total}</#if></TD>
+		</#if>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+<#if LTVTable5??>
+<TABLE class="hovertable" width="2000">
+	<TR>
+		<TH style="width:100%"  colspan="15"  class="tdBlack">近7日海外服梯度安装率</TH>
+	</TR>
+	<TR>
+		<TH style="width: 100%" colspan="2"></TH>
+		<#list  ltvTable5Dates as i>
+			<TH style="width: 100%" colspan="2"><#if i??>${i}</#if></TH>
+		</#list>
+		
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">服务器</TD>
+		<TD width="4%" class="td2">梯度</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+		<TD width="5%" class="td2">安装数</TD>
+		<TD width="8%" class="td2">安装比</TD>
+	</TR>
+	 <#list LTVTable5 as row>
+	<TR>
+		<TD class="td2"><#if row.server??>${row.server}</#if></TD>
+		<TD class="td1"><#if row.country_tier??>${row.country_tier}</#if></TD>
+		<#list  ltvTable5Dates as i>
+			<#if row.country_tier == "A">
+				<TD class="td1CenterBlack"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1CenterBlack"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+		  	<#elseif row.country_tier == "I">
+		  		<TD class="td1CenterBlack"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1CenterBlack"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+			<#elseif row.country_tier == "II">
+		  		<TD class="td1CenterBlack"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1CenterBlack"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+			<#elseif row.country_tier == "III">
+		  		<TD class="td1CenterBlack"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1CenterBlack"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+			<#elseif row.country_tier == "/">
+		  		<TD class="td1CenterBlack"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1CenterBlack"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+			 <#else>
+			 	<TD class="td1Center"><#if row["instance_"+i]??>${row["instance_"+i]}</#if></TD>
+				<TD class="td1Center"><#if row["instancePre_"+i]??>${row["instancePre_"+i]}</#if></TD>
+			</#if>
+		</#list>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+<!-- table 3 -->
+<#if LTVTable5_1??>
+<TABLE class="hovertable" width="1000">
+	<TR>
+		<TH style="width:100%"  colspan="9"  class="tdBlack">近7日海外服梯度五级率</TH>
+	</TR>
+	<TR>
+		<TH ></TH>
+		<TH ></TH>
+		<#list  ltvTable5Dates as i>
+			<TH ><#if i??>${i}</#if></TH>
+		</#list>
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">服务器</TD>
+		<TD width="4%" class="td2">梯度</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+		<TD width="8%" class="tdlightpurple">五级率</TD>
+	</TR>
+	 <#list LTVTable5_1 as row>
+	<TR>
+		<TD class="td1"><#if row.server??>${row.server}</#if></TD>
+		<TD class="td1"><#if row.country_tier??>${row.country_tier}</#if></TD>
+		<#list  ltvTable5Dates as i>
+			<#if row.country_tier == "A">
+				<TD class="td1CenterBlack"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+		  	<#elseif row.country_tier == "I">
+		  		<TD class="td1CenterBlack"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+			<#elseif row.country_tier == "II">
+		  		<TD class="td1CenterBlack"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+			<#elseif row.country_tier == "III">
+		  		<TD class="td1CenterBlack"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+	  		<#elseif row.country_tier == "/">
+	  		<TD class="td1CenterBlack"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+			 <#else>
+			 	<TD class="td1Center"><#if row["lv5pre_"+i]??>${row["lv5pre_"+i]}</#if></TD>
+			</#if>
+		</#list>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+
+
+
+
+
+
+
+
+
+

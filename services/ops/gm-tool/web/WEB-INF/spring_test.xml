@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig" init-method="init">
+		<property name="configFileName" value="conf/system.conf" />
+	</bean>
+	<bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass"><value>com.mysql.jdbc.Driver</value></property>
+		<property name="jdbcUrl"><value>jdbc:mysql://106.75.52.178:3307/doomsday_gmtool?useUnicode=true&amp;characterEncoding=utf-8</value></property>
+		<property name="user"> <value>root</value> </property>
+		<property name="password"> <value>camelgame_test_db</value></property>
+		<property name="minPoolSize"><value>5</value></property>
+		<property name="maxPoolSize"><value>50</value></property>
+		<property name="initialPoolSize"><value>10</value></property>
+		<property name="maxIdleTime"><value>60</value></property>
+		<property name="acquireIncrement"><value>5</value></property>
+		<property name="idleConnectionTestPeriod"><value>60</value></property>
+		<property name="acquireRetryAttempts"><value>30</value></property>
+	</bean>
+	<bean id="reportDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource" destroy-method="close">
+		<property name="driverClass"><value>com.mysql.jdbc.Driver</value></property>
+		<property name="jdbcUrl"><value>jdbc:mysql://106.75.52.178:3307/doomsday_report?useUnicode=true&amp;characterEncoding=utf-8</value></property>
+		<property name="user"><value>root</value></property>
+		<property name="password"><value>camelgame_test_db</value></property>
+		<property name="minPoolSize"><value>5</value></property>
+		<property name="maxPoolSize"><value>50</value></property>
+		<property name="initialPoolSize"><value>10</value></property>
+		<property name="maxIdleTime"><value>60</value></property>
+		<property name="acquireIncrement"><value>5</value></property>
+		<property name="idleConnectionTestPeriod"><value>60</value></property>
+		<property name="acquireRetryAttempts"><value>30</value></property>
+	</bean>
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="dataSource"></property>
+	</bean>
+	<bean id="reportJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="reportDataSource"></property>
+	</bean>
+	<bean id="GmOperationLogger" class="com.camelgames.slg.gmtools.GmOperationLogger">
+		<property name="jdbcTemplate" ref="jdbcTemplate"></property>
+		<property name="requestDbLog" ref="RequestDBLogger"></property>
+	</bean>
+	<bean id="RequestDBLogger" class="com.camelgames.slg.gmtools.RequestDBLogger">
+		<property name="template" ref="jdbcTemplate"></property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+	<bean id="templateWrapper" class="com.camelgames.tools.TextTemplateWrapper" init-method="init">
+		<property name="templateDiretoryPath" value="web/WEB-INF/template/"></property>
+	</bean>
+	<bean id="ramCache" class="com.camelgames.storage.RamCache" autowire="byName" />
+	<bean id="tokenManager" class="com.camelgames.api.RPCTokenManager">
+		<property name="cache" ref="ramCache"></property>
+		<property name="timeout" value="86400"></property>
+	</bean>
+	<bean id="storageService" class="com.camelgames.slg.gmtools.StorageService" init-method="init" autowire="byName"> </bean>
+	<bean id="autorizeConfigManager" class="com.camelgames.slg.gmtools.bean.configs.authorize.AuthorizeConfigManager" init-method="init" autowire="byName"> </bean>
+	<bean id="customQueryConfigManager" class="com.camelgames.slg.gmtools.bean.configs.CustomQueryConfigManager" init-method="init" autowire="byName"> </bean>
+	<bean id="rpcserver" init-method="init" class="com.camelgames.slg.gmtools.RPCHandler">
+	<property name="tokenManager" ref="tokenManager"></property>
+		<property name="handers">
+			<list>
+			<bean class="com.camelgames.slg.gmtools.impl.RequestHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.ActivityHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.NormalJobHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.QueryHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.WhitelistHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.AuthorizeHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.NoticeHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.TrustDeviceHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.PaymentHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.CustomQueryHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.IconHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.TickerNoticeHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.ReportConfigHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.opmonitor.OperationMontorHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.MailHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.ReportStatHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.GameUserHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.GiftCodeHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.RewardMailHandler"></bean>
+			<bean class="com.camelgames.slg.gmtools.impl.PushNotificationHandler"></bean>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+				<bean class="com.camelgames.slg.gmtools.TokenFilter" autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="alert" class="com.camelgames.slg.gmtools.alert.SmsAlert">
+		<property name="channelType" value="3" />
+		<property name="gateway" value="sms.todaynic.com" />
+		<property name="port" value="20002" />
+		<property name="user" value="ms95475" />
+		<property name="password" value="mtg4nz" />
+	</bean>
+	<!-- <bean id="resourceMonitor" class="com.camelgames.slg.gmtools.ResourceMonitor" autowire="byName" init-method="init"> </bean> -->
+	<bean id="activityService" class="com.camelgames.slg.gmtools.service.ActivityService" autowire="byName"></bean>
+	<bean id="commonService"  class="com.camelgames.slg.gmtools.service.CommonService" autowire="byName"></bean>
+	<bean id="normalJobService" class="com.camelgames.slg.gmtools.service.NormalJobService" autowire="byName"> </bean>
+	<bean id="queryService" class="com.camelgames.slg.gmtools.service.QueryService" autowire="byName">
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+	<bean id="customQueryService" class="com.camelgames.slg.gmtools.service.CustomQueryService" autowire="byName">
+		<property name="reportJdbc" ref="reportJdbcTemplate" />
+	</bean>
+	<bean id="AuthorizeService" class="com.camelgames.slg.gmtools.service.AuthorizeService" autowire="byName"> </bean>
+	<bean id="slgService"  class="com.camelgames.slg.gmtools.service.SLGService" autowire="byName"> </bean>
+	<bean id="tickerService"  class="com.camelgames.slg.gmtools.service.TickerNoticeService"  autowire="byName"> </bean>
+	<bean id="visibleGMtoolItemEditService"  class="com.camelgames.slg.gmtools.service.VisibleGMtoolItemEditService" autowire="byName"> </bean>
+	<bean id="gMToolStorage" class="com.camelgames.slg.gmtools.storage.GMToolStorage" autowire="byName">
+		<property name="gmtoolJdbcTemplate" ref="jdbcTemplate" />
+	</bean>
+	<bean id="paymentService" class="com.camelgames.slg.gmtools.service.PaymentService" autowire="byName" init-method="init"></bean>
+	<bean id="reportService" class="com.camelgames.slg.gmtools.service.ReportService" autowire="byName">
+		<property name="reportJdbc" ref="reportJdbcTemplate" />
+	</bean>
+	<bean id="WorkingGroupDBManager" class="com.camelgames.slg.gmtools.WorkingGroupDbManager" autowire="byName"> </bean>
+	<bean id="WorkingGroupManager" class="com.camelgames.slg.gmtools.WorkingGroupManager" autowire="byName">
+		<!--<property name="deployServerUrl" value="42.62.79.61:7005" />  -->
+		<!--<property name="deployServerUrl" value="10.10.54.145" />    -->
+		<property name="deployServerUrl" value="192.160.5.200:8400" /> 
+	</bean>
+	<bean id="CustomQueryGroupManager" class="com.camelgames.slg.gmtools.CustomQueryGroupManager" autowire="byName">
+		<!--    <property name="deployServerUrl" value="42.62.79.61:7005" />  -->
+		<!--    <property name="deployServerUrl" value="10.10.54.145" />    -->
+		<property name="deployServerUrl" value="192.160.1.200:8400" /> 
+	</bean>
+	<bean id="TrustDeviceService" class="com.camelgames.slg.gmtools.service.TrustDeviceService" autowire="byName">
+		<property name="trustSalt" value="test_salt" />
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.slg.gmtools.thread.ScheduleEventManager" autowire="byName"> </bean>
+	<bean id="loggerService" class="com.camelgames.slg.gmtools.log.LoggerService"  autowire="byName"></bean>
+	<bean id="rewardService" class="com.camelgames.slg.gmtools.service.RewardService" autowire="byName"/>
+	<bean id="mailService" class="com.camelgames.slg.gmtools.service.MailService"  autowire="byName" init-method="init" ></bean>
+	<bean id="statReportServcie" class="com.camelgames.slg.gmtools.service.ReportStatService" autowire="byName"> </bean>
+	<bean id="cloudMailSender" class="commontools.UcloudMailSender" init-method="init" autowire="byName">
+		<property name="from" value="Camel Game Reoprt" />
+		<property name="user" value="postmaster@littleempire.sendcloud.org" />
+		<property name="password" value="jQBfXkpSgPhX0oKH" />
+	</bean>
+	<bean id="gameUserService" class="com.camelgames.slg.gmtools.service.GameUserService" autowire="byName"/>
+	<bean id="pushNotificationUserService" class="com.camelgames.slg.gmtools.service.PushNotificationService" autowire="byName"/>
+</beans>

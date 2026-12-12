@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>留存及汇总报告</title>
+<meta charset="UTF-8">
+<style type="text/css">
+.yellow-css{
+	background-color:yellow;
+}
+.blue-css{
+	background-color:#00BFFF;
+}
+.brown-css{
+	background-color:#FF8C00;
+}
+.green-css{
+	background-color:#7FFFAA;
+}
+.black-css{
+	background-color:black;
+	color:white;
+}
+div.title-center{
+	width: 80%;
+	text-align:center;
+}
+table{
+	width: 80%;
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+		    /*color:#333333;*/
+	border-collapse: collapse;
+	border-color: black;
+	border-width: 1px;
+}
+table td{
+	border-style: solid;
+	border-color: black;
+	border-width: 1px;
+}
+table th{
+	border-style: solid;
+	border-color: black;
+	border-width: 1px;
+}
+
+.item-css{
+	margin:6px 0;
+}
+</style>
+</head>
+<body>
+	<#if userback??>
+		<div class="retention-rate-js item-css">
+			<div class="black-css title-center"><label>留存率</label></div>
+			<table>
+				<thead>
+					<tr><th rowspan="2" class="yellow-css">日期</th><th rowspan="2" class="yellow-css">平台</th><th colspan="7" class="blue-css">全部</th><th colspan="7" class="brown-css">次新服S${userback.last2Server}</th><th colspan="7" class="green-css">最新服S${userback.last1Server}</th></tr>
+					<tr><th class="blue-css">DNU</th><th class="blue-css">次留</th><th class="blue-css">3日</th><th class="blue-css">7日</th><th class="blue-css">15日</th><th class="blue-css">30日</th><th class="blue-css">60日</th><th class="brown-css">DNU</th><th class="brown-css">次留</th><th class="brown-css">3日</th><th class="brown-css">7日</th><th class="brown-css">15日</th><th class="brown-css">30日</th><th class="brown-css">60日</th><th class="green-css">DNU</th><th class="green-css">次留</th><th class="green-css">3日</th><th class="green-css">7日</th><th class="green-css">15日</th><th class="green-css">30日</th><th class="green-css">60日</th></tr>
+				</thead>
+				<tbody>
+					<#list userback.tableData as row>
+						<tr>
+							<td class="column_0">${row.stat_date}</td>
+							<td class="column_1">${row.os}</td>
+							<td class="column_2">${row.dnu}</td>
+							<td class="column_3"><#if row.d2??><#if (row.d2!="" && row.d2!="0.0")>${row.d2}%</#if></#if></td>
+							<td class="column_4"><#if row.d3??><#if (row.d3!="" && row.d3!="0.0")>${row.d3}%</#if></#if></td>
+							<td class="column_5"><#if row.d7??><#if (row.d7!="" && row.d7!="0.0")>${row.d7}%</#if></#if></td>
+							<td class="column_6"><#if row.d15??><#if (row.d15!="" && row.d15!="0.0")>${row.d15}%</#if></#if></td>
+							<td class="column_7"><#if row.d30??><#if (row.d30!="" && row.d30!="0.0")>${row.d30}%</#if></#if></td>
+							<td class="column_8"><#if row.d60??><#if (row.d60!="" && row.d60!="0.0")>${row.d60}%</#if></#if></td>
+							<td class="column_9"><#if row.s2dnu??><#if (row.s2dnu!="" && row.s2dnu!="0")>${row.s2dnu}</#if></#if></td>
+							<td class="column_10"><#if row.s2d2??><#if (row.s2d2!="" && row.s2d2!="0.0")>${row.s2d2}%</#if></#if></td>
+							<td class="column_11"><#if row.s2d3??><#if (row.s2d3!="" && row.s2d3!="0.0")>${row.s2d3}%</#if></#if></td>
+							<td class="column_12"><#if row.s2d7??><#if (row.s2d7!="" && row.s2d7!="0.0")>${row.s2d7}%</#if></#if></td>
+							<td class="column_13"><#if row.s2d15??><#if (row.s2d15!="" && row.s2d15!="0.0")>${row.s2d15}%</#if></#if></td>
+							<td class="column_14"><#if row.s2d30??><#if (row.s2d30!="" && row.s2d30!="0.0")>${row.s2d30}%</#if></#if></td>
+							<td class="column_15"><#if row.s2d60??><#if (row.s2d60!="" && row.s2d60!="0.0")>${row.s2d60}%</#if></#if></td>
+							<td class="column_16"><#if row.s1dnu??><#if (row.s1dnu!="" && row.s1dnu!="0")>${row.s1dnu}</#if></#if></td>
+							<td class="column_17"><#if row.s1d2??><#if (row.s1d2!="" && row.s1d2!="0.0")>${row.s1d2}%</#if></#if></td>
+							<td class="column_18"><#if row.s1d3??><#if (row.s1d3!="" && row.s1d3!="0.0")>${row.s1d3}%</#if></#if></td>
+							<td class="column_19"><#if row.s1d7??><#if (row.s1d7!="" && row.s1d7!="0.0")>${row.s1d7}%</#if></#if></td>
+							<td class="column_20"><#if row.s1d15??><#if (row.s1d15!="" && row.s1d15!="0.0")>${row.s1d15}%</#if></#if></td>
+							<td class="column_21"><#if row.s1d30??><#if (row.s1d30!="" && row.s1d30!="0.0")>${row.s1d30}%</#if></#if></td>
+							<td class="column_22"><#if row.s1d60??><#if (row.s1d60!="" && row.s1d60!="0.0")>${row.s1d60}%</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	<#if LTVTable2??>
+		<div class="ltv-us-js ltv-js item-css">
+			<div class="black-css title-center">分服ltv统计-海外用户</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th><th>标识</th><th>开服日期</th><th>开服天数</th><th>总新增</th><th>ltv1</th><th>ltv2</th><th>ltv3</th><th>ltv4</th><th>ltv5</th><th>ltv6</th><th>ltv7</th><th>ltv15</th><th>ltv30</th><th>ltv60</th><th>ltv90</th><th>ltv120</th></tr></thead>
+				<tbody>
+					 <#list LTVTable2_us as row>
+						<tr>
+							<td class="column_0"><#if row.name??>${row.name}</#if></td>
+							<td class="column_1"><#if row.type??>${row.type}</#if></td>
+							<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+							<td class="column_3"><#if row.days??>${row.days}</#if></td>
+							<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+							<td class="column_5"><#if row.ltv1??&&((row.days?number) != 1)>${row.ltv1}</#if></td>
+							<td class="column_6"><#if row.ltv2??&&((row.days?number) != 2)>${row.ltv2}</#if></td>
+							<td class="column_7"><#if row.ltv3??&&((row.days?number) != 3)>${row.ltv3}</#if></td>
+							<td class="column_8"><#if row.ltv4??&&((row.days?number) != 4)>${row.ltv4}</#if></td>
+							<td class="column_9"><#if row.ltv5??&&((row.days?number) != 5)>${row.ltv5}</#if></td>
+							<td class="column_10"><#if row.ltv6??&&((row.days?number) != 6)>${row.ltv6}</#if></td>
+							<td class="column_11"><#if row.ltv7??&&((row.days?number) != 7)>${row.ltv7}</#if></td>
+							<td class="column_12"><#if row.ltv15??&&((row.days?number) != 15)>${row.ltv15}</#if></td>
+							<td class="column_13"><#if row.ltv30??&&((row.days?number) != 30)>${row.ltv30}</#if></td>
+							<td class="column_14"><#if row.ltv60??&&((row.days?number) != 60)>${row.ltv60}</#if></td>
+							<td class="column_15"><#if row.ltv90??&&((row.days?number) != 90)>${row.ltv90}</#if></td>
+							<td class="column_16"><#if row.ltv120??&&((row.days?number) != 120)>${row.ltv120}</#if></td>
+						</tr>
+					</#list> 
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	<#if retainedTable2??>
+		<div class="retain-us-js retain-js item-css">
+			<div class="black-css title-center">分服留存数据-国外渠道</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th><th>标识</th><th>开服日期</th><th>开服天数</th><th>总新增</th><th>次留</th><th>3留</th><th>4留</th><th>5留</th><th>6留</th><th>7留</th><th>15留</th><th>30留</th><th>60留</th><th>90留</th></tr></thead>
+				<tbody>
+					<#list retainedTable2_us as row>
+						<tr>
+							<td class="column_0"><#if row.name??>${row.name}</#if></td>
+							<td class="column_1"><#if row.type??>${row.type}</#if></td>
+							<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+							<td class="column_3"><#if row.days??>${row.days}</#if></td>
+							<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+							<td class="column_5"><#if row.d2??><#if (row.d2!="0.0")&&((row.days?number)!=2)>${row.d2}%</#if></#if></td>
+							<td class="column_6"><#if row.d3??><#if (row.d3!="0.0")&&((row.days?number)!=3)>${row.d3}%</#if></#if></td>
+							<td class="column_7"><#if row.d4??><#if (row.d4!="0.0")&&((row.days?number)!=4)>${row.d4}%</#if></#if></td>
+							<td class="column_8"><#if row.d5??><#if (row.d5!="0.0")&&((row.days?number)!=5)>${row.d5}%</#if></#if></td>
+							<td class="column_9"><#if row.d6??><#if (row.d6!="0.0")&&((row.days?number)!=6)>${row.d6}%</#if></#if></td>
+							<td class="column_10"><#if row.d7??><#if (row.d7!="0.0")&&((row.days?number)!=7)>${row.d7}%</#if></#if></td>
+							<td class="column_11"><#if row.d15??><#if (row.d15!="0.0")&&((row.days?number)!=15)>${row.d15}%</#if></#if></td>
+							<td class="column_12"><#if row.d30??><#if (row.d30!="0.0")&&((row.days?number)!=30)>${row.d30}%</#if></#if></td>
+							<td class="column_13"><#if row.d60??><#if (row.d60!="0.0")&&((row.days?number)!=60)>${row.d60}%</#if></#if></td>
+							<td class="column_14"><#if row.d90??><#if (row.d90!="0.0")&&((row.days?number)!=90)>${row.d90}%</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if historyData??>
+		<div class="history-recovery-us-js history-recovery-js item-css">
+			<div class="black-css title-center"></div>
+			<table>
+				<thead>
+					<tr class="black-css title-center"> <th colspan="9">历史回收数据</th> <th colspan="4">当日数据</th><th colspan="2">均值</th></tr>
+					<tr><th width="10%" class="yellow-css">SERVER</th><th width="5%" class="yellow-css">标识</th><th width="7%" class="yellow-css">开服日期</th><th width="7%" class="yellow-css">开服天数</th><th width="7%" class="yellow-css">总用户</th><th width="7%" class="yellow-css">总付费用户</th><th width="7%" class="yellow-css">总付费量</th><th width="7%" class="yellow-css">ARPU</th><th width="7%" class="yellow-css">ARPPU</th><th width="7%" class="blue-css">DAU</th><th width="7%" class="blue-css">REVENUE</th><th width="7%" class="blue-css">当日ARPU</th><th width="7%" class="blue-css">PAY_RATE</th><th class="green-css">14days_avg_currency</th><th class="green-css">avg</th></tr></thead>
+				<tbody>
+					<#list historyData.serverList_us as row>
+						<#if row.server_name !="0">
+							<tr>
+								<td class="column_0">${row.server_name}</td>
+								<td class="column_1">${row.server_type}</td>
+								<td class="column_2">${row.open_date}</td>
+								<td class="column_3">${row.days}</td>
+								<td class="column_4"><#if row.users??>${row.users}</#if></td>
+								<td class="column_5"><#if row.pay_user??>${row.pay_user}</#if></td>
+								<td class="column_6"><label>$</label><label><#if row.pay_amount??>#{(row.pay_amount?replace(",",""))?number;m2M2}</#if></label></td>
+								<td class="column_7"><label>$</label><label><#if row.arpu??>${row.arpu}</#if></label></td>
+								<td class="column_8"><label>$</label><label><#if row.arppu??>${row.arppu}</#if></label></td>
+								<td class="column_9"><#if row.dau??><#if (row.dau!="" && row.dau!="0")>${row.dau}</#if></#if></td>
+								<td class="column_10"><label>$</label><label><#if row.amount??><#if (row.amount!="" && row.amount!="0")>${row.amount}</#if></#if></label></td>
+								<td class="column_11"><label>$</label><label><#if row.day_arpu??><#if (row.day_arpu!="" && row.day_arpu!="0.00")>${row.day_arpu}</#if></#if></label></td>
+								<td class="column_12"><#if row.pay_rate??&&(row.pay_rate!="")>${row.pay_rate}%</#if></td>
+								<td class="column_13"><#if row.avg_currency??>#{row.avg_currency?number;m2M2}</#if></td>
+								<td class="column_14"><#if row.avg??>#{row.avg?number;m2M2}</#if></td>
+							</tr>
+						</#if>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	<#if recoveryContrast??>
+		<div class="recovery-contrast-us-js recovery-contrast-js item-js">
+			<div class="black-css title-center">服务器整体回收对比--海外</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server_id</th><th>server_name</th><th>server_type</th><th>open_time</th><th>user_count</th><th>currency</th><th>pay_user</th><th>total_user_arpu</th><th>pay_rate</th><th>yesterday_dau</th><th>yesterday_currency</th><th>开服天数</th><th>ltv1</th><th>ltv2</th><th>ltv3</th><th>ltv4</th><th>ltv5</th><th>ltv6</th><th>ltv7</th><th>ltv15</th><th>ltv30</th><th>ltv60</th><th>ltv90</th><th>ltv120</th></tr></thead>
+				<tbody>
+					<#list recoveryContrast_us as row>
+						<tr>
+							<td class="column_0"><#if row.server_id??>${row.server_id}</#if></td>
+							<td class="column_1"><#if row.server_name??>${row.server_name}</#if></td>
+							<td class="column_2"><#if row.server_type??>${row.server_type}</#if></td>
+							<td class="column_3"><#if row.open_time??>${row.open_time}</#if></td>
+							<td class="column_4"><#if row.user_count??>${row.user_count}</#if></td>
+							<td class="column_5"><#if row.currency??>#{row.currency?number;m2M2}</#if></td>
+							<td class="column_6"><#if row.pay_user??>${row.pay_user}</#if></td>
+							<td class="column_7"><#if row.total_user_arpu??>#{row.total_user_arpu?number;m2M2}</#if></td>
+							<td class="column_8"><#if row.pay_rate??>${row.pay_rate}</#if></td>
+							<td class="column_9"><#if row.yesterday_dau??>${row.yesterday_dau}</#if></td>
+							<td class="column_10"><#if row.yesterday_currency??>#{row.yesterday_currency?number;m2M2}</#if></td>
+							<td class="column_11"><#if row.days??>${row.days}</#if></td>
+							<td class="column_12"><#if row.ltv1??><#if (row.ltv1!="0.0")>#{row.ltv1?number;m2M2}</#if></#if></td>
+						    <td class="column_13"><#if row.ltv2??><#if (row.ltv2!="0.0")>#{row.ltv2?number;m2M2}</#if></#if></td>
+						    <td class="column_14"><#if row.ltv3??><#if (row.ltv3!="0.0")>#{row.ltv3?number;m2M2}</#if></#if></td>
+							<td class="column_15"><#if row.ltv4??><#if (row.ltv4!="0.0")>#{row.ltv4?number;m2M2}</#if></#if></td>
+							<td class="column_16"><#if row.ltv5??><#if (row.ltv5!="0.0")>#{row.ltv5?number;m2M2}</#if></#if></td>
+							<td class="column_17"><#if row.ltv6??><#if (row.ltv6!="0.0")>#{row.ltv6?number;m2M2}</#if></#if></td>
+							<td class="column_18"><#if row.ltv7??><#if (row.ltv7!="0.0")>#{row.ltv7?number;m2M2}</#if></#if></td>
+							<td class="column_19"><#if row.ltv15??><#if (row.ltv15!="0.0")>#{row.ltv15?number;m2M2}</#if></#if></td>
+							<td class="column_20"><#if row.ltv30??><#if (row.ltv30!="0.0")>#{row.ltv30?number;m2M2}</#if></#if></td>
+							<td class="column_21"><#if row.ltv60??><#if (row.ltv60!="0.0")>#{row.ltv60?number;m2M2}</#if></#if></td>
+							<td class="column_22"><#if row.ltv90??><#if (row.ltv90!="0.0")>#{row.ltv90?number;m2M2}</#if></#if></td>
+							<td class="column_23"><#if row.ltv120??><#if (row.ltv120!="0.0")>#{row.ltv120?number;m2M2}</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	
+	
+	
+	<#if LTVTable2??>
+		<div class="ltv-cn-js ltv-js item-css">
+			<div class="black-css title-center">分服ltv统计-国内用户</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th> <th>标识</th> <th>开服日期</th> <th>开服天数</th> <th>总新增</th> <th>ltv1</th> <th>ltv2</th><th>ltv3</th> <th>ltv4</th> <th>ltv5</th> <th>ltv6</th> <th>ltv7</th> <th>ltv15</th> <th>ltv30</th> <th>ltv60</th> <th>ltv90</th> <th>ltv120</th></tr></thead>
+				<tbody>
+					 <#list LTVTable2_cn as row>
+						<tr>
+							<td class="column_0"><#if row.name??>${row.name}</#if></td>
+							<td class="column_1"><#if row.type??>${row.type}</#if></td>
+							<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+							<td class="column_3"><#if row.days??>${row.days}</#if></td>
+							<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+							<td class="column_5"><#if row.ltv1??&&((row.days?number) != 1)>${row.ltv1}</#if></td>
+							<td class="column_6"><#if row.ltv2??&&((row.days?number) != 2)>${row.ltv2}</#if></td>
+							<td class="column_7"><#if row.ltv3??&&((row.days?number) != 3)>${row.ltv3}</#if></td>
+							<td class="column_8"><#if row.ltv4??&&((row.days?number) != 4)>${row.ltv4}</#if></td>
+							<td class="column_9"><#if row.ltv5??&&((row.days?number) != 5)>${row.ltv5}</#if></td>
+							<td class="column_10"><#if row.ltv6??&&((row.days?number) != 6)>${row.ltv6}</#if></td>
+							<td class="column_11"><#if row.ltv7??&&((row.days?number) != 7)>${row.ltv7}</#if></td>
+							<td class="column_12"><#if row.ltv15??&&((row.days?number) != 15)>${row.ltv15}</#if></td>
+							<td class="column_13"><#if row.ltv30??&&((row.days?number) != 30)>${row.ltv30}</#if></td>
+							<td class="column_14"><#if row.ltv60??&&((row.days?number) != 60)>${row.ltv60}</#if></td>
+							<td class="column_15"><#if row.ltv90??&&((row.days?number) != 90)>${row.ltv90}</#if></td>
+							<td class="column_16"><#if row.ltv120??&&((row.days?number) != 120)>${row.ltv120}</#if></td>
+						</tr>
+					</#list> 
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if retainedTable2??>
+		<div class="retain-cn-js retain-js item-css">
+			<div class="black-css title-center">分服留存数据-国内渠道</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th><th>标识</th><th>开服日期</th><th>开服天数</th><th>总新增</th><th>次留</th><th>3留</th><th>4留</th><th>5留</th><th>6留</th><th>7留</th><th>15留</th><th>30留</th><th>60留</th><th>90留</th></tr></thead>
+				<tbody>
+					<#list retainedTable2_us as row>
+						<tr>
+							<td class="column_0"><#if row.name??>${row.name}</#if></td>
+							<td class="column_1"><#if row.type??>${row.type}</#if></td>
+							<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+							<td class="column_3"><#if row.days??>${row.days}</#if></td>
+							<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+							<td class="column_5"><#if row.d2??><#if (row.d2!="0.0")&&((row.days?number)!=2)>${row.d2}%</#if></#if></td>
+							<td class="column_6"><#if row.d3??><#if (row.d3!="0.0")&&((row.days?number)!=3)>${row.d3}%</#if></#if></td>
+							<td class="column_7"><#if row.d4??><#if (row.d4!="0.0")&&((row.days?number)!=4)>${row.d4}%</#if></#if></td>
+							<td class="column_8"><#if row.d5??><#if (row.d5!="0.0")&&((row.days?number)!=5)>${row.d5}%</#if></#if></td>
+							<td class="column_9"><#if row.d6??><#if (row.d6!="0.0")&&((row.days?number)!=6)>${row.d6}%</#if></#if></td>
+							<td class="column_10"><#if row.d7??><#if (row.d7!="0.0")&&((row.days?number)!=7)>${row.d7}%</#if></#if></td>
+							<td class="column_11"><#if row.d15??><#if (row.d15!="0.0")&&((row.days?number)!=15)>${row.d15}%</#if></#if></td>
+							<td class="column_12"><#if row.d30??><#if (row.d30!="0.0")&&((row.days?number)!=30)>${row.d30}%</#if></#if></td>
+							<td class="column_13"><#if row.d60??><#if (row.d60!="0.0")&&((row.days?number)!=60)>${row.d60}%</#if></#if></td>
+							<td class="column_14"><#if row.d90??><#if (row.d90!="0.0")&&((row.days?number)!=90)>${row.d90}%</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if historyData??>
+		<div class="history-recovery-cn-js history-recovery-js item-css">
+			<div class="black-css title-center"></div>
+			<table>
+				<thead>
+					<tr class="black-css title-center"> <th colspan="9">历史回收数据</th> <th colspan="4">当日数据</th><th colspan="2">均值</th></tr>
+					<tr><th width="10%" class="yellow-css">SERVER</th><th width="5%" class="yellow-css">标识</th><th width="7%" class="yellow-css">开服日期</th><th width="7%" class="yellow-css">开服天数</th><th width="7%" class="yellow-css">总用户</th><th width="7%" class="yellow-css">总付费用户</th><th width="7%" class="yellow-css">总付费量</th><th width="7%" class="yellow-css">ARPU</th><th width="7%" class="yellow-css">ARPPU</th><th width="7%" class="blue-css">DAU</th><th width="7%" class="blue-css">REVENUE</th><th width="7%" class="blue-css">当日ARPU</th><th width="7%" class="blue-css">PAY_RATE</th><th class="green-css">14days_avg_currency</th><th class="green-css">avg</th></tr></thead>
+				<tbody>
+					<#list historyData.serverList_cn as row>
+						<#if row.server_name !="0">
+							<tr>
+								<td class="column_0">${row.server_name}</td>
+								<td class="column_1">${row.server_type}</td>
+								<td class="column_2">${row.open_date}</td>
+								<td class="column_3">${row.days}</td>
+								<td class="column_4"><#if row.users??>${row.users}</#if></td>
+								<td class="column_5"><#if row.pay_user??>${row.pay_user}</#if></td>
+								<td class="column_6"><label>$</label><label><#if row.pay_amount??>#{(row.pay_amount?replace(",",""))?number;m2M2}</#if></label></td>
+								<td class="column_7"><label>$</label><label><#if row.arpu??>${row.arpu}</#if></label></td>
+								<td class="column_8"><label>$</label><label><#if row.arppu??>${row.arppu}</#if></label></td>
+								<td class="column_9"><#if row.dau??><#if (row.dau!="" && row.dau!="0")>${row.dau}</#if></#if></td>
+								<td class="column_10"><label>$</label><label><#if row.amount??><#if (row.amount!="" && row.amount!="0")>${row.amount}</#if></#if></label></td>
+								<td class="column_11"><label>$</label><label><#if row.day_arpu??><#if (row.day_arpu!="" && row.day_arpu!="0.00")>${row.day_arpu}</#if></#if></label></td>
+								<td class="column_12"><#if row.pay_rate??&&(row.pay_rate!="")>${row.pay_rate}%</#if></td>
+								<td class="column_13"><#if row.avg_currency??>#{row.avg_currency?number;m2M2}</#if></td>
+								<td class="column_14"><#if row.avg??>#{row.avg?number;m2M2}</#if></td>
+							</tr>
+						</#if>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if recoveryContrast??>
+		<div class="recovery-contrast-cn-js recovery-contrast-js item-js">
+			<div class="black-css title-center">服务器整体回收对比--国内</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server_id</th><th>server_name</th><th>server_type</th><th>open_time</th><th>user_count</th><th>currency</th><th>pay_user</th><th>total_user_arpu</th><th>pay_rate</th><th>yesterday_dau</th><th>yesterday_currency</th><th>开服天数</th><th>ltv1</th><th>ltv2</th><th>ltv3</th><th>ltv4</th><th>ltv5</th><th>ltv6</th><th>ltv7</th><th>ltv15</th><th>ltv30</th><th>ltv60</th><th>ltv90</th><th>ltv120</th></tr></thead>
+				<tbody>
+					<#list recoveryContrast_cn as row>
+						<tr>
+							<td class="column_0"><#if row.server_id??>${row.server_id}</#if></td>
+							<td class="column_1"><#if row.server_name??>${row.server_name}</#if></td>
+							<td class="column_2"><#if row.server_type??>${row.server_type}</#if></td>
+							<td class="column_3"><#if row.open_time??>${row.open_time}</#if></td>
+							<td class="column_4"><#if row.user_count??>${row.user_count}</#if></td>
+							<td class="column_5"><#if row.currency??>#{row.currency?number;m2M2}</#if></td>
+							<td class="column_6"><#if row.pay_user??>${row.pay_user}</#if></td>
+							<td class="column_7"><#if row.total_user_arpu??>#{row.total_user_arpu?number;m2M2}</#if></td>
+							<td class="column_8"><#if row.pay_rate??>${row.pay_rate}</#if></td>
+							<td class="column_9"><#if row.yesterday_dau??>${row.yesterday_dau}</#if></td>
+							<td class="column_10"><#if row.yesterday_currency??>#{row.yesterday_currency?number;m2M2}</#if></td>
+							<td class="column_11"><#if row.days??>${row.days}</#if></td>
+							<td class="column_12"><#if row.ltv1??><#if (row.ltv1!="0.0")>#{row.ltv1?number;m2M2}</#if></#if></td>
+						    <td class="column_13"><#if row.ltv2??><#if (row.ltv2!="0.0")>#{row.ltv2?number;m2M2}</#if></#if></td>
+						    <td class="column_14"><#if row.ltv3??><#if (row.ltv3!="0.0")>#{row.ltv3?number;m2M2}</#if></#if></td>
+							<td class="column_15"><#if row.ltv4??><#if (row.ltv4!="0.0")>#{row.ltv4?number;m2M2}</#if></#if></td>
+							<td class="column_16"><#if row.ltv5??><#if (row.ltv5!="0.0")>#{row.ltv5?number;m2M2}</#if></#if></td>
+							<td class="column_17"><#if row.ltv6??><#if (row.ltv6!="0.0")>#{row.ltv6?number;m2M2}</#if></#if></td>
+							<td class="column_18"><#if row.ltv7??><#if (row.ltv7!="0.0")>#{row.ltv7?number;m2M2}</#if></#if></td>
+							<td class="column_19"><#if row.ltv15??><#if (row.ltv15!="0.0")>#{row.ltv15?number;m2M2}</#if></#if></td>
+							<td class="column_20"><#if row.ltv30??><#if (row.ltv30!="0.0")>#{row.ltv30?number;m2M2}</#if></#if></td>
+							<td class="column_21"><#if row.ltv60??><#if (row.ltv60!="0.0")>#{row.ltv60?number;m2M2}</#if></#if></td>
+							<td class="column_22"><#if row.ltv90??><#if (row.ltv90!="0.0")>#{row.ltv90?number;m2M2}</#if></#if></td>
+							<td class="column_23"><#if row.ltv120??><#if (row.ltv120!="0.0")>#{row.ltv120?number;m2M2}</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	
+	
+	<#if historyData??>
+		<div class="history-recovery-taiqi-js history-recovery-js item-css">
+			<div class="black-css title-center"></div>
+			<table>
+				<thead>
+					<tr class="black-css title-center"> <th colspan="9">历史回收数据</th> <th colspan="4">当日数据</th><th colspan="2">均值</th></tr>
+					<tr><th width="10%" class="yellow-css">SERVER</th><th width="5%" class="yellow-css">标识</th><th width="7%" class="yellow-css">开服日期</th><th width="7%" class="yellow-css">开服天数</th><th width="7%" class="yellow-css">总用户</th><th width="7%" class="yellow-css">总付费用户</th><th width="7%" class="yellow-css">总付费量</th><th width="7%" class="yellow-css">ARPU</th><th width="7%" class="yellow-css">ARPPU</th><th width="7%" class="blue-css">DAU</th><th width="7%" class="blue-css">REVENUE</th><th width="7%" class="blue-css">当日ARPU</th><th width="7%" class="blue-css">PAY_RATE</th><th class="green-css">14days_avg_currency</th><th class="green-css">avg</th></tr></thead>
+				<tbody>
+					<#list historyData.serverList_taiqi as row>
+						<#if row.server_name !="0">
+							<tr>
+								<td class="column_0">${row.server_name}</td>
+								<td class="column_1">${row.server_type}</td>
+								<td class="column_2">${row.open_date}</td>
+								<td class="column_3">${row.days}</td>
+								<td class="column_4"><#if row.users??>${row.users}</#if></td>
+								<td class="column_5"><#if row.pay_user??>${row.pay_user}</#if></td>
+								<td class="column_6"><label>$</label><label><#if row.pay_amount??>#{(row.pay_amount?replace(",",""))?number;m2M2}</#if></label></td>
+								<td class="column_7"><label>$</label><label><#if row.arpu??>${row.arpu}</#if></label></td>
+								<td class="column_8"><label>$</label><label><#if row.arppu??>${row.arppu}</#if></label></td>
+								<td class="column_9"><#if row.dau??><#if (row.dau!="" && row.dau!="0")>${row.dau}</#if></#if></td>
+								<td class="column_10"><label>$</label><label><#if row.amount??><#if (row.amount!="" && row.amount!="0")>${row.amount}</#if></#if></label></td>
+								<td class="column_11"><label>$</label><label><#if row.day_arpu??><#if (row.day_arpu!="" && row.day_arpu!="0.00")>${row.day_arpu}</#if></#if></label></td>
+								<td class="column_12"><#if row.pay_rate??&&(row.pay_rate!="")>${row.pay_rate}%</#if></td>
+								<td class="column_13"><#if row.avg_currency??>#{row.avg_currency?number;m2M2}</#if></td>
+								<td class="column_14"><#if row.avg??>#{row.avg?number;m2M2}</#if></td>
+							</tr>
+						</#if>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if recoveryContrast??>
+		<div class="recovery-contrast-taiqi-js recovery-contrast-js item-js">
+			<div class="black-css title-center">服务器整体回收对比--泰奇</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server_id</th><th>server_name</th><th>server_type</th><th>open_time</th><th>user_count</th><th>currency</th><th>pay_user</th><th>total_user_arpu</th><th>pay_rate</th><th>yesterday_dau</th><th>yesterday_currency</th><th>开服天数</th><th>ltv1</th><th>ltv2</th><th>ltv3</th><th>ltv4</th><th>ltv5</th><th>ltv6</th><th>ltv7</th><th>ltv15</th><th>ltv30</th><th>ltv60</th><th>ltv90</th><th>ltv120</th></tr></thead>
+				<tbody>
+					<#list recoveryContrast_taiqi as row>
+						<tr>
+							<td class="column_0"><#if row.server_id??>${row.server_id}</#if></td>
+							<td class="column_1"><#if row.server_name??>${row.server_name}</#if></td>
+							<td class="column_2"><#if row.server_type??>${row.server_type}</#if></td>
+							<td class="column_3"><#if row.open_time??>${row.open_time}</#if></td>
+							<td class="column_4"><#if row.user_count??>${row.user_count}</#if></td>
+							<td class="column_5"><#if row.currency??>#{row.currency?number;m2M2}</#if></td>
+							<td class="column_6"><#if row.pay_user??>${row.pay_user}</#if></td>
+							<td class="column_7"><#if row.total_user_arpu??>#{row.total_user_arpu?number;m2M2}</#if></td>
+							<td class="column_8"><#if row.pay_rate??>${row.pay_rate}</#if></td>
+							<td class="column_9"><#if row.yesterday_dau??>${row.yesterday_dau}</#if></td>
+							<td class="column_10"><#if row.yesterday_currency??>#{row.yesterday_currency?number;m2M2}</#if></td>
+							<td class="column_11"><#if row.days??>${row.days}</#if></td>
+							<td class="column_12"><#if row.ltv1??><#if (row.ltv1!="0.0")>#{row.ltv1?number;m2M2}</#if></#if></td>
+						    <td class="column_13"><#if row.ltv2??><#if (row.ltv2!="0.0")>#{row.ltv2?number;m2M2}</#if></#if></td>
+						    <td class="column_14"><#if row.ltv3??><#if (row.ltv3!="0.0")>#{row.ltv3?number;m2M2}</#if></#if></td>
+							<td class="column_15"><#if row.ltv4??><#if (row.ltv4!="0.0")>#{row.ltv4?number;m2M2}</#if></#if></td>
+							<td class="column_16"><#if row.ltv5??><#if (row.ltv5!="0.0")>#{row.ltv5?number;m2M2}</#if></#if></td>
+							<td class="column_17"><#if row.ltv6??><#if (row.ltv6!="0.0")>#{row.ltv6?number;m2M2}</#if></#if></td>
+							<td class="column_18"><#if row.ltv7??><#if (row.ltv7!="0.0")>#{row.ltv7?number;m2M2}</#if></#if></td>
+							<td class="column_19"><#if row.ltv15??><#if (row.ltv15!="0.0")>#{row.ltv15?number;m2M2}</#if></#if></td>
+							<td class="column_20"><#if row.ltv30??><#if (row.ltv30!="0.0")>#{row.ltv30?number;m2M2}</#if></#if></td>
+							<td class="column_21"><#if row.ltv60??><#if (row.ltv60!="0.0")>#{row.ltv60?number;m2M2}</#if></#if></td>
+							<td class="column_22"><#if row.ltv90??><#if (row.ltv90!="0.0")>#{row.ltv90?number;m2M2}</#if></#if></td>
+							<td class="column_23"><#if row.ltv120??><#if (row.ltv120!="0.0")>#{row.ltv120?number;m2M2}</#if></#if></td>
+						</tr>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	
+	
+	
+	
+	<#if LTVTable2??>
+		<div class="ltv-all-js ltv-js item-css">
+			<div class="black-css title-center">分服ltv统计-全部用户</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th> <th>标识</th> <th>开服日期</th> <th>开服天数</th> <th>总新增</th> <th>ltv1</th> <th>ltv2</th><th>ltv3</th> <th>ltv4</th> <th>ltv5</th> <th>ltv6</th> <th>ltv7</th> <th>ltv15</th> <th>ltv30</th> <th>ltv60</th> <th>ltv90</th> <th>ltv120</th></tr></thead>
+				<tbody>
+					 <#list LTVTable2_all as row>
+					 	<#if (row.days??) &&((row.days?number) lt 33)>
+							<tr>
+								<td class="column_0"><#if row.name??>${row.name}</#if></td>
+								<td class="column_1"><#if row.type??>${row.type}</#if></td>
+								<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+								<td class="column_3"><#if row.days??>${row.days}</#if></td>
+								<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+								<td class="column_5"><#if row.ltv1??&&((row.days?number) != 1)>${row.ltv1}</#if></td>
+							    <td class="column_6"><#if row.ltv2??&&((row.days?number) != 2)>${row.ltv2}</#if></td>
+							    <td class="column_7"><#if row.ltv3??&&((row.days?number) != 3)>${row.ltv3}</#if></td>
+								<td class="column_8"><#if row.ltv4??&&((row.days?number) != 4)>${row.ltv4}</#if></td>
+								<td class="column_9"><#if row.ltv5??&&((row.days?number) != 5)>${row.ltv5}</#if></td>
+								<td class="column_10"><#if row.ltv6??&&((row.days?number) != 6)>${row.ltv6}</#if></td>
+								<td class="column_11"><#if row.ltv7??&&((row.days?number) != 7)>${row.ltv7}</#if></td>
+								<td class="column_12"><#if row.ltv15??&&((row.days?number) != 15)>${row.ltv15}</#if></td>
+								<td class="column_13"><#if row.ltv30??&&((row.days?number) != 30)>${row.ltv30}</#if></td>
+								<td class="column_14"><#if row.ltv60??&&((row.days?number) != 60)>${row.ltv60}</#if></td>
+								<td class="column_15"><#if row.ltv90??&&((row.days?number) != 90)>${row.ltv90}</#if></td>
+								<td class="column_16"><#if row.ltv120??&&((row.days?number) != 120)>${row.ltv120}</#if></td>
+							</tr>
+						</#if>
+					</#list> 
+				</tbody>
+			</table>
+		</div>
+	</#if>
+	<#if retainedTable2??>
+		<div class="retain-all-js retain-js item-css">
+			<div class="black-css title-center">分服留存数据</div>
+			<table>
+				<thead><tr class="yellow-css"><th>server</th><th>标识</th><th>开服日期</th><th>开服天数</th><th>总新增</th><th>次留</th><th>3留</th><th>4留</th><th>5留</th><th>6留</th><th>7留</th><th>15留</th><th>30留</th><th>60留</th><th>90留</th></tr></thead>
+				<tbody>
+					<#list retainedTable2_all as row>
+						<#if (row.days??) &&((row.days?number) lt 33)>
+							<tr>
+								<td class="column_0"><#if row.name??>${row.name}</#if></td>
+								<td class="column_1"><#if row.type??>${row.type}</#if></td>
+								<td class="column_2"><#if row.open_date??>${row.open_date}</#if></td>
+								<td class="column_3"><#if row.days??>${row.days}</#if></td>
+								<td class="column_4"><#if row.new_user??>${row.new_user}</#if></td>
+								<td class="column_5"><#if row.d2??><#if (row.d2!="0.0")&&((row.days?number)!=2)>${row.d2}%</#if></#if></td>
+							    <td class="column_6"><#if row.d3??><#if (row.d3!="0.0")&&((row.days?number)!=3)>${row.d3}%</#if></#if></td>
+							    <td class="column_7"><#if row.d4??><#if (row.d4!="0.0")&&((row.days?number)!=4)>${row.d4}%</#if></#if></td>
+								<td class="column_8"><#if row.d5??><#if (row.d5!="0.0")&&((row.days?number)!=5)>${row.d5}%</#if></#if></td>
+								<td class="column_9"><#if row.d6??><#if (row.d6!="0.0")&&((row.days?number)!=6)>${row.d6}%</#if></#if></td>
+								<td class="column_10"><#if row.d7??><#if (row.d7!="0.0")&&((row.days?number)!=7)>${row.d7}%</#if></#if></td>
+								<td class="column_11"><#if row.d15??><#if (row.d15!="0.0")&&((row.days?number)!=15)>${row.d15}%</#if></#if></td>
+								<td class="column_12"><#if row.d30??><#if (row.d30!="0.0")&&((row.days?number)!=30)>${row.d30}%</#if></#if></td>
+								<td class="column_13"><#if row.d60??><#if (row.d60!="0.0")&&((row.days?number)!=60)>${row.d60}%</#if></#if></td>
+								<td class="column_14"><#if row.d90??><#if (row.d90!="0.0")&&((row.days?number)!=90)>${row.d90}%</#if></#if></td>
+							</tr>
+						</#if>
+					</#list>
+				</tbody>
+			</table>
+		</div>
+	</#if>
+</body>
+</html>

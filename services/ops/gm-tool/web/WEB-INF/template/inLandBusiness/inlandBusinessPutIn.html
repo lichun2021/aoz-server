@@ -1,0 +1,633 @@
+<style type="text/css">
+.dateCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.platformCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.mediaSourceCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.CountryCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.CostCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.dateCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+.agencyCss{
+	margin-left:280px;  
+	margin-top:20px;
+}
+</style>
+
+<div id="gmtool-seasData" style="width:100%;height:100%;">
+	<div class="table-content" > </div>
+	<!-- 工具栏 -->
+	<div class="tb" style="padding:6px">
+		<a href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true">新增</a>
+		<a href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true">修改</a>
+		<a href="#" class="easyui-linkbutton" iconCls="icon-remove" plain="true">删除</a>
+		<input id="startTime" type="text" class="easyui-datebox" required="required"/>开始日期
+		<input id="endTime" type="text" class="easyui-datebox" required="required"/>结束日期
+		<a href="#" class="easyui-linkbutton search" plain="true" iconCls="icon-search">查询</a>
+		<a href="#" class="easyui-linkbutton meidia" plain="true">Add MediaSource</a>
+		<a href="#" class="easyui-linkbutton update" plain="true">wao海外数据导入</a>
+		<a href="#" class="easyui-linkbutton updateBetch" plain="true">批量修改</a>
+		<!--  <a href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true">增加渠道</a>
+	</div>-->
+		
+	<script type="text/javascript" src="gmtooljs/inlandBusinessPutIn.js"></script>
+	<!--<div id="loading"><img src="image/waitData.gif"/>正在加载数据,请稍候...</div>  -->  
+	</div>
+	<div id="dd" >
+		<div class ="dateCss">
+			<strong><span style ="display:inline;text-align:right;">Date:</span></strong>
+			<input id="date" type="text" style = "width:200px;margin-left:5px;"class="easyui-datebox" required="required"/><br>
+		</div>
+    	<div class = "platformCss">
+    		<strong><span style ="display:inline;text-align:left;margin-left: -25px;">Platform:</span></strong>
+    		<select id="Platform" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']" > 
+				       <option>ios</option> 
+				       <option>android</option> 
+			</select><br>
+    	</div>
+		<div class = "mediaSourceCss">
+			<strong><span style ="display:inline;text-align:left;margin-left: -55px;">MediaSource:</span></strong>
+			<select id="MediaSource" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']"
+							data-options="editable:false,valueField:'id', textField:'text'"  >
+	 		</select><br>
+		</div>
+		<div class = "agencyCss">
+			<strong><span style ="display:inline;text-align:left; margin-left: -20px; ">Agency:</span></strong>
+			<select id="Agency" class="easyui-combobox" name="stateAgency" style="width:200px;margin-left: 2px;" required="true" validType="selectValueRequired['#test']" 
+						data-options="editable:false,valueField:'id', textField:'name'"> 
+			</select><br>
+		</div>
+		<div class = "CountryCss">
+			<strong><span style ="display:inline;text-align:left;margin-left: -20px;">Country:</span></strong>
+			<select id="Country" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']" > 
+				        <option>AD</option>
+						<option>AE</option>
+						<option>AF</option>
+						<option>AG</option>
+						<option>AL</option>
+						<option>AM</option>
+						<option>AO</option>
+						<option>AR</option>
+						<option>AS</option>
+						<option>AT</option>
+						<option>AU</option>
+						<option>AW</option>
+						<option>AX</option>
+						<option>AZ</option>
+						<option>BA</option>
+						<option>BB</option>
+						<option>BD</option>
+						<option>BE</option>
+						<option>BF</option>
+						<option>BG</option>
+						<option>BH</option>
+						<option>BJ</option>
+						<option>BM</option>
+						<option>BN</option>
+						<option>BO</option>
+						<option>BQ</option>
+						<option>BR</option>
+						<option>BS</option>
+						<option>BT</option>
+						<option>BW</option>
+						<option>BY</option>
+						<option>BZ</option>
+						<option>CA</option>
+						<option>CD</option>
+						<option>CG</option>
+						<option>CH</option>
+						<option>CI</option>
+						<option>CK</option>
+						<option>CL</option>
+						<option>CM</option>
+						<option>CN</option>
+						<option>CO</option>
+						<option>CR</option>
+						<option>CU</option>
+						<option>CV</option>
+						<option>CW</option>
+						<option>CX</option>
+						<option>CY</option>
+						<option>CZ</option>
+						<option>DE</option>
+						<option>DJ</option>
+						<option>DK</option>
+						<option>DO</option>
+						<option>DZ</option>
+						<option>EC</option>
+						<option>EE</option>
+						<option>EG</option>
+						<option>ER</option>
+						<option>ES</option>
+						<option>ET</option>
+						<option>FI</option>
+						<option>FJ</option>
+						<option>FK</option>
+						<option>FM</option>
+						<option>FO</option>
+						<option>FR</option>
+						<option>GA</option>
+						<option>GD</option>
+						<option>GE</option>
+						<option>GF</option>
+						<option>GG</option>
+						<option>GH</option>
+						<option>GI</option>
+						<option>GL</option>
+						<option>GM</option>
+						<option>GN</option>
+						<option>GP</option>
+						<option>GQ</option>
+						<option>GR</option>
+						<option>GT</option>
+						<option>GU</option>
+						<option>GW</option>
+						<option>GY</option>
+						<option>HK</option>
+						<option>HN</option>
+						<option>HR</option>
+						<option>HT</option>
+						<option>HU</option>
+						<option>ID</option>
+						<option>IE</option>
+						<option>IL</option>
+						<option>IM</option>
+						<option>IN</option>
+						<option>IO</option>
+						<option>IQ</option>
+						<option>IR</option>
+						<option>IS</option>
+						<option>IT</option>
+						<option>JE</option>
+						<option>JM</option>
+						<option>JO</option>
+						<option>JP</option>
+						<option>KE</option>
+						<option>KG</option>
+						<option>KH</option>
+						<option>KI</option>
+						<option>KM</option>
+						<option>KN</option>
+						<option>KR</option>
+						<option>KW</option>
+						<option>KY</option>
+						<option>KZ</option>
+						<option>LA</option>
+						<option>LB</option>
+						<option>LC</option>
+						<option>LI</option>
+						<option>LK</option>
+						<option>LR</option>
+						<option>LS</option>
+						<option>LT</option>
+						<option>LU</option>
+						<option>LV</option>
+						<option>LY</option>
+						<option>MA</option>
+						<option>MC</option>
+						<option>MD</option>
+						<option>ME</option>
+						<option>MF</option>
+						<option>MG</option>
+						<option>MH</option>
+						<option>MK</option>
+						<option>ML</option>
+						<option>MM</option>
+						<option>MN</option>
+						<option>MO</option>
+						<option>MP</option>
+						<option>MQ</option>
+						<option>MR</option>
+						<option>MT</option>
+						<option>MU</option>
+						<option>MV</option>
+						<option>MW</option>
+						<option>MX</option>
+						<option>MY</option>
+						<option>MZ</option>
+						<option>NA</option>
+						<option>NC</option>
+						<option>NE</option>
+						<option>NG</option>
+						<option>NI</option>
+						<option>NL</option>
+						<option>NO</option>
+						<option>NP</option>
+						<option>NR</option>
+						<option>NU</option>
+						<option>NZ</option>
+						<option>OM</option>
+						<option>PA</option>
+						<option>PE</option>
+						<option>PF</option>
+						<option>PG</option>
+						<option>PH</option>
+						<option>PK</option>
+						<option>PL</option>
+						<option>PR</option>
+						<option>PS</option>
+						<option>PT</option>
+						<option>PW</option>
+						<option>PY</option>
+						<option>QA</option>
+						<option>RE</option>
+						<option>RO</option>
+						<option>RS</option>
+						<option>RU</option>
+						<option>RW</option>
+						<option>SA</option>
+						<option>SB</option>
+						<option>SC</option>
+						<option>SD</option>
+						<option>SE</option>
+						<option>SG</option>
+						<option>SH</option>
+						<option>SI</option>
+						<option>SK</option>
+						<option>SL</option>
+						<option>SM</option>
+						<option>SN</option>
+						<option>SO</option>
+						<option>SR</option>
+						<option>SS</option>
+						<option>ST</option>
+						<option>SV</option>
+						<option>SX</option>
+						<option>SY</option>
+						<option>SZ</option>
+						<option>TC</option>
+						<option>TD</option>
+						<option>TG</option>
+						<option>TH</option>
+						<option>TJ</option>
+						<option>TL</option>
+						<option>TM</option>
+						<option>TN</option>
+						<option>TR</option>
+						<option>TT</option>
+						<option>TW</option>
+						<option>TZ</option>
+						<option>UA</option>
+						<option>UG</option>
+						<option>UK</option>
+						<option>US</option>
+						<option>UY</option>
+						<option>UZ</option>
+						<option>VC</option>
+						<option>VE</option>
+						<option>VG</option>
+						<option>VI</option>
+						<option>VN</option>
+						<option>VU</option>
+						<option>WF</option>
+						<option>WS</option>
+						<option>YE</option>
+						<option>YT</option>
+						<option>ZA</option>
+						<option>ZM</option>
+						<option>ZW</option>
+				 </select><br>
+		</div>
+		<div class = "CostCss">
+			<strong><span style ="display:inline;">Cost:</span></strong>
+			<input id = "Cost" style = "width:200px;margin-left: 2px;"class="easyui-textbox" data-options="prompt:'输入金额',validType:'intOrFloat'" style="width:20%;height:32px">
+		</div>
+			
+			
+	</div>
+	<div id ="save" >
+		<div class ="dateCss">
+			<strong><span style ="display:inline;text-align:right;">Date:</span></strong>
+			<input id="DateSave" type="text" style = "width:200px;margin-left:5px;"class="easyui-datebox" required="required"/><br>
+		</div>
+		<div class = "platformCss">
+    		<strong><span style ="display:inline;text-align:left;margin-left: -25px;">Platform:</span></strong>
+    		<select id="PlatformSave" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']" > 
+				       <option>ios</option> 
+				       <option>android</option> 
+			</select><br>
+    	</div>
+    	<div class = "mediaSourceCss">
+			<strong><span style ="display:inline;text-align:left;margin-left: -55px;">MediaSource:</span></strong>
+			<select id="MediaSourceSave" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']"
+							data-options="editable:false,valueField:'id', textField:'text'"  >
+	 		</select><br>
+		</div>
+		<div class = "agencyCss">
+			<strong><span style ="display:inline;text-align:left; margin-left: -20px; ">Agency:</span></strong>>
+			<select id="AgencySave" class="easyui-combobox" name="stateAgency" style="width:200px;margin-left: 2px;" required="true" validType="selectValueRequired['#test']" 
+						data-options="editable:false,valueField:'id', textField:'name'"> 
+			</select><br>
+		</div>	
+		<div class = "CountryCss">
+			<strong><span style ="display:inline;text-align:left;margin-left: -20px;">Country:</span></strong>
+			<select id="CountrySave" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']" > 
+				      <option>AD</option>
+						<option>AE</option>
+						<option>AF</option>
+						<option>AG</option>
+						<option>AL</option>
+						<option>AM</option>
+						<option>AO</option>
+						<option>AR</option>
+						<option>AS</option>
+						<option>AT</option>
+						<option>AU</option>
+						<option>AW</option>
+						<option>AX</option>
+						<option>AZ</option>
+						<option>BA</option>
+						<option>BB</option>
+						<option>BD</option>
+						<option>BE</option>
+						<option>BF</option>
+						<option>BG</option>
+						<option>BH</option>
+						<option>BJ</option>
+						<option>BM</option>
+						<option>BN</option>
+						<option>BO</option>
+						<option>BQ</option>
+						<option>BR</option>
+						<option>BS</option>
+						<option>BT</option>
+						<option>BW</option>
+						<option>BY</option>
+						<option>BZ</option>
+						<option>CA</option>
+						<option>CD</option>
+						<option>CG</option>
+						<option>CH</option>
+						<option>CI</option>
+						<option>CK</option>
+						<option>CL</option>
+						<option>CM</option>
+						<option>CN</option>
+						<option>CO</option>
+						<option>CR</option>
+						<option>CU</option>
+						<option>CV</option>
+						<option>CW</option>
+						<option>CX</option>
+						<option>CY</option>
+						<option>CZ</option>
+						<option>DE</option>
+						<option>DJ</option>
+						<option>DK</option>
+						<option>DO</option>
+						<option>DZ</option>
+						<option>EC</option>
+						<option>EE</option>
+						<option>EG</option>
+						<option>ER</option>
+						<option>ES</option>
+						<option>ET</option>
+						<option>FI</option>
+						<option>FJ</option>
+						<option>FK</option>
+						<option>FM</option>
+						<option>FO</option>
+						<option>FR</option>
+						<option>GA</option>
+						<option>GD</option>
+						<option>GE</option>
+						<option>GF</option>
+						<option>GG</option>
+						<option>GH</option>
+						<option>GI</option>
+						<option>GL</option>
+						<option>GM</option>
+						<option>GN</option>
+						<option>GP</option>
+						<option>GQ</option>
+						<option>GR</option>
+						<option>GT</option>
+						<option>GU</option>
+						<option>GW</option>
+						<option>GY</option>
+						<option>HK</option>
+						<option>HN</option>
+						<option>HR</option>
+						<option>HT</option>
+						<option>HU</option>
+						<option>ID</option>
+						<option>IE</option>
+						<option>IL</option>
+						<option>IM</option>
+						<option>IN</option>
+						<option>IO</option>
+						<option>IQ</option>
+						<option>IR</option>
+						<option>IS</option>
+						<option>IT</option>
+						<option>JE</option>
+						<option>JM</option>
+						<option>JO</option>
+						<option>JP</option>
+						<option>KE</option>
+						<option>KG</option>
+						<option>KH</option>
+						<option>KI</option>
+						<option>KM</option>
+						<option>KN</option>
+						<option>KR</option>
+						<option>KW</option>
+						<option>KY</option>
+						<option>KZ</option>
+						<option>LA</option>
+						<option>LB</option>
+						<option>LC</option>
+						<option>LI</option>
+						<option>LK</option>
+						<option>LR</option>
+						<option>LS</option>
+						<option>LT</option>
+						<option>LU</option>
+						<option>LV</option>
+						<option>LY</option>
+						<option>MA</option>
+						<option>MC</option>
+						<option>MD</option>
+						<option>ME</option>
+						<option>MF</option>
+						<option>MG</option>
+						<option>MH</option>
+						<option>MK</option>
+						<option>ML</option>
+						<option>MM</option>
+						<option>MN</option>
+						<option>MO</option>
+						<option>MP</option>
+						<option>MQ</option>
+						<option>MR</option>
+						<option>MT</option>
+						<option>MU</option>
+						<option>MV</option>
+						<option>MW</option>
+						<option>MX</option>
+						<option>MY</option>
+						<option>MZ</option>
+						<option>NA</option>
+						<option>NC</option>
+						<option>NE</option>
+						<option>NG</option>
+						<option>NI</option>
+						<option>NL</option>
+						<option>NO</option>
+						<option>NP</option>
+						<option>NR</option>
+						<option>NU</option>
+						<option>NZ</option>
+						<option>OM</option>
+						<option>PA</option>
+						<option>PE</option>
+						<option>PF</option>
+						<option>PG</option>
+						<option>PH</option>
+						<option>PK</option>
+						<option>PL</option>
+						<option>PR</option>
+						<option>PS</option>
+						<option>PT</option>
+						<option>PW</option>
+						<option>PY</option>
+						<option>QA</option>
+						<option>RE</option>
+						<option>RO</option>
+						<option>RS</option>
+						<option>RU</option>
+						<option>RW</option>
+						<option>SA</option>
+						<option>SB</option>
+						<option>SC</option>
+						<option>SD</option>
+						<option>SE</option>
+						<option>SG</option>
+						<option>SH</option>
+						<option>SI</option>
+						<option>SK</option>
+						<option>SL</option>
+						<option>SM</option>
+						<option>SN</option>
+						<option>SO</option>
+						<option>SR</option>
+						<option>SS</option>
+						<option>ST</option>
+						<option>SV</option>
+						<option>SX</option>
+						<option>SY</option>
+						<option>SZ</option>
+						<option>TC</option>
+						<option>TD</option>
+						<option>TG</option>
+						<option>TH</option>
+						<option>TJ</option>
+						<option>TL</option>
+						<option>TM</option>
+						<option>TN</option>
+						<option>TR</option>
+						<option>TT</option>
+						<option>TW</option>
+						<option>TZ</option>
+						<option>UA</option>
+						<option>UG</option>
+						<option>UK</option>
+						<option>US</option>
+						<option>UY</option>
+						<option>UZ</option>
+						<option>VC</option>
+						<option>VE</option>
+						<option>VG</option>
+						<option>VI</option>
+						<option>VN</option>
+						<option>VU</option>
+						<option>WF</option>
+						<option>WS</option>
+						<option>YE</option>
+						<option>YT</option>
+						<option>ZA</option>
+						<option>ZM</option>
+						<option>ZW</option>  
+				 </select><br>
+		</div>	
+		<div class = "CostCss">
+			<strong><span style ="display:inline;">Cost:</span></strong>
+			<input id = "CostSave" style = "width:200px;margin-left: 2px;"class="easyui-textbox" data-options="prompt:'输入金额',validType:'intOrFloat'" style="width:20%;height:32px">
+		</div>
+	</div>
+	<div id = "ManagerMS">
+		<table id="ManagerMSTable"class="easyui-datagrid" style="width:800px;height:400px"
+    		data-options="url:'api/businessJson_get_mediaSource',fitColumns:true,singleSelect:true">
+  		  <thead>
+			<tr>
+				<th data-options="field:'id',width:100,align:'center'">id</th>
+				<th data-options="field:'name',width:100,align:'center'">name</th>
+				<th data-options="field:'agent',width:100,align:'center'">agent</th>
+			</tr>
+   		 </thead>
+		</table>
+	</div>
+	<div id = "addMS">
+		<div style = "margin-top:15px">
+			<strong><span style ="display:inline;margin-left: 50px;">MediaSource:</span></strong>
+			<select id="MediaSourceSaveMG" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']"
+							data-options="editable:false,valueField:'id', textField:'text'"  >
+			</select><br>
+		</div>
+		<div style = "margin-top:8px">
+			<strong><span style ="display:inline;margin-left: 90px;">Agency:</span></strong>
+			<input id = "AgencySaveMG" class="easyui-textbox" data-options="prompt:'inputAgency',validType:'intOrFloat'" style="width:155px;height:32px">
+		</div>
+	</div>
+	
+	<div id = "updateMS">
+		<div style = "margin-top:15px">
+			<strong><span style ="display:inline;margin-left: 50px;">MediaSource:</span></strong>
+			<select id="MediaSourceUpdateMG" class="easyui-combobox" name="state" style="width:200px;" required="true" validType="selectValueRequired['#test']"
+							data-options="editable:false,valueField:'id', textField:'text'"  >
+			</select><br>
+		</div>
+		
+		<div style = "margin-top:8px">
+			<strong><span style ="display:inline;margin-left: 90px;">Agency:</span></strong>
+			<input id = "AgencyUpateMG" class="easyui-textbox" data-options="prompt:'inputAgency',validType:'intOrFloat'" style="width:155px;height:32px">
+		</div>
+	</div>
+	
+	<div id ="upfload" data-options="modal:true">
+        <form id="uploadExcel"  method="post" enctype="multipart/form-data">    
+                选择文件：<input id = "excel" name = "excel" class="easyui-filebox" style="width:600px" 
+            	data-options="prompt:'请选择文件...'">    
+        </form>    
+        <div style="text-align: center; padding: 5px 0;">  
+            <a id = "booten" href="javascript:void(0)" class="easyui-linkbutton"  
+               style="width: 80px" >导入</a>  
+        </div>  
+	</div>
+	
+	<div id ="upfloadBatech">
+        <form id="upfloadBatechExcell"  method="post" enctype="multipart/form-data">    
+                选择文件：<input id = "excelBetch" name = "excelBetch" class="easyui-filebox" style="width:600px" 
+            	data-options="prompt:'请选择文件...'">    
+        </form>    
+        <div style="text-align: center; padding: 5px 0;">  
+            <a id = "bootenBetch" href="javascript:void(0)" class="easyui-linkbutton"  
+                style="width: 80px" >批量修改</a>  
+        </div>  
+	</div>
+	

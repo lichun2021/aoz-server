@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>地图ID</name>
+    <field>gid</field>
+    <value>1005001</value>
+  </item>
+  <item>
+    <name>高度</name>
+    <field>height</field>
+    <value>1200</value>
+  </item>
+  <item>
+    <name>宽度</name>
+    <field>width</field>
+    <value>1200</value>
+  </item>
+  <item>
+    <name>不可用地块数量占总数量的比例</name>
+    <field>unusableRate</field>
+    <value>0.1</value>
+  </item>
+  <item>
+    <name>黑土地大小</name>
+    <field>blackPlaneSize</field>
+    <value>50</value>
+  </item>
+  <item>
+    <name>王城区域</name>
+    <field>kingdomSize</field>
+    <value>12</value>
+  </item>
+</root>

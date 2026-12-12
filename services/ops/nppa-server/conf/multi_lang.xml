@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>illegal_flag_title</id>
+    <zh_CN>联盟旗帜图片审核失败</zh_CN>
+    <en_US>Alliance Flag picture approval failed</en_US>
+    <zh_TW>聯盟旗幟圖片審核失敗</zh_TW>
+    <zh_HK>聯盟旗幟圖片審核失敗</zh_HK>
+    <jp_JP>連盟の旗の写真の承認失敗</jp_JP>
+    <ko_KR>연맹 깃발 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je alliantievlag foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes der Allianzflagge ist fehlgeschlagen</de>
+    <it>Approvazione dell'immagine della bandiera dell'Alleanza non riuscita</it>
+    <pt>Bandeira da Aliança A aprovação da imagem falhou </pt>
+    <vn>Xét duyệt hình ảnh cờ liên minh thất bại</vn>
+    <indo>Persetujuan gambar Bendera Aliansi gagal</indo>
+    <fr>Échec d'approbation de l'image du drapeau de l'Alliance</fr>
+    <es>Imágen para Bandera de Alianza falló.</es>
+    <ar>رفض صورة علم التحالف</ar>
+    <ru>Утверждение изображения Флага Альянса не удалось</ru>
+    <se>Allians flagg bild godkännande misslyckades</se>
+    <heb>אישור תמונת דגל הברית נכשל</heb>
+    <tr>İttifak Bayrağı resim onayı başarısız oldu. </tr>
+    <th>ภาพธงของสหพันธ์ไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti liittouman lippu kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie obrazu Flagi Sojuszu nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_flag_content</id>
+    <zh_CN>很遗憾，联盟旗帜图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Alliance Flag photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，聯盟旗幟圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、連盟の旗の写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 연맹 깃발 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je alliantievlag foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Allianzflaggen Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto per la bandiera dell'Alleanza non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto da bandeira da Aliança não foi aprovada. Por favor, faça o carregamento de outra foto. </pt>
+    <vn>Rất tiếc, hình ảnh cờ liên minh không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Bendera Aliansi Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo de drapeau d'Alliance n'a pas été approuvée. Veuillez télécharger une autre photo. </fr>
+    <es>Desafortunadamente, la foto para la Bandera de Alianza no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على صورة علم التحالف التي رفعتم. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваше изображение Флага Альянса не было утверждено. Пожалуйста, загрузите другое изображение.</ru>
+    <se>Tyvärr, din Allians flagg bild vart inte godkänd. Snälla Ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת דגל הברית שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Ne yazık ki İttifak Bayrağı fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin. </tr>
+    <th>น่าเสียดายเหลือเกิน ภาพธงของสหพันธ์ของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>liittoumasi lipun kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety, Twoje zdjęcie Flagi Sojuszu nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_title</id>
+    <zh_CN>头像图片审核失败</zh_CN>
+    <en_US>Avatar photo approval failed</en_US>
+    <zh_TW>頭像圖片審核失敗</zh_TW>
+    <zh_HK>頭像圖片審核失敗</zh_HK>
+    <jp_JP>アバターの写真の承認失敗</jp_JP>
+    <ko_KR>프로필 사진 승인 실패</ko_KR>
+    <nl>De goedkeuring van je Avatar foto is mislukt</nl>
+    <de>Die Genehmigung des Bildes des Avatars ist fehlgeschlagen</de>
+    <it>Approvazione foto avatar non riuscita</it>
+    <pt>Aprovação de foto de Avatar falhou</pt>
+    <vn>Xét duyệt hình ảnh avatar thất bại</vn>
+    <indo>Persetujuan foto Avatar gagal</indo>
+    <fr>Échec d'approbation de la photo d'avatar </fr>
+    <es>Imágen para foto de perfil falló.</es>
+    <ar>رفض صورة الشخصية</ar>
+    <ru>Утверждение фотографии Аватара не удалось</ru>
+    <se>Profilbild godkännande misslyckades </se>
+    <heb>אישור תמונת השחקן נכשל</heb>
+    <tr>Avatar fotoğrafı onayı başarısız oldu. </tr>
+    <th>ภาพอวตารไม่ผ่านการอนุมัติ</th>
+    <fi>Valitettavasti avatar kuvan hyväksyminen epäonnistui.</fi>
+    <pl_PL>Zatwierdzenie zdjęcia Awatara nie powiodło się.</pl_PL>
+  </item>
+  <item>
+    <id>illegal_icon_content</id>
+    <zh_CN>很遗憾，头像图片审核未通过，请重新上传</zh_CN>
+    <en_US>Unfortunately, your Avatar photo wasn’t approved. Please upload another photo.</en_US>
+    <zh_TW>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_TW>
+    <zh_HK>很遺憾，頭像圖片審核未通過，請重新上傳。</zh_HK>
+    <jp_JP>残念ながら、アバターの写真は承認されませんでした。他の写真をアップロードしてください。</jp_JP>
+    <ko_KR>죄송하지만 영주님의 프로필 사진이 승인되지 않았습니다. 다른 사진을 사용해주십시오. </ko_KR>
+    <nl>Helaas, je Avatar foto is niet goedgekeurd. Upload alsjeblieft een andere foto.</nl>
+    <de>Leider wurde dein Avatar Foto nicht bewilligt. Bitte lade ein anderes Foto hoch.</de>
+    <it>Sfortunatamente, la tua foto Avatar non è stata approvata. Carica un'altra foto.</it>
+    <pt>Infelizmente, sua foto de avatar não foi aprovada. Por favor, faça o carregamento de outra foto.</pt>
+    <vn>Rất tiếc, hình ảnh avatar không được thông qua xét duyệt, vui lòng đăng tải lại từ đầu.</vn>
+    <indo>Sayangnya, foto Avatar Anda tidak disetujui. Silakan unggah foto lain.</indo>
+    <fr>Malheureusement, votre photo d'avatar n'a pas été approuvée. Veuillez télécharger une autre photo.</fr>
+    <es>Desafortunadamente, la imágen para su Avatar no fue aprobada. Por favor, sube otra imágen.</es>
+    <ar>للأسف، لم تتم الموافقة على الصورة الشخصية التي رفعت. يُرجى اختيار صورة اخرى.</ar>
+    <ru>К сожалению, ваша фотография Аватара не была утверждена. Пожалуйста, загрузите другую фотографию.</ru>
+    <se>Tyvärr, din profilbild vart inte godkänd. Snälla ladda upp en annan bild.</se>
+    <heb>לצערנו, תמונת השחקן שלך לא אושרה. בבקשה העלה תמונה אחרת.</heb>
+    <tr>Maalesef Avatar fotoğrafınız onaylanmadı. Lütfen başka bir fotoğraf yükleyin.</tr>
+    <th>น่าเสียดายเหลือเกิน ภาพอวตารของท่าน ไม่ผ่านการอนุมัติ กรุณาใช้ภาพอื่นทดแทน</th>
+    <fi>avatar kuvaa ei hyväksytty. Ole hyvä ja lataa toinen kuva. </fi>
+    <pl_PL>Niestety Twoje zdjęcie Awatara nie zostało zatwierdzone. Prosimy wczytać inne zdjęcie.</pl_PL>
+  </item>
+  <item>
+    <id>refund_title</id>
+    <zh_CN>违规充值行为处理通知</zh_CN>
+    <en_US>Illegal Purchasing Notice</en_US>
+    <zh_TW>違規充值行為處理通知</zh_TW>
+    <zh_HK>違規充值行為處理通知</zh_HK>
+    <jp_JP>違法購入通知</jp_JP>
+    <ko_KR>불법 구매 공지</ko_KR>
+    <nl>Bericht Illegale aankopen</nl>
+    <de>Benachrichtigung zu illegalen Kufen</de>
+    <it>Avviso acquisti illegali</it>
+    <pt>Aviso de compra ilegal</pt>
+    <vn>Thông báo về việc xử lý hành vi nạp tiền trái phép</vn>
+    <indo>Pemberitahuan Pembelian Ilegal</indo>
+    <fr>Avis d'achat illégal</fr>
+    <es>Aviso de compra ilegal</es>
+    <ar>إشعار الشراء غير القانوني</ar>
+    <ru>Уведомление О Незаконной Покупке</ru>
+    <se>llegal köp meddelande</se>
+    <heb>הודעה על רכישה לא חוקית</heb>
+    <tr>Yasadışı Satın Alma Bildirimi</tr>
+    <th>แจ้งเตือนเกี่ยวกับการซื้อขายที่ผิดกฎหมาย</th>
+    <fi>Laittomien ostamisen ilmoitus</fi>
+    <pl_PL>Powiadomienie o Nielegalnym Zakupie</pl_PL>
+  </item>
+  <item>
+    <id>refund_content</id>
+    <zh_CN>领主大人：
+ 
+ 您好
+ 
+ 关于您游戏账户的资源扣除，降级或封号，是经由Google和Apple平台所确认的无效订单处理。
+ 
+ 在Google Play、App Store及战火与秩序的用户协议中，均有相关规定，禁止此类第三方代充行为。您或您在第三方购买了一定数量的无效订单，任何因此带来的损失请您自行联系代充方。
+ 
+ 为维护游戏的公平秩序，我们根据Google 和Apple 公司提供的名单来对非法获益者进行惩罚。
+ 1.以提供代充名义，骗取他人帐号或破坏他人信用者，予以永久封禁。
+ 2.购买代充的钻石和道具予以扣除，已使用掉的部分将折算成等价的资源和建筑等级扣除。
+ 3.大量多次恶意购买第三方代充的角色，予以永久封禁。
+ 
+ WaO官方一直致力于为玩家提供精彩的游戏，并保障玩家的游戏资产安全。我们在此呼吁各位领主，请勿听信和使用任何形式的代充服务。因代充遭受的损失，请自行向代充方进行追责维权。
+ 同时，WaO官方将积极配合Google、Apple公司及当地警方，对组织违规代充行为者进行法律追责！
+ 
+ 
+ 战火与秩序 运营组</zh_CN>
+    <en_US>My Lord,
+
+About your account's resources being deducted, downgraded, or banned, your account has been verified by Google and Apple to have an invalid order.
+
+The End User License Agreements for Google Play, App Store, and War and Order all have regulations prohibiting the use of third-party purchasing services. You directly purchased or through a third-party purchasing service purchased a certain amount of invalid orders. You will have to take up any losses you experienced with the fraudulent third-party purchaser by yourself.
+
+To protect our fair play environment, we will take appropriate disciplinary action on all accounts found guilty by Google and Apple.
+1. Players that offered fraudulent purchasing services in order to scam account information or abuse others' credit will be permanently banned.
+2. Illegally purchased Gems and items will be calculated according to their resource or building upgrade value, and the corresponding resources and upgrades will be removed from the relevant accounts.
+3. Players that maliciously made third-party purchases will be permanently banned.
+
+The official WaO has always been devoted to providing you with the best possible gaming experience and protecting your account security. We implore to all Lords, please do not put yourself at risk by believing or engaging with third-party purchasing services. You will have to take up any losses you experience due to third-party purchases with the fraudulent third-party purchaser.
+
+Also, WaO will continue to cooperate with Google, Apple, and local police to ensure that the fraudulent third-party purchasers face legal consequences.
+
+Thank you for helping us maintain a fair play environment!
+
+War and Order Operations Team</en_US>
+    <zh_TW>領主大人：
+
+您好
+
+關於您遊戲賬戶的資源扣除，降級或封號，是經由Google和Apple平台所確認的無效訂單處理。
+
+在Google Play、App Store及戰火與秩序的用戶協議中，均有相關規定，禁止此類第三方代充行為。您或您在第三方購買了一定數量的無效訂單，任何因此帶來的損失請您自行聯繫代充方。
+
+為維護遊戲的公平秩序，我們根據Google 和Apple 公司提供的名單來對非法獲益者進行懲罰。
+1.以提供代充名義，騙取他人帳號或破壞他人信用者，予以永久封禁。
+2.購買代充的鑽石和道具予以扣除，已使用掉的部分將折算成等價的資源和建築等級扣除。
+3.大量多次惡意購買第三方代充的角色，予以永久封禁。
+
+WaO官方一直致力於為玩家提供精彩的遊戲，並保障玩家的遊戲資產安全。我們在此呼籲各位領主，請勿聽信和使用任何形式的代充服務。因代充遭受的損失，請自行向代充方進行追責維權。
+同時，WaO官方將積極配合Google、Apple公司及當地警方，對組織違規代充行為者進行法律追責！
+
+
+戰火與秩序 運營組</zh_TW>
+    <zh_HK>領主大人：
+
+您好
+
+關於您遊戲賬戶的資源扣除，降級或封號，是經由Google和Apple平台所確認的無效訂單處理。
+
+在Google Play、App Store及戰火與秩序的用戶協議中，均有相關規定，禁止此類第三方代充行為。您或您在第三方購買了一定數量的無效訂單，任何因此帶來的損失請您自行聯繫代充方。
+
+為維護遊戲的公平秩序，我們根據Google 和Apple 公司提供的名單來對非法獲益者進行懲罰。
+1.以提供代充名義，騙取他人帳號或破壞他人信用者，予以永久封禁。
+2.購買代充的鑽石和道具予以扣除，已使用掉的部分將折算成等價的資源和建築等級扣除。
+3.大量多次惡意購買第三方代充的角色，予以永久封禁。
+
+WaO官方一直致力於為玩家提供精彩的遊戲，並保障玩家的遊戲資產安全。我們在此呼籲各位領主，請勿聽信和使用任何形式的代充服務。因代充遭受的損失，請自行向代充方進行追責維權。
+同時，WaO官方將積極配合Google、Apple公司及當地警方，對組織違規代充行為者進行法律追責！
+
+
+戰火與秩序 運營組</zh_HK>
+    <jp_JP>領主様、
+
+アカウントの資源が差し引かれたり、ダウングレードされたり、アカウント凍結されたりしたことについて、アカウントは無効なオーダーであることがGoogleおよびAppleによって確認されています。
+
+Google Play、App Store、War and Orderのエンドユーザーライセンス契約には、第三者の購入サービスの使用を禁止する規制があります。あなたは直接購入したか、第三者の購入サービスを通じて、一定量の無効な注文を購入しました。詐欺的な第三者の購入者との間に生じた損失は、自分で負担する必要があります。
+
+公平な環境を保護するために、GoogleおよびAppleによって有罪とされたすべてのアカウントに対して適切な懲戒処分を行います。
+1. アカウント情報を詐欺したり、他人のクレジットを悪用したりするために詐欺的な購入サービスを提供したプレイヤーは永久にアカウントが凍結されます。
+2. 違法に購入された宝石とアイテムは、それらの資源または建物のアップグレード値に従って計算され、対応する資源とアップグレードは関連するアカウントから削除されます。
+3. 悪意を持って第三者の購入を行ったプレーヤーは永久にアカウント凍結されます。
+2. 違法に購入された宝石とアイテムは、それらの資源または建物のアップグレード値に従って計算され、対応する資源とアップグレードは関連するアカウントから削除されます。
+3. 悪意的に頻繁な第三者の購入を行ったプレーヤーは、永久にアカウントを凍結されます。
+
+WaOは、常に最高のゲーム体験を提供し、アカウントのセキュリティを保護することに力を尽くしています。私たちはすべての領主にお願いします。第三者の購入サービスを信じたり、関与したりすることによって自分自身を危険にさらさないでください。不正な第三者の購入により損失が発生した場合、ご自身で権利を守ってください。
+また、WaOは引き続きGoogle、Apple、および地元の警察と協力して、不正な第三者の購入に関与した人の法的責任を追及します。
+公平なプレイ環境の維持にご協力いただき、ありがとうございます！
+
+War and Orderチーム一同</jp_JP>
+    <ko_KR>영주님께,
+
+영주님 성의 자원이 줄거나 레벨이 낮아지거나 차단되셨다면 구글과 애플 사에 의해 문제 있는 구입 경로가 확인되었음을 의미합니다.
+
+구글 플레이, 앱스토어, 그리고 War and Order는 모두 제 3자의 구매를 금지하고 있습니다. 직접 구매하셨거나 제3자를 통해 구매를 하셨거나 불법 거래가 확인되었습니다. 제 3자에 의해 구입이 된 경로가 확인되어 불이익을 당하시더라도 영주님께서 감당하셔야 하는 몫입니다.
+
+공평한 게임 환경을 보호하기 위해 저희는 구글과 애플 사에 의해 확인되는 불법행위에 대해 적절한 보호조치를 취할 겁니다.
+1. 계정 정보를 이용하거나 타인의 신용을 도용하는 불법 구매 서비스를 행한 사용자들은 영구적으로 차단될 것입니다.
+2. 자원과 건물 업그레이드가 분석되어 불법 구매된 보석과 아이템은 계산되고 그에 상응하는 자원과 업그레이드에 불이익이가해질 것입니다.
+3. 악의적으로 제3자를 통한 구입 경로가 발견되는 사용자들은 영구적으로 차단될 것입니다.
+
+공식 WaO는 늘 영주님들을 위해 헌신하며 가장 좋고 안전한 게임 환경을 제공하려 해왔습니다. 저희는 모든 영주님들께 제3자를 통한 구매를 하심으로써 스스로를 위험에 빠뜨리지 않길 요청드립니다. 불법 제3자 구매에 따를 불이익은 영주님께서 감당하셔야 합니다.
+
+또한 WaO는 지속적으로 구글과 애플 사, 그리고 지역 경찰과 와 협업하여 불법 제3자 구매에 법적 조치를 취할 노력을 할 것입니다.
+
+공정한 게임 환경을 이루도록 함께 해주셔서 감사드립니다!
+
+War and Order 운영팀</ko_KR>
+    <nl>Bericht Illegale aankopen
+
+Mijn Lord,
+
+Als de grondstoffen van jouw account werden verminderd, afgewaardeerd of verbannen, is jouw account door Google en Apple geverifieerd op een ongeldige bestelling.
+
+De licentieovereenkomsten voor eindgebruikers voor Google Play, App Store en War and Order hebben allemaal regels die het gebruik van inkoopdiensten van derden verbieden. Je hebt rechtstreeks of via een aankoopdienst van een derde partij een bepaald aantal ongeldige bestellingen gekocht. Je zult de eventuele verliezen die je hebt ondervonden met de frauduleuze koper van de derde partij zelf moeten opnemen.
+
+Om onze eerlijke spelomgeving te beschermen, nemen we passende disciplinaire maatregelen voor alle accounts die door Google en Apple schuldig worden bevonden.
+1. Spelers die frauduleuze aankoopdiensten hebben aangeboden om accountgegevens op te lichten of het krediet van anderen te misbruiken, worden permanent uitgesloten.
+2. Illegaal gekochte edelstenen en items zullen worden berekend op basis van hun grondstof of gebouw opwaardering waarde, en de bijbehorende grondstoffen en opwaarderingen zullen worden verwijderd uit de relevante accounts.
+3. Spelers die kwaadwillig aankopen van derden hebben gedaan, zullen permanent worden verbannen.
+
+De officiële WaO is altijd toegewijd geweest aan het bieden van de best mogelijke spelervaring en het beschermen van de veiligheid van jouw account. Wij verzoeken alle Lords om jezelf niet in gevaar te brengen door te geloven in of zich bezig te houden met de aankoop van diensten van derden. Je zult eventuele verliezen die je ondervindt als gevolg van aankopen van derden met de frauduleuze derde partij koper moeten opnemen.
+
+Bovendien zal WaO blijven samenwerken met Google, Apple en de lokale politie om ervoor te zorgen dat de frauduleuze derde partij kopers met juridische gevolgen worden geconfronteerd.
+
+Bedankt dat je ons hebt geholpen om een eerlijke speelomgeving te behouden!
+
+War and Order Operations Team</nl>
+    <de>Mein Lord,
+
+Deine Ressourcen wurden abgezogen, herabgestuft oder entfernt, Google oder Apple haben uns benachrichtigt, dass mit deinem Account ungültige Käufe durchgeführt wurden.
+
+Die Endbenutzer-Lizenzen für Google Play, App Store und War and Order beinhalten Regulierungen, die eine Verwendung von Verkaufsangeboten durch Drittanbieter verbieten. Du hast direkt oder durch Drittanbieter-Verkaufsangebot eine bestimmte Anzahl an ungültigen Käufen getätigt. Die entstandenen Verluste durch die betrügerischen Drittanbieter können nicht erstattet werden.
+
+
+Um unsere faire Spielumgebung zu schützen, werden wir angemessene disziplinarische Maßnahmen bei allen betroffenen Google- oder Apple-Accounts durchführen.
+1. Spieler, die betrügerische Käufe anbieten, um Kreditinformationen abzugreifen oder zu missbrauchen, werden dauerhaft gebannt.
+2. Bei illegal erworbenen Edelsteinen und Gegenständen wird der Gegenwert an Ressourcen oder Gebäudestufen berechnet und diese werden bei den betroffenen Accounts entfernt.
+3. Spieler, die böswillig Käufe über Drittanbieter getätigt haben, werden dauerhaft gebannt.
+
+Das offizielle WaO verpflichtet sich seit je her, dir die bestmögliche Spielerfahrung zu bieten und deine Account-Sicherheit zu schützen. Wir bitten alle Lords inständig, bitte setzt euch nicht der Gefahr aus, Drittangebote anzubieten oder wahrzunehmen. Ihr werdet für erlittene Verluste durch Kaufangebote von betrügerischen Drittanbietern selber haften. 
+
+Außerdem wird WaO weiterhin mit Google, Apple und lokalen Polizeibehörden zusammenarbeiten, damit betrügerische Drittanbieter und ihre Nutzer gesetzliche Konsequenzen erhalten.
+
+Vielen Dank, dass du uns hilfst, eine faire Spielumgebung beizubehalten!
+
+War and Order Operations Team</de>
+    <it>Mio Signore,
+
+In merito alle risorse del tuo account che vengono detratte, declassate o vietate, il tuo account è stato verificato da Google e Apple per avere un ordine non valido.
+
+I Contratti di licenza con l'utente finale per Google Play, App Store e War and Order hanno tutti regolamenti che vietano l'uso di servizi di acquisto di terze parti. Hai acquistato direttamente o tramite un servizio di acquisto di terze parti un certo numero di ordini non validi. Dovrai affrontare da solo le perdite che hai riscontrato con l'acquirente fraudolento di terze parti.
+
+Per proteggere il nostro ambiente di gioco leale, prenderemo le opportune misure disciplinari su tutti gli account giudicati colpevoli da Google e Apple.
+1. I giocatori che hanno offerto servizi di acquisto fraudolenti al fine di truffare le informazioni dell'account o abusare del credito altrui saranno banditi in modo permanente.
+2. Le gemme e gli oggetti acquistati illegalmente verranno calcolati in base alla loro risorsa o al valore di potenziamento dell'edificio e le risorse e gli aggiornamenti corrispondenti verranno rimossi dai relativi conti.
+3. I giocatori che hanno effettuato maliziosamente acquisti di terze parti saranno definitivamente bannati.
+
+Il WaO ufficiale è sempre stato dedicato a offrirti la migliore esperienza di gioco possibile e proteggere la sicurezza del tuo account. Imploriamo tutti i Lord, per favore non mettervi a rischio credendo o impegnandovi con servizi di acquisto di terze parti. Dovrai affrontare le perdite subite a causa di acquisti di terze parti con l'acquirente fraudolento di terze parti.
+
+Inoltre, WaO continuerà a collaborare con Google, Apple e la polizia locale per garantire che gli acquirenti fraudolenti di terze parti affrontino conseguenze legali.
+
+Grazie per aiutarci a mantenere un ambiente di gioco corretto!
+
+Squadra Operativa di War and Order</it>
+    <pt>Meu Senhor,
+
+Sobre os recursos da sua conta serem deduzidos, rebaixados ou banidos, sua conta foi verificada pelo Google e pela Apple como um pedido inválido.
+
+Os Contratos de licença de usuário final para Google Play, App Store e War and Order têm regulamentos que proíbem o uso de serviços de compras de terceiros. Você comprou diretamente ou através de um serviço de compras de terceiros adquiriu uma certa quantidade de pedidos inválidos. Você terá que arcar com as perdas que sofreu com o comprador fraudulento de terceiros.
+
+Para proteger nosso ambiente de jogo limpo, tomaremos as medidas disciplinares apropriadas em todas as contas consideradas culpadas pelo Google e pela Apple.
+1. Jogadores que ofereceram serviços fraudulentos de compra para enganar informações da conta ou abusar do crédito de terceiros serão banidos permanentemente.
+2. Gemas e itens comprados ilegalmente serão calculados de acordo com o valor de atualização de recursos ou construção, e os recursos e atualizações correspondentes serão removidos das contas relevantes.
+3. Jogadores que efetuaram compras de terceiros com códigos maliciosos serão banidos permanentemente.
+
+A WaO oficial sempre se dedicou a fornecer a melhor experiência de jogo possível e a proteger a segurança da sua conta. Imploramos a todos os senhores, por favor, não se arrisque acreditando ou se envolvendo com serviços de compras de terceiros. Você terá que assumir as perdas que tiver devido a compras de terceiros com o comprador fraudulento de terceiros.
+
+Além disso, a WaO continuará a cooperar com o Google, a Apple e a polícia local para garantir que os compradores fraudulentos de terceiros enfrentem conseqüências legais.
+
+Obrigado por nos ajudar a manter um ambiente de jogo limpo!
+
+Equipe de Operações do War and Order</pt>
+    <vn>Lãnh chủ đại nhân:
+
+Xin chào!
+
+Liên quan đến việc tài nguyên trên tài khoản game của ngài bị xoá, hạ cấp hoặc khoá tài khoản, sự việc này xảy ra là do sự xác nhận đơn hàng không có hiệu lực của Google và Apple.
+
+Trong thoả thuận người dùng của Google Play, Apple và War and Order, chúng tôi đều có điều khoản nhắc đến việc nghiêm cấm hành vi nạp tiền/ mua hàng giúp từ bên thứ 3. Ngài đã trực tiếp hoặc gián tiếp thông qua bên thứ 3 để mua một lượng đơn hàng không có hiệu lực, bất kỳ sự mất mát nào do sự việc này vui lòng liên hệ với bên nạp tiền/ mua hàng giúp.
+
+Để duy trì sự công bằng trong game, chúng tôi sẽ dựa trên danh sách mà Google và Apple đã cung cấp để tiến hành trừng phạt những người chơi đã nhận được lợi ích phi pháp.
+1. Bất kỳ ai cung cấp thông tin danh nghĩa nạp tiền/mua hàng giúp, lừa đảo chiếm đoạt tài khoản của người khác hoặc phá huỷ tín dụng của người khác, sẽ bị khoá tài khoản vĩnh viễn.
+2. Đá quý và đạo cụ nhận được thông qua việc nạp tiền/mua hàng giúp sẽ bị xoá, về phần đã sử dụng thì sẽ bị khấu trừ theo như giá trị của tài nguyên tương đương và cấp độ của toà nhà.
+3. Nhân vật thu mua vật phẩm từ bên thứ ba sẽ bị khoá tài khoản vĩnh viễn.
+
+WaO luôn cố gắng cung cấp cho người chơi trải nghiệm game tốt nhất và đảm bảo sự an toàn cho tài sản game của người chơi. Tại đây chúng tôi xin phép được kêu gọi mọi người không nên dễ dàng tin vào cũng như sử dụng bất kỳ dịch vụ nạp tiền/mua hàng giúp. Đối với tổn thất do việc nạp tiền/mua hàng giúp, vui lòng tự thân liên hệ với bên nạp tiền/mua hàng giúp.
+Đồng thời, WaO sẽ tích cực phối hợp với Google, Apple và cảnh sát địa phương để truy đuổi trách nhiệm pháp lý cho những người tổ chức các hành vi thu phí bất hợp pháp!
+
+
+Nhóm hoạt động War and Order</vn>
+    <indo>Penguasa,
+
+Mengenai sumber daya akun Anda dikurangi, diturunkan, atau diblokir, akun Anda telah diverifikasi oleh Google dan Apple untuk memiliki sebuah pesanan yang tidak valid.
+
+Perjanjian Lisensi Pengguna Akhir untuk Google Play, App Store, dan War and Order semua memiliki peraturan yang melarang penggunaan layanan pembelian pihak ketiga. Anda secara langsung membeli atau melalui layanan pembelian pihak ketiga membeli sejumlah pesanan yang tidak valid. Anda harus menanggung sendiri kerugian yang Anda alami dengan pembeli pihak ketiga yang menipu.
+
+Untuk melindungi lingkungan permainan yang adil, kami akan mengambil tindakan disipliner yang sesuai pada semua akun yang dinyatakan bersalah oleh Google dan Apple.
+1. Pemain yang menawarkan layanan pembelian curang untuk menipu informasi akun atau menyalahgunakan kartu kredit orang lain akan dicekal secara permanen.
+2. Permata dan barang yang dibeli secara ilegal akan dihitung sesuai dengan sumber daya atau nilai peningkatan bangunan mereka, dan sumber daya serta peningkatan yang terkait akan dihapus dari akun yang bersangkutan.
+3. Pemain yang membuat pembelian pihak ketiga yang membahayakan akan diblokir secara permanen.
+
+Pejabat WaO selalu bekerja untuk memberikan Anda pengalaman bermain terbaik dan melindungi keamanan akun Anda. Kami mohon kepada semua Penguasa, mohon jangan menempatkan diri Anda dalam risiko dengan percaya atau terlibat dengan layanan pembelian pihak ketiga. Anda harus menanggung kerugian yang Anda alami karena pembelian pihak ketiga dengan pembeli pihak ketiga yang menipu.
+
+Juga, WaO akan terus bekerja sama dengan Google, Apple, dan polisi setempat untuk memastikan bahwa pembeli pihak ketiga yang menipu menghadapi konsekuensi hukum.
+
+Terima kasih telah membantu kami menjaga lingkungan bermain yang adil!
+
+Tim Operasi War and Order</indo>
+    <fr>Mon Seigneur,
+
+À propos des ressources déduites, de votre compte rétrogradé ou banni, votre compte a été vérifié par Google et Apple comme ayant une commande non valide. 
+
+Les Accords de Licence d'Utilisateur Final de Google Play, de l'App Store et de War and Order comportent tous des réglementations interdisant l'utilisation de services d'achat par un tiers. Vous avez acheté directement ou via le service d'un tiers un certain nombre de commandes invalides. Vous devrez assumer vous-même les pertes subies avec l'acheteur tiers frauduleux. 
+
+Afin de protéger notre environnement équitable de jeu, nous prendrons les mesures disciplinaires appropriées pour tous les comptes reconnus coupables par Google et Apple. 
+1. Les joueurs qui ont proposé des services d'achat frauduleux dans le but d'escroquer les informations de compte ou d'abuser de l'argent d'autrui seront définitivement bannis. 
+2. Les gemmes et objets achetés illégalement seront calculés en fonction de la valeur des ressources ou de la mise à niveau du bâtiment, et les ressources ainsi que les améliorations correspondantes seront supprimées des comptes concernés. 
+3. Les joueurs ayant effectué des achats par le biais de tiers de manière malveillante seront définitivement bannis.
+
+WaO officiel s'est toujours consacré à vous offrir la meilleure expérience de jeu possible et à protéger la sécurité de votre compte. Nous implorons tous les Seigneurs, s'il vous plaît, ne vous mettez pas en danger en croyant ou en utilisant les services d'achat d'un tiers. Vous devrez assumer toutes les pertes que vous subirez en raison d'achats effectués par des tiers auprès de l'acheteur tiers frauduleux. 
+
+Également, WaO continuera de coopérer avec Google, Apple et la police locale pour s'assurer que les acheteurs tiers frauduleux feront face à des conséquences juridiques.
+
+Merci de nous aider à maintenir un environnement de jeu équitable! 
+
+L'Équipe des opérations de War and Order</fr>
+    <es>Mi señor,
+
+Sobre los recursos de su cuenta que se deducen, degradan o prohíben, Google y Apple han verificado que su cuenta tiene un pedido no válido.
+
+Los Acuerdos de licencia de usuario final para Google Play, App Store y War and Order tienen regulaciones que prohíben el uso de servicios de compra de terceros. Usted compró directamente o mediante un servicio de compras de terceros una cierta cantidad de pedidos no válidos. Tendrá que asumir las pérdidas que experimentó con el tercero comprador fraudulento por su cuenta.
+
+Para proteger nuestro entorno de juego limpio, tomaremos medidas disciplinarias apropiadas en todas las cuentas declaradas culpables por Google y Apple.
+1. Los jugadores que ofrecieron servicios de compra fraudulentos para estafar información de la cuenta o abusar del crédito de otros serán prohibidos para siempre.
+2. Las gemas y los artículos comprados ilegalmente se calcularán de acuerdo con su recurso o valor de actualización del edificio, y los recursos y actualizaciones correspondientes se eliminarán de las cuentas relevantes.
+3. Los jugadores que hicieron compras de terceros de forma malintencionada quedarán permanentemente prohibidos.
+
+Los oficiales de WaO siempre se han dedicado a brindarle la mejor experiencia de juego posible y a proteger la seguridad de su cuenta. Implicamos a todos los Señores, por favor, no se arriesgue al creer o participar en servicios de compra de terceros. Tendrá que asumir las pérdidas que experimente debido a compras de terceros con el tercero comprador fraudulento.
+
+Además, WaO continuará cooperando con Google, Apple y la policía local para garantizar que los terceros compradores fraudulentos se enfrenten a consecuencias legales.
+
+¡Gracias por ayudarnos a mantener un ambiente de juego limpio!
+
+Equipo de operaciones de WAO</es>
+    <ar>سيّدي،
+
+فيما يتعلّق بخصم الموارد من حسابك أو تخفيضها أو حظرها، لقد تم التحقق من حسابك عبر Google أو Apple أنه تم عبر طلب غير قانوني.
+
+إن اتفاقيات ترخيص المستخدم النهائي لـ Google Play و App Store و War and Order تحتوي جميعها على لوائح تحظر استخدام خدمات الشراء من جهات خارجية. اذا قمت بعمليات شراء مباشرة أو من خلال خدمة شراء من جهة خارجية، فإن ذلك يعتبر ضمن الطلبات غير قانونية. سيتعين عليك تحمل أي خسائر واجهتها مع الاطراف الخارجية بنفسك.
+
+لحماية بيئة اللعب العادلة لدينا، سنتخذ جميع الإجراءات العقابية الرادعة و المناسبة بشأن جميع الحسابات التي تثبت إدانتها من Google و Apple.
+1. سيتم حظر اللاعبين الذين قدموا أو عرضوا خدمات شراء احتيالية من أجل الاحتيال على معلومات الحساب أو استغلال بطاقات الآخرين الحظر بشكل دائم.
+2. سيتم حساب الألماس و المواد التي تم شراؤها بشكل غير قانوني وفقًا لمواردها أو ما تم عمله بها مثل ترقية المباني، وستتم إزالة الموارد .والترقيات المقابلة من الحسابات ذات الصلة.
+3. سيتم حظر اللاعبين الذين قاموا بعمليات شراء غير قانونية من أطراف خارجية حظر بشكل دائم.
+
+صفحات اللعبة الرسمية WaO تقوم دائمًا بتزويدك بأفضل تجربة لعب ممكنة وحماية أمان حسابك. نناشد جميع الأمراء عدم تعريض انفسهم للخطر عن طريق الاعتقاد أو الانخراط في خدمات شراء من أطراف خارجية. سوف تتحمل أي تعويض أو خسارة تواجهها بسبب مشتريات الطرف الخارجي، كما ستتحمل أي عقوبه تفرضها عليك اللعبة.
+
+بالإضافة إلى ذلك، سوف تقوم WaO بالتواصل و التعاون مع Google و Apple والشرطة المحلية إذا لزم الأمر لضمان مواجهة المبيعات الخارجية المحتالة و تعريضها للعواقب القانونية.
+
+شكرا لمساعدتنا في الحفاظ على بيئة لعب عادلة و متنافسة!
+
+فريق عمليات الحرب والنظام</ar>
+    <ru>Мой Лорд,
+
+
+О том, что ресурсы вашей учетной записи были вычтены, понижены или запрещены, ваш аккаунт был проверен Google и Apple на наличие недействительного заказа.
+
+Лицензионные соглашения с конечными пользователями для Google Play, App Store и War and Order содержат правила, запрещающие использование сторонних служб закупок. Вы приобрели непосредственно или через службу покупок сторонних производителей определенное количество недействительных заказов. Вам придется самостоятельно нести все убытки, которые вы понесли в результате действий мошенников, совершающих покупки третьей стороной.
+
+Для защиты нашей честной игры мы предпримем соответствующие дисциплинарные меры в отношении всех аккаунтов, признанных виновными компаниями Google и Apple.
+1. Игроки, которые предлагали мошеннические услуги по покупке с целью мошенничества с информацией об учетной записи или злоупотребления чужими кредитами, будут навсегда забанены.
+2. Незаконно приобретенные Драгоценные Камни и элементы будут рассчитаны в соответствии с количеством ресурсов или стоимостью обновления зданий и соответствующие ресурсы и обновления будут удалены с соответствующих аккаунтов.
+3. Игроки, которые злонамеренно совершали покупки у третьих лиц, будут навсегда забанены.
+
+Официальный WaO всегда был посвящен предоставлению вам наилучшего игрового опыта и защите безопасности вашего аккаунта. Мы просим всех Лордов, пожалуйста, не подвергайте себя риску, веря или взаимодействуя со сторонними закупочными услугами. Вам придется взять на себя все убытки, которые вы понесете в связи с покупками у третьих лиц  мошеннических сторонних закупок.
+
+Кроме того, WaO будет продолжать сотрудничать с Google, Apple и местной полицией, чтобы гарантировать, что мошенники-покупатели из числа третьих лиц столкнутся с юридическими последствиями.
+
+Благодарим вас за то, что помогаете нам поддерживать честную игру!
+
+
+Оперативная Команда War and Order 
+</ru>
+    <se>Min Herre,
+
+Om att ditt kontos resurser dras av, nedgraderas eller förbjuds, ditt konto har verifierats av Google och Apple för att ha en ogiltig beställning.
+
+Licensavtalen för slutanvändare för Google Play, App Store och War and Order har Alla bestämmelser som förbjuder användning av tredjeparts köp tjänster. Du köpte direkt eller via en tredjeparts inköpstjänst köpte ett visst antal ogiltiga beställningar. Du måste ta upp eventuella förluster du upplevt med den bedrägliga tredjeparts köparen själv.
+
+För att skydda vår rättvisa spelmiljö kommer vi att vidta lämpliga disciplinära åtgärder på alla konton som befinns skyldiga av Google och Apple.
+1. Spelare som erbjöd bedrägliga inköpstjänster för att lura kontoinformation eller missbruka andras kredit kommer att förbjudas permanent.
+2. Olagligt köpta Juveler och artiklar kommer att beräknas enligt deras resurs eller bygguppgraderingsvärde, och motsvarande resurser och uppgraderingar kommer att tas bort från de relevanta kontona.
+3. Spelare som uppsåtligt gjort tredjeparts köp kommer att förbjudas permanent.
+
+Den officiella WaO har alltid ägnat sig åt att ge dig den bästa möjliga spelupplevelsen och skydda ditt kontos säkerhet. Vi ber alla Herrar, snälla sätta dig inte själv i riskzonen genom att tro eller engagera dig med tredjepart inköpstjänster. Du måste ta upp eventuella förluster du upplever på grund av tredjeparts köp hos den bedrägliga tredjeparts köparen.
+
+WaO kommer också att fortsätta att samarbeta med Google, Apple och den lokala polisen för att säkerställa att de bedrägliga tredjeparts köparna får rättsliga konsekvenser.
+
+Tack för att du hjälper oss att upprätthålla en rättvis spelmiljö!
+
+War and Order Operations Team</se>
+    <heb>אדוני,
+
+לגבי הפחתה, הורדה במשאבי הטירה שלך, או חסימה, לפי גוגל ואפל החשבון שלך ביצע רכישה לא תקינה.
+
+הסכם רישיון המשתמש לגוגל פליי, חנות האפליקציות ומלחמה וסדר כולם אוסרים על שימוש בשירותי קניית צד שלישי. רכשת ישירות או על ידי שירות רכישה צד שלישי כמות מסויימת של רכישות לא תקינות. אתה תצטרך לקחת בחשבון שכל אבידות שיש לך מול הונאת הצד השלישי הן בינך ובינו.
+
+כדי להגן על סביבת המשחק ההוגנת שלנו, אנו ננקוט בצד משתמעת עבור כל החשבונות שנמצאו אשמות על ידי גוגל ואפל.
+1. שחקנים שהציעו הונאת שירותי רכישה בכדי לגנוב מידע על החשבון או לגנוב את חשבון האשראי של אחרים יחסמו מהמשחק.
+2. יהלומים וחפצים שנרכשו בצורה לא חוקית יחושבו לפי המשאבים שהם שווים או לפי שווי המבנים, ובהתאם יופחתו או שרמת הטירה תרד בחשבונות אלו.
+3. שחקנים שביצעו רכישות צד שלישי יחסמו.
+
+מלחמה וסדר הרשמי הוקדש תמיד לספק לך את חוויית המשחק הטובה ביותר ולהגן על בטחון החשבון שלך. אנחנו מבקשים מכל אדון, בבקשה אח תשים את עצמך בסיכון בכך שתאמין או תשתתף בשירותי רכישה צד שלישי. תצטרך להתמודד עם כל הפסד שתחווה עקב רכישת צד שלישי מול רוכש הצד השלישי שביצע את ההונאה.
+
+בנוסף, מלחמה וסדר ימשיכו את הפעילות עם גוגל, אפל, והרשויות המקומיות כדי לוודא שרוכשי הצד שלישי יובאו לדין.
+
+תודה לך על העזרה בשמירת סביבת המשחק ההוגנת שלנו!
+
+צוות תפעול מלחמה וסדר</heb>
+    <tr>Lordum,
+
+Hesabınızdaki kaynaklarının azaltılması, alınması veya yasaklanması gibi işlemler, hesabınızın geçersiz bir siparişe sahip olduğunun Google ve Apple tarafından da doğrulanması üzerine gerçekleşmiştir.
+
+Google Play, App Store ve War and Order için Son Kullanıcı Lisans Sözleşmelerinin tümü, üçüncü taraf satın alma hizmetlerinin kullanımını yasaklayan düzenlemelere sahiptir. Doğrudan veya üçüncü taraf bir satın alma hizmeti aracılığıyla belirli bir miktar geçersiz sipariş satın almanız durumunda, sahte üçüncü taraf alıcıyla yaşadığınız kayıpları kendiniz üstlenmeniz gerekir.
+
+Adil oyun ortamımızı korumak için Google ve Apple tarafından suçlu bulunan tüm hesaplar üzerinde gerekli disiplin işlemlerini yapacağız.
+1. Hesap bilgilerini dolandırmak veya başkalarının kredilerini kötüye kullanmak amacıyla hileli satın alma hizmetleri sunan oyuncular kalıcı olarak yasaklanacaktır.
+2. Yasadışı olarak satın alınan Mücevher ve eşyalar kaynaklarına veya bina yükseltme değerlerine göre hesaplanacak ve ilgili kaynaklar ve yükseltmeler ilgili hesaplardan kaldırılacaktır.
+3. Kötü niyetli olarak üçüncü taraf satın alma işlemleri yapan oyuncular kalıcı olarak yasaklanacaktır.
+
+Resmi WaO her zaman size mümkün olan en iyi oyun deneyimini sunmaya ve hesap güvenliğinizi korumaya adanmıştır. Tüm Lordlardan rica ediyoruz, lütfen üçüncü taraf satın alma hizmetlerine inanarak veya onlarla etkileşime girerek kendinizi riske atmayın. Sahte üçüncü taraf alıcı ile üçüncü taraf satın alımları nedeniyle yaşadığınız kayıpları üstlenmek durumunda kalırsınız.
+
+Ayrıca WaO, hileli üçüncü taraf satın alanların yasal sonuçlarla karşılaşmasını sağlamak için Google, Apple ve yerel polisle işbirliği yapmaya devam edecektir.
+
+Adil bir oyun ortamını korumamıza yardımcı olduğunuz için teşekkür ederiz!
+
+War and Order Operasyon Ekibi</tr>
+    <th>ผู้เล่นทุกท่าน
+
+
+การที่ทรัพยากรในบัญชีผู้ใช้ของคุณหายไป, ถูกลดจำนวนลง หรือบัญชีถูกยกเลิกการใช้งานเป็นการถาวรนั้น เนื่องจากบัญชีผู้ใช้ของคุณถูกตรวจสอบและยืนยันความถูกต้องจากกูเกิ้ลและแอปเปิ้ลว่า มีคำสั่งซื้อที่ไม่ถูกต้อง 
+
+ทั้งจากการสั่งซื้อโดยตรงด้วยตนเอง หรือการสั่งซื้อโดยผ่านบุคคลที่ 3 ซึ่งคุณอาจจะได้รับความเสียหายจากการถูกฉ้อโกงจากคำสั่งซื้อที่ผ่านบุคคลที่ 3 ด้วยตัวของคุณเอง
+
+เพื่อปกป้องบรรยากาศของการเล่นเกมส์ให้มีความยุติธรรม เราจะดำเนินการทางวินัยอย่างเหมาะสมกับทุกบัญชี ที่กูเกิ้ลและแอปเปิ้ลตรวจพบการกระทำผิด ดังนี้
+1. ผู้เล่นที่เสนอการให้บริการคำสั่งซื้อที่หลอกลวง เพื่อการฉ้อโกงข้อมูลทางบัญชีหรือบัตรเครดิตของผู้อื่น บัญชีผู้เล่นนั้นจะถูกยกเลิกเป็นการถาวร
+2. เพชรและรายการใดๆ ที่สั่งซื้อโดยการสั่งซื้อที่ผิดกฎหมาย จะถูกคำนวณตามทรัพยากร หรือตามมูลค่าของการอัพเกรดสิ่งปลูกสร้าง และตามทรัพยากรที่เกี่ยวข้องทั้งหมด โดยการอัพเกรดนั้นจะถูกลบออกจากบัญชีที่เกี่ยวข้องนั้นๆ
+3. ผู้เล่นที่ทำการสั่งซื้อโดยบุคคลที่ 3 ที่เป็นบุคคลอันตราย จะถูกยกเลิกบัญชีผู้เล่นเป็นการถาวร
+
+ทีมงาน WaO มีความมุ่งมั่น ทุ่มเท เพื่อมอบประสบการณ์การเล่นเกมส์ที่ดีที่สุดให้แก่คุณ และปกป้องความปลอดภัยทางบัญชีผู้ใช้ของคุณอย่างเต็มที่ เราจึงขอความกรุณาผู้เล่นทุกท่าน โปรดอย่านำตัวเองไปสู่ความเสี่ยง โดยการให้ความเชื่อถือหรือมีส่วนเกี่ยวข้องใดๆ กับการสั่งซื้อจากการให้บริการของบุคคลที่ 3 เพราะคุณอาจจะได้รับความเสียหายจากการสั่งซื้อผ่านบุคคลที่ 3 ซึ่งเป็นบุคคลฉ้อโกง
+
+นอกจากนี้ WaO จะร่วมมือกับกูเกิ้ล, แอปเปิ้ล และตำรวจท้องถิ่นอย่างต่อเนื่อง เพื่อให้แน่ใจว่าบุคคลที่ 3 ที่กระทำการฉ้อโกงผู้สั่งซื้อนั้น จะได้รับการดำเนินคดีทางกฎหมาย
+
+ขอขอบคุณที่ให้ความช่วยเหลือเรา ในการรักษาบรรยากาศของการเล่นเกมส์ที่มีความยุติธรรม!
+
+ทีมงานปฏิบัติการ War and Order</th>
+    <fi>Lordini,
+
+Käyttäjätunnuksesi resurssien vähentämisestä, alentamisesta, tai banneista, Google ja Apple ovat vahvistaneet että käyttäjätunnuksellasi on kelvoton tilaus. 
+
+Google playllä, App Storella, ja War and Orderilla End User License Agreementsilla on kaikilla säännös joka kieltää käyttämästä kolmannen osapuolen ostopalveluita. Sinä ostit joko suoraan tai kolmannen osapuolen ostopalvelun kautta tietyn määrän kelvottomia tilauksia. Sinun täytyy paneutua itse mihin tahansa menetyksiin joita koit petollisen kolmannen osapuolen ostajana.
+
+Suojellaksemme reilun pelin ympäristöämme, käytämme sopivaa kurinpidollisia toimia kaikkiin Googlen ja Appeln syyllisiksi todettuihin käyttäjätunnuksiin.
+1.Pelaajat jotka tarjosivat petollisia ostopalveluita huijatakseen käyttäjätunnustietoja tai hyväksikäyttääkseen toisten luottoa bannataan pysyvästi.
+2. Laittomasti ostettuja timantteja ja tavaroita lasketaan liittyen heidän resurssi tai rakennus päivitysarvojen mukaan, ja vastaavanlainen määrä resursseja ja päivityksiä poistetaan relevanteilta käyttäjätunnuksilta.
+"3. Pelaajat jotka ilkeyttänsä tekivät kolmannen osapuolen ostoja bannataan pysyvästi.
+"
+
+Virallinen WaO on aina auliisti tarjonnut sinulle parhaan mahdollisen pelikokemuksen ja suojannut käyttäjätunnuksesi yksityisyyden. Vetoamme kaikkiin lordeihin, älkää laittako itseänni riskialttiiksi uskomalla tai sitoutumalla kolmannen osapuolen ostopalveluihin. Sinun täytyy paneutua itse mihin tahansa menetyksiin joita koet koska suoritit kolmannen osapuolen oston petolliselta kolmannen osapuolen ostajana.
+
+Myöskin, WaO jatkaa yhteistyön tekemistä Googlen, Applen, ja paikallisen poliisin kanssa varmistaaksemme että petolliset kolmannen osapuolen ostajat kohtaavat lain seuraukset.
+
+
+Kiitos kun autat meitä ylläpitämään reilun pelin ympäristöä!
+
+War and Order Operations Team</fi>
+    <pl_PL>Mój Panie,
+
+Jeśli chodzi o odliczone surowce, obniżony poziom lub zablokowanie Twojego konta, Google i Apple wykryły nieprawidłowy zakup dokonany na Twoim koncie.
+
+Umowy Licencyjne Użytkownika dla Google Play, App Store i War and Order zawierają przepisy, które stanowczo zabraniają kupna za pośrednictwem firm lub osób zewnętrznych. Ty zakupiłeś bezpośrednio lub za pośrednictwem firmy zewnętrznej pewną liczbę nielegalnych przedmiotów. Będziesz musiał sam pokryć wszelkie straty spowodowane nielegalną działalnością.
+
+Aby chronić nasze środowisko fair play, podejmiemy odpowiednie działania dyscyplinarne w stosunku do wszystkich kont uznanych za winne przez Google i Apple.
+1. Gracze, którzy oferowali nielegalne usługi zakupowe w celu wyłudzenia informacji o koncie lub wykorzystania kredytu innych osób, zostaną na stałe zablokowani.
+2. Surowce i ulepszenia budynków odpowiadające nielegalnie zakupionym Klejnotom zostaną usunięte z odpowiednich kont.
+3. Gracze, którzy złośliwie dokonali zakupów za pośrednictwem firm lub osób zewnętrznych, zostaną trwale zbanowani.
+
+Oficjalne WaO robi wszystko, aby zapewnić Ci najlepsze możliwe wrażenia z gry i maksymalną ochronę Twojego konta. Dlatego błagamy wszystkich Lordów, nie narażajcie się na ryzyko, nie wierzcie w usługi oferowane przez firmy lub osoby zewnętrzne. Ty będziesz musiał pokryć wszystkie straty spowodowane kupowaniem za pośrednictwem firm lub osób zewnętrznych.
+
+Ponadto WaO będzie nadal współpracować z Google, Apple i lokalną policją, aby upewnić się, że oszukańcze firmy lub osoby zewnętrzne poniosą konsekwencje prawne.
+
+Dziękujemy za pomoc w utrzymaniu środowiska fair play!
+
+Zespół Operacyjny War and Order</pl_PL>
+  </item>
+</root>

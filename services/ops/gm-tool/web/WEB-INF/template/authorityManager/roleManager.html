@@ -1,0 +1,105 @@
+<meta charset="UTF-8">
+<style type="text/css">
+	#loading {
+		width:170px;
+		height:25px;
+		border:3px solid #C3DAF9;
+		position:absolute;
+		top:300px;
+		left:600px; 
+		z-index:10000; 
+		background-color:#F7F9FC;
+		line-height:25px;
+		vertical-align:middle;
+		font-size:11pt;
+		display:none;
+		}
+	.serverName{
+	    margin-top: 20px;
+	    margin-left: 300px;
+	    height: 500px;
+	    overflow-y: auto;
+	    overflow-x: auto;
+	    width: 1000px;
+	    padding-left: 50px;
+		
+	}
+	.zoneName{
+		height:100px;
+		margin:30px;
+		border:1px;
+	}
+		
+</style>
+<script type="text/javascript" src="gmtooljs/roleManager.js"></script>
+ <div id="gmtool-seasData" style="width:100%;height:100%;">
+	<div lass="tb" style="height:100%;width:100%">
+		<div id="tt" class="easyui-tabs" style="height:100%;width:100%">
+		    <div title="基本信息" >
+				<div class="tb" style="padding:6px;">
+					<a href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true">添加</a>
+					<a href="#" class="easyui-linkbutton" iconCls="icon-reload" plain="true">刷新</a>
+					<a href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true">保存</a>
+					<a href="#" class="easyui-linkbutton" iconCls="icon-undo" plain="true">取消</a>
+					<a href="#" class="easyui-linkbutton unsave" iconCls="icon-search" plain="true">未保存</a>
+					<a href="#" class="easyui-linkbutton" iconCls="icon-remove" plain="true">删除</a>
+				</div>
+				<div class="table-content" style="height:100%;width:100%"> 
+				</div>
+		    </div>
+		    <div title="页面权限" data-options="closable:true" style="overflow:auto;padding:20px;display:none;">
+				<div id = "roleName">
+				</div>
+				<div id ="roleNameManager" style = "margin-left:1000px;margin-top:-800px">
+					<table id="tta" title="页面权限" class="easyui-datagrid" style="width:400px;height:1000px"
+							url="api/getpage"
+							idField="name" pagination="false"
+							iconCls="icon-save">
+						<thead>
+							<tr>
+								<th field="ck" checkbox="true"></th>
+								<th field="name" >页面名称</th>
+							</tr>
+						</thead>
+					</table>
+				</div>
+				<div id = "button">
+					<a href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true">保存</a>
+				</div>
+		    </div>
+		    <div title="服务器权限" data-options="iconCls:'icon-reload',closable:true" style="padding:20px;display:none;">
+		    	<div id = "button2" style = "margin-left:1350px">
+					<a href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true">保存</a>
+				</div>
+				<div id = "roleNameThree">
+				</div>
+				
+				<div id = "serverTypeZones" style = "margin-left:600px;margin-top:-800px;width: 1000px;">
+				</div>
+				
+				<div id ="zoneOff">
+					<div id ="zonName" style ="margin-left: 250px">
+					</div>
+					<div id = "zoneNameOfficial" class = "serverName"></div>
+				</div>
+				<div id ="zoneAudit">
+					<div id ="zonAuditName" style ="margin-left: 250px">
+					</div>
+					<div id = "zoneNameAudit" class = "serverName">
+					</div>
+				</div>
+		    </div>
+		    <div title="统计查询浏览权限" data-options="iconCls:'icon-reload',closable:true" style="padding:20px;display:none;">
+		    	<div id = "button1" style = "margin-left:1350px">
+					<a href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true">保存</a>
+				</div>
+				<div id = "roleNameFour">
+				</div>
+				<div id = "queryName"  style = "margin-left:300px;margin-top:-800px;width:1100px;">
+				</div>
+				
+		    </div>
+		</div>
+	</div>
+	<div id="loading"><img src="image/waitData.gif"/>正在加载数据,请稍候...</div></div>  
+</div>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <group>1</group>
+    <weight>900</weight>
+    <maxRdmTime>0</maxRdmTime>
+    <Time>0</Time>
+  </item>
+  <item>
+    <group>2</group>
+    <weight>100</weight>
+    <maxRdmTime>29</maxRdmTime>
+    <Time>1</Time>
+  </item>
+</root>

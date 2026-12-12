@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.doomsdayserver.merge.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.doomsdayserver.merge.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+
+	
+	<bean id="loggerService"		class="com.camelgames.doomsdayserver.merge.service.LoggerService"		autowire="byName"/>
+	<bean id="workingGroupManager"		class="com.camelgames.doomsdayserver.merge.service.WorkingGroupManager"		autowire="byName">
+	    <property name="activitySchema" value="${activitySchema}"/>	
+	</bean>
+	<bean id="mergeServiceManager"		class="com.camelgames.doomsdayserver.merge.service.MergeServiceManager"		autowire="byName"/>
+	<bean id="scheduleEventManager"		class="com.camelgames.doomsdayserver.merge.schedule.ScheduleEventManager" autowire="byName">
+		<property name="scheduledThreads" value="${scheduledThreads}"/>	
+	</bean>
+	<bean id="threadPoolManager" class="com.camelgames.doomsdayserver.merge.schedule.ThreadPoolManager"	 autowire="byName" init-method="init">
+	    <property name="scheduledThreads" value="20"/>
+	    <property name="workQueueSize" value="100"/>
+	</bean>
+	<bean id="dbManager"		class="com.camelgames.doomsdayserver.merge.service.DBManager"		autowire="byName"/>
+
+</beans>

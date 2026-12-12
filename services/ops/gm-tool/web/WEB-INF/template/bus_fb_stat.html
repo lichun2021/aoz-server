@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 0px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: none;
+	text-align: center;
+}
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+}
+
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+}
+
+.td6 {
+border: 1px solid black;
+padding: 1px;
+background-color: #FFEEFF;
+}
+</style>
+</HEAD>
+<BODY>
+
+<p>   </p>
+<p>   </p>
+
+
+<!-- 表1 -->
+<#if total??>
+<TABLE class="hovertable" width="1800">
+	<TR>
+    <TH style="background-color: #FFFFFF;border: 0px none #ffffff;" colspan="5"> </TH>
+    <TH class="td2" colspan="7">Facebook数据源</TH>
+<TH style="width: 100%" colspan="9">AF数据源</TH>
+</TR>
+<TR>
+<TD width="8%" class="td6">日期</TD>
+<TD width="4%" class="td6">OS</TD>
+<TD width="5%" class="td6">Media Source</TD>
+<TD width="4%" class="td6">Agency</TD>
+<TD width="4%" class="td6">Country</TD>
+<TD width="5%" class="td2">Impressions</TD>
+<TD width="5%" class="td2">Clicks</TD>
+<TD width="5%" class="td2">Amount Spent</TD>
+<TD width="5%" class="td2">FB Installs</TD>
+<TD width="5%" class="td2">FB CPI</TD>
+<TD width="5%" class="td2">CTR</TD>
+<TD width="5%" class="td2">CVR</TD>
+<TD width="5%" class="td6">AF Installs</TD>
+<TD width="5%" class="td6">level_5 Users</TD>
+<TD width="5%" class="td6">当天付费金额</TD>
+<TD width="5%" class="td6">AF CPI</TD>
+<TD width="5%" class="td6">level 5</TD>
+<TD width="5%" class="td6">LTV 1</TD>
+<TD width="5%" class="td6">ROI 1</TD>
+<TD width="4%" class="td6">pay用户数</TD>
+<TD width="5%" class="td6">付费率</TD>
+
+
+
+	</TR>
+	 <#list total as row>
+	<TR>
+		<TD class="td1"><#if row.date??>${row.date}</#if></TD>
+		<TD class="td1"><#if row.platform??>${row.platform}</#if></TD>
+		<TD class="td1"><#if row.media_source??>${row.media_source}</#if></TD>
+		<TD class="td1"><#if row.agency??>${row.agency}</#if></TD>
+		<TD class="td1"><#if row.country??>${row.country}</#if></TD>
+		<TD class="td1">${row.impressions}</TD>
+	    <TD class="td1">${row.clicks}</TD>
+	    <TD class="td1">${row.amount}</TD>
+		<TD class="td1">${row.installs}</TD>
+		<TD class="td1">${row.fb_cpi}</TD>
+		<TD class="td1">${row.ctr}%</TD>
+		<TD class="td1">${row.cvr}%</TD>
+		<TD class="td1">${row.af_install}</TD>		
+		<TD class="td1">${row.af_lv5}</TD>
+		<TD class="td1">${row.af_amount}</TD>
+		<TD class="td1">${row.af_cpi}</TD>
+		<TD class="td1">${row.af_lv5_per}%</TD>
+		<TD class="td1">${row.af_ltv}</TD>
+		<TD class="td1">${row.af_roi}%</TD>
+		<TD class="td1">${row.af_pay_user}</TD>
+		<TD class="td1">${row.af_pay_per}%</TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<!-- 表2 -->
+<#if android??>
+<TABLE class="hovertable" width="1800">
+	<TR>
+		<TD width="8%" class="td6">日期</TD>
+<TD width="4%" class="td6">Android</TD>
+<TD width="5%" class="td6">Media Source</TD>
+<TD width="4%" class="td6">Agency</TD>
+<TD width="4%" class="td6">Country</TD>
+<TD width="5%" class="td2">Impressions</TD>
+<TD width="5%" class="td2">Clicks</TD>
+<TD width="5%" class="td2">Amount Spent</TD>
+<TD width="5%" class="td2">FB Installs</TD>
+<TD width="5%" class="td2">FB CPI</TD>
+<TD width="5%" class="td2">CTR</TD>
+<TD width="5%" class="td2">CVR</TD>
+<TD width="5%" class="td6">AF Installs</TD>
+<TD width="5%" class="td6">level_5 Users</TD>
+<TD width="5%" class="td6">当天付费金额</TD>
+<TD width="5%" class="td6">AF CPI</TD>
+<TD width="5%" class="td6">level 5</TD>
+<TD width="5%" class="td6">LTV 1</TD>
+<TD width="5%" class="td6">ROI 1</TD>
+<TD width="4%" class="td6">pay用户数</TD>
+<TD width="5%" class="td6">付费率</TD>
+
+
+
+	</TR>
+	 <#list android as row>
+	<TR>
+		<TD class="td1"><#if row.date??>${row.date}</#if></TD>
+		<TD class="td1"><#if row.platform??>${row.platform}</#if></TD>
+		<TD class="td1"><#if row.media_source??>${row.media_source}</#if></TD>
+		<TD class="td1"><#if row.agency??>${row.agency}</#if></TD>
+		<TD class="td1"><#if row.country??>${row.country}</#if></TD>
+		<TD class="td1">${row.impressions}</TD>
+	    <TD class="td1">${row.clicks}</TD>
+	    <TD class="td1">${row.amount}</TD>
+		<TD class="td1">${row.installs}</TD>
+		<TD class="td1">${row.fb_cpi}</TD>
+		<TD class="td1">${row.ctr}%</TD>
+		<TD class="td1">${row.cvr}%</TD>
+		<TD class="td1">${row.af_install}</TD>		
+		<TD class="td1">${row.af_lv5}</TD>
+		<TD class="td1">${row.af_amount}</TD>
+		<TD class="td1">${row.af_cpi}</TD>
+		<TD class="td1">${row.af_lv5_per}%</TD>
+		<TD class="td1">${row.af_ltv}</TD>
+		<TD class="td1">${row.af_roi}%</TD>
+		<TD class="td1">${row.af_pay_user}</TD>
+		<TD class="td1">${row.af_pay_per}%</TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<!-- 表3 -->
+<#if ios??>
+<TABLE class="hovertable" width="1800">
+	<TR>
+		<TD width="8%" class="td6">日期</TD>
+<TD width="4%" class="td6">IOS</TD>
+<TD width="5%" class="td6">Media Source</TD>
+<TD width="4%" class="td6">Agency</TD>
+<TD width="4%" class="td6">Country</TD>
+<TD width="5%" class="td2">Impressions</TD>
+<TD width="5%" class="td2">Clicks</TD>
+<TD width="5%" class="td2">Amount Spent</TD>
+<TD width="5%" class="td2">FB Installs</TD>
+<TD width="5%" class="td2">FB CPI</TD>
+<TD width="5%" class="td2">CTR</TD>
+<TD width="5%" class="td2">CVR</TD>
+<TD width="5%" class="td6">AF Installs</TD>
+<TD width="5%" class="td6">level_5 Users</TD>
+<TD width="5%" class="td6">当天付费金额</TD>
+<TD width="5%" class="td6">AF CPI</TD>
+<TD width="5%" class="td6">level 5</TD>
+<TD width="5%" class="td6">LTV 1</TD>
+<TD width="5%" class="td6">ROI 1</TD>
+<TD width="4%" class="td6">pay用户数</TD>
+<TD width="5%" class="td6">付费率</TD>
+
+
+	</TR>
+	 <#list ios as row>
+	<TR>
+		<TD class="td1"><#if row.date??>${row.date}</#if></TD>
+		<TD class="td1"><#if row.platform??>${row.platform}</#if></TD>
+		<TD class="td1"><#if row.media_source??>${row.media_source}</#if></TD>
+		<TD class="td1"><#if row.agency??>${row.agency}</#if></TD>
+		<TD class="td1"><#if row.country??>${row.country}</#if></TD>
+		<TD class="td1">${row.impressions}</TD>
+	    <TD class="td1">${row.clicks}</TD>
+	    <TD class="td1">${row.amount}</TD>
+		<TD class="td1">${row.installs}</TD>
+		<TD class="td1">${row.fb_cpi}</TD>
+		<TD class="td1">${row.ctr}%</TD>
+		<TD class="td1">${row.cvr}%</TD>
+		<TD class="td1">${row.af_install}</TD>		
+		<TD class="td1">${row.af_lv5}</TD>
+		<TD class="td1">${row.af_amount}</TD>
+		<TD class="td1">${row.af_cpi}</TD>
+		<TD class="td1">${row.af_lv5_per}%</TD>
+		<TD class="td1">${row.af_ltv}</TD>
+		<TD class="td1">${row.af_roi}%</TD>
+		<TD class="td1">${row.af_pay_user}</TD>
+		<TD class="td1">${row.af_pay_per}%</TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<p>   </p>
+<p>   </p>
+</BODY>

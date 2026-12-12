@@ -1,0 +1,98 @@
+table.hovertable {
+    font-family: verdana, arial, sans-serif;
+    font-size: 12px;
+    color: #333333;
+    border-width: 1px;
+    border-color: #46a3ff;
+    border-collapse: collapse;
+    border-style: solid;
+    text-align: center;
+}
+
+table.hovertable th {
+    background-color: black;
+    color: white;
+    border-width: 1px;
+    padding: 1px;
+    border: 1px solid black;
+}
+
+.td1 {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: white;
+    text-align: right;
+}
+.td1Center {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: white;
+    text-align: center;
+}
+.td2 {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: yellow;
+}
+
+.td3 {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: white;
+}
+
+.td4 {
+    font-size: 12px;
+    text-align: left;
+}
+
+.td5 {
+    font-size: 12px;
+    text-align: right;
+}
+
+.tdDimGray {
+    border: 1px solid black;
+    padding: 1px;
+    color: white;
+    background-color: DimGray;
+}
+.tdDimGrayLeft {
+    font-size: 11px;
+    text-align: left;
+    color: white;
+}
+.tdDimGrayRight {
+    font-size: 12px;
+    text-align: right;
+    color: white;
+}
+.tdBlack {
+    border: 1px solid black;
+    padding: 1px;
+    color: white;
+    background-color: black;
+}
+.tdblue {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: #00b0f0;
+}
+
+.tdgreen {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: #70ad47;
+}
+
+.tdyellow {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: #ed7d31;
+}
+
+.tdpurple {
+    border: 1px solid black;
+    padding: 1px;
+    background-color: #fea4fe;
+}

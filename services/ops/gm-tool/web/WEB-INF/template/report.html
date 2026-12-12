@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML><META http-equiv=Content-Type content="text/html; charset=utf-8">
+ <HEAD>
+  <TITLE>查询</TITLE>
+ </HEAD>
+<style>
+    .table_header{
+        background-color:CCFFFF;
+    }
+
+	.query_box{
+		width:100%; 
+		clear:both;
+
+		<#if !(sql??) && !(name??)>
+		display:none;
+		</#if>
+	}
+</style>
+<script>
+add_new=false;
+function $(id)
+{
+	return document.getElementById(id);
+}
+function init()
+{
+}
+function trim(s)
+{
+     return s.replace(/(^\s*)(\s*$)/g, "");
+}
+
+function save()
+{
+	if(trim($("report_name").value)=="")
+	{
+		alert("查询名称不能为空");
+		$("report_name").focus();
+		return;
+	}
+	if(trim($("report_sql").value)=="")
+	{
+		alert("查询SQL不能为空");
+		$("report_sql").focus();
+		return;
+	}
+	if(!add_new&& !isNaN($("report_list").value))
+	{
+		$("p_rid").value=$("report_list").value;
+		$("p_action").value="save_report";
+	}else
+	{
+		$("p_action").value="add_report";
+	}
+
+	$("p_name").value=trim($("report_name").value);
+	$("p_rdate").value=trim($("report_date").value);
+	$("p_col").value=trim($("report_col").value);
+	$("p_sql").value=trim($("report_sql").value);
+	$("form1").submit();
+}
+
+function add()
+{
+	$("query_box").style.display="block";
+	$("report_name").value="";
+	$("p_rdate").value=trim($("report_date").value);
+	$("report_sql").value="";
+	$("report_col").value="";
+	$("report_list").options[0].selected=true;
+	add_new=true;
+}
+function del()
+{
+	if(!isNaN($("report_list").value))
+	{
+		$("p_rid").value=$("report_list").value;
+		$("p_rdate").value=trim($("report_date").value);
+		$("p_action").value="del_report";
+		$("form1").submit();
+	}
+}
+function query()
+{
+	if(trim($("report_sql").value)!="")
+	{
+		$("p_sql").value=trim($("report_sql").value);
+		$("p_col").value=trim($("report_col").value);
+		$("p_name").value=trim($("report_name").value);
+		$("p_rid").value=trim($("report_list").value);
+		$("p_rdate").value=trim($("report_date").value);
+		$("p_action").value="query";
+		$("form1").submit();
+	}
+}
+function get_r()
+{
+	
+	if(!isNaN($("report_list").value))
+	{
+		$("p_rid").value=$("report_list").value;
+		$("p_rdate").value=trim($("report_date").value);
+		$("p_action").value="query";
+		$("form1").submit();
+	}
+}
+</script>
+ <BODY onload="init()">
+	<div  style="float:left">
+		<select style="width:400px" id="report_list" onchange="get_r()">
+			<option>选择查询</option>
+			<#list reports as report_item>
+				<option value= ${report_item.id} <#if report_item.id == rid!-1>selected </#if>>${report_item.name}</option>
+			</#list>
+		</select>
+		查询时间<input type="text" id="report_date" style="width:100px" value='${rdate!""}'></input>
+		<button onclick='get_r()'>刷新</button>
+	</div>
+	<#if admin>
+	
+	<div style="float:right">
+		<button onclick="add()">新建查询</button>
+	</div>
+	<div class="query_box" id="query_box" >
+		查询名称<input type="text" id="report_name" style="width:100%" value='${name!""}'></input>
+		查询列名<input type="text" id="report_col" style="width:100%" value='${colstr!""}'></input>
+		查询命令<textarea id="report_sql" style="width:100%;height:60px">${sql!""}</textarea>
+		<button onclick="query()">执行查询</button><button onclick="save()">保存查询</button><button onclick="del()">删除查询</button>
+	</div>
+	
+	</#if>
+	<TABLE style="border:1px solid;width:100%;clear:both">
+		<#if cols??>
+		<TR class="table_header">
+			<#list cols as col>
+			<TD>${col!""}</TD>
+			</#list>
+		</TR>
+		</#if>
+
+		<#if data??>
+		<#list data as row>
+		<TR>
+			<#list row as col>
+			<TD>${col!""}</TD>
+			</#list>
+		</TR>
+		</#list>
+		</#if>
+		</TABLE>
+
+<form method=post action="/report" id="form1">
+	<input type="hidden" name="rid" id="p_rid"></input>
+	<input type="hidden" name="sql" id="p_sql"></input>
+	<input type="hidden" name="name" id="p_name"></input>
+	<input type="hidden" name="cols" id="p_col"></input>
+	<input type="hidden" name="action" id="p_action"></input>
+	<input type="hidden" name="rdate" id="p_rdate" <#if rdate??>value="${rdate}"</#if>></input>
+</form>
+ </BODY>
+</HTML>

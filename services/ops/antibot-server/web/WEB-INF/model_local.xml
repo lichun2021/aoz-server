@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>   
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+
+	<bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"	destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_bot_detector?useUnicode=true&amp;characterEncoding=utf-8"/>
+		<property name="user" value="root"/>
+		<property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/>
+		<property name="maxPoolSize" value="3"/>
+		<property name="initialPoolSize" value="1" />
+		<property name="maxIdleTime" value="60"/>
+		<property name="idleConnectionTestPeriod" value="60" />
+		<property name="acquireRetryAttempts" value="30"/>
+		<property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="dataSource"/>
+	</bean>
+	<bean id="dbTool" class="com.camelgames.storage.mysql.JdbcDBTool">
+		<property name="jdbcTemplate" ref="jdbcTemplate"/>
+	</bean>
+
+	<bean id="activityDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"  destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${activity_db_url}/doomsday_activity?useUnicode=true&amp;characterEncoding=utf-8"/>
+		<property name="user" value="root"/>
+		<property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/>
+		<property name="maxPoolSize" value="3"/>
+		<property name="initialPoolSize" value="1" />
+		<property name="maxIdleTime" value="60"/>
+		<property name="idleConnectionTestPeriod" value="60" />
+		<property name="acquireRetryAttempts" value="30"/>
+		<property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="activityDBTool" class="com.camelgames.storage.mysql.JdbcDBTool">
+		<property name="jdbcTemplate" ref="activityJdbcTemplate"/>
+	</bean>
+	<bean id="activityJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="activityDataSource"/>
+	</bean>
+
+	<bean id="ssoReadDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"  destroy-method="close">
+		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
+		<property name="jdbcUrl" value="jdbc:mysql://${sso_read_db_url}/aoz_sso?useUnicode=true&amp;characterEncoding=utf-8"/>
+		<property name="user" value="root"/>
+		<property name="password" value="root"/>
+		<property name="minPoolSize" value="1"/>
+		<property name="maxPoolSize" value="3"/>
+		<property name="initialPoolSize" value="1" />
+		<property name="maxIdleTime" value="60"/>
+		<property name="idleConnectionTestPeriod" value="60" />
+		<property name="acquireRetryAttempts" value="30"/>
+		<property name="automaticTestTable" value="con_test"/>
+	</bean>
+	<bean id="ssoReadDBTool" class="com.camelgames.storage.mysql.JdbcDBTool">
+		<property name="jdbcTemplate" ref="ssoReadJdbcTemplate"/>
+	</bean>
+	<bean id="ssoReadJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="ssoReadDataSource"/>
+	</bean>
+
+
+</beans>

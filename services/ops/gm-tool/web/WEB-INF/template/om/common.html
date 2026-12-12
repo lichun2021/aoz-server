@@ -1,0 +1,14 @@
+<#include "head.html">
+<div>
+<table class="hovertable">
+<tr>
+<#list data.column as col><td>${col}</td></#list>
+</tr>
+
+<#list data.data as row>
+<tr>
+<#list row as col><td>${col}</td></#list>
+</tr>
+</#list>
+</table>
+</div>

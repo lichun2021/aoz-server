@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <rankMin>1</rankMin>
+    <rankMax>1</rankMax>
+    <baseReward>67240110,3,5;67240092,3,5;</baseReward>
+    <extraReward>67240022,4,1;67240126,7,3;</extraReward>
+    <minDonate>500</minDonate>
+  </item>
+  <item>
+    <rankMin>2</rankMin>
+    <rankMax>3</rankMax>
+    <baseReward>67240110,3,5;67240092,3,5;</baseReward>
+    <extraReward>67240022,3,2;67240126,6,3;</extraReward>
+    <minDonate>500</minDonate>
+  </item>
+  <item>
+    <rankMin>4</rankMin>
+    <rankMax>100</rankMax>
+    <baseReward>67240110,3,5;67240092,3,5;</baseReward>
+    <extraReward></extraReward>
+    <minDonate>500</minDonate>
+  </item>
+</root>

@@ -1,0 +1,21 @@
+<script type="text/javascript" src="gmtooljs/upExcell.js"></script>
+
+<div id="gmtool-seasData" style="width:100%;height:100%;">
+	<div class="table-content" > </div>
+	
+	<div id="importExcel" class="easyui-dialog" title="导入excel文件"  
+        style="width: 800px; height: 600px;" data-options="modal:true">  
+        <form id="uploadExcel"  method="post" enctype="multipart/form-data">    
+                选择文件：<input id = "excel" name = "excel" class="easyui-filebox" style="width:600px" 
+            	data-options="prompt:'请选择文件...'">    
+        </form>    
+        <div style="text-align: center; padding: 5px 0;">  
+            <a id = "booten" href="javascript:void(0)" class="easyui-linkbutton"  
+                onclick="uploadExcel()" style="width: 80px" id="tt">导入</a>  
+        </div>  
+    </div>  
+    
+   
+	
+	
+</div>

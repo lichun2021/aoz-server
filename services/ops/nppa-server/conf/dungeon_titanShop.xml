@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>302252035</gid>
+    <level>1</level>
+    <NumWeight>4,100</NumWeight>
+    <IDWeight>67240271,1,100;</IDWeight>
+    <discount>40,20,10</discount>
+  </item>
+  <item>
+    <gid>302252035</gid>
+    <level>2</level>
+    <NumWeight>4,100</NumWeight>
+    <IDWeight>67240271,1,100;</IDWeight>
+    <discount>20,20</discount>
+  </item>
+  <item>
+    <gid>302252035</gid>
+    <level>3</level>
+    <NumWeight>4,100</NumWeight>
+    <IDWeight>67240271,1,100;</IDWeight>
+    <discount>10</discount>
+  </item>
+</root>

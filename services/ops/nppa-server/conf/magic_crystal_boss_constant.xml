@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>dailyFragMax</name>
+    <value>50</value>
+  </item>
+  <item>
+    <name>dropShardLimit</name>
+    <value>5</value>
+  </item>
+</root>

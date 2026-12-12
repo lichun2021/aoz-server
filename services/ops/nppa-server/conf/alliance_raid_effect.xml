@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <effectId>1</effectId>
+    <name>正向buff合集</name>
+    <effectPool>1,0.2,1000;1,0.3,500;2,0.2,1000;2,0.3,500;12,2,500</effectPool>
+  </item>
+  <item>
+    <effectId>2</effectId>
+    <name>负向buff合集</name>
+    <effectPool>10,0,1000;1,-0.2,1000;1,-0.3,500;2,-0.2,1000;2,-0.3,500</effectPool>
+  </item>
+  <item>
+    <effectId>3</effectId>
+    <name>buff大合集</name>
+    <effectPool>10,0,1000;1,0.2,1000;1,-0.2,1000;2,0.2,1000;2,-0.2,1000;12,2,500</effectPool>
+  </item>
+</root>

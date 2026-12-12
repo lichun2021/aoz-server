@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>minGatherTime</name>
+    <value>7200</value>
+  </item>
+  <item>
+    <name>maxGatherTime</name>
+    <value>108000</value>
+  </item>
+  <item>
+    <name>dailyMax</name>
+    <value>2</value>
+  </item>
+  <item>
+    <name>buyCost</name>
+    <value>200,400</value>
+  </item>
+  <item>
+    <name>cityLevel</name>
+    <value>15</value>
+  </item>
+  <item>
+    <name>reslovetime</name>
+    <value>60</value>
+  </item>
+  <item>
+    <name>serverOpemTime</name>
+    <value>0,0,0,0,0,864000,1728000,2592000</value>
+  </item>
+  <item>
+    <name>veinPlunder</name>
+    <value>3</value>
+  </item>
+</root>

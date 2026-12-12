@@ -1,0 +1,24 @@
+<#include "head.html">
+<div>
+<table class="hovertable">
+<tr>
+<#list data.column as col><td>${col}</td></#list>
+</tr>
+
+<#list data.data as row>
+<tr>
+	<td>${row[0]}</td>
+	<td>${row[1]}</td>
+	<td>${row[2]}</td>
+	<td>${row[3]}</td>
+	<td>${row[4]}</td>
+	<td><a href="/api/monitor?id=96&template=user_res_detail&gid=67174409&servers=${row[1]}&user_id=${row[2]}&logdate=${row[0]}"  target="_blank">${row[5]}</a></td>
+	<td><a href="/api/monitor?id=96&template=user_res_detail&gid=67174403&servers=${row[1]}&user_id=${row[2]}&logdate=${row[0]}"  target="_blank">${row[6]}</a></td>
+	<td><a href="/api/monitor?id=96&template=user_res_detail&gid=67174405&servers=${row[1]}&user_id=${row[2]}&logdate=${row[0]}"  target="_blank">${row[7]}</a></td>
+	<td><a href="/api/monitor?id=96&template=user_res_detail&gid=67174407&servers=${row[1]}&user_id=${row[2]}&logdate=${row[0]}"  target="_blank">${row[8]}</a></td>
+	<td>${row[9]}</td>
+	<td><a href="/api/monitor?id=38&template=common&user_id=${row[2]}">${row[10]}</a></td>
+</tr>
+</#list>
+</table>
+</div>

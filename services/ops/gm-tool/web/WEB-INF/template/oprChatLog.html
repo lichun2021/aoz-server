@@ -1,0 +1,183 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+	text-align: center;
+}
+.td2_grey {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: grey;
+}
+.td2_brown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC99;
+}
+.td2_orange {
+	border: 1px solid black;
+	padding: 1px;
+	text-align: center;
+	background-color: orange;
+}
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdbrown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+	text-align: center;
+}
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFFF00;
+}
+.tdsuntan {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC33;
+}
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC33FF;	
+}
+.tdlightGreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #99FF33;	
+}
+.tdlightpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC66CC;	
+}
+</style>
+
+<script type="text/javascript">
+
+</script>
+</HEAD>
+
+<#if operate??>
+<TABLE class="hovertable" width="1000">
+	<TR>
+		<TD width="5%" class="tdlightpurple">serverId</TD>
+		<TD width="8%" class="tdlightpurple">userId</TD>
+		<TD width="8%" class="tdlightpurple">name</TD>
+		<TD width="8%" class="tdlightpurple">联盟id</TD>
+		<TD width="8%" class="tdlightpurple">简称</TD>
+		<TD width="8%" class="tdlightpurple">md5</TD>
+		<TD width="8%" class="tdlightpurple">聊天内容【解码后】</TD>
+	</TR>
+	 <#list operate as row>
+	<TR>
+		<TD class="td1"><#if row.server_id??>${row.server_id}</#if></TD>
+		<TD class="td1"><#if row.uid??>${row.uid}</#if></TD>
+		<TD class="td1"><#if row.u_name??>${row.u_name}</#if></TD>
+		<TD class="td1"><#if row.alliance_id??>${row.alliance_id}</#if></TD>
+		<TD class="td1"><#if row.short_name??>${row.short_name}</#if></TD>
+		<TD class="td1"><#if row.md5??>${row.md5}</#if></TD>
+		<TD class="td1"><#if row.text??>${row.text}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+

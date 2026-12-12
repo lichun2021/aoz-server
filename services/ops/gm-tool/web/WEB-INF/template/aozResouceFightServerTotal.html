@@ -1,0 +1,236 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+	text-align: center;
+}
+.td2_grey {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: grey;
+}
+.td2_brown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC99;
+}
+.td2_orange {
+	border: 1px solid black;
+	padding: 1px;
+	text-align: center;
+	background-color: orange;
+}
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdbrown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+	text-align: center;
+}
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFFF00;
+}
+.tdsuntan {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC33;
+}
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC33FF;	
+}
+.tdlightGreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #99FF33;	
+}
+.tdlightpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC66CC;	
+}
+</style>
+
+<script type="text/javascript">
+
+</script>
+</HEAD>
+
+
+
+
+<#if getResultDataSheetOne??>
+<TABLE class="hovertable" width="3550">
+	<TR>
+	    <TD class="td2">date</TD>
+		<TD class="td2">新增用户</TD>
+		<TD class="td2">新增二级用户</TD>
+		<TD class="td2">超A占比</TD>
+		<TD class="td2">5级率</TD>
+		<TD class="td2">投放金额</TD>
+		<TD class="td2">5级成本</TD>
+		<TD class="td2">首日回收</TD>
+		<TD class="td2">DAU</TD>
+		<TD class="td2">设备DAU</TD>
+		<TD class="td2">7日DOU</TD>
+		<TD class="td2">PAU</TD>
+		<TD class="td2">次日留存</TD>
+		<TD class="td2">付费金额</TD>
+		<TD class="td2">付费用户</TD>
+		<TD class="td2">新增付费用户</TD>
+		<TD class="td2">付费ARPU</TD>
+		<TD class="td2">ARPU</TD>
+		<TD class="td2">付费率</TD>
+		<TD class="td2">付费钻获取</TD>
+		<TD class="td2">免费钻获取</TD>
+		<TD class="td2">钻石总消耗</TD>
+		<TD class="td2">人均资源产出</TD>
+		<TD class="td2">总战斗次数(pvp)</TD>
+		<TD class="td2">战力损失_5k</TD>
+		<TD class="td2">战力损失_5w</TD>
+		<TD class="td2">人均战力损失</TD> 
+		<TD class="td2">参战比例</TD>
+	</TR>
+	<#list getResultDataSheetOne as row>
+	<TR>
+	    <TD class="td3 "><#if row.stat_date??>${row.stat_date}</#if></TD>
+	    <TD class="td3 C_1"><#if row.new_uid??>${row.new_uid}</#if></TD>
+	     <TD class="td3 C_2"><#if row.lv2_uid??>${row.lv2_uid}</#if></TD>
+	    <TD class="td3 C_3"><#if row.A_new_uid??>${row.A_new_uid}</#if></TD>
+	     <TD class="td3 C_4"><#if row.lv5_raio??>${row.lv5_raio}</#if></TD>
+	    <TD class="td3 C_5"><#if row.cost1??>${row.cost1}</#if></TD>
+	     <TD class="td3 C_6"><#if row.lv5Cost??>${row.lv5Cost}</#if></TD>
+	    <TD class="td3 C_7"><#if row.pay11??>${row.pay11}</#if></TD>
+	    <TD class="td3 C_8"><#if row.dau??>${row.dau}</#if></TD>
+	     <TD class="td3 C_9"><#if row.device_dau??>${row.device_dau}</#if></TD>
+	    <TD class="td3 C_10"><#if row.device_dauSeven??>${row.device_dauSeven}</#if></TD>
+	     <TD class="td3 C_11"><#if row.PAU??>${row.PAU}</#if></TD>
+	    <TD class="td3 C_12"><#if row.login_count??>${row.login_count}</#if></TD>
+	     <TD class="td3 C_13"><#if row.pay??>${row.pay}</#if></TD>
+	    <TD class="td3 C_14"><#if row.pay_uid??>${row.pay_uid}</#if></TD>
+	     <TD class="td3 C_15"><#if row.pay_new_user1??>${row.pay_new_user1}</#if></TD>
+	    <TD class="td3 C_16"><#if row.pay_arpu??>${row.pay_arpu}</#if></TD>
+	    <TD class="td3 C_17"><#if row.arpu??>${row.arpu}</#if></TD>
+	     <TD class="td3 C_18"><#if row.pay_ario??>${row.pay_ario}</#if></TD>
+	    <TD class="td3 C_19"><#if row.mojo1??>${row.mojo1}</#if></TD>
+	     <TD class="td3 C_20"><#if row.freeJewel??>${row.freeJewel}</#if></TD>
+	    <TD class="td3 C_21"><#if row.user_mojo??>${row.user_mojo}</#if></TD>
+	     <TD class="td3 C_22"><#if row.userAvenResource??>${row.userAvenResource}</#if></TD>
+	    <TD class="td3 C_23"><#if row.total_pvp??>${row.total_pvp}</#if></TD>
+	     <TD class="td3 C_24"><#if row.losePower_5k??>${row.losePower_5k}</#if></TD>
+	    <TD class="td3 C_25"><#if row.losePower_5w??>${row.losePower_5w}</#if></TD>
+	    <TD class="td3 C_26"><#if row.avenResourceLose??>${row.avenResourceLose}</#if></TD>
+	     <TD class="td3 C_27"><#if row.joinFrightProportion??>${row.joinFrightProportion}</#if></TD>
+	    <!-- 
+ 	    <TD class="td2_brown"><#if row.support??>${row.support}</#if></TD>
+ 	     -->
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+
+
+
+
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <itemGid>67240237</itemGid>
+    <monsters>17039449,1,1000;</monsters>
+    <expireTime>28800</expireTime>
+  </item>
+  <item>
+    <itemGid>67240238</itemGid>
+    <monsters>17039450,1,1000;</monsters>
+    <expireTime>28800</expireTime>
+  </item>
+  <item>
+    <itemGid>67240239</itemGid>
+    <monsters>17039451,1,1000;</monsters>
+    <expireTime>28800</expireTime>
+  </item>
+</root>

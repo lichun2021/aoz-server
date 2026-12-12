@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <minCityLvl>1</minCityLvl>
+    <maxCityLvl>9</maxCityLvl>
+    <slotNum>8</slotNum>
+    <freeNum>5</freeNum>
+    <totalNum>20</totalNum>
+    <refreshMojo>50;50;100;100;100;150;150;150;150;250;250;250;250;500;500;500;500;500;</refreshMojo>
+    <group1Rate>0,0;1,0;2,600;3,400;</group1Rate>
+    <group2Rate>0,0;1,600;2,400;</group2Rate>
+    <group3Rate>0,0;1,450;2,550;</group3Rate>
+  </item>
+  <item>
+    <minCityLvl>10</minCityLvl>
+    <maxCityLvl>21</maxCityLvl>
+    <slotNum>8</slotNum>
+    <freeNum>5</freeNum>
+    <totalNum>20</totalNum>
+    <refreshMojo>50;50;100;100;100;150;150;150;150;250;250;250;250;500;500;500;500;500;</refreshMojo>
+    <group1Rate>0,0;1,0;2,600;3,400;</group1Rate>
+    <group2Rate>0,0;1,600;2,400;</group2Rate>
+    <group3Rate>0,0;1,450;2,550;</group3Rate>
+  </item>
+  <item>
+    <minCityLvl>22</minCityLvl>
+    <maxCityLvl>29</maxCityLvl>
+    <slotNum>8</slotNum>
+    <freeNum>5</freeNum>
+    <totalNum>20</totalNum>
+    <refreshMojo>50;50;100;100;100;150;150;150;150;250;250;250;250;500;500;500;500;500;</refreshMojo>
+    <group1Rate>0,0;1,0;2,600;3,400;</group1Rate>
+    <group2Rate>0,0;1,600;2,400;</group2Rate>
+    <group3Rate>0,0;1,450;2,550;</group3Rate>
+  </item>
+  <item>
+    <minCityLvl>30</minCityLvl>
+    <maxCityLvl>100</maxCityLvl>
+    <slotNum>8</slotNum>
+    <freeNum>5</freeNum>
+    <totalNum>20</totalNum>
+    <refreshMojo>50;50;100;100;100;150;150;150;150;250;250;250;250;500;500;500;500;500;</refreshMojo>
+    <group1Rate>0,0;1,0;2,600;3,400;</group1Rate>
+    <group2Rate>0,0;1,600;2,400;</group2Rate>
+    <group3Rate>0,0;1,450;2,550;</group3Rate>
+  </item>
+</root>

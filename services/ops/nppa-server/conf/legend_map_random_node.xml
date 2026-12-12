@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <zoneId>1</zoneId>
+    <npc9Count>30</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>25</npcActCount>
+    <npcActPool>17039407,3,400;17039407,2,450;17039407,1,150;</npcActPool>
+    <boss30PoolDiff1></boss30PoolDiff1>
+    <boss60PoolDiff1></boss60PoolDiff1>
+    <boss30PoolDiff2></boss30PoolDiff2>
+    <boss60PoolDiff2></boss60PoolDiff2>
+    <boss30PoolDiff3></boss30PoolDiff3>
+    <boss60PoolDiff3></boss60PoolDiff3>
+  </item>
+  <item>
+    <zoneId>2</zoneId>
+    <npc9Count>15</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>60</npcActCount>
+    <npcActPool>17039407,3,150;17039407,2,350;17039407,1,500;</npcActPool>
+    <boss30PoolDiff1>17039472,1;17039473,1;17039474,1;17039475,1;</boss30PoolDiff1>
+    <boss60PoolDiff1>17039476,1;17039477,1;17039478,1;17039479,1;</boss60PoolDiff1>
+    <boss30PoolDiff2>17039464,1;17039465,1;17039466,1;17039467,1;</boss30PoolDiff2>
+    <boss60PoolDiff2>17039468,1;17039469,1;17039470,1;17039471,1;</boss60PoolDiff2>
+    <boss30PoolDiff3>17039460,1;17039453,1;17039454,1;17039455,1;</boss30PoolDiff3>
+    <boss60PoolDiff3>17039456,1;17039457,1;17039458,1;17039459,1;</boss60PoolDiff3>
+  </item>
+  <item>
+    <zoneId>3</zoneId>
+    <npc9Count>100</npc9Count>
+    <npc9Pool>17039400,1,1000</npc9Pool>
+    <npcActCount>90</npcActCount>
+    <npcActPool>17039407,3,50;17039407,2,250;17039407,1,700;</npcActPool>
+    <boss30PoolDiff1></boss30PoolDiff1>
+    <boss60PoolDiff1></boss60PoolDiff1>
+    <boss30PoolDiff2></boss30PoolDiff2>
+    <boss60PoolDiff2></boss60PoolDiff2>
+    <boss30PoolDiff3></boss30PoolDiff3>
+    <boss60PoolDiff3></boss60PoolDiff3>
+  </item>
+</root>

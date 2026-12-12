@@ -1,0 +1,84 @@
+.hideClass{
+	display:none;
+}
+.showClass{
+	display:block;
+}
+
+.errDialog{
+	z-index=99999;
+	width:500px;
+	height:250px;
+}
+.clear{
+	clear:both;
+}
+
+body,#main{
+	margin:0;
+	padding:0;
+}
+
+#main{
+	
+}
+
+.gmtool{
+	margin:0;
+	width:100%;
+	height:100%;
+}
+.gmtools-layout{
+	width:100%;
+	height:100%;
+}
+
+.gmtools-container{
+	height:auto;
+	width:100%;
+}
+
+.gmtools-north{
+	background-color:yellow;
+	height:20px;/*默认高度*/
+	width:100%;
+	overflow:auto;
+}
+.gmtools-south{
+	background-color:green;
+	height:20px;/*默认高度*/
+	width:100%;
+	overflow:auto;
+}
+.gmtools-center{
+	background-color:red;
+	height:auto;
+	width:auto;
+	float:left;
+	overflow:auto;
+}
+.gmtools-east{
+	background-color:blue;
+	height:auto;
+	width:30px;/*默认宽度*/
+	float:left;
+	overflow:auto;
+}
+.gmtools-west{
+	background-color:gray;
+	height:auto;
+	width:30px;/*默认宽度*/
+	float:left;
+	overflow:auto;
+}
+
+.l-btn-plain-clear:hover{
+	background:transparent none repeat scroll 0 0;
+	border-width:0;
+	filter:none;
+	padding:1px;
+}
+.l-btn-clear:hover{
+	border-radius:5px;
+	color:#444;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>报表汇总</title>
+    <link type="text/css" rel="stylesheet" href="../css/wrapReport.css"/>
+    <script type="text/javascript" src="jquery-1.8.2.js"></script>
+</head>
+<body>
+<div>
+    <input id="but3" type="button" value="回收汇总"/>
+    <input id="but4" type="button" value="LTV留存"/>
+    <input id="save" type="button" value="转excel" alt="将查看过的特定表格转为excel" title="将查看过的特定表格转为excel">
+</div>
+<div class="but3Div">
+    <!--<input  type="button" value="回收汇总"/>-->
+    <!--<input  type="button" value="分平台数据"/>-->
+    <!--<input  type="button" value="服务器整体回收对比"/>-->
+    <input  type="button" value="but1" style="display:none;"/>
+    <input  type="button" value="but2" style="display:none;"/>
+    <input  type="button" value="but3" style="display:none;"/>
+    <input  type="button" value="but4" style="display:none;"/>
+    <input  type="button" value="回收汇总"/>
+    <input  type="button" value="but6" style="display:none;"/>
+    <input  type="button" value="but7" style="display:none;"/>
+    <input  type="button" value="分平台数据"/>
+    <input  type="button" value="but9" style="display:none;"/>
+    <input  type="button" value="服务器整体回收对比"/>
+</div>
+<div class="but4Div">
+    <input  type="button" value="total"/>
+    <input  type="button" value="海外ltv"/>
+    <input  type="button" value="CN ltv"/>
+    <input  type="button" value="泰奇ltv" style="display:none;"/>
+    <input  type="button" value="total留存"/>
+    <input  type="button" value="海外留存"/>
+    <input  type="button" value="CN留存"/>
+    <input  type="button" value="泰奇留存" style="display:none;"/>
+    <input  type="button" value="table9" style="display:none;"/>
+</div>
+<div id="content">
+
+</div>
+<script type="text/javascript" src="../js/HtmlTableToExcel.js"></script>
+<script type="text/javascript" src="../js/main.js"></script>
+<script type="text/javascript" src="../js/wrapReport1.js"></script>
+<script type="text/javascript" src="../js/wrapReport.js"></script>
+<script type="text/javascript">
+    $(function(){
+        $(".but3Div").hide();
+        $(".but4Div").hide();
+        init();
+        $("#but3").click(this,function(){
+        	this.disabled=true;
+            init3(this);
+            if($(".but4Div").is(":visible")){
+                $(".but4Div").hide();
+            }
+            
+        });
+        $("#but4").click(this,function(){
+        	this.disabled=true;
+            init4(this);
+            if($(".but3Div").is(":visible")){
+                $(".but3Div").hide();
+            }
+            
+        });
+        
+        $("#save").click(function(){
+            //var $table=$("body").find("table:visible");
+            var domArr=Global.downTable.table;
+            var $div=$("<div></div>");
+            for(var i=0;i<domArr.length;i++){
+                $div.append(domArr[i]);
+            }
+            var $table=$div.children("table");
+            $table.table2excel({
+                exclude  : ".noExl", //过滤位置的 css 类名
+                filename : new Date().getTime(), //文件名称
+                name: "Excel Document Name",
+                exclude_img: true,
+                exclude_links: true,
+                exclude_inputs: true
+
+            });
+        });
+        
+    })
+
+</script>
+</body>
+</html>

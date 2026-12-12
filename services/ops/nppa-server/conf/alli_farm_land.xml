@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <landIdx>1</landIdx>
+    <unlockMissionLvl>1</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>2</landIdx>
+    <unlockMissionLvl>1</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>3</landIdx>
+    <unlockMissionLvl>1</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>4</landIdx>
+    <unlockMissionLvl>1</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>5</landIdx>
+    <unlockMissionLvl>2</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>6</landIdx>
+    <unlockMissionLvl>3</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>7</landIdx>
+    <unlockMissionLvl>4</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>8</landIdx>
+    <unlockMissionLvl>5</unlockMissionLvl>
+  </item>
+  <item>
+    <landIdx>9</landIdx>
+    <unlockMissionLvl>6</unlockMissionLvl>
+  </item>
+</root>

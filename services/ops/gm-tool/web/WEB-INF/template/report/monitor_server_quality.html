@@ -1,0 +1,351 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>服务器质量监控报告</title>
+	<style type="text/css">
+		.table{
+		    width: 100%;
+		    font-family: verdana,arial,sans-serif;
+		    font-size:11px;
+		    /*color:#333333;*/
+		    border-collapse: collapse;
+		    border-color: black;
+		    border-width: 1px;
+		}
+		.table th {
+		   background-color:#c3dde0;
+		    border-width: 1px;
+		    padding: 8px;
+		    border-style: solid;
+		    border-color: black;
+		}
+		
+		.table td{
+		    border-width: 1px;
+		    padding: 8px;
+		    border-style: solid;
+		    border-color: black;
+		    text-align: center;
+		}
+		.block{
+			margin:10px 0 0 10px;
+		}
+		div.new-second-server-js table.new-jump-list-js,table.range-js,table.clevel-js,table.snapshot-js{
+			margin:6px 12px 6px 0;
+		}
+		div.trend-css{
+			margin:24px 0 0 0;
+			background-color:yellow;
+			border:1px solid black;
+		}
+	</style>
+</head>
+<body style="min-width:1650px;">
+	<#if us?exists>
+		<div class="us-js">
+			<#list us?keys as key>
+				<#assign usItem=us[key]/>
+				<#if "pay"==key>
+					<div class="pay-js">
+						<#list usItem?keys as payKey>
+							<div style="float:left;">
+								<div><label>${payKey}</label></div>
+								<table class="pay-table-js table" style="float:left;margin-right:60px;max-width:350px;">
+									<thead>
+										<tr><th>install_date</th><th>d1</th><th>d2</th><th>d3</th><th>d4</th><th>d5</th><th>d6</th><th>d7</th><th>d15</th><th>d30</th></tr>
+									</thead>
+									<tbody>
+										<#list usItem[payKey] as row>
+											<#if row?exists>
+												<tr>
+													<td class="column_0">${row.install_date}</td>
+													<td class="column_1">${row.d1?number?string("0.##")}</td>
+													<td class="column_2">${row.d2?number?string("0.##")}</td>
+													<td class="column_3">${row.d3?number?string("0.##")}</td>
+													<td class="column_4">${row.d4?number?string("0.##")}</td>
+													<td class="column_5">${row.d5?number?string("0.##")}</td>
+													<td class="column_6">${row.d6?number?string("0.##")}</td>
+													<td class="column_7">${row.d7?number?string("0.##")}</td>
+													<td class="column_8">${row.d15?number?string("0.##")}</td>
+													<td class="column_9">${row.d30?number?string("0.##")}</td>
+												</tr>
+											</#if>
+										</#list>
+									</tbody>
+								</table>
+							</div>
+						</#list>
+					</div>
+					<div style="clear:both;"></div>
+				<#elseif key="newServer"||key=="secondServer">
+					<div class="new-second-server-js">
+						<#assign range=usItem.range/>
+						<table class="range-js table" style="float:left;max-width:280px;">
+							<tr><td>服务器</td><td>${range.server_id}</td></tr>
+							<tr><td>类型</td><td>${range.type}</td></tr>
+							<tr><td>开服时间(UTC)</td><td>${range.openServerTime}</td></tr>
+							<tr><td>统计时间(UTC)</td><td>${range.statisticsTime}</td></tr>
+							<tr><td>开服时长</td><td>${range.interval}</td></tr>
+							<tr><td>独立IP(gs)</td><td>${range.disnectIPs}</td></tr>
+							<tr><td>自然量(af)</td><td>${range.organic}</td></tr>
+							<tr><td>非自然量(af)</td><td>${range.uorganic}</td></tr>
+							<tr><td>自然量(%)</td><td>${range.proportion?number?string("0.##")}%</td></tr>
+						</table>
+						
+						<#assign cLevel=usItem.cLevel/>
+						<table class="clevel-js table" style="float:left;max-width:350px;">
+							<thead>
+								<tr><th>分级</th><th>总UID</th><th>总UID占比</th><th>五级绝对值</th></tr>
+							</thead>
+							<tbody>
+								<#list cLevel?keys as k>
+									<tr>
+										<td>${k}</td>
+										<td>${cLevel[k].uids?string("0")}</td>
+										<td>${((cLevel[k].proportion?number)*100)?string("0.##")}%</td>
+										<td>${cLevel[k].five?string("0")}</td>
+									</tr>
+								</#list>
+							</tbody>
+						</table>
+						<#assign jumpList=usItem.newJumpList/>
+						<table class="new-jump-list-js table" style="float:left;max-width:300px;">
+							<thead><tr><td></td><td>付费用户</td><td>付费量</td><td>占比</td></tr></thead>
+							<#list jumpList as item>
+							<tr><td>本服</td><td>${item.new_user}</td><td>${item.new_pay?number?string("0.##")}</td><td>${((item.org_Proportion?number)*100)?string("0.##")}%</td></tr>
+							<tr><td>跳服</td><td>${item.jump_users}</td><td>${item.jump_pay?number?string("0.##")}</td><td>${((item.jump_Proportion?number)*100)?string("0.##")}%</td></tr>
+							</#list>
+						</table>
+						<div style="clear:both;"></div>
+						<#if usItem.snapshot??>
+							<#assign snapshot=usItem.snapshot/>
+							<table class="table snapshot-js">
+								<thead><tr><th>stat_date</th><th>server_id</th><th>install</th><th>t1_install</th><th>lv5</th><th>t1_lv5</th><th>join_alli</th><th>no_user_info</th><th>active_in_24h</th><th>open_day</th><th>open_amount</th><th>open_pay_user</th><th>open_t1_amount</th><th>open_t1_pay_user</th></tr></thead>
+								<#if snapshot?size gt 0>
+									<tbody><tr><td>${snapshot.stat_date}</td><td>${snapshot.server_id}</td><td>${snapshot.install}</td><td>${snapshot.t1_install}</td><td>${snapshot.lv5}</td><td>${snapshot.t1_lv5}</td><td>${snapshot.join_alli}</td><td>${snapshot.no_user_info}</td><td>${snapshot.active_in_24h}</td><td>${snapshot.open_day}</td><td>${snapshot.open_amount}</td><td>${snapshot.open_pay_user}</td><td>${snapshot.open_t1_amount}</td><td>${snapshot.open_t1_pay_user}</td></tr></tbody>
+								</#if>
+							</table>
+						</#if>
+						<#assign monitorList=usItem.monitorList/>
+						<table class="monitor-js table">
+							<thead>
+								<tr><th>注册渠道</th><th>国家</th><th>UID数量</th><th>设备数量</th><th>一级停留</th><th>二级停留</th><th>满五级</th><th>五级率	</th><th>满十级</th><th>建号当日流失</th><th>次日登录</th><th>三日登录</th><th>七日登录</th><th>近二日活跃</th><th>小号率</th><th>付费用户</th><th>付费率</th><th>累计付费</th><th>跳服率</th><th>次登率</th></tr>
+							</thead>
+							<tbody>
+								<#list monitorList as item>
+									<tr>
+										<td class="column_0">${item["注册渠道"]!''}</td>
+										<td class="column_1">${item["国家"]}</td>
+										<td class="column_2">${item["UID数量"]}</td>
+										<td class="column_3">${item["设备数量"]}</td>
+										<td class="column_4">${item["一级停留"]}</td>
+										<td class="column_5">${item["二级停留"]}</td>
+										<td class="column_6">${item["满五级"]}</td>
+										<td class="column_7">${item["五级率"]?number?string.percent}</td>
+										<td class="column_8">${item["满十级"]}</td>
+										<td class="column_9">${item["建号当日流失"]}</td>
+										<td class="column_10">${item["次日登录"]}</td>
+										<td class="column_11">${item["三日登录"]}</td>
+										<td class="column_12">${item["七日登录"]}</td>
+										<td class="column_13">${item["近二日活跃"]}</td>
+										<td class="column_14">
+											<#if item["小号率"]!="">${((item["小号率"]?number)*100)?string("0.##")}%</#if>
+										</td>
+										<td class="column_15">${item["付费用户"]}</td>
+										<td class="column_16">
+											<#if item["付费率"]!="">${((item["付费率"]?number)*100)?string("0.##")}%</#if>
+										</td>
+										<td class="column_17">
+											<#if item["累计付费"]!="">${item["累计付费"]?number?string("0.##")}</#if>
+										</td>
+										<td class="column_18">${((item["跳服率"]?number)*100)?string("0.##")}%</td>
+										<td class="column_19">${((item["次登率"]?number)*100)?string("0.##")}%</td>
+									</tr>
+								</#list>
+							</tbody>
+						</table>
+					</div>
+				<#elseif "trend"==key&&usItem??>
+					<div class="trend-css" style="text-align:center;"><label>US - 30天服务器付费走势</label></div>
+					<table class="trend-js table">
+						<thead>
+							<tr>
+								<th>server_id</th><th>open_day</th><th>lengh</th><th>D1_pay</th><th>D2_pay</th><th>D3_pay</th><th>D4_pay</th><th>D5_pay</th><th>D6_pay</th><th>D7_pay</th><th>D8_pay</th><th>D9_pay</th><th>D10_pay</th><th>D15_pay</th><th>D20_pay</th><th>D30_pay</th>
+							</tr>
+						</thead>
+						<tbody>
+							<#list usItem as item>
+								<tr>
+									<td class="column_0">${item.server_id}</td>
+									<td class="column_1">${item.open_day}</td>
+									<td class="column_2">${item.lengh}</td>
+									<td class="column_3">${item.D1_pay?number?string("0.##")}</td>
+									<td class="column_4">${item.D2_pay?number?string("0.##")}</td>
+									<td class="column_5">${item.D3_pay?number?string("0.##")}</td>
+									<td class="column_6">${item.D4_pay?number?string("0.##")}</td>
+									<td class="column_7">${item.D5_pay?number?string("0.##")}</td>
+									<td class="column_8">${item.D6_pay?number?string("0.##")}</td>
+									<td class="column_9">${item.D7_pay?number?string("0.##")}</td>
+									<td class="column_10">${item.D8_pay?number?string("0.##")}</td>
+									<td class="column_11">${item.D9_pay?number?string("0.##")}</td>
+									<td class="column_12">${item.D10_pay?number?string("0.##")}</td>
+									<td class="column_13">${item.D15_pay?number?string("0.##")}</td>
+									<td class="column_14">${item.D20_pay?number?string("0.##")}</td>
+									<td class="column_15">${item.D30_pay?number?string("0.##")}</td>
+								</tr>
+							</#list>
+						</tbody>
+					</table>
+				</#if>
+			</#list>
+		</div>
+	</#if>
+	
+	<div style="padding:30px;"><label>--------------------------------------------------------------------------------CN-------------------------------------------------------------------------------------</label></div>
+	
+	<#if cn ? exists>
+		<div class="cn-js">
+			<#list cn?keys as key>
+				<#if key=="pay">
+					<#assign pays=cn[key]/>
+					<div class="pay-js">
+						<#list pays?keys as payKey>
+							<#if payKey=="camel_zh_ios"||payKey=="camel_cn_google">
+								<#assign rows=pays[payKey]/>
+								<div style="float:left;margin-right:60px;">
+									<div><label>${payKey}</label></div>
+									<table class="pay-table-js table" style="float:left;margin-right:60px;max-width:350px;">
+										<thead>
+											<tr><th>install_date</th><th>d1</th><th>d2</th><th>d3</th><th>d4</th><th>d5</th><th>d6</th><th>d7</th><th>d15</th><th>d30</th></tr>
+										</thead>
+										<tbody>
+											<#list rows as row>
+												<tr>
+													<td class="column_0">${row.install_date}</td>
+													<td class="column_1">${row.d1?number?string["0.##"]}</td>
+													<td class="column_2">${row.d2?number?string["0.##"]}</td>
+													<td class="column_3">${row.d3?number?string["0.##"]}</td>
+													<td class="column_4">${row.d4?number?string["0.##"]}</td>
+													<td class="column_5">${row.d5?number?string["0.##"]}</td>
+													<td class="column_6">${row.d6?number?string["0.##"]}</td>
+													<td class="column_7">${row.d7?number?string["0.##"]}</td>
+													<td class="column_8">${row.d15?number?string["0.##"]}</td>
+													<td class="column_9">${row.d30?number?string["0.##"]}</td>
+												</tr>
+											</#list>
+										</tbody>
+									</table>
+								</div>
+							</#if>
+						</#list>
+					</div>
+					<div style="clear:both;"></div>
+				<#elseif key="newServer"||key=="secondServer">
+					<#if cn[key]??>
+						<#assign newServer=cn[key]/>
+						<div class="new-second-server-js">
+							<#assign range=newServer.range/>
+							<table class="range-js table" style="float:left;max-width:280px;">
+								<tr><td>服务器</td><td>${range.server_id}</td></tr>
+								<tr><td>类型</td><td>${range.type}</td></tr>
+								<tr><td>开服时间(UTC)</td><td>${range.openServerTime}</td></tr>
+								<tr><td>统计时间(UTC)</td><td>${range.statisticsTime}</td></tr>
+								<tr><td>开服时长</td><td>${range.interval}</td></tr>
+								<tr><td>独立IP(gs)</td><td>${range.disnectIPs}</td></tr>
+								<tr><td>自然量(af)</td><td>${range.organic}</td></tr>
+								<tr><td>非自然量(af)</td><td>${range.uorganic}</td></tr>
+								<tr><td>自然量(%)</td><td>${range.proportion?number?string("0.##")}%</td></tr>
+							</table>
+							
+						
+							<#assign jumpList=newServer.newJumpList/>
+							<table class="new-jump-list-js table" style="float:left;max-width:300px;">
+								<thead><tr><td></td><td>付费用户</td><td>付费量</td><td>占比</td></tr></thead>
+								<#list jumpList as item>
+									<tr><td>本服</td><td>${item.new_user}</td><td>${item.new_pay?number?string("0.##")}</td><td><#if item.org_Proportion??><#if item.org_Proportion!="" && item.org_Proportion!="0">${((item.org_Proportion?number)*100)?string("0.##")}%</#if></#if></td></tr>
+									<tr><td>跳服</td><td>${item.jump_users}</td><td><#if item.jump_pay??><#if item.jump_pay!="" && item.jump_pay!="0">${item.jump_pay?number?string("0.##")}</#if></#if></td><td><#if item.jump_Proportion??><#if item.jump_Proportion!="" && item.jump_Proportion!="0">${((item.jump_Proportion?number)*100)?string("0.##")}%</#if></#if></td></tr>
+								</#list>
+							</table>
+							<div style="clear:both;"></div>
+							
+							<#assign monitorList=newServer.monitorList/>
+							<table class="monitor-js table">
+								<thead>
+									<tr><th>注册渠道</th><th>国家</th><th>UID数量</th><th>设备数量</th><th>一级停留</th><th>二级停留</th><th>满五级</th><th>五级率	</th><th>满十级</th><th>建号当日流失</th><th>次日登录</th><th>三日登录</th><th>七日登录</th><th>近二日活跃</th><th>小号率</th><th>付费用户</th><th>付费率</th><th>累计付费</th><th>跳服率</th><th>次登率</th></tr>
+								</thead>
+								<tbody>
+									<#list monitorList as item>
+										<tr>
+											<td class="column_0">${item["注册渠道"]!''}</td>
+											<td class="column_1">${item["国家"]}</td>
+											<td class="column_2">${item["UID数量"]}</td>
+											<td class="column_3">${item["设备数量"]}</td>
+											<td class="column_4">${item["一级停留"]}</td>
+											<td class="column_5">${item["二级停留"]}</td>
+											<td class="column_6">${item["满五级"]}</td>
+											<td class="column_7">${item["五级率"]?number?string.percent}</td>
+											<td class="column_8">${item["满十级"]}</td>
+											<td class="column_9">${item["建号当日流失"]}</td>
+											<td class="column_10">${item["次日登录"]}</td>
+											<td class="column_11">${item["三日登录"]}</td>
+											<td class="column_12">${item["七日登录"]}</td>
+											<td class="column_13">${item["近二日活跃"]}</td>
+											<td class="column_14">
+												<#if item["小号率"]!="">${((item["小号率"]?number)*100)?string("0.##")}%</#if>
+											</td>
+											<td class="column_15">${item["付费用户"]}</td>
+											<td class="column_16">
+												<#if item["付费率"]!="">${((item["付费率"]?number)*100)?string("0.##")}%</#if>
+											</td>
+											<td class="column_17">
+												<#if item["累计付费"]!="">${item["累计付费"]?number?string("0.##")}</#if>
+											</td>
+											<td class="column_18">${((item["跳服率"]?number)*100)?string("0.##")}%</td>
+											<td class="column_19">${((item["次登率"]?number)*100)?string("0.##")}%</td>
+										</tr>
+									</#list>
+								</tbody>
+							</table>
+						</div>
+					</#if>
+				<#elseif key=="trend"&&trend??>
+					<#if cn[key]??>
+						<#assign trend=cn[key]/>
+						<div class="trend-css" style="text-align:center;"><label>CN - 30天服务器付费走势</label></div>
+						<table class="trend-js table">
+							<thead>
+								<tr>
+									<th>server_id</th><th>open_day</th><th>lengh</th><th>D1_pay</th><th>D2_pay</th><th>D3_pay</th><th>D4_pay</th><th>D5_pay</th><th>D6_pay</th><th>D7_pay</th><th>D8_pay</th><th>D9_pay</th><th>D10_pay</th><th>D15_pay</th><th>D20_pay</th><th>D30_pay</th>
+								</tr>
+							</thead>
+							<tbody>
+								<#list trend as item>
+									<tr>
+										<td class="column_0">${item.server_id}</td>
+										<td class="column_1">${item.open_day}</td>
+										<td class="column_2">${item.lengh}</td>
+										<td class="column_3">${item.D1_pay?number?string("0.##")}</td>
+										<td class="column_4">${item.D2_pay?number?string("0.##")}</td>
+										<td class="column_5">${item.D3_pay?number?string("0.##")}</td>
+										<td class="column_6">${item.D4_pay?number?string("0.##")}</td>
+										<td class="column_7">${item.D5_pay?number?string("0.##")}</td>
+										<td class="column_8">${item.D6_pay?number?string("0.##")}</td>
+										<td class="column_9">${item.D7_pay?number?string("0.##")}</td>
+										<td class="column_10">${item.D8_pay?number?string("0.##")}</td>
+										<td class="column_11">${item.D9_pay?number?string("0.##")}</td>
+										<td class="column_12">${item.D10_pay?number?string("0.##")}</td>
+										<td class="column_13">${item.D15_pay?number?string("0.##")}</td>
+										<td class="column_14">${item.D20_pay?number?string("0.##")}</td>
+										<td class="column_15">${item.D30_pay?number?string("0.##")}</td>
+									</tr>
+								</#list>
+							</tbody>
+						</table>
+					</#if>
+				</#if>
+			</#list>
+		</div>
+	</#if>
+</body>
+</html>

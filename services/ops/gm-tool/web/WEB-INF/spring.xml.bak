@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>   
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+
+	<bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
+		destroy-method="close">
+		<property name="driverClass">
+			<value>com.mysql.jdbc.Driver</value>
+		</property>
+		<property name="jdbcUrl">
+			<value>jdbc:mysql://127.0.0.1:3306/gmtool_highlord?useUnicode=true&amp;characterEncoding=utf-8</value>
+		</property>
+		<property name="user">
+			<value>root</value>
+		</property>
+		<property name="password">
+			<value>123456</value>
+		</property>
+
+		<property name="minPoolSize">
+			<value>5</value>
+		</property>
+
+		<property name="maxPoolSize">
+			<value>50</value>
+		</property>
+
+		<property name="initialPoolSize">
+			<value>10</value>
+		</property>
+
+		<property name="maxIdleTime">
+			<value>60</value>
+		</property>
+
+		<property name="acquireIncrement">
+			<value>5</value>
+		</property>
+
+		<property name="idleConnectionTestPeriod">
+			<value>60</value>
+		</property>
+
+		<property name="acquireRetryAttempts">
+			<value>30</value>
+		</property>
+	</bean>
+
+	
+	<bean id="reportDataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
+        destroy-method="close">
+        <property name="driverClass">
+            <value>com.mysql.jdbc.Driver</value>
+        </property>
+        <property name="jdbcUrl">
+            <value>jdbc:mysql://127.0.0.1:3306/highlordreports?useUnicode=true&amp;characterEncoding=utf-8</value>
+        </property>
+        <property name="user">
+            <value>root</value>
+        </property>
+        <property name="password">
+            <value>123456</value>
+        </property>
+
+        <property name="minPoolSize">
+            <value>5</value>
+        </property>
+
+        <property name="maxPoolSize">
+            <value>50</value>
+        </property>
+
+        <property name="initialPoolSize">
+            <value>10</value>
+        </property>
+
+        <property name="maxIdleTime">
+            <value>60</value>
+        </property>
+
+        <property name="acquireIncrement">
+            <value>5</value>
+        </property>
+
+        <property name="idleConnectionTestPeriod">
+            <value>60</value>
+        </property>
+
+        <property name="acquireRetryAttempts">
+            <value>30</value>
+        </property>
+    </bean>
+
+	<bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+		<property name="dataSource" ref="dataSource"></property>
+	</bean>
+	<bean id="reportJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" ref="reportDataSource"></property>
+    </bean>
+    <bean id="GmOperationLogger" class="com.camelgames.fantasyland.gmtools.GmOperationLogger">
+        <property name="jdbcTemplate" ref="jdbcTemplate"></property>
+        <property name="requestDbLog" ref="RequestDBLogger"></property>
+    </bean>
+    <bean id="RequestDBLogger" class="com.camelgames.fantasyland.gmtools.RequestDBLogger">
+        <property name="template" ref="jdbcTemplate"></property>
+    </bean>
+	
+	<bean id="beanFactory" class="com.camelgames.tools.ApplicationBeanFactory" />
+	<bean id="templateWrapper" class="com.camelgames.tools.TextTemplateWrapper"
+		init-method="init">
+		<property name="templateDiretoryPath" value="web/WEB-INF/template/"></property>
+	</bean>
+
+	<bean id="ramCache" class="com.camelgames.storage.RamCache"
+		autowire="byName" />
+
+	<bean id="tokenManager" class="com.camelgames.api.RPCTokenManager">
+		<property name="cache" ref="ramCache"></property>
+		<property name="timeout" value="900"></property>
+	</bean>
+	<bean id="storageService" class="com.camelgames.fantasyland.gmtools.StorageService"
+		init-method="init" autowire="byName">
+	</bean>	
+	<bean id="autorizeConfigManager" class="com.camelgames.fantasyland.gmtools.bean.configs.authorize.AuthorizeConfigManager"
+        init-method="init" autowire="byName">
+    </bean>
+    <bean id="reportConfigManager" class="com.camelgames.fantasyland.gmtools.bean.configs.ReportConfigManager"
+        init-method="init" autowire="byName">
+		<property name="jdbcTemplate" ref="jdbcTemplate" />
+    </bean>
+    <bean id="rpcserver" init-method="init" class="com.camelgames.fantasyland.gmtools.RPCHandler">
+		<property name="tokenManager" ref="tokenManager"></property>
+		<property name="handers">
+			<list>
+				<bean class="com.camelgames.fantasyland.gmtools.impl.RequestHandler"></bean>
+				<bean class="com.camelgames.fantasyland.gmtools.impl.ActivityHandler"></bean>
+				<bean class="com.camelgames.fantasyland.gmtools.impl.NormalJobHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.QueryHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.WhitelistHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.AuthorizeHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.NoticeHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.TrustDeviceHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.PaymentHandler"></bean>
+                <bean class="com.camelgames.fantasyland.gmtools.impl.ReportHandler"></bean>
+			</list>
+		</property>
+		<property name="filters">
+			<list>
+                <bean class="com.camelgames.fantasyland.gmtools.TokenFilter"
+                    autowire="byName"></bean>
+			</list>
+		</property>
+	</bean>
+	<bean id="alert" class="com.camelgames.fantasyland.gmtools.alert.SmsAlert">
+		<property name="channelType" value="3" />
+		<property name="gateway" value="sms.todaynic.com" />
+		<property name="port" value="20002" />
+		<property name="user" value="ms95475" />
+		<property name="password" value="mtg4nz" />
+	</bean>
+	<!-- <bean id="resourceMonitor" class="com.camelgames.fantasyland.gmtools.ResourceMonitor" 
+		autowire="byName" init-method="init"> </bean> -->
+	<bean id="activityService"
+		class="com.camelgames.fantasyland.gmtools.service.ActivityService"
+		autowire="byName">
+	</bean>
+	<bean id="commonService"
+		class="com.camelgames.fantasyland.gmtools.service.CommonService"
+		autowire="byName">
+	</bean>
+	<bean id="normalJobService"
+		class="com.camelgames.fantasyland.gmtools.service.NormalJobService"
+		autowire="byName">
+	</bean>
+	<bean id="queryService" class="com.camelgames.fantasyland.gmtools.service.QueryService"
+		autowire="byName">
+	</bean>
+	<bean id="AuthorizeService"
+		class="com.camelgames.fantasyland.gmtools.service.AuthorizeService"
+		autowire="byName">
+	</bean>
+	<bean id="paymentService"
+        class="com.camelgames.fantasyland.gmtools.service.PaymentService"
+        autowire="byName">
+    </bean>
+    <bean id="reportService"
+        class="com.camelgames.fantasyland.gmtools.service.ReportService"
+        autowire="byName">
+    </bean>
+	<bean id="WorkingGroupDBManager" class="com.camelgames.fantasyland.gmtools.WorkingGroupDbManager"
+		autowire="byName">
+	</bean>
+    <bean id="WorkingGroupManager" class="com.camelgames.fantasyland.gmtools.WorkingGroupManager"
+        autowire="byName">
+     <property name="deployServerUrl" value="180.150.188.16" />
+      <!--      <property name="deployServerUrl" value="192.160.0.10" /> --> 
+    </bean>
+    <bean id="TrustDeviceService" class="com.camelgames.fantasyland.gmtools.service.TrustDeviceService"
+        autowire="byName">
+        <property name="trustSalt" value="test_salt" />
+    </bean>
+
+      <bean id="loggerService"
+        class="com.camelgames.fantasyland.gmtools.log.LoggerService"
+        autowire="byName">
+    </bean>
+</beans>  

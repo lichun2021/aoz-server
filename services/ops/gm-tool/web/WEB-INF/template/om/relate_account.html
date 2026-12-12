@@ -1,0 +1,40 @@
+<#include "head.html">
+<div>
+<table class="hovertable">
+<tr>
+<#list data.column as col><td>${col}</td></#list>
+</tr>
+
+<#list data.data as row>
+<tr>
+	<td>${row[0]}</td>
+	<td><a href="/api/monitor?id=294&uid=${row[1]}&date1=last_month&date2=${params.date}&servers=${row[0]}&template=resource_transfer" target="_blank">${row[1]}</a></td>
+	<td><a href="/api/monitor?id=665&uid=${row[1]}" target="_blank">${row[2]}</a></td>
+	<td>${row[3]}</td>
+	<td>${row[4]}</td>
+	<td>${row[5]}</td>
+	<td>${row[6]}</td>
+	<td>${row[7]}</td>
+	<td>${row[8]}</td>
+	<td>${row[9]}</td>
+	<td>${row[10]}</td>
+	<td>${row[11]}</td>
+	<td>${row[12]}</td>
+	<td>${row[13]}</td>
+	<td>${row[14]}</td>
+	<td>${row[15]}</td>
+	<td>${row[16]}</td>
+</tr>
+</#list>
+</table>
+<a href="/api/monitor?id=665&uid=
+<#list data.data as row>
+${row[1]},
+</#list>0
+" target="_blank">All Account Records</a>
+<br><a href="/api/monitor?id=1255&uid=
+<#list data.data as row>
+${row[1]},
+</#list>0
+" target="_blank">YunClean Records</a>
+</div>

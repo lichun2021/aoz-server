@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <gid>50397338</gid>
+    <buffAmount>100</buffAmount>
+    <name>受到的法师伤害降低</name>
+    <price>67240228,0,100;</price>
+    <addPrice>50</addPrice>
+    <icon>icon_83886284</icon>
+  </item>
+  <item>
+    <gid>50397337</gid>
+    <buffAmount>100</buffAmount>
+    <name>受到的弓兵伤害降低</name>
+    <price>67240228,0,100;</price>
+    <addPrice>50</addPrice>
+    <icon>icon_83886283</icon>
+  </item>
+  <item>
+    <gid>50397332</gid>
+    <buffAmount>100</buffAmount>
+    <name>对骑兵的伤害提高</name>
+    <price>67240228,0,100;</price>
+    <addPrice>50</addPrice>
+    <icon>icon_83886278</icon>
+  </item>
+  <item>
+    <gid>50397331</gid>
+    <buffAmount>100</buffAmount>
+    <name>对步兵的伤害提高</name>
+    <price>67240228,0,100;</price>
+    <addPrice>50</addPrice>
+    <icon>icon_83886277</icon>
+  </item>
+</root>

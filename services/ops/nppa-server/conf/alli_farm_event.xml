@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <eventIdx>1</eventIdx>
+    <eventRate>1</eventRate>
+    <eventDec>除虫</eventDec>
+  </item>
+  <item>
+    <eventIdx>2</eventIdx>
+    <eventRate>1</eventRate>
+    <eventDec>灌溉</eventDec>
+  </item>
+  <item>
+    <eventIdx>3</eventIdx>
+    <eventRate>1</eventRate>
+    <eventDec>驱逐野兽</eventDec>
+  </item>
+</root>

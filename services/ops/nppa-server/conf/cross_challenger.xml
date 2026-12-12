@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <id>1</id>
+    <min>1</min>
+    <max>14999</max>
+  </item>
+  <item>
+    <id>2</id>
+    <min>15000</min>
+    <max>19999</max>
+  </item>
+  <item>
+    <id>3</id>
+    <min>20000</min>
+    <max>24999</max>
+  </item>
+  <item>
+    <id>4</id>
+    <min>25000</min>
+    <max>9223372036854769700</max>
+  </item>
+</root>

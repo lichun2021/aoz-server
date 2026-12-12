@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans default-autowire="byType">
+	<bean id="placeholderConfig"
+		class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+		<property name="locations">
+			<list>
+				<value>classpath:system.conf</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="beanFactory"
+		class="com.camelgames.tools.ApplicationBeanFactory" />
+
+	<bean id="constantConfig"
+		class="com.camelgames.doomsdayserver.idcard.ConstantConfig"
+		init-method="init">
+	</bean>
+
+	<bean id="systemConfig" class="com.camelgames.tools.FileConfig"
+		init-method="init" depends-on="constantConfig">
+		<property name="configFileName" value="system.conf" />
+	</bean>
+	<bean id="rpcserver" init-method="init"
+		class="com.camelgames.doomsdayserver.idcard.rpc.RequestProcessor"
+		depends-on="loggerService">
+		<property name="handlerPackages">
+			<list>
+				<value>com.camelgames.doomsdayserver.idcard.rpc.impl</value>
+			</list>
+		</property>
+	</bean>
+	<bean id="scheduleEventManager" class="com.camelgames.doomsdayserver.idcard.schedule.ScheduleEventManager" autowire="byName" />
+	<bean id="loggerService"
+		class="com.camelgames.doomsdayserver.idcard.service.LoggerService"
+		autowire="byName"></bean>
+	<bean id="idCardService"
+		class="com.camelgames.doomsdayserver.idcard.service.IdCardService"
+		autowire="byName"></bean>
+	<bean id="systemConfigService"
+		class="com.camelgames.doomsdayserver.idcard.service.SystemConfigService"
+		autowire="byName"></bean>
+</beans>

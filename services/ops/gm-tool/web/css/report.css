@@ -1,0 +1,79 @@
+.leftFloat{
+    float: left;
+    margin-left: 6px;
+}
+.leftFloat [type=button]{
+    height:23px;
+    border: 1px;
+    padding: 2px;
+}
+.bClear{
+    height: 0px;
+    border: 0px;
+    clear: both;
+}
+.button {
+    background-color: #eee;
+    border: medium none;
+    box-sizing: border-box;
+    color: #666;
+    cursor: pointer;
+    display: inline-block;
+    font-family: "Helvetica Neue Light","Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    height: 40px;
+    line-height: 40px;
+    margin: 0;
+    padding: 0 40px;
+    text-align: center;
+    text-decoration: none;
+    transition-duration: 0.3s;
+    transition-property: all;
+}
+.button-rounded {
+    border-radius: 4px;
+}
+.button-primary{
+    background-color: #1b9af7;
+    border-color: #1b9af7;
+    color: #fff;
+}
+.button-small {
+    font-size: 12px;
+    height: 23px;
+    line-height: 23px;
+    padding: 0 30px;
+}
+
+.table{
+    width: 100%;
+    font-family: verdana,arial,sans-serif;
+    font-size:11px;
+    /*color:#333333;*/
+    border-collapse: collapse;
+    border-color: black;
+    border-width: 1px;
+}
+.table th {
+   /* background-color:#c3dde0;*/
+    border-width: 1px;
+    padding: 8px;
+    border-style: solid;
+    border-color: black;
+}
+
+.table td{
+    border-width: 1px;
+    padding: 8px;
+    border-style: solid;
+    border-color: black;
+    text-align: center;
+}
+.block{
+	margin:10px 0 0 10px;
+}
+
+
+
+

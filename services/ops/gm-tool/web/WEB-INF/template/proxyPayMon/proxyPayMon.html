@@ -1,0 +1,28 @@
+<div id="gmtool-seasData" style="width:100%;height:100%;">
+	<div class="table-content" > </div>
+	<div class="tb" style="padding:6px">
+		<a href="#" class="easyui-linkbutton search" plain="true" iconCls="icon-search">查询详细日志</a>
+	</div>
+	<div id="dd" >
+	</div>
+	<div id = "ManagerMS">
+		<table id="ManagerMSTable"class="easyui-datagrid" style="width:1500px;height:900px"
+    		data-options="url:'api/getdataProxyPayTail',fitColumns:true,singleSelect:true">
+  		  <thead>
+			<tr>
+				<th data-options="field:'user_id',width:90,align:'center'">user_id</th>
+				<th data-options="field:'log_time',width:110,align:'center'">log_time</th>
+				<th data-options="field:'name',width:80,align:'center'">name</th>
+				<th data-options="field:'login_ip',width:90,align:'center'">login_ip</th>
+				<th data-options="field:'login_appname',width:120,align:'center'">login_appname</th>
+				<th data-options="field:'login_platform',width:100,align:'center'">login_platform</th>
+				<th data-options="field:'login_version',width:50,align:'center'">login_version</th>
+				<th data-options="field:'login_country',width:50,align:'center'">login_country</th>
+				<th data-options="field:'create_deviceid',width:150,align:'center'">create_deviceid</th>
+				<th data-options="field:'login_deviceid',width:150,align:'center'">login_deviceid</th>
+			</tr>
+   		 </thead>
+		</table>
+	</div>
+	<script type="text/javascript" src="gmtooljs/proxyPayMon.js"></script>
+</div>

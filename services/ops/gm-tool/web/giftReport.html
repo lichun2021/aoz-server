@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>礼包支付分析报告</title>
+		<meta charset="gbk"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+		<style type="text/css">
+			.main{ 
+				width: auto;
+				margin: 0;
+				padding: 0;
+				text-align: center;
+			}
+			.side{
+				width:auto;
+				height:60px;
+			}
+			.center{
+				height:auto;
+			}
+			.center table{
+				table-layout:fixed;word-break:break-all;
+				border-collapse: collapse;
+				width:4800px;
+				border:1px solid green;
+			}
+			table td,th{
+				border:1px solid green;
+			}
+			table th{
+				background-color:yellow;
+			}
+			.row{
+				text-align: left;
+			}
+			tr.selected{
+				background-color:#B0C4DE;
+			}
+			div.prompt{
+				position:absolute;
+				display:none;
+				background-color:white;
+				border:1px solid gray;
+			}
+		</style>
+		<script type="text/javascript" src="gmtooljs/jquery-1.8.2.js"></script>
+	</head>
+	<body>
+		<div class="main">
+			<div class="side">
+				<div class="row">
+					<input id="load" type="button" value="加载"/>
+				</div>
+			</div>
+			<div class="center">
+			<table >
+				<thead>
+	                <tr><th>商品GID</th><th>名称</th><th>上架时长</th><th style="width:80px;">渠道</th><th>商品门槛</th><th>礼包层数</th><th>全套总价</th><th>礼包收入</th><th>非礼包项总收入</th><th>该礼包收入占覆盖期总收入比例</th><th>服务器数量</th><th>排重购买人数</th><th>覆盖人群</th><th>购买率</th><th>付费人数</th><th>两周重复购买人数</th><th>购买此礼包人周平均付费</th><th>购买此礼包人半月平均付费</th><th>购买此礼包人月平均付费</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>第2层转化率</th><th>第3层转化率</th><th>第4层转化率</th><th>第5层转化率</th><th>第6层转化率</th><th>第7层转化率</th><th>第8层转化率</th><th>第9层转化率</th></tr>
+            	</thead>
+            	<tbody></tbody>
+            </table>
+			</div>
+		</div>
+		<div class="prompt"></div>
+		<script type="text/javascript">$(".center").hide();</script>
+		<script type="text/javascript">
+			$(function(){
+				$("#load").click(this,function(){
+					
+					$.post("api/giftReport",function(data){
+						if(!data.success){return;}
+						data=data.result;
+						handle(data);
+						$(".center").show();
+					},"json");
+					/*
+					$.getJSON("data/data.json",function(data){
+						if(!data.success){return;}
+						data=data.result;
+						$(".center table tbody").empty();
+						handle(data);
+						$(".center").show();
+					});
+					*/
+				});
+				
+				function handle(data){
+					for(var i=0;i<data.length;i++){
+						var item=data[i];
+						var tr=$('<tr></tr>').appendTo(".center table tbody");
+						tr.click(this,function(){
+							$('.selected').removeClass('selected');
+							$(this).addClass("selected");
+						});
+						$('<td></td>').appendTo(tr).text(item["商品GID"]);
+						$('<td></td>').appendTo(tr).text(item["名称"]);
+						var time=dayHandle(item["上架时长"]);
+						$('<td></td>').appendTo(tr).text(time);
+						var div=$("<div></div>").css({"width":60,"height":25,"overflow":"hidden"}).text(item["渠道"]);
+						$('<td></td>').appendTo(tr).append(div).hover(function(event){
+							var x=event.pageX;
+							var y=event.pageY;
+							$(".prompt").text($(event.currentTarget).text()).show().css({"left":x,"top":y});
+						},function(event){
+							$(".prompt").text("").hide();
+						})
+						$('<td></td>').appendTo(tr).text(round(item["商品门槛"]));
+						$('<td></td>').appendTo(tr).text(item["礼包层数"]);
+						$('<td></td>').appendTo(tr).text(round(item["全套总价"]));
+						$('<td></td>').appendTo(tr).text(round(item["礼包收入"]));
+						$('<td></td>').appendTo(tr).text(round(item["非礼包项总收入"]));
+						$('<td></td>').appendTo(tr).text(round1(item["该礼包收入占覆盖期总收入比例"]));
+						$('<td></td>').appendTo(tr).text(item["服务器数量"]);
+						$('<td></td>').appendTo(tr).text(item["排重购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["覆盖人群"]);
+						$('<td></td>').appendTo(tr).text(round1(item["购买率"]));
+						$('<td></td>').appendTo(tr).text(item["付费人数"]);
+						$('<td></td>').appendTo(tr).text(item["两周重复购买人数"]);
+						$('<td></td>').appendTo(tr).text(round(item["购买此礼包人周平均付费"]));
+						$('<td></td>').appendTo(tr).text(round(item["购买此礼包人半月平均付费"]));
+						$('<td></td>').appendTo(tr).text(round(item["购买此礼包人月平均付费"]));
+						$('<td></td>').appendTo(tr).text(item["排重购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第二层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第三层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第四层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第五层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第六层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第七层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第八层购买人数"]);
+						$('<td></td>').appendTo(tr).text(item["礼包第九层购买人数"]);
+						$('<td></td>').appendTo(tr).text(round1(item["第2层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第3层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第4层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第5层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第6层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第7层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第8层转化率"]));
+						$('<td></td>').appendTo(tr).text(round1(item["第9层转化率"]));
+					}
+				}
+
+				function round(num){
+					if("--"===num){return num;}
+					return (+num).toFixed(2);
+				}
+				function round1(num){
+					if("--"===num){return num;}
+					return ((+num)*100).toFixed(2)+"%";
+				}
+				function dayHandle(time){
+					var result="";
+					time=time+2000;//由于后台处理少了两秒，此处加上
+					//计算天数
+					result+=parseInt(time/86400000)===0?"":parseInt(time/86400000)+"天";
+					//计算小时
+					result+=parseInt((time%86400000)/3600000)===0?"":parseInt((time%86400000)/3600000)+"小时";
+					return result;
+				}
+			});
+		</script>
+	</body>
+</html>

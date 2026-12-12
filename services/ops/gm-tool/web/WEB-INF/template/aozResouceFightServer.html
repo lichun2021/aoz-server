@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+	text-align: center;
+}
+.td2_grey {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: grey;
+}
+.td2_brown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC99;
+}
+.td2_orange {
+	border: 1px solid black;
+	padding: 1px;
+	text-align: center;
+	background-color: orange;
+}
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdbrown {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+	text-align: center;
+}
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFFF00;
+}
+.tdsuntan {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #FFCC33;
+}
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC33FF;	
+}
+.tdlightGreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #99FF33;	
+}
+.tdlightpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #CC66CC;	
+}
+</style>
+
+<script type="text/javascript">
+
+</script>
+</HEAD>
+
+
+
+
+<#if resourceFight??>
+<TABLE class="hovertable" width="3550">
+	<TR>
+	    <TD class="td2">服务器</TD>
+		<TD class="td2">开服时间</TD>
+		<TD class="td2">日期</TD>
+		<TD class="td2">开服时间差</TD>
+		<TD class="td2">DAU</TD>
+		<TD class="td2">钻石余量</TD>
+		<TD class="td2">钻石增加量</TD>
+		<TD class="td2">钻石包增加量</TD>
+		<TD class="td2">钻石使用量</TD>
+		<TD class="td2">粮食余量</TD>
+		<TD class="td2">粮食增加量</TD>
+		<TD class="td2">粮食包增加量</TD>
+		<TD class="td2">粮食使用量</TD>
+		<TD class="td2">石油余量</TD>
+		<TD class="td2">石油增加量</TD>
+		<TD class="td2">石油包增加量</TD>
+		<TD class="td2">石油使用量</TD>
+		<TD class="td2">稀土余量</TD>
+		<TD class="td2">稀土增加量</TD>
+		<TD class="td2">稀土包增加量</TD>
+		<TD class="td2">稀土使用量</TD>
+		<TD class="td2">铁余量</TD>
+		<TD class="td2">铁增加量</TD>
+		<TD class="td2">铁矿包增加量</TD>
+		<TD class="td2">铁使用量</TD>
+		<TD class="td2">钻石采集次数</TD>
+		<TD class="td2">粮食采集次数</TD>
+		<TD class="td2">石油采集次数</TD>
+		<TD class="td2">稀土采集次数</TD>
+		<TD class="td2">铁采集次数</TD>
+		<TD class="td2">钻石采集人数</TD>
+		<TD class="td2">粮食采集人数</TD>
+		<TD class="td2">石油采集人数</TD>
+		<TD class="td2">稀土采集人数</TD>
+		<TD class="td2">铁采集人数</TD>
+		<TD class="td2">总采集人数</TD>
+		<TD class="td2">采集比</TD>
+		<TD class="td2">人均采集次数</TD>
+		<TD class="td2">人均资源增加量</TD>
+	</TR>
+	<#list resourceFight as row>
+	<TR>
+	    <TD class="td3 "><#if row.server_id??>${row.server_id}</#if></TD>
+	    <TD class="td3 "><#if row.open_date??>${row.open_date}</#if></TD>
+	     <TD class="td3"><#if row.date1??>${row.date1}</#if></TD>
+	    <TD class="td3 "><#if row.day_len??>${row.day_len}</#if></TD>
+	     <TD class="td3 C_4"><#if row.dau??>${row.dau}</#if></TD>
+	    <TD class="td3 C_5"><#if row.mojo1??>${row.mojo1}</#if></TD>
+	     <TD class="td3 C_6"><#if row.mojo_add??>${row.mojo_add}</#if></TD>
+	    <TD class="td3 C_7"><#if row.bag_mojo??>${row.bag_mojo}</#if></TD>
+	    <TD class="td3 C_8"><#if row.mojo_use??>${row.mojo_use}</#if></TD>
+	     <TD class="td3 C_9"><#if row.food1??>${row.food1}</#if></TD>
+	    <TD class="td3 C_10"><#if row.food_add1??>${row.food_add1}</#if></TD>
+	     <TD class="td3 C_11"><#if row.bag_food??>${row.bag_food}</#if></TD>
+	    <TD class="td3 C_12"><#if row.food_use1??>${row.food_use1}</#if></TD>
+	     <TD class="td3 C_13"><#if row.oil1??>${row.oil1}</#if></TD>
+	    <TD class="td3 C_14"><#if row.oil_add1??>${row.oil_add1}</#if></TD>
+	     <TD class="td3 C_15"><#if row.bag_oil??>${row.bag_oil}</#if></TD>
+	    <TD class="td3 C_16"><#if row.oil_use1??>${row.oil_use1}</#if></TD>
+	    <TD class="td3 C_17"><#if row.rare_earth1??>${row.rare_earth1}</#if></TD>
+	     <TD class="td3 C_18"><#if row.rare_earth_add1??>${row.rare_earth_add1}</#if></TD>
+	    <TD class="td3 C_19"><#if row.bag_earth??>${row.bag_earth}</#if></TD>
+	     <TD class="td3 C_20"><#if row.rare_earth_use1??>${row.rare_earth_use1}</#if></TD>
+	    <TD class="td3 C_21"><#if row.iron1??>${row.iron1}</#if></TD>
+	     <TD class="td3 C_22"><#if row.iron_add1??>${row.iron_add1}</#if></TD>
+	    <TD class="td3 C_23"><#if row.bag_rion??>${row.bag_rion}</#if></TD>
+	     <TD class="td3 C_24"><#if row.iron_use1??>${row.iron_use1}</#if></TD>
+	    <TD class="td3 C_25"><#if row.mojo_times??>${row.mojo_times}</#if></TD>
+	    <TD class="td3 C_26"><#if row.food_times??>${row.food_times}</#if></TD>
+	     <TD class="td3 C_27"><#if row.oil_times??>${row.oil_times}</#if></TD>
+	    <TD class="td3 C_28"><#if row.rare_times??>${row.rare_times}</#if></TD>
+	     <TD class="td3 C_29"><#if row.iron_times??>${row.iron_times}</#if></TD>
+	    <TD class="td3 C_30"><#if row.mojo_uid_count??>${row.mojo_uid_count}</#if></TD>
+	     <TD class="td3 C_31"><#if row.food_uid_count??>${row.food_uid_count}</#if></TD>
+	    <TD class="td3 C_32"><#if row.oil_uid_count??>${row.oil_uid_count}</#if></TD>
+	     <TD class="td3 C_33"><#if row.rare_uid_count??>${row.rare_uid_count}</#if></TD>
+	    <TD class="td3 C_34"><#if row.iron_uid_count??>${row.iron_uid_count}</#if></TD>
+	    <TD class="td3 C_35"><#if row.total_uid_count??>${row.total_uid_count}</#if></TD>
+        <TD class="td3 C_36"><#if row.total_uid_countDivisionDau??>${row.total_uid_countDivisionDau}</#if></TD>
+        <TD class="td3 C_37"><#if row.aveUidCount??>${row.aveUidCount}</#if></TD>
+         <TD class="td3 C_38"><#if row.userResouceAdd??>${row.userResouceAdd}</#if></TD>
+	    <!-- 
+ 	    <TD class="td2_brown"><#if row.support??>${row.support}</#if></TD>
+ 	     -->
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+
+
+<#if resourceFight??>
+<TABLE class="hovertable hovertable1" width="1550">
+	<TR>
+	    <TD class="td2">服务器</TD>
+		<TD class="td2">开服时间</TD>
+		<TD class="td2">日期</TD>
+		<TD class="td2">开服时间差</TD>
+		<TD class="td2">DAU</TD>
+		<TD class="td2">pvp用户数</TD>
+		<TD class="td2">pvp参与率</TD>
+		<TD class="td2">pvp战斗场次</TD>
+		<TD class="td2">战力损失5k用户数</TD>
+		<TD class="td2">战力损失5k战斗次数</TD>
+		<TD class="td2">战力损失5w用户数</TD>
+		<TD class="td2">战力损失5w战斗次数</TD>
+		<TD class="td2">损失>增加战力人数</TD>
+		<TD class="td2">损失>增加7倍人数</TD>
+		<TD class="td2">平均战损</TD>
+		<TD class="td2">总战损</TD>
+		<TD class="td2">总战力增加</TD>
+		<TD class="td2">总战损比</TD>
+	</TR>
+	<#list resourceFight as row>
+	<TR>
+	    <TD class="td3 "><#if row.server_id??>${row.server_id}</#if></TD>
+	    <TD class="td3 "><#if row.open_date??>${row.open_date}</#if></TD>
+	     <TD class="td3 "><#if row.date1??>${row.date1}</#if></TD>
+	    <TD class="td3 "><#if row.day_len??>${row.day_len}</#if></TD>
+	     <TD class="td3 C_4"><#if row.dau??>${row.dau}</#if></TD>
+	    <TD class="td3 C_5"><#if row.pvp_user??>${row.pvp_user}</#if></TD>
+	     <TD class="td3 C_6"><#if row.pvp_userDivisionDau??>${row.pvp_userDivisionDau}</#if></TD>
+	    <TD class="td3 C_7"><#if row.pvp_battle??>${row.pvp_battle}</#if></TD>
+	    <TD class="td3 C_8"><#if row.lose_5k_user??>${row.lose_5k_user}</#if></TD>
+	     <TD class="td3 C_9"><#if row.lose_5k_battle??>${row.lose_5k_battle}</#if></TD>
+	    <TD class="td3 C_10"><#if row.lose_5w_user??>${row.lose_5w_user}</#if></TD>
+	     <TD class="td3 C_11"><#if row.lose_5w_battle??>${row.lose_5w_battle}</#if></TD>
+	    <TD class="td3 C_12"><#if row.poor_user??>${row.poor_user}</#if></TD>
+	     <TD class="td3 C_13"><#if row.miserable_user??>${row.miserable_user}</#if></TD>
+	    <TD class="td3 C_14"><#if row.lose_pvpuser??>${row.lose_pvpuser}</#if></TD>
+	     <TD class="td3 C_15"><#if row.losePower??>${row.losePower}</#if></TD>
+	    <TD class="td3 C_16"><#if row.raisePower??>${row.raisePower}</#if></TD>
+	    <TD class="td3 C_17"><#if row.raise_lose??>${row.raise_lose}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+
+

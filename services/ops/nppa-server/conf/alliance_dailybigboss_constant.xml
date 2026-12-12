@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>bossId</name>
+    <value>33620506</value>
+    <desc></desc>
+  </item>
+  <item>
+    <name>bossBuff</name>
+    <value>50397314,1000;50397335,500;50397336,500;50397337,500;50397338,500;50397315,800;</value>
+    <desc></desc>
+  </item>
+  <item>
+    <name>bossPower</name>
+    <value>38388000</value>
+    <desc>boss战力</desc>
+  </item>
+  <item>
+    <name>loopCD</name>
+    <value>7</value>
+    <desc>N天发一次奖</desc>
+  </item>
+</root>

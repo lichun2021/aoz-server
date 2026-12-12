@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <npcGid>1</npcGid>
+    <nameType>步兵</nameType>
+    <atkInit>1</atkInit>
+    <defInit>1</defInit>
+    <moveSpeedInit>100</moveSpeedInit>
+  </item>
+  <item>
+    <npcGid>2</npcGid>
+    <nameType>骑兵</nameType>
+    <atkInit>1</atkInit>
+    <defInit>1</defInit>
+    <moveSpeedInit>100</moveSpeedInit>
+  </item>
+  <item>
+    <npcGid>3</npcGid>
+    <nameType>弓兵</nameType>
+    <atkInit>1</atkInit>
+    <defInit>1</defInit>
+    <moveSpeedInit>100</moveSpeedInit>
+  </item>
+  <item>
+    <npcGid>4</npcGid>
+    <nameType>法师</nameType>
+    <atkInit>1</atkInit>
+    <defInit>1</defInit>
+    <moveSpeedInit>100</moveSpeedInit>
+  </item>
+</root>

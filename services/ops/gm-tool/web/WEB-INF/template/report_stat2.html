@@ -1,0 +1,550 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: #46a3ff;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+}
+
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+}
+</style>
+</HEAD>
+<BODY>
+
+<p>   </p>
+<p>   </p>
+
+
+<!-- 表1 -->
+<#if LTVTable1??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="17">分服LTV统计-全部用户</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">ltv1</TD>
+		<TD width="5%" class="td2">ltv2</TD>
+		<TD width="5%" class="td2">ltv3</TD>
+		<TD width="5%" class="td2">ltv4</TD>
+		<TD width="5%" class="td2">ltv5</TD>
+		<TD width="5%" class="td2">ltv6</TD>
+		<TD width="5%" class="td2">ltv7</TD>
+		<TD width="5%" class="td2">ltv15</TD>
+		<TD width="5%" class="td2">ltv30</TD>
+		<TD width="5%" class="td2">ltv60</TD>
+		<TD width="5%" class="td2">ltv90</TD>
+		<TD width="5%" class="td2">ltv120</TD>
+	
+
+	</TR>
+	 <#list LTVTable1 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.ltv1??><#if (row.ltv1!="0.0")>${row.ltv1}</#if></#if></TD>
+	    <TD class="td1"><#if row.ltv2??><#if (row.ltv2!="0.0")>${row.ltv2}</#if></#if></TD>
+	    <TD class="td1"><#if row.ltv3??><#if (row.ltv3!="0.0")>${row.ltv3}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv4??><#if (row.ltv4!="0.0")>${row.ltv4}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv5??><#if (row.ltv5!="0.0")>${row.ltv5}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv6??><#if (row.ltv6!="0.0")>${row.ltv6}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv7??><#if (row.ltv7!="0.0")>${row.ltv7}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv15??><#if (row.ltv15!="0.0")>${row.ltv15}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv30??><#if (row.ltv30!="0.0")>${row.ltv30}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv60??><#if (row.ltv60!="0.0")>${row.ltv60}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv90??><#if (row.ltv90!="0.0")>${row.ltv90}</#if></#if></TD>
+		<TD class="td1"><#if row.ltv120??><#if (row.ltv120!="0.0")>${row.ltv120}</#if></#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-- 表2 -->
+<#if LTVTable2??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="17">分服LTV统计-海外用户</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">ltv1</TD>
+		<TD width="5%" class="td2">ltv2</TD>
+		<TD width="5%" class="td2">ltv3</TD>
+		<TD width="5%" class="td2">ltv4</TD>
+		<TD width="5%" class="td2">ltv5</TD>
+		<TD width="5%" class="td2">ltv6</TD>
+		<TD width="5%" class="td2">ltv7</TD>
+		<TD width="5%" class="td2">ltv15</TD>
+		<TD width="5%" class="td2">ltv30</TD>
+		<TD width="5%" class="td2">ltv60</TD>
+		<TD width="5%" class="td2">ltv90</TD>
+		<TD width="5%" class="td2">ltv120</TD>
+	
+
+	</TR>
+	 <#list LTVTable2 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.ltv1??>${row.ltv1}</#if></TD>
+	    <TD class="td1"><#if row.ltv2??>${row.ltv2}</#if></TD>
+	    <TD class="td1"><#if row.ltv3??>${row.ltv3}</#if></TD>
+		<TD class="td1"><#if row.ltv4??>${row.ltv4}</#if></TD>
+		<TD class="td1"><#if row.ltv5??>${row.ltv5}</#if></TD>
+		<TD class="td1"><#if row.ltv6??>${row.ltv6}</#if></TD>
+		<TD class="td1"><#if row.ltv7??>${row.ltv7}</#if></TD>
+		<TD class="td1"><#if row.ltv15??>${row.ltv15}</#if></TD>
+		<TD class="td1"><#if row.ltv30??>${row.ltv30}</#if></TD>
+		<TD class="td1"><#if row.ltv60??>${row.ltv60}</#if></TD>
+		<TD class="td1"><#if row.ltv90??>${row.ltv90}</#if></TD>
+		<TD class="td1"><#if row.ltv120??>${row.ltv120}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-- 表3 -->
+<#if LTVTable3??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="17">分服LTV统计-国内用户</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">ltv1</TD>
+		<TD width="5%" class="td2">ltv2</TD>
+		<TD width="5%" class="td2">ltv3</TD>
+		<TD width="5%" class="td2">ltv4</TD>
+		<TD width="5%" class="td2">ltv5</TD>
+		<TD width="5%" class="td2">ltv6</TD>
+		<TD width="5%" class="td2">ltv7</TD>
+		<TD width="5%" class="td2">ltv15</TD>
+		<TD width="5%" class="td2">ltv30</TD>
+		<TD width="5%" class="td2">ltv60</TD>
+		<TD width="5%" class="td2">ltv90</TD>
+		<TD width="5%" class="td2">ltv120</TD>
+	
+
+	</TR>
+	 <#list LTVTable3 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.ltv1??>${row.ltv1}</#if></TD>
+	    <TD class="td1"><#if row.ltv2??>${row.ltv2}</#if></TD>
+	    <TD class="td1"><#if row.ltv3??>${row.ltv3}</#if></TD>
+		<TD class="td1"><#if row.ltv4??>${row.ltv4}</#if></TD>
+		<TD class="td1"><#if row.ltv5??>${row.ltv5}</#if></TD>
+		<TD class="td1"><#if row.ltv6??>${row.ltv6}</#if></TD>
+		<TD class="td1"><#if row.ltv7??>${row.ltv7}</#if></TD>
+		<TD class="td1"><#if row.ltv15??>${row.ltv15}</#if></TD>
+		<TD class="td1"><#if row.ltv30??>${row.ltv30}</#if></TD>
+		<TD class="td1"><#if row.ltv60??>${row.ltv60}</#if></TD>
+		<TD class="td1"><#if row.ltv90??>${row.ltv90}</#if></TD>
+		<TD class="td1"><#if row.ltv120??>${row.ltv120}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-- image1 -->
+<!-- 太奇 -->
+<#if LTVTable4??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="17">分服LTV统计-泰奇用户</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">ltv1</TD>
+		<TD width="5%" class="td2">ltv2</TD>
+		<TD width="5%" class="td2">ltv3</TD>
+		<TD width="5%" class="td2">ltv4</TD>
+		<TD width="5%" class="td2">ltv5</TD>
+		<TD width="5%" class="td2">ltv6</TD>
+		<TD width="5%" class="td2">ltv7</TD>
+		<TD width="5%" class="td2">ltv15</TD>
+		<TD width="5%" class="td2">ltv30</TD>
+		<TD width="5%" class="td2">ltv60</TD>
+		<TD width="5%" class="td2">ltv90</TD>
+		<TD width="5%" class="td2">ltv120</TD>
+	
+
+	</TR>
+	 <#list LTVTable4 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.ltv1??>${row.ltv1}</#if></TD>
+	    <TD class="td1"><#if row.ltv2??>${row.ltv2}</#if></TD>
+	    <TD class="td1"><#if row.ltv3??>${row.ltv3}</#if></TD>
+		<TD class="td1"><#if row.ltv4??>${row.ltv4}</#if></TD>
+		<TD class="td1"><#if row.ltv5??>${row.ltv5}</#if></TD>
+		<TD class="td1"><#if row.ltv6??>${row.ltv6}</#if></TD>
+		<TD class="td1"><#if row.ltv7??>${row.ltv7}</#if></TD>
+		<TD class="td1"><#if row.ltv15??>${row.ltv15}</#if></TD>
+		<TD class="td1"><#if row.ltv30??>${row.ltv30}</#if></TD>
+		<TD class="td1"><#if row.ltv60??>${row.ltv60}</#if></TD>
+		<TD class="td1"><#if row.ltv90??>${row.ltv90}</#if></TD>
+		<TD class="td1"><#if row.ltv120??>${row.ltv120}</#if></TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<div></div>
+<p>   </p>
+<p>   </p>
+<!-- image2 -->
+<div></div>
+<p>   </p>
+<p>   </p>
+<!-- image3 -->
+<div></div>
+<p>   </p>
+<p>   </p>
+
+<!-- 表4 -->
+<#if retainedTable1??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="15">分服留存数据</TH>
+
+	</TR>
+	
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">次留</TD>
+		<TD width="5%" class="td2">3留</TD>
+		<TD width="5%" class="td2">4留</TD>
+		<TD width="5%" class="td2">5留</TD>
+		<TD width="5%" class="td2">6留</TD>
+		<TD width="5%" class="td2">7留</TD>
+		<TD width="5%" class="td2">15留</TD>
+		<TD width="5%" class="td2">30留</TD>
+		<TD width="5%" class="td2">60留</TD>
+		<TD width="5%" class="td2">90留</TD>
+
+	
+
+	</TR>
+	 <#list retainedTable1 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.d2??><#if (row.d2!="0.0")>${row.d2}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d3??><#if (row.d3!="0.0")>${row.d3}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d4??><#if (row.d4!="0.0")>${row.d4}%</#if></#if></TD>
+		<TD class="td1"><#if row.d5??><#if (row.d5!="0.0")>${row.d5}%</#if></#if></TD>
+		<TD class="td1"><#if row.d6??><#if (row.d6!="0.0")>${row.d6}%</#if></#if></TD>
+		<TD class="td1"><#if row.d7??><#if (row.d7!="0.0")>${row.d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.d15??><#if (row.d15!="0.0")>${row.d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.d30??><#if (row.d30!="0.0")>${row.d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.d60??><#if (row.d60!="0.0")>${row.d60}%</#if></#if></TD>
+		<TD class="td1"><#if row.d90??><#if (row.d90!="0.0")>${row.d90}%</#if></#if></TD>
+	
+	
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+<!-- 表5 -->
+<#if retainedTable2??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="15">分服留存数据-国外渠道</TH>
+
+	</TR>
+	
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">次留</TD>
+		<TD width="5%" class="td2">3留</TD>
+		<TD width="5%" class="td2">4留</TD>
+		<TD width="5%" class="td2">5留</TD>
+		<TD width="5%" class="td2">6留</TD>
+		<TD width="5%" class="td2">7留</TD>
+		<TD width="5%" class="td2">15留</TD>
+		<TD width="5%" class="td2">30留</TD>
+		<TD width="5%" class="td2">60留</TD>
+		<TD width="5%" class="td2">90留</TD>
+
+	
+
+	</TR>
+	 <#list retainedTable2 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.d2??><#if (row.d2!="0.0")>${row.d2}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d3??><#if (row.d3!="0.0")>${row.d3}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d4??><#if (row.d4!="0.0")>${row.d4}%</#if></#if></TD>
+		<TD class="td1"><#if row.d5??><#if (row.d5!="0.0")>${row.d5}%</#if></#if></TD>
+		<TD class="td1"><#if row.d6??><#if (row.d6!="0.0")>${row.d6}%</#if></#if></TD>
+		<TD class="td1"><#if row.d7??><#if (row.d7!="0.0")>${row.d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.d15??><#if (row.d15!="0.0")>${row.d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.d30??><#if (row.d30!="0.0")>${row.d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.d60??><#if (row.d60!="0.0")>${row.d60}%</#if></#if></TD>
+		<TD class="td1"><#if row.d90??><#if (row.d90!="0.0")>${row.d90}%</#if></#if></TD>
+		
+	
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+<!-- 表5 -->
+<#if retainedTable3??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="15">分服留存数据-国内渠道</TH>
+
+	</TR>
+	
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">次留</TD>
+		<TD width="5%" class="td2">3留</TD>
+		<TD width="5%" class="td2">4留</TD>
+		<TD width="5%" class="td2">5留</TD>
+		<TD width="5%" class="td2">6留</TD>
+		<TD width="5%" class="td2">7留</TD>
+		<TD width="5%" class="td2">15留</TD>
+		<TD width="5%" class="td2">30留</TD>
+		<TD width="5%" class="td2">60留</TD>
+		<TD width="5%" class="td2">90留</TD>
+
+
+	</TR>
+	 <#list retainedTable3 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.d2??><#if (row.d2!="0.0")>${row.d2}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d3??><#if (row.d3!="0.0")>${row.d3}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d4??><#if (row.d4!="0.0")>${row.d4}%</#if></#if></TD>
+		<TD class="td1"><#if row.d5??><#if (row.d5!="0.0")>${row.d5}%</#if></#if></TD>
+		<TD class="td1"><#if row.d6??><#if (row.d6!="0.0")>${row.d6}%</#if></#if></TD>
+		<TD class="td1"><#if row.d7??><#if (row.d7!="0.0")>${row.d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.d15??><#if (row.d15!="0.0")>${row.d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.d30??><#if (row.d30!="0.0")>${row.d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.d60??><#if (row.d60!="0.0")>${row.d60}%</#if></#if></TD>
+		<TD class="td1"><#if row.d90??><#if (row.d90!="0.0")>${row.d90}%</#if></#if></TD>
+		
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-- 太奇 -->
+<#if retainedTable4??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="15">分服留存数据-泰奇渠道</TH>
+
+	</TR>
+	
+	<TR>
+		<TD width="8%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="5%" class="td2">开服日期</TD>
+		<TD width="5%" class="td2">开服天数</TD>
+		<TD width="5%" class="td2">总新增</TD>
+		<TD width="5%" class="td2">次留</TD>
+		<TD width="5%" class="td2">3留</TD>
+		<TD width="5%" class="td2">4留</TD>
+		<TD width="5%" class="td2">5留</TD>
+		<TD width="5%" class="td2">6留</TD>
+		<TD width="5%" class="td2">7留</TD>
+		<TD width="5%" class="td2">15留</TD>
+		<TD width="5%" class="td2">30留</TD>
+		<TD width="5%" class="td2">60留</TD>
+		<TD width="5%" class="td2">90留</TD>
+
+
+	</TR>
+	 <#list retainedTable4 as row>
+	<TR>
+		<TD class="td2"><#if row.name??>${row.name}</#if></TD>
+		<TD class="td2"><#if row.type??>${row.type}</#if></TD>
+		<TD class="td1"><#if row.open_date??>${row.open_date}</#if></TD>
+		<TD class="td1"><#if row.days??>${row.days}</#if></TD>
+		<TD class="td1"><#if row.new_user??>${row.new_user}</#if></TD>
+		<TD class="td1"><#if row.d2??><#if (row.d2!="0.0")>${row.d2}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d3??><#if (row.d3!="0.0")>${row.d3}%</#if></#if></TD>
+	    <TD class="td1"><#if row.d4??><#if (row.d4!="0.0")>${row.d4}%</#if></#if></TD>
+		<TD class="td1"><#if row.d5??><#if (row.d5!="0.0")>${row.d5}%</#if></#if></TD>
+		<TD class="td1"><#if row.d6??><#if (row.d6!="0.0")>${row.d6}%</#if></#if></TD>
+		<TD class="td1"><#if row.d7??><#if (row.d7!="0.0")>${row.d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.d15??><#if (row.d15!="0.0")>${row.d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.d30??><#if (row.d30!="0.0")>${row.d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.d60??><#if (row.d60!="0.0")>${row.d60}%</#if></#if></TD>
+		<TD class="td1"><#if row.d90??><#if (row.d90!="0.0")>${row.d90}%</#if></#if></TD>
+		
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<p>   </p>
+<p>   </p>
+</BODY>

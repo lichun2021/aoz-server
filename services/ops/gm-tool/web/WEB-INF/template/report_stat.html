@@ -1,0 +1,907 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<HTML>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<HEAD>
+
+
+<style type="text/css">
+table.hovertable {
+	font-family: verdana, arial, sans-serif;
+	font-size: 12px;
+	color: #333333;
+	border-width: 1px;
+	border-color: black;
+	border-collapse: collapse;
+	border-style: solid;
+	text-align: center;
+}
+
+table.hovertable th {
+	background-color: black;
+	color: white;
+	border-width: 1px;
+	padding: 1px;
+	border: 1px solid black;
+}
+
+.td1 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: right;
+}
+.td1Center {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+	text-align: center;
+}
+.td2 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: yellow;
+}
+
+.td3 {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: white;
+}
+
+.td4 {
+	font-size: 12px;
+	text-align: left;
+}
+
+.td5 {
+	font-size: 12px;
+	text-align: right;
+}
+
+.tdDimGray {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: DimGray;
+}
+.tdDimGrayLeft {
+	font-size: 11px;
+	text-align: left;
+	color: white;
+}
+.tdDimGrayRight {
+	font-size: 12px;
+	text-align: right;
+	color: white;
+}
+.tdBlack {
+	border: 1px solid black;
+	padding: 1px;
+	color: white;
+	background-color: black;
+}
+.tdblue {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #00b0f0;
+}
+
+.tdgreen {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #70ad47;
+}
+
+.tdyellow {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #ed7d31;
+}
+
+.tdpurple {
+	border: 1px solid black;
+	padding: 1px;
+	background-color: #fea4fe;
+}
+</style>
+</HEAD>
+<BODY>
+<#if camel_total_table??>
+<TABLE class="hovertable" width="800">
+	<TR>
+		<TH style="width: 100%" colspan="5">壳木总汇</TH>
+
+	</TR>
+	<TR>
+		<TD width="30%" class="td2">分类</TD>
+		<TD width="15%" class="td2">汇总</TD>
+		<TD width="15%" class="td2">国际服</TD>
+		<TD width="15%" class="td2">国服</TD>
+		<TD width="15%" class="td2">泰奇</TD>
+	</TR>
+	 <#list camel_total_table as row>
+	<TR>
+		<TD class="td2">${row.type}</TD>
+		<TD class="td1">${row.total}</TD>
+		<TD class="td1">$${row.internat}</TD>
+		<TD class="td1">$${row.cn}</TD>
+		<TD class="td1">$${row.taiqi}</TD>
+		
+		
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if taiqi_total_table??>
+<TABLE class="hovertable" width="800">
+	<TR>
+		<TH style="width: 100%" colspan="5">泰奇总汇</TH>
+
+	</TR>
+	<TR>
+		<TD width="30%" class="td2">分类</TD>
+		<TD width="15%" class="td2">汇总</TD>
+		<TD width="15%" class="td2">国际服</TD>
+		<TD width="15%" class="td2">国服</TD>
+		<TD width="15%" class="td2">泰奇</TD>
+	</TR>
+	 <#list taiqi_total_table as row>
+	<TR>
+		<TD class="td2">${row.type}</TD>
+		<TD class="td1">${row.total}</TD>
+		<TD class="td1">$${row.internat}</TD>
+		<TD class="td1">$${row.cn}</TD>
+		<TD class="td1">$${row.taiqi}</TD>
+		
+	</TR>
+	</#list> 
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+<#if totalValue_taiqi??>
+<TABLE class="hovertable" width="300">
+<TR>
+		<TH style="width: 100%" colspan="2">泰奇总汇</TH>
+
+	</TR>
+	<TR>
+		<TD width="50%" class="td2">累计新增</TD>
+	    <TD width="50%" class="td1">${totalValue_taiqi.total_user}</TD>
+	</TR>
+    <TR>
+		<TD width="50%" class="td2">累计付费</TD>
+		<TD width="50%" class="td1">$${totalValue_taiqi.total_amount}</TD>
+	</TR>
+	<TR>
+		<TD width="50%" class="td2">近7日日均付费</TD>
+		<TD width="50%" class="td1">$${totalValue_taiqi.avg7day}</TD>
+	</TR>
+	<TR>
+		<TD width="50%" class="td2">近30日日均付费</TD>
+		<TD width="50%" class="td1">$${totalValue_taiqi.avg30day}</TD>
+	</TR>
+	<TR>
+		<TD width="50%" class="td2">本月累计</TD>
+		<TD width="50%" class="td1">$${totalValue_taiqi.monthSum}</TD>
+	</TR>
+	<TR>
+		<TD width="50%" class="td2">本月日均</TD>
+		<TD width="50%" class="td1">$${totalValue_taiqi.avgMonth}</TD>
+	</TR>
+</TABLE>
+ </#if>
+<p>   </p>
+<p>   </p>
+
+<#if allserverSummary??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="18">【全服每日统计】付费单位：美元</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">日期</TD>
+		<TD width="5%" class="td2">新增用户</TD>
+		<TD width="5%" class="td2">总新增用户</TD>
+		<TD width="5%" class="td2">新增二级用户</TD>
+		<TD width="5%" class="td2">次日登录用户</TD>
+		<TD width="5%" class="td2">DAU</TD>
+		<TD width="5%" class="td2">留存率</TD>
+		<TD width="5%" class="td2">付费量</TD>
+		<TD width="5%" class="td2">总收入</TD>
+		<TD width="5%" class="td2">付费用户</TD>
+		<TD width="5%" class="td2">新增付费用户</TD>
+		<TD width="5%" class="td2">付费总人数</TD>
+		<TD width="5%" class="td2">付费ARPU</TD>
+		<TD width="5%" class="td2">ARPU</TD>
+		<TD width="5%" class="td2">付费率</TD>
+		<TD width="5%" class="td2">付费钻获取</TD>
+		<TD width="5%" class="td2">免费钻获取</TD>
+		<TD width="5%" class="td2">钻石总消耗</TD>
+
+	</TR>
+	 <#list allserverSummary as row>
+	<TR>
+		<TD class="td2">${row.Date}</TD>
+		<TD class="td1">${row.DNU}</TD>
+		<TD class="td1">${row.total_user}</TD>
+		<TD class="td1">${row.Lv2User}</TD>
+		<TD class="td1"><#if row.ReloginUser??><#if (row.ReloginUser!="0")>${row.ReloginUser}</#if></#if></TD>
+		<TD class="td1">${row.DAU}</TD>
+		<TD class="td1"><#if row.Retention??><#if (row.Retention!="0.0")>${row.Retention}%</#if></#if></TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Amount}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.total_payment}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">${row.Pay_user}</TD>
+		<TD class="td1">${row.New_PU}</TD>
+		<TD class="td1">${row.Total_PU}</TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Arppu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Arpu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">${row.Pay_rate}%</TD>
+		<TD class="td1">${row.Mojo}</TD>
+		<TD class="td1">${row.Free_mojo}</TD>
+		<TD class="td1">${row.Mojo_use}</TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+
+<#if allserverSummary_taiqi??>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 100%" colspan="18">【泰奇全服每日统计】付费单位：美元</TH>
+
+	</TR>
+	<TR>
+		<TD width="8%" class="td2">日期</TD>
+		<TD width="5%" class="td2">新增用户</TD>
+		<TD width="5%" class="td2">总新增用户</TD>
+		<TD width="5%" class="td2">新增二级用户</TD>
+		<TD width="5%" class="td2">次日登录用户</TD>
+		<TD width="5%" class="td2">DAU</TD>
+		<TD width="5%" class="td2">留存率</TD>
+		<TD width="5%" class="td2">付费量</TD>
+		<TD width="5%" class="td2">总收入</TD>
+		<TD width="5%" class="td2">付费用户</TD>
+		<TD width="5%" class="td2">新增付费用户</TD>
+		<TD width="5%" class="td2">付费总人数</TD>
+		<TD width="5%" class="td2">付费ARPU</TD>
+		<TD width="5%" class="td2">ARPU</TD>
+		<TD width="5%" class="td2">付费率</TD>
+		<TD width="5%" class="td2">付费钻获取</TD>
+		<TD width="5%" class="td2">免费钻获取</TD>
+		<TD width="5%" class="td2">钻石总消耗</TD>
+
+	</TR>
+	 <#list allserverSummary_taiqi as row>
+	<TR>
+		<TD class="td2">${row.Date}</TD>
+		<TD class="td1">${row.DNU}</TD>
+		<TD class="td1">${row.total_user}</TD>
+		<TD class="td1">${row.Lv2User}</TD>
+		<TD class="td1"><#if row.ReloginUser??><#if (row.ReloginUser!="0")>${row.ReloginUser}</#if></#if></TD>
+		<TD class="td1">${row.DAU}</TD>
+		<TD class="td1"><#if row.Retention??><#if (row.Retention!="0.0")>${row.Retention}%</#if></#if></TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Amount}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.total_payment}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">${row.Pay_user}</TD>
+		<TD class="td1">${row.New_PU}</TD>
+		<TD class="td1">${row.Total_PU}</TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Arppu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${row.Arpu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">${row.Pay_rate}%</TD>
+		<TD class="td1">-</TD>
+		<TD class="td1">-</TD>
+		<TD class="td1">-</TD>
+	</TR>
+	</#list> 
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-------------------表三------------------------>
+<TABLE class="hovertable" width="1400">
+	<TR>
+		<TH style="width: 65%" colspan="9">历史回收数据</TH>
+		<TH style="width: 35%" colspan="4">当日数据</TH>
+	</TR>
+	<TR>
+		<TD width="10%" class="td2">SERVER</TD>
+		<TD width="5%" class="td2">标识</TD>
+		<TD width="7%" class="td2">开服日期</TD>
+		<TD width="7%" class="td2">开服天数</TD>
+		<TD width="7%" class="td2">总用户</TD>
+		<TD width="7%" class="td2">总付费用户</TD>
+		<TD width="7%" class="td2">总付费量</TD>
+		<TD width="7%" class="td2">ARPU</TD>
+		<TD width="7%" class="td2">ARPPU</TD>
+		<TD width="7%" class="td2">DAU</TD>
+		<TD width="7%" class="td2">REVENUE</TD>
+		<TD width="7%" class="td2">当日ARPU</TD>
+		<TD width="7%" class="td2">PAY_RATE</TD>
+
+
+	</TR>
+	<#if historyData??> <#list historyData.serverList as row>
+	<#if row.server_name !="0">
+	<TR>
+		<TD class="td2">${row.server_name}</TD>
+		<TD class="td1Center">${row.server_type}</TD>
+		<TD class="td1">${row.open_date}</TD>
+		<TD class="td1">${row.days}</TD>
+		<TD class="td1"><#if row.users??>${row.users}</#if></TD>
+		<TD class="td1"><#if row.pay_user??>${row.pay_user}</#if></TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.pay_amount??>${row.pay_amount}</#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td3">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.arpu??>${row.arpu}</#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.arppu??>${row.arppu}</#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1"><#if row.dau??><#if (row.dau!="" && row.dau!="0")>${row.dau}</#if></#if></TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.amount??><#if (row.amount!="" && row.amount!="0")>${row.amount}</#if></#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.day_arpu??><#if (row.day_arpu!="" && row.day_arpu!="0.00")>${row.day_arpu}</#if></#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td3"><#if row.pay_rate??><#if (row.pay_rate!="")>${row.pay_rate}%</#if></#if></TD>
+
+	</TR>
+	</#if>
+	</#list>
+
+	<TR>
+		<TD class="tdDimGray">-</TD>
+		<TD class="tdDimGray">-</TD>
+		<TD class="tdDimGray">-</TD>
+		<TD class="tdDimGray">-</TD>
+		<TD class="tdDimGray">${historyData.total.users}</TD>
+		<TD class="tdDimGray">${historyData.total.pay_user}</TD>
+		<TD class="tdDimGray">
+		<table width="100%">
+			<tr>
+				<td class="tdDimGrayLeft">$</td>
+				<td class="tdDimGrayRight">${historyData.total.pay_amount}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="tdDimGray">
+		<table width="100%">
+			<tr>
+				<td class="tdDimGrayLeft">$</td>
+				<td class="tdDimGrayRight">${historyData.total.arpu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="tdDimGray">
+		<table width="100%">
+			<tr>
+				<td class="tdDimGrayLeft">$</td>
+				<td class="tdDimGrayRight">${historyData.total.arppu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="tdDimGray">${historyData.total.dau}</TD>
+		<TD class="tdDimGray">
+		<table width="100%">
+			<tr>
+				<td class="tdDimGrayLeft">$</td>
+				<td class="tdDimGrayRight">${historyData.total.amount}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="tdDimGray">
+		<table width="100%">
+			<tr>
+				<td class="tdDimGrayLeft">$</td>
+				<td class="tdDimGrayRight">${historyData.total.day_arpu}</td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="tdDimGray">${historyData.total.pay_rate}%</TD>
+	</TR>
+	</#if>
+</TABLE>
+<p>   </p>
+<p>   </p>
+<!-------------------表四 ------------------------>
+ <#if t4??>
+<TABLE class="hovertable" width="900">
+<#assign osArray= ["total","google","ios","cn_ios","zh_ios","zh2_ios","amazon","taiqi","cn_google"]> 
+ 	<TR>
+	    <TD width="7%" class="tdpurple">os</TD>
+		<TD width="7%" class="tdpurple">当日付费率</TD>
+		<TD width="5%" class="tdpurple">次日付费率</TD>
+		<TD width="5%" class="tdpurple">3日付费率</TD>
+		<TD width="5%" class="tdpurple">7日付费率</TD>
+		<TD width="5%" class="tdpurple">15日付费率</TD>
+		<TD width="5%" class="tdpurple">30日付费率</TD>
+		<TD width="5%" class="tdpurple">60日付费率</TD>
+		<TD width="5%" class="tdpurple">90日付费率</TD>
+	</TR>
+	<#list osArray as val> 
+	<TR>
+	    <TD width="7%" class="td1">${val}</TD>
+		<TD width="7%" class="td1"><#if t4[val]??><#if t4[val].dpc_d1??>${t4[val].dpc_d1}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d2??>${t4[val].dpc_d2}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d3??>${t4[val].dpc_d3}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d7??>${t4[val].dpc_d7}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d15??>${t4[val].dpc_d15}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d30??>${t4[val].dpc_d30}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d60??>${t4[val].dpc_d60}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpc_d90??>${t4[val].dpc_d90}%</#if></#if></TD>
+	</TR>
+	 </#list> 
+	<TR>
+	     <TD width="7%" class="tdblue">os</TD>
+		<TD width="5%" class="tdblue"></TD>
+		<TD width="5%" class="tdblue">付费次日留存率</TD>
+		<TD width="5%" class="tdblue">付费3日留存率</TD>
+		<TD width="5%" class="tdblue">付费7日留存率</TD>
+		<TD width="5%" class="tdblue">付费15日留存率</TD>
+		<TD width="5%" class="tdblue">付费30日留存率</TD>
+		<TD width="5%" class="tdblue">付费60日留存率</TD>
+		<TD width="5%" class="tdblue">付费90日留存率</TD>
+	</TR>
+	<#list osArray as val> 
+	<TR>
+	    <TD width="7%" class="td1">${val}</TD>
+		<TD width="5%" class="td1"></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d2??>${t4[val].dpt_d2}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d3??>${t4[val].dpt_d3}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d7??>${t4[val].dpt_d7}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d15??>${t4[val].dpt_d15}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d30??>${t4[val].dpt_d30}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d60??>${t4[val].dpt_d60}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dpt_d90??>${t4[val].dpt_d90}%</#if></#if></TD>
+
+	</TR>
+	 </#list> 
+	<TR>
+	    <TD width="7%" class="tdgreen">os</TD>
+		<TD width="5%" class="tdgreen"></TD>
+		<TD width="5%" class="tdgreen">新增次日留存率</TD>
+		<TD width="5%" class="tdgreen">新增3日留存率</TD>
+		<TD width="5%" class="tdgreen">新增7日留存率</TD>
+		<TD width="5%" class="tdgreen">新增15日留存率</TD>
+		<TD width="5%" class="tdgreen">新增30日留存率</TD>
+		<TD width="5%" class="tdgreen">新增60日留存率</TD>
+		<TD width="5%" class="tdgreen">新增90日留存率</TD>
+	</TR>
+	<#list osArray as val> 
+	<TR>
+    	<TD width="7%" class="td1">${val}</TD>
+		<TD width="5%" class="td1"></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d2??>${t4[val].dr_d2}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d3??>${t4[val].dr_d3}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d7??>${t4[val].dr_d7}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d15??>${t4[val].dr_d15}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d30??>${t4[val].dr_d30}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d60??>${t4[val].dr_d60}%</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dr_d90??>${t4[val].dr_d90}%</#if></#if></TD>
+
+	</TR>
+	</#list>
+	<TR>
+	    <TD width="7%" class="tdyellow">os</TD>
+		<TD width="5%" class="tdyellow"></TD>
+		<TD width="5%" class="tdyellow"></TD>
+		<TD width="5%" class="tdyellow">满7日用户价值</TD>
+		<TD width="5%" class="tdyellow">满15日用户价值</TD>
+		<TD width="5%" class="tdyellow">满30日用户价值</TD>
+		<TD width="5%" class="tdyellow">满60日用户价值</TD>
+		<TD width="5%" class="tdyellow">满90日用户价值</TD>
+		<TD width="5%" class="tdyellow">满120日用户价值</TD>
+	</TR>
+	<#list osArray as val> 
+	<TR>
+    	<TD width="7%" class="td1">${val}</TD>
+		<TD width="5%" class="td1"></TD>
+		<TD width="5%" class="td1"></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d7??>${t4[val].dl_d7}</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d15??>${t4[val].dl_d15}</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d30??>${t4[val].dl_d30}</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d60??>${t4[val].dl_d60}</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d90??>${t4[val].dl_d90}</#if></#if></TD>
+		<TD width="5%" class="td1"><#if t4[val]??><#if t4[val].dl_d120??>${t4[val].dl_d120}</#if></#if></TD>
+
+	</TR>
+	</#list>
+</TABLE>
+</#if>
+
+<p>   </p>
+<p>   </p>
+<!-------------------表五------------------------>
+
+ <#if dauAndPayData??>
+<TABLE class="hovertable" width="1000">
+	<TR>
+		<TD width="7%" rowspan="2" class="td2">日期</TD>
+		<TD width="5%" rowspan="2" class="td2">平台</TD>
+		<TD width="7%" colspan="3" class="tdBlack">dau</TD>
+		<TD width="7%" colspan="3" class="tdBlack">付费（美元）</TD>
+
+	</TR>
+
+	<TR>
+		<TD width="7%" class="tdblue">全部</TD>
+		<TD width="5%" class="tdyellow">次新服S${dauAndPayData.last2Server}</TD>
+		<TD width="7%" class="tdgreen">最新服S${dauAndPayData.lastServer}</TD>
+		<TD width="7%" class="tdblue">全部</TD>
+		<TD width="5%" class="tdyellow">次新服S${dauAndPayData.last2Server}</TD>
+		<TD width="7%" class="tdgreen">最新服S${dauAndPayData.lastServer}</TD>
+
+
+
+	</TR>
+	<#list dauAndPayData.tableData as row>
+	<TR>
+
+		<TD class="td1">${row.stat_date}</TD>
+		<TD class="td1">${row.os}</TD>
+		<TD class="td1"><#if row.dau??><#if (row.dau!="" && row.dau!="0")>${row.dau}<#else>-</#if><#else>-</#if></TD>
+		<TD class="td1"><#if row.last2_dau??><#if (row.last2_dau!="" && row.last2_dau!="0")>${row.last2_dau}<#else>-</#if><#else>-</#if></TD>
+		<TD class="td1"><#if row.last1_dau??><#if (row.last1_dau!="" && row.last1_dau!="0")>${row.last1_dau}<#else>-</#if><#else>-</#if></TD>
+
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.amount??><#if (row.amount!="" && row.amount!="0.00")>${row.amount}<#else>-</#if><#else>-</#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.last2_amount??><#if (row.last2_amount!="" && row.last2_amount!="0.00")>${row.last2_amount}<#else>-</#if><#else>-</#if></td>
+			</tr>
+		</table>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5"><#if row.last1_amount??><#if (row.last1_amount!="" && row.last1_amount!="0.00")>${row.last1_amount}<#else>-</#if><#else>-</#if></td>
+			</tr>
+		</table>
+		</TD>
+
+	</TR>
+	</#list>
+
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-------------------表六------------------------>
+
+ <#if userback??>
+<TABLE class="hovertable" width="2000">
+	<TR>
+		<TH style="width: 100%" colspan="23">留存率</TH>
+	</TR>
+	<TR>
+		<TD width="5%" rowspan="2" class="td2">日期</TD>
+		<TD width="5%" rowspan="2" class="td2">平台</TD>
+		<TD width="30%" colspan="7" class="tdblue">全部</TD>
+		<TD width="30%" colspan="7" class="tdyellow">次新服S${userback.last2Server}</TD>
+		<TD width="30%" colspan="7" class="tdgreen">最新服S${userback.last1Server}</TD>
+	</TR>
+
+	<TR>
+
+		<TD width="5%" class="tdblue">DNU</TD>
+		<TD width="4%" class="tdblue">次留</TD>
+		<TD width="4%" class="tdblue">3日</TD>
+		<TD width="4%" class="tdblue">7日</TD>
+		<TD width="4%" class="tdblue">15日</TD>
+		<TD width="4%" class="tdblue">30日</TD>
+		<TD width="4%" class="tdblue">60日</TD>
+
+		<TD width="5%" class="tdyellow">DNU</TD>
+		<TD width="4%" class="tdyellow">次留</TD>
+		<TD width="4%" class="tdyellow">3日</TD>
+		<TD width="4%" class="tdyellow">7日</TD>
+		<TD width="4%" class="tdyellow">15日</TD>
+		<TD width="4%" class="tdyellow">30日</TD>
+		<TD width="4%" class="tdyellow">60日</TD>
+
+		<TD width="5%" class="tdgreen">DNU</TD>
+		<TD width="4%" class="tdgreen">次留</TD>
+		<TD width="4%" class="tdgreen">3日</TD>
+		<TD width="4%" class="tdgreen">7日</TD>
+		<TD width="4%" class="tdgreen">15日</TD>
+		<TD width="4%" class="tdgreen">30日</TD>
+		<TD width="4%" class="tdgreen">60日</TD>
+	</TR>
+	<#list userback.tableData as row>
+	<TR>
+
+		<TD class="td1">${row.stat_date}</TD>
+		<TD class="td1">${row.os}</TD>
+		<TD class="td1">${row.dnu}</TD>
+		<TD class="td1"><#if row.d2??><#if (row.d2!="" &&
+		row.d2!="0.0")>${row.d2}%</#if></#if></TD>
+			<TD class="td1"><#if row.d3??><#if (row.d3!="" &&
+		row.d3!="0.0")>${row.d3}%</#if></#if></TD>
+			<TD class="td1"><#if row.d7??><#if (row.d7!="" &&
+		row.d7!="0.0")>${row.d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.d15??><#if (row.d15!="" &&
+		row.d15!="0.0")>${row.d15}%</#if></#if></TD>
+			<TD class="td1"><#if row.d30??><#if (row.d30!="" &&
+		row.d30!="0.0")>${row.d30}%</#if></#if></TD>
+			<TD class="td1"><#if row.d60??><#if (row.d60!="" &&
+		row.d60!="0.0")>${row.d60}%</#if></#if></TD>
+		
+		<TD class="td1"><#if row.s2dnu??><#if (row.s2dnu!="" &&
+		row.s2dnu!="0")>${row.s2dnu}</#if></#if></TD>
+		<TD class="td1"><#if row.s2d2??><#if (row.s2d2!="" &&
+		row.s2d2!="0.0")>${row.s2d2}%</#if></#if></TD>
+		<TD class="td1"><#if row.s2d3??><#if (row.s2d3!="" &&
+		row.s2d3!="0.0")>${row.s2d3}%</#if></#if></TD>
+		<TD class="td1"><#if row.s2d7??><#if (row.s2d7!="" &&
+		row.s2d7!="0.0")>${row.s2d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.s2d15??><#if (row.s2d15!="" &&
+		row.s2d15!="0.0")>${row.s2d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.s2d30??><#if (row.s2d30!="" &&
+		row.s2d30!="0.0")>${row.s2d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.s2d60??><#if (row.s2d60!="" &&
+		row.s2d60!="0.0")>${row.s2d60}%</#if></#if></TD>
+
+		<TD class="td1"><#if row.s1dnu??><#if (row.s1dnu!="" &&
+		row.s1dnu!="0")>${row.s1dnu}</#if></#if></TD>
+		<TD class="td1"><#if row.s1d2??><#if (row.s1d2!="" &&
+		row.s1d2!="0.0")>${row.s1d2}%</#if></#if></TD>
+		<TD class="td1"><#if row.s1d3??><#if (row.s1d3!="" &&
+		row.s1d3!="0.0")>${row.s1d3}%</#if></#if></TD>
+		<TD class="td1"><#if row.s1d7??><#if (row.s1d7!="" &&
+		row.s1d7!="0.0")>${row.s1d7}%</#if></#if></TD>
+		<TD class="td1"><#if row.s1d15??><#if (row.s1d15!="" &&
+		row.s1d15!="0.0")>${row.s1d15}%</#if></#if></TD>
+		<TD class="td1"><#if row.s1d30??><#if (row.s1d30!="" &&
+		row.s1d30!="0.0")>${row.s1d30}%</#if></#if></TD>
+		<TD class="td1"><#if row.s1d60??><#if (row.s1d60!="" &&
+		row.s1d60!="0.0")>${row.s1d60}%</#if></#if></TD>
+	</TR>
+	</#list>
+</TABLE>
+</#if>
+<p>   </p>
+<p>   </p>
+<!-------------------表七  【生命周期平均价值】------------------------>
+ <#if lifeCycle??>
+<TABLE class="hovertable" width="1000">
+	<TR>
+		<TH style="width: 100%" colspan="23">【生命周期平均价值】</TH>
+	</TR>
+	<TR>
+		<TD width="7%" class="td2">用户划分</TD>
+		<TD width="5%" class="td2">满7日用户</TD>
+		<TD width="5%" class="td2">满15日用户</TD>
+		<TD width="5%" class="td2">满30日用户</TD>
+		<TD width="5%" class="td2">满60日用户</TD>
+		<TD width="5%" class="td2">满90日用户</TD>
+		<TD width="5%" class="td2">满120日用户</TD>
+	</TR>
+	<TR>
+		<TD width="7%" class="td2">总人数</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu7}</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu15}</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu30}</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu60}</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu90}</TD>
+		<TD width="5%" class="td1">${lifeCycle.dnu120}</TD>
+	</TR>
+	<TR>
+		<TD width="7%" class="td2">总付费</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay7}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay15}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay30}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay60}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay90}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.pay120}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+
+
+	</TR>
+	<TR>
+		<TD width="7%" class="td2">单人价值</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate7}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate15}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate30}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate60}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate90}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+		<TD class="td1">
+		<table width="100%">
+			<tr>
+				<td class="td4">$</td>
+				<td class="td5">${lifeCycle.rate120}</td>
+			</tr>
+		</table>
+		</TD>
+		</TD>
+	</TR>
+
+</TABLE>
+</#if>
+</BODY>

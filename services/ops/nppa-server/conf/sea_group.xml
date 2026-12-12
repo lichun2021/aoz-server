@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <part>1</part>
+    <group1Rate>0,0;1,600;2,400;</group1Rate>
+    <group2Rate>0,400;1,400;2,200;</group2Rate>
+    <group3Rate>0,400;1,600;</group3Rate>
+    <group4Rate>0,730;1,180;2,90;</group4Rate>
+    <group5Rate>0,200;1,550;2,250;</group5Rate>
+    <group6Rate>0,999;1,1;</group6Rate>
+    <refreshcount>8</refreshcount>
+  </item>
+  <item>
+    <part>2</part>
+    <group1Rate>0,0;1,600;2,400;</group1Rate>
+    <group2Rate>0,400;1,400;2,200;</group2Rate>
+    <group3Rate>0,400;1,600;</group3Rate>
+    <group4Rate>0,730;1,180;2,90;</group4Rate>
+    <group5Rate>0,200;1,550;2,250;</group5Rate>
+    <group6Rate>0,999;1,1;</group6Rate>
+    <refreshcount>4</refreshcount>
+  </item>
+</root>

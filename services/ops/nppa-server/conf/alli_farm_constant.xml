@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item>
+    <name>clickDailyMax</name>
+    <value>3</value>
+  </item>
+  <item>
+    <name>clickReduceTime</name>
+    <value>1800</value>
+  </item>
+  <item>
+    <name>clickMojo</name>
+    <value>20,30,40,50,60</value>
+  </item>
+  <item>
+    <name>farmingEarnings</name>
+    <value>67240127,0,10;67240116,0,10;</value>
+  </item>
+  <item>
+    <name>fetilizatinEarnings</name>
+    <value>67240127,0,1000;67240116,0,1000;</value>
+  </item>
+  <item>
+    <name>activeFarmerPercent</name>
+    <value>800</value>
+  </item>
+  <item>
+    <name>activeFarmerAward</name>
+    <value>24100</value>
+  </item>
+  <item>
+    <name>farmingAccidentRefreshTime</name>
+    <value>900</value>
+  </item>
+  <item>
+    <name>growStage</name>
+    <value>0,50,100</value>
+  </item>
+  <item>
+    <name>fruitDiscountPercent</name>
+    <value>700</value>
+  </item>
+</root>

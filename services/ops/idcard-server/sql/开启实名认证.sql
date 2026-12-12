@@ -1,0 +1,1 @@
+INSERT INTO `system_config` (`name`, `value`) VALUES ('idcard_check', '1');
