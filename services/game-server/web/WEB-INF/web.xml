@@ -71,6 +71,14 @@
 		<servlet-name>battle_test</servlet-name>
 		<url-pattern>/source/battle_test</url-pattern>
 	</servlet-mapping>
+	<servlet>
+		<servlet-name>gameplay_13885</servlet-name>
+		<servlet-class>com.camelgames.doomsdayserver.servlet.Gameplay13885Servlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>gameplay_13885</servlet-name>
+		<url-pattern>/gameplay_13885</url-pattern>
+	</servlet-mapping>
 	
 	<servlet-mapping>
 		<servlet-name>api</servlet-name>

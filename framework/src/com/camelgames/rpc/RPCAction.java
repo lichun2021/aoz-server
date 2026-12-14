@@ -1784,6 +1784,14 @@ public enum RPCAction implements GameEnum {
     swGetAllianceRecordRank(930183), // 联盟赛季记录排行榜
     swSyncCommand(930184),//同步地格指挥消息
     swSyncTroop(930185), // 同步troop
+    // AOZ 1.3.885 Gameplay Landing: MonthPay (930241-930243) & TitanPlan (730210-730213)
+    monthPayPanel(930241),
+    monthPaySign(930242),
+    monthPayFreeChest(930243),
+    queryTitanPlan(730210),
+    selectTitanPlan(730211),
+    takeTitanPlanReward(730212),
+    takeTitanPlanOneTimeReward(730213),
     ;
     private final int id;
 
