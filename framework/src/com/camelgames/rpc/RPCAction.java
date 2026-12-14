@@ -1792,6 +1792,22 @@ public enum RPCAction implements GameEnum {
     selectTitanPlan(730211),
     takeTitanPlanReward(730212),
     takeTitanPlanOneTimeReward(730213),
+    // AOZ 1.3.885 Batch 2: SevenDayPlan (971700-971703), ArmsRace (971020-971023), RisingSunStore (930340-930342), Cosmetic (60044-60047)
+    querySevenDayPlan(971700),
+    sevenDayPlanReward(971701),
+    sevenDayPlanChallengeMarch(971702),
+    sevenDayPlanChallengeView(971703),
+    armsRaceInfo(971020),
+    armsRaceScoreRewards(971021),
+    armsRaceBadgeBox(971022),
+    armsRaceDailyStage(971023),
+    groceryShopQueryInfo(930340),
+    groceryShopTakeReward(930341),
+    groceryShopRecordChange(930342),
+    cosmeticInfo(60044),
+    cosmeticClaimReward(60045),
+    cosmeticSwitchVisible(60046),
+    cosmeticWearProfileBg(60047),
     ;
     private final int id;
 
