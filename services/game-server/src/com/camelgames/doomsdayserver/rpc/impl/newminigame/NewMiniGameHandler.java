@@ -210,6 +210,7 @@ public class NewMiniGameHandler {
         response.passed = userNewMiniGame.getPassedTask();
         response.rewarded = userNewMiniGame.getRewardedTask();
         CommonResponse.getUpdate(user.getId()).unrivaledGameFinish = UserNewMiniGameService.instance.isGameFinished(user.getId());
+        com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         return response;
     }
 
@@ -348,6 +349,7 @@ public class NewMiniGameHandler {
         response.passed = challenge.getPassedTask();
         response.rewarded = challenge.getRewardedTask();
         CommonResponse.getUpdate(user.getId()).unrivaledGameFinish = UserNewMiniGameService.instance.isGameFinished(user.getId());
+        com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         return response;
     }
 

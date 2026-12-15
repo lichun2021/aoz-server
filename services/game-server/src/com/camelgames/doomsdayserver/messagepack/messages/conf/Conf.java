@@ -251,6 +251,10 @@ public class Conf extends MessageBase {
     
     //远征
     List<ExpeditionWarItemConf> expeditionWarItemConfs = Lists.newArrayList();
+
+    // AOZ 1.3.885 泰坦计划限时任务配置
+    List<TimeLimitTaskConf> timeLimitTaskConfs = Lists.newArrayList();
+    List<TimeLimitTaskGroupConf> timeLimitTaskGroupConfs = Lists.newArrayList();
     
 
 	@MessageField(name = "v")
@@ -1310,5 +1314,15 @@ public class Conf extends MessageBase {
     @MessageField(name = "e_w_item_c")
     public List<ExpeditionWarItemConf> getExpeditionWarItemConfs() {
         return expeditionWarItemConfs;
+    }
+
+    @MessageField(name = "t_l_t_c")
+    public List<TimeLimitTaskConf> getTimeLimitTaskConfs() {
+        return timeLimitTaskConfs;
+    }
+
+    @MessageField(name = "t_l_t_g_c")
+    public List<TimeLimitTaskGroupConf> getTimeLimitTaskGroupConfs() {
+        return timeLimitTaskGroupConfs;
     }
 }

@@ -333,6 +333,9 @@ public class ViewCreate extends MessageBase {
     
     @MessageField(name = "titan_equip_parts")
     public List<ViewTitanEquipPart> titanEquipParts;
+
+    @MessageField(name = "t_i_g_t", comments = "AOZ 1.3.885 泰坦计划限时任务组")
+    public List<ViewTimeLimitGroupTask> timeLimitGroupTasks;
     
     @MessageField(name = "titan_equip_skills")
     public List<ViewTitanEquipSkill> titanEquipSkills;

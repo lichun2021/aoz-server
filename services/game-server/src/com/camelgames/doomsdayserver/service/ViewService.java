@@ -2728,6 +2728,7 @@ public class ViewService {
             viewMessage.alliMissionTip = AllianceMissionService.instance.getTipNum(user.getId(), user.getAllianceId());
             viewMessage.shareLink = AccountExtService.instance.hasShareLinkReward(user.getId()) ? 1 : 0;
             viewMessage.googleCloudTranslate = CamelCloudTranslator.instance.getApiType() > 0 ? 1 : 0;
+            viewMessage.timeLimitGroupTasks = com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getOrInitUserGroupTasks(user.getId());
             // 水怪
             {
                 WaterMonsterActivityConf waterMonsterActConf = WaterMonsterActivityManager.instance.getCurrentActivity();

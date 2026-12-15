@@ -743,6 +743,7 @@ public class Batch3P2Handler {
         int task = (request != null && request.task != null) ? request.task.intValue() : 1;
         TlousResult res = Stage3GameplayService.instance.passTlous(user, 0, task);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         RPCTLOUS.PassTLOUSResponse resp = new RPCTLOUS.PassTLOUSResponse();
         resp.passed = passedStagesList(res.mainStages);
         resp.rewarded = rewardedStagesList(res.mainStages);
@@ -871,5 +872,19 @@ public class Batch3P2Handler {
         resp.rewarded = rewardedStagesList(res.glevelStages);
         resp.rewards = res.grantedRewards;
         return resp;
+    }
+
+    // ==================== 15. TimeLimitGroupTask (810100 泰坦计划限时任务) ====================
+
+    @RPCMethodAnnotation
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTimeLimitTaskOperate.Response timeLimitTaskOperate(
+            RequestContext context,
+            com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTimeLimitTaskOperate.Request request) {
+        UserInfo user = context.getUser();
+        Integer taskType = request != null ? request.taskType : null;
+        Integer taskId = request != null ? request.taskId : null;
+        Integer op = request != null ? request.operate : null;
+        com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.operate(user, taskType, taskId, op);
+        return new com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTimeLimitTaskOperate.Response();
     }
 }

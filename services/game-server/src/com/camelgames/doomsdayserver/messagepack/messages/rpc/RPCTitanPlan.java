@@ -20,9 +20,54 @@ import com.camelgames.rpc.RPCAction;
  */
 public class RPCTitanPlan {
 
+    public static class ViewTitanPlanPack extends MessageBase {
+        @MessageField(name = "gid")
+        public Integer gid;
+
+        @MessageField(name = "cg")
+        public Integer cg;
+
+        @MessageField(name = "sr")
+        public Integer showReturn;
+
+        @MessageField(name = "si")
+        public Integer showItem;
+
+        @MessageField(name = "ic")
+        public String icon;
+
+        @MessageField(name = "pr")
+        public String price;
+    }
+
+    public static class ViewTitanPlanDailyReward extends MessageBase {
+        @MessageField(name = "day")
+        public Integer day;
+
+        @MessageField(name = "ul")
+        public Boolean unlocked;
+
+        @MessageField(name = "cl")
+        public Boolean claimed;
+
+        @MessageField(name = "rw")
+        public List<Reward> rewards;
+    }
+
+    public static class ViewTitanPlanCandidateDays extends MessageBase {
+        @MessageField(name = "cg")
+        public Integer cg;
+
+        @MessageField(name = "days")
+        public List<ViewTitanPlanDailyReward> days;
+    }
+
     public static class ViewTitanPlanData extends MessageBase {
+        @MessageField(name = "cd")
+        public Integer currentDay;
+
         @MessageField(name = "bought")
-        public Integer bought;
+        public Boolean bought;
 
         @MessageField(name = "sg")
         public Integer selectGid;
@@ -31,16 +76,22 @@ public class RPCTitanPlan {
         public Integer lockGid;
 
         @MessageField(name = "frc")
-        public Integer freeClaimed;
+        public Boolean freeClaimed;
 
         @MessageField(name = "refunded")
-        public Integer refunded;
+        public Boolean refunded;
 
         @MessageField(name = "fre")
         public List<Reward> freeRewards;
 
         @MessageField(name = "mask")
         public Integer claimedDaysMask;
+
+        @MessageField(name = "packs")
+        public List<ViewTitanPlanPack> packs;
+
+        @MessageField(name = "days")
+        public List<ViewTitanPlanCandidateDays> days;
     }
 
     @MessageAction(action = RPCAction.queryTitanPlan)

@@ -2347,6 +2347,8 @@ public class ConfigManager {
         conf.getUnrivaledMonthlyItemConf().addAll(unrivaledMonthlyItemConf.values());
         
         conf.getExpeditionWarItemConfs().addAll(expeditionItemConfMap.values());
+        conf.getTimeLimitTaskConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getTaskConfs());
+        conf.getTimeLimitTaskGroupConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getGroupConfs());
     }
 
     public void reload() throws Exception {
