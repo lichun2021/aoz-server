@@ -4,13 +4,13 @@
     <id>1</id>
     <minLevel>1</minLevel>
     <maxLevel>5</maxLevel>
-    <count>0</count>
+    <count>100</count>
   </item>
   <item>
     <id>2</id>
     <minLevel>6</minLevel>
     <maxLevel>10</maxLevel>
-    <count>3</count>
+    <count>100</count>
   </item>
   <item>
     <id>3</id>

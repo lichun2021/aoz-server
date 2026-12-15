@@ -250,6 +250,14 @@ public class TimeLimitTaskService {
                 }
                 if (g.taskType == TASK_TYPE_TITAN) {
                     hasTitan = true;
+                    // Refresh countdown window if an incomplete Titan Plan task expired so HUD & modal timer stay live
+                    long nowSec = System.currentTimeMillis() / 1000L;
+                    TimeLimitTaskGroupConf gc = groupConfByType.get(g.taskType);
+                    long duration = (gc != null && gc.time > 0) ? gc.time : 3600L;
+                    if (g.rewardStatus == 1 && (g.createTime <= 0 || g.createTime + duration <= nowSec)) {
+                        g.createTime = nowSec;
+                        saveRow(userId, g);
+                    }
                 }
                 // Official protocol: once claimed (reward_status == 3), exclude from active list
                 // so client hides the countdown banner seamlessly.

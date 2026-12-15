@@ -832,27 +832,27 @@
   </item>
   <item>
     <name>minChatLevel</name>
-    <value>6</value>
+    <value>1</value>
     <desc>世界聊天的回复，世界聊天回复表情，修改签名</desc>
   </item>
   <item>
     <name>minChatCityLevel</name>
-    <value>0,2,5;2,4,6;4,7,7;7,10,8;10,14,9;14,99999,10;</value>
+    <value>0,99999,1;</value>
     <desc>世界聊天城堡等级限制，按开服天数多段，[天数下限，天数上限),城堡等级</desc>
   </item>
   <item>
     <name>worldChatCityLevel</name>
-    <value>0,2,6;2,4,6;4,7,7;7,10,8;10,14,9;14,99999,10;</value>
+    <value>0,99999,1;</value>
     <desc>世界聊天城堡等级限制，按开服天数多段，[天数下限，天数上限),城堡等级</desc>
   </item>
   <item>
     <name>mailChatCityLevel</name>
-    <value>0,2,6;2,4,8;4,7,9;7,10,10;10,14,11;14,99999,12;</value>
+    <value>0,99999,1;</value>
     <desc>个人邮件聊天城堡等级限制，按开服天数多段，[天数下限，天数上限),城堡等级</desc>
   </item>
   <item>
     <name>minActivityChatLevel</name>
-    <value>12</value>
+    <value>1</value>
     <desc>远征聊天，远征聊天回复，送花聊天，送花聊天回复</desc>
   </item>
   <item>
@@ -1172,7 +1172,7 @@
   </item>
   <item>
     <name>chatFrequency</name>
-    <value>60</value>
+    <value>3</value>
     <desc>世界聊天发主题cd限制，单位秒</desc>
   </item>
   <item>
