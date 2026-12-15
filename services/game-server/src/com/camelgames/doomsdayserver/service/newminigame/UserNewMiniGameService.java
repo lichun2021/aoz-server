@@ -746,8 +746,13 @@ public class UserNewMiniGameService {
             return isUnlock;
         }
         if (unlockConf.getType() == GameEnums.NewMiniGameUnlockType.finishBeforeLevel.id()) {
-            List<Integer> finished = userNewMiniGame.getFinishedTask();
-            isUnlock = finished.contains(unlockConf.getParam());
+            if (unlockConf.getParam() <= 0) {
+                // Allow legacy/existing accounts that skipped prelude stage -1 to start stage 1 seamlessly
+                isUnlock = true;
+            } else {
+                List<Integer> finished = userNewMiniGame.getFinishedTask();
+                isUnlock = finished.contains(unlockConf.getParam());
+            }
         } else if (unlockConf.getType() == GameEnums.NewMiniGameUnlockType.cityReachLevel.id()) {
             WorldUser worldUser = WorldUserManager.getInstance().get(userId);
             isUnlock = worldUser.getCityLevel() + 1 >= unlockConf.getParam();

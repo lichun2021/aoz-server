@@ -49,12 +49,15 @@ public class UserMiniGameService {
     public void processLogin(UserInfo user) {
         UserMiniGame mg = getUserMineGame(user.getId());
         UserInfoExt userInfoExt = AccountExtService.instance.findUserInfoExt(user.getId());
-        boolean newCond = userInfoExt.getTutorialIndex() > 0;
+        boolean newCond = userInfoExt == null || userInfoExt.getTutorialIndex() > 0;
         if (mg == null) {
             mg = new UserMiniGame();
             mg.setUserId(user.getId());
             mg.setGameType(newCond ? 1 : 0);
             this.create(mg);
+        } else if (newCond && mg.getGameType() <= 0) {
+            mg.setGameType(1);
+            this.update(mg);
         }
     }
 
