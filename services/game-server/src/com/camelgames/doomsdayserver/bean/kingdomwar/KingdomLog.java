@@ -39,7 +39,7 @@ public class KingdomLog extends EntryObject implements SqlObject {
 
     @Override
     public String[] getEntryColunms() {
-        return new String[] { "war_id", "alliane_id", "king_id", "chief_id", "appointment_time" };
+        return new String[] { "war_id", "alliance_id", "king_id", "chief_id", "appointment_time" };
     }
 
     @Override

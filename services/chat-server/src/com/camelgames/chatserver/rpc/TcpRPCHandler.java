@@ -39,7 +39,7 @@ public class TcpRPCHandler implements IoHandler {
                 context.begin();
                 Integer serverId = (Integer) session.getAttribute(ServerProtocol.key);
                 if (serverId != null) {
-                    WorldServerManager.instance.setOffline(serverId);
+                    WorldServerManager.instance.setOffline(serverId, session);
                 } else {
                     LoggerService.info("session close {}", session.getId());
                 }

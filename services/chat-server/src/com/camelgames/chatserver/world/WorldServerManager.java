@@ -48,16 +48,24 @@ public class WorldServerManager extends WorldEntityProcessor<WorldServer> {
     }
 
     public void setOffline(long serverId) {
-        WorldServer server = getServerWrite(serverId);
-        if (server != null) {
-            server.setOffline();
-        }
+        setOffline(serverId, null);
+    }
 
-        IoSession session = server.getIoSession();
-        if (session == null) {
+    public void setOffline(long serverId, IoSession closingSession) {
+        WorldServer server = getServerWrite(serverId);
+        if (server == null) {
+            return;
+        }
+        IoSession curSession = server.getIoSession();
+        if (closingSession != null && curSession != null && curSession != closingSession) {
+            LoggerService.debug("server:{} ignore stale session close {}, active session is {}", new Object[] { serverId, closingSession, curSession });
+            return;
+        }
+        server.setOffline();
+        if (curSession == null) {
             LoggerService.debug("server:{} offline no old session", new Object[] { serverId });
         } else {
-            LoggerService.debug("server:{} offline session {}", new Object[] { serverId, session });
+            LoggerService.debug("server:{} offline session {}", new Object[] { serverId, curSession });
         }
     }
 

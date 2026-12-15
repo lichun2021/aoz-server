@@ -20,10 +20,13 @@ public class WorldServer extends WorldEntity {
     }
 
     public void setOnline(IoSession session) {
-        setOffline();
+        IoSession old = this.session;
         this.session = session;
-        session.setAttribute(ServerProtocol.key, serverId);
+        session.setAttribute(ServerProtocol.key, serverId.intValue());
         this.lastSyncTime = Time.nowInt();
+        if (old != null && old != session && old.isConnected()) {
+            old.close(true);
+        }
     }
 
     public boolean isOnline() {
