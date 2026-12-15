@@ -1,0 +1,685 @@
+{
+  "version": "1.3.885-batch3-p2",
+  "sheep": {
+    "maxPower": 20,
+    "maxDailyAttempts": 10,
+    "buyPowerCostMojo": 50,
+    "buyPowerGain": 5,
+    "levels": [
+      {
+        "levelId": 1,
+        "name": "第一关·破晓试炼",
+        "pairCount": 3,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 50
+          },
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "levelId": 2,
+        "name": "第二关·废墟迷局",
+        "pairCount": 4,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 80
+          },
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "levelId": 3,
+        "name": "第三关·终极羊群",
+        "pairCount": 5,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 120
+          },
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "quests": [
+      {
+        "taskId": 1,
+        "name": "完成1次羊群关卡消除",
+        "target": 1,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "taskId": 2,
+        "name": "累计通关1个关卡",
+        "target": 1,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 40
+          }
+        ]
+      },
+      {
+        "taskId": 3,
+        "name": "累计通关3个关卡",
+        "target": 3,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "pinball": {
+    "drawCostMojo": 50,
+    "bpUnlockCostMojo": 300,
+    "scoreRewards": [
+      {
+        "score": 100,
+        "threshold": 100,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "score": 300,
+        "threshold": 300,
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "score": 600,
+        "threshold": 600,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 80
+          }
+        ]
+      },
+      {
+        "score": 1000,
+        "threshold": 1000,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "bpRewards": [
+      {
+        "gid": 1,
+        "name": "弹珠战令1阶",
+        "threshold": 100,
+        "rewards": [
+          {
+            "gid": 67240022,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "gid": 2,
+        "name": "弹珠战令2阶",
+        "threshold": 300,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 60
+          }
+        ]
+      },
+      {
+        "gid": 3,
+        "name": "弹珠战令3阶",
+        "threshold": 600,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 5
+          }
+        ]
+      },
+      {
+        "gid": 4,
+        "name": "弹珠战令4阶",
+        "threshold": 1000,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "shopItems": [
+      {
+        "id": 1,
+        "name": "建筑加速5分钟",
+        "costScore": 50,
+        "maxStock": 10,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "招募加速5分钟",
+        "costScore": 60,
+        "maxStock": 10,
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "通用加速5分钟",
+        "costScore": 80,
+        "maxStock": 5,
+        "rewards": [
+          {
+            "gid": 67240022,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "高级招募令",
+        "costScore": 150,
+        "maxStock": 3,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "digOres": {
+    "digCostMojo": 30,
+    "bpUnlockCostMojo": 300,
+    "depthRewards": [
+      {
+        "depth": 3,
+        "threshold": 3,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "depth": 6,
+        "threshold": 6,
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "depth": 10,
+        "threshold": 10,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 100
+          }
+        ]
+      },
+      {
+        "depth": 15,
+        "threshold": 15,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "scoreRewards": [
+      {
+        "score": 100,
+        "threshold": 100,
+        "rewards": [
+          {
+            "gid": 67240110,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "score": 300,
+        "threshold": 300,
+        "rewards": [
+          {
+            "gid": 67240092,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "score": 600,
+        "threshold": 600,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 80
+          }
+        ]
+      },
+      {
+        "score": 1000,
+        "threshold": 1000,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "dtStages": [
+      {
+        "level": 1,
+        "threshold": 1,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "threshold": 2,
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "threshold": 3,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 60
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "threshold": 4,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "tlous": {
+    "maxDailyAttempts": 20,
+    "mainStages": [
+      {
+        "stage": 1,
+        "name": "末日求生第1关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 5000
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "末日求生第2关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 5000
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "末日求生第3关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 5000
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "末日求生第4关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 5000
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "末日求生第5关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 5000
+          }
+        ]
+      },
+      {
+        "stage": 6,
+        "name": "末日求生第6关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 1200
+          }
+        ]
+      }
+    ],
+    "challStages": [
+      {
+        "stage": 1,
+        "name": "极限挑战I-1",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "极限挑战I-2",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "极限挑战II-1",
+        "groupId": 2,
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 80
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "极限挑战II-2",
+        "groupId": 2,
+        "rewards": [
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "challGroups": [
+      {
+        "groupId": 1,
+        "name": "第一战区挑战宝箱",
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 100
+          },
+          {
+            "gid": 67240022,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "groupId": 2,
+        "name": "第二战区挑战宝箱",
+        "rewards": [
+          {
+            "gid": 67174413,
+            "level": 0,
+            "count": 150
+          },
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "glevelStages": [
+      {
+        "stage": 1,
+        "name": "末日试炼第1关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 10000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 10000
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "末日试炼第2关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 10000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 10000
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "末日试炼第3关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 11000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 11000
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "末日试炼第4关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 11000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 11000
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "末日试炼第5关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 6,
+        "name": "末日试炼第6关",
+        "groupId": 1,
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 1200
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 24000
+          }
+        ]
+      }
+    ]
+  }
+}

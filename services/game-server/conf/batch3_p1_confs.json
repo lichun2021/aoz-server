@@ -1,0 +1,6465 @@
+{
+  "version": "1.3.885-batch3-p1",
+  "warplaneEquips": [
+    {
+      "equipId": 101580802,
+      "name": "脉冲推进翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 771,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        },
+        {
+          "lv": 1,
+          "power": 1547,
+          "costItemGid": 67240456,
+          "costCount": 48,
+          "costMojo": 48
+        },
+        {
+          "lv": 2,
+          "power": 2327,
+          "costItemGid": 67240456,
+          "costCount": 56,
+          "costMojo": 56
+        },
+        {
+          "lv": 3,
+          "power": 3112,
+          "costItemGid": 67240456,
+          "costCount": 64,
+          "costMojo": 64
+        },
+        {
+          "lv": 4,
+          "power": 3901,
+          "costItemGid": 67240456,
+          "costCount": 72,
+          "costMojo": 72
+        },
+        {
+          "lv": 5,
+          "power": 4695,
+          "costItemGid": 67240456,
+          "costCount": 80,
+          "costMojo": 80
+        },
+        {
+          "lv": 6,
+          "power": 5493,
+          "costItemGid": 67240456,
+          "costCount": 88,
+          "costMojo": 88
+        },
+        {
+          "lv": 7,
+          "power": 6296,
+          "costItemGid": 67240456,
+          "costCount": 96,
+          "costMojo": 96
+        },
+        {
+          "lv": 8,
+          "power": 7103,
+          "costItemGid": 67240456,
+          "costCount": 104,
+          "costMojo": 104
+        },
+        {
+          "lv": 9,
+          "power": 7915,
+          "costItemGid": 67240456,
+          "costCount": 112,
+          "costMojo": 112
+        },
+        {
+          "lv": 10,
+          "power": 8731,
+          "costItemGid": 67240456,
+          "costCount": 120,
+          "costMojo": 120
+        },
+        {
+          "lv": 11,
+          "power": 9551,
+          "costItemGid": 67240456,
+          "costCount": 128,
+          "costMojo": 128
+        },
+        {
+          "lv": 12,
+          "power": 10376,
+          "costItemGid": 67240456,
+          "costCount": 136,
+          "costMojo": 136
+        },
+        {
+          "lv": 13,
+          "power": 11205,
+          "costItemGid": 67240456,
+          "costCount": 144,
+          "costMojo": 144
+        },
+        {
+          "lv": 14,
+          "power": 12039,
+          "costItemGid": 67240456,
+          "costCount": 156,
+          "costMojo": 156
+        },
+        {
+          "lv": 15,
+          "power": 12877,
+          "costItemGid": 67240456,
+          "costCount": 166,
+          "costMojo": 166
+        },
+        {
+          "lv": 16,
+          "power": 13720,
+          "costItemGid": 67240456,
+          "costCount": 176,
+          "costMojo": 176
+        },
+        {
+          "lv": 17,
+          "power": 14567,
+          "costItemGid": 67240456,
+          "costCount": 186,
+          "costMojo": 186
+        },
+        {
+          "lv": 18,
+          "power": 15419,
+          "costItemGid": 67240456,
+          "costCount": 196,
+          "costMojo": 196
+        },
+        {
+          "lv": 19,
+          "power": 16275,
+          "costItemGid": 67240456,
+          "costCount": 206,
+          "costMojo": 206
+        },
+        {
+          "lv": 20,
+          "power": 17136,
+          "costItemGid": 67240456,
+          "costCount": 216,
+          "costMojo": 216
+        },
+        {
+          "lv": 21,
+          "power": 18001,
+          "costItemGid": 67240456,
+          "costCount": 226,
+          "costMojo": 226
+        },
+        {
+          "lv": 22,
+          "power": 18870,
+          "costItemGid": 67240456,
+          "costCount": 236,
+          "costMojo": 236
+        },
+        {
+          "lv": 23,
+          "power": 19744,
+          "costItemGid": 67240456,
+          "costCount": 246,
+          "costMojo": 246
+        },
+        {
+          "lv": 24,
+          "power": 20622,
+          "costItemGid": 67240456,
+          "costCount": 278,
+          "costMojo": 278
+        },
+        {
+          "lv": 25,
+          "power": 21505,
+          "costItemGid": 67240456,
+          "costCount": 328,
+          "costMojo": 328
+        },
+        {
+          "lv": 26,
+          "power": 22392,
+          "costItemGid": 67240456,
+          "costCount": 378,
+          "costMojo": 378
+        },
+        {
+          "lv": 27,
+          "power": 23284,
+          "costItemGid": 67240456,
+          "costCount": 428,
+          "costMojo": 428
+        },
+        {
+          "lv": 28,
+          "power": 24180,
+          "costItemGid": 67240456,
+          "costCount": 478,
+          "costMojo": 478
+        },
+        {
+          "lv": 29,
+          "power": 25081,
+          "costItemGid": 67240456,
+          "costCount": 528,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 25986,
+          "costItemGid": 67240456,
+          "costCount": 578,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 26896,
+          "costItemGid": 67240456,
+          "costCount": 628,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 27810,
+          "costItemGid": 67240456,
+          "costCount": 678,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 28729,
+          "costItemGid": 67240456,
+          "costCount": 728,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 29652,
+          "costItemGid": 67240456,
+          "costCount": 780,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 30579,
+          "costItemGid": 67240456,
+          "costCount": 830,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 31511,
+          "costItemGid": 67240456,
+          "costCount": 880,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 32447,
+          "costItemGid": 67240456,
+          "costCount": 930,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 33388,
+          "costItemGid": 67240456,
+          "costCount": 980,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 34333,
+          "costItemGid": 67240456,
+          "costCount": 1030,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 35283,
+          "costItemGid": 67240456,
+          "costCount": 1080,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 36237,
+          "costItemGid": 67240456,
+          "costCount": 1130,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 37196,
+          "costItemGid": 67240456,
+          "costCount": 1180,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 38159,
+          "costItemGid": 67240456,
+          "costCount": 1230,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 39127,
+          "costItemGid": 67240456,
+          "costCount": 1240,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 40099,
+          "costItemGid": 67240456,
+          "costCount": 1300,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 41075,
+          "costItemGid": 67240456,
+          "costCount": 1360,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 42056,
+          "costItemGid": 67240456,
+          "costCount": 1420,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 43041,
+          "costItemGid": 67240456,
+          "costCount": 1480,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 44031,
+          "costItemGid": 67240456,
+          "costCount": 1540,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 45025,
+          "costItemGid": 67240456,
+          "costCount": 1600,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 46024,
+          "costItemGid": 67240456,
+          "costCount": 1660,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 47027,
+          "costItemGid": 67240456,
+          "costCount": 1720,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 48035,
+          "costItemGid": 67240456,
+          "costCount": 1780,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 49047,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    },
+    {
+      "equipId": 101580803,
+      "name": "电磁护盾翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1111,
+          "costItemGid": 67240456,
+          "costCount": 58,
+          "costMojo": 58
+        },
+        {
+          "lv": 1,
+          "power": 2228,
+          "costItemGid": 67240456,
+          "costCount": 69,
+          "costMojo": 69
+        },
+        {
+          "lv": 2,
+          "power": 3352,
+          "costItemGid": 67240456,
+          "costCount": 81,
+          "costMojo": 81
+        },
+        {
+          "lv": 3,
+          "power": 4482,
+          "costItemGid": 67240456,
+          "costCount": 92,
+          "costMojo": 92
+        },
+        {
+          "lv": 4,
+          "power": 5618,
+          "costItemGid": 67240456,
+          "costCount": 104,
+          "costMojo": 104
+        },
+        {
+          "lv": 5,
+          "power": 6761,
+          "costItemGid": 67240456,
+          "costCount": 115,
+          "costMojo": 115
+        },
+        {
+          "lv": 6,
+          "power": 7910,
+          "costItemGid": 67240456,
+          "costCount": 127,
+          "costMojo": 127
+        },
+        {
+          "lv": 7,
+          "power": 9066,
+          "costItemGid": 67240456,
+          "costCount": 138,
+          "costMojo": 138
+        },
+        {
+          "lv": 8,
+          "power": 10228,
+          "costItemGid": 67240456,
+          "costCount": 150,
+          "costMojo": 150
+        },
+        {
+          "lv": 9,
+          "power": 11397,
+          "costItemGid": 67240456,
+          "costCount": 161,
+          "costMojo": 161
+        },
+        {
+          "lv": 10,
+          "power": 12572,
+          "costItemGid": 67240456,
+          "costCount": 173,
+          "costMojo": 173
+        },
+        {
+          "lv": 11,
+          "power": 13753,
+          "costItemGid": 67240456,
+          "costCount": 184,
+          "costMojo": 184
+        },
+        {
+          "lv": 12,
+          "power": 14941,
+          "costItemGid": 67240456,
+          "costCount": 196,
+          "costMojo": 196
+        },
+        {
+          "lv": 13,
+          "power": 16135,
+          "costItemGid": 67240456,
+          "costCount": 207,
+          "costMojo": 207
+        },
+        {
+          "lv": 14,
+          "power": 17336,
+          "costItemGid": 67240456,
+          "costCount": 225,
+          "costMojo": 225
+        },
+        {
+          "lv": 15,
+          "power": 18543,
+          "costItemGid": 67240456,
+          "costCount": 239,
+          "costMojo": 239
+        },
+        {
+          "lv": 16,
+          "power": 19757,
+          "costItemGid": 67240456,
+          "costCount": 253,
+          "costMojo": 253
+        },
+        {
+          "lv": 17,
+          "power": 20977,
+          "costItemGid": 67240456,
+          "costCount": 268,
+          "costMojo": 268
+        },
+        {
+          "lv": 18,
+          "power": 22203,
+          "costItemGid": 67240456,
+          "costCount": 282,
+          "costMojo": 282
+        },
+        {
+          "lv": 19,
+          "power": 23436,
+          "costItemGid": 67240456,
+          "costCount": 297,
+          "costMojo": 297
+        },
+        {
+          "lv": 20,
+          "power": 24675,
+          "costItemGid": 67240456,
+          "costCount": 311,
+          "costMojo": 311
+        },
+        {
+          "lv": 21,
+          "power": 25921,
+          "costItemGid": 67240456,
+          "costCount": 325,
+          "costMojo": 325
+        },
+        {
+          "lv": 22,
+          "power": 27173,
+          "costItemGid": 67240456,
+          "costCount": 340,
+          "costMojo": 340
+        },
+        {
+          "lv": 23,
+          "power": 28431,
+          "costItemGid": 67240456,
+          "costCount": 354,
+          "costMojo": 354
+        },
+        {
+          "lv": 24,
+          "power": 29696,
+          "costItemGid": 67240456,
+          "costCount": 400,
+          "costMojo": 400
+        },
+        {
+          "lv": 25,
+          "power": 30967,
+          "costItemGid": 67240456,
+          "costCount": 472,
+          "costMojo": 472
+        },
+        {
+          "lv": 26,
+          "power": 32245,
+          "costItemGid": 67240456,
+          "costCount": 544,
+          "costMojo": 500
+        },
+        {
+          "lv": 27,
+          "power": 33529,
+          "costItemGid": 67240456,
+          "costCount": 616,
+          "costMojo": 500
+        },
+        {
+          "lv": 28,
+          "power": 34820,
+          "costItemGid": 67240456,
+          "costCount": 688,
+          "costMojo": 500
+        },
+        {
+          "lv": 29,
+          "power": 36117,
+          "costItemGid": 67240456,
+          "costCount": 760,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 37420,
+          "costItemGid": 67240456,
+          "costCount": 832,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 38730,
+          "costItemGid": 67240456,
+          "costCount": 904,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 40046,
+          "costItemGid": 67240456,
+          "costCount": 976,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 41369,
+          "costItemGid": 67240456,
+          "costCount": 1048,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 42698,
+          "costItemGid": 67240456,
+          "costCount": 1123,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 44034,
+          "costItemGid": 67240456,
+          "costCount": 1195,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 45376,
+          "costItemGid": 67240456,
+          "costCount": 1267,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 46724,
+          "costItemGid": 67240456,
+          "costCount": 1339,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 48079,
+          "costItemGid": 67240456,
+          "costCount": 1411,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 49440,
+          "costItemGid": 67240456,
+          "costCount": 1483,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 50808,
+          "costItemGid": 67240456,
+          "costCount": 1555,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 52182,
+          "costItemGid": 67240456,
+          "costCount": 1627,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 53562,
+          "costItemGid": 67240456,
+          "costCount": 1699,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 54949,
+          "costItemGid": 67240456,
+          "costCount": 1771,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 56342,
+          "costItemGid": 67240456,
+          "costCount": 1786,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 57742,
+          "costItemGid": 67240456,
+          "costCount": 1872,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 59148,
+          "costItemGid": 67240456,
+          "costCount": 1958,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 60561,
+          "costItemGid": 67240456,
+          "costCount": 2045,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 61980,
+          "costItemGid": 67240456,
+          "costCount": 2131,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 63405,
+          "costItemGid": 67240456,
+          "costCount": 2218,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 64837,
+          "costItemGid": 67240456,
+          "costCount": 2304,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 66275,
+          "costItemGid": 67240456,
+          "costCount": 2390,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 67720,
+          "costItemGid": 67240456,
+          "costCount": 2477,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 69171,
+          "costItemGid": 67240456,
+          "costCount": 2563,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 70629,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    },
+    {
+      "equipId": 101580804,
+      "name": "光棱瞄准翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 926,
+          "costItemGid": 67240456,
+          "costCount": 48,
+          "costMojo": 48
+        },
+        {
+          "lv": 1,
+          "power": 1857,
+          "costItemGid": 67240456,
+          "costCount": 58,
+          "costMojo": 58
+        },
+        {
+          "lv": 2,
+          "power": 2793,
+          "costItemGid": 67240456,
+          "costCount": 67,
+          "costMojo": 67
+        },
+        {
+          "lv": 3,
+          "power": 3735,
+          "costItemGid": 67240456,
+          "costCount": 77,
+          "costMojo": 77
+        },
+        {
+          "lv": 4,
+          "power": 4682,
+          "costItemGid": 67240456,
+          "costCount": 86,
+          "costMojo": 86
+        },
+        {
+          "lv": 5,
+          "power": 5634,
+          "costItemGid": 67240456,
+          "costCount": 96,
+          "costMojo": 96
+        },
+        {
+          "lv": 6,
+          "power": 6592,
+          "costItemGid": 67240456,
+          "costCount": 106,
+          "costMojo": 106
+        },
+        {
+          "lv": 7,
+          "power": 7555,
+          "costItemGid": 67240456,
+          "costCount": 115,
+          "costMojo": 115
+        },
+        {
+          "lv": 8,
+          "power": 8523,
+          "costItemGid": 67240456,
+          "costCount": 125,
+          "costMojo": 125
+        },
+        {
+          "lv": 9,
+          "power": 9497,
+          "costItemGid": 67240456,
+          "costCount": 134,
+          "costMojo": 134
+        },
+        {
+          "lv": 10,
+          "power": 10476,
+          "costItemGid": 67240456,
+          "costCount": 144,
+          "costMojo": 144
+        },
+        {
+          "lv": 11,
+          "power": 11461,
+          "costItemGid": 67240456,
+          "costCount": 154,
+          "costMojo": 154
+        },
+        {
+          "lv": 12,
+          "power": 12451,
+          "costItemGid": 67240456,
+          "costCount": 163,
+          "costMojo": 163
+        },
+        {
+          "lv": 13,
+          "power": 13446,
+          "costItemGid": 67240456,
+          "costCount": 173,
+          "costMojo": 173
+        },
+        {
+          "lv": 14,
+          "power": 14447,
+          "costItemGid": 67240456,
+          "costCount": 187,
+          "costMojo": 187
+        },
+        {
+          "lv": 15,
+          "power": 15453,
+          "costItemGid": 67240456,
+          "costCount": 199,
+          "costMojo": 199
+        },
+        {
+          "lv": 16,
+          "power": 16464,
+          "costItemGid": 67240456,
+          "costCount": 211,
+          "costMojo": 211
+        },
+        {
+          "lv": 17,
+          "power": 17481,
+          "costItemGid": 67240456,
+          "costCount": 223,
+          "costMojo": 223
+        },
+        {
+          "lv": 18,
+          "power": 18503,
+          "costItemGid": 67240456,
+          "costCount": 235,
+          "costMojo": 235
+        },
+        {
+          "lv": 19,
+          "power": 19530,
+          "costItemGid": 67240456,
+          "costCount": 247,
+          "costMojo": 247
+        },
+        {
+          "lv": 20,
+          "power": 20563,
+          "costItemGid": 67240456,
+          "costCount": 259,
+          "costMojo": 259
+        },
+        {
+          "lv": 21,
+          "power": 21601,
+          "costItemGid": 67240456,
+          "costCount": 271,
+          "costMojo": 271
+        },
+        {
+          "lv": 22,
+          "power": 22644,
+          "costItemGid": 67240456,
+          "costCount": 283,
+          "costMojo": 283
+        },
+        {
+          "lv": 23,
+          "power": 23693,
+          "costItemGid": 67240456,
+          "costCount": 295,
+          "costMojo": 295
+        },
+        {
+          "lv": 24,
+          "power": 24747,
+          "costItemGid": 67240456,
+          "costCount": 334,
+          "costMojo": 334
+        },
+        {
+          "lv": 25,
+          "power": 25806,
+          "costItemGid": 67240456,
+          "costCount": 394,
+          "costMojo": 394
+        },
+        {
+          "lv": 26,
+          "power": 26871,
+          "costItemGid": 67240456,
+          "costCount": 454,
+          "costMojo": 454
+        },
+        {
+          "lv": 27,
+          "power": 27941,
+          "costItemGid": 67240456,
+          "costCount": 514,
+          "costMojo": 500
+        },
+        {
+          "lv": 28,
+          "power": 29016,
+          "costItemGid": 67240456,
+          "costCount": 574,
+          "costMojo": 500
+        },
+        {
+          "lv": 29,
+          "power": 30097,
+          "costItemGid": 67240456,
+          "costCount": 634,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 31183,
+          "costItemGid": 67240456,
+          "costCount": 694,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 32275,
+          "costItemGid": 67240456,
+          "costCount": 754,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 33372,
+          "costItemGid": 67240456,
+          "costCount": 814,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 34474,
+          "costItemGid": 67240456,
+          "costCount": 874,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 35582,
+          "costItemGid": 67240456,
+          "costCount": 936,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 36695,
+          "costItemGid": 67240456,
+          "costCount": 996,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 37813,
+          "costItemGid": 67240456,
+          "costCount": 1056,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 38937,
+          "costItemGid": 67240456,
+          "costCount": 1116,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 40066,
+          "costItemGid": 67240456,
+          "costCount": 1176,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 41200,
+          "costItemGid": 67240456,
+          "costCount": 1236,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 42340,
+          "costItemGid": 67240456,
+          "costCount": 1296,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 43485,
+          "costItemGid": 67240456,
+          "costCount": 1356,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 44635,
+          "costItemGid": 67240456,
+          "costCount": 1416,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 45791,
+          "costItemGid": 67240456,
+          "costCount": 1476,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 46952,
+          "costItemGid": 67240456,
+          "costCount": 1488,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 48118,
+          "costItemGid": 67240456,
+          "costCount": 1560,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 49290,
+          "costItemGid": 67240456,
+          "costCount": 1632,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 50467,
+          "costItemGid": 67240456,
+          "costCount": 1704,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 51649,
+          "costItemGid": 67240456,
+          "costCount": 1776,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 52837,
+          "costItemGid": 67240456,
+          "costCount": 1848,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 54030,
+          "costItemGid": 67240456,
+          "costCount": 1920,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 55229,
+          "costItemGid": 67240456,
+          "costCount": 1992,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 56433,
+          "costItemGid": 67240456,
+          "costCount": 2064,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 57642,
+          "costItemGid": 67240456,
+          "costCount": 2136,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 58857,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    },
+    {
+      "equipId": 101580805,
+      "name": "核能反应翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1334,
+          "costItemGid": 67240456,
+          "costCount": 69,
+          "costMojo": 69
+        },
+        {
+          "lv": 1,
+          "power": 2676,
+          "costItemGid": 67240456,
+          "costCount": 83,
+          "costMojo": 83
+        },
+        {
+          "lv": 2,
+          "power": 4026,
+          "costItemGid": 67240456,
+          "costCount": 97,
+          "costMojo": 97
+        },
+        {
+          "lv": 3,
+          "power": 5384,
+          "costItemGid": 67240456,
+          "costCount": 111,
+          "costMojo": 111
+        },
+        {
+          "lv": 4,
+          "power": 6749,
+          "costItemGid": 67240456,
+          "costCount": 125,
+          "costMojo": 125
+        },
+        {
+          "lv": 5,
+          "power": 8122,
+          "costItemGid": 67240456,
+          "costCount": 138,
+          "costMojo": 138
+        },
+        {
+          "lv": 6,
+          "power": 9503,
+          "costItemGid": 67240456,
+          "costCount": 152,
+          "costMojo": 152
+        },
+        {
+          "lv": 7,
+          "power": 10891,
+          "costItemGid": 67240456,
+          "costCount": 166,
+          "costMojo": 166
+        },
+        {
+          "lv": 8,
+          "power": 12287,
+          "costItemGid": 67240456,
+          "costCount": 180,
+          "costMojo": 180
+        },
+        {
+          "lv": 9,
+          "power": 13691,
+          "costItemGid": 67240456,
+          "costCount": 194,
+          "costMojo": 194
+        },
+        {
+          "lv": 10,
+          "power": 15103,
+          "costItemGid": 67240456,
+          "costCount": 208,
+          "costMojo": 208
+        },
+        {
+          "lv": 11,
+          "power": 16522,
+          "costItemGid": 67240456,
+          "costCount": 221,
+          "costMojo": 221
+        },
+        {
+          "lv": 12,
+          "power": 17949,
+          "costItemGid": 67240456,
+          "costCount": 235,
+          "costMojo": 235
+        },
+        {
+          "lv": 13,
+          "power": 19384,
+          "costItemGid": 67240456,
+          "costCount": 249,
+          "costMojo": 249
+        },
+        {
+          "lv": 14,
+          "power": 20826,
+          "costItemGid": 67240456,
+          "costCount": 270,
+          "costMojo": 270
+        },
+        {
+          "lv": 15,
+          "power": 22276,
+          "costItemGid": 67240456,
+          "costCount": 287,
+          "costMojo": 287
+        },
+        {
+          "lv": 16,
+          "power": 23734,
+          "costItemGid": 67240456,
+          "costCount": 304,
+          "costMojo": 304
+        },
+        {
+          "lv": 17,
+          "power": 25200,
+          "costItemGid": 67240456,
+          "costCount": 322,
+          "costMojo": 322
+        },
+        {
+          "lv": 18,
+          "power": 26673,
+          "costItemGid": 67240456,
+          "costCount": 339,
+          "costMojo": 339
+        },
+        {
+          "lv": 19,
+          "power": 28154,
+          "costItemGid": 67240456,
+          "costCount": 356,
+          "costMojo": 356
+        },
+        {
+          "lv": 20,
+          "power": 29643,
+          "costItemGid": 67240456,
+          "costCount": 374,
+          "costMojo": 374
+        },
+        {
+          "lv": 21,
+          "power": 31139,
+          "costItemGid": 67240456,
+          "costCount": 391,
+          "costMojo": 391
+        },
+        {
+          "lv": 22,
+          "power": 32643,
+          "costItemGid": 67240456,
+          "costCount": 408,
+          "costMojo": 408
+        },
+        {
+          "lv": 23,
+          "power": 34155,
+          "costItemGid": 67240456,
+          "costCount": 426,
+          "costMojo": 426
+        },
+        {
+          "lv": 24,
+          "power": 35675,
+          "costItemGid": 67240456,
+          "costCount": 481,
+          "costMojo": 481
+        },
+        {
+          "lv": 25,
+          "power": 37202,
+          "costItemGid": 67240456,
+          "costCount": 567,
+          "costMojo": 500
+        },
+        {
+          "lv": 26,
+          "power": 38737,
+          "costItemGid": 67240456,
+          "costCount": 654,
+          "costMojo": 500
+        },
+        {
+          "lv": 27,
+          "power": 40280,
+          "costItemGid": 67240456,
+          "costCount": 740,
+          "costMojo": 500
+        },
+        {
+          "lv": 28,
+          "power": 41830,
+          "costItemGid": 67240456,
+          "costCount": 827,
+          "costMojo": 500
+        },
+        {
+          "lv": 29,
+          "power": 43388,
+          "costItemGid": 67240456,
+          "costCount": 913,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 44954,
+          "costItemGid": 67240456,
+          "costCount": 1000,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 46528,
+          "costItemGid": 67240456,
+          "costCount": 1086,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 48109,
+          "costItemGid": 67240456,
+          "costCount": 1173,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 49698,
+          "costItemGid": 67240456,
+          "costCount": 1259,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 51295,
+          "costItemGid": 67240456,
+          "costCount": 1349,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 52899,
+          "costItemGid": 67240456,
+          "costCount": 1436,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 54511,
+          "costItemGid": 67240456,
+          "costCount": 1522,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 56131,
+          "costItemGid": 67240456,
+          "costCount": 1609,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 57759,
+          "costItemGid": 67240456,
+          "costCount": 1695,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 59394,
+          "costItemGid": 67240456,
+          "costCount": 1782,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 61037,
+          "costItemGid": 67240456,
+          "costCount": 1868,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 62688,
+          "costItemGid": 67240456,
+          "costCount": 1955,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 64346,
+          "costItemGid": 67240456,
+          "costCount": 2041,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 66012,
+          "costItemGid": 67240456,
+          "costCount": 2128,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 67686,
+          "costItemGid": 67240456,
+          "costCount": 2145,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 69368,
+          "costItemGid": 67240456,
+          "costCount": 2249,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 71057,
+          "costItemGid": 67240456,
+          "costCount": 2353,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 72754,
+          "costItemGid": 67240456,
+          "costCount": 2457,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 74459,
+          "costItemGid": 67240456,
+          "costCount": 2560,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 76171,
+          "costItemGid": 67240456,
+          "costCount": 2664,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 77891,
+          "costItemGid": 67240456,
+          "costCount": 2768,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 79619,
+          "costItemGid": 67240456,
+          "costCount": 2872,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 81355,
+          "costItemGid": 67240456,
+          "costCount": 2976,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 83098,
+          "costItemGid": 67240456,
+          "costCount": 3079,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 84849,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    },
+    {
+      "equipId": 101580806,
+      "name": "超导拦截翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1604,
+          "costItemGid": 67240456,
+          "costCount": 83,
+          "costMojo": 83
+        },
+        {
+          "lv": 1,
+          "power": 3218,
+          "costItemGid": 67240456,
+          "costCount": 100,
+          "costMojo": 100
+        },
+        {
+          "lv": 2,
+          "power": 4841,
+          "costItemGid": 67240456,
+          "costCount": 116,
+          "costMojo": 116
+        },
+        {
+          "lv": 3,
+          "power": 6473,
+          "costItemGid": 67240456,
+          "costCount": 133,
+          "costMojo": 133
+        },
+        {
+          "lv": 4,
+          "power": 8115,
+          "costItemGid": 67240456,
+          "costCount": 150,
+          "costMojo": 150
+        },
+        {
+          "lv": 5,
+          "power": 9766,
+          "costItemGid": 67240456,
+          "costCount": 166,
+          "costMojo": 166
+        },
+        {
+          "lv": 6,
+          "power": 11426,
+          "costItemGid": 67240456,
+          "costCount": 183,
+          "costMojo": 183
+        },
+        {
+          "lv": 7,
+          "power": 13095,
+          "costItemGid": 67240456,
+          "costCount": 200,
+          "costMojo": 200
+        },
+        {
+          "lv": 8,
+          "power": 14774,
+          "costItemGid": 67240456,
+          "costCount": 216,
+          "costMojo": 216
+        },
+        {
+          "lv": 9,
+          "power": 16462,
+          "costItemGid": 67240456,
+          "costCount": 233,
+          "costMojo": 233
+        },
+        {
+          "lv": 10,
+          "power": 18159,
+          "costItemGid": 67240456,
+          "costCount": 250,
+          "costMojo": 250
+        },
+        {
+          "lv": 11,
+          "power": 19865,
+          "costItemGid": 67240456,
+          "costCount": 266,
+          "costMojo": 266
+        },
+        {
+          "lv": 12,
+          "power": 21581,
+          "costItemGid": 67240456,
+          "costCount": 283,
+          "costMojo": 283
+        },
+        {
+          "lv": 13,
+          "power": 23306,
+          "costItemGid": 67240456,
+          "costCount": 300,
+          "costMojo": 300
+        },
+        {
+          "lv": 14,
+          "power": 25040,
+          "costItemGid": 67240456,
+          "costCount": 324,
+          "costMojo": 324
+        },
+        {
+          "lv": 15,
+          "power": 26784,
+          "costItemGid": 67240456,
+          "costCount": 345,
+          "costMojo": 345
+        },
+        {
+          "lv": 16,
+          "power": 28537,
+          "costItemGid": 67240456,
+          "costCount": 366,
+          "costMojo": 366
+        },
+        {
+          "lv": 17,
+          "power": 30299,
+          "costItemGid": 67240456,
+          "costCount": 387,
+          "costMojo": 387
+        },
+        {
+          "lv": 18,
+          "power": 32070,
+          "costItemGid": 67240456,
+          "costCount": 408,
+          "costMojo": 408
+        },
+        {
+          "lv": 19,
+          "power": 33851,
+          "costItemGid": 67240456,
+          "costCount": 428,
+          "costMojo": 428
+        },
+        {
+          "lv": 20,
+          "power": 35641,
+          "costItemGid": 67240456,
+          "costCount": 449,
+          "costMojo": 449
+        },
+        {
+          "lv": 21,
+          "power": 37440,
+          "costItemGid": 67240456,
+          "costCount": 470,
+          "costMojo": 470
+        },
+        {
+          "lv": 22,
+          "power": 39249,
+          "costItemGid": 67240456,
+          "costCount": 491,
+          "costMojo": 491
+        },
+        {
+          "lv": 23,
+          "power": 41067,
+          "costItemGid": 67240456,
+          "costCount": 512,
+          "costMojo": 500
+        },
+        {
+          "lv": 24,
+          "power": 42894,
+          "costItemGid": 67240456,
+          "costCount": 578,
+          "costMojo": 500
+        },
+        {
+          "lv": 25,
+          "power": 44730,
+          "costItemGid": 67240456,
+          "costCount": 682,
+          "costMojo": 500
+        },
+        {
+          "lv": 26,
+          "power": 46576,
+          "costItemGid": 67240456,
+          "costCount": 786,
+          "costMojo": 500
+        },
+        {
+          "lv": 27,
+          "power": 48431,
+          "costItemGid": 67240456,
+          "costCount": 890,
+          "costMojo": 500
+        },
+        {
+          "lv": 28,
+          "power": 50295,
+          "costItemGid": 67240456,
+          "costCount": 994,
+          "costMojo": 500
+        },
+        {
+          "lv": 29,
+          "power": 52168,
+          "costItemGid": 67240456,
+          "costCount": 1098,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 54051,
+          "costItemGid": 67240456,
+          "costCount": 1202,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 55943,
+          "costItemGid": 67240456,
+          "costCount": 1306,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 57844,
+          "costItemGid": 67240456,
+          "costCount": 1410,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 59755,
+          "costItemGid": 67240456,
+          "costCount": 1514,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 61675,
+          "costItemGid": 67240456,
+          "costCount": 1622,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 63604,
+          "costItemGid": 67240456,
+          "costCount": 1726,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 65542,
+          "costItemGid": 67240456,
+          "costCount": 1830,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 67490,
+          "costItemGid": 67240456,
+          "costCount": 1934,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 69447,
+          "costItemGid": 67240456,
+          "costCount": 2038,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 71413,
+          "costItemGid": 67240456,
+          "costCount": 2142,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 73388,
+          "costItemGid": 67240456,
+          "costCount": 2246,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 75373,
+          "costItemGid": 67240456,
+          "costCount": 2350,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 77367,
+          "costItemGid": 67240456,
+          "costCount": 2454,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 79370,
+          "costItemGid": 67240456,
+          "costCount": 2558,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 81383,
+          "costItemGid": 67240456,
+          "costCount": 2579,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 83405,
+          "costItemGid": 67240456,
+          "costCount": 2704,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 85436,
+          "costItemGid": 67240456,
+          "costCount": 2829,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 87476,
+          "costItemGid": 67240456,
+          "costCount": 2954,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 89526,
+          "costItemGid": 67240456,
+          "costCount": 3078,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 91585,
+          "costItemGid": 67240456,
+          "costCount": 3203,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 93653,
+          "costItemGid": 67240456,
+          "costCount": 3328,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 95730,
+          "costItemGid": 67240456,
+          "costCount": 3453,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 97817,
+          "costItemGid": 67240456,
+          "costCount": 3578,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 99913,
+          "costItemGid": 67240456,
+          "costCount": 3702,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 102018,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    },
+    {
+      "equipId": 101580807,
+      "name": "星穹主宰翼",
+      "maxLevel": 55,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1967,
+          "costItemGid": 67240456,
+          "costCount": 102,
+          "costMojo": 102
+        },
+        {
+          "lv": 1,
+          "power": 3945,
+          "costItemGid": 67240456,
+          "costCount": 122,
+          "costMojo": 122
+        },
+        {
+          "lv": 2,
+          "power": 5935,
+          "costItemGid": 67240456,
+          "costCount": 143,
+          "costMojo": 143
+        },
+        {
+          "lv": 3,
+          "power": 7936,
+          "costItemGid": 67240456,
+          "costCount": 163,
+          "costMojo": 163
+        },
+        {
+          "lv": 4,
+          "power": 9949,
+          "costItemGid": 67240456,
+          "costCount": 184,
+          "costMojo": 184
+        },
+        {
+          "lv": 5,
+          "power": 11973,
+          "costItemGid": 67240456,
+          "costCount": 204,
+          "costMojo": 204
+        },
+        {
+          "lv": 6,
+          "power": 14008,
+          "costItemGid": 67240456,
+          "costCount": 224,
+          "costMojo": 224
+        },
+        {
+          "lv": 7,
+          "power": 16055,
+          "costItemGid": 67240456,
+          "costCount": 245,
+          "costMojo": 245
+        },
+        {
+          "lv": 8,
+          "power": 18113,
+          "costItemGid": 67240456,
+          "costCount": 265,
+          "costMojo": 265
+        },
+        {
+          "lv": 9,
+          "power": 20182,
+          "costItemGid": 67240456,
+          "costCount": 286,
+          "costMojo": 286
+        },
+        {
+          "lv": 10,
+          "power": 22263,
+          "costItemGid": 67240456,
+          "costCount": 306,
+          "costMojo": 306
+        },
+        {
+          "lv": 11,
+          "power": 24355,
+          "costItemGid": 67240456,
+          "costCount": 326,
+          "costMojo": 326
+        },
+        {
+          "lv": 12,
+          "power": 26458,
+          "costItemGid": 67240456,
+          "costCount": 347,
+          "costMojo": 347
+        },
+        {
+          "lv": 13,
+          "power": 28573,
+          "costItemGid": 67240456,
+          "costCount": 367,
+          "costMojo": 367
+        },
+        {
+          "lv": 14,
+          "power": 30699,
+          "costItemGid": 67240456,
+          "costCount": 398,
+          "costMojo": 398
+        },
+        {
+          "lv": 15,
+          "power": 32837,
+          "costItemGid": 67240456,
+          "costCount": 423,
+          "costMojo": 423
+        },
+        {
+          "lv": 16,
+          "power": 34986,
+          "costItemGid": 67240456,
+          "costCount": 449,
+          "costMojo": 449
+        },
+        {
+          "lv": 17,
+          "power": 37146,
+          "costItemGid": 67240456,
+          "costCount": 474,
+          "costMojo": 474
+        },
+        {
+          "lv": 18,
+          "power": 39318,
+          "costItemGid": 67240456,
+          "costCount": 500,
+          "costMojo": 500
+        },
+        {
+          "lv": 19,
+          "power": 41501,
+          "costItemGid": 67240456,
+          "costCount": 525,
+          "costMojo": 500
+        },
+        {
+          "lv": 20,
+          "power": 43695,
+          "costItemGid": 67240456,
+          "costCount": 551,
+          "costMojo": 500
+        },
+        {
+          "lv": 21,
+          "power": 45901,
+          "costItemGid": 67240456,
+          "costCount": 576,
+          "costMojo": 500
+        },
+        {
+          "lv": 22,
+          "power": 48118,
+          "costItemGid": 67240456,
+          "costCount": 602,
+          "costMojo": 500
+        },
+        {
+          "lv": 23,
+          "power": 50347,
+          "costItemGid": 67240456,
+          "costCount": 627,
+          "costMojo": 500
+        },
+        {
+          "lv": 24,
+          "power": 52587,
+          "costItemGid": 67240456,
+          "costCount": 709,
+          "costMojo": 500
+        },
+        {
+          "lv": 25,
+          "power": 54838,
+          "costItemGid": 67240456,
+          "costCount": 836,
+          "costMojo": 500
+        },
+        {
+          "lv": 26,
+          "power": 57101,
+          "costItemGid": 67240456,
+          "costCount": 964,
+          "costMojo": 500
+        },
+        {
+          "lv": 27,
+          "power": 59375,
+          "costItemGid": 67240456,
+          "costCount": 1091,
+          "costMojo": 500
+        },
+        {
+          "lv": 28,
+          "power": 61660,
+          "costItemGid": 67240456,
+          "costCount": 1219,
+          "costMojo": 500
+        },
+        {
+          "lv": 29,
+          "power": 63957,
+          "costItemGid": 67240456,
+          "costCount": 1346,
+          "costMojo": 500
+        },
+        {
+          "lv": 30,
+          "power": 66265,
+          "costItemGid": 67240456,
+          "costCount": 1474,
+          "costMojo": 500
+        },
+        {
+          "lv": 31,
+          "power": 68584,
+          "costItemGid": 67240456,
+          "costCount": 1601,
+          "costMojo": 500
+        },
+        {
+          "lv": 32,
+          "power": 70915,
+          "costItemGid": 67240456,
+          "costCount": 1729,
+          "costMojo": 500
+        },
+        {
+          "lv": 33,
+          "power": 73257,
+          "costItemGid": 67240456,
+          "costCount": 1856,
+          "costMojo": 500
+        },
+        {
+          "lv": 34,
+          "power": 75611,
+          "costItemGid": 67240456,
+          "costCount": 1989,
+          "costMojo": 500
+        },
+        {
+          "lv": 35,
+          "power": 77976,
+          "costItemGid": 67240456,
+          "costCount": 2117,
+          "costMojo": 500
+        },
+        {
+          "lv": 36,
+          "power": 80352,
+          "costItemGid": 67240456,
+          "costCount": 2244,
+          "costMojo": 500
+        },
+        {
+          "lv": 37,
+          "power": 82740,
+          "costItemGid": 67240456,
+          "costCount": 2372,
+          "costMojo": 500
+        },
+        {
+          "lv": 38,
+          "power": 85139,
+          "costItemGid": 67240456,
+          "costCount": 2499,
+          "costMojo": 500
+        },
+        {
+          "lv": 39,
+          "power": 87549,
+          "costItemGid": 67240456,
+          "costCount": 2627,
+          "costMojo": 500
+        },
+        {
+          "lv": 40,
+          "power": 89971,
+          "costItemGid": 67240456,
+          "costCount": 2754,
+          "costMojo": 500
+        },
+        {
+          "lv": 41,
+          "power": 92404,
+          "costItemGid": 67240456,
+          "costCount": 2882,
+          "costMojo": 500
+        },
+        {
+          "lv": 42,
+          "power": 94849,
+          "costItemGid": 67240456,
+          "costCount": 3009,
+          "costMojo": 500
+        },
+        {
+          "lv": 43,
+          "power": 97305,
+          "costItemGid": 67240456,
+          "costCount": 3137,
+          "costMojo": 500
+        },
+        {
+          "lv": 44,
+          "power": 99772,
+          "costItemGid": 67240456,
+          "costCount": 3162,
+          "costMojo": 500
+        },
+        {
+          "lv": 45,
+          "power": 102251,
+          "costItemGid": 67240456,
+          "costCount": 3315,
+          "costMojo": 500
+        },
+        {
+          "lv": 46,
+          "power": 104741,
+          "costItemGid": 67240456,
+          "costCount": 3468,
+          "costMojo": 500
+        },
+        {
+          "lv": 47,
+          "power": 107242,
+          "costItemGid": 67240456,
+          "costCount": 3621,
+          "costMojo": 500
+        },
+        {
+          "lv": 48,
+          "power": 109755,
+          "costItemGid": 67240456,
+          "costCount": 3774,
+          "costMojo": 500
+        },
+        {
+          "lv": 49,
+          "power": 112279,
+          "costItemGid": 67240456,
+          "costCount": 3927,
+          "costMojo": 500
+        },
+        {
+          "lv": 50,
+          "power": 114815,
+          "costItemGid": 67240456,
+          "costCount": 4080,
+          "costMojo": 500
+        },
+        {
+          "lv": 51,
+          "power": 117362,
+          "costItemGid": 67240456,
+          "costCount": 4233,
+          "costMojo": 500
+        },
+        {
+          "lv": 52,
+          "power": 119920,
+          "costItemGid": 67240456,
+          "costCount": 4386,
+          "costMojo": 500
+        },
+        {
+          "lv": 53,
+          "power": 122490,
+          "costItemGid": 67240456,
+          "costCount": 4539,
+          "costMojo": 500
+        },
+        {
+          "lv": 54,
+          "power": 125071,
+          "costItemGid": 67240456,
+          "costCount": 40,
+          "costMojo": 40
+        }
+      ]
+    }
+  ],
+  "warplaneSkills": [
+    {
+      "skillGid": 84148231,
+      "equipId": 101580802,
+      "type": 2,
+      "name": "装甲强化",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 479,
+          "costItemGid": 67240457,
+          "costCount": 4,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 959,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        },
+        {
+          "lv": 2,
+          "power": 1438,
+          "costItemGid": 67240457,
+          "costCount": 11,
+          "costMojo": 88
+        },
+        {
+          "lv": 3,
+          "power": 1917,
+          "costItemGid": 67240457,
+          "costCount": 14,
+          "costMojo": 112
+        },
+        {
+          "lv": 4,
+          "power": 2397,
+          "costItemGid": 67240457,
+          "costCount": 17,
+          "costMojo": 136
+        },
+        {
+          "lv": 5,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 6,
+          "power": 3356,
+          "costItemGid": 67240457,
+          "costCount": 23,
+          "costMojo": 184
+        },
+        {
+          "lv": 7,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 26,
+          "costMojo": 208
+        },
+        {
+          "lv": 8,
+          "power": 4314,
+          "costItemGid": 67240457,
+          "costCount": 29,
+          "costMojo": 232
+        },
+        {
+          "lv": 9,
+          "power": 4794,
+          "costItemGid": 67240457,
+          "costCount": 35,
+          "costMojo": 280
+        },
+        {
+          "lv": 10,
+          "power": 5273,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 11,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 47,
+          "costMojo": 376
+        },
+        {
+          "lv": 12,
+          "power": 6232,
+          "costItemGid": 67240457,
+          "costCount": 53,
+          "costMojo": 424
+        },
+        {
+          "lv": 13,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 59,
+          "costMojo": 472
+        },
+        {
+          "lv": 14,
+          "power": 7191,
+          "costItemGid": 67240457,
+          "costCount": 73,
+          "costMojo": 584
+        },
+        {
+          "lv": 15,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 87,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 8149,
+          "costItemGid": 67240457,
+          "costCount": 101,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 115,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 9108,
+          "costItemGid": 67240457,
+          "costCount": 129,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 9587,
+          "costItemGid": 67240457,
+          "costCount": 135,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 10067,
+          "costItemGid": 67240457,
+          "costCount": 141,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 10546,
+          "costItemGid": 67240457,
+          "costCount": 147,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 11025,
+          "costItemGid": 67240457,
+          "costCount": 153,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 159,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 11984,
+          "costItemGid": 67240457,
+          "costCount": 175,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 12464,
+          "costItemGid": 67240457,
+          "costCount": 191,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 12943,
+          "costItemGid": 67240457,
+          "costCount": 207,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 223,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 13902,
+          "costItemGid": 67240457,
+          "costCount": 239,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646338,
+      "equipId": 101580802,
+      "type": 1,
+      "name": "集束轰炸",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 958,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        },
+        {
+          "lv": 1,
+          "power": 1918,
+          "costItemGid": 67240457,
+          "costCount": 16,
+          "costMojo": 128
+        },
+        {
+          "lv": 2,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 3,
+          "power": 3834,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 4,
+          "power": 4794,
+          "costItemGid": 67240457,
+          "costCount": 34,
+          "costMojo": 272
+        },
+        {
+          "lv": 5,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 6,
+          "power": 6712,
+          "costItemGid": 67240457,
+          "costCount": 46,
+          "costMojo": 368
+        },
+        {
+          "lv": 7,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 52,
+          "costMojo": 416
+        },
+        {
+          "lv": 8,
+          "power": 8628,
+          "costItemGid": 67240457,
+          "costCount": 58,
+          "costMojo": 464
+        },
+        {
+          "lv": 9,
+          "power": 9588,
+          "costItemGid": 67240457,
+          "costCount": 70,
+          "costMojo": 560
+        },
+        {
+          "lv": 10,
+          "power": 10546,
+          "costItemGid": 67240457,
+          "costCount": 82,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 11504,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 12464,
+          "costItemGid": 67240457,
+          "costCount": 106,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 118,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 14382,
+          "costItemGid": 67240457,
+          "costCount": 146,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 174,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 16298,
+          "costItemGid": 67240457,
+          "costCount": 202,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 17258,
+          "costItemGid": 67240457,
+          "costCount": 230,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 18216,
+          "costItemGid": 67240457,
+          "costCount": 258,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 19174,
+          "costItemGid": 67240457,
+          "costCount": 270,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 282,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 21092,
+          "costItemGid": 67240457,
+          "costCount": 294,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 22050,
+          "costItemGid": 67240457,
+          "costCount": 306,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 318,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 23968,
+          "costItemGid": 67240457,
+          "costCount": 350,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 24928,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 414,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 26844,
+          "costItemGid": 67240457,
+          "costCount": 446,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 27804,
+          "costItemGid": 67240457,
+          "costCount": 478,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 28762,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148227,
+      "equipId": 101580802,
+      "type": 2,
+      "name": "火力增幅",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 479,
+          "costItemGid": 67240457,
+          "costCount": 4,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 959,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        },
+        {
+          "lv": 2,
+          "power": 1438,
+          "costItemGid": 67240457,
+          "costCount": 11,
+          "costMojo": 88
+        },
+        {
+          "lv": 3,
+          "power": 1917,
+          "costItemGid": 67240457,
+          "costCount": 14,
+          "costMojo": 112
+        },
+        {
+          "lv": 4,
+          "power": 2397,
+          "costItemGid": 67240457,
+          "costCount": 17,
+          "costMojo": 136
+        },
+        {
+          "lv": 5,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 6,
+          "power": 3356,
+          "costItemGid": 67240457,
+          "costCount": 23,
+          "costMojo": 184
+        },
+        {
+          "lv": 7,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 26,
+          "costMojo": 208
+        },
+        {
+          "lv": 8,
+          "power": 4314,
+          "costItemGid": 67240457,
+          "costCount": 29,
+          "costMojo": 232
+        },
+        {
+          "lv": 9,
+          "power": 4794,
+          "costItemGid": 67240457,
+          "costCount": 35,
+          "costMojo": 280
+        },
+        {
+          "lv": 10,
+          "power": 5273,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 11,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 47,
+          "costMojo": 376
+        },
+        {
+          "lv": 12,
+          "power": 6232,
+          "costItemGid": 67240457,
+          "costCount": 53,
+          "costMojo": 424
+        },
+        {
+          "lv": 13,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 59,
+          "costMojo": 472
+        },
+        {
+          "lv": 14,
+          "power": 7191,
+          "costItemGid": 67240457,
+          "costCount": 73,
+          "costMojo": 584
+        },
+        {
+          "lv": 15,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 87,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 8149,
+          "costItemGid": 67240457,
+          "costCount": 101,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 115,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 9108,
+          "costItemGid": 67240457,
+          "costCount": 129,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 9587,
+          "costItemGid": 67240457,
+          "costCount": 135,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 10067,
+          "costItemGid": 67240457,
+          "costCount": 141,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 10546,
+          "costItemGid": 67240457,
+          "costCount": 147,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 11025,
+          "costItemGid": 67240457,
+          "costCount": 153,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 159,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 11984,
+          "costItemGid": 67240457,
+          "costCount": 175,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 12464,
+          "costItemGid": 67240457,
+          "costCount": 191,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 12943,
+          "costItemGid": 67240457,
+          "costCount": 207,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 223,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 13902,
+          "costItemGid": 67240457,
+          "costCount": 239,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148228,
+      "equipId": 101580803,
+      "type": 2,
+      "name": "中程破甲",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 671,
+          "costItemGid": 67240457,
+          "costCount": 6,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1342,
+          "costItemGid": 67240457,
+          "costCount": 11,
+          "costMojo": 88
+        },
+        {
+          "lv": 2,
+          "power": 2013,
+          "costItemGid": 67240457,
+          "costCount": 15,
+          "costMojo": 120
+        },
+        {
+          "lv": 3,
+          "power": 2684,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 4,
+          "power": 3356,
+          "costItemGid": 67240457,
+          "costCount": 24,
+          "costMojo": 192
+        },
+        {
+          "lv": 5,
+          "power": 4027,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 6,
+          "power": 4698,
+          "costItemGid": 67240457,
+          "costCount": 32,
+          "costMojo": 256
+        },
+        {
+          "lv": 7,
+          "power": 5369,
+          "costItemGid": 67240457,
+          "costCount": 36,
+          "costMojo": 288
+        },
+        {
+          "lv": 8,
+          "power": 6040,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 9,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 49,
+          "costMojo": 392
+        },
+        {
+          "lv": 10,
+          "power": 7382,
+          "costItemGid": 67240457,
+          "costCount": 57,
+          "costMojo": 456
+        },
+        {
+          "lv": 11,
+          "power": 8053,
+          "costItemGid": 67240457,
+          "costCount": 66,
+          "costMojo": 528
+        },
+        {
+          "lv": 12,
+          "power": 8725,
+          "costItemGid": 67240457,
+          "costCount": 74,
+          "costMojo": 592
+        },
+        {
+          "lv": 13,
+          "power": 9396,
+          "costItemGid": 67240457,
+          "costCount": 83,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 10067,
+          "costItemGid": 67240457,
+          "costCount": 102,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 122,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 11409,
+          "costItemGid": 67240457,
+          "costCount": 141,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 161,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 12751,
+          "costItemGid": 67240457,
+          "costCount": 181,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 189,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 14093,
+          "costItemGid": 67240457,
+          "costCount": 197,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 14765,
+          "costItemGid": 67240457,
+          "costCount": 206,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 15436,
+          "costItemGid": 67240457,
+          "costCount": 214,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 223,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 16778,
+          "costItemGid": 67240457,
+          "costCount": 245,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 17449,
+          "costItemGid": 67240457,
+          "costCount": 267,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 18120,
+          "costItemGid": 67240457,
+          "costCount": 290,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 18791,
+          "costItemGid": 67240457,
+          "costCount": 312,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 19462,
+          "costItemGid": 67240457,
+          "costCount": 335,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646339,
+      "equipId": 101580803,
+      "type": 1,
+      "name": "高能射线",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1342,
+          "costItemGid": 67240457,
+          "costCount": 12,
+          "costMojo": 96
+        },
+        {
+          "lv": 1,
+          "power": 2684,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 2,
+          "power": 4026,
+          "costItemGid": 67240457,
+          "costCount": 30,
+          "costMojo": 240
+        },
+        {
+          "lv": 3,
+          "power": 5368,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 4,
+          "power": 6712,
+          "costItemGid": 67240457,
+          "costCount": 48,
+          "costMojo": 384
+        },
+        {
+          "lv": 5,
+          "power": 8054,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 6,
+          "power": 9396,
+          "costItemGid": 67240457,
+          "costCount": 64,
+          "costMojo": 512
+        },
+        {
+          "lv": 7,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 72,
+          "costMojo": 576
+        },
+        {
+          "lv": 8,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 82,
+          "costMojo": 600
+        },
+        {
+          "lv": 9,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 98,
+          "costMojo": 600
+        },
+        {
+          "lv": 10,
+          "power": 14764,
+          "costItemGid": 67240457,
+          "costCount": 114,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 16106,
+          "costItemGid": 67240457,
+          "costCount": 132,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 17450,
+          "costItemGid": 67240457,
+          "costCount": 148,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 18792,
+          "costItemGid": 67240457,
+          "costCount": 166,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 204,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 21476,
+          "costItemGid": 67240457,
+          "costCount": 244,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 22818,
+          "costItemGid": 67240457,
+          "costCount": 282,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 24160,
+          "costItemGid": 67240457,
+          "costCount": 322,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 25502,
+          "costItemGid": 67240457,
+          "costCount": 362,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 26844,
+          "costItemGid": 67240457,
+          "costCount": 378,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 28186,
+          "costItemGid": 67240457,
+          "costCount": 394,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 29530,
+          "costItemGid": 67240457,
+          "costCount": 412,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 30872,
+          "costItemGid": 67240457,
+          "costCount": 428,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 32214,
+          "costItemGid": 67240457,
+          "costCount": 446,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 33556,
+          "costItemGid": 67240457,
+          "costCount": 490,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 34898,
+          "costItemGid": 67240457,
+          "costCount": 534,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 36240,
+          "costItemGid": 67240457,
+          "costCount": 580,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 37582,
+          "costItemGid": 67240457,
+          "costCount": 624,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 38924,
+          "costItemGid": 67240457,
+          "costCount": 670,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 40268,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148229,
+      "equipId": 101580803,
+      "type": 2,
+      "name": "抗暴矩阵",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 671,
+          "costItemGid": 67240457,
+          "costCount": 6,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1342,
+          "costItemGid": 67240457,
+          "costCount": 11,
+          "costMojo": 88
+        },
+        {
+          "lv": 2,
+          "power": 2013,
+          "costItemGid": 67240457,
+          "costCount": 15,
+          "costMojo": 120
+        },
+        {
+          "lv": 3,
+          "power": 2684,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 4,
+          "power": 3356,
+          "costItemGid": 67240457,
+          "costCount": 24,
+          "costMojo": 192
+        },
+        {
+          "lv": 5,
+          "power": 4027,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 6,
+          "power": 4698,
+          "costItemGid": 67240457,
+          "costCount": 32,
+          "costMojo": 256
+        },
+        {
+          "lv": 7,
+          "power": 5369,
+          "costItemGid": 67240457,
+          "costCount": 36,
+          "costMojo": 288
+        },
+        {
+          "lv": 8,
+          "power": 6040,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 9,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 49,
+          "costMojo": 392
+        },
+        {
+          "lv": 10,
+          "power": 7382,
+          "costItemGid": 67240457,
+          "costCount": 57,
+          "costMojo": 456
+        },
+        {
+          "lv": 11,
+          "power": 8053,
+          "costItemGid": 67240457,
+          "costCount": 66,
+          "costMojo": 528
+        },
+        {
+          "lv": 12,
+          "power": 8725,
+          "costItemGid": 67240457,
+          "costCount": 74,
+          "costMojo": 592
+        },
+        {
+          "lv": 13,
+          "power": 9396,
+          "costItemGid": 67240457,
+          "costCount": 83,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 10067,
+          "costItemGid": 67240457,
+          "costCount": 102,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 122,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 11409,
+          "costItemGid": 67240457,
+          "costCount": 141,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 161,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 12751,
+          "costItemGid": 67240457,
+          "costCount": 181,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 189,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 14093,
+          "costItemGid": 67240457,
+          "costCount": 197,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 14765,
+          "costItemGid": 67240457,
+          "costCount": 206,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 15436,
+          "costItemGid": 67240457,
+          "costCount": 214,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 223,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 16778,
+          "costItemGid": 67240457,
+          "costCount": 245,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 17449,
+          "costItemGid": 67240457,
+          "costCount": 267,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 18120,
+          "costItemGid": 67240457,
+          "costCount": 290,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 18791,
+          "costItemGid": 67240457,
+          "costCount": 312,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 19462,
+          "costItemGid": 67240457,
+          "costCount": 335,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148232,
+      "equipId": 101580804,
+      "type": 2,
+      "name": "近战拦截",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 575,
+          "costItemGid": 67240457,
+          "costCount": 5,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1150,
+          "costItemGid": 67240457,
+          "costCount": 10,
+          "costMojo": 80
+        },
+        {
+          "lv": 2,
+          "power": 1726,
+          "costItemGid": 67240457,
+          "costCount": 13,
+          "costMojo": 104
+        },
+        {
+          "lv": 3,
+          "power": 2301,
+          "costItemGid": 67240457,
+          "costCount": 17,
+          "costMojo": 136
+        },
+        {
+          "lv": 4,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 5,
+          "power": 3451,
+          "costItemGid": 67240457,
+          "costCount": 24,
+          "costMojo": 192
+        },
+        {
+          "lv": 6,
+          "power": 4027,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 7,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 31,
+          "costMojo": 248
+        },
+        {
+          "lv": 8,
+          "power": 5177,
+          "costItemGid": 67240457,
+          "costCount": 35,
+          "costMojo": 280
+        },
+        {
+          "lv": 9,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 42,
+          "costMojo": 336
+        },
+        {
+          "lv": 10,
+          "power": 6328,
+          "costItemGid": 67240457,
+          "costCount": 49,
+          "costMojo": 392
+        },
+        {
+          "lv": 11,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 12,
+          "power": 7478,
+          "costItemGid": 67240457,
+          "costCount": 64,
+          "costMojo": 512
+        },
+        {
+          "lv": 13,
+          "power": 8053,
+          "costItemGid": 67240457,
+          "costCount": 71,
+          "costMojo": 568
+        },
+        {
+          "lv": 14,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 88,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 104,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 9779,
+          "costItemGid": 67240457,
+          "costCount": 121,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 138,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 10930,
+          "costItemGid": 67240457,
+          "costCount": 155,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 162,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 169,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 12655,
+          "costItemGid": 67240457,
+          "costCount": 176,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 13231,
+          "costItemGid": 67240457,
+          "costCount": 184,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 191,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 210,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 14956,
+          "costItemGid": 67240457,
+          "costCount": 229,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 15532,
+          "costItemGid": 67240457,
+          "costCount": 248,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 268,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 16682,
+          "costItemGid": 67240457,
+          "costCount": 287,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646340,
+      "equipId": 101580804,
+      "type": 1,
+      "name": "磁暴冲击",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1150,
+          "costItemGid": 67240457,
+          "costCount": 10,
+          "costMojo": 80
+        },
+        {
+          "lv": 1,
+          "power": 2300,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 2,
+          "power": 3452,
+          "costItemGid": 67240457,
+          "costCount": 26,
+          "costMojo": 208
+        },
+        {
+          "lv": 3,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 34,
+          "costMojo": 272
+        },
+        {
+          "lv": 4,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 5,
+          "power": 6902,
+          "costItemGid": 67240457,
+          "costCount": 48,
+          "costMojo": 384
+        },
+        {
+          "lv": 6,
+          "power": 8054,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 7,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 62,
+          "costMojo": 496
+        },
+        {
+          "lv": 8,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 70,
+          "costMojo": 560
+        },
+        {
+          "lv": 9,
+          "power": 11504,
+          "costItemGid": 67240457,
+          "costCount": 84,
+          "costMojo": 600
+        },
+        {
+          "lv": 10,
+          "power": 12656,
+          "costItemGid": 67240457,
+          "costCount": 98,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 112,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 14956,
+          "costItemGid": 67240457,
+          "costCount": 128,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 16106,
+          "costItemGid": 67240457,
+          "costCount": 142,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 17258,
+          "costItemGid": 67240457,
+          "costCount": 176,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 18408,
+          "costItemGid": 67240457,
+          "costCount": 208,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 19558,
+          "costItemGid": 67240457,
+          "costCount": 242,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 20708,
+          "costItemGid": 67240457,
+          "costCount": 276,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 21860,
+          "costItemGid": 67240457,
+          "costCount": 310,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 324,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 24160,
+          "costItemGid": 67240457,
+          "costCount": 338,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 25310,
+          "costItemGid": 67240457,
+          "costCount": 352,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 26462,
+          "costItemGid": 67240457,
+          "costCount": 368,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 27612,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 28762,
+          "costItemGid": 67240457,
+          "costCount": 420,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 29912,
+          "costItemGid": 67240457,
+          "costCount": 458,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 31064,
+          "costItemGid": 67240457,
+          "costCount": 496,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 32214,
+          "costItemGid": 67240457,
+          "costCount": 536,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 33364,
+          "costItemGid": 67240457,
+          "costCount": 574,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 34514,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148226,
+      "equipId": 101580804,
+      "type": 2,
+      "name": "翼阵协同",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 575,
+          "costItemGid": 67240457,
+          "costCount": 5,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1150,
+          "costItemGid": 67240457,
+          "costCount": 10,
+          "costMojo": 80
+        },
+        {
+          "lv": 2,
+          "power": 1726,
+          "costItemGid": 67240457,
+          "costCount": 13,
+          "costMojo": 104
+        },
+        {
+          "lv": 3,
+          "power": 2301,
+          "costItemGid": 67240457,
+          "costCount": 17,
+          "costMojo": 136
+        },
+        {
+          "lv": 4,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 5,
+          "power": 3451,
+          "costItemGid": 67240457,
+          "costCount": 24,
+          "costMojo": 192
+        },
+        {
+          "lv": 6,
+          "power": 4027,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 7,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 31,
+          "costMojo": 248
+        },
+        {
+          "lv": 8,
+          "power": 5177,
+          "costItemGid": 67240457,
+          "costCount": 35,
+          "costMojo": 280
+        },
+        {
+          "lv": 9,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 42,
+          "costMojo": 336
+        },
+        {
+          "lv": 10,
+          "power": 6328,
+          "costItemGid": 67240457,
+          "costCount": 49,
+          "costMojo": 392
+        },
+        {
+          "lv": 11,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 12,
+          "power": 7478,
+          "costItemGid": 67240457,
+          "costCount": 64,
+          "costMojo": 512
+        },
+        {
+          "lv": 13,
+          "power": 8053,
+          "costItemGid": 67240457,
+          "costCount": 71,
+          "costMojo": 568
+        },
+        {
+          "lv": 14,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 88,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 104,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 9779,
+          "costItemGid": 67240457,
+          "costCount": 121,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 138,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 10930,
+          "costItemGid": 67240457,
+          "costCount": 155,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 162,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 169,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 12655,
+          "costItemGid": 67240457,
+          "costCount": 176,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 13231,
+          "costItemGid": 67240457,
+          "costCount": 184,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 191,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 210,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 14956,
+          "costItemGid": 67240457,
+          "costCount": 229,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 15532,
+          "costItemGid": 67240457,
+          "costCount": 248,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 268,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 16682,
+          "costItemGid": 67240457,
+          "costCount": 287,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148233,
+      "equipId": 101580805,
+      "type": 2,
+      "name": "全军突袭",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 767,
+          "costItemGid": 67240457,
+          "costCount": 6,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1534,
+          "costItemGid": 67240457,
+          "costCount": 13,
+          "costMojo": 104
+        },
+        {
+          "lv": 2,
+          "power": 2301,
+          "costItemGid": 67240457,
+          "costCount": 18,
+          "costMojo": 144
+        },
+        {
+          "lv": 3,
+          "power": 3068,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 4,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 27,
+          "costMojo": 216
+        },
+        {
+          "lv": 5,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 32,
+          "costMojo": 256
+        },
+        {
+          "lv": 6,
+          "power": 5369,
+          "costItemGid": 67240457,
+          "costCount": 37,
+          "costMojo": 296
+        },
+        {
+          "lv": 7,
+          "power": 6136,
+          "costItemGid": 67240457,
+          "costCount": 42,
+          "costMojo": 336
+        },
+        {
+          "lv": 8,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 46,
+          "costMojo": 368
+        },
+        {
+          "lv": 9,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 10,
+          "power": 8437,
+          "costItemGid": 67240457,
+          "costCount": 66,
+          "costMojo": 528
+        },
+        {
+          "lv": 11,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 75,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 9971,
+          "costItemGid": 67240457,
+          "costCount": 85,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 117,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 12272,
+          "costItemGid": 67240457,
+          "costCount": 139,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 13039,
+          "costItemGid": 67240457,
+          "costCount": 162,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 184,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 14573,
+          "costItemGid": 67240457,
+          "costCount": 206,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 216,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 226,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 16874,
+          "costItemGid": 67240457,
+          "costCount": 235,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 17641,
+          "costItemGid": 67240457,
+          "costCount": 245,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 18408,
+          "costItemGid": 67240457,
+          "costCount": 254,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 19175,
+          "costItemGid": 67240457,
+          "costCount": 280,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 19942,
+          "costItemGid": 67240457,
+          "costCount": 306,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 20709,
+          "costItemGid": 67240457,
+          "costCount": 331,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 21476,
+          "costItemGid": 67240457,
+          "costCount": 357,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 22243,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646341,
+      "equipId": 101580805,
+      "type": 1,
+      "name": "超载脉冲",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1534,
+          "costItemGid": 67240457,
+          "costCount": 12,
+          "costMojo": 96
+        },
+        {
+          "lv": 1,
+          "power": 3068,
+          "costItemGid": 67240457,
+          "costCount": 26,
+          "costMojo": 208
+        },
+        {
+          "lv": 2,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 36,
+          "costMojo": 288
+        },
+        {
+          "lv": 3,
+          "power": 6136,
+          "costItemGid": 67240457,
+          "costCount": 44,
+          "costMojo": 352
+        },
+        {
+          "lv": 4,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 54,
+          "costMojo": 432
+        },
+        {
+          "lv": 5,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 64,
+          "costMojo": 512
+        },
+        {
+          "lv": 6,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 74,
+          "costMojo": 592
+        },
+        {
+          "lv": 7,
+          "power": 12272,
+          "costItemGid": 67240457,
+          "costCount": 84,
+          "costMojo": 600
+        },
+        {
+          "lv": 8,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 92,
+          "costMojo": 600
+        },
+        {
+          "lv": 9,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 112,
+          "costMojo": 600
+        },
+        {
+          "lv": 10,
+          "power": 16874,
+          "costItemGid": 67240457,
+          "costCount": 132,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 18408,
+          "costItemGid": 67240457,
+          "costCount": 150,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 19942,
+          "costItemGid": 67240457,
+          "costCount": 170,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 21476,
+          "costItemGid": 67240457,
+          "costCount": 188,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 234,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 24544,
+          "costItemGid": 67240457,
+          "costCount": 278,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 26078,
+          "costItemGid": 67240457,
+          "costCount": 324,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 27612,
+          "costItemGid": 67240457,
+          "costCount": 368,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 29146,
+          "costItemGid": 67240457,
+          "costCount": 412,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 30680,
+          "costItemGid": 67240457,
+          "costCount": 432,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 32214,
+          "costItemGid": 67240457,
+          "costCount": 452,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 33748,
+          "costItemGid": 67240457,
+          "costCount": 470,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 35282,
+          "costItemGid": 67240457,
+          "costCount": 490,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 36816,
+          "costItemGid": 67240457,
+          "costCount": 508,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 38350,
+          "costItemGid": 67240457,
+          "costCount": 560,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 39884,
+          "costItemGid": 67240457,
+          "costCount": 612,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 41418,
+          "costItemGid": 67240457,
+          "costCount": 662,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 42952,
+          "costItemGid": 67240457,
+          "costCount": 714,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 44486,
+          "costItemGid": 67240457,
+          "costCount": 764,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 46020,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148230,
+      "equipId": 101580805,
+      "type": 2,
+      "name": "远程压制",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 767,
+          "costItemGid": 67240457,
+          "costCount": 6,
+          "costMojo": 50
+        },
+        {
+          "lv": 1,
+          "power": 1534,
+          "costItemGid": 67240457,
+          "costCount": 13,
+          "costMojo": 104
+        },
+        {
+          "lv": 2,
+          "power": 2301,
+          "costItemGid": 67240457,
+          "costCount": 18,
+          "costMojo": 144
+        },
+        {
+          "lv": 3,
+          "power": 3068,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 4,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 27,
+          "costMojo": 216
+        },
+        {
+          "lv": 5,
+          "power": 4602,
+          "costItemGid": 67240457,
+          "costCount": 32,
+          "costMojo": 256
+        },
+        {
+          "lv": 6,
+          "power": 5369,
+          "costItemGid": 67240457,
+          "costCount": 37,
+          "costMojo": 296
+        },
+        {
+          "lv": 7,
+          "power": 6136,
+          "costItemGid": 67240457,
+          "costCount": 42,
+          "costMojo": 336
+        },
+        {
+          "lv": 8,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 46,
+          "costMojo": 368
+        },
+        {
+          "lv": 9,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 10,
+          "power": 8437,
+          "costItemGid": 67240457,
+          "costCount": 66,
+          "costMojo": 528
+        },
+        {
+          "lv": 11,
+          "power": 9204,
+          "costItemGid": 67240457,
+          "costCount": 75,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 9971,
+          "costItemGid": 67240457,
+          "costCount": 85,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 10738,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 117,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 12272,
+          "costItemGid": 67240457,
+          "costCount": 139,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 13039,
+          "costItemGid": 67240457,
+          "costCount": 162,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 184,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 14573,
+          "costItemGid": 67240457,
+          "costCount": 206,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 216,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 16107,
+          "costItemGid": 67240457,
+          "costCount": 226,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 16874,
+          "costItemGid": 67240457,
+          "costCount": 235,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 17641,
+          "costItemGid": 67240457,
+          "costCount": 245,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 18408,
+          "costItemGid": 67240457,
+          "costCount": 254,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 19175,
+          "costItemGid": 67240457,
+          "costCount": 280,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 19942,
+          "costItemGid": 67240457,
+          "costCount": 306,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 20709,
+          "costItemGid": 67240457,
+          "costCount": 331,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 21476,
+          "costItemGid": 67240457,
+          "costCount": 357,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 22243,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148234,
+      "equipId": 101580806,
+      "type": 2,
+      "name": "能源共振",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 863,
+          "costItemGid": 67240457,
+          "costCount": 7,
+          "costMojo": 56
+        },
+        {
+          "lv": 1,
+          "power": 1726,
+          "costItemGid": 67240457,
+          "costCount": 14,
+          "costMojo": 112
+        },
+        {
+          "lv": 2,
+          "power": 2589,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 3,
+          "power": 3451,
+          "costItemGid": 67240457,
+          "costCount": 25,
+          "costMojo": 200
+        },
+        {
+          "lv": 4,
+          "power": 4314,
+          "costItemGid": 67240457,
+          "costCount": 31,
+          "costMojo": 248
+        },
+        {
+          "lv": 5,
+          "power": 5177,
+          "costItemGid": 67240457,
+          "costCount": 36,
+          "costMojo": 288
+        },
+        {
+          "lv": 6,
+          "power": 6040,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 7,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 47,
+          "costMojo": 376
+        },
+        {
+          "lv": 8,
+          "power": 7766,
+          "costItemGid": 67240457,
+          "costCount": 52,
+          "costMojo": 416
+        },
+        {
+          "lv": 9,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 63,
+          "costMojo": 504
+        },
+        {
+          "lv": 10,
+          "power": 9492,
+          "costItemGid": 67240457,
+          "costCount": 74,
+          "costMojo": 592
+        },
+        {
+          "lv": 11,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 85,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 11217,
+          "costItemGid": 67240457,
+          "costCount": 95,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 106,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 12943,
+          "costItemGid": 67240457,
+          "costCount": 131,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 157,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 14669,
+          "costItemGid": 67240457,
+          "costCount": 182,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 15532,
+          "costItemGid": 67240457,
+          "costCount": 207,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 16394,
+          "costItemGid": 67240457,
+          "costCount": 232,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 243,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 18120,
+          "costItemGid": 67240457,
+          "costCount": 254,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 18983,
+          "costItemGid": 67240457,
+          "costCount": 265,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 19846,
+          "costItemGid": 67240457,
+          "costCount": 275,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 20709,
+          "costItemGid": 67240457,
+          "costCount": 286,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 21572,
+          "costItemGid": 67240457,
+          "costCount": 315,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 22434,
+          "costItemGid": 67240457,
+          "costCount": 344,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 23297,
+          "costItemGid": 67240457,
+          "costCount": 373,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 24160,
+          "costItemGid": 67240457,
+          "costCount": 401,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 25023,
+          "costItemGid": 67240457,
+          "costCount": 430,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646342,
+      "equipId": 101580806,
+      "type": 1,
+      "name": "战术支援",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1726,
+          "costItemGid": 67240457,
+          "costCount": 14,
+          "costMojo": 112
+        },
+        {
+          "lv": 1,
+          "power": 3452,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 2,
+          "power": 5178,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 3,
+          "power": 6902,
+          "costItemGid": 67240457,
+          "costCount": 50,
+          "costMojo": 400
+        },
+        {
+          "lv": 4,
+          "power": 8628,
+          "costItemGid": 67240457,
+          "costCount": 62,
+          "costMojo": 496
+        },
+        {
+          "lv": 5,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 72,
+          "costMojo": 576
+        },
+        {
+          "lv": 6,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 82,
+          "costMojo": 600
+        },
+        {
+          "lv": 7,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 8,
+          "power": 15532,
+          "costItemGid": 67240457,
+          "costCount": 104,
+          "costMojo": 600
+        },
+        {
+          "lv": 9,
+          "power": 17258,
+          "costItemGid": 67240457,
+          "costCount": 126,
+          "costMojo": 600
+        },
+        {
+          "lv": 10,
+          "power": 18984,
+          "costItemGid": 67240457,
+          "costCount": 148,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 20708,
+          "costItemGid": 67240457,
+          "costCount": 170,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 22434,
+          "costItemGid": 67240457,
+          "costCount": 190,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 24160,
+          "costItemGid": 67240457,
+          "costCount": 212,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 262,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 27612,
+          "costItemGid": 67240457,
+          "costCount": 314,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 29338,
+          "costItemGid": 67240457,
+          "costCount": 364,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 31064,
+          "costItemGid": 67240457,
+          "costCount": 414,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 32788,
+          "costItemGid": 67240457,
+          "costCount": 464,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 34514,
+          "costItemGid": 67240457,
+          "costCount": 486,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 36240,
+          "costItemGid": 67240457,
+          "costCount": 508,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 37966,
+          "costItemGid": 67240457,
+          "costCount": 530,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 39692,
+          "costItemGid": 67240457,
+          "costCount": 550,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 41418,
+          "costItemGid": 67240457,
+          "costCount": 572,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 43144,
+          "costItemGid": 67240457,
+          "costCount": 630,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 44868,
+          "costItemGid": 67240457,
+          "costCount": 688,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 46594,
+          "costItemGid": 67240457,
+          "costCount": 746,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 48320,
+          "costItemGid": 67240457,
+          "costCount": 802,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 50046,
+          "costItemGid": 67240457,
+          "costCount": 860,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 51772,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148235,
+      "equipId": 101580806,
+      "type": 2,
+      "name": "电磁抗性",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 863,
+          "costItemGid": 67240457,
+          "costCount": 7,
+          "costMojo": 56
+        },
+        {
+          "lv": 1,
+          "power": 1726,
+          "costItemGid": 67240457,
+          "costCount": 14,
+          "costMojo": 112
+        },
+        {
+          "lv": 2,
+          "power": 2589,
+          "costItemGid": 67240457,
+          "costCount": 20,
+          "costMojo": 160
+        },
+        {
+          "lv": 3,
+          "power": 3451,
+          "costItemGid": 67240457,
+          "costCount": 25,
+          "costMojo": 200
+        },
+        {
+          "lv": 4,
+          "power": 4314,
+          "costItemGid": 67240457,
+          "costCount": 31,
+          "costMojo": 248
+        },
+        {
+          "lv": 5,
+          "power": 5177,
+          "costItemGid": 67240457,
+          "costCount": 36,
+          "costMojo": 288
+        },
+        {
+          "lv": 6,
+          "power": 6040,
+          "costItemGid": 67240457,
+          "costCount": 41,
+          "costMojo": 328
+        },
+        {
+          "lv": 7,
+          "power": 6903,
+          "costItemGid": 67240457,
+          "costCount": 47,
+          "costMojo": 376
+        },
+        {
+          "lv": 8,
+          "power": 7766,
+          "costItemGid": 67240457,
+          "costCount": 52,
+          "costMojo": 416
+        },
+        {
+          "lv": 9,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 63,
+          "costMojo": 504
+        },
+        {
+          "lv": 10,
+          "power": 9492,
+          "costItemGid": 67240457,
+          "costCount": 74,
+          "costMojo": 592
+        },
+        {
+          "lv": 11,
+          "power": 10354,
+          "costItemGid": 67240457,
+          "costCount": 85,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 11217,
+          "costItemGid": 67240457,
+          "costCount": 95,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 12080,
+          "costItemGid": 67240457,
+          "costCount": 106,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 12943,
+          "costItemGid": 67240457,
+          "costCount": 131,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 13806,
+          "costItemGid": 67240457,
+          "costCount": 157,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 14669,
+          "costItemGid": 67240457,
+          "costCount": 182,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 15532,
+          "costItemGid": 67240457,
+          "costCount": 207,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 16394,
+          "costItemGid": 67240457,
+          "costCount": 232,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 243,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 18120,
+          "costItemGid": 67240457,
+          "costCount": 254,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 18983,
+          "costItemGid": 67240457,
+          "costCount": 265,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 19846,
+          "costItemGid": 67240457,
+          "costCount": 275,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 20709,
+          "costItemGid": 67240457,
+          "costCount": 286,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 21572,
+          "costItemGid": 67240457,
+          "costCount": 315,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 22434,
+          "costItemGid": 67240457,
+          "costCount": 344,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 23297,
+          "costItemGid": 67240457,
+          "costCount": 373,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 24160,
+          "costItemGid": 67240457,
+          "costCount": 401,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 25023,
+          "costItemGid": 67240457,
+          "costCount": 430,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148236,
+      "equipId": 101580807,
+      "type": 2,
+      "name": "空域统御",
+      "unlockEquipLv": 9,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 959,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        },
+        {
+          "lv": 1,
+          "power": 1917,
+          "costItemGid": 67240457,
+          "costCount": 16,
+          "costMojo": 128
+        },
+        {
+          "lv": 2,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 3,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 4,
+          "power": 4794,
+          "costItemGid": 67240457,
+          "costCount": 34,
+          "costMojo": 272
+        },
+        {
+          "lv": 5,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 6,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 46,
+          "costMojo": 368
+        },
+        {
+          "lv": 7,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 52,
+          "costMojo": 416
+        },
+        {
+          "lv": 8,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 58,
+          "costMojo": 464
+        },
+        {
+          "lv": 9,
+          "power": 9587,
+          "costItemGid": 67240457,
+          "costCount": 70,
+          "costMojo": 560
+        },
+        {
+          "lv": 10,
+          "power": 10546,
+          "costItemGid": 67240457,
+          "costCount": 82,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 12464,
+          "costItemGid": 67240457,
+          "costCount": 106,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 118,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 146,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 174,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 16299,
+          "costItemGid": 67240457,
+          "costCount": 202,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 230,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 18216,
+          "costItemGid": 67240457,
+          "costCount": 258,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 19175,
+          "costItemGid": 67240457,
+          "costCount": 270,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 282,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 21092,
+          "costItemGid": 67240457,
+          "costCount": 294,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 22051,
+          "costItemGid": 67240457,
+          "costCount": 306,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 318,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 23968,
+          "costItemGid": 67240457,
+          "costCount": 350,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 24927,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 414,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 26845,
+          "costItemGid": 67240457,
+          "costCount": 446,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 27803,
+          "costItemGid": 67240457,
+          "costCount": 478,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 28762,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 101646343,
+      "equipId": 101580807,
+      "type": 1,
+      "name": "湮灭风暴",
+      "unlockEquipLv": 14,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 1918,
+          "costItemGid": 67240457,
+          "costCount": 16,
+          "costMojo": 128
+        },
+        {
+          "lv": 1,
+          "power": 3834,
+          "costItemGid": 67240457,
+          "costCount": 32,
+          "costMojo": 256
+        },
+        {
+          "lv": 2,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 44,
+          "costMojo": 352
+        },
+        {
+          "lv": 3,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 56,
+          "costMojo": 448
+        },
+        {
+          "lv": 4,
+          "power": 9588,
+          "costItemGid": 67240457,
+          "costCount": 68,
+          "costMojo": 544
+        },
+        {
+          "lv": 5,
+          "power": 11504,
+          "costItemGid": 67240457,
+          "costCount": 80,
+          "costMojo": 600
+        },
+        {
+          "lv": 6,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 92,
+          "costMojo": 600
+        },
+        {
+          "lv": 7,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 104,
+          "costMojo": 600
+        },
+        {
+          "lv": 8,
+          "power": 17258,
+          "costItemGid": 67240457,
+          "costCount": 116,
+          "costMojo": 600
+        },
+        {
+          "lv": 9,
+          "power": 19174,
+          "costItemGid": 67240457,
+          "costCount": 140,
+          "costMojo": 600
+        },
+        {
+          "lv": 10,
+          "power": 21092,
+          "costItemGid": 67240457,
+          "costCount": 164,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 188,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 24928,
+          "costItemGid": 67240457,
+          "costCount": 212,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 26844,
+          "costItemGid": 67240457,
+          "costCount": 236,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 28762,
+          "costItemGid": 67240457,
+          "costCount": 292,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 30680,
+          "costItemGid": 67240457,
+          "costCount": 348,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 32598,
+          "costItemGid": 67240457,
+          "costCount": 404,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 34514,
+          "costItemGid": 67240457,
+          "costCount": 460,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 36432,
+          "costItemGid": 67240457,
+          "costCount": 516,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 38350,
+          "costItemGid": 67240457,
+          "costCount": 540,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 40268,
+          "costItemGid": 67240457,
+          "costCount": 564,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 42184,
+          "costItemGid": 67240457,
+          "costCount": 588,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 44102,
+          "costItemGid": 67240457,
+          "costCount": 612,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 46020,
+          "costItemGid": 67240457,
+          "costCount": 636,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 47936,
+          "costItemGid": 67240457,
+          "costCount": 700,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 49854,
+          "costItemGid": 67240457,
+          "costCount": 764,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 51772,
+          "costItemGid": 67240457,
+          "costCount": 828,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 53690,
+          "costItemGid": 67240457,
+          "costCount": 892,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 55606,
+          "costItemGid": 67240457,
+          "costCount": 956,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 57524,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    },
+    {
+      "skillGid": 84148237,
+      "equipId": 101580807,
+      "type": 2,
+      "name": "近防屏障",
+      "unlockEquipLv": 19,
+      "maxLevel": 30,
+      "levels": [
+        {
+          "lv": 0,
+          "power": 959,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        },
+        {
+          "lv": 1,
+          "power": 1917,
+          "costItemGid": 67240457,
+          "costCount": 16,
+          "costMojo": 128
+        },
+        {
+          "lv": 2,
+          "power": 2876,
+          "costItemGid": 67240457,
+          "costCount": 22,
+          "costMojo": 176
+        },
+        {
+          "lv": 3,
+          "power": 3835,
+          "costItemGid": 67240457,
+          "costCount": 28,
+          "costMojo": 224
+        },
+        {
+          "lv": 4,
+          "power": 4794,
+          "costItemGid": 67240457,
+          "costCount": 34,
+          "costMojo": 272
+        },
+        {
+          "lv": 5,
+          "power": 5752,
+          "costItemGid": 67240457,
+          "costCount": 40,
+          "costMojo": 320
+        },
+        {
+          "lv": 6,
+          "power": 6711,
+          "costItemGid": 67240457,
+          "costCount": 46,
+          "costMojo": 368
+        },
+        {
+          "lv": 7,
+          "power": 7670,
+          "costItemGid": 67240457,
+          "costCount": 52,
+          "costMojo": 416
+        },
+        {
+          "lv": 8,
+          "power": 8629,
+          "costItemGid": 67240457,
+          "costCount": 58,
+          "costMojo": 464
+        },
+        {
+          "lv": 9,
+          "power": 9587,
+          "costItemGid": 67240457,
+          "costCount": 70,
+          "costMojo": 560
+        },
+        {
+          "lv": 10,
+          "power": 10546,
+          "costItemGid": 67240457,
+          "costCount": 82,
+          "costMojo": 600
+        },
+        {
+          "lv": 11,
+          "power": 11505,
+          "costItemGid": 67240457,
+          "costCount": 94,
+          "costMojo": 600
+        },
+        {
+          "lv": 12,
+          "power": 12464,
+          "costItemGid": 67240457,
+          "costCount": 106,
+          "costMojo": 600
+        },
+        {
+          "lv": 13,
+          "power": 13422,
+          "costItemGid": 67240457,
+          "costCount": 118,
+          "costMojo": 600
+        },
+        {
+          "lv": 14,
+          "power": 14381,
+          "costItemGid": 67240457,
+          "costCount": 146,
+          "costMojo": 600
+        },
+        {
+          "lv": 15,
+          "power": 15340,
+          "costItemGid": 67240457,
+          "costCount": 174,
+          "costMojo": 600
+        },
+        {
+          "lv": 16,
+          "power": 16299,
+          "costItemGid": 67240457,
+          "costCount": 202,
+          "costMojo": 600
+        },
+        {
+          "lv": 17,
+          "power": 17257,
+          "costItemGid": 67240457,
+          "costCount": 230,
+          "costMojo": 600
+        },
+        {
+          "lv": 18,
+          "power": 18216,
+          "costItemGid": 67240457,
+          "costCount": 258,
+          "costMojo": 600
+        },
+        {
+          "lv": 19,
+          "power": 19175,
+          "costItemGid": 67240457,
+          "costCount": 270,
+          "costMojo": 600
+        },
+        {
+          "lv": 20,
+          "power": 20134,
+          "costItemGid": 67240457,
+          "costCount": 282,
+          "costMojo": 600
+        },
+        {
+          "lv": 21,
+          "power": 21092,
+          "costItemGid": 67240457,
+          "costCount": 294,
+          "costMojo": 600
+        },
+        {
+          "lv": 22,
+          "power": 22051,
+          "costItemGid": 67240457,
+          "costCount": 306,
+          "costMojo": 600
+        },
+        {
+          "lv": 23,
+          "power": 23010,
+          "costItemGid": 67240457,
+          "costCount": 318,
+          "costMojo": 600
+        },
+        {
+          "lv": 24,
+          "power": 23968,
+          "costItemGid": 67240457,
+          "costCount": 350,
+          "costMojo": 600
+        },
+        {
+          "lv": 25,
+          "power": 24927,
+          "costItemGid": 67240457,
+          "costCount": 382,
+          "costMojo": 600
+        },
+        {
+          "lv": 26,
+          "power": 25886,
+          "costItemGid": 67240457,
+          "costCount": 414,
+          "costMojo": 600
+        },
+        {
+          "lv": 27,
+          "power": 26845,
+          "costItemGid": 67240457,
+          "costCount": 446,
+          "costMojo": 600
+        },
+        {
+          "lv": 28,
+          "power": 27803,
+          "costItemGid": 67240457,
+          "costCount": 478,
+          "costMojo": 600
+        },
+        {
+          "lv": 29,
+          "power": 28762,
+          "costItemGid": 67240457,
+          "costCount": 8,
+          "costMojo": 64
+        }
+      ]
+    }
+  ],
+  "heros": [
+    {
+      "gid": 218103810,
+      "rank": 3,
+      "t": 1,
+      "p_id": 67698710,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103811,
+      "rank": 3,
+      "t": 1,
+      "p_id": 67698711,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103812,
+      "rank": 3,
+      "t": 1,
+      "p_id": 67698712,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103813,
+      "rank": 2,
+      "t": 1,
+      "p_id": 67698713,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103814,
+      "rank": 2,
+      "t": 1,
+      "p_id": 67698714,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103815,
+      "rank": 2,
+      "t": 1,
+      "p_id": 67698715,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103816,
+      "rank": 1,
+      "t": 1,
+      "p_id": 67698716,
+      "up_id": 67240184,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103817,
+      "rank": 1,
+      "t": 1,
+      "p_id": 67698717,
+      "up_id": 67240184,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103818,
+      "rank": 1,
+      "t": 1,
+      "p_id": 67698718,
+      "up_id": 67240184,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103819,
+      "rank": 3,
+      "t": 2,
+      "p_id": 67698719,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103820,
+      "rank": 3,
+      "t": 2,
+      "p_id": 67698720,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103821,
+      "rank": 3,
+      "t": 2,
+      "p_id": 67698721,
+      "up_id": 67240186,
+      "unl_c": 50,
+      "m_star": 6
+    },
+    {
+      "gid": 218103822,
+      "rank": 2,
+      "t": 2,
+      "p_id": 67698722,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103823,
+      "rank": 2,
+      "t": 2,
+      "p_id": 67698723,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103824,
+      "rank": 2,
+      "t": 2,
+      "p_id": 67698724,
+      "up_id": 67240185,
+      "unl_c": 0,
+      "m_star": 5
+    },
+    {
+      "gid": 218103825,
+      "rank": 1,
+      "t": 2,
+      "p_id": 67698725,
+      "up_id": 67240184,
+      "unl_c": 0,
+      "m_star": 5
+    }
+  ]
+}

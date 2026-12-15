@@ -82,6 +82,6 @@ public class TcpRPCHandler implements IoHandler {
 
     @Override
     public void inputClosed(IoSession session) throws Exception {
-
+        session.close(true);
     }
 }

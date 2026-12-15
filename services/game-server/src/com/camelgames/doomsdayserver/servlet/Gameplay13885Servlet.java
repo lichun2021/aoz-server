@@ -23,6 +23,25 @@ import com.camelgames.doomsdayserver.gameplay13885.Batch2GameplayService.SevenDa
 import com.camelgames.doomsdayserver.gameplay13885.Gameplay13885Service;
 import com.camelgames.doomsdayserver.gameplay13885.Gameplay13885Service.MonthPayResult;
 import com.camelgames.doomsdayserver.gameplay13885.Gameplay13885Service.TitanPlanResult;
+import com.camelgames.doomsdayserver.gameplay13885.OpeningGunService;
+import com.camelgames.doomsdayserver.gameplay13885.OpeningGunService.OpeningGunResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.AllianceRechargeResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.BlindBoxResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.RecallUsersResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.SignInBpResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.AdjutantLotteryResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.CollectionResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.HeroBondsResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.MagicWorkshopResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.WarplaneResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigOresResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.PinballResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.SheepResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.TlousResult;
 import com.camelgames.doomsdayserver.rpc.RequestContext;
 import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.LoggerService;
@@ -129,6 +148,39 @@ public class Gameplay13885Servlet extends HttpServlet {
         resp.getOutputStream().write(JSON.toJSONString(out).getBytes("UTF-8"));
     }
 
+    private Map<String, Object> buildFullEntryHub(UserInfo user, MonthPayResult mp, TitanPlanResult tp,
+            SevenDayPlanResult sd, ArmsRaceResult ar, RisingSunStoreResult rs, CosmeticResult cos,
+            SignInBpResult sb, BlindBoxResult bb, RecallUsersResult rc, GiveFlowerResult gf, AllianceRechargeResult ar1) {
+        return buildFullEntryHub(user, mp, tp, sd, ar, rs, cos, sb, bb, rc, gf, ar1, null, null, null, null, null, null, null, null, null);
+    }
+
+    private Map<String, Object> buildFullEntryHub(UserInfo user, MonthPayResult mp, TitanPlanResult tp,
+            SevenDayPlanResult sd, ArmsRaceResult ar, RisingSunStoreResult rs, CosmeticResult cos,
+            SignInBpResult sb, BlindBoxResult bb, RecallUsersResult rc, GiveFlowerResult gf, AllianceRechargeResult ar1,
+            CollectionResult col, WarplaneResult wp, HeroBondsResult hb, AdjutantLotteryResult adj, MagicWorkshopResult mw) {
+        return buildFullEntryHub(user, mp, tp, sd, ar, rs, cos, sb, bb, rc, gf, ar1, col, wp, hb, adj, mw, null, null, null, null);
+    }
+
+    private Map<String, Object> buildFullEntryHub(UserInfo user, MonthPayResult mp, TitanPlanResult tp,
+            SevenDayPlanResult sd, ArmsRaceResult ar, RisingSunStoreResult rs, CosmeticResult cos,
+            SignInBpResult sb, BlindBoxResult bb, RecallUsersResult rc, GiveFlowerResult gf, AllianceRechargeResult ar1,
+            CollectionResult col, WarplaneResult wp, HeroBondsResult hb, AdjutantLotteryResult adj, MagicWorkshopResult mw,
+            SheepResult sh, PinballResult pb, DigOresResult dg, TlousResult tl) {
+        Map<String, Object> hub = Batch2GameplayService.instance.buildEntryHub(user, mp, tp, sd, ar, rs, cos);
+        Map<String, Object> s1 = Stage1GameplayService.instance.buildStage1RedCounts(user, sb, bb, rc, gf, ar1);
+        Map<String, Object> s2 = Stage2GameplayService.instance.buildStage2RedCounts(user, col, wp, hb, adj, mw);
+        Map<String, Object> s3 = Stage3GameplayService.instance.buildStage3RedCounts(user, sh, pb, dg, tl);
+        int baseRed = (hub.get("redCount") instanceof Number) ? ((Number) hub.get("redCount")).intValue() : 0;
+        int s1Red = (s1.get("redStage1") instanceof Number) ? ((Number) s1.get("redStage1")).intValue() : 0;
+        int s2Red = (s2.get("redStage2") instanceof Number) ? ((Number) s2.get("redStage2")).intValue() : 0;
+        int s3Red = (s3.get("redStage3") instanceof Number) ? ((Number) s3.get("redStage3")).intValue() : 0;
+        hub.putAll(s1);
+        hub.putAll(s2);
+        hub.putAll(s3);
+        hub.put("redCount", baseRed + s1Red + s2Red + s3Red);
+        return hub;
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType("application/json;charset=UTF-8");
@@ -144,7 +196,7 @@ public class Gameplay13885Servlet extends HttpServlet {
         String rawUid = req.getParameter("uid");
         if ("status".equals(op) && (rawUid == null || rawUid.trim().isEmpty())) {
             out.put("ok", true);
-            out.put("message", "AOZ 1.3.885 Gameplay Service Ready (Batch1: MonthPay/TitanPlan, Batch2: SevenDays/ArmsRace/RisingSunStore/Cosmetic)");
+            out.put("message", "AOZ 1.3.885 Gameplay Service Ready (Batch1: MonthPay/TitanPlan, Batch2: SevenDays/ArmsRace/RisingSunStore/Cosmetic, Stage1: SignInBP/BlindBox/Recall/GiveFlower/AllianceRecharge, Stage2: Collection/Warplane/HeroBonds/Adjutant/MagicWorkshop, Stage3: Sheep/Pinball/DigOres/TLOUS)");
             out.put("latestUid", resolveLatestUid());
             writeJson(resp, out);
             return;
@@ -186,7 +238,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("monthPay", packMonthPay(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, r, null, null, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, r, null, null, null, null, null, null, null, null, null, null));
                 } else if ("monthpay_sign".equals(op)) {
                     MonthPayResult r = Gameplay13885Service.instance.doMonthPaySign(user, actId);
                     out.put("ok", r.ok);
@@ -194,7 +246,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("monthPay", packMonthPay(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, r, null, null, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, r, null, null, null, null, null, null, null, null, null, null));
                 } else if ("monthpay_freechest".equals(op)) {
                     MonthPayResult r = Gameplay13885Service.instance.doMonthPayFreeChest(user, actId);
                     out.put("ok", r.ok);
@@ -202,7 +254,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("monthPay", packMonthPay(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, r, null, null, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, r, null, null, null, null, null, null, null, null, null, null));
                 } else if ("titan_query".equals(op)) {
                     TitanPlanResult r = Gameplay13885Service.instance.queryTitanPlan(user, actId);
                     out.put("ok", r.ok);
@@ -210,7 +262,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("titanPlan", packTitanPlan(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, r, null, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, r, null, null, null, null, null, null, null, null, null));
                 } else if ("titan_select".equals(op)) {
                     Integer gid = parseIntStrict(req, "gid");
                     if (gid == null) {
@@ -223,7 +275,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("titanPlan", packTitanPlan(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, r, null, null, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, r, null, null, null, null, null, null, null, null, null));
                     }
                 } else if ("titan_take".equals(op)) {
                     Long allRaw = parseLongStrict(req, "all");
@@ -244,7 +296,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                             out.put("message", r.message);
                             out.put("titanPlan", packTitanPlan(r));
                             out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                            out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, r, null, null, null, null));
+                            out.put("entryHub", buildFullEntryHub(user, null, r, null, null, null, null, null, null, null, null, null));
                         }
                     }
                 } else if ("titan_onetime".equals(op)) {
@@ -254,7 +306,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("titanPlan", packTitanPlan(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, r, null, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, r, null, null, null, null, null, null, null, null, null));
                 } else if ("sevendays_query".equals(op)) {
                     SevenDayPlanResult r = Batch2GameplayService.instance.querySevenDayPlan(user, actId);
                     out.put("ok", r.ok);
@@ -262,7 +314,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("sevenDays", Batch2GameplayService.instance.packSevenDayPlan(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, r, null, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, r, null, null, null, null, null, null, null, null));
                 } else if ("sevendays_progress".equals(op)) {
                     Integer day = parseIntStrict(req, "day");
                     Integer idx = parseIntStrict(req, "idx");
@@ -276,7 +328,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("sevenDays", Batch2GameplayService.instance.packSevenDayPlan(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, r, null, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, r, null, null, null, null, null, null, null, null));
                     }
                 } else if ("sevendays_reward".equals(op)) {
                     Integer type = parseIntStrict(req, "type");
@@ -297,7 +349,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("sevenDays", Batch2GameplayService.instance.packSevenDayPlan(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, r, null, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, r, null, null, null, null, null, null, null, null));
                     }
                 } else if ("sevendays_challenge".equals(op)) {
                     Integer lv = parseIntStrict(req, "lv");
@@ -311,7 +363,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("sevenDays", Batch2GameplayService.instance.packSevenDayPlan(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, r, null, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, r, null, null, null, null, null, null, null, null));
                     }
                 } else if ("armsrace_query".equals(op)) {
                     ArmsRaceResult r = Batch2GameplayService.instance.queryArmsRace(user);
@@ -320,7 +372,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("armsRace", Batch2GameplayService.instance.packArmsRace(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, r, null, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, r, null, null, null, null, null, null, null));
                 } else if ("armsrace_train".equals(op)) {
                     Integer delta = parseIntStrict(req, "delta");
                     if (delta == null) {
@@ -333,7 +385,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("armsRace", Batch2GameplayService.instance.packArmsRace(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, r, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, r, null, null, null, null, null, null, null));
                     }
                 } else if ("armsrace_scorereward".equals(op)) {
                     Integer score = parseIntStrict(req, "score");
@@ -347,7 +399,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("armsRace", Batch2GameplayService.instance.packArmsRace(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, r, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, r, null, null, null, null, null, null, null));
                     }
                 } else if ("armsrace_badgebox".equals(op)) {
                     Integer badge = parseIntStrict(req, "badge");
@@ -361,7 +413,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("armsRace", Batch2GameplayService.instance.packArmsRace(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, r, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, r, null, null, null, null, null, null, null));
                     }
                 } else if ("armsrace_switchday".equals(op)) {
                     Integer day = parseIntStrict(req, "day");
@@ -375,7 +427,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("armsRace", Batch2GameplayService.instance.packArmsRace(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, r, null, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, r, null, null, null, null, null, null, null));
                     }
                 } else if ("rsstore_query".equals(op)) {
                     RisingSunStoreResult r = Batch2GameplayService.instance.queryRisingSunStore(user);
@@ -384,7 +436,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("risingSunStore", Batch2GameplayService.instance.packRisingSunStore(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, r, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, r, null, null, null, null, null, null));
                 } else if ("rsstore_take".equals(op)) {
                     Integer gt = parseIntStrict(req, "gt");
                     Integer gid = parseIntStrict(req, "gid");
@@ -398,7 +450,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("risingSunStore", Batch2GameplayService.instance.packRisingSunStore(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, r, null));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, r, null, null, null, null, null, null));
                     }
                 } else if ("rsstore_ack".equals(op)) {
                     RisingSunStoreResult r = Batch2GameplayService.instance.ackRisingSunChange(user);
@@ -407,7 +459,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("risingSunStore", Batch2GameplayService.instance.packRisingSunStore(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, r, null));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, r, null, null, null, null, null, null));
                 } else if ("cosmetic_query".equals(op)) {
                     CosmeticResult r = Batch2GameplayService.instance.queryCosmetic(user, null);
                     out.put("ok", r.ok);
@@ -415,7 +467,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, null, r));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, r, null, null, null, null, null));
                 } else if ("cosmetic_claim".equals(op)) {
                     Integer stage = parseIntStrict(req, "stage");
                     if (stage == null) {
@@ -428,7 +480,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, null, r));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, r, null, null, null, null, null));
                     }
                 } else if ("cosmetic_visible".equals(op)) {
                     Integer visVal = parseIntStrict(req, "visible");
@@ -443,7 +495,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, null, r));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, r, null, null, null, null, null));
                     }
                 } else if ("cosmetic_wearbg".equals(op)) {
                     Integer gid = parseIntStrict(req, "gid");
@@ -457,7 +509,7 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, null, r));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, r, null, null, null, null, null));
                     }
                 } else if ("cosmetic_addpt".equals(op)) {
                     Integer pt = parseIntStrict(req, "pt");
@@ -471,15 +523,1050 @@ public class Gameplay13885Servlet extends HttpServlet {
                         out.put("message", r.message);
                         out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(r));
                         out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                        out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, null, null, null, null, null, r));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, r, null, null, null, null, null));
                     }
+                } else if ("signinbp_query".equals(op)) {
+                    SignInBpResult r = Stage1GameplayService.instance.querySignInBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830030);
+                    out.put("message", r.message);
+                    out.put("signinBp", Stage1GameplayService.instance.packSignInBp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, r, null, null, null, null));
+                } else if ("signinbp_claim".equals(op)) {
+                    Integer day = parseIntStrict(req, "day");
+                    Integer paid = parseIntStrict(req, "paid");
+                    Integer resign = parseIntStrict(req, "resign");
+                    if (day == null || (req.getParameter("paid") != null && paid == null)
+                            || (req.getParameter("resign") != null && resign == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 day/paid/resign 参数");
+                    } else {
+                        int p = (paid != null) ? paid.intValue() : 0;
+                        int rsVal = (resign != null) ? resign.intValue() : 0;
+                        SignInBpResult r = Stage1GameplayService.instance.claimSignInBp(user, actId, day.intValue(), p, rsVal);
+                        out.put("ok", r.ok);
+                        out.put("action", 830031);
+                        out.put("message", r.message);
+                        out.put("signinBp", Stage1GameplayService.instance.packSignInBp(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("signinbp_unlock_bp".equals(op)) {
+                    SignInBpResult r = Stage1GameplayService.instance.unlockSignInBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830031);
+                    out.put("message", r.message);
+                    out.put("signinBp", Stage1GameplayService.instance.packSignInBp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, r, null, null, null, null));
+                } else if ("blindbox_query".equals(op)) {
+                    BlindBoxResult r = Stage1GameplayService.instance.queryBlindBox(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971221);
+                    out.put("message", r.message);
+                    out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                } else if ("blindbox_setcolor".equals(op)) {
+                    Integer color = parseIntStrict(req, "color");
+                    if (req.getParameter("color") != null && color == null) {
+                        out.put("ok", false);
+                        out.put("message", "非法的 color 参数");
+                    } else {
+                        BlindBoxResult r = Stage1GameplayService.instance.setBlindBoxColor(user, actId, color);
+                        out.put("ok", r.ok);
+                        out.put("action", 971222);
+                        out.put("message", r.message);
+                        out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("blindbox_fill".equals(op)) {
+                    Integer num = parseIntStrict(req, "num");
+                    if (num == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 num 参数");
+                    } else {
+                        BlindBoxResult r = Stage1GameplayService.instance.fillBlindBoxGrid(user, actId, num.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971223);
+                        out.put("message", r.message);
+                        out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("blindbox_openbox".equals(op)) {
+                    Integer id = parseIntStrict(req, "id");
+                    if (id == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 id 参数");
+                    } else {
+                        BlindBoxResult r = Stage1GameplayService.instance.openBlindBoxRewardBox(user, actId, id.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971227);
+                        out.put("message", r.message);
+                        out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("blindbox_milestone".equals(op)) {
+                    Integer point = parseIntStrict(req, "point");
+                    if (point == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 point 参数");
+                    } else {
+                        BlindBoxResult r = Stage1GameplayService.instance.claimBlindBoxMilestone(user, actId, point.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971224);
+                        out.put("message", r.message);
+                        out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("blindbox_rank".equals(op)) {
+                    BlindBoxResult r = Stage1GameplayService.instance.queryBlindBoxRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971225);
+                    out.put("message", r.message);
+                    out.put("blindBox", Stage1GameplayService.instance.packBlindBox(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, r, null, null, null));
+                } else if ("recall_query".equals(op)) {
+                    RecallUsersResult r = Stage1GameplayService.instance.queryRecall(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971002);
+                    out.put("message", r.message);
+                    out.put("recallUsers", Stage1GameplayService.instance.packRecallUsers(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("recall_accept".equals(op)) {
+                    RecallUsersResult r = Stage1GameplayService.instance.acceptRecall(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971001);
+                    out.put("message", r.message);
+                    out.put("recallUsers", Stage1GameplayService.instance.packRecallUsers(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("recall_sign".equals(op)) {
+                    Integer day = parseIntStrict(req, "day");
+                    if (req.getParameter("day") != null && day == null) {
+                        out.put("ok", false);
+                        out.put("message", "非法的 day 参数");
+                    } else {
+                        RecallUsersResult r = Stage1GameplayService.instance.signRecall(user, actId, day);
+                        out.put("ok", r.ok);
+                        out.put("action", 971003);
+                        out.put("message", r.message);
+                        out.put("recallUsers", Stage1GameplayService.instance.packRecallUsers(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("recall_recommend".equals(op)) {
+                    Integer serverId = parseIntStrict(req, "serverId");
+                    if (req.getParameter("serverId") != null && serverId == null) {
+                        out.put("ok", false);
+                        out.put("message", "非法的 serverId 参数");
+                    } else {
+                        RecallUsersResult r = Stage1GameplayService.instance.recommendRecallServer(user, actId, serverId);
+                        out.put("ok", r.ok);
+                        out.put("action", 890003);
+                        out.put("message", r.message);
+                        out.put("recallUsers", Stage1GameplayService.instance.packRecallUsers(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("giveflower_query".equals(op)) {
+                    GiveFlowerResult r = Stage1GameplayService.instance.queryGiveFlower(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 63100);
+                    out.put("message", r.message);
+                    out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("giveflower_search".equals(op)) {
+                    String q = req.getParameter("q");
+                    GiveFlowerResult r = Stage1GameplayService.instance.searchGiveFlowerUsers(user, actId, q);
+                    out.put("ok", r.ok);
+                    out.put("action", 63102);
+                    out.put("message", r.message);
+                    out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("giveflower_send".equals(op)) {
+                    Long targetUid = parseLongStrict(req, "targetUid");
+                    Integer effectId = parseIntStrict(req, "effectId");
+                    Integer count = parseIntStrict(req, "count");
+                    if (targetUid == null || effectId == null || count == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 targetUid/effectId/count 参数");
+                    } else {
+                        GiveFlowerResult r = Stage1GameplayService.instance.sendGiveFlower(
+                                user, actId, targetUid.longValue(), effectId.intValue(), count.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 63105);
+                        out.put("message", r.message);
+                        out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("giveflower_milestone".equals(op)) {
+                    Integer level = parseIntStrict(req, "level");
+                    if (level == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 level 参数");
+                    } else {
+                        GiveFlowerResult r = Stage1GameplayService.instance.claimGiveFlowerMilestone(user, actId, level.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 63104);
+                        out.put("message", r.message);
+                        out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("giveflower_charm".equals(op)) {
+                    Integer level = parseIntStrict(req, "level");
+                    if (level == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 level 参数");
+                    } else {
+                        GiveFlowerResult r = Stage1GameplayService.instance.claimGiveFlowerCharm(user, actId, level.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 63111);
+                        out.put("message", r.message);
+                        out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("giveflower_records".equals(op)) {
+                    GiveFlowerResult r = Stage1GameplayService.instance.queryGiveFlowerRecords(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 63108);
+                    out.put("message", r.message);
+                    out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("alliancerecharge_query".equals(op)) {
+                    AllianceRechargeResult r = Stage1GameplayService.instance.queryAllianceRecharge(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971600);
+                    out.put("message", r.message);
+                    out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, r));
+                } else if ("alliancerecharge_claim".equals(op)) {
+                    Integer lv = parseIntStrict(req, "lv");
+                    Integer pa = parseIntStrict(req, "pa");
+                    if (lv == null || pa == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 lv/pa 参数");
+                    } else {
+                        AllianceRechargeResult r = Stage1GameplayService.instance.claimAllianceRechargeReward(
+                                user, actId, lv.intValue(), pa.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971601);
+                        out.put("message", r.message);
+                        out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("alliancerecharge_rank".equals(op)) {
+                    AllianceRechargeResult r = Stage1GameplayService.instance.queryAllianceRechargeRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971602);
+                    out.put("message", r.message);
+                    out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, r));
+                } else if ("alliancerecharge_thumb".equals(op)) {
+                    Long tid = parseLongStrict(req, "tid");
+                    if (tid == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 tid 参数");
+                    } else {
+                        AllianceRechargeResult r = Stage1GameplayService.instance.thumbAllianceRechargeRank(user, actId, tid.longValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971603);
+                        out.put("message", r.message);
+                        out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("alliancerecharge_addscore".equals(op)) {
+                    Integer delta = parseIntStrict(req, "delta");
+                    if (delta == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 delta 参数");
+                    } else {
+                        AllianceRechargeResult r = Stage1GameplayService.instance.addAllianceRechargeScore(user, actId, delta.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971600);
+                        out.put("message", r.message);
+                        out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("collection_query".equals(op)) {
+                    CollectionResult r = Stage2GameplayService.instance.queryCollection(user);
+                    out.put("ok", r.ok);
+                    out.put("action", 971201);
+                    out.put("message", r.message);
+                    out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                } else if ("collection_recruit".equals(op)) {
+                    Integer mode = parseIntStrict(req, "mode");
+                    Integer count = parseIntStrict(req, "count");
+                    if (mode == null || count == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 mode/count 参数");
+                    } else {
+                        CollectionResult r = Stage2GameplayService.instance.recruitCollection(user, mode.intValue(), count.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", (mode.intValue() == 3) ? 971208 : 971201);
+                        out.put("message", r.message);
+                        out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("collection_starup".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    if (gid == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid 参数");
+                    } else {
+                        CollectionResult r = Stage2GameplayService.instance.starUpCollection(user, gid.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971202);
+                        out.put("message", r.message);
+                        out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("collection_wish".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    if (gid == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid 参数");
+                    } else {
+                        CollectionResult r = Stage2GameplayService.instance.selectCollectionWish(user, gid.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971203);
+                        out.put("message", r.message);
+                        out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("collection_wish_reward".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    if (gid == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid 参数");
+                    } else {
+                        CollectionResult r = Stage2GameplayService.instance.claimCollectionWishReward(user, gid.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971204);
+                        out.put("message", r.message);
+                        out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("collection_skin".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer inBattle = parseIntStrict(req, "inBattle");
+                    if (gid == null || (req.getParameter("inBattle") != null && inBattle == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid/inBattle 参数");
+                    } else {
+                        int ib = (inBattle != null) ? inBattle.intValue() : 0;
+                        CollectionResult r = Stage2GameplayService.instance.setCollectionSkin(user, gid.intValue(), ib);
+                        out.put("ok", r.ok);
+                        out.put("action", (ib != 0) ? 971206 : 971205);
+                        out.put("message", r.message);
+                        out.put("collection", Stage2GameplayService.instance.packCollection(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null, null));
+                    }
+                } else if ("warplane_query".equals(op)) {
+                    WarplaneResult r = Stage2GameplayService.instance.queryWarplane(user);
+                    out.put("ok", r.ok);
+                    out.put("action", 62012);
+                    out.put("message", r.message);
+                    out.put("warplane", Stage2GameplayService.instance.packWarplane(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                } else if ("warplane_equip_upgrade".equals(op)) {
+                    Integer equipId = parseIntStrict(req, "equipId");
+                    if (equipId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 equipId 参数");
+                    } else {
+                        WarplaneResult r = Stage2GameplayService.instance.upgradeWarplaneEquip(user, equipId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 62012);
+                        out.put("message", r.message);
+                        out.put("warplane", Stage2GameplayService.instance.packWarplane(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("warplane_skill_upgrade".equals(op)) {
+                    Integer skillGid = parseIntStrict(req, "skillGid");
+                    if (skillGid == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 skillGid 参数");
+                    } else {
+                        WarplaneResult r = Stage2GameplayService.instance.upgradeWarplaneSkill(user, skillGid.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 62013);
+                        out.put("message", r.message);
+                        out.put("warplane", Stage2GameplayService.instance.packWarplane(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("warplane_wingman_slot".equals(op)) {
+                    Integer slot = parseIntStrict(req, "slot");
+                    Integer equipId = parseIntStrict(req, "equipId");
+                    if (slot == null || equipId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 slot/equipId 参数");
+                    } else {
+                        WarplaneResult r = Stage2GameplayService.instance.equipWingmanSlot(user, slot.intValue(), equipId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 62012);
+                        out.put("message", r.message);
+                        out.put("warplane", Stage2GameplayService.instance.packWarplane(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("herobonds_query".equals(op)) {
+                    HeroBondsResult r = Stage2GameplayService.instance.queryHeroBonds(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970700);
+                    out.put("message", r.message);
+                    out.put("heroBonds", Stage2GameplayService.instance.packHeroBonds(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("herobonds_activate".equals(op)) {
+                    Integer bondId = parseIntStrict(req, "bondId");
+                    if (bondId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 bondId 参数");
+                    } else {
+                        HeroBondsResult r = Stage2GameplayService.instance.activateHeroBond(user, actId, bondId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970700);
+                        out.put("message", r.message);
+                        out.put("heroBonds", Stage2GameplayService.instance.packHeroBonds(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("herobonds_upgrade".equals(op)) {
+                    Integer bondId = parseIntStrict(req, "bondId");
+                    if (bondId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 bondId 参数");
+                    } else {
+                        HeroBondsResult r = Stage2GameplayService.instance.upgradeHeroBond(user, actId, bondId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970700);
+                        out.put("message", r.message);
+                        out.put("heroBonds", Stage2GameplayService.instance.packHeroBonds(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("herobonds_takereward".equals(op)) {
+                    Integer bondId = parseIntStrict(req, "bondId");
+                    if (req.getParameter("bondId") != null && bondId == null) {
+                        out.put("ok", false);
+                        out.put("message", "非法的 bondId 参数");
+                    } else {
+                        int bid = (bondId != null) ? bondId.intValue() : 0;
+                        HeroBondsResult r = Stage2GameplayService.instance.takeHeroBondReward(user, actId, bid);
+                        out.put("ok", r.ok);
+                        out.put("action", 970701);
+                        out.put("message", r.message);
+                        out.put("heroBonds", Stage2GameplayService.instance.packHeroBonds(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("adjutant_query".equals(op)) {
+                    AdjutantLotteryResult r = Stage2GameplayService.instance.queryAdjutantLottery(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930130);
+                    out.put("message", r.message);
+                    out.put("adjutantLottery", Stage2GameplayService.instance.packAdjutantLottery(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("adjutant_draw".equals(op)) {
+                    Integer num = parseIntStrict(req, "num");
+                    if (num == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 num 参数");
+                    } else {
+                        AdjutantLotteryResult r = Stage2GameplayService.instance.drawAdjutantLottery(user, actId, num.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 930132);
+                        out.put("message", r.message);
+                        out.put("adjutantLottery", Stage2GameplayService.instance.packAdjutantLottery(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("adjutant_stage_reward".equals(op)) {
+                    Integer stage = parseIntStrict(req, "stage");
+                    if (stage == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 stage 参数");
+                    } else {
+                        AdjutantLotteryResult r = Stage2GameplayService.instance.claimAdjutantStageReward(user, actId, stage.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 930131);
+                        out.put("message", r.message);
+                        out.put("adjutantLottery", Stage2GameplayService.instance.packAdjutantLottery(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("adjutant_rank".equals(op)) {
+                    AdjutantLotteryResult r = Stage2GameplayService.instance.queryAdjutantRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930133);
+                    out.put("message", r.message);
+                    out.put("adjutantLottery", Stage2GameplayService.instance.packAdjutantLottery(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("magic_query".equals(op)) {
+                    MagicWorkshopResult r = Stage2GameplayService.instance.queryMagicWorkshop(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971350);
+                    out.put("message", r.message);
+                    out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                } else if ("magic_spawn".equals(op)) {
+                    MagicWorkshopResult r = Stage2GameplayService.instance.spawnMagicItem(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971354);
+                    out.put("message", r.message);
+                    out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                    out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                } else if ("magic_merge".equals(op)) {
+                    Integer fromCell = parseIntStrict(req, "fromCell");
+                    Integer toCell = parseIntStrict(req, "toCell");
+                    if (fromCell == null || toCell == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 fromCell/toCell 参数");
+                    } else {
+                        MagicWorkshopResult r = Stage2GameplayService.instance.mergeMagicCells(user, actId, fromCell.intValue(), toCell.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971354);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("magic_deliver".equals(op)) {
+                    Integer orderId = parseIntStrict(req, "orderId");
+                    if (orderId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 orderId 参数");
+                    } else {
+                        MagicWorkshopResult r = Stage2GameplayService.instance.deliverMagicOrder(user, actId, orderId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971354);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("magic_stamina".equals(op)) {
+                    Integer cost = parseIntStrict(req, "cost");
+                    if (cost == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 cost 参数");
+                    } else {
+                        MagicWorkshopResult r = Stage2GameplayService.instance.adjustMagicStamina(user, actId, cost.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971357);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("magic_handbook".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer lvl = parseIntStrict(req, "lvl");
+                    if (gid == null || lvl == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid/lvl 参数");
+                    } else {
+                        MagicWorkshopResult r = Stage2GameplayService.instance.claimMagicHandbook(user, actId, gid.intValue(), lvl.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971353);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("magic_score_reward".equals(op)) {
+                    Integer score = parseIntStrict(req, "score");
+                    if (score == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 score 参数");
+                    } else {
+                        MagicWorkshopResult r = Stage2GameplayService.instance.claimMagicScoreReward(user, actId, score.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 971352);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("magic_bp".equals(op)) {
+                    Integer opType = parseIntStrict(req, "opType");
+                    Integer target = parseIntStrict(req, "target");
+                    if (opType == null || (req.getParameter("target") != null && target == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 opType/target 参数");
+                    } else {
+                        int tgt = (target != null) ? target.intValue() : 0;
+                        MagicWorkshopResult r = Stage2GameplayService.instance.operateMagicBp(user, actId, opType.intValue(), tgt);
+                        out.put("ok", r.ok);
+                        out.put("action", 971351);
+                        out.put("message", r.message);
+                        out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(r));
+                        out.put("effectBonus", Stage2GameplayService.instance.buildEffectBonus(user));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("sheep_query".equals(op)) {
+                    SheepResult r = Stage3GameplayService.instance.querySheep(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970100);
+                    out.put("message", r.message);
+                    out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                } else if ("sheep_start".equals(op)) {
+                    Integer levelId = parseIntStrict(req, "levelId");
+                    if (levelId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 levelId 参数");
+                    } else {
+                        SheepResult r = Stage3GameplayService.instance.startSheepLevel(user, actId, levelId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970101);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("sheep_operate".equals(op)) {
+                    Integer tileId = parseIntStrict(req, "tileId");
+                    Integer pass = parseIntStrict(req, "pass");
+                    if ((req.getParameter("tileId") != null && tileId == null)
+                            || (req.getParameter("pass") != null && pass == null)
+                            || (tileId == null && pass == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 tileId/pass 参数");
+                    } else {
+                        int passVal = (pass != null) ? pass.intValue() : 0;
+                        SheepResult r = Stage3GameplayService.instance.operateSheep(user, actId, tileId, passVal);
+                        out.put("ok", r.ok);
+                        out.put("action", 970102);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("sheep_useitem".equals(op)) {
+                    Integer itemType = parseIntStrict(req, "itemType");
+                    if (itemType == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 itemType 参数");
+                    } else {
+                        SheepResult r = Stage3GameplayService.instance.useSheepItem(user, actId, itemType.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970103);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("sheep_quest".equals(op)) {
+                    Integer taskId = parseIntStrict(req, "taskId");
+                    if (taskId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 taskId 参数");
+                    } else {
+                        SheepResult r = Stage3GameplayService.instance.claimSheepQuest(user, actId, taskId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970105);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("sheep_stagereward".equals(op)) {
+                    Integer levelId = parseIntStrict(req, "levelId");
+                    if (levelId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 levelId 参数");
+                    } else {
+                        SheepResult r = Stage3GameplayService.instance.claimSheepStageReward(user, actId, levelId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970106);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("sheep_buypower".equals(op)) {
+                    Integer count = parseIntStrict(req, "count");
+                    if (req.getParameter("count") != null && count == null) {
+                        out.put("ok", false);
+                        out.put("message", "非法的 count 参数");
+                    } else {
+                        int cnt = (count != null) ? count.intValue() : 1;
+                        SheepResult r = Stage3GameplayService.instance.buySheepPower(user, actId, cnt);
+                        out.put("ok", r.ok);
+                        out.put("action", 970108);
+                        out.put("message", r.message);
+                        out.put("sheep", Stage3GameplayService.instance.packSheep(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null, null));
+                    }
+                } else if ("pinball_query".equals(op)) {
+                    PinballResult r = Stage3GameplayService.instance.queryPinball(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970610);
+                    out.put("message", r.message);
+                    out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("pinball_draw".equals(op)) {
+                    Integer count = parseIntStrict(req, "count");
+                    if (count == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 count 参数");
+                    } else {
+                        PinballResult r = Stage3GameplayService.instance.drawPinball(user, actId, count.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970612);
+                        out.put("message", r.message);
+                        out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("pinball_score_reward".equals(op)) {
+                    Integer score = parseIntStrict(req, "score");
+                    Integer opType = parseIntStrict(req, "opType");
+                    if (score == null || (req.getParameter("opType") != null && opType == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 score/opType 参数");
+                    } else {
+                        int ot = (opType != null) ? opType.intValue() : 1;
+                        PinballResult r = Stage3GameplayService.instance.claimPinballScoreReward(user, actId, score.intValue(), ot);
+                        out.put("ok", r.ok);
+                        out.put("action", 970614);
+                        out.put("message", r.message);
+                        out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("pinball_bp".equals(op)) {
+                    Integer opType = parseIntStrict(req, "opType");
+                    Integer gid = parseIntStrict(req, "gid");
+                    if (opType == null || (req.getParameter("gid") != null && gid == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 opType/gid 参数");
+                    } else {
+                        int g = (gid != null) ? gid.intValue() : 0;
+                        PinballResult r = Stage3GameplayService.instance.operatePinballBp(user, actId, opType.intValue(), g);
+                        out.put("ok", r.ok);
+                        out.put("action", 970613);
+                        out.put("message", r.message);
+                        out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("pinball_buy".equals(op)) {
+                    Integer id = parseIntStrict(req, "id");
+                    Integer num = parseIntStrict(req, "num");
+                    if (id == null || num == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 id/num 参数");
+                    } else {
+                        PinballResult r = Stage3GameplayService.instance.buyPinballShopItem(user, actId, id.intValue(), num.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970615);
+                        out.put("message", r.message);
+                        out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                    }
+                } else if ("pinball_tutorial".equals(op)) {
+                    PinballResult r = Stage3GameplayService.instance.claimPinballTutorial(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970617);
+                    out.put("message", r.message);
+                    out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("pinball_rank".equals(op)) {
+                    PinballResult r = Stage3GameplayService.instance.queryPinballRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970611);
+                    out.put("message", r.message);
+                    out.put("pinball", Stage3GameplayService.instance.packPinball(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null, null));
+                } else if ("dig_query".equals(op)) {
+                    DigOresResult r = Stage3GameplayService.instance.queryDigOres(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970001);
+                    out.put("message", r.message);
+                    out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("dig_click".equals(op)) {
+                    Integer x = parseIntStrict(req, "x");
+                    Integer y = parseIntStrict(req, "y");
+                    Integer mode = parseIntStrict(req, "mode");
+                    if (x == null || y == null || (req.getParameter("mode") != null && mode == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 x/y/mode 参数");
+                    } else {
+                        int md = (mode != null) ? mode.intValue() : 1;
+                        DigOresResult r = Stage3GameplayService.instance.clickDigCell(user, actId, x.intValue(), y.intValue(), md);
+                        out.put("ok", r.ok);
+                        out.put("action", 970003);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_depth_reward".equals(op)) {
+                    Integer depth = parseIntStrict(req, "depth");
+                    if (depth == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 depth 参数");
+                    } else {
+                        DigOresResult r = Stage3GameplayService.instance.claimDigDepthReward(user, actId, depth.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970006);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_score_reward".equals(op)) {
+                    Integer score = parseIntStrict(req, "score");
+                    if (score == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 score 参数");
+                    } else {
+                        DigOresResult r = Stage3GameplayService.instance.claimDigScoreReward(user, actId, score.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 970005);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_bp".equals(op)) {
+                    Integer opType = parseIntStrict(req, "opType");
+                    Integer gid = parseIntStrict(req, "gid");
+                    if (opType == null || (req.getParameter("gid") != null && gid == null)) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 opType/gid 参数");
+                    } else {
+                        int g = (gid != null) ? gid.intValue() : 0;
+                        DigOresResult r = Stage3GameplayService.instance.operateDigBp(user, actId, opType.intValue(), g);
+                        out.put("ok", r.ok);
+                        out.put("action", 970004);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_dt_dig".equals(op)) {
+                    Integer idx = parseIntStrict(req, "idx");
+                    if (idx == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 idx 参数");
+                    } else {
+                        DigOresResult r = Stage3GameplayService.instance.digDtCell(user, actId, idx.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 930201);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_dt_stage".equals(op)) {
+                    Integer level = parseIntStrict(req, "level");
+                    if (level == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 level 参数");
+                    } else {
+                        DigOresResult r = Stage3GameplayService.instance.claimDtStageReward(user, actId, level.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 930203);
+                        out.put("message", r.message);
+                        out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                    }
+                } else if ("dig_rank".equals(op)) {
+                    DigOresResult r = Stage3GameplayService.instance.queryDigRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970002);
+                    out.put("message", r.message);
+                    out.put("digOres", Stage3GameplayService.instance.packDigOres(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r, null));
+                } else if ("tlous_query".equals(op)) {
+                    TlousResult r = Stage3GameplayService.instance.queryTlous(user);
+                    out.put("ok", r.ok);
+                    out.put("action", 940070);
+                    out.put("message", r.message);
+                    out.put("tlous", Stage3GameplayService.instance.packTlous(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                } else if ("tlous_start".equals(op)) {
+                    Integer mode = parseIntStrict(req, "mode");
+                    Integer stage = parseIntStrict(req, "stage");
+                    if (mode == null || stage == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 mode/stage 参数");
+                    } else {
+                        TlousResult r = Stage3GameplayService.instance.startTlous(user, mode.intValue(), stage.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", mode.intValue() == 1 ? 940081 : (mode.intValue() == 2 ? 940091 : 940071));
+                        out.put("message", r.message);
+                        out.put("tlous", Stage3GameplayService.instance.packTlous(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("tlous_pass".equals(op)) {
+                    Integer mode = parseIntStrict(req, "mode");
+                    Integer stage = parseIntStrict(req, "stage");
+                    if (mode == null || stage == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 mode/stage 参数");
+                    } else {
+                        TlousResult r = Stage3GameplayService.instance.passTlous(user, mode.intValue(), stage.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", mode.intValue() == 1 ? 940082 : (mode.intValue() == 2 ? 940092 : 940072));
+                        out.put("message", r.message);
+                        out.put("tlous", Stage3GameplayService.instance.packTlous(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("tlous_reward".equals(op)) {
+                    Integer mode = parseIntStrict(req, "mode");
+                    Integer stage = parseIntStrict(req, "stage");
+                    if (mode == null || stage == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 mode/stage 参数");
+                    } else {
+                        TlousResult r = Stage3GameplayService.instance.rewardTlous(user, mode.intValue(), stage.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", mode.intValue() == 1 ? 940083 : (mode.intValue() == 2 ? 940093 : 940073));
+                        out.put("message", r.message);
+                        out.put("tlous", Stage3GameplayService.instance.packTlous(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("tlous_group_reward".equals(op)) {
+                    Integer groupId = parseIntStrict(req, "groupId");
+                    if (groupId == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 groupId 参数");
+                    } else {
+                        TlousResult r = Stage3GameplayService.instance.rewardTlousChallengeGroup(user, groupId.intValue());
+                        out.put("ok", r.ok);
+                        out.put("action", 940084);
+                        out.put("message", r.message);
+                        out.put("tlous", Stage3GameplayService.instance.packTlous(r));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                        out.put("entryHub", buildFullEntryHub(user, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, r));
+                    }
+                } else if ("opening_gun_status".equals(op)) {
+                    OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
+                    out.put("ok", og.ok);
+                    out.put("message", og.message);
+                    out.put("openingGun", OpeningGunService.instance.packResult(og));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("opening_gun_finish".equals(op)) {
+                    Integer kills = parseIntStrict(req, "kills");
+                    Integer score = parseIntStrict(req, "score");
+                    Integer wonInt = parseIntStrict(req, "won");
+                    Integer weaponLv = parseIntStrict(req, "weaponLv");
+                    if (kills == null || score == null || wonInt == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 kills/score/won 参数");
+                    } else {
+                        int wLv = (weaponLv != null) ? weaponLv.intValue() : 1;
+                        OpeningGunResult og = OpeningGunService.instance.finishBattle(user, kills.intValue(), score.intValue(), wonInt.intValue() != 0, wLv);
+                        out.put("ok", og.ok);
+                        out.put("message", og.message);
+                        out.put("openingGun", OpeningGunService.instance.packResult(og));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    }
+                } else if ("opening_gun_skip".equals(op)) {
+                    OpeningGunResult og = OpeningGunService.instance.skipOpening(user);
+                    out.put("ok", og.ok);
+                    out.put("message", og.message);
+                    out.put("openingGun", OpeningGunService.instance.packResult(og));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
                 } else if ("bundle".equals(op)) {
+                    OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
                     MonthPayResult mp = Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);
                     TitanPlanResult tp = Gameplay13885Service.instance.queryTitanPlan(user, 0L);
                     SevenDayPlanResult sd = Batch2GameplayService.instance.querySevenDayPlan(user, 0L);
                     ArmsRaceResult ar = Batch2GameplayService.instance.queryArmsRace(user);
                     RisingSunStoreResult rs = Batch2GameplayService.instance.queryRisingSunStore(user);
                     CosmeticResult cos = Batch2GameplayService.instance.queryCosmetic(user, null);
+                    SignInBpResult sb = Stage1GameplayService.instance.querySignInBp(user, 0L);
+                    BlindBoxResult bb = Stage1GameplayService.instance.queryBlindBox(user, 0L);
+                    RecallUsersResult rc = Stage1GameplayService.instance.queryRecall(user, 0L);
+                    GiveFlowerResult gf = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+                    AllianceRechargeResult ar1 = Stage1GameplayService.instance.queryAllianceRecharge(user, 0L);
+                    CollectionResult col = Stage2GameplayService.instance.queryCollection(user);
+                    WarplaneResult wp = Stage2GameplayService.instance.queryWarplane(user);
+                    HeroBondsResult hb = Stage2GameplayService.instance.queryHeroBonds(user, 0L);
+                    AdjutantLotteryResult adj = Stage2GameplayService.instance.queryAdjutantLottery(user, 0L);
+                    MagicWorkshopResult mw = Stage2GameplayService.instance.queryMagicWorkshop(user, 0L);
+                    SheepResult sh = Stage3GameplayService.instance.querySheep(user, 0L);
+                    PinballResult pb = Stage3GameplayService.instance.queryPinball(user, 0L);
+                    DigOresResult dg = Stage3GameplayService.instance.queryDigOres(user, 0L);
+                    TlousResult tl = Stage3GameplayService.instance.queryTlous(user);
 
                     out.put("ok", true);
                     out.put("message", "OK");
@@ -489,8 +1576,24 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("armsRace", Batch2GameplayService.instance.packArmsRace(ar));
                     out.put("risingSunStore", Batch2GameplayService.instance.packRisingSunStore(rs));
                     out.put("cosmetic", Batch2GameplayService.instance.packCosmetic(cos));
+                    out.put("signinBp", Stage1GameplayService.instance.packSignInBp(sb));
+                    out.put("blindBox", Stage1GameplayService.instance.packBlindBox(bb));
+                    out.put("recallUsers", Stage1GameplayService.instance.packRecallUsers(rc));
+                    out.put("giveFlower", Stage1GameplayService.instance.packGiveFlower(gf));
+                    out.put("allianceRecharge", Stage1GameplayService.instance.packAllianceRecharge(ar1));
+                    out.put("collection", Stage2GameplayService.instance.packCollection(col));
+                    out.put("warplane", Stage2GameplayService.instance.packWarplane(wp));
+                    out.put("heroBonds", Stage2GameplayService.instance.packHeroBonds(hb));
+                    out.put("adjutantLottery", Stage2GameplayService.instance.packAdjutantLottery(adj));
+                    out.put("magicWorkshop", Stage2GameplayService.instance.packMagicWorkshop(mw));
+                    out.put("sheep", Stage3GameplayService.instance.packSheep(sh));
+                    out.put("pinball", Stage3GameplayService.instance.packPinball(pb));
+                    out.put("digOres", Stage3GameplayService.instance.packDigOres(dg));
+                    out.put("tlous", Stage3GameplayService.instance.packTlous(tl));
+                    out.put("openingGun", OpeningGunService.instance.packResult(og));
+                    out.put("effectSummary", Stage2GameplayService.instance.buildEffectBonus(user));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
-                    out.put("entryHub", Batch2GameplayService.instance.buildEntryHub(user, mp, tp, sd, ar, rs, cos));
+                    out.put("entryHub", buildFullEntryHub(user, mp, tp, sd, ar, rs, cos, sb, bb, rc, gf, ar1, col, wp, hb, adj, mw, sh, pb, dg, tl));
                 } else {
                     out.put("ok", false);
                     out.put("message", "Unknown op=" + op);

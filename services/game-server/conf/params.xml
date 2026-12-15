@@ -2852,7 +2852,7 @@
   </item>
   <item>
     <name>inCityWar_time</name>
-    <value>1,1,20,60,120,360,720,1440</value>
+    <value>0,1,5,20,60,120,360,720,1440</value>
     <desc>城内玩法的冷却时间（分钟，每次递增，增加到最大之后不再递增，第一次开启就要倒计时）</desc>
   </item>
   <item>
@@ -2862,7 +2862,7 @@
   </item>
   <item>
     <name>inCityWar_open_level</name>
-    <value>5</value>
+    <value>1</value>
     <desc>城内玩法的开启需要的城堡级别</desc>
   </item>
   <item>
@@ -2892,7 +2892,7 @@
   </item>
   <item>
     <name>inCityWar_open_level2</name>
-    <value>8</value>
+    <value>1</value>
     <desc>城内玩法的开启需要的城堡级别（双号）</desc>
   </item>
   <item>

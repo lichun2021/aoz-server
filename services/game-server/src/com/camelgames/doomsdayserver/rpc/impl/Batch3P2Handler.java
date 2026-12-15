@@ -1,0 +1,875 @@
+package com.camelgames.doomsdayserver.rpc.impl;
+
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.alibaba.fastjson.JSON;
+import com.camelgames.Assertion;
+import com.camelgames.doomsdayserver.bean.Reward;
+import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigCellView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigDepthRewardView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigOresResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigScoreRewardView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DtCellView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DtStageView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.PinballBpRewardView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.PinballResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.PinballScoreRewardView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.PinballShopItemView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.SheepLevelView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.SheepQuestView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.SheepResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.Stage3RankRow;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.TlousGroupView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.TlousResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.TlousStageView;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.batch3p2.RPCDigOres;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.batch3p2.RPCDt;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.batch3p2.RPCPinball;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.batch3p2.RPCTLOUS;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.batch3p2.RPCThreeTiles;
+import com.camelgames.doomsdayserver.rpc.RPCAnnotation;
+import com.camelgames.doomsdayserver.rpc.RPCMethodAnnotation;
+import com.camelgames.doomsdayserver.rpc.RequestContext;
+import com.camelgames.doomsdayserver.service.ViewService;
+import com.camelgames.messages.view.ViewUserSimple;
+import com.camelgames.rpc.RPCErrorType;
+
+/**
+ * AOZ 1.3.885 Stage 3 (Batch 3 P2) Official RPC Handler.
+ * Registers ONLY the 46 newly added action IDs:
+ *   - ActSheep / ThreeTiles:   970100-970103, 970105-970108, 971009-971010
+ *   - ActPinballMachine:       970610-970619
+ *   - DigOres / DigMaster:     970001-970007
+ *   - TreasureDiggingGame / Dt:930200-930204, 930210
+ *   - TLOUS / Challenge / GL:  940070-940073, 940080-940084, 940090-940093
+ */
+@RPCAnnotation
+public class Batch3P2Handler {
+
+    // ==================== 11. ActSheep / ThreeTiles ====================
+
+    private RPCThreeTiles.ViewDetail toSheepDetail(SheepResult res) {
+        RPCThreeTiles.ViewDetail d = new RPCThreeTiles.ViewDetail();
+        d.curPower = Integer.valueOf(res.power);
+        d.maxPower = Integer.valueOf(res.maxPower);
+        d.phyRecoverInterval = Integer.valueOf(1800);
+        d.phyRecoverTime = Long.valueOf(0L);
+        d.buyPhyCount = Integer.valueOf(res.dailyAttempts);
+        d.buyPhyMoney = Integer.valueOf(res.buyPowerCostMojo);
+        d.curLevel = Integer.valueOf(res.currentLevel);
+        List<Integer> passed = new ArrayList<Integer>();
+        List<Integer> all = new ArrayList<Integer>();
+        for (SheepLevelView lv : res.levels) {
+            all.add(Integer.valueOf(lv.levelId));
+            if (lv.passed) passed.add(Integer.valueOf(lv.levelId));
+        }
+        d.passedLevelIds = passed;
+        d.allLevelIds = all;
+        d.finishTimes = Integer.valueOf(passed.size());
+        return d;
+    }
+
+    private List<RPCThreeTiles.ViewTask> toSheepTasks(SheepResult res) {
+        List<RPCThreeTiles.ViewTask> list = new ArrayList<RPCThreeTiles.ViewTask>();
+        for (SheepQuestView qv : res.quests) {
+            RPCThreeTiles.ViewTask vt = new RPCThreeTiles.ViewTask();
+            vt.taskId = Integer.valueOf(qv.taskId);
+            vt.taskType = Integer.valueOf(1);
+            vt.needNum = Integer.valueOf(qv.target);
+            vt.completeNum = Integer.valueOf(qv.progress);
+            vt.status = Integer.valueOf(qv.claimed ? 3 : (qv.canClaim ? 2 : 1));
+            vt.desc = qv.name;
+            vt.rewards = qv.rewards;
+            list.add(vt);
+        }
+        return list;
+    }
+
+    private List<RPCThreeTiles.ViewStep> toSheepSteps(SheepResult res) {
+        List<RPCThreeTiles.ViewStep> list = new ArrayList<RPCThreeTiles.ViewStep>();
+        for (SheepLevelView lv : res.levels) {
+            RPCThreeTiles.ViewStep vs = new RPCThreeTiles.ViewStep();
+            vs.levelId = Integer.valueOf(lv.levelId);
+            vs.status = Integer.valueOf(lv.claimed ? 3 : (lv.canClaim ? 2 : 1));
+            vs.isNew = Boolean.valueOf(lv.canClaim);
+            vs.rewards = lv.rewards;
+            list.add(vs);
+        }
+        return list;
+    }
+
+    private String encodeSheepLevelData(SheepResult res) {
+        Map<String, Object> payload = new LinkedHashMap<String, Object>();
+        payload.put("levelId", res.currentLevel);
+        payload.put("board", res.board);
+        payload.put("slots", res.slots);
+        byte[] bytes = JSON.toJSONString(payload).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        return Base64.getEncoder().encodeToString(bytes);
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.PanelResponse threeTilesPanel(RequestContext context, RPCThreeTiles.PanelRequest request) {
+        UserInfo user = context.getUser();
+        SheepResult res = Stage3GameplayService.instance.querySheep(user, 0L);
+        RPCThreeTiles.PanelResponse resp = new RPCThreeTiles.PanelResponse();
+        resp.detail = toSheepDetail(res);
+        resp.tasks = toSheepTasks(res);
+        resp.steps = toSheepSteps(res);
+        resp.needGuide = Boolean.valueOf(!res.guideDone);
+        resp.guideStep = Integer.valueOf(res.guideDone ? 99 : 0);
+        resp.nextTaskRefreshTime = Long.valueOf(System.currentTimeMillis() / 1000L + 86400L);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.StartLevelResponse threeTilesStartLevel(RequestContext context, RPCThreeTiles.StartLevelRequest request) {
+        UserInfo user = context.getUser();
+        int levelId = (request != null && request.levelId != null) ? request.levelId.intValue() : 1;
+        SheepResult res = Stage3GameplayService.instance.startSheepLevel(user, 0L, levelId);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.StartLevelResponse resp = new RPCThreeTiles.StartLevelResponse();
+        resp.levelData = encodeSheepLevelData(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.OperateResponse threeTilesOperate(RequestContext context, RPCThreeTiles.OperateRequest request) {
+        UserInfo user = context.getUser();
+        Assertion.isTrue(request != null && request.operations != null && !request.operations.isEmpty(),
+                RPCErrorType.ErrorDataError, "羊了个羊操作列表不能为空");
+        RPCThreeTiles.ViewOpt first = request.operations.get(0);
+        Assertion.isTrue(first != null, RPCErrorType.ErrorDataError, "羊了个羊操作参数非法");
+        SheepResult res;
+        if (first.opType != null && first.opType.intValue() == 2 && first.itemGid != null) {
+            int itype = (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
+                    : (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
+            res = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
+        } else {
+            Assertion.isTrue(first.x != null, RPCErrorType.ErrorDataError, "缺少有效的方块操作坐标");
+            res = Stage3GameplayService.instance.operateSheep(user, 0L, first.x, 0);
+        }
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.OperateResponse resp = new RPCThreeTiles.OperateResponse();
+        resp.win = Boolean.valueOf(res.currentLevel == 0);
+        resp.eliminateBlocksCount = Integer.valueOf(res.eliminatedCount);
+        resp.rewards = res.grantedRewards;
+        resp.levelData = encodeSheepLevelData(res);
+        resp.error = 0;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.UseItemResponse threeTilesUseItem(RequestContext context, RPCThreeTiles.UseItemRequest request) {
+        UserInfo user = context.getUser();
+        int ig = (request != null && request.itemGid != null) ? request.itemGid.intValue() : Stage3GameplayService.ITEM_SHEEP_SHUFFLE;
+        int itype = (ig == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
+                : (ig == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
+        SheepResult res = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.UseItemResponse resp = new RPCThreeTiles.UseItemResponse();
+        resp.levelData = encodeSheepLevelData(res);
+        resp.error = 0;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.TakeQuestRewardResponse threeTilesTakeQuestReward(RequestContext context, RPCThreeTiles.TakeQuestRewardRequest request) {
+        UserInfo user = context.getUser();
+        int taskId = (request != null && request.taskId != null) ? request.taskId.intValue() : 0;
+        SheepResult res = Stage3GameplayService.instance.claimSheepQuest(user, 0L, taskId);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.TakeQuestRewardResponse resp = new RPCThreeTiles.TakeQuestRewardResponse();
+        for (RPCThreeTiles.ViewTask vt : toSheepTasks(res)) {
+            if (vt.taskId != null && vt.taskId.intValue() == taskId) {
+                resp.task = vt;
+                break;
+            }
+        }
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.TakeStageRewardResponse threeTilesTakeStageReward(RequestContext context, RPCThreeTiles.TakeStageRewardRequest request) {
+        UserInfo user = context.getUser();
+        int levelId = (request != null && request.levelId != null) ? request.levelId.intValue() : 0;
+        SheepResult res = Stage3GameplayService.instance.claimSheepStageReward(user, 0L, levelId);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.TakeStageRewardResponse resp = new RPCThreeTiles.TakeStageRewardResponse();
+        resp.steps = toSheepSteps(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.ShareResponse threeTilesShare(RequestContext context, RPCThreeTiles.ShareRequest request) {
+        RPCThreeTiles.ShareResponse resp = new RPCThreeTiles.ShareResponse();
+        resp.rewards = Collections.<Reward> emptyList();
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.BuyPowerResponse threeTilesBuyPower(RequestContext context, RPCThreeTiles.BuyPowerRequest request) {
+        UserInfo user = context.getUser();
+        SheepResult res = Stage3GameplayService.instance.buySheepPower(user, 0L, 1);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCThreeTiles.BuyPowerResponse resp = new RPCThreeTiles.BuyPowerResponse();
+        resp.detail = toSheepDetail(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.GuideResponse threeTilesGuide(RequestContext context, RPCThreeTiles.GuideRequest request) {
+        UserInfo user = context.getUser();
+        Stage3GameplayService.instance.finishSheepGuide(user, 0L);
+        RPCThreeTiles.GuideResponse resp = new RPCThreeTiles.GuideResponse();
+        resp.needGuide = Boolean.FALSE;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCThreeTiles.ExitResponse threeTilesExit(RequestContext context, RPCThreeTiles.ExitRequest request) {
+        UserInfo user = context.getUser();
+        SheepResult res = Stage3GameplayService.instance.exitSheepLevel(user, 0L);
+        RPCThreeTiles.ExitResponse resp = new RPCThreeTiles.ExitResponse();
+        resp.detail = toSheepDetail(res);
+        return resp;
+    }
+
+    // ==================== 12. ActPinballMachine & CommExchange ====================
+
+    private RPCPinball.ViewPinballDetail toPinballDetail(PinballResult res) {
+        RPCPinball.ViewPinballDetail d = new RPCPinball.ViewPinballDetail();
+        d.freeDraw = Integer.valueOf(res.tickets > 0 ? 1 : 0);
+        d.point = Integer.valueOf(res.score);
+        d.drawCount = Integer.valueOf(res.drawCount);
+        d.bpTip = Integer.valueOf(0);
+        d.taskTip = Integer.valueOf(0);
+        d.scoreTip = Integer.valueOf(0);
+        d.hitList = Collections.<Integer> emptyList();
+
+        List<RPCPinball.ViewScoreReward> slist = new ArrayList<RPCPinball.ViewScoreReward>();
+        int idx = 1;
+        for (PinballScoreRewardView sv : res.scoreRewards) {
+            RPCPinball.ViewScoreReward vr = new RPCPinball.ViewScoreReward();
+            vr.id = Integer.valueOf(idx++);
+            vr.score = Integer.valueOf(sv.threshold);
+            vr.status = Integer.valueOf(sv.claimed ? 2 : (sv.canClaim ? 1 : 0));
+            vr.isNew = sv.canClaim ? "1" : "";
+            vr.rewards = sv.rewards;
+            slist.add(vr);
+            if (sv.canClaim) d.scoreTip = Integer.valueOf(1);
+        }
+        d.scoreList = slist;
+        d.timesList = Collections.<RPCPinball.ViewTimesReward> emptyList();
+
+        Map<Integer, Integer> bought = new LinkedHashMap<Integer, Integer>();
+        for (PinballShopItemView iv : res.shopItems) {
+            bought.put(Integer.valueOf(iv.id), Integer.valueOf(iv.bought));
+        }
+        d.shopBought = bought;
+        return d;
+    }
+
+    private List<RPCPinball.ViewBpTier> toPinballBpTiers(PinballResult res) {
+        List<RPCPinball.ViewBpTier> list = new ArrayList<RPCPinball.ViewBpTier>();
+        for (PinballBpRewardView bv : res.bpRewards) {
+            RPCPinball.ViewBpTier vt = new RPCPinball.ViewBpTier();
+            vt.exp = Integer.valueOf(bv.threshold);
+            vt.rewards = bv.rewards;
+            vt.advRewards = bv.rewards;
+            int st = bv.claimed ? 2 : (bv.canClaim ? 1 : 0);
+            vt.status = Integer.valueOf(st);
+            vt.advStatus = Integer.valueOf(st);
+            if (bv.canClaim) { /* tracked in redCount */ }
+            list.add(vt);
+        }
+        return list;
+    }
+
+    private ViewUserSimple toSimpleUser(Stage3RankRow rr) {
+        ViewUserSimple vus = ViewService.instance.createSimplestUserInfoView(rr.uid);
+        if (vus == null) {
+            vus = new ViewUserSimple();
+            vus.id = rr.uid;
+            vus.name = rr.name;
+        }
+        return vus;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.PanelResponse pinballPanel(RequestContext context, RPCPinball.PanelRequest request) {
+        UserInfo user = context.getUser();
+        PinballResult res = Stage3GameplayService.instance.queryPinball(user, 0L);
+        RPCPinball.PanelResponse resp = new RPCPinball.PanelResponse();
+        resp.detail = toPinballDetail(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.RankResponse pinballRank(RequestContext context, RPCPinball.RankRequest request) {
+        UserInfo user = context.getUser();
+        PinballResult res = Stage3GameplayService.instance.queryPinballRank(user, 0L);
+        RPCPinball.RankResponse resp = new RPCPinball.RankResponse();
+        resp.top100 = new ArrayList<ViewUserSimple>();
+        for (Stage3RankRow rr : res.ranks) {
+            ViewUserSimple vus = toSimpleUser(rr);
+            resp.top100.add(vus);
+            if (rr.uid == user.getId()) resp.selfRank = vus;
+        }
+        if (resp.selfRank == null) {
+            resp.selfRank = ViewService.instance.createSimplestUserInfoView(user.getId());
+        }
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.DrawResponse pinballDraw(RequestContext context, RPCPinball.DrawRequest request) {
+        UserInfo user = context.getUser();
+        int count = (request != null && request.count != null) ? request.count.intValue() : 1;
+        PinballResult res = Stage3GameplayService.instance.drawPinball(user, 0L, count);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.DrawResponse resp = new RPCPinball.DrawResponse();
+        resp.detail = toPinballDetail(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.BpResponse pinballBp(RequestContext context, RPCPinball.BpRequest request) {
+        UserInfo user = context.getUser();
+        int opType = (request != null && request.opType != null) ? request.opType.intValue() : 0;
+        int gid = (request != null && request.gid != null) ? request.gid.intValue() : 0;
+        PinballResult res = Stage3GameplayService.instance.operatePinballBp(user, 0L, opType, gid);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.BpResponse resp = new RPCPinball.BpResponse();
+        resp.buy = Boolean.valueOf(res.bpUnlocked);
+        resp.exp = Integer.valueOf(res.score);
+        resp.confs = toPinballBpTiers(res);
+        resp.rewards = res.grantedRewards;
+        resp.detail = toPinballDetail(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.ScoreRewardResponse pinballScoreReward(RequestContext context, RPCPinball.ScoreRewardRequest request) {
+        UserInfo user = context.getUser();
+        int score = (request != null && request.score != null) ? request.score.intValue() : 0;
+        int opType = (request != null && request.opType != null) ? request.opType.intValue() : 1;
+        PinballResult res = Stage3GameplayService.instance.claimPinballScoreReward(user, 0L, score, opType);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.ScoreRewardResponse resp = new RPCPinball.ScoreRewardResponse();
+        resp.detail = toPinballDetail(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.BuyItemResponse pinballBuyItem(RequestContext context, RPCPinball.BuyItemRequest request) {
+        UserInfo user = context.getUser();
+        int id = (request != null && request.id != null) ? request.id.intValue() : 0;
+        int num = (request != null && request.num != null) ? request.num.intValue() : 1;
+        PinballResult res = Stage3GameplayService.instance.buyPinballShopItem(user, 0L, id, num);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.BuyItemResponse resp = new RPCPinball.BuyItemResponse();
+        resp.detail = toPinballDetail(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.ClearShopTipResponse pinballClearShopTip(RequestContext context, RPCPinball.ClearShopTipRequest request) {
+        UserInfo user = context.getUser();
+        PinballResult res = Stage3GameplayService.instance.queryPinball(user, 0L);
+        RPCPinball.ClearShopTipResponse resp = new RPCPinball.ClearShopTipResponse();
+        resp.detail = toPinballDetail(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.TutorialRewardsResponse pinballTutorialRewards(RequestContext context, RPCPinball.TutorialRewardsRequest request) {
+        UserInfo user = context.getUser();
+        PinballResult res = Stage3GameplayService.instance.claimPinballTutorial(user, 0L);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.TutorialRewardsResponse resp = new RPCPinball.TutorialRewardsResponse();
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.CommExchangePanelResponse commExchangePanel(RequestContext context, RPCPinball.CommExchangePanelRequest request) {
+        UserInfo user = context.getUser();
+        PinballResult res = Stage3GameplayService.instance.queryPinball(user, 0L);
+        RPCPinball.CommExchangePanelResponse resp = new RPCPinball.CommExchangePanelResponse();
+        resp.score = Integer.valueOf(res.score);
+        resp.items = new ArrayList<RPCPinball.ViewShopItem>();
+        for (PinballShopItemView iv : res.shopItems) {
+            RPCPinball.ViewShopItem vi = new RPCPinball.ViewShopItem();
+            vi.id = Integer.valueOf(iv.id);
+            vi.limitBuy = Integer.valueOf(iv.maxStock);
+            vi.bought = Integer.valueOf(iv.bought);
+            vi.costScore = Integer.valueOf(iv.costScore);
+            vi.rewards = iv.rewards;
+            resp.items.add(vi);
+        }
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCPinball.CommExchangeBuyResponse commExchangeBuy(RequestContext context, RPCPinball.CommExchangeBuyRequest request) {
+        UserInfo user = context.getUser();
+        int id = (request != null && request.id != null) ? request.id.intValue() : 0;
+        int num = (request != null && request.num != null) ? request.num.intValue() : 1;
+        PinballResult res = Stage3GameplayService.instance.buyPinballShopItem(user, 0L, id, num);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCPinball.CommExchangeBuyResponse resp = new RPCPinball.CommExchangeBuyResponse();
+        resp.rewards = res.grantedRewards;
+        resp.score = Integer.valueOf(res.score);
+        return resp;
+    }
+
+    // ==================== 13. DigOres / DigMaster & TreasureDiggingGame ====================
+
+    private RPCDigOres.ViewDigDetail toDigDetail(DigOresResult res) {
+        RPCDigOres.ViewDigDetail d = new RPCDigOres.ViewDigDetail();
+        d.score = Integer.valueOf(res.score);
+        d.depth = Integer.valueOf(res.depth);
+        d.bpTip = Integer.valueOf(0);
+        d.scoreTip = Integer.valueOf(0);
+        d.taskTip = Integer.valueOf(0);
+        d.depthTip = Integer.valueOf(0);
+        d.isBpNew = Boolean.FALSE;
+        d.isScNew = Boolean.FALSE;
+        d.boxDepthList = new ArrayList<Integer>();
+
+        List<RPCDigOres.ViewDigScoreReward> sList = new ArrayList<RPCDigOres.ViewDigScoreReward>();
+        for (DigScoreRewardView sv : res.scoreRewards) {
+            RPCDigOres.ViewDigScoreReward vs = new RPCDigOres.ViewDigScoreReward();
+            vs.score = Integer.valueOf(sv.threshold);
+            vs.showType = Integer.valueOf(0);
+            vs.status = Integer.valueOf(sv.claimed ? 2 : (sv.canClaim ? 1 : 0));
+            vs.isNew = Boolean.valueOf(sv.canClaim);
+            vs.rewards = sv.rewards;
+            sList.add(vs);
+            if (sv.canClaim) d.scoreTip = Integer.valueOf(1);
+        }
+        d.scoreRewards = sList;
+
+        List<RPCDigOres.ViewDigDepthReward> dList = new ArrayList<RPCDigOres.ViewDigDepthReward>();
+        for (DigDepthRewardView dv : res.depthRewards) {
+            RPCDigOres.ViewDigDepthReward vd = new RPCDigOres.ViewDigDepthReward();
+            vd.depth = Integer.valueOf(dv.threshold);
+            vd.status = Integer.valueOf(dv.claimed ? 2 : (dv.canClaim ? 1 : 0));
+            vd.rewards = dv.rewards;
+            dList.add(vd);
+            d.boxDepthList.add(Integer.valueOf(dv.threshold));
+            if (dv.canClaim) d.depthTip = Integer.valueOf(1);
+        }
+        d.depthRewards = dList;
+        return d;
+    }
+
+    private List<RPCDigOres.ViewDigNode> toDigNodes(DigOresResult res) {
+        List<RPCDigOres.ViewDigNode> list = new ArrayList<RPCDigOres.ViewDigNode>();
+        for (DigCellView cv : res.grid) {
+            RPCDigOres.ViewDigNode n = new RPCDigOres.ViewDigNode();
+            n.gid = Integer.valueOf(cv.opened ? 1 : (cv.oreType + 1));
+            n.x = Integer.valueOf(cv.x);
+            n.y = Integer.valueOf(cv.y);
+            n.maxHp = Integer.valueOf(1);
+            n.curHp = Integer.valueOf(cv.opened ? 0 : 1);
+            n.canClick = Boolean.valueOf(!cv.opened);
+            n.reward = Collections.<Reward> emptyList();
+            list.add(n);
+        }
+        return list;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.PanelResponse digMasterPanel(RequestContext context, RPCDigOres.PanelRequest request) {
+        UserInfo user = context.getUser();
+        DigOresResult res = Stage3GameplayService.instance.queryDigOres(user, 0L);
+        RPCDigOres.PanelResponse resp = new RPCDigOres.PanelResponse();
+        resp.detail = toDigDetail(res);
+        resp.needGuide = Boolean.valueOf(!res.guideDone);
+        resp.fastDigCost = Integer.valueOf(5);
+        resp.fastDigDepth = Integer.valueOf(10);
+        resp.fastDigScore = Integer.valueOf(100);
+        resp.fastDigMaxCount = Integer.valueOf(500);
+        resp.fastDigMinCount = Integer.valueOf(5);
+        resp.pickaxeScore = Integer.valueOf(20);
+        resp.nodes = toDigNodes(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.RankResponse digMasterRank(RequestContext context, RPCDigOres.RankRequest request) {
+        UserInfo user = context.getUser();
+        DigOresResult res = Stage3GameplayService.instance.queryDigRank(user, 0L);
+        RPCDigOres.RankResponse resp = new RPCDigOres.RankResponse();
+        resp.top100 = new ArrayList<ViewUserSimple>();
+        for (Stage3RankRow rr : res.ranks) {
+            ViewUserSimple vus = toSimpleUser(rr);
+            resp.top100.add(vus);
+            if (rr.uid == user.getId()) resp.selfRank = vus;
+        }
+        if (resp.selfRank == null) {
+            resp.selfRank = ViewService.instance.createSimplestUserInfoView(user.getId());
+        }
+        resp.rankMinScore = Integer.valueOf(100);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.ClickResponse digMasterClick(RequestContext context, RPCDigOres.ClickRequest request) {
+        UserInfo user = context.getUser();
+        int x = (request != null && request.x != null) ? request.x.intValue() : 0;
+        int y = (request != null && request.y != null) ? request.y.intValue() : 0;
+        DigOresResult res = Stage3GameplayService.instance.clickDigCell(user, 0L, x, y, 1);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDigOres.ClickResponse resp = new RPCDigOres.ClickResponse();
+        resp.detail = toDigDetail(res);
+        resp.nodes = toDigNodes(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.BpResponse digMasterBp(RequestContext context, RPCDigOres.BpRequest request) {
+        UserInfo user = context.getUser();
+        int opType = (request != null && request.opType != null) ? request.opType.intValue() : 0;
+        int gid = (request != null && request.gid != null) ? request.gid.intValue() : 0;
+        DigOresResult res = Stage3GameplayService.instance.operateDigBp(user, 0L, opType, gid);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDigOres.BpResponse resp = new RPCDigOres.BpResponse();
+        resp.buy = Boolean.valueOf(res.bpUnlocked);
+        resp.exp = Integer.valueOf(res.score);
+        resp.rewards = res.grantedRewards;
+        resp.detail = toDigDetail(res);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.ScoreRewardResponse digMasterScoreReward(RequestContext context, RPCDigOres.ScoreRewardRequest request) {
+        UserInfo user = context.getUser();
+        int score = (request != null && request.score != null) ? request.score.intValue() : 0;
+        DigOresResult res = Stage3GameplayService.instance.claimDigScoreReward(user, 0L, score);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDigOres.ScoreRewardResponse resp = new RPCDigOres.ScoreRewardResponse();
+        resp.detail = toDigDetail(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.DepthRewardResponse digMasterDepthReward(RequestContext context, RPCDigOres.DepthRewardRequest request) {
+        UserInfo user = context.getUser();
+        int depth = (request != null && request.depth != null) ? request.depth.intValue() : 0;
+        DigOresResult res = Stage3GameplayService.instance.claimDigDepthReward(user, 0L, depth);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDigOres.DepthRewardResponse resp = new RPCDigOres.DepthRewardResponse();
+        resp.detail = toDigDetail(res);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDigOres.RecordGuideResponse digMasterRecordGuide(RequestContext context, RPCDigOres.RecordGuideRequest request) {
+        UserInfo user = context.getUser();
+        Stage3GameplayService.instance.finishDigGuide(user, 0L);
+        RPCDigOres.RecordGuideResponse resp = new RPCDigOres.RecordGuideResponse();
+        resp.needGuide = Boolean.FALSE;
+        return resp;
+    }
+
+    // ==================== 13b. TreasureDiggingGame / Dt (930200-930204, 930210) ====================
+
+    private List<Integer> openedDtIndexes(DigOresResult res) {
+        List<Integer> out = new ArrayList<Integer>();
+        for (DtCellView cv : res.dtCells) {
+            if (cv.opened) out.add(Integer.valueOf(cv.idx));
+        }
+        return out;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.QueryInfoResponse dtQueryInfo(RequestContext context, RPCDt.QueryInfoRequest request) {
+        UserInfo user = context.getUser();
+        DigOresResult res = Stage3GameplayService.instance.queryDigOres(user, 0L);
+        RPCDt.QueryInfoResponse resp = new RPCDt.QueryInfoResponse();
+        resp.level = Integer.valueOf(res.dtLevel);
+        resp.maxLevel = Integer.valueOf(res.dtStages.size());
+        resp.pass = Boolean.FALSE;
+        resp.hadShowGuide = Boolean.valueOf(res.guideDone);
+        List<Integer> hi = new ArrayList<Integer>();
+        hi.add(2); hi.add(1); hi.add(2);
+        resp.helpConfig = hi;
+        RPCDt.ViewDtMap map = new RPCDt.ViewDtMap();
+        map.height = Integer.valueOf(4);
+        map.width = Integer.valueOf(4);
+        map.openedIndexes = openedDtIndexes(res);
+        resp.map = map;
+        resp.taskTip = Boolean.FALSE;
+
+        List<RPCDt.ViewDtStageReward> srs = new ArrayList<RPCDt.ViewDtStageReward>();
+        for (DtStageView sv : res.dtStages) {
+            RPCDt.ViewDtStageReward sr = new RPCDt.ViewDtStageReward();
+            sr.stageId = Integer.valueOf(sv.level);
+            sr.state = Integer.valueOf(sv.claimed ? 2 : (sv.canClaim ? 1 : 0));
+            sr.isNew = Boolean.valueOf(sv.canClaim);
+            sr.rewards = sv.rewards;
+            srs.add(sr);
+        }
+        resp.stageRewards = srs;
+        resp.top1 = res.ranks.isEmpty() ? ViewService.instance.createSimplestUserInfoView(user.getId())
+                : toSimpleUser(res.ranks.get(0));
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.DiggingResponse dtDigging(RequestContext context, RPCDt.DiggingRequest request) {
+        UserInfo user = context.getUser();
+        int idx = (request != null && request.index != null) ? request.index.intValue() : 0;
+        DigOresResult res = Stage3GameplayService.instance.digDtCell(user, 0L, idx);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDt.DiggingResponse resp = new RPCDt.DiggingResponse();
+        resp.openedIndexes = openedDtIndexes(res);
+        resp.pass = Boolean.valueOf(resp.openedIndexes.size() >= Stage3GameplayService.DT_GRID_CELLS);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.QueryUserRankResponse dtQueryUserRank(RequestContext context, RPCDt.QueryUserRankRequest request) {
+        UserInfo user = context.getUser();
+        DigOresResult res = Stage3GameplayService.instance.queryDigRank(user, 0L);
+        RPCDt.QueryUserRankResponse resp = new RPCDt.QueryUserRankResponse();
+        resp.rank = new ArrayList<ViewUserSimple>();
+        for (Stage3RankRow rr : res.ranks) {
+            resp.rank.add(toSimpleUser(rr));
+        }
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.StageRewardResponse dtStageReward(RequestContext context, RPCDt.StageRewardRequest request) {
+        UserInfo user = context.getUser();
+        int lvl = (request != null && request.digLevel != null) ? request.digLevel.intValue() : 1;
+        DigOresResult res = Stage3GameplayService.instance.claimDtStageReward(user, 0L, lvl);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDt.StageRewardResponse resp = new RPCDt.StageRewardResponse();
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.TaskRewardResponse dtTaskReward(RequestContext context, RPCDt.TaskRewardRequest request) {
+        UserInfo user = context.getUser();
+        int lvl = (request != null && request.digLevel != null) ? request.digLevel.intValue() : 1;
+        DigOresResult res = Stage3GameplayService.instance.claimDtStageReward(user, 0L, lvl);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCDt.TaskRewardResponse resp = new RPCDt.TaskRewardResponse();
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCDt.ShareResponse dtShare(RequestContext context, RPCDt.ShareRequest request) {
+        RPCDt.ShareResponse resp = new RPCDt.ShareResponse();
+        resp.rewards = Collections.<Reward> emptyList();
+        return resp;
+    }
+
+    // ==================== 14. TLOUS / TLOUSChallenge / GLevel ====================
+
+    private List<Integer> passedStagesList(List<TlousStageView> stages) {
+        List<Integer> out = new ArrayList<Integer>();
+        for (TlousStageView sv : stages) {
+            if (sv.passed) out.add(Integer.valueOf(sv.stage));
+        }
+        return out;
+    }
+
+    private List<Integer> rewardedStagesList(List<TlousStageView> stages) {
+        List<Integer> out = new ArrayList<Integer>();
+        for (TlousStageView sv : stages) {
+            if (sv.rewarded) out.add(Integer.valueOf(sv.stage));
+        }
+        return out;
+    }
+
+    private List<Integer> enteredStagesList(List<TlousStageView> stages, int activeStage) {
+        List<Integer> out = new ArrayList<Integer>();
+        for (TlousStageView sv : stages) {
+            if (sv.passed || sv.stage == activeStage) out.add(Integer.valueOf(sv.stage));
+        }
+        return out;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.QueryTLOUSResponse queryTLOUS(RequestContext context, RPCTLOUS.QueryTLOUSRequest request) {
+        UserInfo user = context.getUser();
+        TlousResult res = Stage3GameplayService.instance.queryTlous(user);
+        RPCTLOUS.QueryTLOUSResponse resp = new RPCTLOUS.QueryTLOUSResponse();
+        resp.entered = enteredStagesList(res.mainStages, res.activeMode == 0 ? res.activeStage : 0);
+        resp.passed = passedStagesList(res.mainStages);
+        resp.rewarded = rewardedStagesList(res.mainStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.StartTLOUSResponse startTLOUS(RequestContext context, RPCTLOUS.StartTLOUSRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = (task <= 0)
+                ? Stage3GameplayService.instance.queryTlous(user)
+                : Stage3GameplayService.instance.startTlous(user, 0, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.StartTLOUSResponse resp = new RPCTLOUS.StartTLOUSResponse();
+        resp.entered = enteredStagesList(res.mainStages, res.activeMode == 0 ? res.activeStage : 0);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.PassTLOUSResponse passTLOUS(RequestContext context, RPCTLOUS.PassTLOUSRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.passTlous(user, 0, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.PassTLOUSResponse resp = new RPCTLOUS.PassTLOUSResponse();
+        resp.passed = passedStagesList(res.mainStages);
+        resp.rewarded = rewardedStagesList(res.mainStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.RewardTLOUSResponse rewardTLOUS(RequestContext context, RPCTLOUS.RewardTLOUSRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.rewardTlous(user, 0, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.RewardTLOUSResponse resp = new RPCTLOUS.RewardTLOUSResponse();
+        resp.rewarded = rewardedStagesList(res.mainStages);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.QueryChallengeResponse queryTLOUSChallenge(RequestContext context, RPCTLOUS.QueryChallengeRequest request) {
+        UserInfo user = context.getUser();
+        TlousResult res = Stage3GameplayService.instance.queryTlous(user);
+        RPCTLOUS.QueryChallengeResponse resp = new RPCTLOUS.QueryChallengeResponse();
+        resp.passed = passedStagesList(res.challStages);
+        resp.rewarded = rewardedStagesList(res.challStages);
+        List<Integer> gre = new ArrayList<Integer>();
+        for (TlousGroupView gv : res.challGroups) {
+            if (gv.claimed) gre.add(Integer.valueOf(gv.groupId));
+        }
+        resp.groupRewarded = gre;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.StartChallengeResponse startTLOUSChallenge(RequestContext context, RPCTLOUS.StartChallengeRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.startTlous(user, 1, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.StartChallengeResponse resp = new RPCTLOUS.StartChallengeResponse();
+        resp.passed = passedStagesList(res.challStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.PassChallengeResponse passTLOUSChallenge(RequestContext context, RPCTLOUS.PassChallengeRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.passTlous(user, 1, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.PassChallengeResponse resp = new RPCTLOUS.PassChallengeResponse();
+        resp.passed = passedStagesList(res.challStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.RewardChallengeResponse rewardTLOUSChallenge(RequestContext context, RPCTLOUS.RewardChallengeRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.rewardTlous(user, 1, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.RewardChallengeResponse resp = new RPCTLOUS.RewardChallengeResponse();
+        resp.rewarded = rewardedStagesList(res.challStages);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.RewardChallengeGroupResponse rewardTLOUSChallengeGroup(RequestContext context, RPCTLOUS.RewardChallengeGroupRequest request) {
+        UserInfo user = context.getUser();
+        int groupId = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.rewardTlousChallengeGroup(user, groupId);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.RewardChallengeGroupResponse resp = new RPCTLOUS.RewardChallengeGroupResponse();
+        List<Integer> gre = new ArrayList<Integer>();
+        for (TlousGroupView gv : res.challGroups) {
+            if (gv.claimed) gre.add(Integer.valueOf(gv.groupId));
+        }
+        resp.groupRewarded = gre;
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.QueryGLevelResponse queryGLevel(RequestContext context, RPCTLOUS.QueryGLevelRequest request) {
+        UserInfo user = context.getUser();
+        TlousResult res = Stage3GameplayService.instance.queryTlous(user);
+        RPCTLOUS.QueryGLevelResponse resp = new RPCTLOUS.QueryGLevelResponse();
+        resp.entered = enteredStagesList(res.glevelStages, res.activeMode == 2 ? res.activeStage : 0);
+        resp.passed = passedStagesList(res.glevelStages);
+        resp.rewarded = rewardedStagesList(res.glevelStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.StartGLevelResponse startGLevel(RequestContext context, RPCTLOUS.StartGLevelRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = (task <= 0)
+                ? Stage3GameplayService.instance.queryTlous(user)
+                : Stage3GameplayService.instance.startTlous(user, 2, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.StartGLevelResponse resp = new RPCTLOUS.StartGLevelResponse();
+        resp.entered = enteredStagesList(res.glevelStages, res.activeMode == 2 ? res.activeStage : 0);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.PassGLevelResponse passGLevel(RequestContext context, RPCTLOUS.PassGLevelRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.passTlous(user, 2, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.PassGLevelResponse resp = new RPCTLOUS.PassGLevelResponse();
+        resp.passed = passedStagesList(res.glevelStages);
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCTLOUS.RewardGLevelResponse rewardGLevel(RequestContext context, RPCTLOUS.RewardGLevelRequest request) {
+        UserInfo user = context.getUser();
+        int task = (request != null && request.task != null) ? request.task.intValue() : 1;
+        TlousResult res = Stage3GameplayService.instance.rewardTlous(user, 2, task);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        RPCTLOUS.RewardGLevelResponse resp = new RPCTLOUS.RewardGLevelResponse();
+        resp.rewarded = rewardedStagesList(res.glevelStages);
+        resp.rewards = res.grantedRewards;
+        return resp;
+    }
+}

@@ -10,7 +10,7 @@
 		<property name="driverClass" value="com.mysql.jdbc.Driver"/>
 		<property name="jdbcUrl" value="jdbc:mysql://${mysql_url}/doomsday_game1?useUnicode=true&amp;characterEncoding=utf-8&amp;useSSL=false"/>
 		<property name="user" value="root"/><property name="password" value="root"/>
-		<property name="minPoolSize" value="5"/><property name="maxPoolSize" value="30"/><property name="initialPoolSize" value="5"/>
+		<property name="minPoolSize" value="10"/><property name="maxPoolSize" value="80"/><property name="initialPoolSize" value="10"/>
 		<property name="maxIdleTime" value="60"/><property name="acquireIncrement" value="5"/><property name="idleConnectionTestPeriod" value="60"/>
 		<property name="acquireRetryAttempts" value="30"/><property name="automaticTestTable" value="con_test"/>
 	</bean>

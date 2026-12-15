@@ -1206,6 +1206,7 @@ public class CityService {
             addToMap("armamentAchievements", mapBySource, ArmamentService.instance.getAchievementsEffects(userInfo));
             addToMap("decorate", mapBySource, DecorateService.instance.getDecorateEffect(userInfo));
             addToMap("kingdomBuff", mapBySource, KingdomBuffService.instance.getTechEffectMap(KingdomBuffService.instance.findAllBuff(userInfo.getId())));
+            addToMap("batch3P1", mapBySource, com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.instance.getStage2Effects(userInfo));
         }
         return mapBySource;
 

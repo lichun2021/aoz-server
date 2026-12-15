@@ -194,7 +194,7 @@ public class SSOService {
                 boolean haveChan = SystemConfigService.instance.getNewTutorialChannel().contains(userInfo.getLoginChannel());
                 boolean newCond = haveCode || haveChan;
                 if (newCond) {
-                    tutorialIndex = 2;
+                    tutorialIndex = 1;
                 }
                 // 新增活动库可配置包体走老前期的开关，和system_conf的包体开关互斥
                 if (!newCond && ValveManager.instance.getNewTutorialChannel().containsKey(userInfo.getLoginChannel())) {
@@ -203,18 +203,18 @@ public class SSOService {
                     if (indexStatus == 0) {
                         tutorialIndex = 0;
                     } else if (indexStatus == 1) {
-                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 2;
+                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 1;
                     } else {
-                        tutorialIndex = 2;
+                        tutorialIndex = 1;
                     }
                 }
-                // 原AB-test
+                // 原AB-test（对齐 1.3.673 客户端 ABTestIndex==1 避免 guide301/Uncharted 断档）
                 int tutorialIndexStatus = SystemConfigService.instance.getTutorialIndexStatus();
                 if (!newCond && tutorialIndexStatus > 0) {
                     if (tutorialIndexStatus == 1) {
-                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 2;
+                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 1;
                     } else {
-                        tutorialIndex = 2;
+                        tutorialIndex = 1;
                     }
                 }
                 UserInfoExt ext = AccountExtService.instance.findUserInfoExt(userInfo.getId());

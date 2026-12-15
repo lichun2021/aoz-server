@@ -95,7 +95,7 @@ public class Bootstrap {
     }
 
     private static void startWebServer(int port) throws Exception {
-        ThreadPoolExecutor requestThreadPoolExecuter = new ThreadPoolExecutor(requestThreadCount / 2, requestThreadCount, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue<Runnable>(),new AbortPolicy());
+        ThreadPoolExecutor requestThreadPoolExecuter = new ThreadPoolExecutor(Math.max(32, requestThreadCount * 2), Math.max(64, requestThreadCount * 4), 60L, TimeUnit.SECONDS, new LinkedBlockingQueue<Runnable>(), new AbortPolicy());
         Server server = new Server();
         SelectChannelConnector connector = new SelectChannelConnector();
         connector.setPort(port);
