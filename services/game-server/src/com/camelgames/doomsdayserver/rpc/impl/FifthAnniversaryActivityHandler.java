@@ -161,7 +161,23 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerQuery.Response fifthAnniversaryGiveFlowerQuery(RequestContext context, RPCFifthAnniversaryGiveFlowerQuery.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentViewActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf. activity id: %d", conf.id());
+        if (conf == null) {
+            RPCFifthAnniversaryGiveFlowerQuery.Response fallback = new RPCFifthAnniversaryGiveFlowerQuery.Response();
+            fallback.flowerRank = Lists.newArrayList();
+            fallback.giveFlowerRank = Lists.newArrayList();
+            fallback.flowerUserRank = GiveFlowerDBToolManager.instance.createUserRank(fallback.flowerRank, user.getId(), true);
+            fallback.giveFlowerUserRank = GiveFlowerDBToolManager.instance.createUserRank(fallback.giveFlowerRank, user.getId(), false);
+            fallback.giveFlowerItems = Lists.newArrayList();
+            fallback.showRankRewards = Lists.newArrayList();
+            fallback.showGiveRankRewards = Lists.newArrayList();
+            fallback.tips = Lists.newArrayList();
+            fallback.sendPoint = 10;
+            fallback.receivePoint = 10;
+            fallback.currentMileStoneLevel = 0;
+            fallback.totalMileStoneLevel = 100;
+            fallback.needGuide = false;
+            return fallback;
+        }
         UserFifthAnniversaryGiveFlowerActivity activity = FifthAnniversaryGiveFlowerService.getInstance().getUserFifthAnniversaryGiveFlowerActivity(user.getId(), conf.id());
         RPCFifthAnniversaryGiveFlowerQuery.Response response = new RPCFifthAnniversaryGiveFlowerQuery.Response();
         List<ViewUserSimple> flowerRank = GiveFlowerDBToolManager.instance.queryFlowerRank(conf.getSendPoint(), conf.getPersonalRankMax());

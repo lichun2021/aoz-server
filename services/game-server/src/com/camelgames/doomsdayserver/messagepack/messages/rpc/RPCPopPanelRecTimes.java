@@ -19,6 +19,9 @@ public class RPCPopPanelRecTimes {
         public boolean click = false;
         @MessageField(name = "t", comments = "活动类型")
         public Integer type;
+
+        @MessageField(name = "aid", comments = "活动ID (1.3.885)")
+        public Long activityId;
     }
     
     @MessageAction(action = RPCAction.popPanelRecTimes)

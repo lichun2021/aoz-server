@@ -1898,6 +1898,8 @@ public enum RPCAction implements GameEnum {
     passGLevel(940092),
     rewardGLevel(940093),
     timeLimitTaskOperate(810100),
+    queryFirstPurchasePanel(730200),
+    takeFirstPurchaseRwd(730201),
     ;
     private final int id;
 

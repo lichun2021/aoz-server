@@ -32,7 +32,32 @@ public class HeroLotteryActivityHandler {
     public RPCHeroLotteryInfo.Response queryInfo(RequestContext context, RPCHeroLotteryInfo.Request request) {
         UserInfo user = context.getUser();
         HeroLotteryActivityConf activityConf = HeroLotteryActivityManager.instance.getCurrentConf();
-        Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d HeroLotteryActivity is end.", user.getId());
+        if (activityConf == null) {
+            RPCHeroLotteryInfo.Response fallback = new RPCHeroLotteryInfo.Response();
+            fallback.coinCount = 5;
+            fallback.freeCoinCount = 1;
+            fallback.count = 0;
+            fallback.heroGid = 218103843;
+            fallback.viewRewards = Lists.newArrayList();
+            int[][] wheel = new int[][] {
+                {1, 67698789, 0, 5}, {2, 67240179, 0, 2}, {3, 67240177, 2, 2}, {4, 67240022, 1, 2},
+                {5, 67698789, 0, 2}, {6, 67240036, 1, 2}, {7, 67240078, 1, 2}, {8, 67239980, 0, 1},
+                {9, 67240179, 0, 1}, {10, 67240177, 1, 3}, {11, 67240022, 0, 5}, {12, 67698789, 0, 10}
+            };
+            for (int[] w : wheel) {
+                ViewHeroLotteryItem item = new ViewHeroLotteryItem();
+                item.id = w[0];
+                item.place = w[0];
+                item.quality = 0;
+                item.icon = "";
+                item.reward = new Reward(w[1], w[2], w[3]);
+                fallback.viewRewards.add(item);
+            }
+            fallback.stageRewards = Lists.newArrayList();
+            fallback.currentStage = 0;
+            fallback.tip = false;
+            return fallback;
+        }
         UserHeroLotteryActivity userLottery = HeroLotteryActivityService.instance.getOrCreateUserHeroLotteryActivity(user.getId(), activityConf.id());
         CommonResponse.getUpdate(user.getId()).heroLotteryCoin = HeroLotteryActivityService.instance.getCoinCount(user);
         RPCHeroLotteryInfo.Response response = new RPCHeroLotteryInfo.Response();

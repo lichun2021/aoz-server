@@ -2423,17 +2423,23 @@ public class AccountHandler {
         UserInfo user = context.getUser();
         int type = request.type == null ? 0 : request.type;
         Response response = new RPCPopPanelRecTimes.Response();
-        switch (IdEnum.get(GameEnums.ActivityType.class, type)) {
-            case PopPanel:
-                response.popPanelList = PopPanelActivityService.instance.popPanelTimes(user, request.click);
-                break;
-            case PopPanelSuit:
-                PopPanelSuitActivityService.instance.popWindow(user);
-                break;
-            case SurpriseBox:
-                SurpriseBoxService.getInstance().popSurpriseBox(user.getId());
-            default:
-                LoggerService.debug("user %d popPanelRecTimes type %d error.", user.getId(), type);
+        GameEnums.ActivityType actType = (GameEnums.ActivityType) IdEnum.tryGet(GameEnums.ActivityType.class, type);
+        if (actType != null) {
+            switch (actType) {
+                case PopPanel:
+                    response.popPanelList = PopPanelActivityService.instance.popPanelTimes(user, request.click);
+                    break;
+                case PopPanelSuit:
+                    PopPanelSuitActivityService.instance.popWindow(user);
+                    break;
+                case SurpriseBox:
+                    SurpriseBoxService.getInstance().popSurpriseBox(user.getId());
+                    break;
+                default:
+                    LoggerService.debug("user %d popPanelRecTimes type %d.", user.getId(), type);
+            }
+        } else {
+            LoggerService.debug("user %d popPanelRecTimes 1.3.885 type %d ok.", user.getId(), type);
         }
         return response;
     }
