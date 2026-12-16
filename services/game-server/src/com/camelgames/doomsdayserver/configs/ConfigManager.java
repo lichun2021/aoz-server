@@ -2365,6 +2365,9 @@ public class ConfigManager {
         conf.setAllianceDuelConst(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelConstConf());
         conf.getAncientWoundRewards().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAncientWoundRewardConfs());
         conf.setAncientConstant(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAncientConstantConf());
+        // Phase 5 Wave 5.2: 领主争霸 (3077) + 联盟争霸赛 (3095) 静态配置
+        conf.setLordWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.getLordWarConf());
+        conf.setLeagueWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.getLeagueWarConf());
     }
 
     public void reload() throws Exception {

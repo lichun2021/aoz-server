@@ -2900,6 +2900,244 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", r.message);
                     out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                // ==================== Phase 5 Wave 5.2: 3077 SoloFight/LordWar ====================
+                } else if ("lw_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.queryLordWarPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970500);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_signup".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.signUpLordWar(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970514);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_troop_set".equals(op)) {
+                    Integer sb = parseIntStrict(req, "syncBuff");
+                    Integer fid = parseIntStrict(req, "fighterId");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.setLordWarTroops(
+                                    user, actId, sb != null ? sb.intValue() : 1, null, fid != null ? fid.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970505);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_pve".equals(op)) {
+                    Integer ot = parseIntStrict(req, "opType");
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer cgid = parseIntStrict(req, "costGid");
+                    Integer cnum = parseIntStrict(req, "costNum");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.executeLordWarPve(
+                                    user, actId, ot != null ? ot.intValue() : 1,
+                                    gid != null ? gid.intValue() : 0,
+                                    cgid != null ? cgid.intValue() : 0,
+                                    cnum != null ? cnum.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970506);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_cure".equals(op)) {
+                    Integer gid = parseIntStrict(req, "itemGid");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.cureLordWarTroops(
+                                    user, actId, gid != null ? gid.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970513);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_bet".equals(op)) {
+                    long mid = parseOptionalLongStrict(req, "matchupId", 1L);
+                    long tuid = parseOptionalLongStrict(req, "tarUserId", 991001L);
+                    Integer mojo = parseIntStrict(req, "mojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.betLordWar(
+                                    user, actId, mid, tuid, mojo != null ? mojo.intValue() : 100);
+                    out.put("ok", r.ok);
+                    out.put("action", 970508);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_bp".equals(op)) {
+                    Integer ot = parseIntStrict(req, "opType");
+                    Integer target = parseIntStrict(req, "target");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.handleLordWarBp(
+                                    user, actId, ot != null ? ot.intValue() : 0, target != null ? target.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970502);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_level_reward".equals(op)) {
+                    Integer target = parseIntStrict(req, "target");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.claimLordWarLevelReward(
+                                    user, actId, target != null ? target.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 970503);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_buy_item".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer cnt = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.buyLordWarItem(
+                                    user, actId, gid != null ? gid.intValue() : 67240461, cnt != null ? cnt.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 970518);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_tech_tip".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.ackLordWarTechChangeTip(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970519);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                } else if ("lw_stage".equals(op)) {
+                    Integer st = parseIntStrict(req, "stage");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LordWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.advanceLordWarStage(
+                                    user, actId, st != null ? st.intValue() : 4);
+                    out.put("ok", r.ok);
+                    out.put("action", 970500);
+                    out.put("message", r.message);
+                    out.put("lordWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLordWar(r));
+                // ==================== Phase 5 Wave 5.2: 3095 AllianceChampion/LeagueWar ====================
+                } else if ("ac_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.queryLeagueWarPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971500);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_lineup".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.queryLeagueWarLineup(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971504);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_adjust".equals(op)) {
+                    long tuid = parseOptionalLongStrict(req, "tarUserId", uid);
+                    Integer sl = parseIntStrict(req, "srcLane");
+                    Integer si = parseIntStrict(req, "srcIdx");
+                    Integer tl = parseIntStrict(req, "tgtLane");
+                    Integer ti = parseIntStrict(req, "tgtIdx");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.adjustLeagueWarLineup(
+                                    user, actId, tuid,
+                                    sl != null ? sl.intValue() : 1, si != null ? si.intValue() : 0,
+                                    tl != null ? tl.intValue() : 2, ti != null ? ti.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971502);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_lane_swap".equals(op)) {
+                    Integer l1 = parseIntStrict(req, "lane1");
+                    Integer l2 = parseIntStrict(req, "lane2");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.swapLeagueWarLanes(
+                                    user, actId, l1 != null ? l1.intValue() : 1, l2 != null ? l2.intValue() : 2);
+                    out.put("ok", r.ok);
+                    out.put("action", 971503);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_item".equals(op)) {
+                    Integer ot = parseIntStrict(req, "opType");
+                    Integer gid = parseIntStrict(req, "itemGid");
+                    long tuid = parseOptionalLongStrict(req, "tarUserId", uid);
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.operateLeagueWarItem(
+                                    user, actId, ot != null ? ot.intValue() : 1,
+                                    gid != null ? gid.intValue() : 637534210, tuid);
+                    out.put("ok", r.ok);
+                    out.put("action", 971506);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_troop_set".equals(op)) {
+                    Integer sb = parseIntStrict(req, "syncBuff");
+                    Integer fid = parseIntStrict(req, "fighterId");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.setLeagueWarTroops(
+                                    user, actId, sb != null ? sb.intValue() : 1, null,
+                                    fid != null ? fid.intValue() : 0, 1, 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971507);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_bet".equals(op)) {
+                    long mid = parseOptionalLongStrict(req, "matchupId", 1L);
+                    long taid = parseOptionalLongStrict(req, "tarAlliId", 990201L);
+                    Integer mojo = parseIntStrict(req, "mojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.betLeagueWar(
+                                    user, actId, mid, taid, mojo != null ? mojo.intValue() : 100);
+                    out.put("ok", r.ok);
+                    out.put("action", 971509);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_bp".equals(op)) {
+                    Integer ot = parseIntStrict(req, "opType");
+                    Integer target = parseIntStrict(req, "target");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.handleLeagueWarBp(
+                                    user, actId, ot != null ? ot.intValue() : 0, target != null ? target.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971515);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_buy_item".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer cnt = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.buyLeagueWarItem(
+                                    user, actId, gid != null ? gid.intValue() : 637534210, cnt != null ? cnt.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971517);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_recharge_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.queryLeagueWarRechargePanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971518);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_recharge_reward".equals(op)) {
+                    Integer mojo = parseIntStrict(req, "mojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.claimLeagueWarRechargeReward(
+                                    user, actId, mojo != null ? mojo.intValue() : 100);
+                    out.put("ok", r.ok);
+                    out.put("action", 971519);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_buff_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.queryLeagueWarSoldierBuffPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971523);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_buff_upgrade".equals(op)) {
+                    Integer lv = parseIntStrict(req, "level");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.upgradeLeagueWarSoldierBuff(
+                                    user, actId, lv != null ? lv.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971524);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
+                } else if ("ac_call_ally".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.LeagueWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.callLeagueWarAlly(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971525);
+                    out.put("message", r.message);
+                    out.put("allianceChampion", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.packLeagueWar(r));
                 } else if ("bundle".equals(op)) {
                     OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
                     MonthPayResult mp = Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);

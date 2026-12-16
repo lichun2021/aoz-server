@@ -274,6 +274,10 @@ public class Conf extends MessageBase {
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelConst allianceDuelConst;
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientWoundReward> ancientWoundRewards = Lists.newArrayList();
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientConstant ancientConstant;
+
+    // AOZ 1.3.885 Phase 5 Wave 5.2: 领主争霸 (3077) + 联盟争霸赛 (3095) 静态配置
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLordWar lordWarConf;
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar leagueWarConf;
     
 
 	@MessageField(name = "v")
@@ -1430,5 +1434,23 @@ public class Conf extends MessageBase {
 
     public void setAncientConstant(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientConstant c) {
         this.ancientConstant = c;
+    }
+
+    @MessageField(name = "lord_w_c")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLordWar getLordWarConf() {
+        return lordWarConf;
+    }
+
+    public void setLordWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLordWar c) {
+        this.lordWarConf = c;
+    }
+
+    @MessageField(name = "l_w_c")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar getLeagueWarConf() {
+        return leagueWarConf;
+    }
+
+    public void setLeagueWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar c) {
+        this.leagueWarConf = c;
     }
 }
