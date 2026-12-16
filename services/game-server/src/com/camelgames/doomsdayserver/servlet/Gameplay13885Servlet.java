@@ -2567,6 +2567,339 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("ok", r.ok);
                     out.put("message", r.message);
                     out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("ad_info".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryAllianceDuelInfo(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971150);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ad_rank".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryAllianceDuelRank(
+                                    user, actId, type != null ? type.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971151);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_box_reward".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    Integer boxId = parseIntStrict(req, "boxId");
+                    if (boxId == null) boxId = parseIntStrict(req, "bid");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimAllianceDuelBox(
+                                    user, actId, type != null ? type.intValue() : 1, boxId != null ? boxId.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971152);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ad_cross_join".equals(op)) {
+                    Integer x = parseIntStrict(req, "x");
+                    Integer y = parseIntStrict(req, "y");
+                    Integer sid = parseIntStrict(req, "serverId");
+                    Integer um = parseIntStrict(req, "useMojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.adWarCrossJoin(
+                                    user, actId, x != null ? x.intValue() : 100, y != null ? y.intValue() : 100,
+                                    sid != null ? sid.intValue() : 2, um != null && um.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971153);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ad_cross_leave".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.adWarCrossLeave(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971155);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_hosp_harvest".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.adWarHospitalHarvest(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971159);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_hosp_heal".equals(op)) {
+                    Integer direct = parseIntStrict(req, "direct");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.adWarHospitalHeal(
+                                    user, actId, null, direct != null && direct.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971160);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_hosp_speedup".equals(op)) {
+                    Integer um = parseIntStrict(req, "useMojo");
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer lvl = parseIntStrict(req, "level");
+                    Integer cnt = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.adWarHospitalSpeedup(
+                                    user, actId, um == null || um.intValue() != 0,
+                                    gid != null ? gid.intValue() : 0, lvl != null ? lvl.intValue() : 0,
+                                    cnt != null ? cnt.intValue() : 1, null);
+                    out.put("ok", r.ok);
+                    out.put("action", 971161);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_week_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimAllianceDuelWeekReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971162);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ad_milestone".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryAllianceDuelMilestone(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971163);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_add_score".equals(op)) {
+                    Long delta = parseLongStrict(req, "delta");
+                    Integer addWound = parseIntStrict(req, "addWound");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.addAllianceDuelScore(
+                                    user, actId, delta != null ? delta.longValue() : 5000L, addWound != null && addWound.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ad_advance_day".equals(op)) {
+                    Integer targetDay = parseIntStrict(req, "day");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AllianceDuelResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.advanceAllianceDuelDay(user, actId, targetDay);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("allianceDuel", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packAllianceDuel(r));
+                } else if ("ow_query".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarInfo(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930145);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_choose_time".equals(op)) {
+                    Integer timeIdx = parseIntStrict(req, "timeIdx");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.chooseOccupiedWarTime(
+                                    user, actId, java.util.Collections.singletonList(timeIdx != null ? timeIdx : Integer.valueOf(0)));
+                    out.put("ok", r.ok);
+                    out.put("action", 930141);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                } else if ("ow_join".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.joinOccupiedWar(user, actId, null);
+                    out.put("ok", r.ok);
+                    out.put("action", 930144);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                } else if ("ow_occupy".equals(op)) {
+                    Integer nodeId = parseIntStrict(req, "nodeId");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.occupyOccupiedWarNode(
+                                    user, actId, nodeId != null ? nodeId.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930169);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_inspire".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.inspireOccupiedWar(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930155);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_shop_buy".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer count = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.buyOccupiedWarShopItem(
+                                    user, actId, gid != null ? gid.intValue() : 0, count != null ? count.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930153);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_airdrop_buy".equals(op)) {
+                    Integer idx = parseIntStrict(req, "idx");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.buyOccupiedWarAirdrop(
+                                    user, actId, idx != null ? idx.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930152);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_hosp_heal".equals(op)) {
+                    Integer direct = parseIntStrict(req, "direct");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.healOccupiedWarHospital(
+                                    user, actId, null, direct != null && direct.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 930160);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                } else if ("ow_stage_reward".equals(op)) {
+                    Integer tier = parseIntStrict(req, "tier");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimOccupiedWarStageReward(
+                                    user, actId, tier != null ? tier.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930164);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_pay_reward".equals(op)) {
+                    Integer stage = parseIntStrict(req, "stage");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimOccupiedWarPayReward(
+                                    user, actId, stage != null ? stage.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930167);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930171);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                } else if ("ow_end".equals(op)) {
+                    Integer advance = parseIntStrict(req, "advance");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.settleOccupiedWarRound(
+                                    user, actId, advance != null && advance.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 930174);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("ow_leave".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.leaveOccupiedWar(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930172);
+                    out.put("message", r.message);
+                    out.put("occupiedWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packOccupiedWar(r));
+                } else if ("caw_query".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryAncientWar(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 500004);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("caw_join".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.joinAncientWar(user, actId, null);
+                    out.put("ok", r.ok);
+                    out.put("action", 500002);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_enter_map".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.enterAncientWarWildMap(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 500013);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_leave".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.leaveAncientWar(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 500003);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_sync".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.syncAncientWarBattleField(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 500034);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_march".equals(op)) {
+                    Integer bonusScore = parseIntStrict(req, "bonusScore");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.startAncientWarMarch(
+                                    user, actId, bonusScore != null ? bonusScore.intValue() : 200);
+                    out.put("ok", r.ok);
+                    out.put("action", 500014);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("caw_task_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.rewardAncientWarTask(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 500007);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("caw_hosp_heal".equals(op)) {
+                    Integer direct = parseIntStrict(req, "direct");
+                    Integer um = parseIntStrict(req, "useMojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.healAncientWarHospital(
+                                    user, actId, null, direct != null && direct.intValue() != 0, um != null && um.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 500016);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_hosp_speedup".equals(op)) {
+                    Integer um = parseIntStrict(req, "useMojo");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.speedUpAncientWarHospital(
+                                    user, actId, null, um == null || um.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 500017);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_wall_hp".equals(op)) {
+                    Integer um = parseIntStrict(req, "useMojo");
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer lvl = parseIntStrict(req, "level");
+                    Integer cnt = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.addAncientWarWallHp(
+                                    user, actId, um == null || um.intValue() != 0,
+                                    gid != null ? gid.intValue() : 0, lvl != null ? lvl.intValue() : 0,
+                                    cnt != null ? cnt.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 500019);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_rank".equals(op)) {
+                    Integer rankType = parseIntStrict(req, "rankType");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryAncientWarRank(
+                                    user, actId, rankType != null ? rankType.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 500033);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                } else if ("caw_end".equals(op)) {
+                    Integer advance = parseIntStrict(req, "advance");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.AncientWarResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.endAncientWarStage(
+                                    user, actId, advance != null && advance.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 500023);
+                    out.put("message", r.message);
+                    out.put("carnivalAncientWar", com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.packCarnivalAncientWar(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
                 } else if ("bundle".equals(op)) {
                     OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
                     MonthPayResult mp = Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);

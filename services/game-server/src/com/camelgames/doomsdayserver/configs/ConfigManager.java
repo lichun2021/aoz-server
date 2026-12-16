@@ -2357,6 +2357,14 @@ public class ConfigManager {
         conf.getZombiePetPotentialConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetPotentialConfs());
         conf.getZombiePetBattleSkillConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetBattleSkillConfs());
         conf.setZombiePetParamConf(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetParamConf());
+        // Phase 5 Wave 5.1: 联盟对决 (3085) + 远古大陆狂欢 (3071) 静态配置
+        conf.getAllianceDuelThemes().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelThemeConfs());
+        conf.getAllianceDuelTasks().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelTaskConfs());
+        conf.getAllianceDuelWeekRewards().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelWeekRewardConfs());
+        conf.getAllianceDuelRankRewards().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelRankRewardConfs());
+        conf.setAllianceDuelConst(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAllianceDuelConstConf());
+        conf.getAncientWoundRewards().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAncientWoundRewardConfs());
+        conf.setAncientConstant(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.getAncientConstantConf());
     }
 
     public void reload() throws Exception {

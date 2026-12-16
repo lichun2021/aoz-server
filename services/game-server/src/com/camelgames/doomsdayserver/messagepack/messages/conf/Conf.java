@@ -265,6 +265,15 @@ public class Conf extends MessageBase {
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetPotentialConf> zombiePetPotentialConfs = Lists.newArrayList();
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetBattleSkillConf> zombiePetBattleSkillConfs = Lists.newArrayList();
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf zombiePetParamConf;
+
+    // AOZ 1.3.885 Phase 5 Wave 5.1: 联盟对决 (3085) + 远古大陆狂欢 (3071) 静态配置
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelTheme> allianceDuelThemes = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelTask> allianceDuelTasks = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelWeekReward> allianceDuelWeekRewards = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelRankReward> allianceDuelRankRewards = Lists.newArrayList();
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelConst allianceDuelConst;
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientWoundReward> ancientWoundRewards = Lists.newArrayList();
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientConstant ancientConstant;
     
 
 	@MessageField(name = "v")
@@ -1378,5 +1387,48 @@ public class Conf extends MessageBase {
 
     public void setZombiePetParamConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf conf) {
         this.zombiePetParamConf = conf;
+    }
+
+    @MessageField(name = "alli_d_so")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelTheme> getAllianceDuelThemes() {
+        return allianceDuelThemes;
+    }
+
+    @MessageField(name = "alli_d_tl")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelTask> getAllianceDuelTasks() {
+        return allianceDuelTasks;
+    }
+
+    @MessageField(name = "alli_d_wr")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelWeekReward> getAllianceDuelWeekRewards() {
+        return allianceDuelWeekRewards;
+    }
+
+    @MessageField(name = "alli_d_r")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelRankReward> getAllianceDuelRankRewards() {
+        return allianceDuelRankRewards;
+    }
+
+    @MessageField(name = "alli_d_const")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelConst getAllianceDuelConst() {
+        return allianceDuelConst;
+    }
+
+    public void setAllianceDuelConst(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAllianceDuelConst c) {
+        this.allianceDuelConst = c;
+    }
+
+    @MessageField(name = "an_wrc")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientWoundReward> getAncientWoundRewards() {
+        return ancientWoundRewards;
+    }
+
+    @MessageField(name = "aw_c_c")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientConstant getAncientConstant() {
+        return ancientConstant;
+    }
+
+    public void setAncientConstant(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave51.ConfAncientConstant c) {
+        this.ancientConstant = c;
     }
 }

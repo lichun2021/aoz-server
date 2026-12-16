@@ -119,16 +119,64 @@ public class RPCPinball {
     public static class PanelRequest extends RequestMessage {
     }
 
+    public static class ViewPointConf extends MessageBase {
+        @MessageField(name = "i")
+        public Integer id;
+
+        @MessageField(name = "p")
+        public Integer point;
+    }
+
+    public static class ViewHitRewardConf extends MessageBase {
+        @MessageField(name = "i")
+        public Integer id;
+
+        @MessageField(name = "t")
+        public Integer type;
+
+        @MessageField(name = "rewards")
+        public List<Reward> rewards;
+    }
+
     @MessageAction(action = RPCAction.pinballPanel)
     public static class PanelResponse extends ResponseMessage {
         @MessageField(name = "d")
         public ViewPinballDetail detail;
+
+        @MessageField(name = "sc")
+        public List<ViewPointConf> scoreConfs;
+
+        @MessageField(name = "h_r")
+        public List<ViewHitRewardConf> hitRewards;
+
+        @MessageField(name = "h_t")
+        public Integer hitTarget;
+
+        @MessageField(name = "rsl")
+        public Integer rankScoreLimit;
+
+        @MessageField(name = "sh")
+        public List<ViewShopItem> shopItems;
     }
 
     @MessageAction(action = RPCAction.pinballRank)
     public static class RankRequest extends RequestMessage {
         @MessageField(name = "o_t")
         public Integer opType;
+    }
+
+    public static class ViewRankReward extends MessageBase {
+        @MessageField(name = "min")
+        public Integer min;
+
+        @MessageField(name = "max")
+        public Integer max;
+
+        @MessageField(name = "new")
+        public Boolean isNew;
+
+        @MessageField(name = "r")
+        public List<Reward> rewards;
     }
 
     @MessageAction(action = RPCAction.pinballRank)
@@ -138,6 +186,9 @@ public class RPCPinball {
 
         @MessageField(name = "s_r")
         public ViewUserSimple selfRank;
+
+        @MessageField(name = "confs")
+        public List<ViewRankReward> confs;
     }
 
     @MessageAction(action = RPCAction.pinballDraw)

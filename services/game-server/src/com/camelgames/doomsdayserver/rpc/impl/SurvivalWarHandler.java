@@ -156,7 +156,9 @@ public class SurvivalWarHandler {
     public RPCSWQueryInfo.Response queryInfo(RequestContext context, RPCSWQueryInfo.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct act = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(act, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (act == null) {
+            return buildSingleServerSwQueryInfo(user);
+        }
         SurvivalWarActivityConf activityConf = SurvivalWarActivityManager.instance.getActById(act.getActId());
         Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d SurvivalWarActivityConf is null", user.getId());
         SurvivalWarConstantConf constConf = ConfigManager.getInstance().getSurvivalWarConstantConf();
@@ -234,7 +236,14 @@ public class SurvivalWarHandler {
     public RPCSWQueryBattleFieldInfo.Response queryBattleFieldInfo(RequestContext context, RPCSWQueryBattleFieldInfo.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct act = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(act, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (act == null) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarInfo(user, 0L);
+            RPCSWQueryBattleFieldInfo.Response resp = new RPCSWQueryBattleFieldInfo.Response();
+            resp.userPayRewardTip = false;
+            resp.userPayRewardProgress = Lists.newArrayList(r.state != null ? r.state.payScore : 0, 0);
+            return resp;
+        }
         SurvivalWarUserScore swUserScore = SurvivalWarService.instance.getSurvivalWarUserScore(user.getId(), act.getActId(), act.getRound());
         List<Integer> progress = Lists.newArrayList(0);
         progress.add(0);
@@ -247,6 +256,9 @@ public class SurvivalWarHandler {
     @RPCMethodAnnotation
     public RPCSWQueryAlliRank.Response queryAlliRank(RequestContext context, RPCSWQueryAlliRank.Request request) {
         UserInfo user = context.getUser();
+        if (SurvivalWarDataManager.instance.getCurAct() == null) {
+            return buildSingleServerSwAlliRank(user);
+        }
         long warId = request.warId;
         SurvivalWar war;
         if (warId <= 0) {
@@ -273,6 +285,9 @@ public class SurvivalWarHandler {
     @RPCMethodAnnotation
     public RPCSWQueryUserRank.Response queryUserRank(RequestContext context, RPCSWQueryUserRank.Request request) {
         UserInfo user = context.getUser();
+        if (SurvivalWarDataManager.instance.getCurAct() == null) {
+            return buildSingleServerSwUserRank(user);
+        }
         long warId = request.warId;
         SurvivalWar war;
         if (warId <= 0) {
@@ -299,7 +314,15 @@ public class SurvivalWarHandler {
     public RPCSWChooseTime.Response survivalWarChooseTime(RequestContext context, RPCSWChooseTime.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct act = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(act, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (act == null) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.chooseOccupiedWarTime(
+                            user, 0L, request != null ? request.timeIdx : null);
+            RPCSWChooseTime.Response resp = new RPCSWChooseTime.Response();
+            resp.viewFightTime = buildSingleServerFightTimes(r.state);
+            resp.chooseTime = r.state != null && r.state.chooseTimeSet;
+            return resp;
+        }
         Assertion.isTrue(user.hasAlliance(), RPCErrorType.ErrorDataError, "user has no alliance!user=%d", user.getId());
         AllianceMember member = AllianceService.instance.getAllianceMember(user.getAllianceId(), user.getId());
         Assertion.isTrue(member.getRank() >= ConstantConfig.alliance_member_rank4, RPCErrorType.ErrorDataError, "only rank4 or rank5 can chooseTime %d", user.getId());
@@ -789,7 +812,14 @@ public class SurvivalWarHandler {
     public RPCSWQueryStage.Response swQueryStage(RequestContext context, RPCSWQueryStage.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct survivalAct = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(survivalAct, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (survivalAct == null) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarInfo(user, 0L);
+            RPCSWQueryStage.Response resp = new RPCSWQueryStage.Response();
+            resp.goals = buildSingleServerGoals(r.state);
+            resp.userScore = r.state != null ? (r.state.killScore + r.state.inspireScore + r.state.itemScore + r.state.airdropScore) : 0;
+            return resp;
+        }
         Assertion.notNull(survivalAct.isActualActEnd(Time.nowLong()), RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is end", user.getId());
         SurvivalWar war = SurvivalWarService.instance.getCurrentWar(user.getId());
         Assertion.notNull(war, RPCErrorType.ErrorDataError, "user %d SurvivalWar is null", user.getId());
@@ -805,7 +835,17 @@ public class SurvivalWarHandler {
     public RPCSWRewardStage.Response swRewardStage(RequestContext context, RPCSWRewardStage.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct survivalAct = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(survivalAct, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (survivalAct == null) {
+            int tier = (request != null && request.goal != null) ? request.goal.intValue() : 1;
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimOccupiedWarStageReward(user, 0L, tier);
+            Assertion.isTrue(r.ok, RPCErrorType.ErrorDataError, r.message);
+            RPCSWRewardStage.Response resp = new RPCSWRewardStage.Response();
+            resp.rewards = r.grantedRewards;
+            resp.survivalCoupons = r.state != null ? Long.valueOf(r.state.coupons) : Long.valueOf(0L);
+            resp.goals = buildSingleServerGoals(r.state);
+            return resp;
+        }
         Assertion.notNull(survivalAct.isActualActEnd(Time.nowLong()), RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is end", user.getId());
         SurvivalWar war = SurvivalWarService.instance.getCurrentWar(user.getId());
         Assertion.notNull(war, RPCErrorType.ErrorDataError, "user %d war error", user.getId());
@@ -820,7 +860,21 @@ public class SurvivalWarHandler {
     public RPCSWQueryPayScore.Response queryPayScore(RequestContext context, RPCSWQueryPayScore.Request request) {
         UserInfo user = context.getUser();
         SurvivalAct survivalAct = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(survivalAct, RPCErrorType.ErrorActivityEnded, "ValleyAct is null", user.getId());
+        if (survivalAct == null) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarInfo(user, 0L);
+            RPCSWQueryPayScore.Response resp = new RPCSWQueryPayScore.Response();
+            resp.score = r.state != null ? r.state.payScore : 0;
+            resp.tasks = buildSingleServerPayRewards(r.state);
+            resp.userPayRewardTip = false;
+            for (ViewStageReward vsr : resp.tasks) {
+                if (vsr.state != null && vsr.state.intValue() == GameEnums.RewardStatus.notReceived.id()) {
+                    resp.userPayRewardTip = true;
+                    break;
+                }
+            }
+            return resp;
+        }
         Assertion.notNull(survivalAct.isActualActEnd(Time.nowLong()), RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is end", user.getId());
         SurvivalWarActivityConf activityConf = SurvivalWarActivityManager.instance.getActById(survivalAct.getActId());
         Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "activity is null", user.getId());
@@ -840,7 +894,16 @@ public class SurvivalWarHandler {
         UserInfo user = context.getUser();
         int stage = request.stage;
         SurvivalAct survivalAct = SurvivalWarDataManager.instance.getCurAct();
-        Assertion.notNull(survivalAct, RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is null", user.getId());
+        if (survivalAct == null) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.claimOccupiedWarPayReward(user, 0L, stage);
+            Assertion.isTrue(r.ok, RPCErrorType.ErrorDataError, r.message);
+            RPCSWPayScoreReward.Response resp = new RPCSWPayScoreReward.Response();
+            resp.score = r.state != null ? r.state.payScore : 0;
+            resp.tasks = buildSingleServerPayRewards(r.state);
+            resp.rewards = r.grantedRewards;
+            return resp;
+        }
         Assertion.notNull(survivalAct.isActualActEnd(Time.nowLong()), RPCErrorType.ErrorActivityEnded, "user %d SurvivalAct is end", user.getId());
         SurvivalWarActivityConf activityConf = SurvivalWarActivityManager.instance.getActById(survivalAct.getActId());
         Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d SurvivalWarActivityConf is null", user.getId());
@@ -939,5 +1002,165 @@ public class SurvivalWarHandler {
         }
         response.users = SurvivalWarDbToolManager.instance.queryUserRecordRank(user.getId(), request.warId);
         return response;
+    }
+
+    // === Phase 5 Wave 5.1 Single-Server Fallback Builders (when cross-server SurvivalAct is absent) ===
+
+    private RPCSWQueryInfo.Response buildSingleServerSwQueryInfo(UserInfo user) {
+        com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarInfo(user, 0L);
+        com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarState st = r.state;
+        int nowSec = (int) (System.currentTimeMillis() / 1000L);
+        RPCSWQueryInfo.Response resp = new RPCSWQueryInfo.Response();
+        resp.confs = Lists.newArrayList(1, 10, 60, 120, 500, 1000);
+        resp.ladderXp = st != null ? Integer.valueOf(st.userLadderXp) : Integer.valueOf(100);
+        resp.alliLadderXp = st != null ? Integer.valueOf(st.alliLadderXp) : Integer.valueOf(100);
+        resp.join = true;
+        resp.joinWarToday = st != null ? Boolean.valueOf(st.joined) : Boolean.FALSE;
+        resp.chooseTime = st != null ? Boolean.valueOf(st.chooseTimeSet) : Boolean.FALSE;
+        resp.killScore = st != null ? Integer.valueOf(st.killScore) : Integer.valueOf(0);
+        resp.inspireScore = st != null ? Integer.valueOf(st.inspireScore) : Integer.valueOf(0);
+        resp.itemScore = st != null ? Integer.valueOf(st.itemScore) : Integer.valueOf(0);
+        resp.airdropScore = st != null ? Integer.valueOf(st.airdropScore) : Integer.valueOf(0);
+        resp.lastWarId = st != null ? st.warId : 305700101L;
+
+        com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarRoundInfo round =
+                new com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarRoundInfo();
+        round.id = st != null ? st.roundId : 1;
+        round.currentSeason = Integer.valueOf(st != null ? st.seasonId : 1);
+        round.currentStage = Integer.valueOf(4);
+        round.stageList = new ArrayList<com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarStage>();
+        for (int sid = 1; sid <= 5; sid++) {
+            com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarStage vs =
+                    new com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarStage();
+            vs.id = sid;
+            vs.startTime = nowSec - (5 - sid) * 3600;
+            vs.endTime = nowSec + sid * 86400;
+            vs.fightStartTime = Integer.valueOf(nowSec - 1800);
+            vs.fightEndTime = Integer.valueOf(nowSec + 86400);
+            round.stageList.add(vs);
+        }
+        resp.viewRoundInfos = round;
+        resp.viewSchedule = Lists.newArrayList(round);
+        resp.viewFightTime = buildSingleServerFightTimes(st);
+        resp.swAlliRewardConfs = ConfigManager.getInstance().getSurvivalWarAlliRewardConfs();
+        if (resp.swAlliRewardConfs == null) resp.swAlliRewardConfs = new ArrayList<>();
+        resp.swUserRewardConfs = new ArrayList<>();
+        try {
+            List<com.camelgames.doomsdayserver.configs.survivalwar.SurvivalWarUserRewardConf> uConfs =
+                    SurvivalWarConfManager.getUserRewardConfsByOpenTime(nowSec - 30 * 86400);
+            if (uConfs != null) resp.swUserRewardConfs = uConfs;
+        } catch (Throwable ignored) {}
+        resp.userStageReward = buildSingleServerGoals(st);
+        resp.paymentStageRewards = buildSingleServerPayRewards(st);
+        resp.stageRewards = resp.paymentStageRewards;
+        resp.battleRecord = new ArrayList<>();
+        com.camelgames.doomsdayserver.messagepack.messages.view.ViewRankInfo totalRank =
+                new com.camelgames.doomsdayserver.messagepack.messages.view.ViewRankInfo();
+        totalRank.id = 1L;
+        totalRank.timestamp = nowSec;
+        resp.allianceTotalRank = totalRank;
+        resp.broadcastUserRank = totalRank;
+        return resp;
+    }
+
+    private List<com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarFightTime> buildSingleServerFightTimes(
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarState st) {
+        int nowSec = (int) (System.currentTimeMillis() / 1000L);
+        List<com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarFightTime> list = new ArrayList<>();
+        int[] offsets = new int[] { 2 * 3600, 8 * 3600, 14 * 3600, 20 * 3600 };
+        for (int i = 0; i < offsets.length; i++) {
+            com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarFightTime ft =
+                    new com.camelgames.doomsdayserver.messagepack.messages.view.ViewSurvivalWarFightTime();
+            ft.id = i;
+            ft.startTime = nowSec + offsets[i];
+            ft.serverTime = nowSec;
+            ft.selected = st != null && st.chooseTimeIdx != null && st.chooseTimeIdx.contains(Integer.valueOf(i));
+            list.add(ft);
+        }
+        return list;
+    }
+
+    private List<com.camelgames.doomsdayserver.messagepack.messages.view.survivalwar.ViewSurvivalWarGoal> buildSingleServerGoals(
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarState st) {
+        long cur = (st != null) ? (long) (st.killScore + st.inspireScore + st.itemScore + st.airdropScore) : 0L;
+        int mask = (st != null) ? st.stageRewardMask : 0;
+        long[] targets = new long[] { 100L, 500L, 1200L, 2500L, 5000L, 10000L };
+        List<com.camelgames.doomsdayserver.messagepack.messages.view.survivalwar.ViewSurvivalWarGoal> goals =
+                new ArrayList<com.camelgames.doomsdayserver.messagepack.messages.view.survivalwar.ViewSurvivalWarGoal>();
+        for (int i = 0; i < targets.length; i++) {
+            com.camelgames.doomsdayserver.messagepack.messages.view.survivalwar.ViewSurvivalWarGoal g =
+                    new com.camelgames.doomsdayserver.messagepack.messages.view.survivalwar.ViewSurvivalWarGoal();
+            g.index = Integer.valueOf(i + 1);
+            g.cur = Long.valueOf(Math.min(cur, targets[i]));
+            g.max = Long.valueOf(targets[i]);
+            boolean claimed = (mask & (1 << i)) != 0;
+            g.status = Integer.valueOf(claimed ? 2 : (cur >= targets[i] ? 1 : 0));
+            g.rewards = Lists.newArrayList(new Reward(67240179, 0, i + 1), new Reward(67240022, 1, 2 + i));
+            goals.add(g);
+        }
+        return goals;
+    }
+
+    private List<ViewStageReward> buildSingleServerPayRewards(
+            com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarState st) {
+        int score = (st != null) ? st.payScore : 0;
+        int mask = (st != null) ? st.payRewardMask : 0;
+        int[] pts = new int[] { 100, 300, 600, 1200, 2500 };
+        List<ViewStageReward> list = new ArrayList<ViewStageReward>();
+        for (int i = 0; i < pts.length; i++) {
+            ViewStageReward sr = new ViewStageReward();
+            sr.stageId = Integer.valueOf(i + 1);
+            sr.point = Integer.valueOf(pts[i]);
+            boolean claimed = (mask & (1 << i)) != 0;
+            sr.state = Integer.valueOf(claimed ? GameEnums.RewardStatus.received.id()
+                    : (score >= pts[i] ? GameEnums.RewardStatus.notReceived.id() : 0));
+            sr.unlock = Integer.valueOf(score >= pts[i] ? 1 : 0);
+            sr.rewards = Lists.newArrayList(new Reward(67240179, 0, 2 + i));
+            list.add(sr);
+        }
+        return list;
+    }
+
+    private RPCSWQueryAlliRank.Response buildSingleServerSwAlliRank(UserInfo user) {
+        com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarRank(user, 0L);
+        RPCSWQueryAlliRank.Response resp = new RPCSWQueryAlliRank.Response();
+        ViewRankAlliInfo info = new ViewRankAlliInfo();
+        info.id = 1L;
+        info.timestamp = (int) (System.currentTimeMillis() / 1000L);
+        ViewAlliance my = new ViewAlliance();
+        my.id = r.myAlliance != null ? r.myAlliance.allianceId : user.getAllianceId();
+        my.name = r.myAlliance != null ? r.myAlliance.name : "Sunrise Legion";
+        my.shortName = r.myAlliance != null ? r.myAlliance.shortName : "SUN";
+        my.serverId = Integer.valueOf(ConstantConfig.server_id);
+        my.rank = Integer.valueOf(r.alliRoundRank);
+        my.commonRankIndex = Integer.valueOf(r.alliRoundRank);
+        my.commnRankScore = Long.valueOf(r.state != null ? r.state.terriScore : 1000L);
+        info.info = my;
+        info.ranks = Lists.newArrayList(my);
+        resp.viewRankInfo = info;
+        return resp;
+    }
+
+    private RPCSWQueryUserRank.Response buildSingleServerSwUserRank(UserInfo user) {
+        com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.OccupiedWarResult r =
+                com.camelgames.doomsdayserver.gameplay13885.Batch6Wave51Service.instance.queryOccupiedWarRank(user, 0L);
+        RPCSWQueryUserRank.Response resp = new RPCSWQueryUserRank.Response();
+        ViewRankUserInfo info = new ViewRankUserInfo();
+        info.id = 1L;
+        info.timestamp = (int) (System.currentTimeMillis() / 1000L);
+        com.camelgames.messages.view.ViewUserSimple self = new com.camelgames.messages.view.ViewUserSimple();
+        self.id = Long.valueOf(user.getId());
+        self.name = user.getName();
+        self.serverId = Integer.valueOf(ConstantConfig.server_id);
+        self.commonRankIndex = Integer.valueOf(r.userRoundRank);
+        long sc = r.state != null ? (long) (r.state.killScore + r.state.inspireScore + r.state.itemScore + r.state.airdropScore) : 0L;
+        self.commnRankScore = Long.valueOf(sc);
+        self.rankScore = Integer.valueOf((int) sc);
+        info.info = self;
+        info.ranks = Lists.newArrayList(self);
+        resp.viewRankInfo = info;
+        return resp;
     }
 }

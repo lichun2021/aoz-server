@@ -1,6 +1,7 @@
 package com.camelgames.doomsdayserver.rpc.impl;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -253,7 +254,7 @@ public class Batch3P2Handler {
         d.bpTip = Integer.valueOf(0);
         d.taskTip = Integer.valueOf(0);
         d.scoreTip = Integer.valueOf(0);
-        d.hitList = Collections.<Integer> emptyList();
+        d.hitList = Arrays.asList(Integer.valueOf(1), Integer.valueOf(0), Integer.valueOf(2), Integer.valueOf(0));
 
         List<RPCPinball.ViewScoreReward> slist = new ArrayList<RPCPinball.ViewScoreReward>();
         int idx = 1;
@@ -310,6 +311,44 @@ public class Batch3P2Handler {
         PinballResult res = Stage3GameplayService.instance.queryPinball(user, 0L);
         RPCPinball.PanelResponse resp = new RPCPinball.PanelResponse();
         resp.detail = toPinballDetail(res);
+        // 7 bottom drop slots (i=1..7, p=score)
+        int[] slotPoints = new int[] { 20, 50, 100, 300, 100, 50, 20 };
+        resp.scoreConfs = new ArrayList<RPCPinball.ViewPointConf>();
+        for (int i = 0; i < slotPoints.length; i++) {
+            RPCPinball.ViewPointConf pc = new RPCPinball.ViewPointConf();
+            pc.id = Integer.valueOf(i + 1);
+            pc.point = Integer.valueOf(slotPoints[i]);
+            resp.scoreConfs.add(pc);
+        }
+        // Center left (t=0) and right (t=1) collision rewards matching detail.hitList=[1,0,2,0]
+        resp.hitRewards = new ArrayList<RPCPinball.ViewHitRewardConf>();
+        int[][] hitDefs = new int[][] {
+                { 1, 0, 67240179, 0, 1 },
+                { 3, 0, 67240142, 1, 5 },
+                { 5, 0, 67240022, 1, 5 },
+                { 2, 1, 67240220, 1, 1 },
+                { 4, 1, 67240368, 0, 5 },
+                { 6, 1, 67240178, 0, 3 }
+        };
+        for (int[] hd : hitDefs) {
+            RPCPinball.ViewHitRewardConf hr = new RPCPinball.ViewHitRewardConf();
+            hr.id = Integer.valueOf(hd[0]);
+            hr.type = Integer.valueOf(hd[1]);
+            hr.rewards = Collections.singletonList(new Reward(hd[2], hd[3], hd[4]));
+            resp.hitRewards.add(hr);
+        }
+        resp.hitTarget = Integer.valueOf(10);
+        resp.rankScoreLimit = Integer.valueOf(100);
+        resp.shopItems = new ArrayList<RPCPinball.ViewShopItem>();
+        for (PinballShopItemView iv : res.shopItems) {
+            RPCPinball.ViewShopItem si = new RPCPinball.ViewShopItem();
+            si.id = Integer.valueOf(iv.id);
+            si.limitBuy = Integer.valueOf(iv.maxStock);
+            si.bought = Integer.valueOf(iv.bought);
+            si.costScore = Integer.valueOf(iv.costScore);
+            si.rewards = iv.rewards;
+            resp.shopItems.add(si);
+        }
         return resp;
     }
 
@@ -326,6 +365,18 @@ public class Batch3P2Handler {
         }
         if (resp.selfRank == null) {
             resp.selfRank = ViewService.instance.createSimplestUserInfoView(user.getId());
+        }
+        resp.confs = new ArrayList<RPCPinball.ViewRankReward>();
+        int[][] rankRanges = new int[][] { { 1, 1 }, { 2, 3 }, { 4, 10 }, { 11, 50 } };
+        for (int i = 0; i < rankRanges.length; i++) {
+            RPCPinball.ViewRankReward rr = new RPCPinball.ViewRankReward();
+            rr.min = Integer.valueOf(rankRanges[i][0]);
+            rr.max = Integer.valueOf(rankRanges[i][1]);
+            rr.isNew = Boolean.FALSE;
+            rr.rewards = new ArrayList<Reward>();
+            rr.rewards.add(new Reward(67240142, 1, Math.max(1, 5 - i) * 2));
+            rr.rewards.add(new Reward(67240179, 0, Math.max(1, 4 - i)));
+            resp.confs.add(rr);
         }
         return resp;
     }
