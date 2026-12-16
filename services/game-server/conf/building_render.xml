@@ -272,4 +272,20 @@
     <res2></res2>
     <scale2></scale2>
   </item>
+  <item>
+    <gid>16842797</gid>
+    <desc>军备中心</desc>
+    <res>D_city_armory</res>
+    <scale>1</scale>
+    <res2></res2>
+    <scale2></scale2>
+  </item>
+  <item>
+    <gid>16842801</gid>
+    <desc>末日收藏馆</desc>
+    <res>D_city_supercity</res>
+    <scale>1</scale>
+    <res2></res2>
+    <scale2></scale2>
+  </item>
 </root>

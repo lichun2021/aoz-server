@@ -560,4 +560,44 @@
     <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
     <fightPower>676496</fightPower>
   </item>
+  <item>
+    <lvl>71</lvl>
+    <xp>49617900</xp>
+    <techCount>6</techCount>
+    <totalTechCount>336</totalTechCount>
+    <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
+    <fightPower>696768</fightPower>
+  </item>
+  <item>
+    <lvl>72</lvl>
+    <xp>84350400</xp>
+    <techCount>6</techCount>
+    <totalTechCount>342</totalTechCount>
+    <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
+    <fightPower>718790</fightPower>
+  </item>
+  <item>
+    <lvl>73</lvl>
+    <xp>134960600</xp>
+    <techCount>6</techCount>
+    <totalTechCount>348</totalTechCount>
+    <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
+    <fightPower>741156</fightPower>
+  </item>
+  <item>
+    <lvl>74</lvl>
+    <xp>202440900</xp>
+    <techCount>6</techCount>
+    <totalTechCount>354</totalTechCount>
+    <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
+    <fightPower>763866</fightPower>
+  </item>
+  <item>
+    <lvl>75</lvl>
+    <xp>303661300</xp>
+    <techCount>6</techCount>
+    <totalTechCount>360</totalTechCount>
+    <reward>67240110,5,8;67240092,5,8;67240098,5,8;67240078,1,15;</reward>
+    <fightPower>786920</fightPower>
+  </item>
 </root>
