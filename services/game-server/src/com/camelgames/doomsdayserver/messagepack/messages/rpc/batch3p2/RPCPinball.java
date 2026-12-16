@@ -249,6 +249,18 @@ public class RPCPinball {
 
         @MessageField(name = "score")
         public Integer score;
+
+        @MessageField(name = "sh")
+        public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch4Shops.ViewCommExchangeItem> shopItems;
+
+        @MessageField(name = "limits")
+        public List<Integer> limits;
+
+        @MessageField(name = "d_e_t")
+        public Long drawEndTime;
+
+        @MessageField(name = "e_t")
+        public Long endTime;
     }
 
     @MessageAction(action = RPCAction.commExchangeBuy)
@@ -267,5 +279,8 @@ public class RPCPinball {
 
         @MessageField(name = "score")
         public Integer score;
+
+        @MessageField(name = "limits")
+        public List<Integer> limits;
     }
 }

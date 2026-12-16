@@ -144,7 +144,8 @@ public class Batch3P1Handler {
     public RPCCollection.LimitRecruitResponse limitRecruitCollection(RequestContext context, RPCCollection.LimitRecruitRequest request) {
         UserInfo user = context.getUser();
         boolean isMulti = (request != null && request.multiRecruit != null) && request.multiRecruit.booleanValue();
-        CollectionResult res = Stage2GameplayService.instance.recruitCollection(user, 3, isMulti ? 10 : 1);
+        com.camelgames.doomsdayserver.gameplay13885.Batch4ActivityService.LimitRecruitResult res =
+                com.camelgames.doomsdayserver.gameplay13885.Batch4ActivityService.instance.limitRecruitCollection(user, isMulti);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCCollection.LimitRecruitResponse resp = new RPCCollection.LimitRecruitResponse();
         resp.rewards = res.grantedRewards;
@@ -154,14 +155,16 @@ public class Batch3P1Handler {
     @RPCMethodAnnotation
     public RPCCollection.LimitRecruitInfoResponse limitRecruitInfo(RequestContext context, RPCCollection.LimitRecruitInfoRequest request) {
         UserInfo user = context.getUser();
-        CollectionResult res = Stage2GameplayService.instance.queryCollection(user);
+        com.camelgames.doomsdayserver.gameplay13885.Batch4ActivityService.LimitRecruitResult res =
+                com.camelgames.doomsdayserver.gameplay13885.Batch4ActivityService.instance.limitRecruitInfo(user);
         RPCCollection.LimitRecruitInfoResponse resp = new RPCCollection.LimitRecruitInfoResponse();
-        resp.open = Boolean.TRUE;
-        resp.endTime = Long.valueOf(System.currentTimeMillis() / 1000L + 7L * 86400L);
-        resp.itemGid = Integer.valueOf(Stage2GameplayService.ITEM_COLLECTION_HIGH);
-        resp.guaranteeCount = Integer.valueOf(res.recruitCount % 50);
-        resp.guaranteeMax = Integer.valueOf(50);
-        resp.itemCount = Integer.valueOf(0);
+        resp.open = Boolean.valueOf(res.open);
+        resp.endTime = Long.valueOf(res.endTime);
+        resp.itemGid = Integer.valueOf(res.itemGid);
+        resp.guaranteeCount = Integer.valueOf(res.guaranteeCount);
+        resp.guaranteeMax = Integer.valueOf(res.guaranteeMax);
+        resp.itemCount = Integer.valueOf(res.itemCount);
+        resp.info = com.camelgames.doomsdayserver.gameplay13885.Batch4ActivityService.instance.toLimitRecruitView(res);
         return resp;
     }
 

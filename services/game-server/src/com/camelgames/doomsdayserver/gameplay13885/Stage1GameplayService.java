@@ -565,7 +565,31 @@ public class Stage1GameplayService {
     public SignInBpResult claimNewServerSignRpc(UserInfo user, int day) {
         synchronized (lockFor(user.getId())) {
             SignInBpState st = loadOrCreateSignInBp(user.getId(), DEFAULT_SIGNIN_BP_ACT_ID);
-            if (day < 1 || day > SIGNIN_TOTAL_DAYS) {
+            // Official 1.3.885 DD_MB_SignIn_NewPlayer sends signDay=nil (day<=0) for normal sign-in,
+            // meaning claim all currently claimable free/paid signed days; day>=1 is explicit/resign day.
+            if (day <= 0) {
+                List<Reward> totalGranted = new ArrayList<Reward>();
+                for (int d = 1; d <= SIGNIN_TOTAL_DAYS; d++) {
+                    int bit = 1 << (d - 1);
+                    boolean isSigned = (d <= st.signDay) || ((st.resignMask & bit) != 0);
+                    if (!isSigned) continue;
+                    if ((st.freeMask & bit) == 0) {
+                        SignInBpResult r = claimSignInBp(user, DEFAULT_SIGNIN_BP_ACT_ID, d, 0, 0);
+                        if (r.ok && r.grantedRewards != null) totalGranted.addAll(r.grantedRewards);
+                        st = loadOrCreateSignInBp(user.getId(), DEFAULT_SIGNIN_BP_ACT_ID);
+                    }
+                    if (st.bpUnlocked != 0 && (st.paidMask & bit) == 0) {
+                        SignInBpResult r = claimSignInBp(user, DEFAULT_SIGNIN_BP_ACT_ID, d, 1, 0);
+                        if (r.ok && r.grantedRewards != null) totalGranted.addAll(r.grantedRewards);
+                        st = loadOrCreateSignInBp(user.getId(), DEFAULT_SIGNIN_BP_ACT_ID);
+                    }
+                }
+                if (totalGranted.isEmpty()) {
+                    return buildSignInBpResult(st, null, false, "当前暂无可领取的签到奖励");
+                }
+                return buildSignInBpResult(st, totalGranted, true, "签到领奖成功");
+            }
+            if (day > SIGNIN_TOTAL_DAYS) {
                 return buildSignInBpResult(st, null, false, "无效的签到天数 day=" + day);
             }
             int bit = 1 << (day - 1);

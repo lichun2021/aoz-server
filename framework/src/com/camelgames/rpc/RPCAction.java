@@ -1917,6 +1917,27 @@ public enum RPCAction implements GameEnum {
     foreverCitySkillClaim(971235),
     foreverCitySkillQueryInfo(971236),
     foreverCitySkillUse(971237),
+    // AOZ 1.3.885 Phase 3 Batch 4 Quick Activities (3090/3091/3092) & Shops (3072/1059)
+    musicFestivalPartyQueryInfo(971230),
+    musicFestivalPartyOpen(971231),
+    musicFestivalPartyReward(971232),
+    shareMusicFestivalParty(971233),
+    musicFestivalGetPartyList(971234),
+    rhythmQueryInfo(971300),
+    rhythmStartGame(971301),
+    rhythmFinishGame(971302),
+    rhythmTask(971303),
+    rhythmRank(971304),
+    rhythmAutoGame(971305),
+    redEnvelopeQueryInfo(971320),
+    redEnvelopeSetPackage(971321),
+    redEnvelopeMilestoneReward(971322),
+    mysteryShopQueryInfo(930330),
+    mysteryShopBuy(930331),
+    mysteryShopQueryStageReward(930332),
+    mysteryShopStageReward(930333),
+    queryNewServerRecharge(830011),
+    claimNewServerRecharge(830012),
     ;
     private final int id;
 

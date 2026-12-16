@@ -76,5 +76,8 @@ public class RPCNewServerSign {
 
         @MessageField(name = "s_c_r")
         public List<Reward> showRewards;
+
+        @MessageField(name = "s_r_r")
+        public List<Reward> rewardList;
     }
 }

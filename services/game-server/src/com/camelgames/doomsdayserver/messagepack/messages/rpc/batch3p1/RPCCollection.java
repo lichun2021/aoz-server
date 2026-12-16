@@ -167,5 +167,8 @@ public class RPCCollection {
 
         @MessageField(name = "item_count")
         public Integer itemCount;
+
+        @MessageField(name = "info")
+        public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch4Activities.ViewCollectionLimitRecruit info;
     }
 }

@@ -89,6 +89,7 @@ public class Batch3P0Handler {
         resp.resignDays = res.resignDays;
         resp.viewList = toSignDayViews(res);
         resp.showRewards = res.grantedRewards;
+        resp.rewardList = res.grantedRewards;
         return resp;
     }
 

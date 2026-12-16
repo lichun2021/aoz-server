@@ -419,6 +419,14 @@ public class Batch3P2Handler {
             vi.rewards = iv.rewards;
             resp.items.add(vi);
         }
+        com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.CommExchangeResult ceRes =
+                com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.instance.queryCommExchange(user);
+        com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch4Shops.CommExchangePanelPayload cePayload =
+                com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.instance.toCommExchangePanelPayload(ceRes);
+        resp.shopItems = cePayload.shopItems;
+        resp.limits = cePayload.limits;
+        resp.drawEndTime = cePayload.drawEndTime;
+        resp.endTime = cePayload.endTime;
         return resp;
     }
 
@@ -427,6 +435,18 @@ public class Batch3P2Handler {
         UserInfo user = context.getUser();
         int id = (request != null && request.id != null) ? request.id.intValue() : 0;
         int num = (request != null && request.num != null) ? request.num.intValue() : 1;
+        if (id >= 310800) {
+            com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.CommExchangeResult ceRes =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.instance.buyCommExchange(user, id, num);
+            Assertion.isTrue(ceRes.ok, ceRes.errorType, ceRes.message);
+            com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch4Shops.CommExchangeBuyPayload cePayload =
+                    com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.instance.toCommExchangeBuyPayload(ceRes);
+            RPCPinball.CommExchangeBuyResponse resp = new RPCPinball.CommExchangeBuyResponse();
+            resp.rewards = cePayload.rewards;
+            resp.limits = cePayload.limits;
+            resp.score = Integer.valueOf(0);
+            return resp;
+        }
         PinballResult res = Stage3GameplayService.instance.buyPinballShopItem(user, 0L, id, num);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCPinball.CommExchangeBuyResponse resp = new RPCPinball.CommExchangeBuyResponse();
