@@ -1226,6 +1226,7 @@ public class HeroService {
         }
         totalPower += getHeroSuperAttributePower(user.getId());
         totalPower += getHeroSkinPower(user.getId());
+        totalPower += com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.getHeroEquipmentPower(user.getId());
         return totalPower;
     }
 

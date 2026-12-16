@@ -856,4 +856,23 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "hero_rc_gt", comments = "副官保底奖励剩余次数")
     public Integer heroRecruitGuaranteed;
+
+    // AOZ 1.3.885 Phase 2 Worker 3: ForeverGuardian / ForeverCitySkill / ZombiePetPotential
+    @MessageField(name = "c_g", comments = "永久戍卫拥有列表")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ViewCityGuard> cityGuards;
+
+    @MessageField(name = "c_g_g", comments = "永久戍卫引导标记")
+    public Boolean cityGuardGuide;
+
+    @MessageField(name = "cs_switch", comments = "永久主堡外显开关")
+    public Boolean citySkinSwitch;
+
+    @MessageField(name = "fcs_s", comments = "至臻主堡皮肤主动技能状态")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ViewForeverCitySkinSkill> foreverCitySkinSkills;
+
+    @MessageField(name = "zom_p_parts", comments = "宝宝潜能部件等级列表")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ViewZombiePetPotentialPart> zombiePetPotentialParts;
+
+    @MessageField(name = "zom_b_skills", comments = "宝宝潜能战斗技能等级列表")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ViewZombiePetBattleSkill> zombiePetBattleSkills;
 }

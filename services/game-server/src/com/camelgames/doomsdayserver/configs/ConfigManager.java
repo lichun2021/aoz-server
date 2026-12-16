@@ -2349,11 +2349,20 @@ public class ConfigManager {
         conf.getExpeditionWarItemConfs().addAll(expeditionItemConfMap.values());
         conf.getTimeLimitTaskConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getTaskConfs());
         conf.getTimeLimitTaskGroupConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getGroupConfs());
+        conf.getHeroEquipLevelConfs().putAll(com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.getEquipLevelConfMap());
+        conf.getHeroEquipMasteryLevelConfs().putAll(com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.getMasteryLevelConfMap());
+        conf.getCityGuardColorConfs().putAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getCityGuardColorConfs());
+        conf.getCityGuardLevelConfs().putAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getCityGuardLevelConfs());
+        conf.getForeverCitySkillConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getForeverCitySkillConfs());
+        conf.getZombiePetPotentialConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetPotentialConfs());
+        conf.getZombiePetBattleSkillConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetBattleSkillConfs());
+        conf.setZombiePetParamConf(com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetParamConf());
     }
 
     public void reload() throws Exception {
         long begin = Time.nowLong();
         clearAllConfig();
+        com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.reloadConfs();
         init();
         long end = Time.nowLong();
         LoggerService.debug("ConfigManager.reload " + end + " use " + (end - begin) + "ms");

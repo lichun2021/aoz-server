@@ -1167,6 +1167,7 @@ public class CityService {
         if (userInfo != null) {
             addToMap("hero", mapBySource, HeroService.instance.getHeroOfficerEffect(userInfo));
             addToMap("heroSkin", mapBySource, HeroService.instance.getHeroSkinEffect(userInfo));
+            addToMap("heroEquip", mapBySource, com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.getHeroEquipmentEffects(userInfo.getId()));
             addToMap("prosper", mapBySource,RefugeeService.instance.getProsperEffect(userInfo));
             addToMap("worldStage", mapBySource,WorldStageService.instance.getWorldStageEffect());
             addToMap("viceCity", mapBySource, ViceCityWarService.instance.getViceCityEffectMap(userInfo));

@@ -2729,6 +2729,12 @@ public class ViewService {
             viewMessage.shareLink = AccountExtService.instance.hasShareLinkReward(user.getId()) ? 1 : 0;
             viewMessage.googleCloudTranslate = CamelCloudTranslator.instance.getApiType() > 0 ? 1 : 0;
             viewMessage.timeLimitGroupTasks = com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.getOrInitUserGroupTasks(user.getId());
+            viewMessage.cityGuards = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserCityGuards(user.getId());
+            viewMessage.cityGuardGuide = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserCityGuardGuide(user.getId());
+            viewMessage.citySkinSwitch = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserCitySkinSwitch(user.getId());
+            viewMessage.foreverCitySkinSkills = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserForeverCitySkinSkills(user.getId());
+            viewMessage.zombiePetPotentialParts = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetPotentialParts(user.getId());
+            viewMessage.zombiePetBattleSkills = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetBattleSkills(user.getId());
             // 水怪
             {
                 WaterMonsterActivityConf waterMonsterActConf = WaterMonsterActivityManager.instance.getCurrentActivity();
@@ -2918,8 +2924,10 @@ public class ViewService {
             viewMessage.cnPayRmb = ValveManager.instance.getCnPayRmb();
             viewMessage.decorateLevels = DecorateService.instance.getDecorateLevel(user.getId());
             viewMessage.fighters = this.createAllFighterView(user.getId());
-            viewMessage.fighterSkins = this.createAllFighterSkinView(user.getId());
+            viewMessage.fighterSkins = com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getAllFighterSkinViews(user.getId());
             viewMessage.fighterSkills = this.createFighterSkillView(user.getId());
+            viewMessage.fighterEquips = com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getAllFighterEquipViews(user.getId());
+            viewMessage.fighterEquipSkills = com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getAllFighterEquipSkillViews(user.getId());
             viewMessage.seasonPopularityId = PopularityManager.instance.getSeasonId(Time.nowLong());
             viewMessage.seasonPopularityEndTime = (int) (PopularityManager.instance.getSeasonEndTime() / Time.Second);
             viewMessage.unrivaledTalents = UserNewMiniGameService.instance.getUnrivaledTalent(user.getId());
@@ -5241,6 +5249,7 @@ public class ViewService {
             view.activeSkill = activeSkill.toView();
         }
         view.skinGid = hero.getSkinGid();
+        view.equipments = com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.buildViewHeroEquipments(hero.getUserId(), hero);
         return view;
     }
 
@@ -5587,8 +5596,11 @@ public class ViewService {
         view.advance = fighter.getAdvance();
         view.advanceNum = fighter.getAdvanceNum();
         view.idle = fighter.isIdle();
-        view.power = FighterService.instance.getFighterPower(fighter);
+        view.power = FighterService.instance.getFighterPower(fighter)
+                + com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getFighterExtPower(fighter.getUserId(), fighter.getId());
         view.skinGid = fighter.getWearSkinGid();
+        view.skinLevel = com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getWearingSkinLevel(
+                fighter.getUserId(), fighter.getId(), fighter.getWearSkinGid());
         return view;
     }
 

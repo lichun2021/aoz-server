@@ -29,6 +29,9 @@ public class ViewFighter extends MessageBase implements ArrayView {
     @MessageField(name = "s_g")
     public int skinGid;
 
+    @MessageField(name = "s_l")
+    public int skinLevel = -1;
+
     @Override
     public Object getUniqueKey() {
         return id;

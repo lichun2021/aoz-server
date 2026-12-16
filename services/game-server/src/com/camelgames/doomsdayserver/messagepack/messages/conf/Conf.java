@@ -255,6 +255,16 @@ public class Conf extends MessageBase {
     // AOZ 1.3.885 泰坦计划限时任务配置
     List<TimeLimitTaskConf> timeLimitTaskConfs = Lists.newArrayList();
     List<TimeLimitTaskGroupConf> timeLimitTaskGroupConfs = Lists.newArrayList();
+
+    // AOZ 1.3.885 Phase 2: 副官专属装备/专精 + 永久戍卫/主堡技能/宝宝潜能
+    Map<Integer, List<com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentModels.HeroEquipLevelConf>> heroEquipLevelConfs = new java.util.LinkedHashMap<>();
+    Map<Integer, List<com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentModels.HeroEquipMasteryLevelConf>> heroEquipMasteryLevelConfs = new java.util.LinkedHashMap<>();
+    Map<Integer, List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.CityGuardColorConf>> cityGuardColorConfs = new java.util.LinkedHashMap<>();
+    Map<Integer, List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.CityGuardLevelConf>> cityGuardLevelConfs = new java.util.LinkedHashMap<>();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ForeverCitySkillConf> foreverCitySkillConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetPotentialConf> zombiePetPotentialConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetBattleSkillConf> zombiePetBattleSkillConfs = Lists.newArrayList();
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf zombiePetParamConf;
     
 
 	@MessageField(name = "v")
@@ -1324,5 +1334,49 @@ public class Conf extends MessageBase {
     @MessageField(name = "t_l_t_g_c")
     public List<TimeLimitTaskGroupConf> getTimeLimitTaskGroupConfs() {
         return timeLimitTaskGroupConfs;
+    }
+
+    @MessageField(name = "e_l_c")
+    public Map<Integer, List<com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentModels.HeroEquipLevelConf>> getHeroEquipLevelConfs() {
+        return heroEquipLevelConfs;
+    }
+
+    @MessageField(name = "e_m_l_c")
+    public Map<Integer, List<com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentModels.HeroEquipMasteryLevelConf>> getHeroEquipMasteryLevelConfs() {
+        return heroEquipMasteryLevelConfs;
+    }
+
+    @MessageField(name = "c_g_c_c")
+    public Map<Integer, List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.CityGuardColorConf>> getCityGuardColorConfs() {
+        return cityGuardColorConfs;
+    }
+
+    @MessageField(name = "c_g_l_c")
+    public Map<Integer, List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.CityGuardLevelConf>> getCityGuardLevelConfs() {
+        return cityGuardLevelConfs;
+    }
+
+    @MessageField(name = "fcs_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ForeverCitySkillConf> getForeverCitySkillConfs() {
+        return foreverCitySkillConfs;
+    }
+
+    @MessageField(name = "zom_p_po_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetPotentialConf> getZombiePetPotentialConfs() {
+        return zombiePetPotentialConfs;
+    }
+
+    @MessageField(name = "zom_p_bs_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetBattleSkillConf> getZombiePetBattleSkillConfs() {
+        return zombiePetBattleSkillConfs;
+    }
+
+    @MessageField(name = "zom_p_param_c")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf getZombiePetParamConf() {
+        return zombiePetParamConf;
+    }
+
+    public void setZombiePetParamConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf conf) {
+        this.zombiePetParamConf = conf;
     }
 }

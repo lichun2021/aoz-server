@@ -195,4 +195,14 @@ public class HeroConf extends MessageBase {
         }
         return pieceStage.size();
     }
+
+    @MessageField(name = "eq")
+    public List<Integer> getEquipmentGids() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.getHeroEquipmentGids(gid);
+    }
+
+    @MessageField(name = "eq_ul")
+    public boolean isEquipmentUnlock() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.isHeroEquipmentUnlocked(gid);
+    }
 }

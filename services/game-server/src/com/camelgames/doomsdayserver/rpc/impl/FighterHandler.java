@@ -85,14 +85,12 @@ public class FighterHandler {
 
     @RPCMethodAnnotation
     public void fighterSkinLevelUp(RequestContext context, RPCFighterSkinLevelUp.Request request) {
-        UserInfo user = context.getUser();
-        FighterService.instance.fighterSkinLevelUp(user, request.fighterId, request.skinGid);
+        WarplaneExtHandler.instance.fighterSkinLevelUp(context, request);
     }
 
     @RPCMethodAnnotation
     public void fighterSkinWear(RequestContext context, RPCFighterSkinWear.Request request) {
-        UserInfo user = context.getUser();
-        FighterService.instance.fighterSkinWear(user, request.fighterId, request.skinGid);
+        WarplaneExtHandler.instance.fighterSkinWear(context, request);
     }
 
     @RPCMethodAnnotation

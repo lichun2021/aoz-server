@@ -18,5 +18,17 @@ public class FighterConfs extends MessageBase {
     public Map<Integer, FighterSkillConf> getFighterSkillConfMap() { return ConfigManager.getInstance().getFighterSkillConfs(); }
 
     @MessageField(name = "skin")
-    public Map<Integer, FighterSkinConf> getFighterSkinConfMap() { return ConfigManager.getInstance().getFighterSkinConfs(); }
+    public Map<Integer, com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCWarplaneExt.FighterExtSkinConf> getFighterSkinConfMap() {
+        return com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getSkinConfs();
+    }
+
+    @MessageField(name = "eqp")
+    public Map<Integer, com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCWarplaneExt.FighterEquipConf> getFighterEquipConfMap() {
+        return com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getEquipConfs();
+    }
+
+    @MessageField(name = "eqp_sk")
+    public Map<Integer, com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCWarplaneExt.FighterEquipSkillConf> getFighterEquipSkillConfMap() {
+        return com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getEquipSkillConfs();
+    }
 }

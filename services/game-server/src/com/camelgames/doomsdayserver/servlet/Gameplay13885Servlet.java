@@ -1545,6 +1545,80 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("message", og.message);
                     out.put("openingGun", OpeningGunService.instance.packResult(og));
                     out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("warplane_ext_status".equals(op)) {
+                    out.put("ok", true);
+                    out.put("warplaneExt", com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.buildStatusSnapshot(user));
+                } else if ("warplane_skin_levelup".equals(op)) {
+                    long fid = parseOptionalLongStrict(req, "fid", 0L);
+                    Integer sgid = parseIntStrict(req, "sgid");
+                    com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.SkinOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.skinLevelUp(user, fid, sgid != null ? sgid : 68616195);
+                    out.put("ok", r.ok);
+                    out.put("action", 62010);
+                    out.put("message", r.message);
+                    out.put("warplaneExt", com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.buildStatusSnapshot(user));
+                } else if ("warplane_skin_wear".equals(op)) {
+                    long fid = parseOptionalLongStrict(req, "fid", 0L);
+                    Integer sgid = parseIntStrict(req, "sgid");
+                    com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.SkinOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.skinWear(user, fid, sgid != null ? sgid : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 62011);
+                    out.put("message", r.message);
+                    out.put("warplaneExt", com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.buildStatusSnapshot(user));
+                } else if ("warplane_ext_equip_up".equals(op)) {
+                    Long eid = parseLongStrict(req, "id");
+                    com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.EquipOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.upgradeEquip(user, eid != null ? eid : 0L);
+                    out.put("ok", r.ok);
+                    out.put("action", 62012);
+                    out.put("message", r.message);
+                    out.put("warplaneExt", com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.buildStatusSnapshot(user));
+                } else if ("warplane_ext_skill_up".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.SkillOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.upgradeEquipSkill(user, gid != null ? gid : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 62013);
+                    out.put("message", r.message);
+                    out.put("warplaneExt", com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.buildStatusSnapshot(user));
+                } else if ("forever_guardian_status".equals(op)) {
+                    out.put("ok", true);
+                    out.put("foreverGuardian", com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.buildSnapshot(user));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("forever_skill_query".equals(op)) {
+                    long tuid = parseOptionalLongStrict(req, "tuid", uid);
+                    out.put("ok", true);
+                    out.put("action", 971236);
+                    out.put("skillInfo", com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.packCitySkillQuery(
+                            com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.queryForeverCitySkillInfo(user, tuid)));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("forever_skill_use".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    int skillGid = (gid != null) ? gid.intValue() : com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.SKILL_WINTER_QUEEN_GIFT;
+                    out.put("ok", true);
+                    out.put("action", 971237);
+                    out.put("skillUse", com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.useForeverCitySkill(user, skillGid));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("forever_skill_claim".equals(op)) {
+                    long tuid = parseOptionalLongStrict(req, "tuid", uid);
+                    out.put("ok", true);
+                    out.put("action", 971235);
+                    out.put("skillClaim", com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.packCitySkillClaim(
+                            com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.claimForeverCitySkill(user, tuid)));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("pet_potential_levelup".equals(op)) {
+                    Integer gid = parseIntStrict(req, "gid");
+                    Integer type = parseIntStrict(req, "type");
+                    if (gid == null || type == null) {
+                        out.put("ok", false);
+                        out.put("message", "缺少或非法的 gid/type 参数");
+                    } else {
+                        out.put("ok", true);
+                        out.put("action", 870020);
+                        out.put("petPotential", com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.levelUpZombiePetPotential(user, gid.intValue(), type.intValue()));
+                        out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                    }
                 } else if ("bundle".equals(op)) {
                     OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
                     MonthPayResult mp = Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);

@@ -34,6 +34,9 @@ public class ViewHero extends MessageBase implements ArrayView {
 
     @MessageField(name = "s_gid")
     public Integer skinGid;
+
+    @MessageField(name = "eq")
+    public List<com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentModels.ViewHeroEquipment> equipments;
     
     @Override
     public Object getUniqueKey() {

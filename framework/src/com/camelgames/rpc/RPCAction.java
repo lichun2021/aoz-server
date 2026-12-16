@@ -253,6 +253,10 @@ public enum RPCAction implements GameEnum {
     starUpHeroSkin(10070), // 副官皮肤进阶
     wearHeroSkin(10071), // 副官皮肤穿戴
     shareHeroSkin(10072), // 副官皮肤分享
+    levelUpHeroEquipment(10080), // 副官专属装备激活/升级
+    levelUpHeroEquipmentMastery(10081), // 副官专属装备专精激活/升级
+    resetHeroEquipment(10082), // 副官专属装备重置
+    resetHeroEquipmentMastery(10083), // 副官专属装备专精重置
 
     // world 20000
     addMarchingTroop(20000), //服务器主动下发消息，增加行军部队数据
@@ -1900,6 +1904,19 @@ public enum RPCAction implements GameEnum {
     timeLimitTaskOperate(810100),
     queryFirstPurchasePanel(730200),
     takeFirstPurchaseRwd(730201),
+    // AOZ 1.3.885 Phase 2 Worker 3: ForeverGuardian/ForeverCastle/ForeverCitySkill & ZombiePetPotential
+    levelUpCityGuard(60030),
+    shadeCityGuard(60031),
+    wearCityGuard(60032),
+    recordCityGuardGuide(60033),
+    shareCityGuard(60034),
+    cityBuffLevelUp(60040),
+    shareCitySkin(60041),
+    citySkinSwitch(60042),
+    zombiePetPotentialLevelUp(870020),
+    foreverCitySkillClaim(971235),
+    foreverCitySkillQueryInfo(971236),
+    foreverCitySkillUse(971237),
     ;
     private final int id;
 

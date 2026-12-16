@@ -5456,6 +5456,26 @@ public class GlobalConf extends MessageBase {
     public List<Integer> getHeroStarLimitSkillLevel(){
         return heroStarLimitSkillLevel;
     }
+
+    @MessageField(name = "h_e_l_l")
+    public int getHeroEquipmentNeedLevel() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.HERO_EQUIP_NEED_CITY_LEVEL;
+    }
+
+    @MessageField(name = "h_e_a")
+    public List<Integer> getHeroEquipmentLimitStar() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.HERO_EQUIP_LIMIT_STAR;
+    }
+
+    @MessageField(name = "h_e_re")
+    public int getHeroEquipmentResetPercentage() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.HERO_EQUIP_RESET_PERCENT;
+    }
+
+    @MessageField(name = "h_e_a_s")
+    public List<Integer> getHeroEquipmentPreShow() {
+        return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.HERO_EQUIP_PRE_SHOW;
+    }
     
     @MessageField(name="h_super_p")
     public List<Integer> getHeroSuperAttributeNeedPiece() {

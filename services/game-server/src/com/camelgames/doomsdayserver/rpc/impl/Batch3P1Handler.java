@@ -169,40 +169,12 @@ public class Batch3P1Handler {
 
     @RPCMethodAnnotation
     public RPCWarplaneWingman.EquipUpgradeResponse fighterEquipUpgrade(RequestContext context, RPCWarplaneWingman.EquipUpgradeRequest request) {
-        UserInfo user = context.getUser();
-        int eid = (request != null && request.equipId != null) ? request.equipId.intValue() : 0;
-        WarplaneResult res = Stage2GameplayService.instance.upgradeWarplaneEquip(user, eid);
-        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
-        RPCWarplaneWingman.EquipUpgradeResponse resp = new RPCWarplaneWingman.EquipUpgradeResponse();
-        resp.equipId = eid;
-        resp.power = res.wingmanPower;
-        resp.level = 1;
-        for (WarplaneEquipView ev : res.equips) {
-            if (ev.equipId == eid) {
-                resp.level = ev.level;
-                break;
-            }
-        }
-        return resp;
+        return WarplaneExtHandler.instance.fighterEquipUpgrade(context, request);
     }
 
     @RPCMethodAnnotation
     public RPCWarplaneWingman.SkillUpgradeResponse fighterEquipSkillUpgrade(RequestContext context, RPCWarplaneWingman.SkillUpgradeRequest request) {
-        UserInfo user = context.getUser();
-        int sgid = (request != null && request.skillGid != null) ? request.skillGid.intValue() : 0;
-        WarplaneResult res = Stage2GameplayService.instance.upgradeWarplaneSkill(user, sgid);
-        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
-        RPCWarplaneWingman.SkillUpgradeResponse resp = new RPCWarplaneWingman.SkillUpgradeResponse();
-        resp.skillGid = sgid;
-        resp.power = res.wingmanPower;
-        resp.level = 1;
-        for (WarplaneSkillView sv : res.skills) {
-            if (sv.skillGid == sgid) {
-                resp.level = sv.level;
-                break;
-            }
-        }
-        return resp;
+        return WarplaneExtHandler.instance.fighterEquipSkillUpgrade(context, request);
     }
 
     // ==================== 8. Hero Bonds (970700 - 970701) ====================

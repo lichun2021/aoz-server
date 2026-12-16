@@ -378,6 +378,7 @@ public class FighterService {
         }
         WorldUserManager.getInstance().refreshUser(user.getId());
         UserStatisticService.instance.refreshFighter(user);
+        com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.onFighterAdvanced(user, fighter);
         int level = fighter.getLevel();
         int xp = fighter.getXp();
         List<Integer> s = Lists.newArrayList(level, level, xp, xp, beforeAdvance, newAdvance, beforeAdvanceNum, newAdvanceNum);
@@ -998,6 +999,8 @@ public class FighterService {
                         Map<Integer, Integer> skinEffects = getFighterSkinEffect(fighterSkin);
                         effects = GameUtility.add(effects, skinEffects);
                     }
+                    effects = GameUtility.add(effects,
+                            com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getFighterExtEffects(userId, fighterId));
                     break;
                 }
             }

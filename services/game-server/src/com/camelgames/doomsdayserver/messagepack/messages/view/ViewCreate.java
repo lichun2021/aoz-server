@@ -357,6 +357,12 @@ public class ViewCreate extends MessageBase {
 
     @MessageField(name = "f_k_s")
     public List<ViewFighterSkill> fighterSkills;
+
+    @MessageField(name = "f_e_s")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCWarplaneExt.ViewFighterEquip> fighterEquips;
+
+    @MessageField(name = "f_es_e")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCWarplaneExt.ViewFighterEquipSkill> fighterEquipSkills;
     
     List get(Class<? extends ArrayView> clazz) {
         if (clazz == ViewMonthCard.class) {

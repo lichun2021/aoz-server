@@ -123,4 +123,9 @@ public class FighterAdvanceConf extends MessageBase {
     public List<Integer> getFightPower() {
         return fightPower;
     }
+
+    @MessageField(name = "eul")
+    public java.util.Map<Integer, Integer> getEquipmentUnlock() {
+        return com.camelgames.doomsdayserver.gameplay13885.WarplaneExtService.instance.getAdvanceEquipmentUnlock(advanceLevel);
+    }
 }
