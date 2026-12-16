@@ -200,4 +200,44 @@
     <SameGid>67240412</SameGid>
     <desc>极地远征荣耀红包/限定红包</desc>
   </item>
+  <item>
+    <GID>67502280</GID>
+    <SameGid>67240229;67502267;67502271;67502272;67502273;67502276;67502294;67502300;67502304;67502305;67502333;67502347;67502353;67502356</SameGid>
+    <desc>通行证/挑战者宝箱钥匙图标统一映射至夏日宝箱8钥匙</desc>
+  </item>
+  <item>
+    <GID>67240447</GID>
+    <SameGid>67240443;67240448</SameGid>
+    <desc>荒原对决荣耀红包/限定红包/铀矿红包</desc>
+  </item>
+  <item>
+    <GID>67240390</GID>
+    <SameGid>67240391</SameGid>
+    <desc>战机组件/战机数据模组</desc>
+  </item>
+  <item>
+    <GID>67240176</GID>
+    <SameGid>67240433</SameGid>
+    <desc>远古战场迷雾</desc>
+  </item>
+  <item>
+    <GID>67240175</GID>
+    <SameGid>67240434</SameGid>
+    <desc>远古战场保护</desc>
+  </item>
+  <item>
+    <GID>67174411</GID>
+    <SameGid>201326709</SameGid>
+    <desc>幸运拉霸黄金大奖</desc>
+  </item>
+  <item>
+    <GID>67502355</GID>
+    <SameGid>67240370</SameGid>
+    <desc>破坏锤</desc>
+  </item>
+  <item>
+    <GID>67240301</GID>
+    <SameGid>67240307;67240308</SameGid>
+    <desc>时空霸主/激战之王头像框</desc>
+  </item>
 </root>

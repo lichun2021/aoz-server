@@ -1907,6 +1907,666 @@ public class Gameplay13885Servlet extends HttpServlet {
                     out.put("action", 892206);
                     out.put("popRecord", com.camelgames.doomsdayserver.gameplay13885.Batch4ShopService.instance.recordPopPanel(
                             user, actType != null ? actType.intValue() : 3099, actId, clicked != null && clicked.intValue() != 0));
+                } else if ("shoot_target_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryShootTargetPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930300);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("shoot_target_preview".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.previewShootTarget(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930301);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                } else if ("shoot_target_shoot".equals(op)) {
+                    Integer count = parseIntStrict(req, "c");
+                    if (count == null) count = parseIntStrict(req, "count");
+                    Integer auto = parseIntStrict(req, "auto");
+                    Integer cellId = parseIntStrict(req, "c_id");
+                    if (cellId == null) cellId = parseIntStrict(req, "cellId");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.shootTarget(
+                                    user, actId, count != null ? count.intValue() : 1,
+                                    auto != null ? auto.intValue() : 0, cellId != null ? cellId.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 930302);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("shoot_target_setting".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    Integer confId = parseIntStrict(req, "c_id");
+                    if (confId == null) confId = parseIntStrict(req, "confId");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.settingShootTarget(
+                                    user, actId, type != null ? type.intValue() : 0, confId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930303);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                } else if ("shoot_target_loop_reward".equals(op)) {
+                    Integer loop = parseIntStrict(req, "loop");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.claimShootTargetLoopReward(
+                                    user, actId, loop != null ? loop.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930304);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("shoot_target_claim".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.claimShootTargetRewards(
+                                    user, actId, type != null ? type.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 930305);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("shoot_target_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryShootTargetRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930307);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                } else if ("shoot_target_preview_setting".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.previewSettingShootTarget(
+                                    user, actId, type != null ? type.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 930308);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                } else if ("shoot_target_rank_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.ShootTargetResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryShootTargetRankReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930309);
+                    out.put("message", r.message);
+                    out.put("shootTarget", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packShootTarget(r));
+                } else if ("lockbox_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryLockBoxPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970620);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("lockbox_add_score".equals(op)) {
+                    Integer day = parseIntStrict(req, "day");
+                    Integer delta = parseIntStrict(req, "delta");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.addLockBoxScore(
+                                    user, actId, day != null ? day.intValue() : 1, delta != null ? delta.intValue() : 100);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                } else if ("lockbox_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryLockBoxRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970621);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                } else if ("lockbox_take_reward".equals(op)) {
+                    Integer day = parseIntStrict(req, "d");
+                    if (day == null) day = parseIntStrict(req, "day");
+                    Integer score = parseIntStrict(req, "s");
+                    if (score == null) score = parseIntStrict(req, "score");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.takeLockBoxReward(
+                                    user, actId, day != null ? day.intValue() : 1, score != null ? score.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970622);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("lockbox_open_box".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.openLockBox(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970623);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("lockbox_rank_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryLockBoxRankReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970624);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                } else if ("lockbox_guide".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.LockBoxResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.finishLockBoxGuide(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970625);
+                    out.put("message", r.message);
+                    out.put("lockBox", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packLockBox(r));
+                } else if ("fight_boss_info".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryFightBossInfo(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930220);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("fight_boss_attack".equals(op)) {
+                    Integer count = parseIntStrict(req, "c");
+                    if (count == null) count = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.attackFightBoss(
+                                    user, actId, count != null ? count.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930221);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("fight_boss_daily".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.takeFightBossEverydayReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930222);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("fight_boss_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryFightBossRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930223);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                } else if ("fight_boss_airdrop_log".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryFightBossAirdropLog(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930224);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                } else if ("fight_boss_reward_log".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryFightBossRewardLog(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 930225);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                } else if ("fight_boss_gift".equals(op)) {
+                    Integer giftId = parseIntStrict(req, "id");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.claimFightBossGift(
+                                    user, actId, giftId != null ? giftId.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 930226);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("fight_boss_gifts".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.queryFightBossGifts(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 90228);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                } else if ("fight_boss_onekey".equals(op)) {
+                    Integer count = parseIntStrict(req, "c");
+                    if (count == null) count = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.FightBossResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.oneKeyFightBoss(
+                                    user, actId, count != null ? count.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 90229);
+                    out.put("message", r.message);
+                    out.put("fightBoss", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayAService.instance.packFightBoss(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_info".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpInfo(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971100);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_tasks".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpTasks(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971101);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_bp".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971102);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_award".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpAward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971103);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_info_reward".equals(op)) {
+                    Integer phase = parseIntStrict(req, "phase");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimHurrOpInfoReward(
+                                    user, actId, phase != null ? phase.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971104);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_user_reward".equals(op)) {
+                    Integer day = parseIntStrict(req, "day");
+                    Integer score = parseIntStrict(req, "score");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimHurrOpUserReward(
+                                    user, actId, day != null ? day.intValue() : 1, score != null ? score.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971105);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_bp_reward".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimHurrOpBpReward(
+                                    user, actId, type != null ? type.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971106);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_award_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimHurrOpAwardReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971107);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_day_rank".equals(op)) {
+                    Integer day = parseIntStrict(req, "day");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpDayRank(
+                                    user, actId, day != null ? day.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971108);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_donate_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpDonateRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971109);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_share".equals(op)) {
+                    Integer world = parseIntStrict(req, "world");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.shareHurrOp(
+                                    user, actId, world == null || world.intValue() != 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 971110);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_thumb".equals(op)) {
+                    Integer rank = parseIntStrict(req, "rank");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.thumbHurrOp(
+                                    user, actId, rank != null ? rank.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971111);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_add_score".equals(op)) {
+                    Long delta = parseLongStrict(req, "delta");
+                    Integer day = parseIntStrict(req, "day");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.addHurrOpScore(
+                                    user, actId, delta != null ? delta.longValue() : 500L, day != null ? day.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_unlock_bp".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.unlockHurrOpBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("hurrOp", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOp(r));
+                } else if ("hurrop_lottery_info".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpLotteryResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpLotteryInfo(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971130);
+                    out.put("message", r.message);
+                    out.put("hurrOpLottery", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOpLottery(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_lottery_draw".equals(op)) {
+                    Integer type = parseIntStrict(req, "type");
+                    Integer count = parseIntStrict(req, "count");
+                    if (count == null) count = parseIntStrict(req, "drawCount");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpLotteryResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.drawHurrOpLottery(
+                                    user, actId, type != null ? type.intValue() : 1, count != null ? count.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 971131);
+                    out.put("message", r.message);
+                    out.put("hurrOpLottery", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOpLottery(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("hurrop_lottery_logs".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpLotteryResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryHurrOpLotteryLogs(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971132);
+                    out.put("message", r.message);
+                    out.put("hurrOpLottery", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOpLottery(r));
+                } else if ("hurrop_lottery_day_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpLotteryResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.takeHurrOpLotteryDayReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 971133);
+                    out.put("message", r.message);
+                    out.put("hurrOpLottery", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packHurrOpLottery(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_panel".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryCombinedActPanel(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970026);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_draw".equals(op)) {
+                    Integer cnt = parseIntStrict(req, "cnt");
+                    if (cnt == null) cnt = parseIntStrict(req, "count");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoDraw(
+                                    user, actId, cnt != null ? cnt.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 970009);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_next_round".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoNextRound(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970010);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_reward".equals(op)) {
+                    Integer bOp = parseIntStrict(req, "bop");
+                    if (bOp == null) bOp = parseIntStrict(req, "type");
+                    Integer gid = parseIntStrict(req, "gid");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoReward(
+                                    user, actId, bOp != null ? bOp.intValue() : 1, gid != null ? gid.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970011);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970012);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                } else if ("bingo_record".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoKingdomRecord(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970013);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                } else if ("bingo_personal_record".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoPersonalRecord(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970014);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                } else if ("bingo_auto".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoAuto(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970015);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_maybe_numbers".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoMaybeNumbers(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970016);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                } else if ("bingo_tutorial".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoTutorialRewards(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970018);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_upgrade_card".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.bingoActivateUpgradeCard(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 970019);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_double_bp_reward".equals(op)) {
+                    Integer opType = parseIntStrict(req, "opType");
+                    if (opType == null) opType = parseIntStrict(req, "type");
+                    Integer gid = parseIntStrict(req, "gid");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.doubleBpReward(
+                                    user, actId, opType != null ? opType.intValue() : 1, gid != null ? gid.intValue() : 0);
+                    out.put("ok", r.ok);
+                    out.put("action", 970021);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_shop_buy".equals(op)) {
+                    Integer id = parseIntStrict(req, "id");
+                    Integer num = parseIntStrict(req, "num");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.exchangeShopBuy(
+                                    user, actId, id != null ? id.intValue() : 1, num != null ? num.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 970023);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_lattice_reward".equals(op)) {
+                    Integer gridIndex = parseIntStrict(req, "gridIndex");
+                    Integer boxGid = parseIntStrict(req, "boxGid");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.takeLatticeRewards(
+                                    user, actId, gridIndex, boxGid);
+                    out.put("ok", r.ok);
+                    out.put("action", 970025);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("bingo_unlock_bp".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.NumberFormationResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.unlockNumberFormationBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("numberFormation", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packNumberFormation(r));
+                } else if ("td_arena_query".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaUserData(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830416);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_start".equals(op)) {
+                    Integer cont = parseIntStrict(req, "continue");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.startTdArenaWave(
+                                    user, actId, cont != null && cont.intValue() != 0, null);
+                    out.put("ok", r.ok);
+                    out.put("action", 830417);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_finish".equals(op)) {
+                    String key = req.getParameter("key");
+                    String summary = req.getParameter("summary");
+                    Integer win = parseIntStrict(req, "win");
+                    Integer hasRefresh = parseIntStrict(req, "hasRefresh");
+                    String checksum = req.getParameter("checksum");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.finishTdArenaWave(
+                                    user, actId, key, summary, win == null || win.intValue() != 0,
+                                    hasRefresh != null && hasRefresh.intValue() != 0, checksum);
+                    out.put("ok", r.ok);
+                    out.put("action", 830418);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_revive".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.reviveTdArena(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830419);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_bp".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830420);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_bp_reward".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimTdArenaBpReward(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830421);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_task".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaTask(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830422);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_task_reward".equals(op)) {
+                    Integer taskId = parseIntStrict(req, "taskId");
+                    if (taskId == null) taskId = parseIntStrict(req, "id");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.claimTdArenaTaskReward(
+                                    user, actId, taskId != null ? taskId.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 830423);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_shop_query".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaOrdnanceShop(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830424);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_shop_refresh".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.refreshTdArenaOrdnanceShop(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830425);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_shop_buy".equals(op)) {
+                    Integer index = parseIntStrict(req, "index");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.buyTdArenaOrdnanceShop(
+                                    user, actId, index != null ? index.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 830426);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_buy_challenge".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.buyTdArenaChallenge(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830427);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                    out.put("user", Batch2GameplayService.instance.buildUserSnapshot(user));
+                } else if ("td_arena_rank".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaRank(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("action", 830428);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_frame_upload".equals(op)) {
+                    Integer wave = parseIntStrict(req, "wave");
+                    Integer hp = parseIntStrict(req, "hp");
+                    Integer money = parseIntStrict(req, "money");
+                    Integer killTotal = parseIntStrict(req, "killTotal");
+                    Integer bombUsed = parseIntStrict(req, "bombUsed");
+                    Integer score = parseIntStrict(req, "score");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.uploadTdArenaFrame(
+                                    user, actId, wave != null ? wave.intValue() : 1, hp != null ? hp.intValue() : 10,
+                                    money != null ? money.intValue() : 100, killTotal != null ? killTotal.intValue() : 10,
+                                    bombUsed != null ? bombUsed.intValue() : 0, score != null ? score.intValue() : 150);
+                    out.put("ok", r.ok);
+                    out.put("action", 830429);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_op_upload".equals(op)) {
+                    Integer wave = parseIntStrict(req, "wave");
+                    String tdOp = req.getParameter("tdOp");
+                    if (tdOp == null) tdOp = "build";
+                    Integer type = parseIntStrict(req, "type");
+                    Integer level = parseIntStrict(req, "level");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.uploadTdArenaOp(
+                                    user, actId, wave != null ? wave.intValue() : 1, tdOp,
+                                    type != null ? type.intValue() : 1, level != null ? level.intValue() : 1);
+                    out.put("ok", r.ok);
+                    out.put("action", 830430);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_predict_rank".equals(op)) {
+                    Integer score = parseIntStrict(req, "score");
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.queryTdArenaPredictRank(
+                                    user, actId, score != null ? score.intValue() : 500);
+                    out.put("ok", r.ok);
+                    out.put("action", 830431);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
+                } else if ("td_arena_unlock_bp".equals(op)) {
+                    com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.TDArenaResult r =
+                            com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.unlockTdArenaBp(user, actId);
+                    out.put("ok", r.ok);
+                    out.put("message", r.message);
+                    out.put("tdArena", com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.instance.packTDArena(r));
                 } else if ("bundle".equals(op)) {
                     OpeningGunResult og = OpeningGunService.instance.queryStatus(user);
                     MonthPayResult mp = Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);
