@@ -2368,6 +2368,19 @@ public class ConfigManager {
         // Phase 5 Wave 5.2: 领主争霸 (3077) + 联盟争霸赛 (3095) 静态配置
         conf.setLordWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.getLordWarConf());
         conf.setLeagueWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave52Service.instance.getLeagueWarConf());
+        // Phase 5 Wave 5.3: 世界对决 (3087) + 阵营对抗 (3075) + 绝境战场 (3094) 静态配置
+        conf.setDuelWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getDuelWarConf());
+        conf.setCampWarConstantConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarConstantConf());
+        conf.getCampWarNodeConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarNodeConfs());
+        conf.getCampWarConnectConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarConnectConfs());
+        conf.getCampWarPeerageConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarPeerageConfs());
+        conf.getCampWarKillPointConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarKillPointConfs());
+        conf.getCampWarItemConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarItemConfs());
+        conf.getCampWarInspireConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarInspireConfs());
+        conf.getCampWarBpTaskConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarBpTaskConfs());
+        conf.getCampWarNodeLevelConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarNodeLevelConfs());
+        conf.getCampWarBattleStageConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarBattleStageConfs());
+        conf.setMatchWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53BService.instance.getMatchWarConf());
     }
 
     public void reload() throws Exception {

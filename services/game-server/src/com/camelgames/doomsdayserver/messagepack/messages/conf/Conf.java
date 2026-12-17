@@ -278,6 +278,20 @@ public class Conf extends MessageBase {
     // AOZ 1.3.885 Phase 5 Wave 5.2: 领主争霸 (3077) + 联盟争霸赛 (3095) 静态配置
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLordWar lordWarConf;
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar leagueWarConf;
+
+    // AOZ 1.3.885 Phase 5 Wave 5.3: 世界对决 (3087) + 阵营对抗 (3075) + 绝境战场 (3094) 静态配置
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfDuelWar duelWarConf;
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarConstant campWarConstantConf;
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarNode> campWarNodeConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarConnect> campWarConnectConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarPeerage> campWarPeerageConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarKillPoint> campWarKillPointConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarItem> campWarItemConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarInspire> campWarInspireConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBpTask> campWarBpTaskConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarNodeLevel> campWarNodeLevelConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBattleStage> campWarBattleStageConfs = Lists.newArrayList();
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53B.ConfMatchWar matchWarConf;
     
 
 	@MessageField(name = "v")
@@ -1452,5 +1466,77 @@ public class Conf extends MessageBase {
 
     public void setLeagueWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar c) {
         this.leagueWarConf = c;
+    }
+
+    @MessageField(name = "dw_conf")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfDuelWar getDuelWarConf() {
+        return duelWarConf;
+    }
+
+    public void setDuelWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfDuelWar c) {
+        this.duelWarConf = c;
+    }
+
+    @MessageField(name = "camp_w_const")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarConstant getCampWarConstantConf() {
+        return campWarConstantConf;
+    }
+
+    public void setCampWarConstantConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarConstant c) {
+        this.campWarConstantConf = c;
+    }
+
+    @MessageField(name = "camp_w_n_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarNode> getCampWarNodeConfs() {
+        return campWarNodeConfs;
+    }
+
+    @MessageField(name = "cw_connects")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarConnect> getCampWarConnectConfs() {
+        return campWarConnectConfs;
+    }
+
+    @MessageField(name = "camp_w_ulr")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarPeerage> getCampWarPeerageConfs() {
+        return campWarPeerageConfs;
+    }
+
+    @MessageField(name = "camp_w_kp")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarKillPoint> getCampWarKillPointConfs() {
+        return campWarKillPointConfs;
+    }
+
+    @MessageField(name = "camp_w_item")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarItem> getCampWarItemConfs() {
+        return campWarItemConfs;
+    }
+
+    @MessageField(name = "cw_inspire")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarInspire> getCampWarInspireConfs() {
+        return campWarInspireConfs;
+    }
+
+    @MessageField(name = "camp_w_bp")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBpTask> getCampWarBpTaskConfs() {
+        return campWarBpTaskConfs;
+    }
+
+    @MessageField(name = "camp_w_node_lv")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarNodeLevel> getCampWarNodeLevelConfs() {
+        return campWarNodeLevelConfs;
+    }
+
+    @MessageField(name = "camp_w_stage")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBattleStage> getCampWarBattleStageConfs() {
+        return campWarBattleStageConfs;
+    }
+
+    @MessageField(name = "mw_conf")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53B.ConfMatchWar getMatchWarConf() {
+        return matchWarConf;
+    }
+
+    public void setMatchWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53B.ConfMatchWar c) {
+        this.matchWarConf = c;
     }
 }
