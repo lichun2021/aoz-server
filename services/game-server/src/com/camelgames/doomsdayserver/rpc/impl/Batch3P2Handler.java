@@ -60,8 +60,11 @@ public class Batch3P2Handler {
         RPCThreeTiles.ViewDetail d = new RPCThreeTiles.ViewDetail();
         d.curPower = Integer.valueOf(res.power);
         d.maxPower = Integer.valueOf(res.maxPower);
-        d.phyRecoverInterval = Integer.valueOf(1800);
-        d.phyRecoverTime = Long.valueOf(0L);
+        int recoverInterval = 1800;
+        d.phyRecoverInterval = Integer.valueOf(recoverInterval);
+        d.phyRecoverTime = Long.valueOf(res.power < res.maxPower
+                ? (System.currentTimeMillis() / 1000L + recoverInterval)
+                : 0L);
         d.buyPhyCount = Integer.valueOf(res.dailyAttempts);
         d.buyPhyMoney = Integer.valueOf(res.buyPowerCostMojo);
         d.curLevel = Integer.valueOf(res.currentLevel);
