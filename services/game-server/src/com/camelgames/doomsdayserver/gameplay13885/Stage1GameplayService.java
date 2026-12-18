@@ -402,6 +402,8 @@ public class Stage1GameplayService {
     private List<Reward> getSignInFreeRewards(int day) {
         List<Reward> list = new ArrayList<Reward>();
         list.add(new Reward(GlobalType.freeMojo, 30 + day * 15));
+        list.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_PARTY_NOTE, 0, 1));
+        list.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_ROCK_GUITAR, 0, 1));
         return list;
     }
 
@@ -693,6 +695,8 @@ public class Stage1GameplayService {
     private List<Reward> getBlindBoxMilestoneRewards(int idx) {
         List<Reward> list = new ArrayList<Reward>();
         list.add(new Reward(GlobalType.freeMojo, 60 + idx * 50));
+        list.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_PARTY_NOTE, 0, 1));
+        list.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_ROCK_GUITAR, 0, 1));
         if (idx == 0) {
             list.add(new Reward(Batch2GameplayService.ITEM_FOOD_PACK_1K, 0, 3));
         } else if (idx == 1) {

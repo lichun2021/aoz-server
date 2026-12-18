@@ -410,8 +410,33 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 granted.add(new Reward(67240179, 0, 5));
                 RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9712290 && gid <= 9712299) {
+                // BlindBox (惊喜盲盒/盲盒派对/盲盒音游礼包): grant 摇滚币 + 派对音符 + 摇滚吉他 + 黄金
+                resolvedPayType = PaymentType.blindBoxCoin;
+                int coinCnt;
+                int partyNoteCnt;
+                int guitarCnt;
+                int goldCount;
+                if (gid == 9712291) { coinCnt = 5; partyNoteCnt = 2; guitarCnt = 2; goldCount = 60; }
+                else if (gid == 9712292) { coinCnt = 20; partyNoteCnt = 5; guitarCnt = 5; goldCount = 300; }
+                else if (gid == 9712293) { coinCnt = 45; partyNoteCnt = 10; guitarCnt = 10; goldCount = 600; }
+                else if (gid == 9712294) { coinCnt = 100; partyNoteCnt = 20; guitarCnt = 20; goldCount = 1200; }
+                else if (gid == 9712295) { coinCnt = 260; partyNoteCnt = 40; guitarCnt = 40; goldCount = 3000; }
+                else { coinCnt = 550; partyNoteCnt = 80; guitarCnt = 80; goldCount = 6000; }
+                granted.add(new Reward(Batch4ActivityService.ITEM_BLINDBOX_COIN, 0, coinCnt));
+                granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_PARTY_NOTE, 0, partyNoteCnt));
+                granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_ROCK_GUITAR, 0, guitarCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9713200 && gid <= 9713299) {
-                // SelectRedPackage (自选红包)
+                // SelectRedPackage (自选红包): update user_select_red_package score/buyCount/milestones + return PaySuccessType.RedEnvelope (114)
+                resolvedPayType = PaymentType.redEnvelope;
+                try {
+                    Batch4ActivityService.instance.sendSelectedRedEnvelope(user, 0L, false);
+                } catch (Exception e) {
+                    LoggerService.info("[SandboxPay] SelectRedPackage sendSelectedRedEnvelope skipped uid={} gid={}: {}",
+                            user.getId(), gid, e.getMessage());
+                }
                 granted.add(new Reward(67240152, 0, 2)); // 联盟红包
                 granted.add(new Reward(GlobalType.freeMojo, Math.max(300, Math.round(price * 80f))));
                 RewardService.getInstance().giveRewards(user, granted);
