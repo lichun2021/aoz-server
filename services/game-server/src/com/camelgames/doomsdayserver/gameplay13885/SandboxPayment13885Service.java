@@ -440,6 +440,99 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(67240152, 0, 2)); // 联盟红包
                 granted.add(new Reward(GlobalType.freeMojo, Math.max(300, Math.round(price * 80f))));
                 RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 309401 && gid <= 309419) {
+                // MatchWar (绝境战场 3094): grant real 希望印记 (67240504, level=0) + Gold + advance pay_mile_score / BP unlock
+                if (gid == 309411) {
+                    resolvedPayType = PaymentType.matchWarBp;
+                    try {
+                        Batch6Wave53BService.instance.creditMatchWarPayment(user, 0L, 500, 500, true);
+                    } catch (Exception e) {
+                        LoggerService.info("[SandboxPay] MatchWar BP state update skipped uid={}: {}", user.getId(), e.getMessage());
+                    }
+                    granted.add(new Reward(Batch6Wave53BService.MW_COIN_GID, 0, 500));
+                    granted.add(new Reward(GlobalType.freeMojo, 600));
+                } else {
+                    resolvedPayType = PaymentType.matchWar;
+                    int coinCnt;
+                    int goldCount;
+                    if (gid == 309401) { coinCnt = 100; goldCount = 60; }
+                    else if (gid == 309402) { coinCnt = 500; goldCount = 300; }
+                    else if (gid == 309403) { coinCnt = 1200; goldCount = 600; }
+                    else if (gid == 309404) { coinCnt = 2600; goldCount = 1200; }
+                    else if (gid == 309405) { coinCnt = 6800; goldCount = 3000; }
+                    else { coinCnt = 14000; goldCount = 6000; }
+                    try {
+                        Batch6Wave53BService.instance.creditMatchWarPayment(user, 0L, coinCnt, coinCnt, false);
+                    } catch (Exception e) {
+                        LoggerService.info("[SandboxPay] MatchWar coin state update skipped uid={} gid={}: {}", user.getId(), gid, e.getMessage());
+                    }
+                    granted.add(new Reward(Batch6Wave53BService.MW_COIN_GID, 0, coinCnt));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 307501 && gid <= 307519) {
+                // CampaignFight (阵营对抗 3075): grant real 单极磁石 (67240445, level=0) + Gold / BP unlock
+                resolvedPayType = PaymentType.campaignFight;
+                if (gid == 307511 || gid == 307512) {
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_campaign_fight SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(67240445, 0, gid == 307512 ? 1000 : 500));
+                    granted.add(new Reward(GlobalType.freeMojo, gid == 307512 ? 1200 : 600));
+                } else {
+                    int coinCnt;
+                    int goldCount;
+                    if (gid == 307501) { coinCnt = 100; goldCount = 60; }
+                    else if (gid == 307502) { coinCnt = 500; goldCount = 300; }
+                    else if (gid == 307503) { coinCnt = 1200; goldCount = 600; }
+                    else if (gid == 307504) { coinCnt = 2600; goldCount = 1200; }
+                    else if (gid == 307505) { coinCnt = 6800; goldCount = 3000; }
+                    else { coinCnt = 14000; goldCount = 6000; }
+                    granted.add(new Reward(67240445, 0, coinCnt));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 307701 && gid <= 307719) {
+                // SoloFight (单人对决 3077): grant 微光治疗剂 (67240461, level=0) + Gold / BP unlock
+                if (gid == 307711) {
+                    resolvedPayType = PaymentType.soloFightBp;
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_solo_fight SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(67240461, 0, 10));
+                    granted.add(new Reward(GlobalType.freeMojo, 600));
+                } else {
+                    resolvedPayType = PaymentType.soloFight;
+                    int bonus;
+                    int goldCount;
+                    if (gid == 307701) { bonus = 1; goldCount = 60; }
+                    else if (gid == 307702) { bonus = 3; goldCount = 300; }
+                    else if (gid == 307703) { bonus = 6; goldCount = 600; }
+                    else if (gid == 307704) { bonus = 12; goldCount = 1200; }
+                    else if (gid == 307705) { bonus = 25; goldCount = 3000; }
+                    else { bonus = 50; goldCount = 6000; }
+                    granted.add(new Reward(67240461, 0, bonus));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 308701 && gid <= 308719) {
+                // WorldDuel (世界对决 3087): credit user_world_duel coins/BP + grant Gold & 高级招募令
+                if (gid == 308711) {
+                    resolvedPayType = PaymentType.worldDuelBPPay;
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_world_duel SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(GlobalType.freeMojo, 600));
+                    granted.add(new Reward(67240179, 0, 5));
+                } else {
+                    resolvedPayType = PaymentType.worldDuelPay;
+                    int coinCnt;
+                    int goldCount;
+                    if (gid == 308701) { coinCnt = 100; goldCount = 60; }
+                    else if (gid == 308702) { coinCnt = 500; goldCount = 300; }
+                    else if (gid == 308703) { coinCnt = 1200; goldCount = 600; }
+                    else if (gid == 308704) { coinCnt = 2600; goldCount = 1200; }
+                    else if (gid == 308705) { coinCnt = 6800; goldCount = 3000; }
+                    else { coinCnt = 14000; goldCount = 6000; }
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_world_duel SET coins = coins + ? WHERE user_id = ?", coinCnt, user.getId());
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                    granted.add(new Reward(67240179, 0, Math.max(1, coinCnt / 500)));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
             } else {
                 // Generic 1.3.885 pack/BP (MonthPay, ShootTarget, TDG, HurrOp, FightBoss, Uncharted_MA,
                 // BlindBox, OccupiedWar, CampaignFight, WorldDuel, MatchWar, ExpeditionPrepare, etc.)

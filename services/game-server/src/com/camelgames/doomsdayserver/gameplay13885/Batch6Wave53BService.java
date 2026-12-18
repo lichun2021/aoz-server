@@ -1281,6 +1281,7 @@ public class Batch6Wave53BService {
                 int realCoins = isItemRegistered(MW_COIN_GID) ? getTotalOwnedItemCount(user.getId(), MW_COIN_GID) : 0;
                 if (realCoins >= coinTotal && RewardService.getInstance() != null) {
                     RewardService.getInstance().pay(user, MW_COIN_GID, coinTotal, 0);
+                    s.coins = Math.max(0, s.coins - coinTotal);
                 } else if (s.coins >= coinTotal) {
                     s.coins -= coinTotal;
                 } else {
@@ -1308,6 +1309,28 @@ public class Batch6Wave53BService {
 
     public MatchWarResult queryPaymentMilestone(UserInfo user, long actId) {
         return queryInfo(user, actId);
+    }
+
+    /**
+     * Credit MatchWar (绝境战场) recharge coins, payment milestone progress (累充里程碑/北极星号),
+     * and optional BattlePass unlock atomically in doomsday_game1.user_match_war.
+     */
+    public void creditMatchWarPayment(UserInfo user, long actId, int addCoins, int addPayMileScore, boolean unlockBp) {
+        if (user == null) return;
+        long aid = resolveActId(actId);
+        synchronized (lockFor(user.getId())) {
+            MatchWarState s = loadOrInitState(user, aid);
+            if (addCoins > 0) {
+                s.coins += addCoins;
+            }
+            if (addPayMileScore > 0) {
+                s.payMileScore += addPayMileScore;
+            }
+            if (unlockBp) {
+                s.bpUnlocked = true;
+            }
+            saveState(s);
+        }
     }
 
     public MatchWarResult claimPaymentMilestoneReward(UserInfo user, long actId, int stageId) {
