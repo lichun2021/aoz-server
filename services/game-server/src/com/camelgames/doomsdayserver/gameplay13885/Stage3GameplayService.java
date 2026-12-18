@@ -1518,6 +1518,12 @@ public class Stage3GameplayService {
                     new Reward(GlobalType.food, 2500 * count),
                     new Reward(GlobalType.freeMojo, 10 * count));
             RewardService.getInstance().giveRewards(user, granted);
+            // Sync bag item ITEM_PINBALL_SCORE (67502366) so client Pinball UI/Mall counters match st.score
+            try {
+                RewardService.getInstance().giveRewards(user,
+                        Collections.singletonList(new Reward(ITEM_PINBALL_SCORE, 0, gainedScore)));
+            } catch (Exception ignored) {
+            }
 
             if (usedTicket) {
                 st.tickets -= count;
@@ -1681,6 +1687,15 @@ public class Stage3GameplayService {
             st.score -= totalCost;
             st.shopBought.put(id, bought + num);
             savePinball(st);
+            // Keep bag item ITEM_PINBALL_SCORE (67502366) in sync if player holds any
+            try {
+                int bagScore = getItemCountSafe(user.getId(), ITEM_PINBALL_SCORE);
+                int toPay = Math.min(bagScore, totalCost);
+                if (toPay > 0) {
+                    RewardService.getInstance().pay(user, ITEM_PINBALL_SCORE, toPay, 0);
+                }
+            } catch (Exception ignored) {
+            }
             LoggerService.info("[Stage3Gameplay] PinballBuy uid={} id={} num={} costScore={}",
                     user.getId(), id, num, totalCost);
             return buildPinballResult(st, true, rewards, "兑换 " + def.name + " x" + num + " 成功", false);

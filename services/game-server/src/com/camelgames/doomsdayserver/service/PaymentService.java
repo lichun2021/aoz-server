@@ -1220,6 +1220,9 @@ public class PaymentService {
             UserInfo user = AccountService.instance.getUserInfo(paymentResult.userId);
             if(user != null){
                 BattlePassService.instance.asynRecord(user, BattlePassTaskType.Pay, paymentResult.mojo);
+                int creditGold = paymentResult.mojo > 0 ? paymentResult.mojo : Math.max(60, Math.round(order.getAmmount() * 100f));
+                com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.instance
+                        .creditRechargeActivitiesOnPay(user, creditGold);
             }
             GroupPurchasingActivityManager.instance.paySucess(paymentResult);
         }

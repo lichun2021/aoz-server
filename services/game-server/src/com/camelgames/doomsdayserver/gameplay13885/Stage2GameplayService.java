@@ -814,9 +814,27 @@ public class Stage2GameplayService {
                 }
             }
 
-            // Grant resources/items to bag via RewardService
-            granted.add(new Reward(GlobalType.food, 2000 * count));
-            granted.add(new Reward(GlobalType.freeMojo, 10 * count));
+            // Grant exact `count` distinct draw rewards (1 for single draw, 10 for 10-draw) so
+            // DD_FP_CollectionRecruitResult fills every slot E1..E10 with real icons & zero blank placeholders.
+            if (count == 1) {
+                if (mode == 2 || mode == 3) {
+                    granted.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, 1));
+                } else {
+                    granted.add(new Reward(GlobalType.freeMojo, 20));
+                }
+            } else {
+                int mult = (mode == 2 || mode == 3) ? 2 : 1;
+                granted.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, mult));
+                granted.add(new Reward(GlobalType.freeMojo, 30 * mult));
+                granted.add(new Reward(GlobalType.food, 10000 * mult));
+                granted.add(new Reward(GlobalType.oil, 10000 * mult));
+                granted.add(new Reward(GlobalType.iron, 5000 * mult));
+                granted.add(new Reward(Batch2GameplayService.ITEM_COMMON_SPEED_5M, 0, 2 * mult));
+                granted.add(new Reward(Batch2GameplayService.ITEM_BUILD_SPEED_5M, 0, 2 * mult));
+                granted.add(new Reward(Batch2GameplayService.ITEM_RECRUIT_SPEED_5M, 0, 2 * mult));
+                granted.add(new Reward(67240142, 0, 2 * mult)); // 1级资源宝箱
+                granted.add(new Reward(67240178, 0, 2 * mult)); // 普通招募令
+            }
             RewardService.getInstance().giveRewards(user, granted);
 
             // Award collection fragments deterministically (wishGid boosted)
@@ -1593,6 +1611,19 @@ public class Stage2GameplayService {
         }
         res.redCount = red;
         return res;
+    }
+
+    public AdjutantLotteryResult addAdjutantCoins(UserInfo user, long actId, int delta) {
+        synchronized (lockFor(user.getId())) {
+            AdjutantLotteryState st = loadOrCreateAdjutant(user.getId(), actId);
+            if (delta > 0) {
+                st.coinCount += delta;
+                saveAdjutant(st);
+                LoggerService.info("[Stage2Gameplay] AddAdjutantCoins uid={} delta={} totalCoins={}",
+                        user.getId(), delta, st.coinCount);
+            }
+            return buildAdjutantResult(st, true, false, null, "OK");
+        }
     }
 
     public AdjutantLotteryResult queryAdjutantLottery(UserInfo user, long actId) {

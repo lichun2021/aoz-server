@@ -148,6 +148,31 @@ public class SandboxPayment13885Service {
     }
 
     /**
+     * Credit 1.3.885 recharge-triggered activities on ANY successful payment (both legacy XML Gold/Pack
+     * purchases and 1.3.885 synthetic sandbox pack purchases):
+     *  1. StoredValue (储值有礼, Batch4ShopService): +goldAmount
+     *  2. AllianceCumulativeRecharge (联盟累充, Stage1GameplayService): +floor(goldAmount / 10) (10黄金=1积分)
+     */
+    public void creditRechargeActivitiesOnPay(UserInfo user, int goldAmount) {
+        if (user == null || goldAmount <= 0) {
+            return;
+        }
+        try {
+            Batch4ShopService.instance.addStoredValueRecharge(user, goldAmount);
+        } catch (Exception e) {
+            LoggerService.info("[SandboxPay] credit StoredValue skipped uid={} gold={}: {}",
+                    user.getId(), goldAmount, e.getMessage());
+        }
+        try {
+            int alliancePoints = Math.max(1, goldAmount / 10);
+            Stage1GameplayService.instance.addAllianceRechargeScore(user, 0L, alliancePoints);
+        } catch (Exception e) {
+            LoggerService.info("[SandboxPay] credit AllianceRecharge skipped uid={} gold={}: {}",
+                    user.getId(), goldAmount, e.getMessage());
+        }
+    }
+
+    /**
      * Build a verified sandbox receipt for legacy XML GIDs (MonthCard, WeekCard, Mojo, Packages, etc.)
      * so they pass through the exact real PaymentService.processReceiptResult -> paySuccess pipeline.
      */
@@ -286,12 +311,56 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9706190 && gid <= 9706199) {
-                // Pinball (末日弹珠 BP/弹珠礼包)
+                // Pinball (末日弹珠 BP / 弹珠商店礼包)
                 if (gid == 9706199) {
+                    resolvedPayType = PaymentType.pinballBPPay;
                     safeJdbcUpdate("UPDATE user_pinball SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(Stage3GameplayService.ITEM_PINBALL_BALL, 0, 20));
+                    granted.add(new Reward(GlobalType.freeMojo, 1000));
+                } else {
+                    resolvedPayType = PaymentType.pinballPay;
+                    int ballCount;
+                    int goldCount;
+                    if (gid == 9706191) { ballCount = 5; goldCount = 60; }
+                    else if (gid == 9706192) { ballCount = 20; goldCount = 300; }
+                    else if (gid == 9706193) { ballCount = 45; goldCount = 600; }
+                    else if (gid == 9706194) { ballCount = 100; goldCount = 1200; }
+                    else if (gid == 9706195) { ballCount = 260; goldCount = 3000; }
+                    else { ballCount = 550; goldCount = 6000; }
+                    granted.add(new Reward(Stage3GameplayService.ITEM_PINBALL_BALL, 0, ballCount));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
                 }
-                granted.add(new Reward(67502365, 0, Math.max(5, Math.round(price * 2f)))); // 弹珠
-                granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 50f))));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9301390 && gid <= 9301399) {
+                // AdjutantLottery / HeroLottery (筹备军需礼包): add real draw coins + Gold
+                resolvedPayType = PaymentType.heroLottery;
+                int coinCount;
+                int goldCount;
+                if (gid == 9301391) { coinCount = 1; goldCount = 60; }
+                else if (gid == 9301392) { coinCount = 5; goldCount = 300; }
+                else if (gid == 9301393) { coinCount = 10; goldCount = 600; }
+                else if (gid == 9301394) { coinCount = 25; goldCount = 1200; }
+                else if (gid == 9301395) { coinCount = 60; goldCount = 3000; }
+                else { coinCount = 130; goldCount = 6000; }
+                Stage2GameplayService.instance.addAdjutantCoins(user, 0L, coinCount);
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                granted.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, Math.max(1, coinCount / 5)));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9712090 && gid <= 9712099) {
+                // CollectionLimitGift (藏品探索次数礼包): grant real 高级探索券(67240467) + 普通探索券(67240466) + Gold
+                resolvedPayType = PaymentType.collectionLimitGift;
+                int highCnt;
+                int normCnt;
+                int goldCount;
+                if (gid == 9712091) { highCnt = 5; normCnt = 10; goldCount = 60; }
+                else if (gid == 9712092) { highCnt = 15; normCnt = 20; goldCount = 300; }
+                else if (gid == 9712093) { highCnt = 30; normCnt = 30; goldCount = 600; }
+                else if (gid == 9712094) { highCnt = 60; normCnt = 50; goldCount = 1200; }
+                else if (gid == 9712095) { highCnt = 150; normCnt = 100; goldCount = 3000; }
+                else { highCnt = 320; normCnt = 200; goldCount = 6000; }
+                granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_HIGH, 0, highCnt));
+                granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_NORMAL, 0, normCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9701090 && gid <= 9701099) {
                 // ActSheep (末日消消重组助力礼包): grant REAL 移出(67240449) + 撤回(67240450) + 重构(67240451) props + Gold!
@@ -361,6 +430,18 @@ public class SandboxPayment13885Service {
             fresh.setSource(SANDBOX_SOURCE);
             fresh.setSourceOrderId(SANDBOX_SOURCE + "_" + gameOrderId);
             PaymentService.instance.updatePaymentOrder(fresh);
+
+            int creditGold = Math.max(60, Math.round(price * 100f));
+            int grantedGold = 0;
+            for (Reward rw : granted) {
+                if (rw != null && (rw.getId() == GlobalType.mojo.id() || rw.getId() == GlobalType.freeMojo.id())) {
+                    grantedGold += rw.getCount();
+                }
+            }
+            if (grantedGold > 0) {
+                creditGold = grantedGold;
+            }
+            creditRechargeActivitiesOnPay(user, creditGold);
 
             RPCPay3PartyReceipt.Response resp = new RPCPay3PartyReceipt.Response();
             resp.status = 1;
