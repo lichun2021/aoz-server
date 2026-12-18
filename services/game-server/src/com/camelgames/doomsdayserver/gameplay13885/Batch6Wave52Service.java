@@ -16,6 +16,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.camelgames.doomsdayserver.GameEnums.BattleFieldPosition;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.items.ItemInfo;
@@ -23,7 +24,10 @@ import com.camelgames.doomsdayserver.configs.ConfigManager;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.configs.ItemConfManager;
+import com.camelgames.doomsdayserver.configs.WarriorConfManager;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleData;
+import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData;
+import com.camelgames.doomsdayserver.service.battle.TroopFormation;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWar;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave52.ConfLeagueWarConstant;
@@ -696,14 +700,63 @@ public class Batch6Wave52Service {
     public BattleData buildSimulatedBattleData(long battleId, ViewWave52User atk, ViewWave52User def, boolean atkWin) {
         BattleData bd = new BattleData();
         bd.id = battleId > 0L ? battleId : (System.currentTimeMillis() / 10L);
-        bd.attacker = atk != null && atk.id != null ? atk.id.longValue() : 1L;
-        bd.defender = def != null && def.id != null ? def.id.longValue() : 9501001L;
+        long atkId = (atk != null && atk.id != null) ? atk.id.longValue() : 1L;
+        long defId = (def != null && def.id != null) ? def.id.longValue() : 9501001L;
+        long atkSourceId = atkId;
+        long defSourceId = (defId != atkId) ? defId : (defId + 1L);
+
+        bd.attacker = atkId;
+        bd.defender = defId;
+        bd.attackArmySourceId = Long.valueOf(atkSourceId);
+        bd.defenceArmySourceId = Long.valueOf(defSourceId);
         bd.attackerWin = Boolean.valueOf(atkWin);
         bd.maxWarriorInBattle = 2000;
         bd.skipFrame = 0;
         bd.randomSeed = Integer.valueOf(2376);
-        if (atk != null && atk.id != null) bd.users.put(atk.id, atk);
-        if (def != null && def.id != null) bd.users.put(def.id, def);
+
+        if (atk != null) {
+            atk.armySourceId = Long.valueOf(atkSourceId);
+            bd.users.put(Long.valueOf(atkId), atk);
+        }
+        if (def != null) {
+            def.armySourceId = Long.valueOf(defSourceId);
+            bd.users.put(Long.valueOf(defId), def);
+        }
+
+        if (atk != null && def != null && WarriorConfManager.getInstance() != null) {
+            Map<Integer, Integer> validAtk = new LinkedHashMap<Integer, Integer>(defaultMirrorArmy());
+            Map<Integer, Integer> validDef = new LinkedHashMap<Integer, Integer>();
+            for (Map.Entry<Integer, Integer> e : validAtk.entrySet()) {
+                int cnt = e.getValue().intValue();
+                int scaled = atkWin ? Math.max(20, (cnt * 35) / 100) : Math.max(80, (cnt * 180) / 100);
+                validDef.put(e.getKey(), Math.min(2000, scaled));
+            }
+
+            BattleTroopData atkTroop = new BattleTroopData();
+            atkTroop.troopId = atkId;
+            atkTroop.userId = Long.valueOf(atkId);
+            atkTroop.armyId = Integer.valueOf(-1);
+            atkTroop.armySourceId = Long.valueOf(atkSourceId);
+            atkTroop.arriveTime = 0L;
+            atkTroop.arriveFrame = 0;
+            atkTroop.isAttack = Boolean.TRUE;
+            atkTroop.userView = atk;
+            new TroopFormation(atkId, validAtk).buildData(atkTroop, BattleFieldPosition.top);
+
+            BattleTroopData defTroop = new BattleTroopData();
+            defTroop.troopId = -Math.abs(defId == 0L ? 9501001L : defId);
+            defTroop.userId = Long.valueOf(defId);
+            defTroop.armyId = Integer.valueOf(-1);
+            defTroop.armySourceId = Long.valueOf(defSourceId);
+            defTroop.arriveTime = 0L;
+            defTroop.arriveFrame = 0;
+            defTroop.isAttack = Boolean.FALSE;
+            defTroop.userView = def;
+            new TroopFormation(defId, validDef).buildData(defTroop, BattleFieldPosition.bottom);
+
+            bd.marchingTroops.add(atkTroop);
+            bd.marchingTroops.add(defTroop);
+        }
         return bd;
     }
 
