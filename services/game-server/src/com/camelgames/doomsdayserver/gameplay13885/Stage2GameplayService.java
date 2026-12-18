@@ -70,9 +70,22 @@ public class Stage2GameplayService {
     public static final int MAGIC_MAX_LEVEL = 5;
     public static final int ADJUTANT_DRAW_COST_MOJO = 80;
 
-    private static final int[] MAGIC_ITEM_GIDS = new int[] { 67240703, 67240704, 67240705, 67240706 };
+    public static final int[] MAGIC_ITEM_GIDS = new int[] { 67240491, 67240492, 67240493, 67240494 };
     private static final int[] MAGIC_SCORE_THRESHOLDS = new int[] { 10, 30, 60, 100 };
     private static final int[] ADJUTANT_STAGE_THRESHOLDS = new int[] { 1, 10, 30, 60 };
+
+    public static int magicMaxLevel(int gid) {
+        if (gid == 67240491 || gid == 67240493) return 8;
+        return 5;
+    }
+
+    private static int migrateMagicGid(int gid) {
+        if (gid == 67240703) return 67240491;
+        if (gid == 67240704) return 67240492;
+        if (gid == 67240705) return 67240493;
+        if (gid == 67240706) return 67240494;
+        return gid;
+    }
 
     // ==================== Static Configs (loaded from conf/batch3_p1_confs.json) ====================
 
@@ -597,6 +610,11 @@ public class Stage2GameplayService {
         public int masteryLv;
         public boolean guideDone;
         public int redCount;
+        public int lastOpCell = -1;
+        public int lastOpBeforeGid;
+        public int lastOpBeforeLevel;
+        public int lastOpAfterGid;
+        public int lastOpAfterLevel;
         public List<MagicBoardCellView> board = new ArrayList<MagicBoardCellView>();
         public List<MagicOrderView> orders = new ArrayList<MagicOrderView>();
         public List<MagicScoreRewardView> scoreRewards = new ArrayList<MagicScoreRewardView>();
@@ -1703,12 +1721,13 @@ public class Stage2GameplayService {
         List<MagicHandbookData> handbook = new ArrayList<MagicHandbookData>();
     }
 
-    private String magicItemName(int gid, int lvl) {
+    public String magicItemName(int gid, int lvl) {
+        int realGid = migrateMagicGid(gid);
         String base;
-        if (gid == 67240703) base = "生命药剂";
-        else if (gid == 67240704) base = "魔能水晶";
-        else if (gid == 67240705) base = "炼金坩埚";
-        else if (gid == 67240706) base = "秘法卷轴";
+        if (realGid == 67240491) base = "生命药剂";
+        else if (realGid == 67240492) base = "魔能水晶";
+        else if (realGid == 67240493) base = "炼金坩埚";
+        else if (realGid == 67240494) base = "秘法卷轴";
         else base = "魔法造物";
         return base + "Lv." + lvl;
     }
@@ -1719,10 +1738,10 @@ public class Stage2GameplayService {
             MagicCellData c = new MagicCellData();
             c.cell = i;
             if (i == 0 || i == 1) {
-                c.gid = 67240703;
+                c.gid = 67240491;
                 c.level = 1;
             } else if (i == 2) {
-                c.gid = 67240704;
+                c.gid = 67240492;
                 c.level = 1;
             }
             st.board.add(c);
@@ -1730,22 +1749,23 @@ public class Stage2GameplayService {
 
         st.orders.clear();
         MagicOrderData o1 = new MagicOrderData();
-        o1.orderId = 1; o1.reqGid = 67240703; o1.reqLevel = 2; o1.rewardScore = 15;
+        o1.orderId = 1; o1.reqGid = 67240491; o1.reqLevel = 2; o1.rewardScore = 15;
         MagicOrderData o2 = new MagicOrderData();
-        o2.orderId = 2; o2.reqGid = 67240704; o2.reqLevel = 2; o2.rewardScore = 20;
+        o2.orderId = 2; o2.reqGid = 67240492; o2.reqLevel = 2; o2.rewardScore = 20;
         MagicOrderData o3 = new MagicOrderData();
-        o3.orderId = 3; o3.reqGid = 67240703; o3.reqLevel = 3; o3.rewardScore = 35;
+        o3.orderId = 3; o3.reqGid = 67240491; o3.reqLevel = 3; o3.rewardScore = 35;
         st.orders.add(o1);
         st.orders.add(o2);
         st.orders.add(o3);
 
         st.handbook.clear();
         for (int gid : MAGIC_ITEM_GIDS) {
-            for (int lv = 1; lv <= MAGIC_MAX_LEVEL; lv++) {
+            int maxLv = magicMaxLevel(gid);
+            for (int lv = 1; lv <= maxLv; lv++) {
                 MagicHandbookData h = new MagicHandbookData();
                 h.gid = gid;
                 h.level = lv;
-                h.unlocked = (lv == 1 && (gid == 67240703 || gid == 67240704));
+                h.unlocked = (lv == 1 && (gid == 67240491 || gid == 67240492));
                 h.claimed = false;
                 st.handbook.add(h);
             }
@@ -1793,9 +1813,44 @@ public class Stage2GameplayService {
         if (bList == null || bList.size() != MAGIC_BOARD_SIZE || oList == null || hList == null) {
             initDefaultMagicState(st);
         } else {
+            boolean migrated = false;
+            for (MagicCellData c : bList) {
+                int ng = migrateMagicGid(c.gid);
+                if (ng != c.gid) { c.gid = ng; migrated = true; }
+            }
+            for (MagicOrderData o : oList) {
+                int ng = migrateMagicGid(o.reqGid);
+                if (ng != o.reqGid) { o.reqGid = ng; migrated = true; }
+            }
+            for (MagicHandbookData h : hList) {
+                int ng = migrateMagicGid(h.gid);
+                if (ng != h.gid) { h.gid = ng; migrated = true; }
+            }
+            // Ensure handbook covers full maxLevel (8/5/8/5) for all 4 official GIDs
+            for (int gid : MAGIC_ITEM_GIDS) {
+                int maxLv = magicMaxLevel(gid);
+                for (int lv = 1; lv <= maxLv; lv++) {
+                    boolean found = false;
+                    for (MagicHandbookData h : hList) {
+                        if (h.gid == gid && h.level == lv) { found = true; break; }
+                    }
+                    if (!found) {
+                        MagicHandbookData nh = new MagicHandbookData();
+                        nh.gid = gid;
+                        nh.level = lv;
+                        nh.unlocked = (lv == 1 && (gid == 67240491 || gid == 67240492));
+                        nh.claimed = false;
+                        hList.add(nh);
+                        migrated = true;
+                    }
+                }
+            }
             st.board = bList;
             st.orders = oList;
             st.handbook = hList;
+            if (migrated) {
+                saveMagic(st);
+            }
         }
         return st;
     }
@@ -1939,6 +1994,10 @@ public class Stage2GameplayService {
     }
 
     public MagicWorkshopResult spawnMagicItem(UserInfo user, long actId) {
+        return spawnMagicItem(user, actId, 0);
+    }
+
+    public MagicWorkshopResult spawnMagicItem(UserInfo user, long actId, int spawnType) {
         synchronized (lockFor(user.getId())) {
             MagicWorkshopState st = loadOrCreateMagic(user.getId(), actId);
             if (st.stamina < st.staminaMult) {
@@ -1953,12 +2012,19 @@ public class Stage2GameplayService {
                 return buildMagicResult(st, false, null, "棋盘已满，请先合成或交付订单");
             }
 
-            // Pick a level-1 item favoring an active uncompleted order's gid
-            int spawnGid = 67240703;
-            for (MagicOrderData o : st.orders) {
-                if (!o.completed) {
-                    spawnGid = o.reqGid;
-                    break;
+            int spawnGid;
+            if (spawnType == 1) {
+                spawnGid = (st.stamina % 2 == 0) ? 67240491 : 67240492;
+            } else if (spawnType == 2) {
+                spawnGid = (st.stamina % 2 == 0) ? 67240493 : 67240494;
+            } else {
+                // Pick a level-1 item favoring an active uncompleted order's gid
+                spawnGid = 67240491;
+                for (MagicOrderData o : st.orders) {
+                    if (!o.completed) {
+                        spawnGid = o.reqGid;
+                        break;
+                    }
                 }
             }
             st.stamina -= st.staminaMult;
@@ -1969,8 +2035,87 @@ public class Stage2GameplayService {
 
             LoggerService.info("[Stage2Gameplay] MagicSpawn uid={} cell={} gid={} lv={}",
                     user.getId(), empty.cell, empty.gid, empty.level);
-            return buildMagicResult(st, true, null,
+            MagicWorkshopResult res = buildMagicResult(st, true, null,
                     "调配生成 " + magicItemName(empty.gid, empty.level) + "（消耗体力 " + st.staminaMult + "）");
+            res.lastOpCell = empty.cell;
+            res.lastOpBeforeGid = 0;
+            res.lastOpBeforeLevel = 0;
+            res.lastOpAfterGid = empty.gid;
+            res.lastOpAfterLevel = empty.level;
+            return res;
+        }
+    }
+
+    public MagicWorkshopResult moveOrMergeMagicCells(UserInfo user, long actId, int fromCell, int toCell) {
+        synchronized (lockFor(user.getId())) {
+            MagicWorkshopState st = loadOrCreateMagic(user.getId(), actId);
+            if (fromCell < 0 || fromCell >= MAGIC_BOARD_SIZE || toCell < 0 || toCell >= MAGIC_BOARD_SIZE) {
+                return buildMagicResult(st, false, null, "非法的格子索引 from=" + fromCell + " to=" + toCell);
+            }
+            if (fromCell == toCell) {
+                return buildMagicResult(st, true, null, "OK");
+            }
+            MagicCellData a = st.board.get(fromCell);
+            MagicCellData b = st.board.get(toCell);
+            if (a.gid == 0) {
+                return buildMagicResult(st, false, null, "起始格子为空");
+            }
+            if (b.gid == 0) {
+                b.gid = a.gid;
+                b.level = a.level;
+                a.gid = 0;
+                a.level = 0;
+                saveMagic(st);
+                return buildMagicResult(st, true, null, "已移动物品");
+            }
+            if (a.gid == b.gid && a.level == b.level) {
+                int maxLv = magicMaxLevel(b.gid);
+                if (b.level >= maxLv) {
+                    return buildMagicResult(st, false, null, "已达到最高合成等级 Lv." + maxLv);
+                }
+                b.level += 1;
+                a.gid = 0;
+                a.level = 0;
+                st.score += b.level * 5;
+                st.bpLevel = Math.max(st.bpLevel, Math.min(10, 1 + st.score / 20));
+                unlockHandbookItem(st, b.gid, b.level);
+                saveMagic(st);
+                return buildMagicResult(st, true, null,
+                        "合成成功！获得 " + magicItemName(b.gid, b.level) + "，积分 +" + (b.level * 5));
+            }
+            int tmpGid = a.gid;
+            int tmpLv = a.level;
+            a.gid = b.gid;
+            a.level = b.level;
+            b.gid = tmpGid;
+            b.level = tmpLv;
+            saveMagic(st);
+            return buildMagicResult(st, true, null, "已交换位置");
+        }
+    }
+
+    public MagicWorkshopResult deleteMagicCell(UserInfo user, long actId, int cellIdx) {
+        synchronized (lockFor(user.getId())) {
+            MagicWorkshopState st = loadOrCreateMagic(user.getId(), actId);
+            if (cellIdx < 0 || cellIdx >= MAGIC_BOARD_SIZE) {
+                return buildMagicResult(st, false, null, "非法的格子索引 cell=" + cellIdx);
+            }
+            MagicCellData c = st.board.get(cellIdx);
+            if (c.gid == 0) {
+                return buildMagicResult(st, false, null, "该格子为空");
+            }
+            int prevGid = c.gid;
+            int prevLv = c.level;
+            c.gid = 0;
+            c.level = 0;
+            saveMagic(st);
+            MagicWorkshopResult res = buildMagicResult(st, true, null, "已移除物品");
+            res.lastOpCell = cellIdx;
+            res.lastOpBeforeGid = prevGid;
+            res.lastOpBeforeLevel = prevLv;
+            res.lastOpAfterGid = 0;
+            res.lastOpAfterLevel = 0;
+            return res;
         }
     }
 
@@ -1992,8 +2137,9 @@ public class Stage2GameplayService {
                 return buildMagicResult(st, false, null,
                         "合成失败：物品类型或等级不匹配 (" + a.gid + " Lv." + a.level + " vs " + b.gid + " Lv." + b.level + ")");
             }
-            if (b.level >= MAGIC_MAX_LEVEL) {
-                return buildMagicResult(st, false, null, "已达到最高合成等级 Lv." + MAGIC_MAX_LEVEL);
+            int maxLv = magicMaxLevel(b.gid);
+            if (b.level >= maxLv) {
+                return buildMagicResult(st, false, null, "已达到最高合成等级 Lv." + maxLv);
             }
 
             b.level += 1;
@@ -2043,6 +2189,9 @@ public class Stage2GameplayService {
                     new Reward(GlobalType.food, 2000 * target.reqLevel));
             RewardService.getInstance().giveRewards(user, rewards);
 
+            int prevGid = matchCell.gid;
+            int prevLv = matchCell.level;
+            int matchedIdx = matchCell.cell;
             matchCell.gid = 0;
             matchCell.level = 0;
             target.completed = true;
@@ -2065,8 +2214,14 @@ public class Stage2GameplayService {
 
             LoggerService.info("[Stage2Gameplay] MagicDeliver uid={} orderId={} masteryLv={}",
                     user.getId(), orderId, st.masteryLv);
-            return buildMagicResult(st, true, rewards,
+            MagicWorkshopResult res = buildMagicResult(st, true, rewards,
                     "交付订单 #" + orderId + " 成功！积分 +" + target.rewardScore + ", 工坊专精 Lv." + st.masteryLv);
+            res.lastOpCell = matchedIdx;
+            res.lastOpBeforeGid = prevGid;
+            res.lastOpBeforeLevel = prevLv;
+            res.lastOpAfterGid = 0;
+            res.lastOpAfterLevel = 0;
+            return res;
         }
     }
 

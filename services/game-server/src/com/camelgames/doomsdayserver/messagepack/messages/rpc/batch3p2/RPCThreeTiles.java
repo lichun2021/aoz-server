@@ -70,7 +70,7 @@ public class RPCThreeTiles {
         public Integer buyPhyCount;
 
         @MessageField(name = "b_p_m")
-        public Integer buyPhyMoney;
+        public List<Integer> buyPhyMoney;
 
         @MessageField(name = "c_l")
         public Integer curLevel;

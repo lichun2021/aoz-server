@@ -600,7 +600,7 @@ public class Batch4ShopService {
         return v;
     }
 
-    private ViewMysteryStageReward buildMysteryStageView(MysteryStageDef def, int totalSpend, int claimedMask) {
+    private ViewMysteryStageReward buildMysteryStageView(MysteryStageDef def, int totalSpend, int claimedMask, boolean isNew) {
         ViewMysteryStageReward v = new ViewMysteryStageReward();
         boolean claimed = isBitSet(claimedMask, def.bitIndex);
         boolean unlocked = totalSpend >= def.stageId;
@@ -609,7 +609,7 @@ public class Batch4ShopService {
         v.score = Integer.valueOf(def.stageId);
         v.state = Integer.valueOf(state);
         v.claimedCount = Integer.valueOf(claimed ? 1 : 0);
-        v.isNew = Boolean.valueOf(state == 1);
+        v.isNew = Boolean.valueOf(isNew && state == 1);
         v.rewards = cloneRewards(def.rewards);
         v.shine = cloneRewards(def.shine); // MUST be non-null for Lua `#self.data.shine > 0`
         return v;
@@ -626,8 +626,16 @@ public class Batch4ShopService {
             res.items.add(buildMysteryShopItemView(def, bought));
         }
         res.stageRewards = new ArrayList<ViewMysteryStageReward>(mysteryStages.size());
+        boolean markedFirstClaimable = false;
         for (MysteryStageDef sd : mysteryStages) {
-            res.stageRewards.add(buildMysteryStageView(sd, st.totalSpend, st.stageClaimedMask));
+            boolean claimed = isBitSet(st.stageClaimedMask, sd.bitIndex);
+            boolean claimable = !claimed && st.totalSpend >= sd.stageId;
+            boolean isNew = false;
+            if (claimable && !markedFirstClaimable) {
+                isNew = true;
+                markedFirstClaimable = true;
+            }
+            res.stageRewards.add(buildMysteryStageView(sd, st.totalSpend, st.stageClaimedMask, isNew));
         }
         return res;
     }
@@ -729,7 +737,7 @@ public class Batch4ShopService {
             st.stageClaimedMask |= (1 << target.bitIndex);
             saveMysteryShop(st);
 
-            res.updatedStage = buildMysteryStageView(target, st.totalSpend, st.stageClaimedMask);
+            res.updatedStage = buildMysteryStageView(target, st.totalSpend, st.stageClaimedMask, false);
             res.grantedRewards = granted;
             LoggerService.info("[Batch4Shop] MysteryShopStageReward uid={} stageId={} mask={}",
                     user.getId(), target.stageId, st.stageClaimedMask);

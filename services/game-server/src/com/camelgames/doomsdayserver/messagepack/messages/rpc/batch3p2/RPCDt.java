@@ -17,6 +17,26 @@ import com.camelgames.rpc.RPCAction;
  */
 public class RPCDt {
 
+    public static class ViewDtTreasure extends MessageBase {
+        @MessageField(name = "id")
+        public Integer id;
+
+        @MessageField(name = "t_id")
+        public Integer typeId;
+
+        @MessageField(name = "size")
+        public List<Integer> size;
+
+        @MessageField(name = "base_id")
+        public Integer baseId;
+
+        @MessageField(name = "res")
+        public String res;
+
+        @MessageField(name = "r")
+        public Boolean isRotate;
+    }
+
     public static class ViewDtMap extends MessageBase {
         @MessageField(name = "h")
         public Integer height;
@@ -26,6 +46,9 @@ public class RPCDt {
 
         @MessageField(name = "o_indexes")
         public List<Integer> openedIndexes;
+
+        @MessageField(name = "o_t_cells")
+        public List<ViewDtTreasure> treasures;
     }
 
     public static class ViewDtStageReward extends MessageBase {
@@ -57,6 +80,9 @@ public class RPCDt {
 
         @MessageField(name = "c")
         public Integer current;
+
+        @MessageField(name = "j_id")
+        public Integer jumpId;
 
         @MessageField(name = "sts")
         public Integer state;

@@ -10,6 +10,11 @@ import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.configs.fifthanniversary.FifthAnniversaryBpConf;
 import com.camelgames.doomsdayserver.configs.fifthanniversary.FifthAnniversaryGiveFlowerConf;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerMilestoneView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.SignInBpDayView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.SignInBpResult;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerDBToolManager;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerService;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerTickerService;
@@ -31,6 +36,8 @@ import com.camelgames.doomsdayserver.messagepack.messages.rpc.fifthAnniversary.R
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.fifthAnniversary.RPCGsGiveFlowerMessage;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewTicker;
 import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewFifthAnniversaryBpReward;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerCharmReward;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerCharmRewardTask;
 import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerRecord;
 import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerTicker;
 import com.camelgames.doomsdayserver.rpc.CommonResponse;
@@ -60,12 +67,41 @@ import java.util.Map;
 @RPCAnnotation
 public class FifthAnniversaryActivityHandler {
 
+    private List<ViewFifthAnniversaryBpReward> toFallbackBpViews(SignInBpResult res) {
+        List<ViewFifthAnniversaryBpReward> views = Lists.newArrayList();
+        for (SignInBpDayView dv : res.days) {
+            ViewFifthAnniversaryBpReward view = new ViewFifthAnniversaryBpReward();
+            view.day = dv.day;
+            view.rewards = dv.freeRewards;
+            view.rewardState = dv.freeClaimed
+                    ? GameEnums.ActivityTaskStatus.rewarded.id()
+                    : (dv.canClaimFree ? GameEnums.ActivityTaskStatus.finished.id() : GameEnums.ActivityTaskStatus.unfinished.id());
+            view.paymentRewards = dv.paidRewards;
+            view.paymentRewardState = dv.paidClaimed
+                    ? GameEnums.ActivityTaskStatus.rewarded.id()
+                    : (dv.canClaimPaid ? GameEnums.ActivityTaskStatus.finished.id() : GameEnums.ActivityTaskStatus.unfinished.id());
+            views.add(view);
+        }
+        return views;
+    }
+
     @RPCMethodAnnotation
     public RPCFifthAnniversaryBp.Response fifthAnniversaryBp(RequestContext context, RPCFifthAnniversaryBp.Request request) {
         UserInfo user = context.getUser();
         int cityLevel = CityService.instance.getCityLevel(user.getId());
         FifthAnniversaryBpConf conf = FifthAnniversaryBpActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorDataError, "no valid fifthAnniversary activity.");
+        if (conf == null) {
+            SignInBpResult res = Stage1GameplayService.instance.querySignInBp(user, 0L);
+            RPCFifthAnniversaryBp.Response fallback = new RPCFifthAnniversaryBp.Response();
+            fallback.viewBpLists = toFallbackBpViews(res);
+            fallback.currentDay = res.currentDay;
+            fallback.signCurrentDay = res.signDay;
+            fallback.signCost = Stage1GameplayService.SIGNIN_RESIGN_COST_MOJO;
+            fallback.unlockPayment = res.bpUnlocked;
+            fallback.refund = Boolean.FALSE;
+            fallback.showRewards = res.days.isEmpty() ? Lists.newArrayList() : res.days.get(res.days.size() - 1).paidRewards;
+            return fallback;
+        }
         Assertion.isTrue(conf.getUnlockLevel() <= cityLevel, RPCErrorType.ErrorDataError,
                 "user not reach fifthAnniversary unlock level. unlockLevel: %d, user: %d, user city level:%d", conf.getUnlockLevel(), user.getId(), cityLevel);
         UserFifthAnniversaryBpAct userAct = FifthAnniversaryBpActivityService.getInstance().getUserFifthAnniversaryBpAct(user.getId(), conf);
@@ -97,7 +133,16 @@ public class FifthAnniversaryActivityHandler {
         UserInfo user = context.getUser();
         int cityLevel = CityService.instance.getCityLevel(user.getId());
         FifthAnniversaryBpConf conf = FifthAnniversaryBpActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorDataError, "no valid fifthAnniversary activity.");
+        if (conf == null) {
+            int reqDay = (request != null) ? request.day : 0;
+            SignInBpResult res = Stage1GameplayService.instance.claimNewServerSignRpc(user, reqDay);
+            Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+            RPCFifthAnniversaryBpTakeReward.Response fallback = new RPCFifthAnniversaryBpTakeReward.Response();
+            fallback.viewBpLists = toFallbackBpViews(res);
+            fallback.showReceiveRewards = res.grantedRewards;
+            fallback.signCurrentDay = res.signDay;
+            return fallback;
+        }
         Assertion.isTrue(conf.getUnlockLevel() <= cityLevel, RPCErrorType.ErrorDataError,
                 "fifthAnniversary user not reach unlock level. unlockLevel: %d, user: %d, user city level: %d", conf.getUnlockLevel(), user.getId(), cityLevel);
         FifthAnniversaryBpConf.SubRewardConf rewardConf = conf.getRewardConfMap().get(request.day);
@@ -459,7 +504,34 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerCharmReward.Response fifthAnniversaryGiveFlowerCharmReward(RequestContext context, RPCFifthAnniversaryGiveFlowerCharmReward.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res;
+            if (request != null && request.level != null && request.level.intValue() > 0) {
+                res = Stage1GameplayService.instance.claimGiveFlowerCharm(user, 0L, request.level.intValue());
+                Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+            } else {
+                res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+            }
+            ViewGiveFlowerCharmReward vcr = new ViewGiveFlowerCharmReward();
+            vcr.currentScore = res.charmScore;
+            vcr.viewTasks = Lists.newArrayList();
+            for (GiveFlowerMilestoneView mv : res.charmRewards) {
+                ViewGiveFlowerCharmRewardTask vt = new ViewGiveFlowerCharmRewardTask();
+                vt.level = mv.level;
+                vt.charmNum = mv.threshold;
+                vt.levelRewards = mv.rewards;
+                vt.status = mv.claimed ? 1 : 0;
+                vt.isNew = mv.canClaim;
+                vcr.viewTasks.add(vt);
+            }
+            RPCFifthAnniversaryGiveFlowerCharmReward.Response fallback = new RPCFifthAnniversaryGiveFlowerCharmReward.Response();
+            fallback.viewCharmReward = vcr;
+            if (res.grantedRewards != null && !res.grantedRewards.isEmpty()) {
+                fallback.showRewards = res.grantedRewards;
+            }
+            fallback.tips = Lists.newArrayList();
+            return fallback;
+        }
         List<Reward> showRewards = Lists.newArrayList();
         GiveFlowerUserScore giveFlowerUserScore = GiveFlowerDBToolManager.instance.getGiveFlowerUserScore(user.getId(), conf.id());
         if (request.level != null) {

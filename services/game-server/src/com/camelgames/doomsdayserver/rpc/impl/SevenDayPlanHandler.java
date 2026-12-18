@@ -1,9 +1,10 @@
 package com.camelgames.doomsdayserver.rpc.impl;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
+import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.gameplay13885.Batch2GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Batch2GameplayService.SevenDayChallengeView;
@@ -23,21 +24,24 @@ import com.camelgames.doomsdayserver.rpc.RequestContext;
 @RPCAnnotation
 public class SevenDayPlanHandler {
 
+    private static final int SEVEN_DAY_HERO_ID = 218103828; // ZT·蒂法
+    private static final int SEVEN_DAY_SKIN_ITEM_GID = 67240526;
+
     private RPCSevenDayPlan.ViewSevenDayPlanConf buildConf() {
         RPCSevenDayPlan.ViewSevenDayPlanConf conf = new RPCSevenDayPlan.ViewSevenDayPlanConf();
-        conf.bgChallenge = "sevendays_bg_challenge";
-        conf.bgTask = "sevendays_bg_task";
-        conf.challengeIcon = "sevendays_challenge_icon";
+        conf.bgChallenge = "SevenDays_Challenge";
+        conf.bgTask = "SevenDays_Challenge";
+        conf.challengeIcon = "7plan_challenge_icon";
         conf.durationDays = 7;
-        conf.icon = "sevendays_icon";
-        conf.pointItemId = 67174413;
-        conf.pointItemIcon = "icon_sevendays_pt";
+        conf.icon = "7plan_challenge_icon";
+        conf.pointItemId = SEVEN_DAY_SKIN_ITEM_GID;
+        conf.pointItemIcon = "icon_67240526";
         conf.pointItemLevel = 0;
-        conf.pointIcon = "icon_sevendays_score";
-        conf.skinHeroId = 1001;
+        conf.pointIcon = "icon_67240526";
+        conf.skinHeroId = SEVEN_DAY_HERO_ID;
         conf.totalDays = 7;
-        conf.videoHeroId = 1001;
-        conf.heroId = 1001;
+        conf.videoHeroId = SEVEN_DAY_HERO_ID;
+        conf.heroId = SEVEN_DAY_HERO_ID;
         return conf;
     }
 
@@ -54,7 +58,7 @@ public class SevenDayPlanHandler {
             v.nextIdx = (cv.idx < 5) ? (cv.idx + 1) : 0;
             v.rewards = cv.rewards;
             v.rewarded = cv.claimed;
-            v.challengeSkins = Arrays.asList(1001);
+            v.challengeSkins = Collections.singletonList(new Reward(SEVEN_DAY_SKIN_ITEM_GID, 0, cv.idx * 5));
             list.add(v);
         }
         return list;
@@ -179,8 +183,8 @@ public class SevenDayPlanHandler {
         SevenDayPlanResult res = Batch2GameplayService.instance.querySevenDayPlan(user, 0L);
         RPCSevenDayPlan.ChallengeViewResponse resp = new RPCSevenDayPlan.ChallengeViewResponse();
         resp.challengeChain = toChallengeViews(res);
-        resp.skinHeroId = 1001;
-        resp.heroId = 1001;
+        resp.skinHeroId = SEVEN_DAY_HERO_ID;
+        resp.heroId = SEVEN_DAY_HERO_ID;
         return resp;
     }
 }

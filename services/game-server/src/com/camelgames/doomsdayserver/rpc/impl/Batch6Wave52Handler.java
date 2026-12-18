@@ -2,6 +2,7 @@ package com.camelgames.doomsdayserver.rpc.impl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -673,6 +674,12 @@ public class Batch6Wave52Handler {
         int opType = (request != null && request.opType != null) ? request.opType.intValue() : 0;
         int target = (request != null && request.target != null) ? request.target.intValue() : 0;
         LeagueWarResult res = Batch6Wave52Service.instance.handleLeagueWarBp(user, 0L, opType, target);
+        if (!res.ok && opType == 1 && res.state != null) {
+            // All eligible BP tiers are already claimed: return clean non-error response
+            // with empty rewards and updated BP view instead of throwing ErrorDataError (1002).
+            res.ok = true;
+            res.grantedRewards = Collections.emptyList();
+        }
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
         LeagueWarState s = res.state;

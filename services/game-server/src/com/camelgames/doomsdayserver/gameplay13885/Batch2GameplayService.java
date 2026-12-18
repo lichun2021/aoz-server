@@ -311,6 +311,13 @@ public class Batch2GameplayService {
         public boolean current;
     }
 
+    public static class ArmsRaceRankRow {
+        public int rank;
+        public long uid;
+        public String name;
+        public int score;
+    }
+
     public static class ArmsRaceResult {
         public boolean ok = true;
         public String message = "OK";
@@ -997,10 +1004,26 @@ public class Batch2GameplayService {
             res.badgeBoxes.add(bv);
         }
 
+        int jump1;
+        int jump2;
+        if (st.stageType == 1) {
+            jump1 = 117440737; // 主城升级
+            jump2 = 117440721; // 建筑升级加速
+        } else if (st.stageType == 2) {
+            jump1 = 117440743; // 学院升级
+            jump2 = 117440723; // 科技研究加速
+        } else if (st.stageType == 3) {
+            jump1 = 117440740; // 兵营升级
+            jump2 = 117440722; // 士兵招募加速
+        } else {
+            jump1 = 117440755; // 提升战力
+            jump2 = 6;         // 通用加速队列
+        }
+
         ArmsRaceTaskView t1 = new ArmsRaceTaskView();
         t1.id = st.stageType * 100 + 1;
         t1.taskType = 1050 + st.stageType;
-        t1.jumpId = 201;
+        t1.jumpId = jump1;
         t1.score = 500;
         t1.recommend = true;
         t1.level = 1;
@@ -1011,7 +1034,7 @@ public class Batch2GameplayService {
         ArmsRaceTaskView t2 = new ArmsRaceTaskView();
         t2.id = st.stageType * 100 + 2;
         t2.taskType = 1060 + st.stageType;
-        t2.jumpId = 202;
+        t2.jumpId = jump2;
         t2.score = 1500;
         t2.recommend = false;
         t2.level = 2;
@@ -1040,6 +1063,34 @@ public class Batch2GameplayService {
             ArmsRaceState st = loadOrCreateArmsRace(user.getId(), DEFAULT_ARMS_RACE_SEASON_ID);
             return buildArmsRaceResult(st, null, true, "OK");
         }
+    }
+
+    public List<ArmsRaceRankRow> queryArmsRaceRanks(long seasonId, int limit) {
+        long effSeason = (seasonId > 0L) ? seasonId : DEFAULT_ARMS_RACE_SEASON_ID;
+        int effLimit = Math.max(1, Math.min(100, limit));
+        List<ArmsRaceRankRow> ranks = new ArrayList<ArmsRaceRankRow>();
+        try {
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = jdbc().queryForList(
+                    "SELECT a.user_id, a.stage_score, COALESCE(u.name, CONCAT('Commander#', a.user_id)) AS uname " +
+                    "FROM user_arms_race a LEFT JOIN user_info u ON a.user_id = u.id " +
+                    "WHERE a.season_id = ? ORDER BY a.stage_score DESC, a.user_id ASC LIMIT " + effLimit,
+                    new Object[] { effSeason });
+            int idx = 1;
+            if (rows != null) {
+                for (Map<String, Object> r : rows) {
+                    ArmsRaceRankRow rr = new ArmsRaceRankRow();
+                    rr.rank = idx++;
+                    rr.uid = ((Number) r.get("user_id")).longValue();
+                    rr.name = String.valueOf(r.get("uname"));
+                    rr.score = ((Number) r.get("stage_score")).intValue();
+                    ranks.add(rr);
+                }
+            }
+        } catch (Exception e) {
+            LoggerService.error("[Batch2Gameplay] queryArmsRaceRanks error", e);
+        }
+        return ranks;
     }
 
     public ArmsRaceResult trainArmsRaceScore(UserInfo user, int delta) {
@@ -1299,7 +1350,7 @@ public class Batch2GameplayService {
                 iv.title = gv.title + " · 第" + id + "档" + (isFree ? "(免费)" : "");
                 iv.isFree = isFree;
                 iv.payGid = g * 100 + id;
-                iv.priceMojo = price;
+                iv.priceMojo = isFree ? 500 : price;
                 iv.bought = bought;
                 iv.locked = locked;
                 iv.canTake = !bought && !locked;

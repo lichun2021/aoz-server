@@ -2337,7 +2337,7 @@ public class Batch6Wave53AService {
 
     public List<ViewCampWarFightTime> buildCampWarFightTimes(CampaignFightState s) {
         List<ViewCampWarFightTime> list = new ArrayList<ViewCampWarFightTime>();
-        long base = nowSec() + 3600L;
+        long base = nowSec() - 600L;
         for (int i = 0; i < 3; i++) {
             ViewCampWarFightTime ft = new ViewCampWarFightTime();
             ft.id = Integer.valueOf(i);
@@ -2358,11 +2358,13 @@ public class Batch6Wave53AService {
         rd.id = Integer.valueOf(roundId);
         rd.currentSeason = Integer.valueOf(seasonId);
         rd.currentStage = Integer.valueOf(4); // Battling
+        long fightStartTime = baseSec - 600L;
+        long fightEndTime = baseSec + 3600L;
         long[][] spans = new long[][] {
                 { 1, baseSec - 259200L, baseSec - 172800L, 0L, 0L },
                 { 2, baseSec - 172800L, baseSec - 86400L, 0L, 0L },
                 { 3, baseSec - 86400L,  baseSec - 1800L,  0L, 0L },
-                { 4, baseSec - 1800L,   baseSec + 86400L, baseSec - 600L, baseSec + 3600L },
+                { 4, baseSec - 1800L,   baseSec + 86400L, fightStartTime, fightEndTime },
                 { 5, baseSec + 86400L,  baseSec + 259200L, 0L, 0L }
         };
         for (long[] sp : spans) {
@@ -2675,7 +2677,6 @@ public class Batch6Wave53AService {
             item.scoreNeed = Integer.valueOf(need);
             item.freeSpecial = Boolean.valueOf(lv % 5 == 0);
             item.freeRewards.add(new Reward(ITEM_CF_COIN, 0, 10 + lv * 2));
-            item.freeRewards.add(new Reward(ITEM_RESOURCE_BOX, Math.min(3, (lv - 1) / 3), 1 + lv));
             item.freeState = Integer.valueOf((s.bpClaimedFreeMask & bit) != 0L ? 2 : (reached ? 1 : 0));
 
             item.p1Special = Boolean.valueOf(lv % 5 == 0);

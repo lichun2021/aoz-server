@@ -144,6 +144,9 @@ public class RPCBlindBox {
 
         @MessageField(name = "boxes")
         public List<ViewBlindBoxBox> boxes;
+
+        @MessageField(name = "b_r")
+        public List<Reward> boxRewardRecord;
     }
 
     @MessageAction(action = RPCAction.blindBoxSetColor)
@@ -195,6 +198,9 @@ public class RPCBlindBox {
 
         @MessageField(name = "add_boxes")
         public List<ViewBlindBoxBox> addBoxes;
+
+        @MessageField(name = "b_r")
+        public List<Reward> boxRewardRecord;
     }
 
     @MessageAction(action = RPCAction.blindBoxMilestoneReward)

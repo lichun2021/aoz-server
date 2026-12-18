@@ -176,7 +176,7 @@ public class RPCSevenDayPlan {
         public Boolean rewarded;
 
         @MessageField(name = "cs")
-        public List<Integer> challengeSkins;
+        public List<Reward> challengeSkins;
     }
 
     public static class ViewSevenDayPlanData extends MessageBase {

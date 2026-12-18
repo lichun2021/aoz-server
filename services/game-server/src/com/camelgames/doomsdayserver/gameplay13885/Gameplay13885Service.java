@@ -33,7 +33,7 @@ public class Gameplay13885Service {
 
     public static final long DEFAULT_MONTH_PAY_ACT_ID = 3097001L;
     public static final long DEFAULT_TITAN_PLAN_ACT_ID = 7302001L;
-    public static final int MONTH_PAY_TOTAL_DAYS = 7;
+    public static final int MONTH_PAY_TOTAL_DAYS = 30;
     public static final int TITAN_PLAN_TOTAL_DAYS = 7;
     public static final int TITAN_PLAN_UNLOCKED_DAYS = 3;
 
@@ -102,7 +102,7 @@ public class Gameplay13885Service {
         public long actId;
         public int selectGid = 1001;
         public int lockGid = 0;
-        public int bought = 1;
+        public int bought = 0;
         public int claimedDaysMask = 0;
         public int freeClaimed = 0;
     }
@@ -163,38 +163,33 @@ public class Gameplay13885Service {
 
     public List<Reward> getMonthPayDayRewards(int day) {
         List<Reward> list = new ArrayList<Reward>();
-        switch (day) {
-            case 1:
-                list.add(new Reward(GlobalType.freeMojo, 50));
-                list.add(new Reward(GlobalType.food, 5000));
-                break;
-            case 2:
-                list.add(new Reward(GlobalType.freeMojo, 80));
-                list.add(new Reward(GlobalType.oil, 5000));
-                break;
-            case 3:
-                list.add(new Reward(GlobalType.freeMojo, 100));
-                list.add(new Reward(GlobalType.food, 8000));
-                list.add(new Reward(GlobalType.iron, 3000));
-                break;
-            case 4:
-                list.add(new Reward(GlobalType.freeMojo, 120));
-                list.add(new Reward(GlobalType.oil, 10000));
-                break;
-            case 5:
-                list.add(new Reward(GlobalType.freeMojo, 150));
-                list.add(new Reward(GlobalType.food, 12000));
-                list.add(new Reward(GlobalType.oil, 12000));
-                break;
-            case 6:
-                list.add(new Reward(GlobalType.freeMojo, 200));
-                list.add(new Reward(GlobalType.iron, 8000));
-                break;
-            default:
-                list.add(new Reward(GlobalType.freeMojo, 300));
-                list.add(new Reward(GlobalType.food, 20000));
-                list.add(new Reward(GlobalType.oil, 20000));
-                break;
+        int d = Math.max(1, Math.min(MONTH_PAY_TOTAL_DAYS, day));
+        if (d % 7 == 0 || d == 30) {
+            int bonusGold = (d == 30) ? 500 : (150 + d * 10);
+            list.add(new Reward(GlobalType.freeMojo, bonusGold));
+            list.add(new Reward(67240179, 0, d >= 21 ? 2 : 1));
+            list.add(new Reward(67240142, 1, d >= 21 ? 3 : 2));
+        } else {
+            int mod = d % 6;
+            if (mod == 1) {
+                list.add(new Reward(GlobalType.freeMojo, 50 + d * 5));
+                list.add(new Reward(GlobalType.food, 5000 + d * 500));
+            } else if (mod == 2) {
+                list.add(new Reward(67240022, 1, 2 + (d / 10)));
+                list.add(new Reward(GlobalType.oil, 5000 + d * 500));
+            } else if (mod == 3) {
+                list.add(new Reward(67240142, 1, 1 + (d / 10)));
+                list.add(new Reward(GlobalType.iron, 3000 + d * 300));
+            } else if (mod == 4) {
+                list.add(new Reward(67240036, 1, 2 + (d / 10)));
+                list.add(new Reward(GlobalType.freeMojo, 60 + d * 5));
+            } else if (mod == 5) {
+                list.add(new Reward(67240177, 1, 2 + (d / 10)));
+                list.add(new Reward(GlobalType.food, 8000 + d * 500));
+            } else {
+                list.add(new Reward(67240078, 1, 2 + (d / 10)));
+                list.add(new Reward(GlobalType.oil, 8000 + d * 500));
+            }
         }
         return list;
     }
@@ -257,7 +252,7 @@ public class Gameplay13885Service {
                 return buildMonthPayResult(st, null, false, "今日已完成月度签到，请明日再来");
             }
             if (st.signDays >= MONTH_PAY_TOTAL_DAYS) {
-                return buildMonthPayResult(st, null, false, "本期7日签到已全部完成");
+                return buildMonthPayResult(st, null, false, "本期30天签到已全部完成");
             }
             int nextDay = st.signDays + 1;
             List<Reward> rewards = getMonthPayDayRewards(nextDay);
@@ -317,7 +312,7 @@ public class Gameplay13885Service {
         } else {
             tpl.update(
                     "INSERT INTO user_titan_plan (user_id, act_id, select_gid, lock_gid, bought, claimed_days_mask, free_claimed) " +
-                    "VALUES (?, ?, 1001, 0, 1, 0, 0) ON DUPLICATE KEY UPDATE user_id = user_id",
+                    "VALUES (?, ?, 1001, 0, 0, 0, 0) ON DUPLICATE KEY UPDATE user_id = user_id",
                     new Object[] { userId, effActId });
         }
         return st;

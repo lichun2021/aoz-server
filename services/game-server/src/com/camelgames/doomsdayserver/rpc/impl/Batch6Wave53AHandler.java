@@ -402,8 +402,10 @@ public class Batch6Wave53AHandler {
         List<ViewWave53AUser> top3 = Batch6Wave53AService.instance.buildCampWarTop3Users(user, s, myAlli);
 
         RPCBatch6Wave53A.CWQueryInfoResponse resp = new RPCBatch6Wave53A.CWQueryInfoResponse();
+        long fightStartTime = now - 600L;
+        long fightEndTime = now + 3600L;
         resp.isFirstTime = Boolean.FALSE;
-        resp.timeList = Arrays.asList(Long.valueOf(now + 3600L), Long.valueOf(now + 18000L), Long.valueOf(now + 32400L));
+        resp.timeList = Arrays.asList(Long.valueOf(fightStartTime), Long.valueOf(fightEndTime), Long.valueOf(now + 18000L));
         resp.matchInfo = Batch6Wave53AService.instance.buildCampWarMatchAllis(s, myAlli);
         resp.allianceScore = Integer.valueOf(18500 + s.battleScore);
         resp.roundInfo = Batch6Wave53AService.instance.buildCampWarRound(s.seasonId, s.roundId, now);
@@ -483,8 +485,8 @@ public class Batch6Wave53AHandler {
         long now = nowSec();
 
         RPCBatch6Wave53A.CWJoinResponse resp = new RPCBatch6Wave53A.CWJoinResponse();
-        // Start time 6 min ago (> 5 min prepare) so battlefield nodes are immediately interactive
-        resp.startTime = Long.valueOf((now - 360L) * 1000L);
+        // Start time 10 min ago (consistent with buildCampWarRound fightStartTime = now - 600L)
+        resp.startTime = Long.valueOf((now - 600L) * 1000L);
         resp.endTime = Long.valueOf((now + 3600L) * 1000L);
         resp.selfBaseId = Integer.valueOf(Batch6Wave53AService.CF_SELF_BASE_NODE);
         resp.userData = Batch6Wave53AService.instance.buildCampWarUserArmy(user, s, myAlli);
@@ -1052,7 +1054,7 @@ public class Batch6Wave53AHandler {
         long now = nowSec();
 
         RPCBatch6Wave53A.CWEnterResponse resp = new RPCBatch6Wave53A.CWEnterResponse();
-        resp.startTime = Long.valueOf((now - 360L) * 1000L);
+        resp.startTime = Long.valueOf((now - 600L) * 1000L);
         resp.endTime = Long.valueOf((now + 3600L) * 1000L);
         resp.selfBaseId = Integer.valueOf(Batch6Wave53AService.CF_SELF_BASE_NODE);
         resp.userData = Batch6Wave53AService.instance.buildCampWarUserArmy(user, s, myAlli);

@@ -152,6 +152,7 @@ public class Batch3P0Handler {
         resp.grids = toGridViews(res.grid);
         resp.milestones = toMilestoneViews(res);
         resp.boxes = toBoxViews(res.boxes);
+        resp.boxRewardRecord = new ArrayList<Reward>();
         return resp;
     }
 
@@ -169,7 +170,15 @@ public class Batch3P0Handler {
     @RPCMethodAnnotation
     public RPCBlindBox.FillGridResponse blindBoxFillGrid(RequestContext context, RPCBlindBox.FillGridRequest request) {
         UserInfo user = context.getUser();
-        int num = (request != null && request.num != null && request.num.intValue() > 0) ? request.num.intValue() : 1;
+        int num = (request != null && request.num != null) ? request.num.intValue() : 0;
+        if (num <= 0) {
+            BlindBoxResult cur = Stage1GameplayService.instance.queryBlindBox(user, 0L);
+            int emptyCount = 0;
+            for (BlindBoxCellView c : cur.grid) {
+                if (c.status == 0) emptyCount++;
+            }
+            num = (emptyCount > 0) ? emptyCount : 9;
+        }
         BlindBoxResult res = Stage1GameplayService.instance.fillBlindBoxGrid(user, 0L, num);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCBlindBox.FillGridResponse resp = new RPCBlindBox.FillGridResponse();
@@ -191,6 +200,7 @@ public class Batch3P0Handler {
         resp.milestones = toMilestoneViews(res);
         resp.boxes = toBoxViews(res.boxes);
         resp.addBoxes = toBoxViews(res.addBoxes);
+        resp.boxRewardRecord = new ArrayList<Reward>();
         return resp;
     }
 
@@ -356,14 +366,14 @@ public class Batch3P0Handler {
         resp.allianceTotalScore = res.allianceScore;
         resp.rate = 10;
         resp.openLevel = 1;
-        resp.cityGid = 0;
-        resp.flagGid = 0;
+        resp.cityGid = 68091907;
+        resp.flagGid = 68157443;
         resp.allianceRewards = new ArrayList<RPCAllianceCumulativeRecharge.ViewAllianceReward>();
         for (AllianceRechargeTierView tv : res.allianceRewards) {
             RPCAllianceCumulativeRecharge.ViewAllianceReward v = new RPCAllianceCumulativeRecharge.ViewAllianceReward();
             v.level = tv.lv;
             v.alliancePoints = tv.threshold;
-            v.boostGid = 0;
+            v.boostGid = 68091907;
             v.status = tv.claimed ? 2 : (tv.canClaim ? 1 : 0);
             v.isNew = false;
             v.show = true;

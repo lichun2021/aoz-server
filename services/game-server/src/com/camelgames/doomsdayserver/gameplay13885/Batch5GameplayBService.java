@@ -3628,11 +3628,18 @@ public class Batch5GameplayBService {
         };
     }
 
+    private int[] tdTaskJumpIds() {
+        // Valid TaskGidToGuideType IDs from GlobalType.txt:
+        // 117440646 = TaskGuideType.TDGuide, 117440670 = TaskGuideType.TDEndless_Fight
+        return new int[] { 117440646, 117440670, 117440670, 117440670, 117440670 };
+    }
+
     public List<ViewTDArenaCommonTask> toTdArenaTaskViews(TDArenaState s) {
         List<ViewTDArenaCommonTask> list = new ArrayList<ViewTDArenaCommonTask>();
         int[] targets = tdTaskTargets();
         int[] scores = tdTaskScores();
         String[] descs = tdTaskDescs();
+        int[] jumpIds = tdTaskJumpIds();
         for (int i = 0; i < targets.length; i++) {
             int tid = i + 1;
             TDArenaTaskEntry entry = s.taskProgress.get(tid);
@@ -3657,7 +3664,7 @@ public class Batch5GameplayBService {
             t.target = Integer.valueOf(targets[i]);
             t.progress = Integer.valueOf(Math.min(prog, targets[i]));
             t.status = Integer.valueOf(status);
-            t.jumpId = Integer.valueOf(0);
+            t.jumpId = Integer.valueOf(jumpIds[i]);
             t.claimedCount = Integer.valueOf(cc);
             t.maxClaim = Integer.valueOf(maxClaim);
             t.desc = descs[i];

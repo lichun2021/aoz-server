@@ -36,7 +36,10 @@ public class RPCPinball {
     }
 
     public static class ViewTimesReward extends MessageBase {
-        @MessageField(name = "time")
+        @MessageField(name = "id")
+        public Integer id;
+
+        @MessageField(name = "s")
         public Integer time;
 
         @MessageField(name = "st")
@@ -77,6 +80,12 @@ public class RPCPinball {
         @MessageField(name = "s_tip")
         public Integer scoreTip;
 
+        @MessageField(name = "p_tip")
+        public Integer pointTip;
+
+        @MessageField(name = "sp_tip")
+        public Integer shopTip;
+
         @MessageField(name = "h_l")
         public List<Integer> hitList;
     }
@@ -96,6 +105,41 @@ public class RPCPinball {
 
         @MessageField(name = "as")
         public Integer advStatus;
+
+        @MessageField(name = "g_r")
+        public Integer gachaReward;
+    }
+
+    public static class ViewBpTask extends MessageBase {
+        @MessageField(name = "tg")
+        public Integer taskId;
+
+        @MessageField(name = "tt")
+        public Integer taskType;
+
+        @MessageField(name = "j_id")
+        public Integer jumpId;
+
+        @MessageField(name = "tc")
+        public Integer targetCount;
+
+        @MessageField(name = "tl")
+        public Integer targetLevel;
+
+        @MessageField(name = "desc")
+        public String desc;
+
+        @MessageField(name = "cc")
+        public Integer curCount;
+
+        @MessageField(name = "st")
+        public Integer status;
+
+        @MessageField(name = "sc")
+        public Integer score;
+
+        @MessageField(name = "rewards")
+        public List<Reward> rewards;
     }
 
     public static class ViewShopItem extends MessageBase {
@@ -142,6 +186,15 @@ public class RPCPinball {
     public static class PanelResponse extends ResponseMessage {
         @MessageField(name = "d")
         public ViewPinballDetail detail;
+
+        @MessageField(name = "detail")
+        public ViewPinballDetail detailObj;
+
+        @MessageField(name = "d_e_t")
+        public Long drawEndTime;
+
+        @MessageField(name = "e_t")
+        public Long endTime;
 
         @MessageField(name = "sc")
         public List<ViewPointConf> scoreConfs;
@@ -226,11 +279,35 @@ public class RPCPinball {
         @MessageField(name = "confs")
         public List<ViewBpTier> confs;
 
+        @MessageField(name = "tasks")
+        public List<ViewBpTask> tasks;
+
+        @MessageField(name = "ttl")
+        public Long taskEndTime;
+
+        @MessageField(name = "g_r_c")
+        public Integer gachaRewardCount;
+
+        @MessageField(name = "g_rs")
+        public List<Reward> gachaRewards;
+
+        @MessageField(name = "si")
+        public List<Reward> specialShowIcon;
+
+        @MessageField(name = "ss")
+        public List<Reward> specialShowTop;
+
+        @MessageField(name = "ds")
+        public List<Reward> doubleShow;
+
         @MessageField(name = "rewards")
         public List<Reward> rewards;
 
         @MessageField(name = "d")
         public ViewPinballDetail detail;
+
+        @MessageField(name = "detail")
+        public ViewPinballDetail detailObj;
     }
 
     @MessageAction(action = RPCAction.pinballScoreReward)

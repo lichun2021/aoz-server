@@ -1,16 +1,27 @@
 package com.camelgames.doomsdayserver.messagepack.messages.rpc;
 
+import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.messagepack.messages.RequestMessage;
 import com.camelgames.doomsdayserver.messagepack.messages.ResponseMessage;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewHeroLotteryItem;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewStageReward;
 import com.camelgames.messages.MessageAction;
+import com.camelgames.messages.MessageBase;
 import com.camelgames.messages.MessageField;
 import com.camelgames.rpc.RPCAction;
 
 import java.util.List;
 
 public class RPCHeroLotteryInfo {
+    public static class ViewHeroLotteryRankReward extends MessageBase {
+        @MessageField(name = "s_ind")
+        public Integer startIndex;
+        @MessageField(name = "e_ind")
+        public Integer endIndex;
+        @MessageField(name = "rwd")
+        public List<Reward> rewards;
+    }
+
     @MessageAction(action = RPCAction.heroLotteryInfo)
     public static class Request extends RequestMessage {
 
@@ -34,5 +45,11 @@ public class RPCHeroLotteryInfo {
         public Integer heroGid;
         @MessageField(name = "tip")
         public boolean tip;
+        @MessageField(name = "r_l", comments = "排行奖励列表")
+        public List<ViewHeroLotteryRankReward> rankRewards;
+        @MessageField(name = "rmc", comments = "上榜最低次数")
+        public Integer rankMinCount;
+        @MessageField(name = "rl", comments = "榜单人数上限")
+        public Integer rankLimit;
     }
 }

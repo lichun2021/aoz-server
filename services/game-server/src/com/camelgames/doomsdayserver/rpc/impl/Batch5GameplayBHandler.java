@@ -6,6 +6,7 @@ import java.util.List;
 import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
+import com.camelgames.doomsdayserver.configs.ViewPackagePaymentItem;
 import com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService;
 import com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpLotteryResult;
 import com.camelgames.doomsdayserver.gameplay13885.Batch5GameplayBService.HurrOpResult;
@@ -16,6 +17,7 @@ import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch5GameplayB
 import com.camelgames.doomsdayserver.rpc.RPCAnnotation;
 import com.camelgames.doomsdayserver.rpc.RPCMethodAnnotation;
 import com.camelgames.doomsdayserver.rpc.RequestContext;
+import com.camelgames.doomsdayserver.service.PaymentService;
 import com.camelgames.doomsdayserver.service.ViewService;
 import com.camelgames.messages.view.ViewUserSimple;
 import com.camelgames.rpc.RPCErrorType;
@@ -298,6 +300,41 @@ public class Batch5GameplayBHandler {
     // 2. 3084 HurrOpLottery (971130 - 971133)
     // =========================================================================
 
+    private static final int FALLBACK_GIFT_PACKAGE_JUMP_ID = 134231671;
+
+    private int resolveValidGiftPackageJumpId(UserInfo user) {
+        int firstValid = 0;
+        try {
+            if (PaymentService.instance != null && user != null) {
+                List<List<ViewPackagePaymentItem>> pkgs =
+                        PaymentService.instance.getUserPackagePaymentConf(user, null);
+                if (pkgs != null) {
+                    for (List<ViewPackagePaymentItem> group : pkgs) {
+                        if (group == null || group.isEmpty()) {
+                            continue;
+                        }
+                        ViewPackagePaymentItem first = group.get(0);
+                        if (first == null || first.getGid() == null || first.getGid().intValue() <= 0) {
+                            continue;
+                        }
+                        int gid = first.getGid().intValue();
+                        if (firstValid == 0) {
+                            firstValid = gid;
+                        }
+                        // Prefer Daily tab gift pack (s_t == 2) so DD_FP_DiscountSales opens directly onto it
+                        Integer tab = first.getShowTab();
+                        if (tab != null && tab.intValue() == 2) {
+                            return gid;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // fallback below
+        }
+        return firstValid > 0 ? firstValid : FALLBACK_GIFT_PACKAGE_JUMP_ID;
+    }
+
     @RPCMethodAnnotation
     public RPCBatch5GameplayB.StormActionLotteryInfoResponse stormActionLotteryInfo(
             RequestContext context, RPCBatch5GameplayB.StormActionLotteryInfoRequest request) {
@@ -311,7 +348,7 @@ public class Batch5GameplayBHandler {
         resp.costItemCountPerAttack = Integer.valueOf(res.costItemCountPerAttack);
         resp.showRatios = Batch5GameplayBService.instance.buildHurrLotteryShowRatios();
         resp.willRewardCount = Integer.valueOf(res.willRewardCount);
-        resp.jumpId = Integer.valueOf(0);
+        resp.jumpId = Integer.valueOf(resolveValidGiftPackageJumpId(user));
         resp.dayReward = Batch5GameplayBService.instance.toHurrLotteryDayRewardView(res);
         resp.needGuide = Boolean.valueOf(res.needGuide);
         resp.rewardShows = Batch5GameplayBService.instance.buildHurrLotteryRewardShows();
@@ -517,8 +554,8 @@ public class Batch5GameplayBHandler {
         UserInfo user = context.getUser();
         int opType = (request != null && request.opType != null) ? request.opType.intValue() : 1;
         int gid = (request != null && request.gid != null) ? request.gid.intValue() : 0;
-        long actId = (request != null && request.actId != null) ? request.actId.longValue() : 0L;
-        NumberFormationResult res = Batch5GameplayBService.instance.doubleBpReward(user, actId, opType, gid);
+        // Unify actId with all Bingo RPCs (0L -> DEFAULT_NUMBER_FORMATION_ACT_ID) so state never splits across rows
+        NumberFormationResult res = Batch5GameplayBService.instance.doubleBpReward(user, 0L, opType, gid);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
         RPCBatch5GameplayB.DoubleBpRewardResponse resp = new RPCBatch5GameplayB.DoubleBpRewardResponse();
@@ -535,10 +572,9 @@ public class Batch5GameplayBHandler {
     public RPCBatch5GameplayB.ExchangeShopBuyResponse exchangeShopBuy(
             RequestContext context, RPCBatch5GameplayB.ExchangeShopBuyRequest request) {
         UserInfo user = context.getUser();
-        long actId = (request != null && request.actId != null) ? request.actId.longValue() : 0L;
         int id = (request != null && request.id != null) ? request.id.intValue() : 0;
         int num = (request != null && request.num != null) ? request.num.intValue() : 1;
-        NumberFormationResult res = Batch5GameplayBService.instance.exchangeShopBuy(user, actId, id, num);
+        NumberFormationResult res = Batch5GameplayBService.instance.exchangeShopBuy(user, 0L, id, num);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
         RPCBatch5GameplayB.ExchangeShopBuyResponse resp = new RPCBatch5GameplayB.ExchangeShopBuyResponse();
@@ -551,10 +587,9 @@ public class Batch5GameplayBHandler {
     public RPCBatch5GameplayB.TakeLatticeRewardsResponse takeLatticeRewards(
             RequestContext context, RPCBatch5GameplayB.TakeLatticeRewardsRequest request) {
         UserInfo user = context.getUser();
-        long actId = (request != null && request.actId != null) ? request.actId.longValue() : 0L;
         Integer gridIndex = (request != null) ? request.gridIndex : null;
         Integer boxGid = (request != null) ? request.boxGid : null;
-        NumberFormationResult res = Batch5GameplayBService.instance.takeLatticeRewards(user, actId, gridIndex, boxGid);
+        NumberFormationResult res = Batch5GameplayBService.instance.takeLatticeRewards(user, 0L, gridIndex, boxGid);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
         RPCBatch5GameplayB.TakeLatticeRewardsResponse resp = new RPCBatch5GameplayB.TakeLatticeRewardsResponse();
@@ -566,8 +601,9 @@ public class Batch5GameplayBHandler {
     public RPCBatch5GameplayB.CombinedActPanelResponse combinedActPanel(
             RequestContext context, RPCBatch5GameplayB.CombinedActPanelRequest request) {
         UserInfo user = context.getUser();
-        long actId = (request != null && request.actId != null) ? request.actId.longValue() : 0L;
-        NumberFormationResult res = Batch5GameplayBService.instance.queryCombinedActPanel(user, actId);
+        // Unify actId with BingoTutorialRewards / BingoDraw (0L -> DEFAULT_NUMBER_FORMATION_ACT_ID)
+        // so tutorialRewards (t_r) and bingo progress reflect immediately on repeat panel opens
+        NumberFormationResult res = Batch5GameplayBService.instance.queryCombinedActPanel(user, 0L);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
         RPCBatch5GameplayB.CombinedActPanelResponse resp = new RPCBatch5GameplayB.CombinedActPanelResponse();

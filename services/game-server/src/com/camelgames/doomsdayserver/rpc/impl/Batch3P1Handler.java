@@ -7,6 +7,8 @@ import java.util.List;
 import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.configs.GlobalType;
+import com.camelgames.doomsdayserver.gameplay13885.Batch2GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.AdjutantLotteryResult;
 import com.camelgames.doomsdayserver.gameplay13885.Stage2GameplayService.AdjutantRankRow;
@@ -190,18 +192,43 @@ public class Batch3P1Handler {
         boolean allClaimed = true;
         resp.starHeroList = new ArrayList<RPCHeroBonds.ViewStarHeroDetail>();
         resp.showRewards = new ArrayList<Reward>();
+        HeroBondView featured = null;
         for (HeroBondView bv : res.bonds) {
             if (!bv.rewardClaimed) allClaimed = false;
             if (resp.showRewards.isEmpty() && bv.rewards != null) {
                 resp.showRewards.addAll(bv.rewards);
             }
+            if (bv.heroGids != null && bv.heroGids.size() == 3) {
+                featured = bv;
+            }
+        }
+        // Return exactly 3 featured heroes matching DD_FP_HeroBonds Refresh3Hero spotlight
+        java.util.LinkedHashSet<Integer> seen = new java.util.LinkedHashSet<Integer>();
+        if (featured != null) {
+            for (Integer hgid : featured.heroGids) {
+                if (resp.starHeroList.size() >= 3) break;
+                if (seen.add(hgid)) {
+                    RPCHeroBonds.ViewStarHeroDetail d = new RPCHeroBonds.ViewStarHeroDetail();
+                    d.heroGid = hgid;
+                    d.jumpType = Integer.valueOf(1);
+                    d.requireFulfill = Boolean.valueOf(featured.activated);
+                    d.requireStar = Integer.valueOf(Math.max(1, featured.star));
+                    resp.starHeroList.add(d);
+                }
+            }
+        }
+        for (HeroBondView bv : res.bonds) {
+            if (resp.starHeroList.size() >= 3) break;
             for (Integer hgid : bv.heroGids) {
-                RPCHeroBonds.ViewStarHeroDetail d = new RPCHeroBonds.ViewStarHeroDetail();
-                d.heroGid = hgid;
-                d.jumpType = Integer.valueOf(1);
-                d.requireFulfill = Boolean.valueOf(bv.activated);
-                d.requireStar = Integer.valueOf(Math.max(1, bv.star));
-                resp.starHeroList.add(d);
+                if (resp.starHeroList.size() >= 3) break;
+                if (seen.add(hgid)) {
+                    RPCHeroBonds.ViewStarHeroDetail d = new RPCHeroBonds.ViewStarHeroDetail();
+                    d.heroGid = hgid;
+                    d.jumpType = Integer.valueOf(1);
+                    d.requireFulfill = Boolean.valueOf(bv.activated);
+                    d.requireStar = Integer.valueOf(Math.max(1, bv.star));
+                    resp.starHeroList.add(d);
+                }
             }
         }
         resp.takeReward = Boolean.valueOf(allClaimed);
@@ -322,11 +349,24 @@ public class Batch3P1Handler {
         resp.dailyStaminaLimit = Integer.valueOf(100);
         resp.multipleCostOpenLevel = Integer.valueOf(1);
         List<Integer> t1 = new ArrayList<Integer>();
-        t1.add(67240703); t1.add(67240704);
+        t1.add(67240491); t1.add(67240492);
         List<Integer> t2 = new ArrayList<Integer>();
-        t2.add(67240705); t2.add(67240706);
+        t2.add(67240493); t2.add(67240494);
         resp.type1 = t1;
         resp.type2 = t2;
+        resp.itemConfs = new ArrayList<RPCMagicWorkshop.ViewMergeGameItemConf>();
+        for (int gid : Stage2GameplayService.MAGIC_ITEM_GIDS) {
+            int maxLv = Stage2GameplayService.magicMaxLevel(gid);
+            for (int lv = 1; lv <= maxLv; lv++) {
+                RPCMagicWorkshop.ViewMergeGameItemConf ic = new RPCMagicWorkshop.ViewMergeGameItemConf();
+                ic.gid = Integer.valueOf(gid);
+                ic.level = Integer.valueOf(lv);
+                ic.score = Integer.valueOf(lv * 5);
+                ic.stamina = Integer.valueOf(lv);
+                ic.name = Stage2GameplayService.instance.magicItemName(gid, lv);
+                resp.itemConfs.add(ic);
+            }
+        }
         return resp;
     }
 
@@ -340,6 +380,63 @@ public class Batch3P1Handler {
         RPCMagicWorkshop.BpResponse resp = new RPCMagicWorkshop.BpResponse();
         resp.success = true;
         resp.error = 0;
+        resp.buy = Boolean.FALSE;
+        resp.exp = Integer.valueOf(res.score);
+        resp.taskTimeLeft = Long.valueOf(86400L);
+        resp.gachaRewardCount = Integer.valueOf(0);
+        resp.rebate = Integer.valueOf(800);
+        resp.fixedRewards = Collections.singletonList(new Reward(Stage2GameplayService.ITEM_MAGIC_STAMINA_LARGE, 0, 2));
+        resp.gachaRewards = Collections.singletonList(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, 2));
+        resp.optionalRewards = Collections.singletonList(new Reward(Batch2GameplayService.ITEM_COMMON_SPEED_5M, 0, 5));
+        resp.showIcon = Collections.singletonList(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, 3));
+
+        resp.confs = new ArrayList<RPCMagicWorkshop.ViewMergeGameBpItem>();
+        for (int lv = 1; lv <= 10; lv++) {
+            int reqExp = lv * 20;
+            boolean claimed = (res.bpClaimedMask & (1 << (lv - 1))) != 0;
+            int st = claimed ? 2 : (res.score >= reqExp ? 1 : 0);
+            RPCMagicWorkshop.ViewMergeGameBpItem item = new RPCMagicWorkshop.ViewMergeGameBpItem();
+            item.exp = Integer.valueOf(reqExp);
+            item.gachaReward = Integer.valueOf(0);
+            item.status = Integer.valueOf(st);
+            item.rewards = Collections.singletonList(new Reward(GlobalType.freeMojo, 30 + lv * 15));
+            List<Reward> adv = new ArrayList<Reward>();
+            adv.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, (lv >= 5) ? 2 : 1));
+            adv.add(new Reward(Stage2GameplayService.ITEM_MAGIC_STAMINA_SMALL, 0, 1 + (lv / 3)));
+            item.advancedRewards = adv;
+            resp.confs.add(item);
+        }
+
+        resp.tasks = new ArrayList<RPCMagicWorkshop.ViewMergeGameBpTask>();
+        String[] taskDescs = new String[] {
+            "在魔法工坊中进行调配合成",
+            "在魔法工坊中交付魔药订单",
+            "在魔法工坊中累计获得积分",
+            "解锁任意魔法工坊图鉴条目"
+        };
+        int[] taskTargets = new int[] { 5, 2, 30, 3 };
+        int[] taskCur = new int[] {
+            Math.min(5, Math.max(0, 100 - res.stamina)),
+            Math.min(2, res.masteryLv),
+            Math.min(30, res.score),
+            Math.min(3, res.masteryLv + 2)
+        };
+        int[] taskScores = new int[] { 15, 20, 25, 20 };
+        for (int i = 0; i < taskDescs.length; i++) {
+            RPCMagicWorkshop.ViewMergeGameBpTask t = new RPCMagicWorkshop.ViewMergeGameBpTask();
+            t.taskId = Integer.valueOf(i + 1);
+            t.taskType = Integer.valueOf(1);
+            t.desc = taskDescs[i];
+            t.targetCount = Integer.valueOf(taskTargets[i]);
+            t.curCount = Integer.valueOf(taskCur[i]);
+            t.targetLv = Integer.valueOf(0);
+            t.score = Integer.valueOf(taskScores[i]);
+            t.status = Integer.valueOf(taskCur[i] >= taskTargets[i] ? 1 : 0);
+            t.jumpId = Integer.valueOf(117440755);
+            t.rewards = Collections.singletonList(new Reward(Stage2GameplayService.ITEM_MAGIC_STAMINA_SMALL, 0, 1));
+            resp.tasks.add(t);
+        }
+
         resp.rewards = res.grantedRewards;
         resp.bpLevel = Integer.valueOf(res.bpLevel);
         return resp;
@@ -374,10 +471,22 @@ public class Batch3P1Handler {
         return resp;
     }
 
+    private RPCMagicWorkshop.ViewMergeGameCell makeOpCell(int cellIdx, int gid, int lvl) {
+        RPCMagicWorkshop.ViewMergeGameCell cell = new RPCMagicWorkshop.ViewMergeGameCell();
+        cell.gid = Integer.valueOf(gid);
+        cell.lvl = Integer.valueOf(lvl);
+        cell.status = Integer.valueOf(1);
+        cell.x = Integer.valueOf(cellIdx % 4);
+        cell.y = Integer.valueOf(cellIdx / 4);
+        cell.rewards = Collections.<Reward> emptyList();
+        return cell;
+    }
+
     @RPCMethodAnnotation
     public RPCMagicWorkshop.OpResponse mergeGameOp(RequestContext context, RPCMagicWorkshop.OpRequest request) {
         UserInfo user = context.getUser();
         MagicWorkshopResult res = Stage2GameplayService.instance.queryMagicWorkshop(user, 0L);
+        List<RPCMagicWorkshop.ViewMergeGameOpResult> opResults = new ArrayList<RPCMagicWorkshop.ViewMergeGameOpResult>();
         if (request != null && request.operations != null) {
             for (RPCMagicWorkshop.ViewMergeGameOp op : request.operations) {
                 if (op == null || op.opType == null) continue;
@@ -386,11 +495,40 @@ public class Batch3P1Handler {
                 if (ot == 1 && vals.size() >= 4) {
                     int fromCell = vals.get(1) * 4 + vals.get(0);
                     int toCell = vals.get(3) * 4 + vals.get(2);
-                    res = Stage2GameplayService.instance.mergeMagicCells(user, 0L, fromCell, toCell);
+                    res = Stage2GameplayService.instance.moveOrMergeMagicCells(user, 0L, fromCell, toCell);
                 } else if (ot == 3) {
-                    res = Stage2GameplayService.instance.spawnMagicItem(user, 0L);
+                    int spawnType = !vals.isEmpty() ? vals.get(0).intValue() : 1;
+                    res = Stage2GameplayService.instance.spawnMagicItem(user, 0L, spawnType);
+                    if (res.ok && res.lastOpCell >= 0) {
+                        RPCMagicWorkshop.ViewMergeGameOpResult r = new RPCMagicWorkshop.ViewMergeGameOpResult();
+                        r.opType = Integer.valueOf(3);
+                        r.orderId = Integer.valueOf(0);
+                        r.before = makeOpCell(res.lastOpCell, res.lastOpBeforeGid, res.lastOpBeforeLevel);
+                        r.after = makeOpCell(res.lastOpCell, res.lastOpAfterGid, res.lastOpAfterLevel);
+                        opResults.add(r);
+                    }
+                } else if (ot == 4 && vals.size() >= 2) {
+                    int cellIdx = vals.get(1) * 4 + vals.get(0);
+                    res = Stage2GameplayService.instance.deleteMagicCell(user, 0L, cellIdx);
+                    if (res.ok && res.lastOpCell >= 0) {
+                        RPCMagicWorkshop.ViewMergeGameOpResult r = new RPCMagicWorkshop.ViewMergeGameOpResult();
+                        r.opType = Integer.valueOf(4);
+                        r.orderId = Integer.valueOf(0);
+                        r.before = makeOpCell(res.lastOpCell, res.lastOpBeforeGid, res.lastOpBeforeLevel);
+                        r.after = makeOpCell(res.lastOpCell, res.lastOpAfterGid, res.lastOpAfterLevel);
+                        opResults.add(r);
+                    }
                 } else if (ot == 5 && !vals.isEmpty()) {
-                    res = Stage2GameplayService.instance.deliverMagicOrder(user, 0L, vals.get(0));
+                    int orderId = vals.get(0).intValue();
+                    res = Stage2GameplayService.instance.deliverMagicOrder(user, 0L, orderId);
+                    if (res.ok && res.lastOpCell >= 0) {
+                        RPCMagicWorkshop.ViewMergeGameOpResult r = new RPCMagicWorkshop.ViewMergeGameOpResult();
+                        r.opType = Integer.valueOf(5);
+                        r.orderId = Integer.valueOf(orderId);
+                        r.before = makeOpCell(res.lastOpCell, res.lastOpBeforeGid, res.lastOpBeforeLevel);
+                        r.after = makeOpCell(res.lastOpCell, res.lastOpAfterGid, res.lastOpAfterLevel);
+                        opResults.add(r);
+                    }
                 }
                 Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
             }
@@ -400,7 +538,7 @@ public class Batch3P1Handler {
         resp.error = 0;
         resp.detail = toMagicDetail(res);
         resp.level = toMagicLevel(res);
-        resp.opResults = Collections.<RPCMagicWorkshop.ViewMergeGameOpResult> emptyList();
+        resp.opResults = opResults;
         resp.rewards = res.grantedRewards;
         return resp;
     }

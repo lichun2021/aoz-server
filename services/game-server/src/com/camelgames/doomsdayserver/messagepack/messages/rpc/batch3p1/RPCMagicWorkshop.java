@@ -123,6 +123,72 @@ public class RPCMagicWorkshop {
         public List<Integer> values;
     }
 
+    public static class ViewMergeGameItemConf extends MessageBase {
+        @MessageField(name = "g")
+        public Integer gid;
+
+        @MessageField(name = "lvl")
+        public Integer level;
+
+        @MessageField(name = "sc")
+        public Integer score;
+
+        @MessageField(name = "st")
+        public Integer stamina;
+
+        @MessageField(name = "name")
+        public String name;
+    }
+
+    public static class ViewMergeGameBpItem extends MessageBase {
+        @MessageField(name = "ar")
+        public List<Reward> advancedRewards;
+
+        @MessageField(name = "exp")
+        public Integer exp;
+
+        @MessageField(name = "g_r")
+        public Integer gachaReward;
+
+        @MessageField(name = "r")
+        public List<Reward> rewards;
+
+        @MessageField(name = "s")
+        public Integer status;
+    }
+
+    public static class ViewMergeGameBpTask extends MessageBase {
+        @MessageField(name = "ti")
+        public Integer taskId;
+
+        @MessageField(name = "cc")
+        public Integer curCount;
+
+        @MessageField(name = "desc")
+        public String desc;
+
+        @MessageField(name = "sc")
+        public Integer score;
+
+        @MessageField(name = "st")
+        public Integer status;
+
+        @MessageField(name = "rewards")
+        public List<Reward> rewards;
+
+        @MessageField(name = "tc")
+        public Integer targetCount;
+
+        @MessageField(name = "tl")
+        public Integer targetLv;
+
+        @MessageField(name = "tt")
+        public Integer taskType;
+
+        @MessageField(name = "j_id")
+        public Integer jumpId;
+    }
+
     public static class ViewMergeGameOpResult extends MessageBase {
         @MessageField(name = "af")
         public ViewMergeGameCell after;
@@ -169,6 +235,9 @@ public class RPCMagicWorkshop {
 
         @MessageField(name = "t2")
         public List<Integer> type2;
+
+        @MessageField(name = "i_c")
+        public List<ViewMergeGameItemConf> itemConfs;
     }
 
     @MessageAction(action = RPCAction.mergeGameBp)
@@ -182,6 +251,39 @@ public class RPCMagicWorkshop {
 
     @MessageAction(action = RPCAction.mergeGameBp)
     public static class BpResponse extends ResponseMessage {
+        @MessageField(name = "buy")
+        public Boolean buy;
+
+        @MessageField(name = "exp")
+        public Integer exp;
+
+        @MessageField(name = "confs")
+        public List<ViewMergeGameBpItem> confs;
+
+        @MessageField(name = "tasks")
+        public List<ViewMergeGameBpTask> tasks;
+
+        @MessageField(name = "ttl")
+        public Long taskTimeLeft;
+
+        @MessageField(name = "f_r")
+        public List<Reward> fixedRewards;
+
+        @MessageField(name = "g_r_c")
+        public Integer gachaRewardCount;
+
+        @MessageField(name = "g_rs")
+        public List<Reward> gachaRewards;
+
+        @MessageField(name = "o_r")
+        public List<Reward> optionalRewards;
+
+        @MessageField(name = "rebate")
+        public Integer rebate;
+
+        @MessageField(name = "si")
+        public List<Reward> showIcon;
+
         @MessageField(name = "rewards")
         public List<Reward> rewards;
 

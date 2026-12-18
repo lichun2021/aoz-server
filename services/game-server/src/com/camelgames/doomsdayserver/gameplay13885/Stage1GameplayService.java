@@ -402,24 +402,13 @@ public class Stage1GameplayService {
     private List<Reward> getSignInFreeRewards(int day) {
         List<Reward> list = new ArrayList<Reward>();
         list.add(new Reward(GlobalType.freeMojo, 30 + day * 15));
-        list.add(new Reward(GlobalType.food, 2500 * day));
-        if (day % 2 == 0) {
-            list.add(new Reward(Batch2GameplayService.ITEM_BUILD_SPEED_5M, 0, 2));
-        } else {
-            list.add(new Reward(Batch2GameplayService.ITEM_FOOD_PACK_1K, 0, 2));
-        }
         return list;
     }
 
     private List<Reward> getSignInPaidRewards(int day) {
         List<Reward> list = new ArrayList<Reward>();
         list.add(new Reward(GlobalType.freeMojo, 60 + day * 25));
-        list.add(new Reward(Batch2GameplayService.ITEM_COMMON_SPEED_5M, 0, day + 1));
-        if (day >= 5) {
-            list.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, 2));
-        } else {
-            list.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, 1));
-        }
+        list.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, (day >= 5) ? 2 : 1));
         return list;
     }
 

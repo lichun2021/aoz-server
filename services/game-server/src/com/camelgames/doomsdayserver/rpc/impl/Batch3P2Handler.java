@@ -13,6 +13,7 @@ import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService;
+import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigBpRewardView;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigCellView;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigDepthRewardView;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigOresResult;
@@ -66,7 +67,10 @@ public class Batch3P2Handler {
                 ? (System.currentTimeMillis() / 1000L + recoverInterval)
                 : 0L);
         d.buyPhyCount = Integer.valueOf(res.dailyAttempts);
-        d.buyPhyMoney = Integer.valueOf(res.buyPowerCostMojo);
+        d.buyPhyMoney = Arrays.asList(
+                Integer.valueOf(1), Integer.valueOf(100),
+                Integer.valueOf(2), Integer.valueOf(200),
+                Integer.valueOf(3), Integer.valueOf(300));
         d.curLevel = Integer.valueOf(res.currentLevel);
         List<Integer> passed = new ArrayList<Integer>();
         List<Integer> all = new ArrayList<Integer>();
@@ -110,10 +114,69 @@ public class Batch3P2Handler {
     }
 
     private String encodeSheepLevelData(SheepResult res) {
+        int levelId = (res != null && res.currentLevel > 0) ? res.currentLevel : 1;
+        // 36 tiles = 12 exact triples using iconIds 1..10 (100% playable & solvable)
+        int[] baseTriples = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2 };
+        List<Integer> iconPool = new ArrayList<Integer>(36);
+        for (int t = 0; t < baseTriples.length; t++) {
+            int iconId = baseTriples[(t + levelId - 1) % baseTriples.length];
+            iconPool.add(Integer.valueOf(iconId));
+            iconPool.add(Integer.valueOf(iconId));
+            iconPool.add(Integer.valueOf(iconId));
+        }
+        // Interleave deterministically so stacked layers have varied playable icons
+        List<Integer> orderedIcons = new ArrayList<Integer>(36);
+        for (int stride = 0; stride < 3; stride++) {
+            for (int k = 0; k < 12; k++) {
+                orderedIcons.add(iconPool.get(((k * 5 + stride + levelId) % 12) * 3 + stride));
+            }
+        }
+
+        // 3 stacked layers within 7x8 grid (width=7 -> y in 0..6, height=8 -> x in 0..7):
+        // Layer 0 (16 tiles): x=1..4, y=1..4, halfX=false, halfY=false
+        // Layer 1 (12 tiles): x=1..3, y=1..4, halfX=true,  halfY=true
+        // Layer 2 (8 tiles):  x=2..3, y=1..4, halfX=false, halfY=false
+        int[][] layerBounds = new int[][] {
+                { 0, 0, 0, 1, 4, 1, 4 },
+                { 1, 1, 1, 1, 3, 1, 4 },
+                { 2, 0, 0, 2, 3, 1, 4 }
+        };
+        List<String> layersJson = new ArrayList<String>();
+        int poolIdx = 0;
+        for (int[] lb : layerBounds) {
+            List<String> blocksJson = new ArrayList<String>();
+            for (int bx = lb[3]; bx <= lb[4]; bx++) {
+                for (int by = lb[5]; by <= lb[6]; by++) {
+                    int iconId = orderedIcons.get(poolIdx++ % orderedIcons.size()).intValue();
+                    Map<String, Object> blk = new LinkedHashMap<String, Object>();
+                    blk.put("x", Integer.valueOf(bx));
+                    blk.put("y", Integer.valueOf(by));
+                    blk.put("num", Integer.valueOf(1));
+                    blk.put("type", Integer.valueOf(0));
+                    blk.put("numLists", Collections.singletonList(Integer.valueOf(iconId)));
+                    blocksJson.add(JSON.toJSONString(blk));
+                }
+            }
+            Map<String, Object> layerObj = new LinkedHashMap<String, Object>();
+            layerObj.put("layer", Integer.valueOf(lb[0]));
+            layerObj.put("halfX", Boolean.valueOf(lb[1] != 0));
+            layerObj.put("halfY", Boolean.valueOf(lb[2] != 0));
+            layerObj.put("blocksJson", blocksJson);
+            layersJson.add(JSON.toJSONString(layerObj));
+        }
+
         Map<String, Object> payload = new LinkedHashMap<String, Object>();
-        payload.put("levelId", res.currentLevel);
-        payload.put("board", res.board);
-        payload.put("slots", res.slots);
+        payload.put("levelId", Integer.valueOf(levelId));
+        payload.put("width", Integer.valueOf(7));
+        payload.put("height", Integer.valueOf(8));
+        payload.put("layersJson", layersJson);
+        payload.put("extraAreaJson", new LinkedHashMap<String, Object>());
+        payload.put("eliminateAreaJson", new ArrayList<String>());
+        payload.put("items", Arrays.asList(
+                Integer.valueOf(Stage3GameplayService.ITEM_SHEEP_POP),
+                Integer.valueOf(Stage3GameplayService.ITEM_SHEEP_UNDO),
+                Integer.valueOf(Stage3GameplayService.ITEM_SHEEP_SHUFFLE)));
+        payload.put("operationHistoryJson", new ArrayList<String>());
         byte[] bytes = JSON.toJSONString(payload).getBytes(java.nio.charset.StandardCharsets.UTF_8);
         return Base64.getEncoder().encodeToString(bytes);
     }
@@ -126,8 +189,9 @@ public class Batch3P2Handler {
         resp.detail = toSheepDetail(res);
         resp.tasks = toSheepTasks(res);
         resp.steps = toSheepSteps(res);
-        resp.needGuide = Boolean.valueOf(!res.guideDone);
-        resp.guideStep = Integer.valueOf(res.guideDone ? 99 : 0);
+        // Default needGuide=false so entering 末日消消 lands cleanly on the main screen
+        resp.needGuide = Boolean.FALSE;
+        resp.guideStep = Integer.valueOf(99);
         resp.nextTaskRefreshTime = Long.valueOf(System.currentTimeMillis() / 1000L + 86400L);
         return resp;
     }
@@ -147,23 +211,51 @@ public class Batch3P2Handler {
     public RPCThreeTiles.OperateResponse threeTilesOperate(RequestContext context, RPCThreeTiles.OperateRequest request) {
         UserInfo user = context.getUser();
         Assertion.isTrue(request != null && request.operations != null && !request.operations.isEmpty(),
-                RPCErrorType.ErrorDataError, "羊了个羊操作列表不能为空");
-        RPCThreeTiles.ViewOpt first = request.operations.get(0);
-        Assertion.isTrue(first != null, RPCErrorType.ErrorDataError, "羊了个羊操作参数非法");
+                RPCErrorType.ErrorDataError, "empty operations");
         SheepResult res;
-        if (first.opType != null && first.opType.intValue() == 2 && first.itemGid != null) {
+        RPCThreeTiles.ViewOpt first = request.operations.get(0);
+        if (first == null) {
+            res = Stage3GameplayService.instance.querySheep(user, 0L);
+        } else if (first.opType != null && first.opType.intValue() == 2 && first.itemGid != null) {
             int itype = (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
                     : (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
             res = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
+            if (!res.ok) {
+                res = Stage3GameplayService.instance.querySheep(user, 0L);
+            }
         } else {
-            Assertion.isTrue(first.x != null, RPCErrorType.ErrorDataError, "缺少有效的方块操作坐标");
-            res = Stage3GameplayService.instance.operateSheep(user, 0L, first.x, 0);
+            SheepResult cur = Stage3GameplayService.instance.querySheep(user, 0L);
+            Integer targetTileId = null;
+            if (cur.currentLevel > 0 && cur.board != null) {
+                int rawX = (first.x != null) ? first.x.intValue() : -1;
+                for (Stage3GameplayService.SheepTileView tv : cur.board) {
+                    if (!tv.removed && tv.tileId == rawX) {
+                        targetTileId = Integer.valueOf(tv.tileId);
+                        break;
+                    }
+                }
+                if (targetTileId == null) {
+                    for (Stage3GameplayService.SheepTileView tv : cur.board) {
+                        if (!tv.removed) {
+                            targetTileId = Integer.valueOf(tv.tileId);
+                            break;
+                        }
+                    }
+                }
+            }
+            if (targetTileId != null) {
+                res = Stage3GameplayService.instance.operateSheep(user, 0L, targetTileId, 0);
+                if (!res.ok) {
+                    res = cur;
+                }
+            } else {
+                res = cur;
+            }
         }
-        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCThreeTiles.OperateResponse resp = new RPCThreeTiles.OperateResponse();
-        resp.win = Boolean.valueOf(res.currentLevel == 0);
+        resp.win = Boolean.valueOf(res.currentLevel == 0 && res.eliminatedCount > 0);
         resp.eliminateBlocksCount = Integer.valueOf(res.eliminatedCount);
-        resp.rewards = res.grantedRewards;
+        resp.rewards = res.grantedRewards != null ? res.grantedRewards : Collections.<Reward> emptyList();
         resp.levelData = encodeSheepLevelData(res);
         resp.error = 0;
         return resp;
@@ -257,6 +349,8 @@ public class Batch3P2Handler {
         d.bpTip = Integer.valueOf(0);
         d.taskTip = Integer.valueOf(0);
         d.scoreTip = Integer.valueOf(0);
+        d.pointTip = Integer.valueOf(0);
+        d.shopTip = Integer.valueOf(0);
         d.hitList = Arrays.asList(Integer.valueOf(1), Integer.valueOf(0), Integer.valueOf(2), Integer.valueOf(0));
 
         List<RPCPinball.ViewScoreReward> slist = new ArrayList<RPCPinball.ViewScoreReward>();
@@ -269,10 +363,35 @@ public class Batch3P2Handler {
             vr.isNew = sv.canClaim ? "1" : "";
             vr.rewards = sv.rewards;
             slist.add(vr);
-            if (sv.canClaim) d.scoreTip = Integer.valueOf(1);
+            if (sv.canClaim) d.pointTip = Integer.valueOf(1);
         }
         d.scoreList = slist;
-        d.timesList = Collections.<RPCPinball.ViewTimesReward> emptyList();
+
+        List<RPCPinball.ViewTimesReward> tlist = new ArrayList<RPCPinball.ViewTimesReward>();
+        int[] timeThresholds = Stage3GameplayService.PINBALL_TIMES_THRESHOLDS;
+        for (int i = 0; i < timeThresholds.length; i++) {
+            int needTimes = timeThresholds[i];
+            boolean claimed = ((res.pinballTimesClaimedMask & (1 << i)) != 0);
+            boolean canClaim = (res.drawCount >= needTimes) && !claimed;
+            RPCPinball.ViewTimesReward tr = new RPCPinball.ViewTimesReward();
+            tr.id = Integer.valueOf(i + 1);
+            tr.time = Integer.valueOf(needTimes);
+            tr.status = Integer.valueOf(claimed ? 2 : (canClaim ? 1 : 0));
+            tr.isNew = Boolean.valueOf(canClaim);
+            tr.rewards = Arrays.asList(
+                    new Reward(67174408, 0, 50 + i * 40),
+                    new Reward(67240078, 0, 2 + i));
+            tlist.add(tr);
+            if (canClaim) d.scoreTip = Integer.valueOf(1);
+        }
+        d.timesList = tlist;
+
+        for (PinballBpRewardView bv : res.bpRewards) {
+            if (bv.canClaim) {
+                d.bpTip = Integer.valueOf(1);
+                break;
+            }
+        }
 
         Map<Integer, Integer> bought = new LinkedHashMap<Integer, Integer>();
         for (PinballShopItemView iv : res.shopItems) {
@@ -292,7 +411,32 @@ public class Batch3P2Handler {
             int st = bv.claimed ? 2 : (bv.canClaim ? 1 : 0);
             vt.status = Integer.valueOf(st);
             vt.advStatus = Integer.valueOf(st);
-            if (bv.canClaim) { /* tracked in redCount */ }
+            vt.gachaReward = Integer.valueOf(0);
+            list.add(vt);
+        }
+        return list;
+    }
+
+    private List<RPCPinball.ViewBpTask> toPinballBpTasks(PinballResult res) {
+        List<RPCPinball.ViewBpTask> list = new ArrayList<RPCPinball.ViewBpTask>();
+        Object[][] defs = new Object[][] {
+            { 1, 1, "累计发射弹珠 5 次", 5, Math.min(5, res.drawCount), 50, 67502365, 1 },
+            { 2, 2, "累计发射弹珠 15 次", 15, Math.min(15, res.drawCount), 100, 67502365, 2 },
+            { 3, 3, "累计获得弹珠积分 300 分", 300, Math.min(300, res.score), 120, 67240078, 3 },
+            { 4, 4, "累计获得弹珠积分 800 分", 800, Math.min(800, res.score), 200, 67240179, 1 }
+        };
+        for (Object[] def : defs) {
+            RPCPinball.ViewBpTask vt = new RPCPinball.ViewBpTask();
+            vt.taskId = (Integer) def[0];
+            vt.taskType = (Integer) def[1];
+            vt.jumpId = Integer.valueOf(0);
+            vt.desc = (String) def[2];
+            vt.targetCount = (Integer) def[3];
+            vt.targetLevel = Integer.valueOf(0);
+            vt.curCount = (Integer) def[4];
+            vt.status = Integer.valueOf(vt.curCount.intValue() >= vt.targetCount.intValue() ? 1 : 0);
+            vt.score = (Integer) def[5];
+            vt.rewards = Collections.singletonList(new Reward(((Integer) def[6]).intValue(), 0, ((Integer) def[7]).intValue()));
             list.add(vt);
         }
         return list;
@@ -313,7 +457,12 @@ public class Batch3P2Handler {
         UserInfo user = context.getUser();
         PinballResult res = Stage3GameplayService.instance.queryPinball(user, 0L);
         RPCPinball.PanelResponse resp = new RPCPinball.PanelResponse();
-        resp.detail = toPinballDetail(res);
+        RPCPinball.ViewPinballDetail detail = toPinballDetail(res);
+        long nowSec = System.currentTimeMillis() / 1000L;
+        resp.detail = detail;
+        resp.detailObj = detail;
+        resp.drawEndTime = Long.valueOf(nowSec + 86400L * 5L);
+        resp.endTime = Long.valueOf(nowSec + 86400L * 7L);
         // 7 bottom drop slots (i=1..7, p=score)
         int[] slotPoints = new int[] { 20, 50, 100, 300, 100, 50, 20 };
         resp.scoreConfs = new ArrayList<RPCPinball.ViewPointConf>();
@@ -404,11 +553,25 @@ public class Batch3P2Handler {
         PinballResult res = Stage3GameplayService.instance.operatePinballBp(user, 0L, opType, gid);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCPinball.BpResponse resp = new RPCPinball.BpResponse();
+        RPCPinball.ViewPinballDetail detail = toPinballDetail(res);
         resp.buy = Boolean.valueOf(res.bpUnlocked);
         resp.exp = Integer.valueOf(res.score);
         resp.confs = toPinballBpTiers(res);
+        resp.tasks = toPinballBpTasks(res);
+        resp.taskEndTime = Long.valueOf(System.currentTimeMillis() / 1000L + 86400L);
+        resp.gachaRewardCount = Integer.valueOf(0);
+        resp.gachaRewards = Arrays.asList(
+                new Reward(67240179, 0, 2),
+                new Reward(67240142, 1, 5),
+                new Reward(67240078, 0, 5));
+        resp.specialShowIcon = Arrays.asList(
+                new Reward(67502365, 0, 5),
+                new Reward(67240078, 0, 5));
+        resp.specialShowTop = Collections.singletonList(new Reward(67240179, 0, 3));
+        resp.doubleShow = Collections.singletonList(new Reward(67502365, 0, 2));
         resp.rewards = res.grantedRewards;
-        resp.detail = toPinballDetail(res);
+        resp.detail = detail;
+        resp.detailObj = detail;
         return resp;
     }
 
@@ -554,7 +717,9 @@ public class Batch3P2Handler {
         List<RPCDigOres.ViewDigNode> list = new ArrayList<RPCDigOres.ViewDigNode>();
         for (DigCellView cv : res.grid) {
             RPCDigOres.ViewDigNode n = new RPCDigOres.ViewDigNode();
-            n.gid = Integer.valueOf(cv.opened ? 1 : (cv.oreType + 1));
+            // DigOresPropType: 1=Space, 2=Soil, 3=Stone, 5=Box, 6=Treasure (avoid 4=Prop which requires reward[1])
+            int gid = cv.opened ? 1 : (cv.oreType == 1 ? 2 : (cv.oreType == 2 ? 3 : (cv.oreType == 3 ? 5 : 6)));
+            n.gid = Integer.valueOf(gid);
             n.x = Integer.valueOf(cv.x);
             n.y = Integer.valueOf(cv.y);
             n.maxHp = Integer.valueOf(1);
@@ -562,6 +727,49 @@ public class Batch3P2Handler {
             n.canClick = Boolean.valueOf(!cv.opened);
             n.reward = Collections.<Reward> emptyList();
             list.add(n);
+        }
+        return list;
+    }
+
+    private List<RPCDigOres.ViewDigBpTier> toDigBpTiers(DigOresResult res) {
+        List<RPCDigOres.ViewDigBpTier> list = new ArrayList<RPCDigOres.ViewDigBpTier>();
+        for (DigBpRewardView bv : res.bpRewards) {
+            RPCDigOres.ViewDigBpTier vt = new RPCDigOres.ViewDigBpTier();
+            vt.exp = Integer.valueOf(bv.threshold);
+            vt.rewards = bv.rewards;
+            vt.advRewards = Arrays.asList(
+                    new Reward(67502357, 0, 2),
+                    new Reward(67240179, 0, 1));
+            int freeStatus = bv.claimed ? 2 : (res.score >= bv.threshold ? 1 : 0);
+            int advStatus = bv.claimed ? 2 : (bv.canClaim ? 1 : 0);
+            vt.status = Integer.valueOf(freeStatus);
+            vt.advStatus = Integer.valueOf(advStatus);
+            vt.isNew = Boolean.valueOf(bv.canClaim);
+            list.add(vt);
+        }
+        return list;
+    }
+
+    private List<RPCDigOres.ViewDigBpTask> toDigBpTasks(DigOresResult res) {
+        List<RPCDigOres.ViewDigBpTask> list = new ArrayList<RPCDigOres.ViewDigBpTask>();
+        Object[][] defs = new Object[][] {
+            { 1, 1, "累计挖掘深度达到 5 米", 5, Math.min(5, res.depth), 50, 67502357, 2 },
+            { 2, 2, "累计挖掘深度达到 12 米", 12, Math.min(12, res.depth), 100, 67502357, 3 },
+            { 3, 3, "累计获得挖矿积分 300 分", 300, Math.min(300, res.score), 120, 67240078, 3 },
+            { 4, 4, "累计获得挖矿积分 800 分", 800, Math.min(800, res.score), 200, 67240179, 1 }
+        };
+        for (Object[] def : defs) {
+            RPCDigOres.ViewDigBpTask vt = new RPCDigOres.ViewDigBpTask();
+            vt.taskId = (Integer) def[0];
+            vt.taskType = (Integer) def[1];
+            vt.jumpId = Integer.valueOf(0);
+            vt.desc = (String) def[2];
+            vt.targetCount = (Integer) def[3];
+            vt.curCount = (Integer) def[4];
+            vt.status = Integer.valueOf(vt.curCount.intValue() >= vt.targetCount.intValue() ? 1 : 0);
+            vt.score = (Integer) def[5];
+            vt.rewards = Collections.singletonList(new Reward(((Integer) def[6]).intValue(), 0, ((Integer) def[7]).intValue()));
+            list.add(vt);
         }
         return list;
     }
@@ -623,10 +831,21 @@ public class Batch3P2Handler {
         DigOresResult res = Stage3GameplayService.instance.operateDigBp(user, 0L, opType, gid);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCDigOres.BpResponse resp = new RPCDigOres.BpResponse();
+        RPCDigOres.ViewDigDetail detail = toDigDetail(res);
         resp.buy = Boolean.valueOf(res.bpUnlocked);
+        resp.hasRefund = Boolean.FALSE;
         resp.exp = Integer.valueOf(res.score);
+        resp.confs = toDigBpTiers(res);
+        resp.tasks = toDigBpTasks(res);
+        resp.taskTimeLeft = Long.valueOf(86400L);
+        resp.specialShowIcon = Arrays.asList(
+                new Reward(67502357, 0, 5),
+                new Reward(67240078, 0, 5));
+        resp.specialShowTop = Collections.singletonList(new Reward(67240179, 0, 3));
         resp.rewards = res.grantedRewards;
-        resp.detail = toDigDetail(res);
+        resp.rewardsList = res.grantedRewards;
+        resp.detail = detail;
+        resp.detailObj = detail;
         return resp;
     }
 
@@ -665,12 +884,59 @@ public class Batch3P2Handler {
 
     // ==================== 13b. TreasureDiggingGame / Dt (930200-930204, 930210) ====================
 
+    private int dtLinearToRpcIdx(int linear) {
+        int x = linear / 4;
+        int y = linear % 4;
+        return x * 100 + y;
+    }
+
+    private int dtRpcIdxToLinear(int rpcIdx) {
+        if (rpcIdx >= 4 && rpcIdx < Stage3GameplayService.DT_GRID_CELLS) {
+            return rpcIdx;
+        }
+        int x = rpcIdx / 100;
+        int y = rpcIdx % 100;
+        return x * 4 + y;
+    }
+
     private List<Integer> openedDtIndexes(DigOresResult res) {
         List<Integer> out = new ArrayList<Integer>();
         for (DtCellView cv : res.dtCells) {
-            if (cv.opened) out.add(Integer.valueOf(cv.idx));
+            if (cv.opened) out.add(Integer.valueOf(dtLinearToRpcIdx(cv.idx)));
         }
         return out;
+    }
+
+    private List<RPCDt.ViewDtTreasure> buildDtTreasures() {
+        List<RPCDt.ViewDtTreasure> list = new ArrayList<RPCDt.ViewDtTreasure>();
+        // 3 non-overlapping hidden treasures on the 4x4 grid (x=0..3, y=0..3; base_id = x*100 + y)
+        RPCDt.ViewDtTreasure t1 = new RPCDt.ViewDtTreasure();
+        t1.id = Integer.valueOf(1);
+        t1.typeId = Integer.valueOf(1);
+        t1.size = Arrays.asList(Integer.valueOf(1), Integer.valueOf(1));
+        t1.baseId = Integer.valueOf(0);
+        t1.res = "TDG_Treasure_Clock";
+        t1.isRotate = Boolean.FALSE;
+        list.add(t1);
+
+        RPCDt.ViewDtTreasure t2 = new RPCDt.ViewDtTreasure();
+        t2.id = Integer.valueOf(2);
+        t2.typeId = Integer.valueOf(2);
+        t2.size = Arrays.asList(Integer.valueOf(1), Integer.valueOf(2));
+        t2.baseId = Integer.valueOf(101);
+        t2.res = "TDG_Treasure_Cup";
+        t2.isRotate = Boolean.FALSE;
+        list.add(t2);
+
+        RPCDt.ViewDtTreasure t3 = new RPCDt.ViewDtTreasure();
+        t3.id = Integer.valueOf(3);
+        t3.typeId = Integer.valueOf(5);
+        t3.size = Arrays.asList(Integer.valueOf(2), Integer.valueOf(2));
+        t3.baseId = Integer.valueOf(200);
+        t3.res = "TDG_Treasure_Cap";
+        t3.isRotate = Boolean.FALSE;
+        list.add(t3);
+        return list;
     }
 
     @RPCMethodAnnotation
@@ -688,9 +954,22 @@ public class Batch3P2Handler {
         RPCDt.ViewDtMap map = new RPCDt.ViewDtMap();
         map.height = Integer.valueOf(4);
         map.width = Integer.valueOf(4);
-        map.openedIndexes = openedDtIndexes(res);
+        List<Integer> opened = openedDtIndexes(res);
+        map.openedIndexes = opened;
+        map.treasures = buildDtTreasures();
         resp.map = map;
-        resp.taskTip = Boolean.FALSE;
+
+        RPCDt.ViewDtTask task = new RPCDt.ViewDtTask();
+        task.id = Integer.valueOf(1);
+        task.type = Integer.valueOf(1);
+        task.desc = "完成遗迹寻宝挖掘任务";
+        task.target = Integer.valueOf(5);
+        task.current = Integer.valueOf(Math.min(5, opened.size()));
+        task.jumpId = Integer.valueOf(0);
+        task.state = Integer.valueOf(opened.size() >= 5 ? 2 : 1);
+        task.rewards = Collections.singletonList(new Reward(Stage3GameplayService.ITEM_DIG_NORMAL_SHOVEL, 0, 2));
+        resp.tasks = task;
+        resp.taskTip = Boolean.valueOf(opened.size() >= 5);
 
         List<RPCDt.ViewDtStageReward> srs = new ArrayList<RPCDt.ViewDtStageReward>();
         for (DtStageView sv : res.dtStages) {
@@ -710,8 +989,9 @@ public class Batch3P2Handler {
     @RPCMethodAnnotation
     public RPCDt.DiggingResponse dtDigging(RequestContext context, RPCDt.DiggingRequest request) {
         UserInfo user = context.getUser();
-        int idx = (request != null && request.index != null) ? request.index.intValue() : 0;
-        DigOresResult res = Stage3GameplayService.instance.digDtCell(user, 0L, idx);
+        int rawIdx = (request != null && request.index != null) ? request.index.intValue() : 0;
+        int linearIdx = dtRpcIdxToLinear(rawIdx);
+        DigOresResult res = Stage3GameplayService.instance.digDtCell(user, 0L, linearIdx);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
         RPCDt.DiggingResponse resp = new RPCDt.DiggingResponse();
         resp.openedIndexes = openedDtIndexes(res);

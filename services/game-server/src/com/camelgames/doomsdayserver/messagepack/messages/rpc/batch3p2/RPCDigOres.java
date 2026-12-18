@@ -191,19 +191,92 @@ public class RPCDigOres {
         public Integer gid;
     }
 
-    @MessageAction(action = RPCAction.digMasterBp)
-    public static class BpResponse extends ResponseMessage {
-        @MessageField(name = "buy")
-        public Boolean buy;
-
+    public static class ViewDigBpTier extends MessageBase {
         @MessageField(name = "exp")
         public Integer exp;
 
         @MessageField(name = "r")
         public List<Reward> rewards;
 
+        @MessageField(name = "ar")
+        public List<Reward> advRewards;
+
+        @MessageField(name = "s")
+        public Integer status;
+
+        @MessageField(name = "as")
+        public Integer advStatus;
+
+        @MessageField(name = "i_n")
+        public Boolean isNew;
+    }
+
+    public static class ViewDigBpTask extends MessageBase {
+        @MessageField(name = "tg")
+        public Integer taskId;
+
+        @MessageField(name = "tt")
+        public Integer taskType;
+
+        @MessageField(name = "j")
+        public Integer jumpId;
+
+        @MessageField(name = "tc")
+        public Integer targetCount;
+
+        @MessageField(name = "desc")
+        public String desc;
+
+        @MessageField(name = "cc")
+        public Integer curCount;
+
+        @MessageField(name = "st")
+        public Integer status;
+
+        @MessageField(name = "sc")
+        public Integer score;
+
+        @MessageField(name = "rewards")
+        public List<Reward> rewards;
+    }
+
+    @MessageAction(action = RPCAction.digMasterBp)
+    public static class BpResponse extends ResponseMessage {
+        @MessageField(name = "buy")
+        public Boolean buy;
+
+        @MessageField(name = "re")
+        public Boolean hasRefund;
+
+        @MessageField(name = "exp")
+        public Integer exp;
+
+        @MessageField(name = "confs")
+        public List<ViewDigBpTier> confs;
+
+        @MessageField(name = "tasks")
+        public List<ViewDigBpTask> tasks;
+
+        @MessageField(name = "ttl")
+        public Long taskTimeLeft;
+
+        @MessageField(name = "si")
+        public List<Reward> specialShowIcon;
+
+        @MessageField(name = "ss")
+        public List<Reward> specialShowTop;
+
+        @MessageField(name = "r")
+        public List<Reward> rewards;
+
+        @MessageField(name = "rewards")
+        public List<Reward> rewardsList;
+
         @MessageField(name = "d")
         public ViewDigDetail detail;
+
+        @MessageField(name = "detail")
+        public ViewDigDetail detailObj;
     }
 
     @MessageAction(action = RPCAction.digMasterScoreReward)

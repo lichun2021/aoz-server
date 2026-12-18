@@ -2797,8 +2797,13 @@ public class ActivityHandler {
         Long activityId = request.activityId;
         List<Integer> removeIds = request.removeIds;
         UserInfo user = context.getUser();
-        ActivityBaseConf conf = ActivityConfManager.instance.getActivityBaseConf(activityId);
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityNoExists, "activityId:" + activityId + " no conf");
+        ActivityBaseConf conf = (activityId == null) ? null : ActivityConfManager.instance.getActivityBaseConf(activityId);
+        if (conf == null) {
+            // 1.3.885 EntryHub synthetic/batch activities are managed outside legacy ActivityConfManager;
+            // treat removeNewTips as a clean no-op instead of returning ErrorActivityNoExists (code 202).
+            CommonResponse.getUpdate(user.getId()).newActTips = ActivityTipService.getNewTips(user.getId());
+            return new RPCRemoveNewTips.Response();
+        }
         ActivityType type = conf.getType();
         switch (type) {
             case AllianceTreasure:

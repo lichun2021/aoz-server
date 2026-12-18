@@ -1,6 +1,7 @@
 package com.camelgames.doomsdayserver.rpc.impl;
 
 import com.camelgames.Assertion;
+import com.camelgames.doomsdayserver.GameEnums.TaskStatus;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.activity.user.UserUraniumWishCard;
@@ -9,6 +10,8 @@ import com.camelgames.doomsdayserver.configs.UraniumWishCardActivityConf;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCUraniumWishCardClearTips;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCUraniumWishCardMakeWish;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCUraniumWishCardQueryInfo;
+import com.camelgames.doomsdayserver.messagepack.messages.view.ViewUraniumWishCardDailyTask;
+import com.camelgames.doomsdayserver.messagepack.messages.view.ViewUraniumWishCardTask;
 import com.camelgames.doomsdayserver.rpc.CommonResponse;
 import com.camelgames.doomsdayserver.rpc.RPCAnnotation;
 import com.camelgames.doomsdayserver.rpc.RPCMethodAnnotation;
@@ -18,19 +21,95 @@ import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.RewardService;
 import com.camelgames.doomsdayserver.service.UraniumWishCardActivityService;
 import com.camelgames.doomsdayserver.service.activity.common.UraniumWishCardActivityManager;
+import com.camelgames.messages.MessageBase;
 import com.camelgames.rpc.RPCErrorType;
 import com.google.common.collect.Lists;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
 
 @RPCAnnotation
 public class UraniumWishCardActivityHandler {
+
+    private static final int FALLBACK_DAY_LEN = 7;
+    private static final int FALLBACK_FREE_URANIUM = 100;
+    private static final int FALLBACK_DAILY_URANIUM = 200;
+    private static final int FALLBACK_TASK_URANIUM = 150;
+    private static final ConcurrentHashMap<Long, Boolean> FALLBACK_FREE_CLAIMED = new ConcurrentHashMap<>();
+
+    private List<ViewUraniumWishCardDailyTask> buildFallbackDailyTasks(long userId) {
+        boolean freeClaimed = Boolean.TRUE.equals(FALLBACK_FREE_CLAIMED.get(userId));
+        List<ViewUraniumWishCardDailyTask> list = Lists.newArrayList();
+
+        ViewUraniumWishCardDailyTask freeTask = new ViewUraniumWishCardDailyTask();
+        freeTask.day = 0;
+        freeTask.maxCount = 1;
+        freeTask.itemCount = FALLBACK_FREE_URANIUM;
+        freeTask.count = freeClaimed ? 1 : 0;
+        freeTask.state = freeClaimed ? TaskStatus.rewarded.id() : TaskStatus.unRewarded.id();
+        list.add(freeTask);
+
+        for (int d = 1; d <= FALLBACK_DAY_LEN; d++) {
+            ViewUraniumWishCardDailyTask daily = new ViewUraniumWishCardDailyTask();
+            daily.day = d;
+            daily.maxCount = 1;
+            daily.itemCount = FALLBACK_DAILY_URANIUM;
+            daily.count = 0;
+            daily.state = TaskStatus.unActive.id();
+            list.add(daily);
+        }
+
+        ViewUraniumWishCardDailyTask taskReward = new ViewUraniumWishCardDailyTask();
+        taskReward.day = -1;
+        taskReward.maxCount = 3;
+        taskReward.itemCount = FALLBACK_TASK_URANIUM;
+        taskReward.count = 0;
+        taskReward.state = TaskStatus.unActive.id();
+        list.add(taskReward);
+        return list;
+    }
+
+    private List<ViewUraniumWishCardTask> buildFallbackTasks() {
+        List<ViewUraniumWishCardTask> list = Lists.newArrayList();
+        Object[][] defs = new Object[][] {
+            { 1, 1, "累计登录游戏 $0 天 ($1)", 1, 1, 0, 1 },
+            { 2, 2, "在城市收集资源达到 $0 次 ($1)", 5, 1, 117440737, 1 },
+            { 3, 3, "参与世界探索或击杀丧尸 $0 次 ($1)", 3, 0, 117440755, 1 }
+        };
+        for (Object[] def : defs) {
+            ViewUraniumWishCardTask vt = new ViewUraniumWishCardTask();
+            vt.id = ((Integer) def[0]).intValue();
+            vt.type = ((Integer) def[1]).intValue();
+            vt.desc = (String) def[2];
+            vt.target = ((Integer) def[3]).intValue();
+            vt.count = ((Integer) def[4]).intValue();
+            vt.jumpId = ((Integer) def[5]).intValue();
+            vt.rewardTimes = ((Integer) def[6]).intValue();
+            list.add(vt);
+        }
+        return list;
+    }
 
     @RPCMethodAnnotation
     public RPCUraniumWishCardQueryInfo.Response query(RequestContext context, RPCUraniumWishCardQueryInfo.Request request) {
         UserInfo user = context.getUser();
         UraniumWishCardActivityConf activityConf = UraniumWishCardActivityManager.instance.getCurrentConf();
-        Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d UraniumWishCardActivityConf is null.", user.getId());
+        if (activityConf == null) {
+            boolean freeClaimed = Boolean.TRUE.equals(FALLBACK_FREE_CLAIMED.get(user.getId()));
+            RPCUraniumWishCardQueryInfo.Response response = new RPCUraniumWishCardQueryInfo.Response();
+            response.isPaid = Boolean.FALSE;
+            response.broadcasts = Collections.<MessageBase> emptyList();
+            response.dayLen = FALLBACK_DAY_LEN;
+            response.dailyWishCount = 1;
+            response.rewardMaxCount = 3000;
+            response.count = Integer.valueOf(freeClaimed ? FALLBACK_FREE_URANIUM : 0);
+            response.showTaskIdList = Lists.newArrayList();
+            response.viewDailyTask = buildFallbackDailyTasks(user.getId());
+            response.viewTasks = buildFallbackTasks();
+            CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());
+            return response;
+        }
         UserUraniumWishCard userCard = UraniumWishCardActivityService.instance.getUserUraniumWishCard(user.getId(), activityConf.id());
         // boolean activityValid = activityConf.isTimeValid(Time.nowLong());
         // Assertion.isTrue(activityValid, RPCErrorType.ErrorActivityEnded, "user %d UraniumWishCardActivity is end. user isPaid=%d isMail=%d.", user.getId(), userCard != null && userCard.isPaid() ? 1 : 0, userCard != null && userCard.isMail() ? 1 : 0);
@@ -54,7 +133,23 @@ public class UraniumWishCardActivityHandler {
         // 领奖励
         UserInfo user = context.getUser();
         UraniumWishCardActivityConf activityConf = UraniumWishCardActivityManager.instance.getCurrentConf();
-        Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d UraniumWishCardActivityConf is null.", user.getId());
+        if (activityConf == null) {
+            int type = request != null ? request.type : 1;
+            Assertion.isTrue(type == 1, RPCErrorType.ErrorDataError, "user %d UraniumWishCard fallback requires purchase for type %d", user.getId(), type);
+            Boolean prev = FALLBACK_FREE_CLAIMED.putIfAbsent(user.getId(), Boolean.TRUE);
+            Assertion.isTrue(prev == null, RPCErrorType.ErrorDataError, "user %d already take free reward", user.getId());
+            List<Reward> rewards = Lists.newArrayList();
+            rewards.add(new Reward(GlobalType.itemMagicCrystal, FALLBACK_FREE_URANIUM));
+            RewardService.getInstance().giveRewards(user, rewards);
+            CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());
+            RPCUraniumWishCardMakeWish.Response response = new RPCUraniumWishCardMakeWish.Response();
+            response.viewDailyTask = buildFallbackDailyTasks(user.getId());
+            response.share = false;
+            response.reward = rewards;
+            response.broadcasts = Collections.<MessageBase> emptyList();
+            response.count = FALLBACK_FREE_URANIUM;
+            return response;
+        }
         UserUraniumWishCard userCard = UraniumWishCardActivityService.instance.getOrCreateUserUraniumWishCard(user.getId(), activityConf.id());
         int type = request.type;
         List<Reward> rewards = Lists.newArrayList();
@@ -122,7 +217,10 @@ public class UraniumWishCardActivityHandler {
     public void clearTips(RequestContext context, RPCUraniumWishCardClearTips.Request request) {
         UserInfo user = context.getUser();
         UraniumWishCardActivityConf activityConf = UraniumWishCardActivityManager.instance.getCurrentConf();
-        Assertion.notNull(activityConf, RPCErrorType.ErrorActivityEnded, "user %d UraniumWishCardActivityConf is null.", user.getId());
+        if (activityConf == null) {
+            LoggerService.debug("user {} clear UraniumWishCard tips (fallback)", user.getId());
+            return;
+        }
         UserUraniumWishCard userCard = UraniumWishCardActivityService.instance.getUserUraniumWishCard(user.getId(), activityConf.id());
         Assertion.notNull(userCard, RPCErrorType.ErrorDataError, "user %d UraniumWishCard not paid.", user.getId());
         userCard.getTips().clear();

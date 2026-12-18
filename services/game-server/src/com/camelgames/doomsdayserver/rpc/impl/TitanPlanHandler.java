@@ -29,9 +29,27 @@ public class TitanPlanHandler {
         java.util.List<RPCTitanPlan.ViewTitanPlanPack> packs = new java.util.ArrayList<RPCTitanPlan.ViewTitanPlanPack>();
         java.util.List<RPCTitanPlan.ViewTitanPlanCandidateDays> candList = new java.util.ArrayList<RPCTitanPlan.ViewTitanPlanCandidateDays>();
         int[] packGids = new int[] { 101, 102, 103 };
-        int[] showItems = new int[] { 67239980, 67240272, 67240142 };
+        int[] showItems = new int[] { 67240274, 67240272, 67240142 };
         int[] showReturns = new int[] { 2000, 2500, 3000 };
         String[] prices = new String[] { "$4.99", "$9.99", "$19.99" };
+        // Real verified items from conf/item.xml: {gid, level, baseCount}
+        int[][][] packDailyPools = new int[][][] {
+            {
+                { 67174408, 0, 100 }, { 67240022, 1, 4 }, { 67240110, 1, 5 }, { 67240036, 1, 4 },
+                { 67240179, 1, 1 },   { 67240092, 1, 5 }, { 67240177, 1, 3 }, { 67240064, 1, 4 },
+                { 67240142, 1, 2 },   { 67240274, 1, 5 }
+            },
+            {
+                { 67174408, 0, 150 }, { 67240078, 1, 4 }, { 67240092, 2, 3 }, { 67240022, 2, 2 },
+                { 67240179, 1, 2 },   { 67240110, 2, 3 }, { 67240177, 2, 2 }, { 67240064, 1, 6 },
+                { 67240142, 2, 2 },   { 67240272, 2, 3 }
+            },
+            {
+                { 67174408, 0, 220 }, { 67240022, 2, 3 }, { 67240098, 2, 4 }, { 67240078, 2, 2 },
+                { 67240179, 1, 3 },   { 67240233, 1, 1 }, { 67240177, 2, 3 }, { 67240036, 1, 8 },
+                { 67240274, 1, 4 },   { 67240142, 2, 4 }
+            }
+        };
         for (int idx = 0; idx < packGids.length; idx++) {
             int pg = packGids[idx];
             RPCTitanPlan.ViewTitanPlanPack pk = new RPCTitanPlan.ViewTitanPlanPack();
@@ -46,15 +64,20 @@ public class TitanPlanHandler {
             RPCTitanPlan.ViewTitanPlanCandidateDays cd = new RPCTitanPlan.ViewTitanPlanCandidateDays();
             cd.cg = pg;
             cd.days = new java.util.ArrayList<RPCTitanPlan.ViewTitanPlanDailyReward>();
+            int[][] pool = packDailyPools[idx];
             for (int d = 1; d <= 30; d++) {
                 RPCTitanPlan.ViewTitanPlanDailyReward dr = new RPCTitanPlan.ViewTitanPlanDailyReward();
                 dr.day = d;
                 dr.unlocked = Boolean.valueOf(d <= v.currentDay);
                 dr.claimed = Boolean.valueOf(((res.claimedDaysMask >> (d - 1)) & 1) != 0);
                 dr.rewards = new java.util.ArrayList<com.camelgames.doomsdayserver.bean.Reward>();
-                int itemGid = (d % 5 == 0) ? showItems[idx] : (d % 2 == 0 ? 67240274 : 67239980);
-                int cnt = (d % 5 == 0) ? 5 : (d % 2 == 0 ? 2 : 1);
-                dr.rewards.add(new com.camelgames.doomsdayserver.bean.Reward(itemGid, 0, cnt));
+                int[] pick = pool[(d - 1) % pool.length];
+                int tierMult = 1 + ((d - 1) / 10);
+                int cnt = (pick[0] == 67174408) ? (pick[2] + (d - 1) * 10) : (pick[2] * tierMult);
+                dr.rewards.add(new com.camelgames.doomsdayserver.bean.Reward(pick[0], pick[1], cnt));
+                if (d % 5 == 0) {
+                    dr.rewards.add(new com.camelgames.doomsdayserver.bean.Reward(showItems[idx], 1, 2 + (d / 5)));
+                }
                 cd.days.add(dr);
             }
             candList.add(cd);

@@ -1230,10 +1230,10 @@ public class Batch5GameplayAService {
             ShootTargetResult res = buildShootTargetResult(st, true, "OK", null, null, false);
             @SuppressWarnings("unchecked")
             List<Map<String, Object>> rows = jdbc().queryForList(
-                    "SELECT r.user_id, r.score, COALESCE(u.name, '') AS user_name " +
+                    "SELECT r.user_id, r.draw_loop, r.score, COALESCE(u.name, '') AS user_name " +
                     "FROM user_shoot_target r LEFT JOIN user_info u ON u.id = r.user_id " +
                     "WHERE r.act_id = ? AND r.score > 0 " +
-                    "ORDER BY r.score DESC, r.draw_loop DESC, r.user_id ASC LIMIT 50",
+                    "ORDER BY r.draw_loop DESC, r.score DESC, r.user_id ASC LIMIT 50",
                     new Object[] { st.actId });
             int idx = 1;
             if (rows != null) {
@@ -1243,7 +1243,9 @@ public class Batch5GameplayAService {
                     row.uid = ((Number) r.get("user_id")).longValue();
                     String nm = (r.get("user_name") != null) ? String.valueOf(r.get("user_name")) : "";
                     row.name = nm.isEmpty() ? ("Commander#" + row.uid) : nm;
-                    row.score = ((Number) r.get("score")).longValue();
+                    long drawLoop = (r.get("draw_loop") instanceof Number)
+                            ? ((Number) r.get("draw_loop")).longValue() : 1L;
+                    row.score = Math.max(1L, drawLoop);
                     row.serverId = ConstantConfig.server_id;
                     res.ranks.add(row);
                     if (row.uid == user.getId()) {
@@ -1255,14 +1257,14 @@ public class Batch5GameplayAService {
                 ActivityRankRow self = new ActivityRankRow();
                 self.uid = user.getId();
                 self.name = safeUserName(user);
-                self.score = st.score;
+                self.score = Math.max(1L, (long) st.drawLoop);
                 self.serverId = ConstantConfig.server_id;
                 if (st.score > 0L) {
                     @SuppressWarnings("unchecked")
                     List<Map<String, Object>> cntRows = jdbc().queryForList(
                             "SELECT COUNT(*) AS ahead FROM user_shoot_target " +
-                            "WHERE act_id = ? AND (score > ? OR (score = ? AND user_id < ?))",
-                            new Object[] { st.actId, st.score, st.score, user.getId() });
+                            "WHERE act_id = ? AND score > 0 AND (draw_loop > ? OR (draw_loop = ? AND (score > ? OR (score = ? AND user_id < ?))))",
+                            new Object[] { st.actId, st.drawLoop, st.drawLoop, st.score, st.score, user.getId() });
                     int ahead = (cntRows != null && !cntRows.isEmpty() && cntRows.get(0).get("ahead") instanceof Number)
                             ? ((Number) cntRows.get(0).get("ahead")).intValue() : 0;
                     self.rank = ahead + 1;

@@ -8,6 +8,7 @@ import com.camelgames.doomsdayserver.messagepack.messages.ResponseMessage;
 import com.camelgames.messages.MessageAction;
 import com.camelgames.messages.MessageBase;
 import com.camelgames.messages.MessageField;
+import com.camelgames.messages.view.ViewUserSimple;
 import com.camelgames.rpc.RPCAction;
 
 /**
@@ -111,6 +112,25 @@ public class RPCArmsRace {
         public Integer level;
     }
 
+    public static class ViewArmsRaceRankInfo extends MessageBase {
+        @MessageField(name = "l_r")
+        public List<ViewUserSimple> rankList;
+
+        @MessageField(name = "r")
+        public ViewUserSimple selfRank;
+    }
+
+    public static class ViewArmsRaceRankReward extends MessageBase {
+        @MessageField(name = "st_r")
+        public Integer startRank;
+
+        @MessageField(name = "end_r")
+        public Integer endRank;
+
+        @MessageField(name = "rwds")
+        public List<Reward> rewards;
+    }
+
     @MessageAction(action = RPCAction.armsRaceInfo)
     public static class InfoRequest extends RequestMessage {
     }
@@ -134,6 +154,15 @@ public class RPCArmsRace {
 
         @MessageField(name = "tasks")
         public List<ViewArmsRaceTask> tasks;
+
+        @MessageField(name = "sdul")
+        public List<ViewArmsRaceInfo> schedule;
+
+        @MessageField(name = "rs")
+        public ViewArmsRaceRankInfo rankInfo;
+
+        @MessageField(name = "rr_conf")
+        public List<ViewArmsRaceRankReward> rankRewards;
     }
 
     @MessageAction(action = RPCAction.armsRaceScoreRewards)

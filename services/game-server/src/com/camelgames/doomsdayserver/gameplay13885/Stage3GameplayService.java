@@ -71,10 +71,11 @@ public class Stage3GameplayService {
 
     public static final int PINBALL_DRAW_COST_MOJO = 50;
     public static final int PINBALL_BP_UNLOCK_COST_MOJO = 300;
+    public static final int[] PINBALL_TIMES_THRESHOLDS = new int[] { 5, 15, 30, 50, 100 };
 
     public static final int DIG_COST_MOJO = 30;
     public static final int DIG_BP_UNLOCK_COST_MOJO = 300;
-    public static final int DIG_GRID_SIZE = 5;
+    public static final int DIG_GRID_SIZE = 6;
     public static final int DT_GRID_CELLS = 16;
 
     public static final int TLOUS_MAX_DAILY_ATTEMPTS = 20;
@@ -202,7 +203,8 @@ public class Stage3GameplayService {
                         JSONObject lo = lvArr.getJSONObject(i);
                         SheepLevelDef d = new SheepLevelDef();
                         d.levelId = lo.getIntValue("levelId");
-                        d.name = lo.getString("name");
+                        String rawLvName = lo.getString("name");
+                        d.name = (rawLvName != null) ? rawLvName.replace("羊群", "末日消消") : ("第" + d.levelId + "关");
                         d.pairCount = Math.max(2, lo.getIntValue("pairCount"));
                         d.rewards = parseRewardArray(lo.getJSONArray("rewards"),
                                 Collections.singletonList(new Reward(GlobalType.freeMojo, 50)));
@@ -216,7 +218,8 @@ public class Stage3GameplayService {
                         JSONObject qo = qArr.getJSONObject(i);
                         SheepQuestDef d = new SheepQuestDef();
                         d.taskId = qo.getIntValue("taskId");
-                        d.name = qo.getString("name");
+                        String rawQName = qo.getString("name");
+                        d.name = (rawQName != null) ? rawQName.replace("羊群关卡消除", "末日消消关卡挑战").replace("羊群", "末日消消") : ("任务" + d.taskId);
                         d.target = Math.max(1, qo.getIntValue("target"));
                         d.rewards = parseRewardArray(qo.getJSONArray("rewards"),
                                 Collections.singletonList(new Reward(Batch2GameplayService.ITEM_BUILD_SPEED_5M, 0, 2)));
@@ -384,7 +387,7 @@ public class Stage3GameplayService {
     private void initFallbackConfs() {
         sheepLevels.clear();
         sheepQuests.clear();
-        String[] lvNames = new String[] { "第一关·破晓试炼", "第二关·废墟迷局", "第三关·终极羊群" };
+        String[] lvNames = new String[] { "第一关·破晓试炼", "第二关·废墟迷局", "第三关·末日决战" };
         for (int i = 1; i <= 3; i++) {
             SheepLevelDef d = new SheepLevelDef();
             d.levelId = i;
@@ -395,7 +398,7 @@ public class Stage3GameplayService {
                     new Reward(Batch2GameplayService.ITEM_BUILD_SPEED_5M, 0, i));
             sheepLevels.add(d);
         }
-        String[] qNames = new String[] { "完成1次羊群关卡消除", "累计通关1个关卡", "累计通关3个关卡" };
+        String[] qNames = new String[] { "完成1次末日消消关卡挑战", "累计通关1个关卡", "累计通关3个关卡" };
         int[] qTargets = new int[] { 1, 1, 3 };
         for (int i = 1; i <= 3; i++) {
             SheepQuestDef q = new SheepQuestDef();
@@ -696,6 +699,7 @@ public class Stage3GameplayService {
         public int tickets;
         public int score;
         public int drawCount;
+        public int pinballTimesClaimedMask;
         public boolean bpUnlocked;
         public boolean tutorialDone;
         public int drawCostMojo = PINBALL_DRAW_COST_MOJO;
@@ -1420,6 +1424,7 @@ public class Stage3GameplayService {
         res.tickets = st.tickets;
         res.score = st.score;
         res.drawCount = st.drawCount;
+        res.pinballTimesClaimedMask = (st.scoreClaimedMask >>> 16);
         res.bpUnlocked = st.bpUnlocked;
         res.tutorialDone = st.tutorialDone;
         if (granted != null) res.grantedRewards.addAll(granted);
@@ -1541,6 +1546,33 @@ public class Stage3GameplayService {
                     idx = i;
                     def = pinballScoreRewards.get(i);
                     break;
+                }
+            }
+            if (def == null && opType == 1) {
+                int timeIdx = -1;
+                for (int i = 0; i < PINBALL_TIMES_THRESHOLDS.length; i++) {
+                    if (PINBALL_TIMES_THRESHOLDS[i] == score) {
+                        timeIdx = i;
+                        break;
+                    }
+                }
+                if (timeIdx >= 0) {
+                    int bitIdx = 16 + timeIdx;
+                    if (isBitSet(st.scoreClaimedMask, bitIdx)) {
+                        return buildPinballResult(st, false, null, "该次数里程碑奖励已领取", false);
+                    }
+                    int needTimes = PINBALL_TIMES_THRESHOLDS[timeIdx];
+                    if (st.drawCount < needTimes) {
+                        return buildPinballResult(st, false, null,
+                                "累计发射次数不足（当前 " + st.drawCount + "，需要 " + needTimes + "）", false);
+                    }
+                    List<Reward> timeRewards = Arrays.asList(
+                            new Reward(GlobalType.freeMojo, 50 + timeIdx * 40),
+                            new Reward(Batch2GameplayService.ITEM_COMMON_SPEED_5M, 0, 2 + timeIdx));
+                    RewardService.getInstance().giveRewards(user, timeRewards);
+                    st.scoreClaimedMask |= (1 << bitIdx);
+                    savePinball(st);
+                    return buildPinballResult(st, true, timeRewards, "领取弹珠次数里程碑奖励成功", false);
                 }
             }
             if (def == null) {
@@ -1704,9 +1736,9 @@ public class Stage3GameplayService {
         List<DigCellView> list = new ArrayList<DigCellView>();
         int[] ores = new int[] { 1, 2, 1, 3, 4 };
         int[] scores = new int[] { 20, 35, 20, 50, 80 };
-        for (int y = 0; y < DIG_GRID_SIZE; y++) {
-            for (int x = 0; x < DIG_GRID_SIZE; x++) {
-                int idx = (x + y + layerSeed) % ores.length;
+        for (int y = 1; y <= DIG_GRID_SIZE; y++) {
+            for (int x = 1; x <= DIG_GRID_SIZE; x++) {
+                int idx = ((x - 1) + (y - 1) + layerSeed) % ores.length;
                 DigCellView c = new DigCellView();
                 c.x = x;
                 c.y = y;
@@ -1766,8 +1798,19 @@ public class Stage3GameplayService {
             st.depth = ((Number) r.get("depth")).intValue();
             st.score = ((Number) r.get("score")).intValue();
             st.grid = parseDigGrid((String) r.get("grid_json"));
-            if (st.grid.size() != DIG_GRID_SIZE * DIG_GRID_SIZE) {
+            boolean needRegen = (st.grid.size() != DIG_GRID_SIZE * DIG_GRID_SIZE);
+            if (!needRegen) {
+                for (DigCellView c : st.grid) {
+                    if (c.x < 1 || c.x > DIG_GRID_SIZE || c.y < 1 || c.y > DIG_GRID_SIZE) {
+                        needRegen = true;
+                        break;
+                    }
+                }
+            }
+            if (needRegen) {
                 st.grid = createFreshDigGrid(st.depth);
+                jdbc().update("UPDATE user_dig_ores SET grid_json = ? WHERE user_id = ? AND act_id = ?",
+                        new Object[] { JSON.toJSONString(st.grid), uid, effAid });
             }
             st.bpUnlocked = ((Number) r.get("bp_unlocked")).intValue() != 0;
             st.bpClaimedMask = ((Number) r.get("bp_claimed_mask")).intValue();
@@ -1915,7 +1958,14 @@ public class Stage3GameplayService {
     public DigOresResult clickDigCell(UserInfo user, long actId, int x, int y, int mode) {
         synchronized (lockFor(user.getId())) {
             DigState st = loadOrCreateDig(user.getId(), actId);
-            if (x < 0 || x >= DIG_GRID_SIZE || y < 0 || y >= DIG_GRID_SIZE) {
+            int effX = x;
+            int effY = y;
+            // Backward compatibility for legacy 0-based callers (e.g. y=0, x=0..4 -> x=1..5, y=1)
+            if (effY == 0 && effX >= 0 && effX < DIG_GRID_SIZE) {
+                effX = effX + 1;
+                effY = 1;
+            }
+            if (effX < 1 || effX > DIG_GRID_SIZE || effY < 1 || effY > DIG_GRID_SIZE) {
                 return buildDigResult(st, false, null, "非法的坐标 x=" + x + " y=" + y, false);
             }
             if (mode < 1 || mode > 3) {
@@ -1923,7 +1973,7 @@ public class Stage3GameplayService {
             }
             DigCellView target = null;
             for (DigCellView c : st.grid) {
-                if (c.x == x && c.y == y) {
+                if (c.x == effX && c.y == effY) {
                     target = c;
                     break;
                 }
