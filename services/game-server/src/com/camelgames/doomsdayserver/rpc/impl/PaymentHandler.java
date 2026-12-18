@@ -235,6 +235,10 @@ public class PaymentHandler {
                     user.getLoginChannel());
         }
         String confKey = PaymentService.instance.getUserPaymentConfKey(user.getId(), request.gid);
+        if (PaymentConfManager.instance.getPaymentConf(confKey) == null
+                && com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled()) {
+            return com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.instance.createSandboxOrder(user, request);
+        }
         PaymentType payType = PaymentConfManager.instance.getPaymentType(confKey);
         if (ValveManager.instance.isOpenCamelAppGalleryDaiChong()) {
             if (payType != PaymentType.aozCoin) {

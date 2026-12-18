@@ -37,9 +37,15 @@ public class UraniumWishCardActivityHandler {
     private static final int FALLBACK_DAILY_URANIUM = 200;
     private static final int FALLBACK_TASK_URANIUM = 150;
     private static final ConcurrentHashMap<Long, Boolean> FALLBACK_FREE_CLAIMED = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<Long, Boolean> FALLBACK_PAID = new ConcurrentHashMap<>();
+
+    public static void markFallbackPaid(long userId) {
+        FALLBACK_PAID.put(userId, Boolean.TRUE);
+    }
 
     private List<ViewUraniumWishCardDailyTask> buildFallbackDailyTasks(long userId) {
         boolean freeClaimed = Boolean.TRUE.equals(FALLBACK_FREE_CLAIMED.get(userId));
+        boolean paid = Boolean.TRUE.equals(FALLBACK_PAID.get(userId));
         List<ViewUraniumWishCardDailyTask> list = Lists.newArrayList();
 
         ViewUraniumWishCardDailyTask freeTask = new ViewUraniumWishCardDailyTask();
@@ -56,7 +62,7 @@ public class UraniumWishCardActivityHandler {
             daily.maxCount = 1;
             daily.itemCount = FALLBACK_DAILY_URANIUM;
             daily.count = 0;
-            daily.state = TaskStatus.unActive.id();
+            daily.state = paid ? TaskStatus.unRewarded.id() : TaskStatus.unActive.id();
             list.add(daily);
         }
 
@@ -97,8 +103,9 @@ public class UraniumWishCardActivityHandler {
         UraniumWishCardActivityConf activityConf = UraniumWishCardActivityManager.instance.getCurrentConf();
         if (activityConf == null) {
             boolean freeClaimed = Boolean.TRUE.equals(FALLBACK_FREE_CLAIMED.get(user.getId()));
+            boolean paid = Boolean.TRUE.equals(FALLBACK_PAID.get(user.getId()));
             RPCUraniumWishCardQueryInfo.Response response = new RPCUraniumWishCardQueryInfo.Response();
-            response.isPaid = Boolean.FALSE;
+            response.isPaid = Boolean.valueOf(paid);
             response.broadcasts = Collections.<MessageBase> emptyList();
             response.dayLen = FALLBACK_DAY_LEN;
             response.dailyWishCount = 1;

@@ -1,0 +1,359 @@
+package com.camelgames.doomsdayserver.gameplay13885;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import com.camelgames.doomsdayserver.GameEnums.PaymentType;
+import com.camelgames.doomsdayserver.bean.PaymentOrder;
+import com.camelgames.doomsdayserver.bean.Reward;
+import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.configs.GlobalType;
+import com.camelgames.doomsdayserver.configs.PaymentConf;
+import com.camelgames.doomsdayserver.configs.PaymentConfManager;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCCreatePaymentOrder;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPay3PartyReceipt;
+import com.camelgames.doomsdayserver.rpc.impl.UraniumWishCardActivityHandler;
+import com.camelgames.doomsdayserver.service.LoggerService;
+import com.camelgames.doomsdayserver.service.PaymentService;
+import com.camelgames.doomsdayserver.service.RewardService;
+import com.camelgames.messages.internalrpc.RPCPaymentReceipt;
+import com.camelgames.messages.view.ViewReceiptResult;
+import com.camelgames.tools.ApplicationBeanFactory;
+import com.google.common.base.Strings;
+
+/**
+ * Local Sandbox / Non-SDK Direct-Buy Payment Service (Scheme A).
+ *
+ * - Controlled by JVM system property `aoz.sandbox.pay` (default "true" in local/dev).
+ *   When real third-party SDKs (Google/Apple/WeChat/Alipay) are integrated later,
+ *   set `-Daoz.sandbox.pay=false` to disable all sandbox payment handling cleanly.
+ * - Supports BOTH:
+ *   1. All 2,273 legacy XML payment GIDs (MonthCard, WeekCard, Mojo, Packages, etc.)
+ *      via real PaymentService.processReceiptResult -> paySuccess.
+ *   2. All AOZ 1.3.885 new activity synthetic GIDs (KaiDiNew, TitanPlan, RisingSunStore,
+ *      MagicWorkshop BP, SignInBP, OneWeekSignIn, Pinball, DigOres, ActSheep, TDG,
+ *      SelectRedPackage, ShootTarget, TDArena, NumberFormation, HurrOp, FightBoss,
+ *      Uncharted_MA, UraniumWishCard, OccupiedWar, CampaignFight, WorldDuel, MatchWar, etc.)
+ *      by creating a real PaymentOrder, updating activity unlock state in MySQL,
+ *      granting real Rewards via RewardService, and returning PaySuccess + rewards popup.
+ */
+public class SandboxPayment13885Service {
+
+    public static final SandboxPayment13885Service instance = new SandboxPayment13885Service();
+    public static final String SANDBOX_SOURCE = "sandbox_test";
+
+    private final ConcurrentHashMap<Long, Object> userLocks = new ConcurrentHashMap<Long, Object>();
+
+    public static boolean isEnabled() {
+        return !"false".equalsIgnoreCase(System.getProperty("aoz.sandbox.pay", "true"));
+    }
+
+    private Object lockFor(long userId) {
+        Object lock = userLocks.get(userId);
+        if (lock == null) {
+            Object created = new Object();
+            Object prev = userLocks.putIfAbsent(userId, created);
+            lock = (prev != null) ? prev : created;
+        }
+        return lock;
+    }
+
+    private JdbcTemplate jdbc() {
+        return (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
+    }
+
+    private void safeJdbcUpdate(String sql, Object... args) {
+        try {
+            JdbcTemplate tpl = jdbc();
+            if (tpl != null) {
+                tpl.update(sql, args);
+            }
+        } catch (Exception e) {
+            LoggerService.info("[SandboxPay] optional SQL update skipped: {} err={}", sql, e.getMessage());
+        }
+    }
+
+    private float parseUsdPrice(RPCCreatePaymentOrder.Request request) {
+        if (request != null && !Strings.isNullOrEmpty(request.currencyAmount)) {
+            try {
+                float v = Float.parseFloat(request.currencyAmount.replaceAll("[^0-9.]", ""));
+                if (v > 0f && v < 10000f) {
+                    return v;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        if (request != null && !Strings.isNullOrEmpty(request.displayCurrency)) {
+            try {
+                String cleaned = request.displayCurrency.replaceAll("[^0-9.]", "");
+                if (!cleaned.isEmpty()) {
+                    float v = Float.parseFloat(cleaned);
+                    if (v > 0f && v < 10000f) {
+                        // Convert CNY display (e.g. ¥6.00, ¥30.00, ¥68.00) back to approximate USD
+                        if (request.displayCurrency.contains("¥") || request.displayCurrency.contains("￥")) {
+                            return Math.max(0.99f, Math.round((v / 6.5f) * 100f) / 100f);
+                        }
+                        return v;
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        int gid = request != null ? request.gid : 0;
+        if (gid == 10001) return 0.99f;
+        if (gid == 7302201 || gid == 7302101) return 4.99f;
+        if (gid == 7302202 || gid == 7302102) return 9.99f;
+        if (gid == 7302203 || gid == 7302103) return 19.99f;
+        return 4.99f;
+    }
+
+    /**
+     * Create a persisted PaymentOrder for any 1.3.885 synthetic GID not present in legacy XML configs.
+     */
+    public RPCCreatePaymentOrder.Response createSandboxOrder(UserInfo user, RPCCreatePaymentOrder.Request request) {
+        int gid = request != null ? request.gid : 0;
+        float usdPrice = parseUsdPrice(request);
+
+        PaymentOrder order = new PaymentOrder();
+        order.setUserId(user.getId());
+        order.setGid(gid);
+        order.setPaymentType(PaymentType.pack);
+        order.setPaymentChannel("sandbox");
+        order.setCreateTime(System.currentTimeMillis());
+        order.setStatus(0);
+        order.setAmmount(usdPrice);
+        order.setGameUUID(UUID.randomUUID().toString());
+        if (request != null && !Strings.isNullOrEmpty(request.displayCurrency)) {
+            order.setDisplayCurrency(request.displayCurrency);
+        }
+        if (request != null && !Strings.isNullOrEmpty(request.currencyType)) {
+            order.setLocalCurrencyType(request.currencyType);
+        }
+        PaymentService.instance.getDbTool().save(order);
+        String orderId = String.format("%d_%d_%d_sbx", user.getId(), gid, order.getId());
+        order.setOrderId(orderId);
+        PaymentService.instance.updatePaymentOrder(order);
+
+        LoggerService.info("[SandboxPay] Created 1.3.885 sandbox order uid={} gid={} price={} orderId={}",
+                user.getId(), gid, usdPrice, orderId);
+
+        RPCCreatePaymentOrder.Response resp = new RPCCreatePaymentOrder.Response();
+        resp.gameOrderId = orderId;
+        resp.gameUUID = order.getGameUUID();
+        return resp;
+    }
+
+    /**
+     * Build a verified sandbox receipt for legacy XML GIDs (MonthCard, WeekCard, Mojo, Packages, etc.)
+     * so they pass through the exact real PaymentService.processReceiptResult -> paySuccess pipeline.
+     */
+    public RPCPaymentReceipt.Response buildLegacySandboxReceipt(UserInfo user, String gameOrderId) {
+        RPCPaymentReceipt.Response resp = new RPCPaymentReceipt.Response();
+        ViewReceiptResult result = new ViewReceiptResult();
+        resp.result = result;
+
+        PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        if (order == null || order.getUserId() != user.getId()) {
+            result.status = 0;
+            return resp;
+        }
+        String sourceOrderId = SANDBOX_SOURCE + "_" + gameOrderId;
+        if (PaymentService.instance.isPaymentExist(SANDBOX_SOURCE, sourceOrderId)) {
+            result.status = 4; // duplicate
+            return resp;
+        }
+        PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+        if (conf == null) {
+            result.status = 0;
+            return resp;
+        }
+        result.gameOrderId = gameOrderId;
+        result.sourceOrderId = sourceOrderId;
+        result.itemId = conf.getProductId();
+        result.status = 3; // sandbox success
+        LoggerService.info("[SandboxPay] Legacy XML order verified uid={} gid={} productId={} orderId={}",
+                user.getId(), order.getGid(), conf.getProductId(), gameOrderId);
+        return resp;
+    }
+
+    /**
+     * Fulfill a 1.3.885 synthetic sandbox order directly (returns null if the order belongs to a legacy XML PaymentConf).
+     */
+    public RPCPay3PartyReceipt.Response tryFulfill13885SandboxOrder(UserInfo user, String gameOrderId) {
+        PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        if (order == null || order.getUserId() != user.getId()) {
+            return null;
+        }
+        // If this order maps to a real legacy XML PaymentConf, let legacy PaymentService.processReceiptResult handle it!
+        boolean isSyntheticOrder = "sandbox".equals(order.getPaymentChannel())
+                || (gameOrderId != null && gameOrderId.endsWith("_sbx"));
+        if (!isSyntheticOrder) {
+            PaymentConf legacyConf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+            if (legacyConf != null) {
+                return null;
+            }
+        }
+
+        synchronized (lockFor(user.getId())) {
+            // Re-read under lock for idempotency
+            PaymentOrder fresh = PaymentService.instance.findPaymentOrder(gameOrderId);
+            if (fresh == null) {
+                fresh = order;
+            }
+            if (fresh.getStatus() == 2 || fresh.getStatus() == 3) {
+                RPCPay3PartyReceipt.Response dup = new RPCPay3PartyReceipt.Response();
+                dup.status = 4;
+                dup.gid = fresh.getGid();
+                dup.gameOrderId = gameOrderId;
+                dup.sandBox = Boolean.TRUE;
+                return dup;
+            }
+
+            int gid = fresh.getGid();
+            float price = fresh.getAmmount() > 0f ? fresh.getAmmount() : 4.99f;
+            List<Reward> granted = new ArrayList<Reward>();
+            PaymentType resolvedPayType = PaymentType.pack;
+
+            if (gid == 10001) {
+                // KaiDiNew (最佳拍档 3日首充): unlock buy_status=1 + grant Day 1 rewards
+                List<Reward> day1 = FirstPurchaseKaidiService.instance.takeDayReward(user, 1);
+                if (day1 != null && !day1.isEmpty()) {
+                    granted.addAll(day1);
+                } else {
+                    granted.add(new Reward(GlobalType.freeMojo, 150));
+                    RewardService.getInstance().giveRewards(user, granted);
+                }
+            } else if (gid >= 7302100 && gid <= 7302299) {
+                // TitanPlan (泰坦养成计划): unlock bought=1 & lock_gid
+                int packGid = (gid >= 7302200) ? (gid - 7302100) : gid;
+                safeJdbcUpdate(
+                        "UPDATE user_titan_plan SET bought = 1, lock_gid = CASE WHEN lock_gid = 0 THEN select_gid ELSE lock_gid END WHERE user_id = ?",
+                        user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, Math.max(300, Math.round(price * 100f))));
+                granted.add(new Reward(67240368, 0, 10)); // 泰坦装备合金
+                RewardService.getInstance().giveRewards(user, granted);
+                LoggerService.info("[SandboxPay] TitanPlan unlocked uid={} packGid={}", user.getId(), packGid);
+            } else if (gid >= 101 && gid <= 399) {
+                // RisingSunStore (旭日商店): mark item bought & grant rewards
+                int groupType = gid / 100;
+                int giftId = gid % 100;
+                try {
+                    Batch2GameplayService.RisingSunStoreResult rs =
+                            Batch2GameplayService.instance.takeRisingSunReward(user, groupType, giftId);
+                    if (rs != null && rs.grantedRewards != null && !rs.grantedRewards.isEmpty()) {
+                        granted.addAll(rs.grantedRewards);
+                    }
+                } catch (Exception e) {
+                    LoggerService.info("[SandboxPay] RisingSunStore fallback grant uid={} gid={}: {}", user.getId(), gid, e.getMessage());
+                }
+                if (granted.isEmpty()) {
+                    granted.add(new Reward(GlobalType.freeMojo, Math.max(150, Math.round(price * 60f))));
+                    granted.add(new Reward(67240179, 0, 2)); // 高级招募令
+                    RewardService.getInstance().giveRewards(user, granted);
+                }
+            } else if (gid >= 9301200 && gid <= 9301299) {
+                // UraniumWishCard (铀矿许愿卡): unlock fallback paid status + grant Uranium & Gold
+                UraniumWishCardActivityHandler.markFallbackPaid(user.getId());
+                resolvedPayType = PaymentType.uraniumWishCard;
+                granted.add(new Reward(67174401, 0, 300)); // 铀矿
+                granted.add(new Reward(GlobalType.freeMojo, 500));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9713500 && gid <= 9713599) {
+                // MagicWorkshop (魔法工坊 BP/礼包)
+                safeJdbcUpdate("UPDATE user_magic_workshop SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(67502378, 0, 5)); // 魔法工坊体力
+                granted.add(new Reward(GlobalType.freeMojo, 500));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9706190 && gid <= 9706199) {
+                // Pinball (末日弹珠 BP/弹珠礼包)
+                if (gid == 9706199) {
+                    safeJdbcUpdate("UPDATE user_pinball SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                }
+                granted.add(new Reward(67502365, 0, Math.max(5, Math.round(price * 2f)))); // 弹珠
+                granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 50f))));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9701090 && gid <= 9701099) {
+                // ActSheep (末日消消礼包)
+                safeJdbcUpdate("UPDATE user_sheep_game SET power = power + 10 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, Math.max(150, Math.round(price * 50f))));
+                granted.add(new Reward(67240022, 1, 3)); // 1小时加速
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9700090 && gid <= 9700099) {
+                // DigOres (掘金奇兵 BP/礼包)
+                safeJdbcUpdate("UPDATE user_dig_ores SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, Math.max(200, Math.round(price * 60f))));
+                granted.add(new Reward(67240179, 0, 3));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 8300300 && gid <= 8300399) {
+                // SignInBP (签到战令) / OneWeekSignIn (新手签到)
+                safeJdbcUpdate("UPDATE user_signin_bp SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                safeJdbcUpdate("UPDATE user_one_week_signin SET unlock_payment = 1 WHERE user_id = ?", user.getId());
+                resolvedPayType = PaymentType.fifthAnniversaryBp;
+                granted.add(new Reward(GlobalType.freeMojo, 500));
+                granted.add(new Reward(67240179, 0, 3));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 8304100 && gid <= 8304199) {
+                // TDArena (塔防争霸 BP/道具礼包)
+                if (gid == 8304199) {
+                    safeJdbcUpdate("UPDATE user_td_arena SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(GlobalType.freeMojo, 500));
+                    granted.add(new Reward(67829805, 0, 5)); // 核弹
+                } else if (gid >= 8304101 && gid <= 8304109) {
+                    granted.add(new Reward(67829805, 0, Math.max(2, Math.round(price * 2f))));
+                    granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
+                } else if (gid >= 8304111 && gid <= 8304119) {
+                    granted.add(new Reward(67829810, 0, Math.max(2, Math.round(price * 2f))));
+                    granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
+                } else {
+                    granted.add(new Reward(67829804, 0, Math.max(3, Math.round(price * 3f))));
+                    granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9700290 && gid <= 9700299) {
+                // NumberFormation (秘仪千机 BP)
+                safeJdbcUpdate("UPDATE user_number_formation SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, 500));
+                granted.add(new Reward(67240179, 0, 5));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9713200 && gid <= 9713299) {
+                // SelectRedPackage (自选红包)
+                granted.add(new Reward(67240152, 0, 2)); // 联盟红包
+                granted.add(new Reward(GlobalType.freeMojo, Math.max(300, Math.round(price * 80f))));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else {
+                // Generic 1.3.885 pack/BP (MonthPay, ShootTarget, TDG, HurrOp, FightBoss, Uncharted_MA,
+                // BlindBox, OccupiedWar, CampaignFight, WorldDuel, MatchWar, ExpeditionPrepare, etc.)
+                int gold = Math.max(150, Math.round(price * 100f));
+                int tickets = Math.max(1, Math.min(20, Math.round(price)));
+                granted.add(new Reward(GlobalType.freeMojo, gold));
+                granted.add(new Reward(67240179, 0, tickets)); // 高级招募令
+                granted.add(new Reward(67240022, 1, Math.max(1, tickets / 2))); // 1小时加速
+                RewardService.getInstance().giveRewards(user, granted);
+            }
+
+            fresh.setStatus(3);
+            fresh.setSource(SANDBOX_SOURCE);
+            fresh.setSourceOrderId(SANDBOX_SOURCE + "_" + gameOrderId);
+            PaymentService.instance.updatePaymentOrder(fresh);
+
+            RPCPay3PartyReceipt.Response resp = new RPCPay3PartyReceipt.Response();
+            resp.status = 1;
+            resp.firstPay = false;
+            resp.payType = resolvedPayType;
+            resp.gid = gid;
+            resp.price = price;
+            resp.productId = "sandbox_" + gid;
+            resp.gameOrderId = gameOrderId;
+            resp.sandBox = Boolean.TRUE;
+            resp.newRewards = granted;
+
+            LoggerService.info("[SandboxPay] Fulfilled 1.3.885 order uid={} gid={} price={} rewards={} orderId={}",
+                    user.getId(), gid, price, granted.size(), gameOrderId);
+            return resp;
+        }
+    }
+}

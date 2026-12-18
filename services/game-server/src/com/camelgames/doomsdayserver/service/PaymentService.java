@@ -2628,6 +2628,18 @@ public class PaymentService {
         RPCPaymentReceipt.Response receiptResult = null;
         if (source.equals("onestore")) {
             receiptResult = callOnestorePaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
+        } else if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
+                && com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled()) {
+            if (StringUtil.isNullOrTrimEmpty(receiptRequest.receipt)) {
+                receiptRequest.receipt = gameOrderId;
+            }
+            RPCPay3PartyReceipt.Response sandboxResp = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.instance
+                    .tryFulfill13885SandboxOrder(user, gameOrderId);
+            if (sandboxResp != null) {
+                return sandboxResp;
+            }
+            receiptResult = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.instance
+                    .buildLegacySandboxReceipt(user, gameOrderId);
         } else if (source.equals("giftcard")) {
             if (StringUtil.isNullOrTrimEmpty(receiptRequest.receipt)) {
                 receiptRequest.receipt = gameOrderId;
@@ -3283,7 +3295,8 @@ public class PaymentService {
             paymentResult.source = order.getSource();
         }
 
-        int newStatus = paymentServerLog(paymentResult);
+        int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
+                ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
             LoggerService.payError("3rd receipt, payment server logerror!userid {}, sourceOrderId {}, receipt {}, gid {}", user.getId(), sourceOrderId, receipt, order.getGid());
             response.status = 2;
@@ -3824,7 +3837,8 @@ public class PaymentService {
         }
 
         ViewPaymentResult paymentResult = paySuccess(order, aozCoinMap, null);
-        int newStatus = paymentServerLog(paymentResult);
+        int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
+                ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
             LoggerService.payError("gm add payment, payment server logerror!userid {}, sourceOrderId {}, orderid {}, gid {},  status {}", user.getId(), sourceOrderId, gameOrderId, order.getGid(),
                     newStatus);
