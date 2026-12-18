@@ -12,9 +12,19 @@ import com.camelgames.doomsdayserver.configs.fifthanniversary.FifthAnniversaryBp
 import com.camelgames.doomsdayserver.configs.fifthanniversary.FifthAnniversaryGiveFlowerConf;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerMilestoneView;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerRankRow;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerRecordRow;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerResult;
+import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.GiveFlowerSearchRow;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.SignInBpDayView;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.SignInBpResult;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewFifthAnniversaryMileStone;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewFifthAnniversaryMileStoneTask;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerItem;
+import com.camelgames.doomsdayserver.messagepack.messages.view.fifthAnniversary.ViewGiveFlowerRankReward;
+import com.camelgames.doomsdayserver.world.WorldAlliance;
+import com.camelgames.doomsdayserver.world.WorldAllianceManager;
+import com.camelgames.doomsdayserver.world.WorldUser;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerDBToolManager;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerService;
 import com.camelgames.doomsdayserver.giveflower.GiveFlowerTickerService;
@@ -202,24 +212,179 @@ public class FifthAnniversaryActivityHandler {
         return response;
     }
 
+    private List<ViewGiveFlowerItem> buildFallbackGiveFlowerItems() {
+        List<ViewGiveFlowerItem> items = Lists.newArrayList();
+        int[][] defs = new int[][] {
+            { 486539266, 1, 67502354, 10, 0 },   // 跃动爱心 (爱心礼物)
+            { 486539267, 10, 67502349, 10, 0 },  // 魔力棒棒糖 (鲜花币)
+            { 486539268, 50, 67502349, 50, 0 },  // 甜心巧克力 (鲜花币)
+            { 486539269, 200, 67502349, 200, 0 },// 紫罗兰小熊 (鲜花币)
+            { 486539270, 500, 67502349, 500, 1 },// 华贵皇冠 (鲜花币)
+            { 67502352, 1, 67502352, 1000, 2 }   // 超级火箭 (超级火箭礼物)
+        };
+        for (int[] d : defs) {
+            ViewGiveFlowerItem it = new ViewGiveFlowerItem();
+            it.gid = Integer.valueOf(d[0]);
+            it.iconName = "icon_" + d[0];
+            it.cost = Integer.valueOf(d[1]);
+            it.costItemGid = Integer.valueOf(d[2]);
+            it.charm = Integer.valueOf(d[3]);
+            it.notice = Integer.valueOf(d[4]);
+            items.add(it);
+        }
+        return items;
+    }
+
+    private List<ViewGiveFlowerRankReward> buildFallbackGiveFlowerRankRewards() {
+        List<ViewGiveFlowerRankReward> list = Lists.newArrayList();
+        int[][] tiers = new int[][] {
+            { 1, 1, 5000, 20 },
+            { 2, 2, 3000, 12 },
+            { 3, 3, 2000, 8 },
+            { 4, 10, 1000, 5 },
+            { 11, 50, 500, 2 }
+        };
+        for (int[] t : tiers) {
+            ViewGiveFlowerRankReward rr = new ViewGiveFlowerRankReward();
+            rr.startIndex = t[0];
+            rr.endIndex = t[1];
+            List<Reward> rwds = Lists.newArrayList();
+            if (t[0] == 1) {
+                rwds.add(new Reward(68485123, 1, 1)); // 超级火箭挂饰
+            }
+            rwds.add(new Reward(GlobalType.freeMojo, t[2]));
+            rwds.add(new Reward(67240179, 0, t[3])); // 高级招募令
+            rr.rewardList = rwds;
+            list.add(rr);
+        }
+        return list;
+    }
+
+    private ViewUserSimple buildFallbackViewUser(long uid, String fallbackName, int rankIndex, long score) {
+        ViewUserSimple v = new ViewUserSimple();
+        v.id = uid;
+        WorldUser wu = WorldUserManager.getInstance().getUserRead(uid);
+        if (wu != null) {
+            v.name = wu.getName();
+            v.icon = wu.getSystemIcon();
+            v.customIcon = wu.getCustomIcon();
+            v.iconBox = wu.getIconBox();
+            v.serverId = wu.getFromServerId() > 0 ? wu.getFromServerId() : ConstantConfig.server_id;
+            if (wu.hasAlliance()) {
+                WorldAlliance wa = WorldAllianceManager.getInstance().getAllianceRead(wu.getAllianceId());
+                if (wa != null) {
+                    v.allianceFullName = wa.getName();
+                    v.allianceShortName = wa.getShortName();
+                }
+            }
+        } else {
+            v.name = (fallbackName != null && !fallbackName.isEmpty()) ? fallbackName : ("Commander" + uid);
+            v.icon = Long.valueOf(1L);
+            v.serverId = ConstantConfig.server_id;
+        }
+        v.commonRankIndex = Integer.valueOf(rankIndex);
+        v.commnRankScore = Long.valueOf(score);
+        return v;
+    }
+
+    private List<ViewUserSimple> toFallbackRankViews(List<GiveFlowerRankRow> rows) {
+        List<ViewUserSimple> out = Lists.newArrayList();
+        if (rows != null) {
+            for (GiveFlowerRankRow r : rows) {
+                out.add(buildFallbackViewUser(r.uid, r.name, r.rank, r.score));
+            }
+        }
+        return out;
+    }
+
+    private ViewUserSimple toFallbackSelfRankView(UserInfo user, List<GiveFlowerRankRow> rows, int selfScore) {
+        int rank = 0;
+        if (rows != null) {
+            for (GiveFlowerRankRow r : rows) {
+                if (r.uid == user.getId()) {
+                    rank = r.rank;
+                    break;
+                }
+            }
+        }
+        return buildFallbackViewUser(user.getId(), user.getName(), rank, selfScore);
+    }
+
+    private int calcNextMilestoneTarget(GiveFlowerResult res) {
+        if (res != null && res.milestones != null) {
+            for (GiveFlowerMilestoneView mv : res.milestones) {
+                if (res.sendScore < mv.threshold) {
+                    return mv.threshold;
+                }
+            }
+            if (!res.milestones.isEmpty()) {
+                return res.milestones.get(res.milestones.size() - 1).threshold;
+            }
+        }
+        return 100;
+    }
+
+    private ViewFifthAnniversaryMileStone buildFallbackMileStone(GiveFlowerResult res) {
+        ViewFifthAnniversaryMileStone ms = new ViewFifthAnniversaryMileStone();
+        int unlockedLv = 0;
+        List<ViewFifthAnniversaryMileStoneTask> tasks = Lists.newArrayList();
+        if (res != null && res.milestones != null) {
+            for (GiveFlowerMilestoneView mv : res.milestones) {
+                if (res.sendScore >= mv.threshold) {
+                    unlockedLv = mv.level;
+                }
+                ViewFifthAnniversaryMileStoneTask t = new ViewFifthAnniversaryMileStoneTask();
+                t.level = mv.level;
+                t.levelRewards = mv.rewards != null ? mv.rewards : Lists.<Reward>newArrayList();
+                t.status = mv.claimed ? 3 : (mv.canClaim ? 2 : 1);
+                t.isNew = mv.canClaim;
+                t.shineRewards = Lists.newArrayList();
+                tasks.add(t);
+            }
+        }
+        ms.currentLevel = Integer.valueOf(unlockedLv);
+        ms.currentNum = Integer.valueOf(res != null ? res.sendScore : 0);
+        ms.buyNum = calcNextMilestoneTarget(res);
+        ms.viewTasks = tasks;
+        return ms;
+    }
+
+    private List<Integer> buildFallbackGiveFlowerTips(GiveFlowerResult res) {
+        List<Integer> tips = Lists.newArrayList();
+        if (res != null) {
+            if (res.milestones != null) {
+                for (GiveFlowerMilestoneView mv : res.milestones) {
+                    if (mv.canClaim) { tips.add(1); break; }
+                }
+            }
+            if (res.charmRewards != null) {
+                for (GiveFlowerMilestoneView mv : res.charmRewards) {
+                    if (mv.canClaim) { tips.add(3); break; }
+                }
+            }
+        }
+        return tips;
+    }
+
     @RPCMethodAnnotation
     public RPCFifthAnniversaryGiveFlowerQuery.Response fifthAnniversaryGiveFlowerQuery(RequestContext context, RPCFifthAnniversaryGiveFlowerQuery.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentViewActConf();
         if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
             RPCFifthAnniversaryGiveFlowerQuery.Response fallback = new RPCFifthAnniversaryGiveFlowerQuery.Response();
-            fallback.flowerRank = Lists.newArrayList();
-            fallback.giveFlowerRank = Lists.newArrayList();
-            fallback.flowerUserRank = GiveFlowerDBToolManager.instance.createUserRank(fallback.flowerRank, user.getId(), true);
-            fallback.giveFlowerUserRank = GiveFlowerDBToolManager.instance.createUserRank(fallback.giveFlowerRank, user.getId(), false);
-            fallback.giveFlowerItems = Lists.newArrayList();
-            fallback.showRankRewards = Lists.newArrayList();
-            fallback.showGiveRankRewards = Lists.newArrayList();
-            fallback.tips = Lists.newArrayList();
+            fallback.flowerRank = toFallbackRankViews(res.charmRank);
+            fallback.giveFlowerRank = toFallbackRankViews(res.sendRank);
+            fallback.flowerUserRank = toFallbackSelfRankView(user, res.charmRank, res.charmScore);
+            fallback.giveFlowerUserRank = toFallbackSelfRankView(user, res.sendRank, res.sendScore);
+            fallback.giveFlowerItems = buildFallbackGiveFlowerItems();
+            fallback.showRankRewards = buildFallbackGiveFlowerRankRewards();
+            fallback.showGiveRankRewards = buildFallbackGiveFlowerRankRewards();
+            fallback.tips = buildFallbackGiveFlowerTips(res);
             fallback.sendPoint = 10;
             fallback.receivePoint = 10;
-            fallback.currentMileStoneLevel = 0;
-            fallback.totalMileStoneLevel = 100;
+            fallback.currentMileStoneLevel = res.sendScore;
+            fallback.totalMileStoneLevel = calcNextMilestoneTarget(res);
             fallback.needGuide = false;
             return fallback;
         }
@@ -251,7 +416,17 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerSearch.Response fifthAnniversaryGiveFlowerSearch(RequestContext context, RPCFifthAnniversaryGiveFlowerSearch.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            String q = (request != null && request.queryNickName != null) ? request.queryNickName : "";
+            GiveFlowerResult res = Stage1GameplayService.instance.searchGiveFlowerUsers(user, 0L, q);
+            RPCFifthAnniversaryGiveFlowerSearch.Response fallback = new RPCFifthAnniversaryGiveFlowerSearch.Response();
+            if (res.searchResults != null) {
+                for (GiveFlowerSearchRow sr : res.searchResults) {
+                    fallback.result.add(buildFallbackViewUser(sr.uid, sr.name, 0, 0L));
+                }
+            }
+            return fallback;
+        }
         Assertion.isTrue(conf.isSameGroup(ConstantConfig.server_id, request.queryServerId), RPCErrorType.ErrorActivityGiveFlowerSearch, "query user server Id is not in same group.");
         Assertion.isTrue(request.queryNickName != null && !request.queryNickName.isEmpty(), RPCErrorType.ErrorDataError, "invalid give flower query nickname");
         List<ViewUserSimple> viewUserSimples = GiveFlowerService.instance.searchUser(user.getId(), request.queryNickName, request.queryServerId, conf.id());
@@ -267,7 +442,24 @@ public class FifthAnniversaryActivityHandler {
         int count = request.count;
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            ViewGiveFlowerItem matched = null;
+            for (ViewGiveFlowerItem it : buildFallbackGiveFlowerItems()) {
+                if (it.gid != null && it.gid.intValue() == effectId) {
+                    matched = it;
+                    break;
+                }
+            }
+            Assertion.isTrue(matched != null && count > 0, RPCErrorType.ErrorDataError, "invalid give flower gift.");
+            GiveFlowerResult res = Stage1GameplayService.instance.sendGiveFlowerWithBagItem(
+                    user, 0L, request.giveUserId, effectId,
+                    matched.costItemGid.intValue(), 1, matched.cost.intValue(), matched.charm.intValue(), count);
+            Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+            RPCFifthAnniversaryGiveFlowerGive.Response fallback = new RPCFifthAnniversaryGiveFlowerGive.Response();
+            fallback.giveFlowerItems = buildFallbackGiveFlowerItems();
+            fallback.giveFlowerUserRank = toFallbackSelfRankView(user, res.sendRank, res.sendScore);
+            return fallback;
+        }
         FifthAnniversaryGiveFlowerConf.GiftConf giftConf = conf.getGiftConf(effectId);
         Assertion.isTrue(giftConf != null && count > 0, RPCErrorType.ErrorDataError, "give flower illegal error.");
         Assertion.isTrue(request.giveUserId != user.getId(), RPCErrorType.ErrorDataError, "can not give flower to self");
@@ -386,8 +578,14 @@ public class FifthAnniversaryActivityHandler {
 
     @RPCMethodAnnotation
     public RPCFifthAnniversaryGiveFlowerCheerRank.Response fifthAnniversaryGiveFlowerCheerRank(RequestContext context, RPCFifthAnniversaryGiveFlowerCheerRank.Request request) {
+        UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+            RPCFifthAnniversaryGiveFlowerCheerRank.Response fallback = new RPCFifthAnniversaryGiveFlowerCheerRank.Response();
+            fallback.cheerRank = toFallbackRankViews(res.sendRank);
+            return fallback;
+        }
         Assertion.notNull(GiveFlowerDBToolManager.instance.getGiveFlowerCrossUser(request.giveUserId), RPCErrorType.ErrorDataError, "no this cross give flower user");
         List<ViewUserSimple> cheerRank = GiveFlowerDBToolManager.instance.queryCheerRank(conf.id(), request.giveUserId);
         RPCFifthAnniversaryGiveFlowerCheerRank.Response response = new RPCFifthAnniversaryGiveFlowerCheerRank.Response();
@@ -399,7 +597,24 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerMilestoneReward.Response fifthAnniversaryGiveFlowerMileStoneReward(RequestContext context, RPCFifthAnniversaryGiveFlowerMilestoneReward.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res;
+            if (request != null && request.level != null && request.level.intValue() > 0) {
+                res = Stage1GameplayService.instance.claimGiveFlowerMilestone(user, 0L, request.level.intValue());
+                Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+            } else {
+                res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+            }
+            RPCFifthAnniversaryGiveFlowerMilestoneReward.Response fallback = new RPCFifthAnniversaryGiveFlowerMilestoneReward.Response();
+            fallback.viewMileStone = buildFallbackMileStone(res);
+            if (res.grantedRewards != null && !res.grantedRewards.isEmpty()) {
+                fallback.showRewards = res.grantedRewards;
+            }
+            fallback.currentMileStoneLevel = res.sendScore;
+            fallback.totalMileStoneLevel = calcNextMilestoneTarget(res);
+            fallback.tips = buildFallbackGiveFlowerTips(res);
+            return fallback;
+        }
         List<Reward> showRewards = Lists.newArrayList();
         if (request.level != null) {
             showRewards.addAll(FifthAnniversaryGiveFlowerService.getInstance().takeMileStoneReward(user, conf, request.level));
@@ -421,7 +636,33 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerMyRecord.Response fifthAnniversaryGiveFlowerMyRecord(RequestContext context, RPCFifthAnniversaryGiveFlowerMyRecord.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.queryGiveFlowerRecords(user, 0L);
+            RPCFifthAnniversaryGiveFlowerMyRecord.Response fallback = new RPCFifthAnniversaryGiveFlowerMyRecord.Response();
+            List<ViewGiveFlowerRecord> specialList = Lists.newArrayList();
+            List<ViewGiveFlowerRecord> normalList = Lists.newArrayList();
+            if (res.records != null) {
+                for (GiveFlowerRecordRow rr : res.records) {
+                    ViewGiveFlowerRecord vr = new ViewGiveFlowerRecord();
+                    vr.id = rr.id;
+                    vr.sendTime = Time.nowLong();
+                    vr.effectId = rr.effectId;
+                    vr.count = rr.count;
+                    vr.isNew = Boolean.FALSE;
+                    long otherUid = (rr.senderUid == user.getId()) ? rr.receiverUid : rr.senderUid;
+                    String otherName = (rr.senderUid == user.getId()) ? rr.receiverName : rr.senderName;
+                    vr.viewUserSimple = buildFallbackViewUser(otherUid, otherName, 0, rr.score);
+                    if (rr.effectId == 67502352 || rr.effectId == 486539270) {
+                        specialList.add(vr);
+                    } else {
+                        normalList.add(vr);
+                    }
+                }
+            }
+            fallback.specialRecord = specialList;
+            fallback.normalRecord = normalList;
+            return fallback;
+        }
         RPCFifthAnniversaryGiveFlowerMyRecord.Response response = new RPCFifthAnniversaryGiveFlowerMyRecord.Response();
         List<ViewGiveFlowerRecord> specialRecords = Lists.newArrayList();
         specialRecords.addAll(GiveFlowerDBToolManager.instance.queryUserGiveFlowerRecord(conf.id(), user.getId(), GameEnums.GiveFlowerNoticeType.Special.id()));
@@ -435,7 +676,18 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerPreSearch.Response fifthAnniversaryGiveFlowerPreSearch(RequestContext context, RPCFifthAnniversaryGiveFlowerPreSearch.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.searchGiveFlowerUsers(user, 0L, "");
+            RPCFifthAnniversaryGiveFlowerPreSearch.Response fallback = new RPCFifthAnniversaryGiveFlowerPreSearch.Response();
+            fallback.serverGroups = Lists.newArrayList(Integer.valueOf(ConstantConfig.server_id));
+            if (res.searchResults != null) {
+                for (GiveFlowerSearchRow sr : res.searchResults) {
+                    fallback.result.add(buildFallbackViewUser(sr.uid, sr.name, 0, 0L));
+                }
+            }
+            fallback.recentResult = Lists.newArrayList();
+            return fallback;
+        }
         RPCFifthAnniversaryGiveFlowerPreSearch.Response response = new RPCFifthAnniversaryGiveFlowerPreSearch.Response();
         if (user.hasAlliance()) {
             response.result = GiveFlowerDBToolManager.instance.searchAllianceMember(user.getId(), user.getAllianceId());
@@ -449,7 +701,12 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerClearRecord.Response fifthAnniversaryGiveFlowerClearRecord(RequestContext context, RPCFifthAnniversaryGiveFlowerClearRecord.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+            RPCFifthAnniversaryGiveFlowerClearRecord.Response fallback = new RPCFifthAnniversaryGiveFlowerClearRecord.Response();
+            fallback.tips = buildFallbackGiveFlowerTips(res);
+            return fallback;
+        }
         boolean showTip = GiveFlowerDBToolManager.instance.clearRecordTip(conf.id(), user.getId(), request.ids);
         List<Long> actTips = ActivityTipService.getTips(user.getId());
         if (!showTip) {
@@ -473,7 +730,15 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerItemInfo.Response fifthAnniversaryGiveFlowerItemInfo(RequestContext context, RPCFifthAnniversaryGiveFlowerItemInfo.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            GiveFlowerResult res = Stage1GameplayService.instance.queryGiveFlower(user, 0L);
+            RPCFifthAnniversaryGiveFlowerItemInfo.Response fallback = new RPCFifthAnniversaryGiveFlowerItemInfo.Response();
+            fallback.giveFlowerItems = buildFallbackGiveFlowerItems();
+            fallback.tips = buildFallbackGiveFlowerTips(res);
+            fallback.currentMileStoneLevel = res.sendScore;
+            fallback.totalMileStoneLevel = calcNextMilestoneTarget(res);
+            return fallback;
+        }
         UserFifthAnniversaryGiveFlowerActivity activity = FifthAnniversaryGiveFlowerService.getInstance().getUserFifthAnniversaryGiveFlowerActivity(user.getId(), conf.id());
         RPCFifthAnniversaryGiveFlowerItemInfo.Response response = new RPCFifthAnniversaryGiveFlowerItemInfo.Response();
         response.giveFlowerItems = FifthAnniversaryGiveFlowerService.getInstance().getViewGiveFlowerItem(conf);
@@ -551,7 +816,9 @@ public class FifthAnniversaryActivityHandler {
     public RPCFifthAnniversaryGiveFlowerGuide.Response fifthAnniversaryGiveFlowerGuide(RequestContext context, RPCFifthAnniversaryGiveFlowerGuide.Request request) {
         UserInfo user = context.getUser();
         FifthAnniversaryGiveFlowerConf conf = FifthAnniversaryGiveFlowerActivityManager.instance.getCurrentActConf();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityEnded, "no valid give flower conf.");
+        if (conf == null) {
+            return new RPCFifthAnniversaryGiveFlowerGuide.Response();
+        }
         UserFifthAnniversaryGiveFlowerActivity activity = FifthAnniversaryGiveFlowerService.getInstance().getUserFifthAnniversaryGiveFlowerActivity(user.getId(), conf.id());
         activity.setGuide(true);
         FifthAnniversaryGiveFlowerService.getInstance().update(activity);

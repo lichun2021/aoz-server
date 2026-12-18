@@ -212,44 +212,51 @@ public class Batch3P2Handler {
         UserInfo user = context.getUser();
         Assertion.isTrue(request != null && request.operations != null && !request.operations.isEmpty(),
                 RPCErrorType.ErrorDataError, "empty operations");
-        SheepResult res;
-        RPCThreeTiles.ViewOpt first = request.operations.get(0);
-        if (first == null) {
-            res = Stage3GameplayService.instance.querySheep(user, 0L);
-        } else if (first.opType != null && first.opType.intValue() == 2 && first.itemGid != null) {
-            int itype = (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
-                    : (first.itemGid.intValue() == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
-            res = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
-            if (!res.ok) {
-                res = Stage3GameplayService.instance.querySheep(user, 0L);
-            }
-        } else {
-            SheepResult cur = Stage3GameplayService.instance.querySheep(user, 0L);
-            Integer targetTileId = null;
-            if (cur.currentLevel > 0 && cur.board != null) {
-                int rawX = (first.x != null) ? first.x.intValue() : -1;
-                for (Stage3GameplayService.SheepTileView tv : cur.board) {
-                    if (!tv.removed && tv.tileId == rawX) {
-                        targetTileId = Integer.valueOf(tv.tileId);
-                        break;
+        SheepResult res = Stage3GameplayService.instance.querySheep(user, 0L);
+        for (RPCThreeTiles.ViewOpt op : request.operations) {
+            if (op == null) continue;
+            if (op.opType != null && op.opType.intValue() == 2 && op.itemGid != null) {
+                int ig = op.itemGid.intValue();
+                int itype = (ig == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
+                        : (ig == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
+                SheepResult itemRes = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
+                if (itemRes.ok) {
+                    res = itemRes;
+                } else {
+                    // Client may be reviving from 7/7 full tray using a free or bag prop while simplified server state ended.
+                    // Consume 1 bag item if owned (never block/crash the client board).
+                    try {
+                        com.camelgames.doomsdayserver.service.RewardService.getInstance().pay(user, ig, 1, 0);
+                    } catch (Exception ignored) {
                     }
+                    res = Stage3GameplayService.instance.querySheep(user, 0L);
                 }
-                if (targetTileId == null) {
+            } else {
+                SheepResult cur = Stage3GameplayService.instance.querySheep(user, 0L);
+                Integer targetTileId = null;
+                if (cur.currentLevel > 0 && cur.board != null) {
+                    int rawX = (op.x != null) ? op.x.intValue() : -1;
                     for (Stage3GameplayService.SheepTileView tv : cur.board) {
-                        if (!tv.removed) {
+                        if (!tv.removed && tv.tileId == rawX) {
                             targetTileId = Integer.valueOf(tv.tileId);
                             break;
                         }
                     }
+                    if (targetTileId == null) {
+                        for (Stage3GameplayService.SheepTileView tv : cur.board) {
+                            if (!tv.removed) {
+                                targetTileId = Integer.valueOf(tv.tileId);
+                                break;
+                            }
+                        }
+                    }
                 }
-            }
-            if (targetTileId != null) {
-                res = Stage3GameplayService.instance.operateSheep(user, 0L, targetTileId, 0);
-                if (!res.ok) {
+                if (targetTileId != null) {
+                    SheepResult opRes = Stage3GameplayService.instance.operateSheep(user, 0L, targetTileId, 0);
+                    res = opRes.ok ? opRes : cur;
+                } else {
                     res = cur;
                 }
-            } else {
-                res = cur;
             }
         }
         RPCThreeTiles.OperateResponse resp = new RPCThreeTiles.OperateResponse();
@@ -268,7 +275,13 @@ public class Batch3P2Handler {
         int itype = (ig == Stage3GameplayService.ITEM_SHEEP_UNDO) ? 1
                 : (ig == Stage3GameplayService.ITEM_SHEEP_SHUFFLE ? 2 : 3);
         SheepResult res = Stage3GameplayService.instance.useSheepItem(user, 0L, itype);
-        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        if (!res.ok) {
+            try {
+                com.camelgames.doomsdayserver.service.RewardService.getInstance().pay(user, ig, 1, 0);
+            } catch (Exception ignored) {
+            }
+            res = Stage3GameplayService.instance.querySheep(user, 0L);
+        }
         RPCThreeTiles.UseItemResponse resp = new RPCThreeTiles.UseItemResponse();
         resp.levelData = encodeSheepLevelData(res);
         resp.error = 0;

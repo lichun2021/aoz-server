@@ -1534,6 +1534,45 @@ public class Stage1GameplayService {
         }
     }
 
+    public GiveFlowerResult sendGiveFlowerWithBagItem(UserInfo user, long actId, long targetUid, int giftGid,
+            int costItemGid, int costItemLevel, int unitCost, int unitCharm, int count) {
+        synchronized (lockFor(user.getId())) {
+            GiveFlowerState st = loadOrCreateGiveFlower(user.getId(), actId);
+            if (targetUid <= 0L || targetUid == user.getId()) {
+                return buildGiveFlowerResult(st, true, null, null, false,
+                        "不能给自己送花");
+            }
+            if (count < 1 || count > 999) {
+                return buildGiveFlowerResult(st, true, null, null, false, "送花数量无效");
+            }
+            if (!userExistsInDb(targetUid)) {
+                return buildGiveFlowerResult(st, true, null, null, false, "目标玩家不存在");
+            }
+            int totalCost = unitCost * count;
+            if (totalCost > 0) {
+                RewardService.getInstance().pay(user, costItemGid, totalCost, costItemLevel);
+            }
+            int addScore = Math.max(1, unitCharm) * count;
+            st.sendScore += addScore;
+            saveGiveFlowerSender(st);
+
+            jdbc().update(
+                    "INSERT INTO user_give_flower (user_id, act_id, send_score, charm_score, milestone_mask, charm_mask, guide_done) " +
+                    "VALUES (?, ?, 0, ?, 0, 0, 0) " +
+                    "ON DUPLICATE KEY UPDATE charm_score = charm_score + VALUES(charm_score)",
+                    new Object[] { targetUid, st.actId, addScore });
+
+            jdbc().update(
+                    "INSERT INTO user_give_flower_log (act_id, sender_uid, receiver_uid, effect_id, count, score) " +
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    new Object[] { st.actId, user.getId(), targetUid, giftGid, count, addScore });
+
+            LoggerService.info("[Stage1Gameplay] GiveFlowerBagSend uid={} target={} giftGid={} costItem={}x{} score=+{}",
+                    user.getId(), targetUid, giftGid, costItemGid, totalCost, addScore);
+            return buildGiveFlowerResult(st, true, null, null, true, "OK");
+        }
+    }
+
     public GiveFlowerResult claimGiveFlowerMilestone(UserInfo user, long actId, int level) {
         synchronized (lockFor(user.getId())) {
             GiveFlowerState st = loadOrCreateGiveFlower(user.getId(), actId);

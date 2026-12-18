@@ -238,12 +238,13 @@ public class SandboxPayment13885Service {
                 RewardService.getInstance().giveRewards(user, granted);
                 LoggerService.info("[SandboxPay] TitanPlan unlocked uid={} packGid={}", user.getId(), packGid);
             } else if (gid >= 101 && gid <= 399) {
-                // RisingSunStore (旭日商店): mark item bought & grant rewards
+                // RisingSunStore (旭日商店): mark item bought & grant rewards without double-charging Gold
+                resolvedPayType = PaymentType.risingSunStore;
                 int groupType = gid / 100;
                 int giftId = gid % 100;
                 try {
                     Batch2GameplayService.RisingSunStoreResult rs =
-                            Batch2GameplayService.instance.takeRisingSunReward(user, groupType, giftId);
+                            Batch2GameplayService.instance.takeRisingSunRewardByPayment(user, groupType, giftId);
                     if (rs != null && rs.grantedRewards != null && !rs.grantedRewards.isEmpty()) {
                         granted.addAll(rs.grantedRewards);
                     }
@@ -255,6 +256,22 @@ public class SandboxPayment13885Service {
                     granted.add(new Reward(67240179, 0, 2)); // 高级招募令
                     RewardService.getInstance().giveRewards(user, granted);
                 }
+            } else if (gid >= 6310090 && gid <= 6310099) {
+                // GiveFlower (鲜花庆典商店): grant real Flower Coins (67502349), Love Gift (67502354), Super Rocket (67502352)
+                resolvedPayType = PaymentType.fifthAnniversaryGiveFlower;
+                int flowerCoins;
+                int loveGifts;
+                int rockets;
+                if (gid == 6310091) { flowerCoins = 100; loveGifts = 2; rockets = 0; }
+                else if (gid == 6310092) { flowerCoins = 500; loveGifts = 5; rockets = 1; }
+                else if (gid == 6310093) { flowerCoins = 1200; loveGifts = 10; rockets = 2; }
+                else if (gid == 6310094) { flowerCoins = 2500; loveGifts = 20; rockets = 5; }
+                else if (gid == 6310095) { flowerCoins = 6500; loveGifts = 50; rockets = 10; }
+                else { flowerCoins = 15000; loveGifts = 100; rockets = 25; }
+                granted.add(new Reward(67502349, 1, flowerCoins)); // 鲜花币
+                if (loveGifts > 0) granted.add(new Reward(67502354, 1, loveGifts)); // 爱心礼物
+                if (rockets > 0) granted.add(new Reward(67502352, 1, rockets)); // 超级火箭
+                RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9301200 && gid <= 9301299) {
                 // UraniumWishCard (铀矿许愿卡): unlock fallback paid status + grant Uranium & Gold
                 UraniumWishCardActivityHandler.markFallbackPaid(user.getId());
@@ -277,10 +294,15 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 50f))));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9701090 && gid <= 9701099) {
-                // ActSheep (末日消消礼包)
-                safeJdbcUpdate("UPDATE user_sheep_game SET power = power + 10 WHERE user_id = ?", user.getId());
-                granted.add(new Reward(GlobalType.freeMojo, Math.max(150, Math.round(price * 50f))));
-                granted.add(new Reward(67240022, 1, 3)); // 1小时加速
+                // ActSheep (末日消消重组助力礼包): grant REAL 移出(67240449) + 撤回(67240450) + 重构(67240451) props + Gold!
+                resolvedPayType = PaymentType.actSheep;
+                int propCount = (gid == 9701091) ? 2 : (gid == 9701092 ? 5 : 10);
+                int goldCount = (gid == 9701091) ? 150 : (gid == 9701092 ? 600 : 1500);
+                safeJdbcUpdate("UPDATE user_sheep_game SET power = power + 5 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(Stage3GameplayService.ITEM_SHEEP_POP, 0, propCount));     // 移出 67240449
+                granted.add(new Reward(Stage3GameplayService.ITEM_SHEEP_UNDO, 0, propCount));    // 撤回 67240450
+                granted.add(new Reward(Stage3GameplayService.ITEM_SHEEP_SHUFFLE, 0, propCount)); // 重构 67240451
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9700090 && gid <= 9700099) {
                 // DigOres (掘金奇兵 BP/礼包)

@@ -1703,7 +1703,7 @@ public class GameEnums {
         aozCoin(50), cumuLoginForNu(51), stWarHospital(52), mainCityBP(53), buildActivity(56), allianceBounty(58), titanActive(59),
         collectHero(60), luckyDraw(61), unrivaledTalent(62), groupPurchasingAlliance(66), groupPurchasingServer(67),uraniumcard(68), royalWar(69),
         emergencyTraining(70),survivalWar(71), unrivaledMonthly(72), webPayPack(73), expeditionPrepare(78),
-        webPay(80), uraniumWishCard(81), heroLottery(82), fifthAnniversaryBp(83), fourthAnniversaryBP(85), catchFishFood(86), catchFish(87), newLotteryTicket(88), monopoly(89), fifthAnniversaryGiveFlower(90), aozCoinEx(100), inCityWar(118)
+        webPay(80), uraniumWishCard(81), heroLottery(82), fifthAnniversaryBp(83), fourthAnniversaryBP(85), catchFishFood(86), catchFish(87), newLotteryTicket(88), monopoly(89), fifthAnniversaryGiveFlower(90), risingSunStore(99), aozCoinEx(100), actSheep(101), inCityWar(118)
         ;
         int id;
 

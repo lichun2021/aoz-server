@@ -1372,6 +1372,14 @@ public class Batch2GameplayService {
     }
 
     public RisingSunStoreResult takeRisingSunReward(UserInfo user, int groupType, int giftId) {
+        return takeRisingSunRewardInternal(user, groupType, giftId, false);
+    }
+
+    public RisingSunStoreResult takeRisingSunRewardByPayment(UserInfo user, int groupType, int giftId) {
+        return takeRisingSunRewardInternal(user, groupType, giftId, true);
+    }
+
+    private RisingSunStoreResult takeRisingSunRewardInternal(UserInfo user, int groupType, int giftId, boolean skipMojoCost) {
         synchronized (lockFor(user.getId())) {
             RisingSunStoreState st = loadOrCreateRisingSunStore(user.getId(), DEFAULT_RISING_SUN_ACT_ID);
             if (groupType < 1 || groupType > 3 || giftId < 1 || giftId > 4) {
@@ -1386,7 +1394,7 @@ public class Batch2GameplayService {
                 return buildRisingSunStoreResult(st, null, false, "请先解锁并领取前置第" + (giftId - 1) + "档礼包");
             }
 
-            int costMojo = risingSunTierPriceMojo(giftId);
+            int costMojo = skipMojoCost ? 0 : risingSunTierPriceMojo(giftId);
             if (costMojo > 0 && user.getMojoAndFreeMojo() < costMojo) {
                 return buildRisingSunStoreResult(st, null, false,
                         "金币不足！需要 " + costMojo + " 金币，当前余额 " + user.getMojoAndFreeMojo());
@@ -1394,7 +1402,7 @@ public class Batch2GameplayService {
 
             List<Reward> rewards = getRisingSunRewards(groupType, giftId);
 
-            // D2 Step 2: Pay FIRST (if paid tier), then giveRewards
+            // D2 Step 2: Pay FIRST (if paid tier and not cash payment), then giveRewards
             if (costMojo > 0) {
                 RewardService.getInstance().pay(user, GlobalType.mojo.id(), costMojo);
             }
@@ -1409,9 +1417,9 @@ public class Batch2GameplayService {
             }
             saveRisingSunStore(st);
 
-            String actionVerb = (costMojo > 0) ? ("消耗 " + costMojo + " 金币购买成功") : "免费领取成功";
-            LoggerService.info("[Batch2Gameplay] RisingSunTake uid={} gt={} gid={} cost={} rewards={}",
-                    user.getId(), groupType, giftId, costMojo, formatRewardSummary(rewards));
+            String actionVerb = skipMojoCost ? "直购解锁成功" : ((costMojo > 0) ? ("消耗 " + costMojo + " 金币购买成功") : "免费领取成功");
+            LoggerService.info("[Batch2Gameplay] RisingSunTake uid={} gt={} gid={} cost={} skipMojo={} rewards={}",
+                    user.getId(), groupType, giftId, costMojo, skipMojoCost, formatRewardSummary(rewards));
             return buildRisingSunStoreResult(st, rewards, true,
                     risingSunGroupTitle(groupType) + "第" + giftId + "档" + actionVerb + "！已发放: " + formatRewardSummary(rewards));
         }
