@@ -21,6 +21,7 @@ public class FighterSkinConf extends MessageBase {
         List<Integer> starEffect;
         String text;
         int power;
+        int skinShow;
 
         public FighterSkinLevelConf() {
 
@@ -34,6 +35,7 @@ public class FighterSkinConf extends MessageBase {
             this.starEffect = GameUtility.convertStringToList(row.getString("starEffect"), Integer.class);
             this.text = row.getString("text");
             this.power = row.getInt("power");
+            this.skinShow = row.getCellByName("skinShow").getInt(0);
         }
 
         @MessageField(name = "s_l")
@@ -69,6 +71,11 @@ public class FighterSkinConf extends MessageBase {
         @MessageField(name = "po")
         public int getPower() {
             return power;
+        }
+
+        @MessageField(name = "s_s")
+        public int getSkinShow() {
+            return skinShow;
         }
     }
 

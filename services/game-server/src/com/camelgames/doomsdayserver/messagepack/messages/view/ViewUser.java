@@ -784,6 +784,8 @@ public class ViewUser extends ViewCreate {
     public List<Integer> userTitanAd;
     @MessageField(name = "u_fs_ad")
     public List<Integer> userFighterSkinAd;
+    @MessageField(name = "u_hs_ad")
+    public List<Integer> userHeroSkinAd;
     @MessageField(name = "d_l")
     public List<Integer> decorateLevels;
 

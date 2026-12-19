@@ -23,6 +23,7 @@ import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCOpenSelectHeroS
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCRecruitHero;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCReforgeHeroSuperAttribute;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCResetHero;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPopRecordHeroSkin;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCShareHeroSkin;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCStarUpHero;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCStarUpHeroSkin;
@@ -262,6 +263,18 @@ public class HeroHandler {
             ChatService.instance.pushAllianceChatToAlliance(chatMsg);
         }
         return new RPCShareHeroSkin.Response();
+    }
+
+    @RPCMethodAnnotation
+    public RPCPopRecordHeroSkin.Response popRecordHeroSkin(RequestContext context, RPCPopRecordHeroSkin.Request request) {
+        UserInfo user = context.getUser();
+        int popId = (request != null) ? request.popId : 0;
+        if (user != null && popId > 0) {
+            HeroService.instance.recordHeroSkinPop(user.getId(), popId);
+        }
+        RPCPopRecordHeroSkin.Response response = new RPCPopRecordHeroSkin.Response();
+        response.popId = popId;
+        return response;
     }
 
 }

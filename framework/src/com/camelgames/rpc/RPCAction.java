@@ -253,6 +253,7 @@ public enum RPCAction implements GameEnum {
     starUpHeroSkin(10070), // 副官皮肤进阶
     wearHeroSkin(10071), // 副官皮肤穿戴
     shareHeroSkin(10072), // 副官皮肤分享
+    popRecordHeroSkin(10073), // 副官皮肤弹窗记录
     levelUpHeroEquipment(10080), // 副官专属装备激活/升级
     levelUpHeroEquipmentMastery(10081), // 副官专属装备专精激活/升级
     resetHeroEquipment(10082), // 副官专属装备重置
@@ -329,6 +330,7 @@ public enum RPCAction implements GameEnum {
     titanEquipPartUpgrade(20064), // 泰坦装备组件进阶
     titanEquipSkillUpgrade(20065),// 泰坦装备技能进阶
     syncMapThumbnail(20066), //
+    titanSkillStarUp(20067), // 泰坦技能升星
 
 
     // alliance 30000
@@ -2079,6 +2081,7 @@ public enum RPCAction implements GameEnum {
     leagueWarRechargePanel(971518),
     leagueWarRechargeReward(971519),
     leagueWarUpdateAlliBuffPoint(971520),
+    leagueWarLineupUpdate(971521),
     leagueWarRechargeRank(971522),
     leagueWarSoldierBuffPanel(971523),
     leagueWarSoldierBuffUpgrade(971524),

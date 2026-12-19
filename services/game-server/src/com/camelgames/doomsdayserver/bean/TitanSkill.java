@@ -173,6 +173,9 @@ public class TitanSkill extends EntryObject implements SqlObject {
     	viewTitanSkill.xp = this.xp;
     	viewTitanSkill.titanType = this.titanType;
     	viewTitanSkill.active = this.status == 1 ? true:false;
+    	viewTitanSkill.star = com.camelgames.doomsdayserver.service.TitanService.instance != null
+    			? com.camelgames.doomsdayserver.service.TitanService.instance.getTitanSkillStar(this.userId, this.gid)
+    			: 0;
     	
     	return viewTitanSkill;
     }

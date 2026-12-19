@@ -1273,6 +1273,26 @@ public class XMLConfigLoader {
             ConfigManager.getInstance().getSpellBuffConfMap().put(conf.getGid(), conf);
         }
 
+        // AOZ 1.3.885: 确保泰坦天赋升星 4 个技能 Buff (234881142..234881145) 在配置中存在，
+        // 避免客户端 GetTitanSkillStarDescriptionValues / TitanSpell_Plus 解析 nil 报错
+        Map<Integer, SpellBuffConf> buffMap = ConfigManager.getInstance().getSpellBuffConfMap();
+        if (!buffMap.containsKey(234881142)) {
+            buffMap.put(234881142, SpellBuffConf.createDefault(
+                    234881142, 50397378, java.util.Arrays.asList(0, 40, 80, 120, 160, 200), 3, 999f, 999f));
+        }
+        if (!buffMap.containsKey(234881143)) {
+            buffMap.put(234881143, SpellBuffConf.createDefault(
+                    234881143, 50397246, java.util.Arrays.asList(0, 30, 60, 90, 120, 150), 1, 5f, 5f));
+        }
+        if (!buffMap.containsKey(234881144)) {
+            buffMap.put(234881144, SpellBuffConf.createDefault(
+                    234881144, 50397384, java.util.Arrays.asList(0, 30, 60, 90, 120, 150), 1, 6f, 6f));
+        }
+        if (!buffMap.containsKey(234881145)) {
+            buffMap.put(234881145, SpellBuffConf.createDefault(
+                    234881145, 50397245, java.util.Arrays.asList(0, 30, 60, 90, 120, 150), 1, 5f, 5f));
+        }
+
     }
 
     public static void loadWarriorConfig() throws Exception {
@@ -3235,6 +3255,26 @@ public class XMLConfigLoader {
                 conf.addLevelConf(row);
                 equipSkillsConfMap.put(conf.gid, conf);
             }
+        }
+
+        // AOZ 1.3.885: 泰坦战斗天赋升星档位配置 (titan_skill_star_cs)
+        Map<Integer, TitanSkillStarConf> skillStarConfMap = ConfigManager.getInstance().getTitanSkillStarConfMap();
+        java.io.File skillStarFile = new java.io.File(path + "titan_skill_star.xml");
+        if (skillStarFile.exists() && skillStarFile.length() > 64) {
+            sheet = Sheet.readSheet(path + "titan_skill_star.xml");
+            for (Row row : sheet.getRows()) {
+                TitanSkillStarConf conf = new TitanSkillStarConf();
+                conf.init(row);
+                if (skillStarConfMap.containsKey(conf.getSkillGid())) {
+                    skillStarConfMap.get(conf.getSkillGid()).addLevelConf(row);
+                } else {
+                    conf.addLevelConf(row);
+                    skillStarConfMap.put(conf.getSkillGid(), conf);
+                }
+            }
+        }
+        if (skillStarConfMap.isEmpty()) {
+            skillStarConfMap.putAll(TitanSkillStarConf.createDefaultConfs());
         }
     }
 

@@ -70,6 +70,7 @@ strictfp public class BattleGlobal {
         Titan_Bison_Skin_68222982(68222982),
         WarPlane(66),
         WarPlane_Bot(67),
+        WarPlane_Wingman(68),
         //                --enemy        
         Enemy_Creep(101),
         Enemy_Butcher(102),
@@ -84,6 +85,7 @@ strictfp public class BattleGlobal {
         Enemy_ZombieB(111),
         Enemy_ZombieBB(112),
         Enemy_MiniExp(113),
+        Enemy_BigEye(114),
 
         Boss_Worm(201),
         Boss_Dragon(202),

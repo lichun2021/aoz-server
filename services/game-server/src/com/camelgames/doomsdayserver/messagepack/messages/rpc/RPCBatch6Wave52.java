@@ -80,6 +80,7 @@ public class RPCBatch6Wave52 {
     public static final int ACTION_LEAGUE_WAR_RECHARGE_PANEL = 971518;
     public static final int ACTION_LEAGUE_WAR_RECHARGE_REWARD = 971519;
     public static final int ACTION_LEAGUE_WAR_UPDATE_ALLI_BUFF_POINT = 971520;
+    public static final int ACTION_LEAGUE_WAR_LINEUP_UPDATE = 971521;
     public static final int ACTION_LEAGUE_WAR_RECHARGE_RANK = 971522;
     public static final int ACTION_LEAGUE_WAR_SOLDIER_BUFF_PANEL = 971523;
     public static final int ACTION_LEAGUE_WAR_SOLDIER_BUFF_UPGRADE = 971524;
@@ -1506,6 +1507,17 @@ public class RPCBatch6Wave52 {
 
         @MessageField(name = "alli_id")
         public Long alliId;
+    }
+
+    // 36b. leagueWarLineupUpdate (971521 — server push / pull lineup update)
+    @MessageAction(action = RPCAction.leagueWarLineupUpdate)
+    public static class LeagueWarLineupUpdateRequest extends RequestMessage {
+    }
+
+    @MessageAction(action = RPCAction.leagueWarLineupUpdate)
+    public static class LeagueWarLineupUpdateResponse extends ResponseMessage {
+        @MessageField(name = "update")
+        public List<ViewLeagueWarUserArmy> update = new ArrayList<ViewLeagueWarUserArmy>();
     }
 
     // 37. leagueWarRechargeRank (971522)

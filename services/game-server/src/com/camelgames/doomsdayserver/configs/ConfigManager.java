@@ -143,6 +143,7 @@ public class ConfigManager {
     private final List<ZombiePetGiftConf> zombiePetGiftConfs = Lists.newArrayList();
     private final Map<Integer, TitanSkinConf> titanSkinConfMap = Maps.newHashMap();
     private final Map<Integer, TitanSkinStarConf> titanSkinStarConfMap = Maps.newHashMap();
+    private final Map<Integer, TitanSkillStarConf> titanSkillStarConfMap = Maps.newHashMap();
     private final Map<Integer, TitanEquipPartsConf> titanEquipPartsConfMap = Maps.newHashMap();
     private final Map<Integer, TitanEquipSkillsConf> titanEquipSkillsConfMap = Maps.newHashMap();
 
@@ -1559,6 +1560,10 @@ public class ConfigManager {
         return titanSkinStarConfMap;
     }
 
+    public Map<Integer, TitanSkillStarConf> getTitanSkillStarConfMap() {
+        return titanSkillStarConfMap;
+    }
+
     public Map<Integer, TitanEquipPartsConf> getTitanEquipPartsConfMap() {
         return titanEquipPartsConfMap;
     }
@@ -2262,6 +2267,7 @@ public class ConfigManager {
         conf.setTitanConfs(new TitanConfs());
         conf.getTitanSkinConfs().addAll(titanSkinConfMap.values());
         conf.getTitanSkinStarConfs().addAll(titanSkinStarConfMap.values());
+        conf.getTitanSkillStarConfs().addAll(titanSkillStarConfMap.values());
         conf.getTitanEquipPartsConfs().addAll(titanEquipPartsConfMap.values());
         conf.getTitanEquipSkillsConfs().addAll(titanEquipSkillsConfMap.values());
         List<ActivityScorePoint> stWarKillScores = new ArrayList<>();
@@ -2529,6 +2535,7 @@ public class ConfigManager {
         this.stageTaskTypetoMap0.clear();
         this.titanSkinConfMap.clear();
         this.titanSkinStarConfMap.clear();
+        this.titanSkillStarConfMap.clear();
         this.titanEquipPartsConfMap.clear();
         this.titanEquipSkillsConfMap.clear();
 

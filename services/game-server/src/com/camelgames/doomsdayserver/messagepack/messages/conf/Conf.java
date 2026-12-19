@@ -175,6 +175,7 @@ public class Conf extends MessageBase {
     
     List<TitanSkinConf> titanSkinConfs = Lists.newArrayList();
 	List<TitanSkinStarConf> titanSkinStarConfs = Lists.newArrayList();
+	List<TitanSkillStarConf> titanSkillStarConfs = Lists.newArrayList();
 	List<TitanEquipPartsConf> titanEquipPartsConfs = Lists.newArrayList();
 	List<TitanEquipSkillsConf> titanEquipSkillsConfs = Lists.newArrayList();
 	List<EnergyConf> energyConfs = Lists.newArrayList();
@@ -1000,6 +1001,11 @@ public class Conf extends MessageBase {
 	@MessageField(name = "titan_skin_star_cs")
 	public List<TitanSkinStarConf> getTitanSkinStarConfs() {
 		return titanSkinStarConfs;
+	}
+
+	@MessageField(name = "titan_skill_star_cs")
+	public List<TitanSkillStarConf> getTitanSkillStarConfs() {
+		return titanSkillStarConfs;
 	}
 	
 	@MessageField(name = "titan_equip_p_cs")

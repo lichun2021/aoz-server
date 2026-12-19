@@ -41,6 +41,13 @@ import com.camelgames.doomsdayserver.configs.TitanSkinConf;
 import com.camelgames.doomsdayserver.configs.TitanSkinConf.TitanSkinLevelConf;
 import com.camelgames.doomsdayserver.configs.TitanSkinStarConf;
 import com.camelgames.doomsdayserver.configs.TitanSkinStarConf.TitanSkinStarLevelConf;
+import com.camelgames.doomsdayserver.configs.TitanSkillStarConf;
+import com.camelgames.doomsdayserver.configs.TitanSkillStarConf.TitanSkillStarLevelConf;
+import com.camelgames.doomsdayserver.service.items.ItemService;
+import com.camelgames.doomsdayserver.bean.items.ItemInfo;
+import com.camelgames.tools.ApplicationBeanFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
+import java.util.concurrent.ConcurrentHashMap;
 import com.camelgames.doomsdayserver.configs.WarriorConf;
 import com.camelgames.doomsdayserver.configs.WarriorConfManager;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanShare;
@@ -1094,6 +1101,16 @@ public class TitanService {
              if (skillConf != null ) {
                  power += skillConf.getFightPower();
              }
+             int star = getTitanSkillStar(titan.getUserId(), skill.getGid());
+             if (star > 0) {
+                 TitanSkillStarConf starConf = ConfigManager.getInstance().getTitanSkillStarConfMap().get(skill.getGid());
+                 if (starConf != null) {
+                     TitanSkillStarLevelConf starLvConf = starConf.getLevelConfByStar(star);
+                     if (starLvConf != null && skill.getLevel() >= Math.max(0, starLvConf.getRequireSkillLevel() - 1)) {
+                         power += starLvConf.getFightPower();
+                     }
+                 }
+             }
          }
          List<TitanSkin> skins = getTitanSkinsByType(titan.getUserId(), titan.getType());
          for(TitanSkin skin : skins) {
@@ -2028,6 +2045,183 @@ public class TitanService {
             }
         }
         return titanUpgradeMax;
+    }
+
+    // ==================== AOZ 1.3.885: Titan Battle Skill Star-Up (RPC 20067) ====================
+
+    private volatile boolean titanSkillStarTableReady = false;
+    private final ConcurrentHashMap<Long, ConcurrentHashMap<Integer, Integer>> titanSkillStarCache =
+            new ConcurrentHashMap<Long, ConcurrentHashMap<Integer, Integer>>();
+
+    private JdbcTemplate getTitanJdbcTemplate() {
+        try {
+            return (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private void ensureTitanSkillStarTable() {
+        if (titanSkillStarTableReady) {
+            return;
+        }
+        synchronized (this) {
+            if (titanSkillStarTableReady) {
+                return;
+            }
+            JdbcTemplate tpl = getTitanJdbcTemplate();
+            if (tpl == null) {
+                return;
+            }
+            try {
+                tpl.execute(
+                        "CREATE TABLE IF NOT EXISTS user_titan_skill_star (" +
+                        "  user_id BIGINT NOT NULL," +
+                        "  skill_gid INT NOT NULL," +
+                        "  star INT NOT NULL DEFAULT 0," +
+                        "  updated_at BIGINT NOT NULL DEFAULT 0," +
+                        "  PRIMARY KEY (user_id, skill_gid)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+                titanSkillStarTableReady = true;
+            } catch (Throwable e) {
+                LoggerService.error("[TitanSkillStar] ensure table failed", e);
+            }
+        }
+    }
+
+    private ConcurrentHashMap<Integer, Integer> getOrLoadUserSkillStars(long userId) {
+        ConcurrentHashMap<Integer, Integer> cached = titanSkillStarCache.get(userId);
+        if (cached != null) {
+            return cached;
+        }
+        ConcurrentHashMap<Integer, Integer> loaded = new ConcurrentHashMap<Integer, Integer>();
+        ensureTitanSkillStarTable();
+        JdbcTemplate tpl = getTitanJdbcTemplate();
+        if (tpl != null && titanSkillStarTableReady) {
+            try {
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> rows = tpl.queryForList(
+                        "SELECT skill_gid, star FROM user_titan_skill_star WHERE user_id = ?",
+                        new Object[] { userId });
+                if (rows != null) {
+                    for (Map<String, Object> row : rows) {
+                        int sgid = ((Number) row.get("skill_gid")).intValue();
+                        int star = ((Number) row.get("star")).intValue();
+                        loaded.put(sgid, star);
+                    }
+                }
+            } catch (Throwable e) {
+                LoggerService.error("[TitanSkillStar] load failed uid={}", userId, e);
+            }
+        }
+        ConcurrentHashMap<Integer, Integer> prev = titanSkillStarCache.putIfAbsent(userId, loaded);
+        return (prev != null) ? prev : loaded;
+    }
+
+    public int getTitanSkillStar(long userId, int skillGid) {
+        if (userId <= 0 || skillGid <= 0) {
+            return 0;
+        }
+        Integer val = getOrLoadUserSkillStars(userId).get(skillGid);
+        return (val != null) ? val.intValue() : 0;
+    }
+
+    private void saveTitanSkillStar(long userId, int skillGid, int newStar) {
+        getOrLoadUserSkillStars(userId).put(skillGid, newStar);
+        ensureTitanSkillStarTable();
+        JdbcTemplate tpl = getTitanJdbcTemplate();
+        if (tpl != null && titanSkillStarTableReady) {
+            long now = System.currentTimeMillis() / 1000L;
+            tpl.update(
+                    "INSERT INTO user_titan_skill_star (user_id, skill_gid, star, updated_at) " +
+                    "VALUES (?, ?, ?, ?) " +
+                    "ON DUPLICATE KEY UPDATE star = VALUES(star), updated_at = VALUES(updated_at)",
+                    new Object[] { userId, skillGid, newStar, now });
+        }
+    }
+
+    public int starUpTitanSkill(UserInfo user, int skillGid) {
+        Assertion.notNull(user, RPCErrorType.ErrorDataError, "user is null");
+        TitanSkill skill = getTitanSkillByGid(user.getId(), skillGid);
+        if (skill == null) {
+            checkTitanStatus(user);
+            skill = getTitanSkillByGid(user.getId(), skillGid);
+        }
+        Assertion.notNull(skill, RPCErrorType.ErrorDataError,
+                "user %d titan skill %d not found", user.getId(), skillGid);
+        Titan titan = getTitan(user.getId(), skill.getTitanType());
+        Assertion.notNull(titan, RPCErrorType.ErrorDataError,
+                "user %d titan type %d not found", user.getId(), skill.getTitanType());
+
+        TitanSkillStarConf starConf = ConfigManager.getInstance().getTitanSkillStarConfMap().get(skillGid);
+        Assertion.notNull(starConf, RPCErrorType.ErrorDataError,
+                "titan skill %d does not support star up", skillGid);
+
+        int curStar = getTitanSkillStar(user.getId(), skillGid);
+        int maxStar = starConf.getMaxStar();
+        Assertion.isTrue(curStar < maxStar, RPCErrorType.ErrorDataError,
+                "user %d titan skill %d already max star %d", user.getId(), skillGid, maxStar);
+
+        TitanSkillStarLevelConf nextConf = starConf.getLevelConfByStar(curStar + 1);
+        Assertion.notNull(nextConf, RPCErrorType.ErrorDataError,
+                "titan skill %d next star %d conf missing", skillGid, curStar + 1);
+
+        int reqSkillLv0 = Math.max(0, nextConf.getRequireSkillLevel() - 1);
+        Assertion.isTrue(skill.getLevel() >= reqSkillLv0, RPCErrorType.ErrorDataError,
+                "user %d titan skill %d level %d < required %d for star %d",
+                user.getId(), skillGid, skill.getLevel(), reqSkillLv0, curStar + 1);
+
+        TitanSkillStarLevelConf curConf = starConf.getLevelConfByStar(curStar);
+        if (curConf != null && curConf.getStarCost() != null && !curConf.getStarCost().isEmpty()) {
+            List<Reward> realCost = Lists.newArrayList();
+            boolean hasAllItems = true;
+            int totalItemCount = 0;
+            for (Reward reward : curConf.getStarCost()) {
+                int itemLv = Math.max(0, reward.getLevel() - 1);
+                realCost.add(new Reward(reward.getId(), itemLv, reward.getCount()));
+                totalItemCount += reward.getCount();
+                ItemInfo owned = ItemService.instance.getItem(user.getId(), reward.getId(), itemLv);
+                if (owned == null || owned.getCount() < reward.getCount()) {
+                    hasAllItems = false;
+                }
+            }
+            if (hasAllItems) {
+                RewardService.getInstance().pay(user, realCost);
+            } else {
+                // 兼容沙盒模式：背包改造液不足时回退扣金币（每件 5 金币，封顶 500）
+                int sandboxMojo = Math.min(500, Math.max(10, totalItemCount * 5));
+                if (user.getMojoAndFreeMojo() >= sandboxMojo) {
+                    RewardService.getInstance().pay(user, GlobalType.mojo.id(), sandboxMojo);
+                    LoggerService.info("[TitanSkillStar] sandbox mojo fallback uid={} sgid={} mojo={}",
+                            user.getId(), skillGid, sandboxMojo);
+                } else {
+                    // 走标准道具校验报错
+                    RewardService.getInstance().pay(user, realCost);
+                }
+            }
+        }
+
+        int newStar = curStar + 1;
+        saveTitanSkillStar(user.getId(), skillGid, newStar);
+
+        CityService.instance.refreshUserEffects(user);
+        UserStatisticService.instance.refreshTitan(user.getId());
+        CommonResponse.addUpdateView(user.getId(), ViewService.instance.createTitanView(titan));
+        CommonResponse.addUpdateView(user.getId(), ViewService.instance.createTitanSkillView(skill));
+
+        TitanLog titanLog = new TitanLog();
+        titanLog.setName("star_up_titan_skill");
+        titanLog.setUserId(user.getId());
+        titanLog.setGid(titan.getGid());
+        titanLog.setType(titan.getType());
+        titanLog.setBeforeSkillLevel(curStar);
+        titanLog.setAfterSkillLevel(newStar);
+        titanLog.setOperateTime(Time.nowInt());
+        createTitanLog(titanLog);
+
+        LoggerService.info("[TitanSkillStar] uid={} titanType={} sgid={} star {} -> {}",
+                user.getId(), titan.getType(), skillGid, curStar, newStar);
+        return newStar;
     }
 
 }

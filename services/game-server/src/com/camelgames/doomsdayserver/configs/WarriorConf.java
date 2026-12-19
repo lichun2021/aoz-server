@@ -59,7 +59,7 @@ public class WarriorConf extends MessageBase {
             WarriorType.allianceBoss1, WarriorType.allianceBoss2, WarriorType.allianceBoss3, WarriorType.allianceBoss4, WarriorType.activityNpc,
             WarriorType.enemyCreep, WarriorType.enemyButcher, WarriorType.enemyBear, WarriorType.enemyEater, WarriorType.enemyBlade,
             WarriorType.enemyMother, WarriorType.enemyDog, WarriorType.enemyZombie, WarriorType.enemyZombieA, WarriorType.enemyZombieAA,
-            WarriorType.enemyZombieB, WarriorType.enemyZombieBB);
+            WarriorType.enemyZombieB, WarriorType.enemyZombieBB, WarriorType.enemyMiniExp, WarriorType.enemyBigEye);
     static Set<WarriorType> boss_type = Sets.newHashSet(WarriorType.bossDragon);
     public void init(Row row) {
         gid = row.getCellByName("gid").getInt();

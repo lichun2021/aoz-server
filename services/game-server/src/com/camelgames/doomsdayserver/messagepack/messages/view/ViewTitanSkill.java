@@ -18,6 +18,8 @@ public class ViewTitanSkill extends MessageBase implements ArrayView {
     public int type;
     @MessageField(name = "titan_type")
     public int titanType;
+    @MessageField(name = "star")
+    public int star;
 
     @Override
     public Object getUniqueKey() {

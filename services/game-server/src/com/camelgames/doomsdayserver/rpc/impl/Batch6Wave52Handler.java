@@ -471,6 +471,7 @@ public class Batch6Wave52Handler {
 
         RPCBatch6Wave52.LeagueWarAdjustResponse resp = new RPCBatch6Wave52.LeagueWarAdjustResponse();
         resp.infos = res.armyInfos;
+        Batch6Wave52Service.instance.pushLeagueWarLineupUpdate(user, res.armyInfos);
         return resp;
     }
 
@@ -486,6 +487,7 @@ public class Batch6Wave52Handler {
 
         RPCBatch6Wave52.LeagueWarLaneSwapResponse resp = new RPCBatch6Wave52.LeagueWarLaneSwapResponse();
         resp.infos = res.armyInfos;
+        Batch6Wave52Service.instance.pushLeagueWarLineupUpdate(user, res.armyInfos);
         return resp;
     }
 
@@ -532,6 +534,9 @@ public class Batch6Wave52Handler {
         RPCBatch6Wave52.LeagueWarItemResponse resp = new RPCBatch6Wave52.LeagueWarItemResponse();
         resp.info = res.singleArmyInfo;
         resp.itemUseList = Batch6Wave52Service.instance.toLeagueWarItemUseFlatList(res.state);
+        if (res.singleArmyInfo != null) {
+            Batch6Wave52Service.instance.pushLeagueWarLineupUpdate(user, Collections.singletonList(res.singleArmyInfo));
+        }
         return resp;
     }
 
@@ -551,6 +556,9 @@ public class Batch6Wave52Handler {
 
         RPCBatch6Wave52.LeagueWarTroopSettingResponse resp = new RPCBatch6Wave52.LeagueWarTroopSettingResponse();
         resp.info = res.singleArmyInfo;
+        if (res.singleArmyInfo != null) {
+            Batch6Wave52Service.instance.pushLeagueWarLineupUpdate(user, Collections.singletonList(res.singleArmyInfo));
+        }
         return resp;
     }
 
@@ -762,6 +770,16 @@ public class Batch6Wave52Handler {
         resp.allianceTreasureScore = Integer.valueOf(res.state.alliBuffPoint);
         resp.alliId = Long.valueOf(res.state.allianceId);
         return resp;
+    }
+
+    // 36b. leagueWarLineupUpdate (971521)
+    @RPCMethodAnnotation
+    public RPCBatch6Wave52.LeagueWarLineupUpdateResponse leagueWarLineupUpdate(
+            RequestContext context, RPCBatch6Wave52.LeagueWarLineupUpdateRequest request) {
+        UserInfo user = context.getUser();
+        LeagueWarResult res = Batch6Wave52Service.instance.queryLeagueWarLineup(user, 0L);
+        Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
+        return Batch6Wave52Service.instance.buildLeagueWarLineupUpdatePush(res.armyInfos);
     }
 
     // 37. leagueWarRechargeRank (971522)

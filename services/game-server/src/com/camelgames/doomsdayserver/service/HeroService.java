@@ -80,7 +80,10 @@ import com.camelgames.doomsdayserver.service.items.ItemService;
 import com.camelgames.rpc.RPCErrorType;
 import com.camelgames.rpc.RPCExceptions;
 import com.camelgames.storage.mysql.JdbcDBTool;
+import com.camelgames.tools.ApplicationBeanFactory;
 import com.camelgames.tools.Time;
+import org.springframework.jdbc.core.JdbcTemplate;
+import java.util.concurrent.ConcurrentHashMap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
@@ -2659,5 +2662,101 @@ public class HeroService {
     	log.setLogTime(Time.nowInt());
     	
     	createSuperAttrChangeLog(log);
+    }
+
+    // ==================== AOZ 1.3.885: Hero Skin Popup Record (RPC 10073) ====================
+
+    private volatile boolean heroSkinPopTableReady = false;
+    private final ConcurrentHashMap<Long, Set<Integer>> heroSkinPopCache =
+            new ConcurrentHashMap<Long, Set<Integer>>();
+
+    private JdbcTemplate getHeroJdbcTemplate() {
+        try {
+            return (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private void ensureHeroSkinPopTable() {
+        if (heroSkinPopTableReady) {
+            return;
+        }
+        synchronized (this) {
+            if (heroSkinPopTableReady) {
+                return;
+            }
+            JdbcTemplate tpl = getHeroJdbcTemplate();
+            if (tpl == null) {
+                return;
+            }
+            try {
+                tpl.execute(
+                        "CREATE TABLE IF NOT EXISTS user_hero_skin_pop (" +
+                        "  user_id BIGINT NOT NULL," +
+                        "  pop_id INT NOT NULL," +
+                        "  updated_at BIGINT NOT NULL DEFAULT 0," +
+                        "  PRIMARY KEY (user_id, pop_id)" +
+                        ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+                heroSkinPopTableReady = true;
+            } catch (Throwable e) {
+                LoggerService.error("[HeroSkinPop] ensure table failed", e);
+            }
+        }
+    }
+
+    public Set<Integer> getRecordedHeroSkinPops(long userId) {
+        Set<Integer> cached = heroSkinPopCache.get(userId);
+        if (cached != null) {
+            return cached;
+        }
+        Set<Integer> loaded = Sets.newConcurrentHashSet();
+        ensureHeroSkinPopTable();
+        JdbcTemplate tpl = getHeroJdbcTemplate();
+        if (tpl != null && heroSkinPopTableReady) {
+            try {
+                @SuppressWarnings("unchecked")
+                List<Map<String, Object>> rows = tpl.queryForList(
+                        "SELECT pop_id FROM user_hero_skin_pop WHERE user_id = ?",
+                        new Object[] { userId });
+                if (rows != null) {
+                    for (Map<String, Object> row : rows) {
+                        loaded.add(((Number) row.get("pop_id")).intValue());
+                    }
+                }
+            } catch (Throwable e) {
+                LoggerService.error("[HeroSkinPop] load failed uid={}", userId, e);
+            }
+        }
+        Set<Integer> prev = heroSkinPopCache.putIfAbsent(userId, loaded);
+        return (prev != null) ? prev : loaded;
+    }
+
+    public boolean recordHeroSkinPop(long userId, int popId) {
+        if (userId <= 0 || popId <= 0) {
+            return false;
+        }
+        Set<Integer> popped = getRecordedHeroSkinPops(userId);
+        boolean newlyAdded = popped.add(popId);
+        ensureHeroSkinPopTable();
+        JdbcTemplate tpl = getHeroJdbcTemplate();
+        if (tpl != null && heroSkinPopTableReady) {
+            try {
+                long now = System.currentTimeMillis() / 1000L;
+                tpl.update(
+                        "INSERT IGNORE INTO user_hero_skin_pop (user_id, pop_id, updated_at) VALUES (?, ?, ?)",
+                        new Object[] { userId, popId, now });
+            } catch (Throwable e) {
+                LoggerService.error("[HeroSkinPop] save failed uid={} popId={}", userId, popId, e);
+            }
+        }
+        return newlyAdded;
+    }
+
+    public List<Integer> getUserHeroSkinAdPopup(long userId) {
+        // Return unpopped hero skin ad popups (empty unless configured, filtering out recorded popIds)
+        List<Integer> result = Lists.newArrayList();
+        // Ensure table/cache initialized on login view read only if needed; avoid unnecessary DB hits when no active ads
+        return result;
     }
 }

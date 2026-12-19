@@ -2340,6 +2340,60 @@ public class Batch6Wave52Service {
         }
     }
 
+    /**
+     * Construct and push LeagueWarLineupUpdate (971521) to online alliance members
+     * when alliance champion lineup changes (adjust/swap/item/troop setting).
+     */
+    public RPCBatch6Wave52.LeagueWarLineupUpdateResponse buildLeagueWarLineupUpdatePush(
+            List<ViewLeagueWarUserArmy> updatedArmies) {
+        RPCBatch6Wave52.LeagueWarLineupUpdateResponse push = new RPCBatch6Wave52.LeagueWarLineupUpdateResponse();
+        push.success = true;
+        if (updatedArmies != null) {
+            for (ViewLeagueWarUserArmy army : updatedArmies) {
+                if (army != null) {
+                    push.update.add(army);
+                }
+            }
+        }
+        return push;
+    }
+
+    public void pushLeagueWarLineupUpdate(UserInfo actor, List<ViewLeagueWarUserArmy> updatedArmies) {
+        if (actor == null || updatedArmies == null || updatedArmies.isEmpty()) {
+            return;
+        }
+        try {
+            RPCBatch6Wave52.LeagueWarLineupUpdateResponse push = buildLeagueWarLineupUpdatePush(updatedArmies);
+            if (push.update.isEmpty()) {
+                return;
+            }
+            if (!actor.hasAlliance() || actor.getAllianceId() <= 0L) {
+                return;
+            }
+            List<Long> targetUserIds = new ArrayList<Long>();
+            List<Map<String, Object>> rows = queryRows(
+                    "SELECT user_id FROM doomsday_game1.alliance_member WHERE alliance_id=?",
+                    actor.getAllianceId());
+            if (rows != null) {
+                for (Map<String, Object> row : rows) {
+                    Object uidObj = row.get("user_id");
+                    if (uidObj instanceof Number) {
+                        long memberUid = ((Number) uidObj).longValue();
+                        if (memberUid > 0L && memberUid != actor.getId()
+                                && com.camelgames.doomsdayserver.world.WorldUserManager.getInstance().isOnline(memberUid)) {
+                            targetUserIds.add(Long.valueOf(memberUid));
+                        }
+                    }
+                }
+            }
+            if (!targetUserIds.isEmpty() && com.camelgames.doomsdayserver.world.WorldMessageManager.instance != null) {
+                com.camelgames.doomsdayserver.world.WorldMessageManager.instance.send(targetUserIds, push);
+            }
+        } catch (Throwable e) {
+            com.camelgames.doomsdayserver.service.LoggerService.error("[LeagueWarLineupUpdate] push failed uid={}", actor.getId(), e);
+        }
+    }
+
     public LeagueWarResult adjustLeagueWarLineup(UserInfo user, long actId, long tarUserId,
                                                  int srcLane, int srcIdx, int tgtLane, int tgtIdx) {
         synchronized (lockFor(user.getId())) {

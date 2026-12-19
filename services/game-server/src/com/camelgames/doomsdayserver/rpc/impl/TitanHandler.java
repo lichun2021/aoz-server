@@ -21,6 +21,7 @@ import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanChangeName
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanEquipPartUpgrade;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanEquipSkillUpgrade;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanSkillReset;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanSkillStarUp;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanSkillUpgrade;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanSkinCompose;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanSkinExchange;
@@ -59,6 +60,16 @@ public class TitanHandler {
     public void titanSkillUpgrade(RequestContext context, RPCTitanSkillUpgrade.Request request) {
         UserInfo user = context.getUser();
         TitanService.instance.upgradeTitanSkill(user, request.skillGid);
+    }
+
+    @RPCMethodAnnotation
+    public RPCTitanSkillStarUp.Response titanSkillStarUp(RequestContext context, RPCTitanSkillStarUp.Request request) {
+        UserInfo user = context.getUser();
+        int newStar = TitanService.instance.starUpTitanSkill(user, request.skillGid);
+        RPCTitanSkillStarUp.Response response = new RPCTitanSkillStarUp.Response();
+        response.skillGid = request.skillGid;
+        response.star = newStar;
+        return response;
     }
 
     @RPCMethodAnnotation

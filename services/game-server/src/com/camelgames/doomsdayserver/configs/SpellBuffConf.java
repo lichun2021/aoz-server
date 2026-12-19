@@ -95,4 +95,21 @@ public class SpellBuffConf extends MessageBase {
         return timePve;
     }
 
+    public static SpellBuffConf createDefault(
+            int gid, int effectId, List<Integer> values, int multiCount, float time, float timePve) {
+        SpellBuffConf conf = new SpellBuffConf();
+        conf.gid = gid;
+        conf.multiCount = multiCount;
+        conf.time = time;
+        conf.timePve = timePve;
+        conf.effectIdList = java.util.Collections.singletonList(effectId);
+        conf.effectValueList = values;
+        conf.effectValuePveList = values;
+        conf.effectValuePvpList = values;
+        conf.effectId = effectId;
+        conf.effectValue = values.isEmpty() ? 0 : values.get(0);
+        conf.effectValuePve = conf.effectValue;
+        return conf;
+    }
+
 }

@@ -2280,6 +2280,9 @@ public class ViewService {
             viewMessage.fighterSkinPopupRewarded = userInfoExt.getFighterSkinPopupRewarded();
             viewMessage.userTitanAd = AccountService.instance.getUserTitanAdPopup(user.getId());
             viewMessage.userFighterSkinAd = AccountService.instance.getUserFighterSkinAdPopup(user.getId());
+            viewMessage.userHeroSkinAd = HeroService.instance != null
+                    ? HeroService.instance.getUserHeroSkinAdPopup(user.getId())
+                    : Lists.<Integer>newArrayList();
             viewMessage.isFighterOpen = SystemConfigService.instance.isFighterOpen();
             
             viewMessage.realServerId = user.getFromServerId();
@@ -5242,6 +5245,9 @@ public class ViewService {
         vtitanSkill.type = titanSkill.getType().id();
         vtitanSkill.titanType = titanSkill.getTitanType();
         vtitanSkill.active = titanSkill.getStatus() == 1;
+        vtitanSkill.star = TitanService.instance != null
+                ? TitanService.instance.getTitanSkillStar(titanSkill.getUserId(), titanSkill.getGid())
+                : 0;
         return vtitanSkill;
     }
 

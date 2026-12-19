@@ -234,6 +234,7 @@ public class GameEnums {
         activityNpc(50), //
         flight(66),
         flightBot(67),
+        flightWingman(68),
         enemyCreep(101), enemyButcher(102), enemyBear(103), enemyEater(104), enemyBlade(105), enemyMother(106),
         enemyDog(107),
         enemyZombie(108),
@@ -241,6 +242,8 @@ public class GameEnums {
         enemyZombieAA(110),
         enemyZombieB(111),
         enemyZombieBB(112),
+        enemyMiniExp(113),
+        enemyBigEye(114),
         bossWorm(201),
         bossDragon(202),
         bossWarm1(203),
