@@ -380,7 +380,7 @@ public class Batch3P1Handler {
         RPCMagicWorkshop.BpResponse resp = new RPCMagicWorkshop.BpResponse();
         resp.success = true;
         resp.error = 0;
-        resp.buy = Boolean.FALSE;
+        resp.buy = Boolean.valueOf(Stage2GameplayService.instance.isMagicBpUnlocked(user.getId(), res.bpLevel));
         resp.exp = Integer.valueOf(res.score);
         resp.taskTimeLeft = Long.valueOf(86400L);
         resp.gachaRewardCount = Integer.valueOf(0);

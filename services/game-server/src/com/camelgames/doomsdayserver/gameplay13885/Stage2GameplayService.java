@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -145,7 +146,24 @@ public class Stage2GameplayService {
     private final List<WarplaneSkillDef> warplaneSkillDefs = new ArrayList<WarplaneSkillDef>();
     private final List<HeroBondDef> heroBondDefs = new ArrayList<HeroBondDef>();
     private final List<HeroShardDef> heroShardDefs = new ArrayList<HeroShardDef>();
+    private final ConcurrentHashMap<Long, Boolean> magicBpUnlockedMap = new ConcurrentHashMap<Long, Boolean>();
     private volatile boolean confLoaded = false;
+
+    public void unlockMagicBp(UserInfo user, long actId) {
+        if (user == null) return;
+        magicBpUnlockedMap.put(Long.valueOf(user.getId()), Boolean.TRUE);
+        synchronized (lockFor(user.getId())) {
+            MagicWorkshopState st = loadOrCreateMagic(user.getId(), actId);
+            if (st.bpLevel < 2) {
+                st.bpLevel = 2;
+                saveMagic(st);
+            }
+        }
+    }
+
+    public boolean isMagicBpUnlocked(long userId, int bpLevel) {
+        return Boolean.TRUE.equals(magicBpUnlockedMap.get(Long.valueOf(userId))) || bpLevel >= 2;
+    }
 
     private Stage2GameplayService() {
         ensureConfigsLoaded();

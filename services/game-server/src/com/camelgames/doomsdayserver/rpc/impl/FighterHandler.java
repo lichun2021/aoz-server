@@ -96,9 +96,31 @@ public class FighterHandler {
     @RPCMethodAnnotation
     public void fighterSkinAdPopup(RequestContext context, RPCFighterSkinAdPopup.Request request) {
         UserInfo user = context.getUser();
-        UserFighterSkinAd ad = AccountService.instance.getOrCreateUserFighterSkinAd(user.getId());
-        ad.getState().put(request.gid, 1);
-        AccountService.instance.update(ad);
+        if (user == null) {
+            return;
+        }
+        int gid = (request != null) ? request.gid : 0;
+        try {
+            UserFighterSkinAd ad = AccountService.instance.getOrCreateUserFighterSkinAd(user.getId());
+            if (ad != null && ad.getState() != null) {
+                if (gid > 0) {
+                    ad.getState().put(gid, 1);
+                    AccountService.instance.update(ad);
+                } else {
+                    java.util.List<Integer> ads = com.camelgames.doomsdayserver.service.ValveManager.instance.getFighterSkinAdPopup();
+                    if (ads != null && !ads.isEmpty()) {
+                        for (Integer adGid : ads) {
+                            if (adGid != null) {
+                                ad.getState().put(adGid, 1);
+                            }
+                        }
+                        AccountService.instance.update(ad);
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+            // Safe no-op OK for client no-arg FighterSkinPopup ack
+        }
     }
 
 

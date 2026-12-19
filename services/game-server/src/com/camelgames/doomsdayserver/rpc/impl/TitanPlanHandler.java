@@ -1,6 +1,7 @@
 package com.camelgames.doomsdayserver.rpc.impl;
 
 import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.gameplay13885.Gameplay13885Service;
 import com.camelgames.doomsdayserver.gameplay13885.Gameplay13885Service.TitanPlanResult;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCTitanPlan;
@@ -33,19 +34,20 @@ public class TitanPlanHandler {
         int[] showReturns = new int[] { 2000, 2500, 3000 };
         String[] prices = new String[] { "$4.99", "$9.99", "$19.99" };
         // Real verified items from conf/item.xml: {gid, level, baseCount}
+        int freeMojoGid = GlobalType.freeMojo.id();
         int[][][] packDailyPools = new int[][][] {
             {
-                { 67174408, 0, 100 }, { 67240022, 1, 4 }, { 67240110, 1, 5 }, { 67240036, 1, 4 },
+                { freeMojoGid, 0, 100 }, { 67240022, 1, 4 }, { 67240110, 1, 5 }, { 67240036, 1, 4 },
                 { 67240179, 1, 1 },   { 67240092, 1, 5 }, { 67240177, 1, 3 }, { 67240064, 1, 4 },
                 { 67240142, 1, 2 },   { 67240274, 1, 5 }
             },
             {
-                { 67174408, 0, 150 }, { 67240078, 1, 4 }, { 67240092, 2, 3 }, { 67240022, 2, 2 },
+                { freeMojoGid, 0, 150 }, { 67240078, 1, 4 }, { 67240092, 2, 3 }, { 67240022, 2, 2 },
                 { 67240179, 1, 2 },   { 67240110, 2, 3 }, { 67240177, 2, 2 }, { 67240064, 1, 6 },
                 { 67240142, 2, 2 },   { 67240272, 2, 3 }
             },
             {
-                { 67174408, 0, 220 }, { 67240022, 2, 3 }, { 67240098, 2, 4 }, { 67240078, 2, 2 },
+                { freeMojoGid, 0, 220 }, { 67240022, 2, 3 }, { 67240098, 2, 4 }, { 67240078, 2, 2 },
                 { 67240179, 1, 3 },   { 67240233, 1, 1 }, { 67240177, 2, 3 }, { 67240036, 1, 8 },
                 { 67240274, 1, 4 },   { 67240142, 2, 4 }
             }
@@ -73,7 +75,7 @@ public class TitanPlanHandler {
                 dr.rewards = new java.util.ArrayList<com.camelgames.doomsdayserver.bean.Reward>();
                 int[] pick = pool[(d - 1) % pool.length];
                 int tierMult = 1 + ((d - 1) / 10);
-                int cnt = (pick[0] == 67174408) ? (pick[2] + (d - 1) * 10) : (pick[2] * tierMult);
+                int cnt = (pick[0] == freeMojoGid) ? (pick[2] + (d - 1) * 10) : (pick[2] * tierMult);
                 dr.rewards.add(new com.camelgames.doomsdayserver.bean.Reward(pick[0], pick[1], cnt));
                 if (d % 5 == 0) {
                     dr.rewards.add(new com.camelgames.doomsdayserver.bean.Reward(showItems[idx], 1, 2 + (d / 5)));

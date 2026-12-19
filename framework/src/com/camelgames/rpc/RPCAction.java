@@ -2201,6 +2201,9 @@ public enum RPCAction implements GameEnum {
     duelWarBattleMailPvp(971193),
     duelWarFinishGuide(971194),
     duelWarBattleMailPve(971195),
+    // AOZ 1.3.885 Batch A+B Missing RPCs
+    multipleConsumeBpPanel(89621),
+    mWInspire(930504),
     ;
     private final int id;
 

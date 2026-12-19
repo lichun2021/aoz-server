@@ -43,6 +43,7 @@ public class RPCBatch6Wave53B {
     public static final int ACTION_MW_JOIN = 930501;
     public static final int ACTION_MW_MOVE_TROOP = 930502;
     public static final int ACTION_MW_SPY = 930503;
+    public static final int ACTION_MW_INSPIRE = 930504;
     public static final int ACTION_MW_USE_ITEM = 930505;
     public static final int ACTION_MW_HEAL_HOSPITAL = 930507;
     public static final int ACTION_MW_HOSPITAL_HARVEST = 930508;
@@ -2298,5 +2299,16 @@ public class RPCBatch6Wave53B {
 
         @MessageField(name = "rk_rwd")
         public Map<Integer, ConfMatchWarRankReward> rankRewards = new LinkedHashMap<Integer, ConfMatchWarRankReward>();
+    }
+
+    // 62. mWInspire (930504)
+    @MessageAction(action = RPCAction.mWInspire)
+    public static class MWInspireRequest extends RequestMessage {
+    }
+
+    @MessageAction(action = RPCAction.mWInspire)
+    public static class MWInspireResponse extends ResponseMessage {
+        @MessageField(name = "c")
+        public Integer inspireCount;
     }
 }

@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.TimeZone;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -73,6 +74,17 @@ public class Stage1GameplayService {
     private static final int[] PERSONAL_RECHARGE_THRESHOLDS = new int[] { 100, 300, 600, 1000 };
 
     private final Random random = new Random();
+    private final ConcurrentHashMap<Long, Integer> blindBoxMultipleConsumeBpMap = new ConcurrentHashMap<Long, Integer>();
+
+    public void unlockBlindBoxMultipleConsumeBp(long userId, int bpIndex) {
+        int bit = (bpIndex == 2) ? 2 : 1;
+        blindBoxMultipleConsumeBpMap.compute(Long.valueOf(userId), (k, v) -> Integer.valueOf((v == null ? 0 : v.intValue()) | bit));
+    }
+
+    public int getBlindBoxMultipleConsumeBpMask(long userId) {
+        Integer v = blindBoxMultipleConsumeBpMap.get(Long.valueOf(userId));
+        return (v != null) ? v.intValue() : 0;
+    }
 
     private Object lockFor(long userId) {
         return Batch2GameplayService.instance.lockFor(userId);

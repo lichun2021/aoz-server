@@ -33,12 +33,12 @@ import java.util.stream.Collectors;
 @RPCAnnotation
 public class HeroLotteryActivityHandler {
 
-    private static final int FALLBACK_HERO_GID = 218103851; // Freyja
+    private static final int FALLBACK_HERO_GID = 218103850; // Selina (aligned with ALTheme = 2)
 
     private static final int[][] FALLBACK_WHEEL = new int[][] {
-        {1, 67698710, 0, 5}, {2, 67240179, 0, 2}, {3, 67240177, 2, 2}, {4, 67240022, 1, 2},
+        {1, 67698804, 0, 5}, {2, 67240179, 0, 2}, {3, 67240177, 2, 2}, {4, 67240022, 1, 2},
         {5, 67698711, 0, 3}, {6, 67240036, 1, 2}, {7, 67240078, 1, 2}, {8, 67240142, 1, 2},
-        {9, 67240179, 0, 1}, {10, 67240177, 1, 3}, {11, 67240022, 1, 5}, {12, 67698719, 0, 10}
+        {9, 67240179, 0, 1}, {10, 67240177, 1, 3}, {11, 67240022, 1, 5}, {12, 67698804, 0, 10}
     };
 
     private List<ViewHeroLotteryItem> buildFallbackWheelItems() {
@@ -47,7 +47,9 @@ public class HeroLotteryActivityHandler {
             ViewHeroLotteryItem item = new ViewHeroLotteryItem();
             item.id = w[0];
             item.place = w[0];
-            item.quality = (w[0] == 1 || w[0] == 12) ? 1 : 0;
+            // quality = 0 tells client herolotteryitem.txt to call itemTable:SetData(gid, count, level)
+            // rendering the real item/shard icon, frame, count, and long-press tooltip instead of icon_unknow
+            item.quality = 0;
             item.icon = "";
             item.reward = new Reward(w[1], w[2], w[3]);
             list.add(item);

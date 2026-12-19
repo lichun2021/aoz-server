@@ -11,6 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -261,6 +262,27 @@ public class Batch6Wave53BService {
 
     // CRITICAL STATIC INIT ORDER: `instance` MUST stay BELOW ALL static final constants!
     public static final Batch6Wave53BService instance = new Batch6Wave53BService();
+
+    private final ConcurrentHashMap<Long, Integer> mwInspireCountMap = new ConcurrentHashMap<Long, Integer>();
+
+    public int getMatchWarInspireCount(long userId) {
+        Integer v = mwInspireCountMap.get(Long.valueOf(userId));
+        return (v != null) ? v.intValue() : 0;
+    }
+
+    public int inspireMatchWar(UserInfo user, long actId) {
+        synchronized (lockFor(user.getId())) {
+            MatchWarState s = loadOrInitState(user, actId);
+            int cur = getMatchWarInspireCount(user.getId());
+            int next = Math.min(10, cur + 1);
+            mwInspireCountMap.put(Long.valueOf(user.getId()), Integer.valueOf(next));
+            if (next > cur) {
+                s.battleScore += 100L;
+                saveState(s);
+            }
+            return next;
+        }
+    }
 
     // ==================== Shared Infrastructure ====================
 
@@ -2865,8 +2887,9 @@ public class Batch6Wave53BService {
         int trLeft = (!s.battleTreatment.isEmpty() && s.treatmentEndTime > nowSec())
                 ? (int) (s.treatmentEndTime - nowSec()) : 0;
         ud.treatmentTime = Integer.valueOf(trLeft);
-        ud.inspireAddTroopLimit = Integer.valueOf(0);
-        ud.inspireCount = Integer.valueOf(0);
+        int insCnt = getMatchWarInspireCount(user.getId());
+        ud.inspireAddTroopLimit = Integer.valueOf(insCnt * 5000);
+        ud.inspireCount = Integer.valueOf(insCnt);
         ud.rankIndex = Integer.valueOf(1);
         ud.stageRewardTip = Boolean.valueOf(false);
         ud.stageRewardFinished = Boolean.valueOf(false);

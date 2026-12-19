@@ -1703,7 +1703,15 @@ public class GameEnums {
         aozCoin(50), cumuLoginForNu(51), stWarHospital(52), mainCityBP(53), buildActivity(56), allianceBounty(58), titanActive(59),
         collectHero(60), luckyDraw(61), unrivaledTalent(62), groupPurchasingAlliance(66), groupPurchasingServer(67),uraniumcard(68), royalWar(69),
         emergencyTraining(70),survivalWar(71), unrivaledMonthly(72), webPayPack(73), expeditionPrepare(78),
-        webPay(80), uraniumWishCard(81), heroLottery(82), fifthAnniversaryBp(83), fourthAnniversaryBP(85), catchFishFood(86), catchFish(87), newLotteryTicket(88), monopoly(89), fifthAnniversaryGiveFlower(90), risingSunStore(99), aozCoinEx(100), actSheep(101), worldDuelPay(107), worldDuelBPPay(108), blindBoxCoin(113), redEnvelope(114), inCityWar(118), campaignFight(121), soloFight(126), soloFightBp(127), matchWar(128), matchWarBp(129), pinballPay(141), pinballBPPay(142), collectionLimitGift(143)
+        webPay(80), uraniumWishCard(81), heroLottery(82), fifthAnniversaryBp(83), fourthAnniversaryBP(85), catchFishFood(86), catchFish(87), newLotteryTicket(88), monopoly(89), fifthAnniversaryGiveFlower(90),
+        TreasureDiggingGame(92), FightBossAct_Pay(94), FightBossAct_BoxPay(95), DigOresGift(96), DigOresBp(97),
+        risingSunStore(99), aozCoinEx(100), actSheep(101), AUBp1(102), AUBp2(103), HeroBonds(104), HurrOpBP(105), HurrOpLottery(106),
+        worldDuelPay(107), worldDuelBPPay(108), AllianceDuelPay(109), RedPacket(111), CollectionCard(112), blindBoxCoin(113), redEnvelope(114),
+        MagicWorkBP(115), leagueWar(116), leagueWarBp(117), inCityWar(118), OneWeekSignIn(120), campaignFight(121),
+        soloFight(126), soloFightBp(127), matchWar(128), matchWarBp(129),
+        MonthPayRetro(130), MonthPayPack(131), ShootTarget(132), KaiDiNew(133), TitanPlan(134),
+        towerDefenceArenaItem(135), towerDefenceArenaBP(136), DoubleBp(137),
+        pinballPay(141), pinballBPPay(142), collectionLimitGift(143)
         ;
         int id;
 

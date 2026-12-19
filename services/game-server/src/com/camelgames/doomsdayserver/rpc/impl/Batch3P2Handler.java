@@ -12,6 +12,7 @@ import com.alibaba.fastjson.JSON;
 import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigBpRewardView;
 import com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.DigCellView;
@@ -392,7 +393,7 @@ public class Batch3P2Handler {
             tr.status = Integer.valueOf(claimed ? 2 : (canClaim ? 1 : 0));
             tr.isNew = Boolean.valueOf(canClaim);
             tr.rewards = Arrays.asList(
-                    new Reward(67174408, 0, 50 + i * 40),
+                    new Reward(GlobalType.freeMojo.id(), 0, 50 + i * 40),
                     new Reward(67240078, 0, 2 + i));
             tlist.add(tr);
             if (canClaim) d.scoreTip = Integer.valueOf(1);

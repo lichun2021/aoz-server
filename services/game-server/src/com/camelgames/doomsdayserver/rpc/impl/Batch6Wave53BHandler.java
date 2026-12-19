@@ -1016,4 +1016,15 @@ public class Batch6Wave53BHandler {
         resp.nodeId = Long.valueOf(1L);
         return resp;
     }
+
+    // 62. mWInspire (930504) - MatchWar battlefield inspire
+    @RPCMethodAnnotation
+    public RPCBatch6Wave53B.MWInspireResponse mWInspire(
+            RequestContext context, RPCBatch6Wave53B.MWInspireRequest request) {
+        UserInfo user = context.getUser();
+        int nextCount = Batch6Wave53BService.instance.inspireMatchWar(user, 0L);
+        RPCBatch6Wave53B.MWInspireResponse resp = new RPCBatch6Wave53B.MWInspireResponse();
+        resp.inspireCount = Integer.valueOf(nextCount);
+        return resp;
+    }
 }

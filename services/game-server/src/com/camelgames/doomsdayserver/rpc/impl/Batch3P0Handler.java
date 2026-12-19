@@ -1,6 +1,7 @@
 package com.camelgames.doomsdayserver.rpc.impl;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -8,6 +9,7 @@ import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
+import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.AllianceRechargeRankRow;
 import com.camelgames.doomsdayserver.gameplay13885.Stage1GameplayService.AllianceRechargeResult;
@@ -264,6 +266,51 @@ public class Batch3P0Handler {
         resp.rewards = res.grantedRewards;
         resp.boxes = toBoxViews(res.boxes);
         resp.boxRewardRecord = res.grantedRewards;
+        return resp;
+    }
+
+    @RPCMethodAnnotation
+    public RPCBlindBox.MultipleConsumeBpPanelResponse multipleConsumeBpPanel(
+            RequestContext context, RPCBlindBox.MultipleConsumeBpPanelRequest request) {
+        UserInfo user = context.getUser();
+        BlindBoxResult bb = Stage1GameplayService.instance.queryBlindBox(user, 0L);
+        int bpMask = Stage1GameplayService.instance.getBlindBoxMultipleConsumeBpMask(user.getId());
+        boolean hasBp1 = (bpMask & 1) != 0;
+        boolean hasBp2 = (bpMask & 2) != 0;
+        int exp = (bb != null) ? Math.max(0, bb.score) : 0;
+        int curLvl = Math.min(10, Math.max(1, 1 + (exp / 100)));
+
+        List<RPCBlindBox.ViewMultipleConsumeBpLevel> levels = new ArrayList<RPCBlindBox.ViewMultipleConsumeBpLevel>();
+        for (int lv = 1; lv <= 10; lv++) {
+            int needExp = lv * 100;
+            boolean reached = (lv <= curLvl);
+            RPCBlindBox.ViewMultipleConsumeBpLevel row = new RPCBlindBox.ViewMultipleConsumeBpLevel();
+            row.level = Integer.valueOf(lv);
+            row.needExp = Integer.valueOf(needExp);
+            row.freeState = Integer.valueOf(reached ? 2 : 1);
+            row.bp1State = Integer.valueOf((hasBp1 && reached) ? 2 : 1);
+            row.bp2State = Integer.valueOf((hasBp2 && reached) ? 2 : 1);
+            row.freeRewards = Arrays.asList(
+                    new Reward(GlobalType.freeMojo.id(), 0, 50 + lv * 20),
+                    new Reward(67240022, 1, 1 + (lv / 3)));
+            row.bp1Rewards = Arrays.asList(
+                    new Reward(Stage1GameplayService.ITEM_BLINDBOX_COIN, 0, 2 + (lv / 2)),
+                    new Reward(67240179, 0, 1 + (lv / 4)));
+            row.bp2Rewards = Arrays.asList(
+                    new Reward(Stage1GameplayService.ITEM_BLINDBOX_COIN, 0, 5 + lv),
+                    new Reward(67240179, 0, 2 + (lv / 3)),
+                    new Reward(GlobalType.freeMojo.id(), 0, 100 * lv));
+            levels.add(row);
+        }
+
+        RPCBlindBox.MultipleConsumeBpPanelResponse resp = new RPCBlindBox.MultipleConsumeBpPanelResponse();
+        resp.exp = Integer.valueOf(exp);
+        resp.curLevel = Integer.valueOf(curLvl);
+        resp.hasBuyBp1 = Boolean.valueOf(hasBp1);
+        resp.hasBuyBp2 = Boolean.valueOf(hasBp2);
+        resp.cultivateItemGid = Integer.valueOf(Stage1GameplayService.ITEM_BLINDBOX_COIN);
+        resp.jumpActivityData = Collections.<RPCBlindBox.ViewMultipleConsumeJump> emptyList();
+        resp.levels = levels;
         return resp;
     }
 

@@ -245,6 +245,7 @@ public class SandboxPayment13885Service {
 
             if (gid == 10001) {
                 // KaiDiNew (最佳拍档 3日首充): unlock buy_status=1 + grant Day 1 rewards
+                resolvedPayType = PaymentType.KaiDiNew;
                 List<Reward> day1 = FirstPurchaseKaidiService.instance.takeDayReward(user, 1);
                 if (day1 != null && !day1.isEmpty()) {
                     granted.addAll(day1);
@@ -253,8 +254,13 @@ public class SandboxPayment13885Service {
                     RewardService.getInstance().giveRewards(user, granted);
                 }
             } else if (gid >= 7302100 && gid <= 7302299) {
-                // TitanPlan (泰坦养成计划): unlock bought=1 & lock_gid
+                // TitanPlan (泰坦养成计划): ensure row, unlock bought=1 & lock_gid, return PaymentType.TitanPlan (134)
+                resolvedPayType = PaymentType.TitanPlan;
                 int packGid = (gid >= 7302200) ? (gid - 7302100) : gid;
+                try {
+                    Gameplay13885Service.instance.queryTitanPlan(user, 0L);
+                } catch (Exception ignored) {
+                }
                 safeJdbcUpdate(
                         "UPDATE user_titan_plan SET bought = 1, lock_gid = CASE WHEN lock_gid = 0 THEN select_gid ELSE lock_gid END WHERE user_id = ?",
                         user.getId());
@@ -262,6 +268,148 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(67240368, 0, 10)); // 泰坦装备合金
                 RewardService.getInstance().giveRewards(user, granted);
                 LoggerService.info("[SandboxPay] TitanPlan unlocked uid={} packGid={}", user.getId(), packGid);
+            } else if (gid >= 9302401 && gid <= 9302499) {
+                // MonthPay / SignInRecharge (月度连充 补签 & 每日礼包): advance user_month_pay sign_days + grant Gold & items
+                try {
+                    Gameplay13885Service.instance.queryMonthPayPanel(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate(
+                        "UPDATE user_month_pay SET sign_days = LEAST(30, sign_days + 1), total_claims = total_claims + 1 WHERE user_id = ?",
+                        user.getId());
+                if (gid == 9302499) {
+                    resolvedPayType = PaymentType.MonthPayRetro;
+                    granted.add(new Reward(GlobalType.freeMojo, 500));
+                    granted.add(new Reward(67240179, 0, 2)); // 高级招募令
+                } else {
+                    resolvedPayType = PaymentType.MonthPayPack;
+                    if (gid == 9302401) {
+                        granted.add(new Reward(GlobalType.freeMojo, 200));
+                        granted.add(new Reward(67240022, 0, 5));
+                        granted.add(new Reward(67240178, 0, 2));
+                    } else if (gid == 9302402) {
+                        granted.add(new Reward(GlobalType.freeMojo, 1000));
+                        granted.add(new Reward(67240179, 0, 2));
+                        granted.add(new Reward(67240022, 1, 12));
+                    } else {
+                        granted.add(new Reward(GlobalType.freeMojo, 2500));
+                        granted.add(new Reward(67240179, 0, 5));
+                        granted.add(new Reward(67240195, 0, 3));
+                    }
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9303001 && gid <= 9303006) {
+                // ShootTarget / DrawLucky (打靶抽奖子弹礼包): grant real ShootTarget bullets (67240522) + Gold
+                resolvedPayType = PaymentType.ShootTarget;
+                int bullets;
+                int goldCount;
+                if (gid == 9303001) { bullets = 5; goldCount = 60; }
+                else if (gid == 9303002) { bullets = 25; goldCount = 300; }
+                else if (gid == 9303003) { bullets = 60; goldCount = 600; }
+                else if (gid == 9303004) { bullets = 130; goldCount = 1200; }
+                else if (gid == 9303005) { bullets = 350; goldCount = 3000; }
+                else { bullets = 750; goldCount = 6000; }
+                granted.add(new Reward(Batch5GameplayAService.OFFICIAL_ITEM_SHOOT_AMMO, 0, bullets));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9302000 && gid <= 9302099) {
+                // TreasureDiggingGame (寻宝奇兵 9302091..9302093): grant real shovels (67240415) + pickaxes + Gold
+                resolvedPayType = PaymentType.TreasureDiggingGame;
+                int shovels;
+                int goldCount;
+                if (gid == 9302091) { shovels = 5; goldCount = 150; }
+                else if (gid == 9302092) { shovels = 20; goldCount = 600; }
+                else { shovels = 50; goldCount = 1500; }
+                try {
+                    Stage3GameplayService.instance.queryDigOres(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate("UPDATE user_dig_ores SET pickaxes = pickaxes + ? WHERE user_id = ?", shovels, user.getId());
+                granted.add(new Reward(Stage3GameplayService.ITEM_DIG_NORMAL_SHOVEL, 0, shovels));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                if (gid == 9302091) {
+                    granted.add(new Reward(67240022, 1, 3));
+                } else {
+                    granted.add(new Reward(67240179, 0, gid == 9302092 ? 3 : 8));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9711000 && gid <= 9711099) {
+                // HurrOpBP (飓风行动 BP 9711099): unlock user_hurr_op.bp_bought = 1 + grant Gold & recruits
+                resolvedPayType = PaymentType.HurrOpBP;
+                try {
+                    Batch5GameplayBService.instance.queryHurrOpInfo(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate("UPDATE doomsday_game1.user_hurr_op SET bp_bought = 1 WHERE user_id = ?", user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, 1000));
+                granted.add(new Reward(67240179, 0, 5));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9711300 && gid <= 9711399) {
+                // HurrOpLottery (飓风行动抽奖 9711391..9711393): grant lottery draw tokens + Gold + recruits
+                resolvedPayType = PaymentType.HurrOpLottery;
+                int tokenGid = Batch5GameplayBService.instance.resolveLotteryCostItemGid();
+                int tokenCnt;
+                int goldCount;
+                int recruitCnt;
+                if (gid == 9711391) { tokenCnt = 5; goldCount = 150; recruitCnt = 1; }
+                else if (gid == 9711392) { tokenCnt = 20; goldCount = 600; recruitCnt = 5; }
+                else { tokenCnt = 50; goldCount = 1500; recruitCnt = 10; }
+                granted.add(new Reward(tokenGid, 0, tokenCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                granted.add(new Reward(67240179, 0, recruitCnt));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9302200 && gid <= 9302295) {
+                // FightBossActivity Pay (玩具大冒险/打BOSS 充气锤礼包 9302291..9302293)
+                resolvedPayType = PaymentType.FightBossAct_Pay;
+                int hammers;
+                int goldCount;
+                if (gid == 9302291) { hammers = 5; goldCount = 150; }
+                else if (gid == 9302292) { hammers = 25; goldCount = 600; }
+                else { hammers = 60; goldCount = 1500; }
+                granted.add(new Reward(Batch5GameplayAService.ITEM_FIGHTBOSS_AMMO, 0, hammers));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9302296 && gid <= 9302299) {
+                // FightBossActivity BoxPay (打BOSS 特惠礼盒 9302296..9302298)
+                resolvedPayType = PaymentType.FightBossAct_BoxPay;
+                int hammers;
+                int goldCount;
+                int recruits;
+                if (gid == 9302296) { hammers = 15; goldCount = 600; recruits = 3; }
+                else if (gid == 9302297) { hammers = 35; goldCount = 1500; recruits = 8; }
+                else { hammers = 80; goldCount = 3200; recruits = 15; }
+                granted.add(new Reward(Batch5GameplayAService.ITEM_FIGHTBOSS_AMMO, 0, hammers));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                granted.add(new Reward(67240179, 0, recruits));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9400500 && gid <= 9400599) {
+                // Uncharted_MA (割草月度活动 9400591..9400593): grant real 割草活动币 (67240410) + Gold + recruits
+                resolvedPayType = PaymentType.unrivaledMonthly;
+                int coinCnt;
+                int goldCount;
+                int recruits;
+                if (gid == 9400591) { coinCnt = 100; goldCount = 150; recruits = 0; }
+                else if (gid == 9400592) { coinCnt = 500; goldCount = 600; recruits = 3; }
+                else { coinCnt = 1200; goldCount = 1500; recruits = 8; }
+                granted.add(new Reward(GlobalType.itemUnrialedMonthlyCoin.id(), 0, coinCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                if (recruits > 0) {
+                    granted.add(new Reward(67240179, 0, recruits));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9306000 && gid <= 9306099) {
+                // ExpeditionPrepare (全球争霸备战 9306091..9306093): grant Gold + speedups + recruits
+                resolvedPayType = PaymentType.expeditionPrepare;
+                int goldCount;
+                int speedCnt;
+                int recruits;
+                if (gid == 9306091) { goldCount = 150; speedCnt = 3; recruits = 1; }
+                else if (gid == 9306092) { goldCount = 600; speedCnt = 10; recruits = 3; }
+                else { goldCount = 1500; speedCnt = 25; recruits = 8; }
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                granted.add(new Reward(67240022, 1, speedCnt));
+                granted.add(new Reward(67240179, 0, recruits));
+                RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 101 && gid <= 399) {
                 // RisingSunStore (旭日商店): mark item bought & grant rewards without double-charging Gold
                 resolvedPayType = PaymentType.risingSunStore;
@@ -298,15 +446,20 @@ public class SandboxPayment13885Service {
                 if (rockets > 0) granted.add(new Reward(67502352, 1, rockets)); // 超级火箭
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9301200 && gid <= 9301299) {
-                // UraniumWishCard (铀矿许愿卡): unlock fallback paid status + grant Uranium & Gold
+                // UraniumWishCard (铀矿许愿卡): unlock fallback paid status + grant real Uranium (67174437) & Gold
                 UraniumWishCardActivityHandler.markFallbackPaid(user.getId());
                 resolvedPayType = PaymentType.uraniumWishCard;
-                granted.add(new Reward(67174401, 0, 300)); // 铀矿
+                granted.add(new Reward(GlobalType.highEnergeOre.id(), 0, 300)); // 高能矿石/铀矿
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9713500 && gid <= 9713599) {
-                // MagicWorkshop (魔法工坊 BP/礼包)
-                safeJdbcUpdate("UPDATE user_magic_workshop SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                // MagicWorkshop (魔法工坊 BP/礼包): unlock BP via Stage2GameplayService + return MagicWorkBP (115)
+                resolvedPayType = PaymentType.MagicWorkBP;
+                try {
+                    Stage2GameplayService.instance.unlockMagicBp(user, 0L);
+                } catch (Exception e) {
+                    LoggerService.info("[SandboxPay] MagicWorkshop unlockMagicBp skipped uid={}: {}", user.getId(), e.getMessage());
+                }
                 granted.add(new Reward(67502378, 0, 5)); // 魔法工坊体力
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 RewardService.getInstance().giveRewards(user, granted);
@@ -314,6 +467,10 @@ public class SandboxPayment13885Service {
                 // Pinball (末日弹珠 BP / 弹珠商店礼包)
                 if (gid == 9706199) {
                     resolvedPayType = PaymentType.pinballBPPay;
+                    try {
+                        Stage3GameplayService.instance.queryPinball(user, 0L);
+                    } catch (Exception ignored) {
+                    }
                     safeJdbcUpdate("UPDATE user_pinball SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
                     granted.add(new Reward(Stage3GameplayService.ITEM_PINBALL_BALL, 0, 20));
                     granted.add(new Reward(GlobalType.freeMojo, 1000));
@@ -347,20 +504,32 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(Batch2GameplayService.ITEM_SENIOR_RECRUIT, 0, Math.max(1, coinCount / 5)));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9712090 && gid <= 9712099) {
-                // CollectionLimitGift (藏品探索次数礼包): grant real 高级探索券(67240467) + 普通探索券(67240466) + Gold
-                resolvedPayType = PaymentType.collectionLimitGift;
-                int highCnt;
-                int normCnt;
-                int goldCount;
-                if (gid == 9712091) { highCnt = 5; normCnt = 10; goldCount = 60; }
-                else if (gid == 9712092) { highCnt = 15; normCnt = 20; goldCount = 300; }
-                else if (gid == 9712093) { highCnt = 30; normCnt = 30; goldCount = 600; }
-                else if (gid == 9712094) { highCnt = 60; normCnt = 50; goldCount = 1200; }
-                else if (gid == 9712095) { highCnt = 150; normCnt = 100; goldCount = 3000; }
-                else { highCnt = 320; normCnt = 200; goldCount = 6000; }
-                granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_HIGH, 0, highCnt));
-                granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_NORMAL, 0, normCnt));
-                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                // CollectionCard (9712099) vs CollectionLimitGift (9712090..9712098)
+                if (gid == 9712099) {
+                    resolvedPayType = PaymentType.CollectionCard;
+                    try {
+                        Stage2GameplayService.instance.queryCollection(user);
+                    } catch (Exception ignored) {
+                    }
+                    safeJdbcUpdate("UPDATE user_collection SET wish_progress = wish_progress + 20 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_HIGH, 0, 10));
+                    granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_NORMAL, 0, 20));
+                    granted.add(new Reward(GlobalType.freeMojo, 500));
+                } else {
+                    resolvedPayType = PaymentType.collectionLimitGift;
+                    int highCnt;
+                    int normCnt;
+                    int goldCount;
+                    if (gid == 9712091) { highCnt = 5; normCnt = 10; goldCount = 60; }
+                    else if (gid == 9712092) { highCnt = 15; normCnt = 20; goldCount = 300; }
+                    else if (gid == 9712093) { highCnt = 30; normCnt = 30; goldCount = 600; }
+                    else if (gid == 9712094) { highCnt = 60; normCnt = 50; goldCount = 1200; }
+                    else if (gid == 9712095) { highCnt = 150; normCnt = 100; goldCount = 3000; }
+                    else { highCnt = 320; normCnt = 200; goldCount = 6000; }
+                    granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_HIGH, 0, highCnt));
+                    granted.add(new Reward(Stage2GameplayService.ITEM_COLLECTION_NORMAL, 0, normCnt));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9701090 && gid <= 9701099) {
                 // ActSheep (末日消消重组助力礼包): grant REAL 移出(67240449) + 撤回(67240450) + 重构(67240451) props + Gold!
@@ -374,71 +543,210 @@ public class SandboxPayment13885Service {
                 granted.add(new Reward(GlobalType.freeMojo, goldCount));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9700090 && gid <= 9700099) {
-                // DigOres (掘金奇兵 BP/礼包)
-                safeJdbcUpdate("UPDATE user_dig_ores SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
-                granted.add(new Reward(GlobalType.freeMojo, Math.max(200, Math.round(price * 60f))));
-                granted.add(new Reward(67240179, 0, 3));
+                // DigOres (掘金奇兵): differentiate BP (9700099 -> DigOresBp=97) vs shop packs (9700091..9700096 -> DigOresGift=96)
+                try {
+                    Stage3GameplayService.instance.queryDigOres(user, 0L);
+                } catch (Exception ignored) {
+                }
+                if (gid == 9700099) {
+                    resolvedPayType = PaymentType.DigOresBp;
+                    safeJdbcUpdate("UPDATE user_dig_ores SET bp_unlocked = 1, pickaxes = pickaxes + 20 WHERE user_id = ?", user.getId());
+                    granted.add(new Reward(Stage3GameplayService.ITEM_DIG_AXE, 0, 20));
+                    granted.add(new Reward(GlobalType.freeMojo, 1000));
+                    granted.add(new Reward(67240179, 0, 3));
+                } else {
+                    resolvedPayType = PaymentType.DigOresGift;
+                    int axes;
+                    int goldCount;
+                    if (gid == 9700091) { axes = 5; goldCount = 60; }
+                    else if (gid == 9700092) { axes = 20; goldCount = 300; }
+                    else if (gid == 9700093) { axes = 45; goldCount = 600; }
+                    else if (gid == 9700094) { axes = 100; goldCount = 1200; }
+                    else if (gid == 9700095) { axes = 250; goldCount = 3000; }
+                    else { axes = 500; goldCount = 6000; }
+                    safeJdbcUpdate("UPDATE user_dig_ores SET pickaxes = pickaxes + ? WHERE user_id = ?", axes, user.getId());
+                    granted.add(new Reward(Stage3GameplayService.ITEM_DIG_AXE, 0, axes));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 8300300 && gid <= 8300399) {
-                // SignInBP (签到战令) / OneWeekSignIn (新手签到)
-                safeJdbcUpdate("UPDATE user_signin_bp SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
-                safeJdbcUpdate("UPDATE user_one_week_signin SET unlock_payment = 1 WHERE user_id = ?", user.getId());
-                resolvedPayType = PaymentType.fifthAnniversaryBp;
+                // SignInBP (8300301 / 8300399 -> fifthAnniversaryBp=83) vs OneWeekSignIn (8300311 -> OneWeekSignIn=120)
+                try {
+                    Stage1GameplayService.instance.querySignInBp(user, 0L);
+                    Batch4ActivityService.instance.queryOneWeekSignIn(user, 0L);
+                } catch (Exception ignored) {
+                }
+                if (gid == 8300311) {
+                    resolvedPayType = PaymentType.OneWeekSignIn;
+                    safeJdbcUpdate("UPDATE user_one_week_signin SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    safeJdbcUpdate("UPDATE user_signin_bp SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                } else {
+                    resolvedPayType = PaymentType.fifthAnniversaryBp;
+                    safeJdbcUpdate("UPDATE user_signin_bp SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                }
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 granted.add(new Reward(67240179, 0, 3));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 8304100 && gid <= 8304199) {
-                // TDArena (塔防争霸 BP/道具礼包)
+                // TDArena (塔防争霸 BP=8304199 -> towerDefenceArenaBP=136; items=8304101..8304198 -> towerDefenceArenaItem=135)
                 if (gid == 8304199) {
-                    safeJdbcUpdate("UPDATE user_td_arena SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    resolvedPayType = PaymentType.towerDefenceArenaBP;
+                    try {
+                        Batch5GameplayBService.instance.queryTdArenaUserData(user, 0L);
+                    } catch (Exception ignored) {
+                    }
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_td_arena SET bp_bought = 1 WHERE user_id = ?", user.getId());
                     granted.add(new Reward(GlobalType.freeMojo, 500));
                     granted.add(new Reward(67829805, 0, 5)); // 核弹
                 } else if (gid >= 8304101 && gid <= 8304109) {
+                    resolvedPayType = PaymentType.towerDefenceArenaItem;
                     granted.add(new Reward(67829805, 0, Math.max(2, Math.round(price * 2f))));
                     granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
                 } else if (gid >= 8304111 && gid <= 8304119) {
+                    resolvedPayType = PaymentType.towerDefenceArenaItem;
                     granted.add(new Reward(67829810, 0, Math.max(2, Math.round(price * 2f))));
                     granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
                 } else {
+                    resolvedPayType = PaymentType.towerDefenceArenaItem;
                     granted.add(new Reward(67829804, 0, Math.max(3, Math.round(price * 3f))));
                     granted.add(new Reward(GlobalType.freeMojo, Math.max(100, Math.round(price * 100f))));
                 }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9700290 && gid <= 9700299) {
-                // NumberFormation (秘仪千机 BP)
-                safeJdbcUpdate("UPDATE user_number_formation SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                // NumberFormation (秘仪千机双倍BP 9700299 -> DoubleBp=137): fix real column `bp_bought`
+                resolvedPayType = PaymentType.DoubleBp;
+                try {
+                    Batch5GameplayBService.instance.queryCombinedActPanel(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate("UPDATE doomsday_game1.user_number_formation SET bp_bought = 1 WHERE user_id = ?", user.getId());
                 granted.add(new Reward(GlobalType.freeMojo, 500));
                 granted.add(new Reward(67240179, 0, 5));
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9712290 && gid <= 9712299) {
-                // BlindBox (惊喜盲盒/盲盒派对/盲盒音游礼包): grant 摇滚币 + 派对音符 + 摇滚吉他 + 黄金
-                resolvedPayType = PaymentType.blindBoxCoin;
-                int coinCnt;
-                int partyNoteCnt;
-                int guitarCnt;
-                int goldCount;
-                if (gid == 9712291) { coinCnt = 5; partyNoteCnt = 2; guitarCnt = 2; goldCount = 60; }
-                else if (gid == 9712292) { coinCnt = 20; partyNoteCnt = 5; guitarCnt = 5; goldCount = 300; }
-                else if (gid == 9712293) { coinCnt = 45; partyNoteCnt = 10; guitarCnt = 10; goldCount = 600; }
-                else if (gid == 9712294) { coinCnt = 100; partyNoteCnt = 20; guitarCnt = 20; goldCount = 1200; }
-                else if (gid == 9712295) { coinCnt = 260; partyNoteCnt = 40; guitarCnt = 40; goldCount = 3000; }
-                else { coinCnt = 550; partyNoteCnt = 80; guitarCnt = 80; goldCount = 6000; }
-                granted.add(new Reward(Batch4ActivityService.ITEM_BLINDBOX_COIN, 0, coinCnt));
-                granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_PARTY_NOTE, 0, partyNoteCnt));
-                granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_ROCK_GUITAR, 0, guitarCnt));
-                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                // BlindBox (惊喜盲盒/盲盒派对/盲盒音游礼包 + 9712298 BP1 / 9712299 BP2)
+                if (gid == 9712298 || gid == 9712299) {
+                    int bpIdx = (gid == 9712299) ? 2 : 1;
+                    resolvedPayType = (bpIdx == 2) ? PaymentType.AUBp2 : PaymentType.AUBp1;
+                    Stage1GameplayService.instance.unlockBlindBoxMultipleConsumeBp(user.getId(), bpIdx);
+                    granted.add(new Reward(Batch4ActivityService.ITEM_BLINDBOX_COIN, 0, bpIdx == 2 ? 30 : 15));
+                    granted.add(new Reward(GlobalType.freeMojo, bpIdx == 2 ? 1200 : 600));
+                } else {
+                    resolvedPayType = PaymentType.blindBoxCoin;
+                    int coinCnt;
+                    int partyNoteCnt;
+                    int guitarCnt;
+                    int goldCount;
+                    if (gid == 9712291) { coinCnt = 5; partyNoteCnt = 2; guitarCnt = 2; goldCount = 60; }
+                    else if (gid == 9712292) { coinCnt = 20; partyNoteCnt = 5; guitarCnt = 5; goldCount = 300; }
+                    else if (gid == 9712293) { coinCnt = 45; partyNoteCnt = 10; guitarCnt = 10; goldCount = 600; }
+                    else if (gid == 9712294) { coinCnt = 100; partyNoteCnt = 20; guitarCnt = 20; goldCount = 1200; }
+                    else if (gid == 9712295) { coinCnt = 260; partyNoteCnt = 40; guitarCnt = 40; goldCount = 3000; }
+                    else { coinCnt = 550; partyNoteCnt = 80; guitarCnt = 80; goldCount = 6000; }
+                    granted.add(new Reward(Batch4ActivityService.ITEM_BLINDBOX_COIN, 0, coinCnt));
+                    granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_PARTY_NOTE, 0, partyNoteCnt));
+                    granted.add(new Reward(Batch4ActivityService.OFFICIAL_ITEM_ROCK_GUITAR, 0, guitarCnt));
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9713200 && gid <= 9713299) {
-                // SelectRedPackage (自选红包): update user_select_red_package score/buyCount/milestones + return PaySuccessType.RedEnvelope (114)
-                resolvedPayType = PaymentType.redEnvelope;
+                // SelectRedPackage (9713201..9713289 -> RedEnvelope=114) vs RedPacket (9713290..9713299 -> RedPacket=111)
+                resolvedPayType = (gid >= 9713290) ? PaymentType.RedPacket : PaymentType.redEnvelope;
                 try {
                     Batch4ActivityService.instance.sendSelectedRedEnvelope(user, 0L, false);
                 } catch (Exception e) {
                     LoggerService.info("[SandboxPay] SelectRedPackage sendSelectedRedEnvelope skipped uid={} gid={}: {}",
                             user.getId(), gid, e.getMessage());
                 }
-                granted.add(new Reward(67240152, 0, 2)); // 联盟红包
+                granted.add(new Reward(67240152, 0, gid == 9713292 ? 3 : 2)); // 联盟红包
                 granted.add(new Reward(GlobalType.freeMojo, Math.max(300, Math.round(price * 80f))));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 9707001 && gid <= 9707010) {
+                // HeroBonds (副官羁绊礼包 9707001..9707010 -> HeroBonds=104): grant featured 3 heroes' shards + Gold
+                resolvedPayType = PaymentType.HeroBonds;
+                int tier = Math.max(1, gid - 9707000);
+                int shardCnt = Math.min(50, 5 * tier);
+                int goldCount = Math.max(300, Math.round(price * 100f));
+                // Match featured bond b4 heroes (218103810, 218103819, 218103821) -> shards 67698710, 67698719, 67698721
+                granted.add(new Reward(67698710, 0, shardCnt));
+                granted.add(new Reward(67698719, 0, shardCnt));
+                granted.add(new Reward(67698721, 0, shardCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 305701 && gid <= 305719) {
+                // OccupiedWar (地格争夺 305701..305710 -> survivalWar=71 = OccupiedWarCoin): credit coupons + pay_score + ITEM_OCCUPIED_COIN
+                resolvedPayType = PaymentType.survivalWar;
+                int coinCnt;
+                int goldCount;
+                if (gid == 305701) { coinCnt = 100; goldCount = 60; }
+                else if (gid == 305702) { coinCnt = 500; goldCount = 300; }
+                else if (gid == 305703) { coinCnt = 1200; goldCount = 600; }
+                else if (gid == 305704) { coinCnt = 2600; goldCount = 1200; }
+                else if (gid == 305705) { coinCnt = 6800; goldCount = 3000; }
+                else { coinCnt = 14000; goldCount = 6000; }
+                try {
+                    Batch6Wave51Service.instance.queryOccupiedWarInfo(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate(
+                        "UPDATE doomsday_game1.user_occupied_war SET coupons = coupons + ?, pay_score = pay_score + ? WHERE user_id = ?",
+                        coinCnt, coinCnt, user.getId());
+                granted.add(new Reward(Batch6Wave51Service.ITEM_OCCUPIED_COIN, 0, coinCnt));
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 308501 && gid <= 308519) {
+                // AllianceDuel (联盟对决商店 308501..308510 -> AllianceDuelPay=109): grant shop rewards + advance score
+                resolvedPayType = PaymentType.AllianceDuelPay;
+                int goldCount;
+                int recruits;
+                int speedups;
+                if (gid == 308501) { goldCount = 60; recruits = 1; speedups = 2; }
+                else if (gid == 308502) { goldCount = 300; recruits = 3; speedups = 5; }
+                else if (gid == 308503) { goldCount = 600; recruits = 6; speedups = 10; }
+                else if (gid == 308504) { goldCount = 1200; recruits = 12; speedups = 20; }
+                else if (gid == 308505) { goldCount = 3000; recruits = 25; speedups = 40; }
+                else { goldCount = 6000; recruits = 50; speedups = 80; }
+                try {
+                    Batch6Wave51Service.instance.queryAllianceDuelInfo(user, 0L);
+                } catch (Exception ignored) {
+                }
+                safeJdbcUpdate("UPDATE doomsday_game1.user_alliance_duel SET user_score = user_score + ? WHERE user_id = ?",
+                        goldCount, user.getId());
+                granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                granted.add(new Reward(67240179, 0, recruits));
+                granted.add(new Reward(67240022, 1, speedups));
+                RewardService.getInstance().giveRewards(user, granted);
+            } else if (gid >= 309501 && gid <= 309519) {
+                // LeagueWar / AllianceChampion (联盟争霸 309501..309510 -> leagueWar=116; 309511 -> leagueWarBp=117)
+                try {
+                    Batch6Wave52Service.instance.queryLeagueWarPanel(user, 0L);
+                } catch (Exception ignored) {
+                }
+                if (gid == 309511) {
+                    resolvedPayType = PaymentType.leagueWarBp;
+                    safeJdbcUpdate(
+                            "UPDATE doomsday_game1.user_alliance_champion SET bp_unlocked = 1, personal_recharge_score = personal_recharge_score + 600 WHERE user_id = ?",
+                            user.getId());
+                    granted.add(new Reward(GlobalType.freeMojo, 600));
+                    granted.add(new Reward(67240179, 0, 5));
+                } else {
+                    resolvedPayType = PaymentType.leagueWar;
+                    int coinCnt;
+                    int goldCount;
+                    int recruits;
+                    if (gid == 309501) { coinCnt = 100; goldCount = 60; recruits = 1; }
+                    else if (gid == 309502) { coinCnt = 500; goldCount = 300; recruits = 3; }
+                    else if (gid == 309503) { coinCnt = 1200; goldCount = 600; recruits = 6; }
+                    else if (gid == 309504) { coinCnt = 2600; goldCount = 1200; recruits = 12; }
+                    else if (gid == 309505) { coinCnt = 6800; goldCount = 3000; recruits = 25; }
+                    else { coinCnt = 14000; goldCount = 6000; recruits = 50; }
+                    safeJdbcUpdate(
+                            "UPDATE doomsday_game1.user_alliance_champion SET coins = coins + ?, personal_recharge_score = personal_recharge_score + ? WHERE user_id = ?",
+                            coinCnt, coinCnt, user.getId());
+                    granted.add(new Reward(GlobalType.freeMojo, goldCount));
+                    granted.add(new Reward(67240179, 0, recruits));
+                    granted.add(new Reward(67240142, 1, Math.max(1, recruits / 2)));
+                }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 309401 && gid <= 309419) {
                 // MatchWar (绝境战场 3094): grant real 希望印记 (67240504, level=0) + Gold + advance pay_mile_score / BP unlock
@@ -471,10 +779,17 @@ public class SandboxPayment13885Service {
                 }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 307501 && gid <= 307519) {
-                // CampaignFight (阵营对抗 3075): grant real 单极磁石 (67240445, level=0) + Gold / BP unlock
+                // CampaignFight (阵营对抗 3075): grant real 单极磁石 (67240445, level=0) + Gold / BP unlock (real column: bp_stage_pay)
                 resolvedPayType = PaymentType.campaignFight;
+                try {
+                    Batch6Wave53AService.instance.queryCampaignFightInfo(user, 0L);
+                } catch (Exception ignored) {
+                }
                 if (gid == 307511 || gid == 307512) {
-                    safeJdbcUpdate("UPDATE doomsday_game1.user_campaign_fight SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    int stage = (gid == 307512) ? 2 : 1;
+                    safeJdbcUpdate(
+                            "UPDATE doomsday_game1.user_campaign_fight SET bp_stage_pay = GREATEST(bp_stage_pay, ?) WHERE user_id = ?",
+                            stage, user.getId());
                     granted.add(new Reward(67240445, 0, gid == 307512 ? 1000 : 500));
                     granted.add(new Reward(GlobalType.freeMojo, gid == 307512 ? 1200 : 600));
                 } else {
@@ -486,15 +801,22 @@ public class SandboxPayment13885Service {
                     else if (gid == 307504) { coinCnt = 2600; goldCount = 1200; }
                     else if (gid == 307505) { coinCnt = 6800; goldCount = 3000; }
                     else { coinCnt = 14000; goldCount = 6000; }
+                    safeJdbcUpdate(
+                            "UPDATE doomsday_game1.user_campaign_fight SET coins = coins + ?, pay_score = pay_score + ? WHERE user_id = ?",
+                            coinCnt, coinCnt, user.getId());
                     granted.add(new Reward(67240445, 0, coinCnt));
                     granted.add(new Reward(GlobalType.freeMojo, goldCount));
                 }
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 307701 && gid <= 307719) {
-                // SoloFight (单人对决 3077): grant 微光治疗剂 (67240461, level=0) + Gold / BP unlock
+                // SoloFight (单人对决 3077): grant 微光治疗剂 (67240461, level=0) + Gold / BP unlock (real table: user_lord_war)
+                try {
+                    Batch6Wave52Service.instance.queryLordWarPanel(user, 0L);
+                } catch (Exception ignored) {
+                }
                 if (gid == 307711) {
                     resolvedPayType = PaymentType.soloFightBp;
-                    safeJdbcUpdate("UPDATE doomsday_game1.user_solo_fight SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
+                    safeJdbcUpdate("UPDATE doomsday_game1.user_lord_war SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
                     granted.add(new Reward(67240461, 0, 10));
                     granted.add(new Reward(GlobalType.freeMojo, 600));
                 } else {
@@ -513,6 +835,10 @@ public class SandboxPayment13885Service {
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 308701 && gid <= 308719) {
                 // WorldDuel (世界对决 3087): credit user_world_duel coins/BP + grant Gold & 高级招募令
+                try {
+                    Batch6Wave53AService.instance.queryWorldDuelPanel(user, 0L);
+                } catch (Exception ignored) {
+                }
                 if (gid == 308711) {
                     resolvedPayType = PaymentType.worldDuelBPPay;
                     safeJdbcUpdate("UPDATE doomsday_game1.user_world_duel SET bp_unlocked = 1 WHERE user_id = ?", user.getId());
@@ -534,8 +860,7 @@ public class SandboxPayment13885Service {
                 }
                 RewardService.getInstance().giveRewards(user, granted);
             } else {
-                // Generic 1.3.885 pack/BP (MonthPay, ShootTarget, TDG, HurrOp, FightBoss, Uncharted_MA,
-                // BlindBox, OccupiedWar, CampaignFight, WorldDuel, MatchWar, ExpeditionPrepare, etc.)
+                // Generic 1.3.885 fallback pack
                 int gold = Math.max(150, Math.round(price * 100f));
                 int tickets = Math.max(1, Math.min(20, Math.round(price)));
                 granted.add(new Reward(GlobalType.freeMojo, gold));

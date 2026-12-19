@@ -257,4 +257,68 @@ public class RPCBlindBox {
         @MessageField(name = "b_r")
         public List<Reward> boxRewardRecord;
     }
+
+    // ==================== MultipleConsumeBpPanel (89621) ====================
+
+    public static class ViewMultipleConsumeBpLevel extends MessageBase {
+        @MessageField(name = "lv")
+        public Integer level;
+
+        @MessageField(name = "xp")
+        public Integer needExp;
+
+        @MessageField(name = "f_s")
+        public Integer freeState; // 1:未完成 2:已完成可领 3:已领奖
+
+        @MessageField(name = "bp_1_s")
+        public Integer bp1State;
+
+        @MessageField(name = "bp_2_s")
+        public Integer bp2State;
+
+        @MessageField(name = "f_r")
+        public List<Reward> freeRewards;
+
+        @MessageField(name = "bp_1_r")
+        public List<Reward> bp1Rewards;
+
+        @MessageField(name = "bp_2_r")
+        public List<Reward> bp2Rewards;
+    }
+
+    public static class ViewMultipleConsumeJump extends MessageBase {
+        @MessageField(name = "jump")
+        public Integer jump;
+
+        @MessageField(name = "des")
+        public String des;
+    }
+
+    @MessageAction(action = RPCAction.multipleConsumeBpPanel)
+    public static class MultipleConsumeBpPanelRequest extends RequestMessage {
+    }
+
+    @MessageAction(action = RPCAction.multipleConsumeBpPanel)
+    public static class MultipleConsumeBpPanelResponse extends ResponseMessage {
+        @MessageField(name = "xp")
+        public Integer exp;
+
+        @MessageField(name = "lv")
+        public Integer curLevel;
+
+        @MessageField(name = "b_bp_1")
+        public Boolean hasBuyBp1;
+
+        @MessageField(name = "b_bp_2")
+        public Boolean hasBuyBp2;
+
+        @MessageField(name = "c_gid")
+        public Integer cultivateItemGid;
+
+        @MessageField(name = "c_gid_c")
+        public List<ViewMultipleConsumeJump> jumpActivityData;
+
+        @MessageField(name = "lvs")
+        public List<ViewMultipleConsumeBpLevel> levels;
+    }
 }
