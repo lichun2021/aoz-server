@@ -1716,6 +1716,8 @@ public class GameEnums {
         towerDefenceArenaItem(135), towerDefenceArenaBP(136), DoubleBp(137),
         pinballPay(141), pinballBPPay(142), collectionLimitGift(143)
         ;
+        /** Client PaySuccessType.UnchartedTalent(62) alias mapped to unrivaledTalent(62) without duplicating IdEnum id=62. */
+        public static final PaymentType UnchartedTalent = unrivaledTalent;
         int id;
 
         PaymentType(int id) {

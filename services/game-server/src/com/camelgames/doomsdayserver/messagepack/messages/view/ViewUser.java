@@ -925,4 +925,20 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "v_c_h_n_p", comments = "布朗博士礼包支付项列表(Dr_BuLangPack=91)")
     public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewDrBuLangPackPayment> drBuLangPackPayments;
+
+    // AOZ 1.3.885 Phase 5: Dynamic Icon NEW badges (m_f_n), Uncharted/TLOUS/GLevel max stage, TDArena left count
+    @MessageField(name = "m_f_n", comments = "动态头像/新移动人物NEW角标GID列表(RemoveMoveFigureNew=810065)")
+    public List<Integer> moveFigureNewGids;
+
+    @MessageField(name = "nmmt", comments = "迷境Uncharted最大已通关关卡(-2/-1/1..N)")
+    public Integer newMiniGameMaxTask;
+
+    @MessageField(name = "ntmt", comments = "TLOUS/TLOZ最大已通关关卡(-1/1..N)")
+    public Integer newTLOUSMaxTask;
+
+    @MessageField(name = "ngmt", comments = "TLOUSUncharted(GLevel)最大已通关关卡(-1/1..N)")
+    public Integer newTLOUSUnchartedMaxTask;
+
+    @MessageField(name = "tda_lc", comments = "塔防争霸今日剩余挑战次数")
+    public Integer towerDefenseArenaLeftCount;
 }

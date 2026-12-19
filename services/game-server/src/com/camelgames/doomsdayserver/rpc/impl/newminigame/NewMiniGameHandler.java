@@ -136,6 +136,23 @@ public class NewMiniGameHandler {
         UserInfo user = requestContext.getUser();
         int task = request.task;
         UserNewMiniGame userNewMiniGame = UserNewMiniGameService.instance.getUserNewMineGame(user.getId());
+        if (task <= 0) {
+            // Guide/intro level (e.g. Uncharted_Open StartNewMiniGame(-1)) - tolerate cleanly without error
+            RPCStartNewMiniGame.Response response = new RPCStartNewMiniGame.Response();
+            response.finished = userNewMiniGame.getFinishedTask();
+            response.passed = userNewMiniGame.getPassedTask();
+            response.rewarded = userNewMiniGame.getRewardedTask();
+            boolean haveNextEvent = UserNewMiniGameService.instance.computeNextUnrivaledEmergencyEventId(user.getId()) > 0;
+            UserUnrivaledEmergencyEvent event = UserNewMiniGameService.instance.findUserUnrivaledEmergencyEvent(user.getId());
+            boolean haveFinishEvent = event != null && !event.getEventStatus().isEmpty();
+            response.openUnrivaledEvent = haveNextEvent || haveFinishEvent;
+            if (response.openUnrivaledEvent) {
+                response.eventStatus = UserNewMiniGameService.instance.getUserUnrivaledEmergencyEventStatus(event);
+                response.showUnrivaledEventTip = UserNewMiniGameService.instance.canRewardUnrivaledEvent(user.getId());
+            }
+            response.tips = Lists.newArrayList(UserNewMiniGameService.instance.getThemeLevelIdTips(userNewMiniGame));
+            return response;
+        }
         NewMiniGameConf newMiniGameConf = ConfigManager.getInstance().getNewMiniGameConf(task);
         Assertion.notNull(newMiniGameConf, RPCErrorType.ErrorDataError, "not have this minigame task conf. id: " + task);
         List<Object> logs = Lists.newArrayList();
@@ -213,6 +230,8 @@ public class NewMiniGameHandler {
         response.passed = userNewMiniGame.getPassedTask();
         response.rewarded = userNewMiniGame.getRewardedTask();
         CommonResponse.getUpdate(user.getId()).unrivaledGameFinish = UserNewMiniGameService.instance.isGameFinished(user.getId());
+        CommonResponse.getUpdate(user.getId()).newMiniGameMaxTask =
+                Integer.valueOf(com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.computeNewMiniGameMaxTask(user.getId()));
         com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         return response;
     }
@@ -352,6 +371,8 @@ public class NewMiniGameHandler {
         response.passed = challenge.getPassedTask();
         response.rewarded = challenge.getRewardedTask();
         CommonResponse.getUpdate(user.getId()).unrivaledGameFinish = UserNewMiniGameService.instance.isGameFinished(user.getId());
+        CommonResponse.getUpdate(user.getId()).newMiniGameMaxTask =
+                Integer.valueOf(com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.computeNewMiniGameMaxTask(user.getId()));
         com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         return response;
     }

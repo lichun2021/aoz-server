@@ -7353,4 +7353,30 @@ public class GlobalConf extends MessageBase {
     public List<Reward> getWeekCardFreeRewards() {
         return com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.getDefaultWeekCardFreeRewards();
     }
+
+    // AOZ 1.3.885 Phase 5: TLOZ / TLOUS combat formula parameters (configs/globalconfig.txt)
+    @MessageField(name = "t_t_s1")
+    public List<Integer> getTlozTitanSkill1Param() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozTitanSkill1Param();
+    }
+
+    @MessageField(name = "t_h_a")
+    public List<Float> getTlozHeroAttackPurple() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozHeroAttackPurple();
+    }
+
+    @MessageField(name = "t_h_a1")
+    public List<Float> getTlozHeroAttackGold() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozHeroAttackGold();
+    }
+
+    @MessageField(name = "t_h_h")
+    public List<Float> getTlozHeroHpPurple() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozHeroHpPurple();
+    }
+
+    @MessageField(name = "t_h_h1")
+    public List<Float> getTlozHeroHpGold() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozHeroHpGold();
+    }
 }

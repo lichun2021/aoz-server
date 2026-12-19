@@ -2399,6 +2399,26 @@ public class ConfigManager {
         // Phase 4: 世界Boss伤害里程碑静态配置 (wrd_bs_q_m_c / wrd_bs_i_m_c)
         conf.getWorldBossQueenMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossQueenMilestoneConfs());
         conf.getWorldBossIronMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossIronMilestoneConfs());
+        // Phase 5: Uncharted 2.0 / TLOUS / TLOZ / TLOUSUncharted / TowerDefence 2.0 静态配置
+        conf.getStageTaskConfs2().addAll(this.stageTaskConfMap0.values());
+        conf.getStageTaskConfs3().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
+        conf.getStageTaskConfs4().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
+        conf.getStageTaskConfs5().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
+        List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> uiOpens =
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs();
+        conf.getTlousUIOpenConfsC().addAll(uiOpens);
+        conf.getTlousUIOpenConfsD().addAll(uiOpens);
+        conf.getTlousUIOpenConfsF().addAll(uiOpens);
+        conf.getTlousUIOpenConfsH().addAll(uiOpens);
+        conf.getTlousUnchartedLevelConfs().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUnchartedLevelConfs(false));
+        conf.getBlockTlousUnchartedLevelConfs().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUnchartedLevelConfs(true));
+        conf.setTdArenaConst(com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTdArenaConst());
+        conf.getTowerConfs2().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.buildTdTower2Confs(conf.getTowerConfs()));
+        conf.getTdTower2SkinMap().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTdTower2SkinMap());
     }
 
     public void reload() throws Exception {

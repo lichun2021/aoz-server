@@ -115,20 +115,42 @@ public class UserNewMiniGameService {
     }
 
     public void paySuccess(long userId, int talentId) {
-        UnrivaledGameTalentConf talentConf = ConfigManager.getInstance().getUnrivaledGameTalentConf(talentId);
-        Assertion.notNull(talentConf, "user %d pay unrivaled talent %d error", userId, talentId);
+        int resolvedId = com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.resolveSuperTalentId(talentId);
+        UnrivaledGameTalentConf talentConf = ConfigManager.getInstance().getUnrivaledGameTalentConf(resolvedId);
+        Assertion.notNull(talentConf, "user %d pay unrivaled talent %d error", userId, resolvedId);
         UserUnrivaledTalent talent = findUserUnrivaledTalent(userId, talentConf.getGroup());
         if (talent != null) {
-            Assertion.isFalse(talent.getLevels().containsKey(talentId), "user %d unrivaled talent %d already paid", userId, talentId);
+            Assertion.isFalse(talent.getLevels().containsKey(resolvedId), "user %d unrivaled talent %d already paid", userId, resolvedId);
         } else {
             talent = new UserUnrivaledTalent();
             talent.setUserId(userId);
             talent.setGroupId(talentConf.getGroup());
             create(talent);
         }
-        talent.getLevels().put(talentId, 0);
+        talent.getLevels().put(resolvedId, 0);
         talent.checkComplete();
         update(talent);
+    }
+
+    /**
+     * Idempotent safe variant used by Phase 5 sandbox UnchartedTalent(62) purchases.
+     */
+    public void paySuccessSafe(long userId, int talentId) {
+        int resolvedId = com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.resolveSuperTalentId(talentId);
+        UnrivaledGameTalentConf talentConf = ConfigManager.getInstance().getUnrivaledGameTalentConf(resolvedId);
+        int groupId = (talentConf != null) ? talentConf.getGroup() : 0;
+        UserUnrivaledTalent talent = findUserUnrivaledTalent(userId, groupId);
+        if (talent == null) {
+            talent = new UserUnrivaledTalent();
+            talent.setUserId(userId);
+            talent.setGroupId(groupId);
+            create(talent);
+        }
+        if (!talent.getLevels().containsKey(resolvedId)) {
+            talent.getLevels().put(resolvedId, 0);
+            talent.checkComplete();
+            update(talent);
+        }
     }
 
     public void refundTalent(long userId, int talentId) {

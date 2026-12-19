@@ -2268,6 +2268,9 @@ public enum RPCAction implements GameEnum {
     groupPurchasingIndividualPopup(920021),
     adWarCrossJoinInternal(971154),
     powerReminderTime(972001),
+    // AOZ 1.3.885 Phase 5: Final 2 non-excluded client RPCs (100.0% non-excluded coverage)
+    directFinishStageTask(810042),
+    removeMoveFigureNew(810065),
     ;
     private final int id;
 

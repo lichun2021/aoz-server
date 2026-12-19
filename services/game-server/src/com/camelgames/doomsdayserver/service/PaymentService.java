@@ -4890,16 +4890,31 @@ public class PaymentService {
     public List<ViewUnrivaledTalentPayment> createUnrivaledTalentPaymentView(UserInfo user) {
         List<UnrivaledTalentPayConf> confList = PaymentConfManager.instance.getUnrivaledTalentPayConfChannelList(user.getLoginChannel());
         List<ViewUnrivaledTalentPayment> views = Lists.newArrayList();
-        for (UnrivaledTalentPayConf conf : confList) {
-            ViewUnrivaledTalentPayment view = new ViewUnrivaledTalentPayment();
-            view.setConf(conf);
-            view.setAozPrice(AOZCoinPayService.getAOZCoinFromUsd(conf.getPrice()));
-            if (user.isRMBClient()) {
-                view.setPrice(conf.getRmbPrice());
-            } else {
-                view.setPrice(conf.getPrice());
+        if (confList != null && !confList.isEmpty()) {
+            for (UnrivaledTalentPayConf conf : confList) {
+                ViewUnrivaledTalentPayment view = new ViewUnrivaledTalentPayment();
+                view.setConf(conf);
+                view.setAozPrice(AOZCoinPayService.getAOZCoinFromUsd(conf.getPrice()));
+                if (user.isRMBClient()) {
+                    view.setPrice(conf.getRmbPrice());
+                } else {
+                    view.setPrice(conf.getPrice());
+                }
+                views.add(view);
             }
-            views.add(view);
+        } else {
+            // Safe fallback for channels without XML entries (e.g., local sandbox/dev): map super talents 3001..3005
+            float[] prices = new float[] { 2.99f, 4.99f, 9.99f, 14.99f, 19.99f };
+            String ch = user.getLoginChannel() != null ? user.getLoginChannel() : "sandbox";
+            for (int i = 0; i < prices.length; i++) {
+                int gid = com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.UNCHARTED_TALENT_PAY_GID_BASE + i;
+                int tid = com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.UNCHARTED_TALENT_SUPER_ID_BASE + i;
+                ViewUnrivaledTalentPayment view = new ViewUnrivaledTalentPayment();
+                view.setFallback(gid, ch, "com.camelgames.aoz.uncharted.talent" + (i + 1), tid);
+                view.setPrice(prices[i]);
+                view.setAozPrice(AOZCoinPayService.getAOZCoinFromUsd(prices[i]));
+                views.add(view);
+            }
         }
         return views;
     }

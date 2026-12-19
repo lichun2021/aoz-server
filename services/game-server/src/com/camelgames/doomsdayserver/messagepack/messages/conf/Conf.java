@@ -308,6 +308,21 @@ public class Conf extends MessageBase {
     // AOZ 1.3.885 Phase 4: 世界Boss伤害里程碑静态配置 (wrd_bs_q_m_c / wrd_bs_i_m_c)
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> worldBossQueenMilestoneConfs = Lists.newArrayList();
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> worldBossIronMilestoneConfs = Lists.newArrayList();
+
+    // AOZ 1.3.885 Phase 5: TLOUS / TLOZ / TLOUSUncharted / TowerDefence 2.0 静态配置
+    List<StageTaskConf> stageTaskConfs2 = Lists.newArrayList();
+    List<StageTaskConf> stageTaskConfs3 = Lists.newArrayList();
+    List<StageTaskConf> stageTaskConfs4 = Lists.newArrayList();
+    List<StageTaskConf> stageTaskConfs5 = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> tlousUIOpenConfsC = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> tlousUIOpenConfsD = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> tlousUIOpenConfsF = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> tlousUIOpenConfsH = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfGLevel> tlousUnchartedLevelConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfGLevel> blockTlousUnchartedLevelConfs = Lists.newArrayList();
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTDArenaConst tdArenaConst;
+    List<TowerConf> towerConfs2 = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTDTowerSkinMap> tdTower2SkinMap = Lists.newArrayList();
     
 
 	@MessageField(name = "v")
@@ -1608,5 +1623,74 @@ public class Conf extends MessageBase {
     @MessageField(name = "wrd_bs_i_m_c")
     public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> getWorldBossIronMilestoneConfs() {
         return worldBossIronMilestoneConfs;
+    }
+
+    @MessageField(name = "stage_task_c2", comments = "阶段任务C配置")
+    public List<StageTaskConf> getStageTaskConfs2() {
+        return stageTaskConfs2;
+    }
+
+    @MessageField(name = "stage_task_c3", comments = "阶段任务D(TLOUS)配置")
+    public List<StageTaskConf> getStageTaskConfs3() {
+        return stageTaskConfs3;
+    }
+
+    @MessageField(name = "stage_task_c4", comments = "阶段任务F(TLOZ)配置")
+    public List<StageTaskConf> getStageTaskConfs4() {
+        return stageTaskConfs4;
+    }
+
+    @MessageField(name = "stage_task_c5", comments = "阶段任务H(Block/TLOZHero)配置")
+    public List<StageTaskConf> getStageTaskConfs5() {
+        return stageTaskConfs5;
+    }
+
+    @MessageField(name = "m_u_o_c", comments = "TLOUS主界面UI解锁配置C")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfsC() {
+        return tlousUIOpenConfsC;
+    }
+
+    @MessageField(name = "m_u_o_c_1", comments = "TLOUS主界面UI解锁配置D")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfsD() {
+        return tlousUIOpenConfsD;
+    }
+
+    @MessageField(name = "m_u_o_c_2", comments = "TLOUS主界面UI解锁配置F")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfsF() {
+        return tlousUIOpenConfsF;
+    }
+
+    @MessageField(name = "m_u_o_c_3", comments = "TLOUS主界面UI解锁配置H")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfsH() {
+        return tlousUIOpenConfsH;
+    }
+
+    @MessageField(name = "g_l_c", comments = "TLOUSUncharted混合关卡配置")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfGLevel> getTlousUnchartedLevelConfs() {
+        return tlousUnchartedLevelConfs;
+    }
+
+    @MessageField(name = "g_l_c1", comments = "BlockTLOUSUncharted混合关卡配置")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfGLevel> getBlockTlousUnchartedLevelConfs() {
+        return blockTlousUnchartedLevelConfs;
+    }
+
+    @MessageField(name = "tda_const", comments = "塔防争霸常量配置")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTDArenaConst getTdArenaConst() {
+        return tdArenaConst;
+    }
+
+    public void setTdArenaConst(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTDArenaConst c) {
+        this.tdArenaConst = c;
+    }
+
+    @MessageField(name = "td_t2", comments = "塔防争霸2.0皮肤炮塔配置")
+    public List<TowerConf> getTowerConfs2() {
+        return towerConfs2;
+    }
+
+    @MessageField(name = "td_t2_skin", comments = "塔防争霸2.0炮塔类型与皮肤道具GID映射")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTDTowerSkinMap> getTdTower2SkinMap() {
+        return tdTower2SkinMap;
     }
 }

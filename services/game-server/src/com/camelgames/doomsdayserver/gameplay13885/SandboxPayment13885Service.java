@@ -109,6 +109,7 @@ public class SandboxPayment13885Service {
         if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER2 || gid == PaymentType.Dr_BuLangPack.id()) return 4.99f;
         if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER4) return 9.99f;
         if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER6) return 19.99f;
+        if (Phase5MinigameService.isUnchartedTalentPayGid(gid)) return Phase5MinigameService.getUnchartedTalentPayPrice(gid);
         if (gid == 7302201 || gid == 7302101) return 4.99f;
         if (gid == 7302202 || gid == 7302102) return 9.99f;
         if (gid == 7302203 || gid == 7302103) return 19.99f;
@@ -291,6 +292,19 @@ public class SandboxPayment13885Service {
                     RewardService.getInstance().giveRewards(user, granted);
                 }
                 LoggerService.info("[SandboxPay] Dr_BuLangPack(91) fulfilled uid={} gid={} rewards={}",
+                        user.getId(), gid, granted.size());
+            } else if (Phase5MinigameService.isUnchartedTalentPayGid(gid)) {
+                // UnchartedTalent (迷境超级天赋礼包 PaymentType=62): unlock super talent 3001..3005 & grant talent points + Gold
+                resolvedPayType = PaymentType.UnchartedTalent;
+                List<Reward> talentRewards = Phase5MinigameService.instance.onUnchartedTalentPurchased(user, gid, gameOrderId);
+                if (talentRewards != null && !talentRewards.isEmpty()) {
+                    granted.addAll(talentRewards);
+                } else {
+                    granted.add(new Reward(GlobalType.freeMojo, 300));
+                    granted.add(new Reward(Phase5MinigameService.ITEM_UNCHARTED_TALENT_POINT, 0, 5));
+                    RewardService.getInstance().giveRewards(user, granted);
+                }
+                LoggerService.info("[SandboxPay] UnchartedTalent(62) fulfilled uid={} gid={} rewards={}",
                         user.getId(), gid, granted.size());
             } else if (gid >= 7302100 && gid <= 7302299) {
                 // TitanPlan (泰坦养成计划): ensure row, unlock bought=1 & lock_gid, return PaymentType.TitanPlan (134)

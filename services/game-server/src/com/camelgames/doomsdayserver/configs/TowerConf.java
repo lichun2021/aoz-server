@@ -102,4 +102,52 @@ public class TowerConf extends MessageBase {
         this.totalPrice = totalPrice;
     }
 
+    /**
+     * Build a TowerDefence 2.0 skin-enhanced tower variant (td_t2) from a base td_t TowerConf.
+     */
+    public static TowerConf createSkinVariant(TowerConf src, float boost) {
+        TowerConf copy = new TowerConf();
+        copy.level = src.level;
+        copy.type = src.type;
+        copy.scale = src.scale;
+        copy.gid = src.gid;
+        copy.price = src.price;
+        copy.totalPrice = src.totalPrice;
+        copy.sellPrice = src.sellPrice;
+        copy.targetType = src.targetType != null ? new java.util.ArrayList<Integer>(src.targetType) : new java.util.ArrayList<Integer>();
+        copy.preferTarget = src.preferTarget != null ? new java.util.ArrayList<Integer>(src.preferTarget) : new java.util.ArrayList<Integer>();
+        copy.attackRange = src.attackRange;
+        copy.attackData = new java.util.ArrayList<Float>();
+        if (src.attackData != null) {
+            for (int i = 0; i < src.attackData.size(); i++) {
+                Float v = src.attackData.get(i);
+                if (v == null) {
+                    copy.attackData.add(0f);
+                } else if (i == 2) {
+                    // Index 2 is base damage in td_tower.xml attackData (cooldown, speed, damage, ...)
+                    copy.attackData.add(Float.valueOf(Math.round(v.floatValue() * boost * 100f) / 100f));
+                } else {
+                    copy.attackData.add(v);
+                }
+            }
+        }
+        if (src.attackShow != null && !src.attackShow.isEmpty()) {
+            String[] parts = src.attackShow.split("-");
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < parts.length; i++) {
+                if (i > 0) sb.append("-");
+                try {
+                    double dv = Double.parseDouble(parts[i].trim());
+                    sb.append(Math.round(dv * boost));
+                } catch (Exception e) {
+                    sb.append(parts[i]);
+                }
+            }
+            copy.attackShow = sb.toString();
+        } else {
+            copy.attackShow = src.attackShow;
+        }
+        return copy;
+    }
+
 }
