@@ -880,4 +880,26 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "n_z_p", comments = "新版X拯救计划(转化者2.0)开关")
     public Boolean newZombiePet;
+
+    // AOZ 1.3.885 Phase 2: FreeShield / WeekCardFree / AutoJoinRally / GiftPackMilestone
+    @MessageField(name = "u_f_s", comments = "玩家免费护盾充能状态")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ViewFreeShield freeShield;
+
+    @MessageField(name = "wc_f_r", comments = "周卡每日免费奖励是否可领取")
+    public Boolean weekCardFreeReward;
+
+    @MessageField(name = "aj_o", comments = "自动加入集结是否开启")
+    public Boolean isAutoRally;
+
+    @MessageField(name = "aj_et", comments = "自动加入集结结束时间(秒)")
+    public Long autoRallyEndTime;
+
+    @MessageField(name = "giftp_m", comments = "每日礼包里程碑积分")
+    public Integer packageMsScore;
+
+    @MessageField(name = "giftp_r", comments = "每日礼包里程碑已领ID列表")
+    public List<Integer> packageMsRwdId;
+
+    @MessageField(name = "giftp_ot", comments = "每日礼包里程碑隐藏标记(null表示显示)")
+    public Integer packageMsCanShow;
 }

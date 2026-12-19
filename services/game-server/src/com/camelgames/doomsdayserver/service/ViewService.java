@@ -2739,6 +2739,7 @@ public class ViewService {
             viewMessage.zombiePetPotentialParts = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetPotentialParts(user.getId());
             viewMessage.zombiePetBattleSkills = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetBattleSkills(user.getId());
             viewMessage.newZombiePet = Boolean.TRUE;
+            com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.populateLoginViewUser(user, viewMessage);
             // 水怪
             {
                 WaterMonsterActivityConf waterMonsterActConf = WaterMonsterActivityManager.instance.getCurrentActivity();

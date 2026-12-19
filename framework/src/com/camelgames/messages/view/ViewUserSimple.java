@@ -380,6 +380,12 @@ public class ViewUserSimple extends MessageBase implements Serializable, Cloneab
     @MessageField(name = "ew_b_bfs")
     public List<Integer> expeditionBattleBuffs;//远征战斗buff
 
+    @MessageField(name = "alli_c_j", comments = "联盟贡献榜中是否参与")
+    public Boolean isJoinAllianceContribute;
+
+    @MessageField(name = "is_p", comments = "是否为至高无上(Paramount)官职")
+    public Boolean isParamount;
+
     public ViewUserSimple getCopyForBattleEngine() { //Java版本战斗引擎使用的copy
         try {
             ViewUserSimple copy = (ViewUserSimple) super.clone();

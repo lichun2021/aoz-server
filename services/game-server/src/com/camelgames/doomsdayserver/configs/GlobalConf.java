@@ -7348,4 +7348,9 @@ public class GlobalConf extends MessageBase {
     public List<Integer> getMapMaincityView() {
         return mapMaincityView;
     }
+
+    @MessageField(name = "wc_f_r")
+    public List<Reward> getWeekCardFreeRewards() {
+        return com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.getDefaultWeekCardFreeRewards();
+    }
 }

@@ -2387,6 +2387,8 @@ public class ConfigManager {
         conf.getCampWarNodeLevelConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarNodeLevelConfs());
         conf.getCampWarBattleStageConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampWarBattleStageConfs());
         conf.setMatchWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53BService.instance.getMatchWarConf());
+        // Phase 2: 每日礼包里程碑静态配置 (gift_pack_m_c)
+        conf.getPackageMsConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.getPackageMilestoneConfs());
     }
 
     public void reload() throws Exception {

@@ -293,6 +293,9 @@ public class Conf extends MessageBase {
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarNodeLevel> campWarNodeLevelConfs = Lists.newArrayList();
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBattleStage> campWarBattleStageConfs = Lists.newArrayList();
     com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53B.ConfMatchWar matchWarConf;
+
+    // AOZ 1.3.885 Phase 2: 每日礼包里程碑配置
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ConfPackageMilestone> packageMsConfs = Lists.newArrayList();
     
 
 	@MessageField(name = "v")
@@ -1544,5 +1547,10 @@ public class Conf extends MessageBase {
 
     public void setMatchWarConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53B.ConfMatchWar c) {
         this.matchWarConf = c;
+    }
+
+    @MessageField(name = "gift_pack_m_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ConfPackageMilestone> getPackageMsConfs() {
+        return packageMsConfs;
     }
 }

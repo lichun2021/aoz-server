@@ -2207,6 +2207,24 @@ public enum RPCAction implements GameEnum {
     // AOZ 1.3.885 Batch A+B Missing RPCs
     multipleConsumeBpPanel(89621),
     mWInspire(930504),
+    // AOZ 1.3.885 Phase 2: Social 2.0 / FreeShield / WeekCardFree / AutoRally / Contribute / FishingStar / ForceMail
+    useFreeShield(10055),
+    queryUserFreeShield(10056),
+    syncForceMail(10090),
+    getWeekCardFreeReward(10091),
+    autoJoinRallyOperate(20046),
+    autoJoinRallyInfo(20047),
+    getAllianceContributes(30073),
+    getAllianceContributeUsers(30074),
+    getAllianceContributeTypeCounts(30075),
+    confirmDeleteMails(50006),
+    catchFishStarAchReward(61527),
+    catchFishStarReward(61528),
+    setParamount(91023),
+    allianceBountyPopPanel(892125),
+    querySkillItemLog(900005),
+    valleyUserBattleItem(910046),
+    giftPackMilestoneRewards(971420),
     ;
     private final int id;
 

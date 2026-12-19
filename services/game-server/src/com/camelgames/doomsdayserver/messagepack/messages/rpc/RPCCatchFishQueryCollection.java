@@ -23,5 +23,13 @@ public class RPCCatchFishQueryCollection {
         public List<ViewFishInfo> fishInfoList;
         @MessageField(name = "s_c_l")
         public List<ViewFishCollectionTab> viewStarCountList;
+        @MessageField(name = "ach_r")
+        public List<RPCPhase2.ViewFishStarAch> starAchRewards;
+        @MessageField(name = "t_s")
+        public Integer totalStars;
+        @MessageField(name = "max_s")
+        public Integer maxStars;
+        @MessageField(name = "rank_min_s")
+        public Integer rankMinStars;
     }
 }

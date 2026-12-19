@@ -12,6 +12,19 @@ public class ViewWeekCard extends MessageBase implements ArrayView {
 
     WeekCardConf conf;
     float price;
+    Integer overrideGid;
+    Integer overrideType;
+    String overrideProductId;
+    String overridePaymentChannel;
+    Integer overrideGems;
+
+    public void setVirtualClaimAll(int gid, int type, String productId, String channel, int gems) {
+        this.overrideGid = Integer.valueOf(gid);
+        this.overrideType = Integer.valueOf(type);
+        this.overrideProductId = productId;
+        this.overridePaymentChannel = channel;
+        this.overrideGems = Integer.valueOf(gems);
+    }
 
     @MessageField(name = "ld")
     public Integer leftDays;
@@ -42,21 +55,25 @@ public class ViewWeekCard extends MessageBase implements ArrayView {
 
     @MessageField(name = "gems")
     public int getGems() {
+        if (overrideGems != null) return overrideGems.intValue();
         return conf == null ? 0 : conf.getGems();
     }
 
     @MessageField(name = "gid")
     public Integer getGid() {
+        if (overrideGid != null) return overrideGid;
         return conf == null ? null : conf.getGid();
     }
 
     @MessageField(name = "p_ch")
     public String getPaymentChannel() {
+        if (overridePaymentChannel != null) return overridePaymentChannel;
         return conf == null ? null : conf.getPaymentChannel();
     }
 
     @MessageField(name = "pid")
     public String getProductId() {
+        if (overrideProductId != null) return overrideProductId;
         return conf == null ? null : conf.getProductId();
     }
 
@@ -71,11 +88,13 @@ public class ViewWeekCard extends MessageBase implements ArrayView {
 
     @Override
     public Object getUniqueKey() {
+        if (overrideGid != null) return overrideGid;
         return conf == null ? null : conf.getGid();
     }
 
     @MessageField(name = "ty")
     public int getWeekCardType() {
+        if (overrideType != null) return overrideType.intValue();
         return conf == null ? 0 : conf.getType();
     }
 

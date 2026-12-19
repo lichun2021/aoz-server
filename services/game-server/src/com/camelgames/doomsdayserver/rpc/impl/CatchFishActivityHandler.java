@@ -292,6 +292,11 @@ public class CatchFishActivityHandler {
                 view.isNew = true;
             }
             view.count = userCount;
+            if (!com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.hasClaimedFishStarReward(user.getId(), view.id)) {
+                view.starRewardTip = Integer.valueOf(1);
+            } else {
+                view.starRewardTip = Integer.valueOf(0);
+            }
             Integer starCount = starCountMap.get(view.star);
             starCountMap.put(view.star, starCount == null ? 1 : ++starCount);
         }
@@ -308,6 +313,14 @@ public class CatchFishActivityHandler {
         RPCCatchFishQueryCollection.Response response = new RPCCatchFishQueryCollection.Response();
         response.fishInfoList = viewList;
         response.viewStarCountList = viewStarCountList;
+        response.starAchRewards = com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.getFishStarAchListForCollection(user.getId());
+        response.totalStars = Integer.valueOf(com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.computeUserFishTotalStars(user.getId()));
+        int maxS = 0;
+        for (FishConf fc : fishConfMap.values()) {
+            maxS += Math.max(1, fc.getStar());
+        }
+        response.maxStars = Integer.valueOf(Math.max(120, maxS));
+        response.rankMinStars = Integer.valueOf(5);
         return response;
     }
 

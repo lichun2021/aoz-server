@@ -21,4 +21,6 @@ public class ViewFishInfo extends MessageBase {
     public int unlock;
     @MessageField(name = "old", comments = "之前的活动获得过")
     public boolean isOld;
+    @MessageField(name = "srt", comments = "钓鱼图鉴星级奖励红点次数")
+    public Integer starRewardTip;
 }

@@ -105,6 +105,7 @@ public class SandboxPayment13885Service {
         }
         int gid = request != null ? request.gid : 0;
         if (gid == 10001) return 0.99f;
+        if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID || gid == PaymentType.ClaimAllWeekCard.id()) return 14.99f;
         if (gid == 7302201 || gid == 7302101) return 4.99f;
         if (gid == 7302202 || gid == 7302102) return 9.99f;
         if (gid == 7302203 || gid == 7302103) return 19.99f;
@@ -168,6 +169,13 @@ public class SandboxPayment13885Service {
             Stage1GameplayService.instance.addAllianceRechargeScore(user, 0L, alliancePoints);
         } catch (Exception e) {
             LoggerService.info("[SandboxPay] credit AllianceRecharge skipped uid={} gold={}: {}",
+                    user.getId(), goldAmount, e.getMessage());
+        }
+        try {
+            int msPoints = Math.max(10, goldAmount / 5);
+            Phase2SocialAndCityService.instance.addGiftPackMilestoneScore(user, msPoints);
+        } catch (Exception e) {
+            LoggerService.info("[SandboxPay] credit GiftPackMilestone skipped uid={} gold={}: {}",
                     user.getId(), goldAmount, e.getMessage());
         }
     }
@@ -253,6 +261,21 @@ public class SandboxPayment13885Service {
                     granted.add(new Reward(GlobalType.freeMojo, 150));
                     RewardService.getInstance().giveRewards(user, granted);
                 }
+            } else if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID
+                    || gid == PaymentType.ClaimAllWeekCard.id()
+                    || (gid >= 134229100 && gid <= 134229119)) {
+                // ClaimAllWeekCard (一键周卡 PaymentType=110): activate/extend all 5 core week cards + grant immediate bonus rewards
+                resolvedPayType = PaymentType.ClaimAllWeekCard;
+                List<Reward> bundleRewards = com.camelgames.doomsdayserver.service.WeekCardService.instance.activateAllWeekCards(user);
+                if (bundleRewards != null && !bundleRewards.isEmpty()) {
+                    granted.addAll(bundleRewards);
+                } else {
+                    granted.add(new Reward(GlobalType.freeMojo, 4000));
+                    granted.add(new Reward(Phase2SocialAndCityService.ITEM_COMMON_SPEED, 1, 5));
+                }
+                RewardService.getInstance().giveRewards(user, granted);
+                LoggerService.info("[SandboxPay] ClaimAllWeekCard(110) fulfilled uid={} gid={} rewards={}",
+                        user.getId(), gid, granted.size());
             } else if (gid >= 7302100 && gid <= 7302299) {
                 // TitanPlan (泰坦养成计划): ensure row, unlock bought=1 & lock_gid, return PaymentType.TitanPlan (134)
                 resolvedPayType = PaymentType.TitanPlan;

@@ -1709,7 +1709,7 @@ public class GameEnums {
         webPay(80), uraniumWishCard(81), heroLottery(82), fifthAnniversaryBp(83), fourthAnniversaryBP(85), catchFishFood(86), catchFish(87), newLotteryTicket(88), monopoly(89), fifthAnniversaryGiveFlower(90),
         TreasureDiggingGame(92), FightBossAct_Pay(94), FightBossAct_BoxPay(95), DigOresGift(96), DigOresBp(97),
         risingSunStore(99), aozCoinEx(100), actSheep(101), AUBp1(102), AUBp2(103), HeroBonds(104), HurrOpBP(105), HurrOpLottery(106),
-        worldDuelPay(107), worldDuelBPPay(108), AllianceDuelPay(109), RedPacket(111), CollectionCard(112), blindBoxCoin(113), redEnvelope(114),
+        worldDuelPay(107), worldDuelBPPay(108), AllianceDuelPay(109), ClaimAllWeekCard(110), RedPacket(111), CollectionCard(112), blindBoxCoin(113), redEnvelope(114),
         MagicWorkBP(115), leagueWar(116), leagueWarBp(117), inCityWar(118), OneWeekSignIn(120), campaignFight(121),
         soloFight(126), soloFightBp(127), matchWar(128), matchWarBp(129),
         MonthPayRetro(130), MonthPayPack(131), ShootTarget(132), KaiDiNew(133), TitanPlan(134),

@@ -92,7 +92,135 @@ public class WeekCardService {
             if (view != null)
                 list.add(view);
         }
+        ViewWeekCard claimAllView = createClaimAllWeekCardView(user);
+        if (claimAllView != null) {
+            list.add(claimAllView);
+        }
         return list;
+    }
+
+    public ViewWeekCard createClaimAllWeekCardView(UserInfo user) {
+        if (user == null) {
+            return null;
+        }
+        ViewWeekCard view = new ViewWeekCard();
+        String channel = user.getLoginChannel() != null ? user.getLoginChannel() : "camel_google";
+        view.setVirtualClaimAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID,
+                com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_TYPE,
+                "com.camelgames.aoz.claimallweekcard",
+                channel,
+                56000);
+        // Determine whether all 5 resource/speed week cards are already active
+        int minLeftDays = Integer.MAX_VALUE;
+        int activeCoreCount = 0;
+        List<WeekCardConf> confs = PaymentConfManager.instance.getWeekCardConfListByChannel(channel);
+        if (confs != null) {
+            for (WeekCardConf conf : confs) {
+                if (conf.getType() >= WeekCardConfType.food.id() && conf.getType() <= WeekCardConfType.speed.id()) {
+                    WeekCardInfo info = this.getWeekCardInfo(user.getId(), conf.getGid());
+                    int ld = (info != null) ? info.getLeftDays() : 0;
+                    if (ld > 0) {
+                        activeCoreCount++;
+                        if (ld < minLeftDays) minLeftDays = ld;
+                    }
+                }
+            }
+        }
+        view.leftDays = (activeCoreCount >= 5 && minLeftDays < Integer.MAX_VALUE) ? minLeftDays : 0;
+        view.rewardTimeLeft = 0;
+        view.endTimes = 0;
+        float usdPrice = 14.99f;
+        view.setPrice(user.isRMBClient() ? 98.0f : usdPrice);
+        int tokenCoin = 0;
+        try {
+            tokenCoin = AOZCoinPayService.getAOZCoinFromUsd(usdPrice);
+        } catch (Throwable ignored) {
+        }
+        view.setAOZCoinPrice(Math.max(1499, tokenCoin));
+        List<Reward> ext = Lists.newArrayList();
+        ext.add(new Reward(com.camelgames.doomsdayserver.configs.GlobalType.freeMojo, 4000));
+        ext.add(new Reward(com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.ITEM_COMMON_SPEED, 1, 5));
+        view.addExtRewards(ext);
+        view.addRewards(ext);
+        return view;
+    }
+
+    /**
+     * Activate or extend all 5 core resource/speed week cards (food 25, wood 26, stone 27, iron 28, speed 29)
+     * for 7 days on ClaimAllWeekCard (PaymentType 110) purchase.
+     */
+    public List<Reward> activateAllWeekCards(UserInfo user) {
+        List<Reward> totalExt = Lists.newArrayList();
+        if (user == null) {
+            return totalExt;
+        }
+        String channel = user.getLoginChannel() != null ? user.getLoginChannel() : "camel_google";
+        List<WeekCardConf> confs = PaymentConfManager.instance.getWeekCardConfListByChannel(channel);
+        if (confs == null || confs.isEmpty()) {
+            confs = PaymentConfManager.instance.getWeekCardConfListByChannel("camel_google");
+        }
+        Set<Integer> activatedTypes = Sets.newHashSet();
+        long maxEndTime = Time.nowLong() + Time.Week;
+        if (confs != null) {
+            for (WeekCardConf conf : confs) {
+                int ty = conf.getType();
+                if (ty < WeekCardConfType.food.id() || ty > WeekCardConfType.speed.id()) {
+                    continue;
+                }
+                if (activatedTypes.contains(ty)) {
+                    continue;
+                }
+                activatedTypes.add(ty);
+                WeekCardInfo info = this.getWeekCardInfo(user.getId(), conf.getGid());
+                if (info == null) {
+                    info = this.createWeekCardInfo(user.getId(), conf.getGid());
+                }
+                if (info.getLeftDays() > 0) {
+                    info.setEndTime(info.getEndTime() + Time.Week);
+                } else {
+                    info.setStartTime(Time.nowLong());
+                    info.setEndTime(info.getStartTime() + Time.Week);
+                    info.setLastRewardTime(0);
+                }
+                this.update(info);
+                if (info.getEndTime() > maxEndTime) {
+                    maxEndTime = info.getEndTime();
+                }
+                try {
+                    if (CommonResponse.get(user.getId()) != null) {
+                        ViewWeekCard vw = this.createWeekCardView(user, conf.getGid());
+                        if (vw != null) {
+                            CommonResponse.getUpdate(user.getId()).add(vw);
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+                if (conf.getExtraRewards() != null) {
+                    totalExt.addAll(conf.getExtraRewards());
+                }
+            }
+        }
+        try {
+            if (CommonResponse.get(user.getId()) != null) {
+                ViewWeekCard claimAllView = this.createClaimAllWeekCardView(user);
+                if (claimAllView != null) {
+                    CommonResponse.getUpdate(user.getId()).add(claimAllView);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            UserVipService.instance.changeWeekCardVipXp(user.getId(),
+                    com.camelgames.doomsdayserver.configs.GlobalConf.instance.getWeekCardVipWeekScore() * Math.max(1, activatedTypes.size()),
+                    maxEndTime);
+        } catch (Throwable ignored) {
+        }
+        if (totalExt.isEmpty()) {
+            totalExt.add(new Reward(com.camelgames.doomsdayserver.configs.GlobalType.freeMojo, 4000));
+        }
+        totalExt.add(new Reward(com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.ITEM_COMMON_SPEED, 1, 5));
+        return RewardUtil.combine(totalExt);
     }
 
     public ViewWeekCard createWeekCardView(UserInfo user, int gid) {
