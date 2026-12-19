@@ -307,7 +307,10 @@ public class AccountHandler {
         }
         RPCLogin.Response response = login(context, request, userInfo, statusMap);
         if (newUser.get() == true) {
-            response.openingCG = SystemConfigService.instance.isOpeningCG();
+            UserInfoExt newExt = AccountExtService.instance.findUserInfoExt(userInfo.getId());
+            int tutIdx = (newExt != null) ? newExt.getTutorialIndex() : 0;
+            // TLOZ/TLOZHERO (6/10) plays movie_tlous.mp4 inside TLOUS_OpenCG directly, skipping legacy 1.3.673 MovieCG
+            response.openingCG = (tutIdx == 6 || tutIdx == 10) ? false : SystemConfigService.instance.isOpeningCG();
         } else {
             response.openingCG = false;
         }
@@ -652,8 +655,7 @@ public class AccountHandler {
         if (userInfoExt == null) {
             return false;
         }
-        return userInfoExt.getTutorialIndex() == 0 ? steps.containsAll(ConfigManager.getInstance().getTutorialConfMap().keySet())
-                : steps.containsAll(ConfigManager.getInstance().getTutorialConfMap1().keySet());
+        return steps.containsAll(ConfigManager.getInstance().getTutorialConfMapByIndex(userInfoExt.getTutorialIndex()).keySet());
     }
 
     @RPCMethodAnnotation

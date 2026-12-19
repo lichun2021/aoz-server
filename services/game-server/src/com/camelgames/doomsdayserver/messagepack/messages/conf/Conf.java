@@ -59,6 +59,9 @@ public class Conf extends MessageBase {
     List<WarriorFormationConf> warriorFormationConfs = Lists.newArrayList();
     List<TutorialConf> tutorialConfs = Lists.newArrayList();
     List<TutorialConf> tutorialConfs1 = Lists.newArrayList();
+    List<TutorialConf> tutorialConfs2 = Lists.newArrayList();
+    List<TutorialConf> tutorialConfs3 = Lists.newArrayList();
+    List<TutorialConf> tutorialConfs4 = Lists.newArrayList();
     List<TutorialShowConf> tutorialShowConfs = Lists.newArrayList();
     List<VipConf> vipConfs = Lists.newArrayList();
     List<TickerConf> tickers = Lists.newArrayList();
@@ -88,6 +91,7 @@ public class Conf extends MessageBase {
     List<PveConf> pveConfs = Lists.newArrayList();
     List<ShopinResConf> shopinResConfs = Lists.newArrayList();
     List<LandBlockConf> blockConfs = Lists.newArrayList();
+    List<LandBlockConf> blockConfs1 = Lists.newArrayList();
     List<BlockCheckPointConf> blockCheckPointConfs = Lists.newArrayList();
     List<HeroConf> heroConfs = Lists.newArrayList();
     List<HeroSkinConf> heroSkinConfs = Lists.newArrayList();
@@ -469,6 +473,21 @@ public class Conf extends MessageBase {
         return tutorialConfs1;
     }
 
+    @MessageField(name = "tutorials2", comments = "1.3.885 AB test C 引导配置")
+    public List<TutorialConf> getTutorialConfs2() {
+        return tutorialConfs2;
+    }
+
+    @MessageField(name = "tutorials3", comments = "1.3.885 TLOUS 引导配置")
+    public List<TutorialConf> getTutorialConfs3() {
+        return tutorialConfs3;
+    }
+
+    @MessageField(name = "tutorials4", comments = "1.3.885 TLOZ/TLOZHERO 引导配置")
+    public List<TutorialConf> getTutorialConfs4() {
+        return tutorialConfs4;
+    }
+
     @MessageField(name = "tutorials_show")
     public List<TutorialShowConf> getTutorialShowConfs() {
         return tutorialShowConfs;
@@ -607,6 +626,11 @@ public class Conf extends MessageBase {
     @MessageField(name = "block")
     public List<LandBlockConf> getBlockConfs() {
         return blockConfs;
+    }
+
+    @MessageField(name = "block1")
+    public List<LandBlockConf> getBlockConfs1() {
+        return blockConfs1;
     }
 
     @MessageField(name = "block_cp")

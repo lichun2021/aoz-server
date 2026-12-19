@@ -205,4 +205,15 @@ public class HeroConf extends MessageBase {
     public boolean isEquipmentUnlock() {
         return com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.isHeroEquipmentUnlocked(gid);
     }
+
+    private List<Integer> tlozHeroSkill = new java.util.ArrayList<Integer>();
+
+    @MessageField(name = "tloz_sk")
+    public List<Integer> getTlozHeroSkill() {
+        return tlozHeroSkill;
+    }
+
+    public void setTlozHeroSkill(List<Integer> skills) {
+        this.tlozHeroSkill = (skills != null) ? skills : new java.util.ArrayList<Integer>();
+    }
 }

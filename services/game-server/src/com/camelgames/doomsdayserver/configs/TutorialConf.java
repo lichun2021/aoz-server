@@ -1,9 +1,12 @@
 package com.camelgames.doomsdayserver.configs;
 
 import java.io.File;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.messages.MessageBase;
@@ -79,6 +82,43 @@ public class TutorialConf extends MessageBase {
         this.isPosterity = row.getCellByName("IsPosterity").getInt(0);
         this.areamark = row.getCellByName("areamark").getString();
         this.story = row.getCellByName("story").getInt(0);
+    }
+
+    public static TutorialConf fromJson(JSONObject obj) {
+        TutorialConf c = new TutorialConf();
+        c.id = obj.getIntValue("id");
+        c.type = obj.getIntValue("t");
+        c.screenType = obj.getIntValue("st");
+        c.startType = obj.getIntValue("rt");
+        c.startType2 = obj.getIntValue("rt2");
+        c.startRequire = new LinkedHashSet<Integer>();
+        JSONArray srArr = obj.getJSONArray("sr");
+        if (srArr != null) {
+            for (int i = 0; i < srArr.size(); i++) {
+                c.startRequire.add(srArr.getIntValue(i));
+            }
+        }
+        c.startCount = obj.getIntValue("sc");
+        c.taskGid = 0;
+        c.tutorialContent = Lists.newArrayList();
+        JSONArray tcArr = obj.getJSONArray("tc");
+        if (tcArr != null) {
+            for (int i = 0; i < tcArr.size(); i++) {
+                c.tutorialContent.add(tcArr.getString(i));
+            }
+        }
+        c.tutorialContent2 = Lists.newArrayList();
+        JSONArray tc2Arr = obj.getJSONArray("tc2");
+        if (tc2Arr != null) {
+            for (int i = 0; i < tc2Arr.size(); i++) {
+                c.tutorialContent2.add(tc2Arr.getString(i));
+            }
+        }
+        c.showGid = obj.getIntValue("s_gid");
+        c.isPosterity = obj.getIntValue("isPosterity");
+        c.areamark = obj.getString("areamark") != null ? obj.getString("areamark") : "";
+        c.story = obj.getIntValue("story");
+        return c;
     }
 
     @MessageField(name = "id")

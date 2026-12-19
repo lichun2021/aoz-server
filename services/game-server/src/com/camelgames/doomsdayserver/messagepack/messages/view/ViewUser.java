@@ -941,4 +941,7 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "tda_lc", comments = "塔防争霸今日剩余挑战次数")
     public Integer towerDefenseArenaLeftCount;
+
+    @MessageField(name = "superHumans", comments = "SuperHuman(940001~940006)列表")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCSuperHuman.ViewSuperHuman> superHumans;
 }

@@ -186,42 +186,11 @@ public class SSOService {
         statusMap.put("inheritStatus", response.inheritStatus == null ? 0 : response.inheritStatus);
         statusMap.put("inheritPi", Strings.isNullOrEmpty(response.inheritPi) ? "" : response.inheritPi);
         if (newUser.get()) {
-            String minClientVersion = GlobalConf.instance.getAbtestClientVersion();
-            if (!StringUtils.isEmpty(minClientVersion) && ServerUtility.compare(request.clientVersion, minClientVersion) >= 0) {
-                int tutorialIndex = 0;
-                // 根据包体或者国家地区开启新前期  不会和原AB-test同时配置
-                boolean haveCode = SystemConfigService.instance.getNewTutorialCountry().contains(userInfo.getCountryCode());
-                boolean haveChan = SystemConfigService.instance.getNewTutorialChannel().contains(userInfo.getLoginChannel());
-                boolean newCond = haveCode || haveChan;
-                if (newCond) {
-                    tutorialIndex = 1;
-                }
-                // 新增活动库可配置包体走老前期的开关，和system_conf的包体开关互斥
-                if (!newCond && ValveManager.instance.getNewTutorialChannel().containsKey(userInfo.getLoginChannel())) {
-                    newCond = true;
-                    int indexStatus = ValveManager.instance.getNewTutorialChannel().get(userInfo.getLoginChannel());
-                    if (indexStatus == 0) {
-                        tutorialIndex = 0;
-                    } else if (indexStatus == 1) {
-                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 1;
-                    } else {
-                        tutorialIndex = 1;
-                    }
-                }
-                // 原AB-test（对齐 1.3.673 客户端 ABTestIndex==1 避免 guide301/Uncharted 断档）
-                int tutorialIndexStatus = SystemConfigService.instance.getTutorialIndexStatus();
-                if (!newCond && tutorialIndexStatus > 0) {
-                    if (tutorialIndexStatus == 1) {
-                        tutorialIndex = (int) (userInfo.getId() % 2) == 0 ? 0 : 1;
-                    } else {
-                        tutorialIndex = 1;
-                    }
-                }
-                UserInfoExt ext = AccountExtService.instance.findUserInfoExt(userInfo.getId());
-                if (ext != null) {
-                    ext.setTutorialIndex(tutorialIndex);
-                    AccountExtService.instance.update(ext);
-                }
+            // AOZ 1.3.885 latest official flow: ABTestIndex=10 (TLOZHERO: opening video + TLOUS -1 + TLOZ fog city + Lv6/7 Titan Plan + building recapture)
+            UserInfoExt ext = AccountExtService.instance.findUserInfoExt(userInfo.getId());
+            if (ext != null) {
+                ext.setTutorialIndex(10);
+                AccountExtService.instance.update(ext);
             }
         }
         UserCityCodeService.instance.checkTrustCity(userInfo.getId(), ip);

@@ -180,6 +180,9 @@ public class Phase5MinigameService {
 
             // Step 2: If tid did not match an active UserStageTaskNew (e.g. TLOZ OnClickTitanDead tid=1
             // or a direct task id), grant standard stage completion rewards once & persist.
+            if (tid == 1) {
+                TimeLimitTaskService.instance.activateTitanTask(user.getId());
+            }
             if (!matchedStageTask && !alreadyRewarded) {
                 granted.add(new Reward(GlobalType.freeMojo, 100));
                 granted.add(new Reward(ITEM_UNCHARTED_TALENT_POINT, 0, 1));
@@ -628,18 +631,65 @@ public class Phase5MinigameService {
         return c;
     }
 
+    private final ConcurrentHashMap<String, List<RPCPhase5.ConfTLOUSUIOpen>> uiOpenConfCache =
+            new ConcurrentHashMap<String, List<RPCPhase5.ConfTLOUSUIOpen>>();
+
     /**
-     * Safe default UI open rules for m_u_o_c / m_u_o_c_1 / m_u_o_c_2 / m_u_o_c_3.
-     * Parsed by configs/tlousuiopenconfigs.txt & ui/mainui_tlous_open.txt.
-     * Uses castle building 16842755 level 1 so HUD elements are cleanly unlocked without nil errors.
+     * Load verbatim official AOZ 1.3.885 m_u_o_c / m_u_o_c_1 / m_u_o_c_2 / m_u_o_c_3 JSON
+     * (parsed by configs/tlousuiopenconfigs.txt & ui/mainui_tlous_open.txt).
      */
-    public List<RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfs() {
+    public List<RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfs(String fileName) {
+        if (fileName == null || fileName.isEmpty()) {
+            fileName = "m_u_o_c.json";
+        }
+        List<RPCPhase5.ConfTLOUSUIOpen> cached = uiOpenConfCache.get(fileName);
+        if (cached != null) {
+            return cached;
+        }
         List<RPCPhase5.ConfTLOUSUIOpen> list = new ArrayList<RPCPhase5.ConfTLOUSUIOpen>();
-        list.add(makeUiOpen(1, 1, "TopPart", "", 1, 16842755, 1));
-        list.add(makeUiOpen(2, 1, "physical", "", 1, 16842755, 1));
-        list.add(makeUiOpen(3, 6, "UI_Bottom", "", 1, 16842755, 1));
-        list.add(makeUiOpen(4, 3, "ActivityPart", "", 1, 16842755, 1));
-        return list;
+        try {
+            java.io.File f = new java.io.File("conf/official_13885/" + fileName);
+            if (!f.exists()) {
+                f = new java.io.File("conf/" + fileName);
+            }
+            if (f.exists()) {
+                String raw = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+                JSONArray arr = JSON.parseArray(raw);
+                if (arr != null) {
+                    for (int i = 0; i < arr.size(); i++) {
+                        com.alibaba.fastjson.JSONObject o = arr.getJSONObject(i);
+                        if (o == null) continue;
+                        RPCPhase5.ConfTLOUSUIOpen c = new RPCPhase5.ConfTLOUSUIOpen();
+                        c.id = Integer.valueOf(o.getIntValue("id"));
+                        c.area = Integer.valueOf(o.getIntValue("ar"));
+                        c.icon = o.getString("ic");
+                        c.show = o.getString("s") != null ? o.getString("s") : "";
+                        c.type = Integer.valueOf(o.getIntValue("ty"));
+                        List<Integer> da = new ArrayList<Integer>();
+                        JSONArray daArr = o.getJSONArray("da");
+                        if (daArr != null) {
+                            for (int j = 0; j < daArr.size(); j++) {
+                                da.add(Integer.valueOf(daArr.getIntValue(j)));
+                            }
+                        }
+                        c.data = da;
+                        list.add(c);
+                    }
+                }
+                LoggerService.info("[Phase5] Loaded official {} entries={}", fileName, list.size());
+            } else {
+                LoggerService.info("[Phase5] Missing official UI open config file: {}", fileName);
+            }
+        } catch (Exception e) {
+            LoggerService.error("[Phase5] Failed to load official " + fileName, e);
+        }
+        List<RPCPhase5.ConfTLOUSUIOpen> ro = Collections.unmodifiableList(list);
+        uiOpenConfCache.put(fileName, ro);
+        return ro;
+    }
+
+    public List<RPCPhase5.ConfTLOUSUIOpen> getTlousUIOpenConfs() {
+        return getTlousUIOpenConfs("m_u_o_c.json");
     }
 
     private static RPCPhase5.ConfGLevel makeGLevel(int id, int group, int levelType, int modeType, int typeLevel,

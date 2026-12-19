@@ -38,6 +38,30 @@ public class LandBlockConf extends MessageBase {
         checkPoint = row.getCellByName("checkPoint").getInt(0);
     }
 
+    public static LandBlockConf fromJson(com.alibaba.fastjson.JSONObject obj) {
+        LandBlockConf c = new LandBlockConf();
+        c.gid = obj.getIntValue("gid");
+        c.openLevel = obj.getIntValue("lv");
+        c.checkPoint = obj.getIntValue("cp");
+        c.worldStage = obj.getIntValue("ws");
+        c.posList = new java.util.ArrayList<Integer>();
+        com.alibaba.fastjson.JSONArray posArr = obj.getJSONArray("pos");
+        if (posArr != null) {
+            for (int i = 0; i < posArr.size(); i++) {
+                c.posList.add(posArr.getIntValue(i));
+            }
+        }
+        c.buildingList = new java.util.ArrayList<Integer>();
+        com.alibaba.fastjson.JSONArray bArr = obj.getJSONArray("b");
+        if (bArr != null) {
+            for (int i = 0; i < bArr.size(); i++) {
+                c.buildingList.add(bArr.getIntValue(i));
+            }
+        }
+        c.ruin = !c.buildingList.isEmpty();
+        return c;
+    }
+
     private boolean isResourcePos() {
         int resourceCount = 0;
         for (int pos: posList) {

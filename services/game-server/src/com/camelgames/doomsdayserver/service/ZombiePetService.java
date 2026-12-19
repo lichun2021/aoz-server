@@ -79,6 +79,22 @@ public class ZombiePetService {
     
     public boolean isUnlock(long userId, int gid) {
         if (gid == GlobalType.zombiePet1.id()) {
+            // Official 1.3.885 (TLOZ_BattlePart_1/2/3, PetCDUI, ZombiePetParamConf):
+            // TLOZ/block accounts (tutIdx 6,8,9,10) do NOT unlock XRescue (zombiePet1) in Area 1 (Lv1..6)
+            // or Area 2 (Lv7..12 Titan Plan); baby1 unlocks in Area 3 (tlousMax >= baby1UnlockLevel=13) or cityLv >= 6.
+            int tutIdx = AccountExtService.instance != null
+                    ? AccountExtService.instance.getUserTutorialIndex(userId) : 0;
+            if (tutIdx == 6 || tutIdx == 8 || tutIdx == 9 || tutIdx == 10) {
+                com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf paramConf =
+                        com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetParamConf();
+                int unlockStage = (paramConf != null && paramConf.baby1UnlockLevel != null && paramConf.baby1UnlockLevel.intValue() > 0)
+                        ? paramConf.baby1UnlockLevel.intValue() : 13;
+                int unlockCityLv = (paramConf != null && paramConf.baby1UnlockCityLevel != null && paramConf.baby1UnlockCityLevel.intValue() > 0)
+                        ? paramConf.baby1UnlockCityLevel.intValue() : 6;
+                int tlousMax = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserTlousMainMaxStage(userId);
+                int cityLevel = CityService.instance != null ? CityService.instance.getCityLevel(userId) : 0;
+                return tlousMax >= unlockStage || (cityLevel + 1 >= unlockCityLv);
+            }
             return true;
         } else {
             List<ZombiePet> pets = this.getZombiePets(userId);

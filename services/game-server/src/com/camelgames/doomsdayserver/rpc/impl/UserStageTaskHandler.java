@@ -40,9 +40,12 @@ public class UserStageTaskHandler {
         List<ViewStageTask> views = Lists.newArrayList();
         List<Reward> groupRewards = Lists.newArrayList();
         int unlockLevel = 0;
-        UserInfoExt ext = AccountExtService.instance.findUserInfoExt(user.getId());
+        int tutorialIndex = AccountExtService.instance.getUserTutorialIndex(user.getId());
         for (UserStageTaskNew task : tasks) {
-            StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(ext.getTutorialIndex()).get(task.getTaskId());
+            StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(tutorialIndex).get(task.getTaskId());
+            if (conf == null) {
+                continue;
+            }
             ViewStageTask view = new ViewStageTask();
             view.taskId = task.getTaskId();
             view.current = Math.min(task.getCurrentValue(), conf.getTargetCount());
@@ -92,10 +95,13 @@ public class UserStageTaskHandler {
         for (UserStageTaskNew task : tasks) {
             Assertion.isTrue(task.getGroupId() == request.groupId, RPCErrorType.ErrorDataError, "user %d current group is %d not %d", user.getId(), task.getGroupId(), request.groupId);
         }
-        UserInfoExt ext = AccountExtService.instance.findUserInfoExt(user.getId());
+        int tutorialIndex = AccountExtService.instance.getUserTutorialIndex(user.getId());
         if (request.taskId == 0) {
             for (UserStageTaskNew task : tasks) {
-                StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(ext.getTutorialIndex()).get(task.getTaskId());
+                StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(tutorialIndex).get(task.getTaskId());
+                if (conf == null) {
+                    continue;
+                }
                 Assertion.isTrue(task.isComplete(conf.getTargetCount()), RPCErrorType.ErrorDataError, "user %d task %d is not complete", user.getId(), task.getId());
 
                 if (!task.isGroupRewards()) {
@@ -108,7 +114,10 @@ public class UserStageTaskHandler {
             UserStageTaskService.instance.openNextGroupTask(user.getId());
         } else if(request.taskId == -1){//一键领取
             for (UserStageTaskNew task : tasks) {
-                StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(ext.getTutorialIndex()).get(task.getTaskId());
+                StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(tutorialIndex).get(task.getTaskId());
+                if (conf == null) {
+                    continue;
+                }
                 if(!task.isComplete(conf.getTargetCount())){
                     continue;
                 }
@@ -124,7 +133,10 @@ public class UserStageTaskHandler {
         }else {
             for (UserStageTaskNew task : tasks) {
                 if (task.getTaskId() == request.taskId) {
-                    StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(ext.getTutorialIndex()).get(task.getTaskId());
+                    StageTaskConf conf = ConfigManager.getInstance().getStageTaskConfMap(tutorialIndex).get(task.getTaskId());
+                    if (conf == null) {
+                        continue;
+                    }
                     Assertion.isTrue(task.isComplete(conf.getTargetCount()), RPCErrorType.ErrorDataError, "user %d task %d is not complete", user.getId(), task.getId());
                     Assertion.isFalse(task.isTaskRewards(), RPCErrorType.ErrorDataError, "user %d task %d is rewarded", user.getId(), task.getId());
                     task.setTaskRewards(true);

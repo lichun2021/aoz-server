@@ -1096,7 +1096,7 @@ public class Batch3P2Handler {
     public RPCTLOUS.StartTLOUSResponse startTLOUS(RequestContext context, RPCTLOUS.StartTLOUSRequest request) {
         UserInfo user = context.getUser();
         int task = (request != null && request.task != null) ? request.task.intValue() : 1;
-        TlousResult res = (task <= 0)
+        TlousResult res = (task < -1 || task == 0)
                 ? Stage3GameplayService.instance.queryTlous(user)
                 : Stage3GameplayService.instance.startTlous(user, 0, task);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);

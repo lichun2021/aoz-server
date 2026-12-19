@@ -265,7 +265,7 @@ public class TimeLimitTaskService {
                     result.add(g);
                 }
             }
-            if (!hasTitan) {
+            if (!hasTitan && !isTlozDelayedTitanUser(userId)) {
                 ViewTimeLimitGroupTask titan = new ViewTimeLimitGroupTask();
                 titan.taskType = TASK_TYPE_TITAN;
                 titan.createTime = System.currentTimeMillis() / 1000L;
@@ -307,6 +307,22 @@ public class TimeLimitTaskService {
         return g;
     }
 
+    private boolean isTlozDelayedTitanUser(long userId) {
+        try {
+            int idx = com.camelgames.doomsdayserver.service.AccountExtService.instance.getUserTutorialIndex(userId);
+            return idx == 6 || idx == 8 || idx == 9 || idx == 10;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public ViewTimeLimitGroupTask activateTitanTask(long userId) {
+        ensureConfsLoaded();
+        ViewTimeLimitGroupTask g = loadGroupTask(userId, TASK_TYPE_TITAN);
+        pushUpdateToClient(userId);
+        return g;
+    }
+
     public void pushUpdateToClient(long userId) {
         try {
             List<ViewTimeLimitGroupTask> active = getOrInitUserGroupTasks(userId);
@@ -319,6 +335,14 @@ public class TimeLimitTaskService {
     public void onMiniGameLevelPassed(UserInfo user) {
         if (user == null) return;
         synchronized (Batch2GameplayService.instance.lockFor(user.getId())) {
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = jdbc().queryForList(
+                "SELECT task_type FROM user_time_limit_group_task WHERE user_id = ? AND task_type = ?",
+                new Object[] { user.getId(), TASK_TYPE_TITAN }
+            );
+            if (rows.isEmpty()) {
+                return;
+            }
             ViewTimeLimitGroupTask g = loadGroupTask(user.getId(), TASK_TYPE_TITAN);
             if (g.rewardStatus == 3) return;
             boolean progressed = false;

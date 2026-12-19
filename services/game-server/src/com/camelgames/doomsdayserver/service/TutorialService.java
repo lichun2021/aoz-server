@@ -101,8 +101,8 @@ public class TutorialService {
             return false;
 
         UserInfoExt userInfoExt = AccountExtService.instance.findUserInfoExt(userId);
-        Map<Integer, TutorialConf> map = (userInfoExt == null || userInfoExt.getTutorialIndex() == 0) ? ConfigManager.getInstance().getTutorialConfMap()
-                : ConfigManager.getInstance().getTutorialConfMap1();
+        Map<Integer, TutorialConf> map = ConfigManager.getInstance()
+                .getTutorialConfMapByIndex(userInfoExt == null ? 0 : userInfoExt.getTutorialIndex());
         for (TutorialConf conf : map.values()) {
             if (conf.getType() != 1) {
                 continue;
@@ -162,8 +162,8 @@ public class TutorialService {
             task.setTasks(userTasks);
         }
         UserInfoExt userInfoExt = AccountExtService.instance.findUserInfoExt(userId);
-        Map<Integer, TutorialConf> stepConfs = (userInfoExt == null || userInfoExt.getTutorialIndex() == 0) ? ConfigManager.getInstance().getTutorialConfMap()
-                : ConfigManager.getInstance().getTutorialConfMap1();
+        Map<Integer, TutorialConf> stepConfs = ConfigManager.getInstance()
+                .getTutorialConfMapByIndex(userInfoExt == null ? 0 : userInfoExt.getTutorialIndex());
         for (Integer taskId : addIds) {
             Integer oldValue = userTasks.get(taskId);
             if (oldValue == null) {

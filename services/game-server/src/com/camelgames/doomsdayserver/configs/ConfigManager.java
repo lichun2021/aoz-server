@@ -122,6 +122,10 @@ public class ConfigManager {
     private final Map<Integer, MapFixNodeConf> mapFixNodeConfigs = Maps.newTreeMap();
     private final Map<Integer, TutorialConf> tutorialConfMap = Maps.newTreeMap();
     private final Map<Integer, TutorialConf> tutorialConfMap1 = Maps.newTreeMap(); //用于A/B test所加的配置
+    private final Map<Integer, TutorialConf> tutorialConfMap2 = Maps.newTreeMap(); //1.3.885 AB test C
+    private final Map<Integer, TutorialConf> tutorialConfMap3 = Maps.newTreeMap(); //1.3.885 TLOUS
+    private final Map<Integer, TutorialConf> tutorialConfMap4 = Maps.newTreeMap(); //1.3.885 TLOZ/TLOZHERO
+    private final List<LandBlockConf> landBlockConfs1 = Lists.newArrayList(); //1.3.885 TLOZ block1
     private final Map<Integer, TutorialShowConf> tutorialShowConfMap = Maps.newHashMap();
     private final Map<Integer, TutorialTaskConf> tutorialTaskConfMap = Maps.newHashMap();
     private final Map<Integer, VipConf> vipConfMap = Maps.newHashMap();
@@ -267,6 +271,14 @@ public class ConfigManager {
      */
     private final Map<Integer, StageTaskConf> stageTaskConfMap1 = Maps.newHashMap();
     private final Map<Integer, List<StageTaskConf>> stageTaskTypetoMap1 = Maps.newHashMap();
+    private final Map<Integer, StageTaskConf> stageTaskConfMap2 = Maps.newHashMap();
+    private final Map<Integer, List<StageTaskConf>> stageTaskTypetoMap2 = Maps.newHashMap();
+    private final Map<Integer, StageTaskConf> stageTaskConfMap3 = Maps.newHashMap();
+    private final Map<Integer, List<StageTaskConf>> stageTaskTypetoMap3 = Maps.newHashMap();
+    private final Map<Integer, StageTaskConf> stageTaskConfMap4 = Maps.newHashMap();
+    private final Map<Integer, List<StageTaskConf>> stageTaskTypetoMap4 = Maps.newHashMap();
+    private final Map<Integer, StageTaskConf> stageTaskConfMap5 = Maps.newHashMap();
+    private final Map<Integer, List<StageTaskConf>> stageTaskTypetoMap5 = Maps.newHashMap();
 
     private final Map<Integer, StagePlotConf> stagePlotConfMap = Maps.newHashMap();
 
@@ -703,6 +715,19 @@ public class ConfigManager {
         return tutorialConfMap1;
     }
 
+    public Map<Integer, TutorialConf> getTutorialConfMapByIndex(int index) {
+        if (index == 1 || index == 2) {
+            return tutorialConfMap1.isEmpty() ? tutorialConfMap : tutorialConfMap1;
+        } else if (index == 3) {
+            return tutorialConfMap2.isEmpty() ? tutorialConfMap1 : tutorialConfMap2;
+        } else if (index == 4 || index == 5 || index == 7) {
+            return tutorialConfMap3.isEmpty() ? tutorialConfMap1 : tutorialConfMap3;
+        } else if (index == 6 || index == 8 || index == 9 || index == 10) {
+            return tutorialConfMap4.isEmpty() ? tutorialConfMap1 : tutorialConfMap4;
+        }
+        return tutorialConfMap;
+    }
+
     public Map<Integer, TutorialShowConf> getTutorialShowConfMap() {
         return tutorialShowConfMap;
     }
@@ -1120,11 +1145,33 @@ public class ConfigManager {
     }
 
     public Map<Integer, StageTaskConf> getStageTaskConfMap(int index) {
-        return index == 0 ? stageTaskConfMap0 : stageTaskConfMap1;
+        if (index == 2) {
+            return stageTaskConfMap1.isEmpty() ? stageTaskConfMap0 : stageTaskConfMap1;
+        } else if (index == 3) {
+            return stageTaskConfMap2.isEmpty() ? stageTaskConfMap0 : stageTaskConfMap2;
+        } else if (index == 4 || index == 5 || index == 7) {
+            return stageTaskConfMap3.isEmpty() ? stageTaskConfMap1 : stageTaskConfMap3;
+        } else if (index == 6) {
+            return stageTaskConfMap4.isEmpty() ? stageTaskConfMap1 : stageTaskConfMap4;
+        } else if (index == 8 || index == 9 || index == 10) {
+            return stageTaskConfMap5.isEmpty() ? stageTaskConfMap1 : stageTaskConfMap5;
+        }
+        return stageTaskConfMap0;
     }
 
     public Map<Integer, List<StageTaskConf>> getStageTaskTypetoMap(int index) {
-        return index == 0 ? stageTaskTypetoMap0 : stageTaskTypetoMap1;
+        if (index == 2) {
+            return stageTaskTypetoMap1.isEmpty() ? stageTaskTypetoMap0 : stageTaskTypetoMap1;
+        } else if (index == 3) {
+            return stageTaskTypetoMap2.isEmpty() ? stageTaskTypetoMap0 : stageTaskTypetoMap2;
+        } else if (index == 4 || index == 5 || index == 7) {
+            return stageTaskTypetoMap3.isEmpty() ? stageTaskTypetoMap1 : stageTaskTypetoMap3;
+        } else if (index == 6) {
+            return stageTaskTypetoMap4.isEmpty() ? stageTaskTypetoMap1 : stageTaskTypetoMap4;
+        } else if (index == 8 || index == 9 || index == 10) {
+            return stageTaskTypetoMap5.isEmpty() ? stageTaskTypetoMap1 : stageTaskTypetoMap5;
+        }
+        return stageTaskTypetoMap0;
     }
 
     public Map<Integer, StagePlotConf> getStagePlotConfMap() {
@@ -2115,6 +2162,7 @@ public class ConfigManager {
         ConstantConfig.loadSystemConf();
         XMLConfigLoader.load();
         AlliBattleMapConfigLoader.load();
+        loadOfficial13885TutorialAndStageTaskConfs();
         buildConfMessage();
         LandBlockConfManager.instance.init();
         HeroConfManager.instance.init();
@@ -2150,6 +2198,9 @@ public class ConfigManager {
         conf.getWarriorFormationConfs().addAll(warriorFormationConfMap.values());
         conf.getTutorialConfs().addAll(tutorialConfMap.values());
         conf.getTutorialConfs1().addAll(tutorialConfMap1.values());
+        conf.getTutorialConfs2().addAll(tutorialConfMap2.values());
+        conf.getTutorialConfs3().addAll(tutorialConfMap3.values());
+        conf.getTutorialConfs4().addAll(tutorialConfMap4.values());
         conf.getTutorialShowConfs().addAll(tutorialShowConfMap.values());
         conf.getVipConfs().addAll(vipConfMap.values());
         conf.getTickers().addAll(tickerConfMap.values());
@@ -2400,16 +2451,19 @@ public class ConfigManager {
         conf.getWorldBossQueenMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossQueenMilestoneConfs());
         conf.getWorldBossIronMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossIronMilestoneConfs());
         // Phase 5: Uncharted 2.0 / TLOUS / TLOZ / TLOUSUncharted / TowerDefence 2.0 静态配置
-        conf.getStageTaskConfs2().addAll(this.stageTaskConfMap0.values());
-        conf.getStageTaskConfs3().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
-        conf.getStageTaskConfs4().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
-        conf.getStageTaskConfs5().addAll(this.stageTaskConfMap1.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap1.values());
-        List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase5.ConfTLOUSUIOpen> uiOpens =
-                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs();
-        conf.getTlousUIOpenConfsC().addAll(uiOpens);
-        conf.getTlousUIOpenConfsD().addAll(uiOpens);
-        conf.getTlousUIOpenConfsF().addAll(uiOpens);
-        conf.getTlousUIOpenConfsH().addAll(uiOpens);
+        conf.getBlockConfs1().addAll(this.landBlockConfs1.isEmpty() ? conf.getBlockConfs() : this.landBlockConfs1);
+        conf.getStageTaskConfs2().addAll(this.stageTaskConfMap2.isEmpty() ? this.stageTaskConfMap0.values() : this.stageTaskConfMap2.values());
+        conf.getStageTaskConfs3().addAll(this.stageTaskConfMap3.isEmpty() ? this.stageTaskConfMap1.values() : this.stageTaskConfMap3.values());
+        conf.getStageTaskConfs4().addAll(this.stageTaskConfMap4.isEmpty() ? this.stageTaskConfMap1.values() : this.stageTaskConfMap4.values());
+        conf.getStageTaskConfs5().addAll(this.stageTaskConfMap5.isEmpty() ? this.stageTaskConfMap1.values() : this.stageTaskConfMap5.values());
+        conf.getTlousUIOpenConfsC().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs("m_u_o_c.json"));
+        conf.getTlousUIOpenConfsD().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs("m_u_o_c_1.json"));
+        conf.getTlousUIOpenConfsF().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs("m_u_o_c_2.json"));
+        conf.getTlousUIOpenConfsH().addAll(
+                com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUIOpenConfs("m_u_o_c_3.json"));
         conf.getTlousUnchartedLevelConfs().addAll(
                 com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getTlousUnchartedLevelConfs(false));
         conf.getBlockTlousUnchartedLevelConfs().addAll(
@@ -2458,6 +2512,18 @@ public class ConfigManager {
         mapFixNodeConfigs.clear();
         tutorialConfMap.clear();
         tutorialConfMap1.clear();
+        tutorialConfMap2.clear();
+        tutorialConfMap3.clear();
+        tutorialConfMap4.clear();
+        landBlockConfs1.clear();
+        stageTaskConfMap2.clear();
+        stageTaskTypetoMap2.clear();
+        stageTaskConfMap3.clear();
+        stageTaskTypetoMap3.clear();
+        stageTaskConfMap4.clear();
+        stageTaskTypetoMap4.clear();
+        stageTaskConfMap5.clear();
+        stageTaskTypetoMap5.clear();
         tutorialShowConfMap.clear();
         tutorialTaskConfMap.clear();
         vipConfMap.clear();
@@ -2606,6 +2672,123 @@ public class ConfigManager {
         this.survivalWarKillConfMap.clear();
         this.survivalWarStageConfigMap.clear();
         this.survivalWarAlliRewardConfMap.clear();
+    }
+
+    private void loadOfficial13885TutorialAndStageTaskConfs() {
+        loadTutorialJson("tutorials2.json", tutorialConfMap2);
+        loadTutorialJson("tutorials3.json", tutorialConfMap3);
+        loadTutorialJson("tutorials4.json", tutorialConfMap4);
+        loadStageTaskJson("stage_task_c2.json", stageTaskConfMap2, stageTaskTypetoMap2, 0);
+        loadStageTaskJson("stage_task_c3.json", stageTaskConfMap3, stageTaskTypetoMap3, 1);
+        loadStageTaskJson("stage_task_c4.json", stageTaskConfMap4, stageTaskTypetoMap4, 2);
+        loadStageTaskJson("stage_task_c5.json", stageTaskConfMap5, stageTaskTypetoMap5, 2);
+        int heroTlozBound = loadOfficial13885HeroTlozSkills();
+        loadOfficial13885Block1();
+        LoggerService.info("[ConfigManager] Loaded 1.3.885 tutorials2={} tutorials3={} tutorials4={} stage_task_c2={} c3={} c4={} c5={} hero_tloz_sk={} block1={}",
+                tutorialConfMap2.size(), tutorialConfMap3.size(), tutorialConfMap4.size(),
+                stageTaskConfMap2.size(), stageTaskConfMap3.size(), stageTaskConfMap4.size(), stageTaskConfMap5.size(),
+                heroTlozBound, landBlockConfs1.size());
+    }
+
+    private int loadOfficial13885HeroTlozSkills() {
+        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + "heros.json";
+        java.io.File f = new java.io.File(path);
+        if (!f.exists()) return 0;
+        String text = com.camelgames.tools.FileUtils.readAllText(path);
+        if (text == null || text.isEmpty()) return 0;
+        com.alibaba.fastjson.JSONArray arr = com.alibaba.fastjson.JSON.parseArray(text);
+        if (arr == null) return 0;
+        int count = 0;
+        for (int i = 0; i < arr.size(); i++) {
+            com.alibaba.fastjson.JSONObject obj = arr.getJSONObject(i);
+            if (obj == null) continue;
+            int gid = obj.getIntValue("gid");
+            HeroConf hc = heroConfMap.get(gid);
+            if (hc == null) continue;
+            com.alibaba.fastjson.JSONArray sk = obj.getJSONArray("tloz_sk");
+            if (sk != null && sk.size() > 0) {
+                List<Integer> list = Lists.newArrayList();
+                for (int j = 0; j < sk.size(); j++) {
+                    list.add(sk.getIntValue(j));
+                }
+                hc.setTlozHeroSkill(list);
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void loadOfficial13885Block1() {
+        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + "block1.json";
+        java.io.File f = new java.io.File(path);
+        if (!f.exists()) return;
+        String text = com.camelgames.tools.FileUtils.readAllText(path);
+        if (text == null || text.isEmpty()) return;
+        com.alibaba.fastjson.JSONArray arr = com.alibaba.fastjson.JSON.parseArray(text);
+        if (arr == null) return;
+        landBlockConfs1.clear();
+        for (int i = 0; i < arr.size(); i++) {
+            com.alibaba.fastjson.JSONObject obj = arr.getJSONObject(i);
+            if (obj == null) continue;
+            landBlockConfs1.add(LandBlockConf.fromJson(obj));
+        }
+    }
+
+    private void loadTutorialJson(String fileName, Map<Integer, TutorialConf> targetMap) {
+        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + fileName;
+        java.io.File f = new java.io.File(path);
+        if (!f.exists()) {
+            return;
+        }
+        String text = com.camelgames.tools.FileUtils.readAllText(path);
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        com.alibaba.fastjson.JSONArray arr = com.alibaba.fastjson.JSON.parseArray(text);
+        if (arr == null) {
+            return;
+        }
+        targetMap.clear();
+        for (int i = 0; i < arr.size(); i++) {
+            com.alibaba.fastjson.JSONObject obj = arr.getJSONObject(i);
+            if (obj == null) continue;
+            TutorialConf c = TutorialConf.fromJson(obj);
+            targetMap.put(c.getId(), c);
+        }
+    }
+
+    private void loadStageTaskJson(String fileName, Map<Integer, StageTaskConf> targetMap,
+            Map<Integer, List<StageTaskConf>> typeMap, int remapMode) {
+        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + fileName;
+        java.io.File f = new java.io.File(path);
+        if (!f.exists()) {
+            return;
+        }
+        String text = com.camelgames.tools.FileUtils.readAllText(path);
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        com.alibaba.fastjson.JSONArray arr = com.alibaba.fastjson.JSON.parseArray(text);
+        if (arr == null) {
+            return;
+        }
+        targetMap.clear();
+        typeMap.clear();
+        for (int i = 0; i < arr.size(); i++) {
+            com.alibaba.fastjson.JSONObject obj = arr.getJSONObject(i);
+            if (obj == null) continue;
+            int id = obj.getIntValue("id");
+            StageTaskConf fb = stageTaskConfMap1.get(id);
+            if (fb == null) fb = stageTaskConfMap0.get(id);
+            StageTaskConf c = StageTaskConf.fromJson(obj, fb, remapMode);
+            targetMap.put(c.getTaskId(), c);
+            List<StageTaskConf> list = typeMap.get(c.getRequireType());
+            if (list == null) {
+                list = Lists.newArrayList();
+                typeMap.put(c.getRequireType(), list);
+            }
+            list.add(c);
+        }
     }
 
     public static void testInit() {

@@ -2743,6 +2743,7 @@ public class ViewService {
             com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.populateLoginViewUser(user, viewMessage);
             com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.populateLoginViewUser(user, viewMessage);
             com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.populateLoginViewUser(user, viewMessage);
+            com.camelgames.doomsdayserver.gameplay13885.SuperHumanService.instance.populateLoginViewUser(user, viewMessage);
             // 水怪
             {
                 WaterMonsterActivityConf waterMonsterActConf = WaterMonsterActivityManager.instance.getCurrentActivity();

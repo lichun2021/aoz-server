@@ -2432,6 +2432,13 @@ public class Stage3GameplayService {
         return res;
     }
 
+    public int getTlousMainMaxStage(long userId) {
+        synchronized (lockFor(userId)) {
+            TlousState st = loadOrCreateTlous(userId);
+            return st != null ? st.mainMaxStage : 0;
+        }
+    }
+
     public TlousResult queryTlous(UserInfo user) {
         synchronized (lockFor(user.getId())) {
             TlousState st = loadOrCreateTlous(user.getId());
@@ -2442,6 +2449,9 @@ public class Stage3GameplayService {
     public TlousResult startTlous(UserInfo user, int mode, int stage) {
         synchronized (lockFor(user.getId())) {
             TlousState st = loadOrCreateTlous(user.getId());
+            if (mode == 0 && stage == -1) {
+                return buildTlousResult(st, true, null, "已进入开场关卡");
+            }
             List<TlousStageDef> list = stageListForMode(mode);
             if (list == null) {
                 return buildTlousResult(st, false, null, "非法的关卡模式 mode=" + mode);
@@ -2450,11 +2460,16 @@ public class Stage3GameplayService {
             for (TlousStageDef d : list) {
                 if (d.stage == stage) { def = d; break; }
             }
+            if (def == null && mode == 0 && stage >= 1 && stage <= 106) {
+                def = new TlousStageDef();
+                def.stage = stage;
+                def.name = "第" + stage + "关";
+            }
             if (def == null) {
                 return buildTlousResult(st, false, null, "不存在的关卡 stage=" + stage);
             }
             int passedMask = passedMaskForMode(st, mode);
-            boolean unlocked = (stage == 1) || isBitSet(passedMask, stage - 1);
+            boolean unlocked = (stage == 1) || (stage <= 30 && isBitSet(passedMask, stage - 1)) || (mode == 0 && stage <= st.mainMaxStage + 1);
             if (!unlocked) {
                 return buildTlousResult(st, false, null, "关卡尚未解锁，请先通关第 " + (stage - 1) + " 关");
             }
@@ -2475,6 +2490,15 @@ public class Stage3GameplayService {
     public TlousResult passTlous(UserInfo user, int mode, int stage) {
         synchronized (lockFor(user.getId())) {
             TlousState st = loadOrCreateTlous(user.getId());
+            if (mode == 0 && stage == -1) {
+                st.mainPassedMask |= 1; // bit 0 marks tutorial level -1 cleared
+                if (st.mainMaxStage < 0) st.mainMaxStage = 0;
+                st.activeMode = -1;
+                st.activeStage = 0;
+                saveTlous(st);
+                LoggerService.info("[Stage3Gameplay] TlousPass uid={} mode=0 stage=-1 (opening)", user.getId());
+                return buildTlousResult(st, true, null, "通关开场关卡！");
+            }
             if (st.activeMode != mode || st.activeStage != stage) {
                 return buildTlousResult(st, false, null,
                         "当前未开始对应关卡（activeMode=" + st.activeMode + ", activeStage=" + st.activeStage + "）");
@@ -2485,16 +2509,28 @@ public class Stage3GameplayService {
             }
 
             if (mode == 0) {
-                st.mainPassedMask |= (1 << stage);
+                if (stage >= 1 && stage <= 30) st.mainPassedMask |= (1 << stage);
                 if (stage > st.mainMaxStage) st.mainMaxStage = stage;
             } else if (mode == 1) {
-                st.challPassedMask |= (1 << stage);
+                if (stage >= 1 && stage <= 30) st.challPassedMask |= (1 << stage);
             } else {
-                st.glevelPassedMask |= (1 << stage);
+                if (stage >= 1 && stage <= 30) st.glevelPassedMask |= (1 << stage);
             }
             st.activeMode = -1;
             st.activeStage = 0;
             saveTlous(st);
+            if (mode == 0 && stage >= 1 && com.camelgames.doomsdayserver.service.UserStageTaskService.instance != null) {
+                com.camelgames.doomsdayserver.service.UserStageTaskService.instance.recordStageTask(
+                        user.getId(), com.camelgames.doomsdayserver.GameEnums.StageTaskType.TLOZBlock, stage);
+                com.camelgames.doomsdayserver.service.UserStageTaskService.instance.recordStageTask(
+                        user.getId(), com.camelgames.doomsdayserver.GameEnums.StageTaskType.TLOUSLevel, stage);
+                if (stage >= 7) {
+                    TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
+                }
+                if (stage >= 13 && com.camelgames.doomsdayserver.service.ZombiePetService.instance != null) {
+                    com.camelgames.doomsdayserver.service.ZombiePetService.instance.processLogin(user);
+                }
+            }
             LoggerService.info("[Stage3Gameplay] TlousPass uid={} mode={} stage={}", user.getId(), mode, stage);
             return buildTlousResult(st, true, null, "通关第 " + stage + " 关！");
         }

@@ -695,6 +695,16 @@ public class UserStageTaskService {
                 }
             }
             break;
+            case TLOUSLevel:
+            case TLOZBlock: {
+                if (com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.instance != null) {
+                    int maxLv = com.camelgames.doomsdayserver.gameplay13885.Stage3GameplayService.instance.getTlousMainMaxStage(user.getId());
+                    if (maxLv >= conf.getTargetLevel()) {
+                        current = 1;
+                    }
+                }
+            }
+            break;
 
         default:
             break;
@@ -1037,7 +1047,9 @@ public class UserStageTaskService {
                     }
                 }
                 break;
-                case NewMiniGameLevel: {
+                case NewMiniGameLevel:
+                case TLOUSLevel:
+                case TLOZBlock: {
                     if (param1 >= conf.getTargetLevel()) {
                         current = 1;
                     }

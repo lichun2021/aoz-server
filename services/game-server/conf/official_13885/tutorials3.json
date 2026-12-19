@@ -1,0 +1,384 @@
+[
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000010,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 0,
+    "sc": 0,
+    "rt2": 0,
+    "tc": [
+      "0"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000015,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000010,
+    "rt2": 0,
+    "tc": [
+      "0"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000020,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000015,
+    "rt2": 0,
+    "tc": [
+      "0"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000025,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000020,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_TLOUS_LevelDetail(Clone)/RewardContainer/FightButton\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\": 8,\"tlEnd\": true},\r\n{\"type\": 8,\"time\":1.0,\"pause\":true},\r\n{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_TLOUS_EndWin(Clone)/ButtonOK\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000030,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000025,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_TLOUS_Level(Clone)/normal/DD_FP_Title_Template/banner/BackBtn_bk\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 1020,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000040,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000030,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(710, 1305.0, 682)\"},{\"type\":3,\"path\":\"root/BuildingPanel/16842755\",\"tipStr\":\"guide_tip_6\"},{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/CircleBuildingPanel(Clone)/ButtonBackground/right_background/btn2\",\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_BuildingUpgrade(Clone)/InfomationContent/Button_Time\",\"effectType\":1,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000041,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000040,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(660, 1400.0, 550)\"},\r\n{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/top_16842755\",\"tipStr\":\"guide_tip_7\"},\r\n{\"type\":4,\"position\":\"(430, 1400.0, 996.5)\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000042,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000041,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(298.49, 1305.00, 617.99)\"},\r\n{\"type\":3,\"path\":\"root/BuildingPanel/16842799\",\"tipStr\": \"guide_tip_58\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000050,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000042,
+    "rt2": 0,
+    "tc": [
+      "0"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000051,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000050,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_TLOUS_LevelDetail(Clone)/RewardContainer/FightButton\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\": 8,\"tlEnd\": true},\r\n{\"type\": 8,\"time\":1.0,\"pause\":true},\r\n{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_TLOUS_EndWin(Clone)/ButtonOK\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000052,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000051,
+    "rt2": 0,
+    "tc": [
+      "0"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 9,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000091,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 4,
+    "sc": 50000052,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FunctionGroup/PhaseTask/PhaseSubTaskUI(Clone)\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000111,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 1,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(899.1, 1200.0, 776.4)\"},{\"type\":3,\"path\":\"root/BuildingPanel/16842781\",\"tipStr\":\"guide_tip_13\"},\r\n{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/CircleBuildingPanel(Clone)/ButtonBackground/right_background/btn3\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\":0,\"path\":\"DD_FP_Hero(Clone)/Officer/ListBg/List/Table/Item(Clone)/Bg(Clone)/Hero1/GameObject/HeroIcon\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_AppointmentHero(Clone)/Sprite/ConfirmBtn\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"guide_tip_14\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842781
+    ]
+  },
+  {
+    "story": 90001,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000115,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 9,
+    "sc": 0,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/UI_Bottom/bottom_bk/backpack_btn\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_BackPack(Clone)/Top/bpToggle/War\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_BackPack(Clone)/content/Goods_Scroll View/itemH(Clone)/AlliFlyCity/useBtnAnchor/useButton\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_CommonMsg(Clone)/root/up/Button1\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000118,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 5,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(1068.7, 1125.0, 701.2)\"},\r\n{\"type\":0,\"path\":\"CiytMain/root/BuildingPanel/16842796\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842755
+    ]
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000120,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 1,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(733.0, 1400.0, 945.0)\"},{\"type\":3,\"path\":\"CiytMain/root/BuildingPanel/16842794\",\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842794
+    ]
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000121,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 50000120,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(733.0, 1400.0, 945.0)\"},{\"type\":3,\"path\":\"CiytMain/root/BuildingPanel/16842794\",\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/CircleBuildingPanel(Clone)/ButtonBackground/right_background/btn2\",\"showEffect\":true,\"tipStr\":\"guide_tip_43\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/FunctionGroup/treatment\",\"showEffect\":true,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/Group/treatBtns/treatBtn1\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"guide_tip_44\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/Group/Upgrade\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"health_tips4\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000124,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 50000121,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/FunctionGroup/treatment\",\"showEffect\":true,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/degree/helpbtn\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"guide_tip_45\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000125,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 50000124,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_PuppetChangeNameView(Clone)/BK/newname\",\"showEffect\":true,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 3001,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000231,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 12,
+    "sc": 0,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/visitHide/construction\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"decorate_guide3\"},{\"type\":0,\"path\":\"DD_FP_DS_Build(Clone)/Scroll View/item(Clone)\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/topUI/createConfirm/confirm\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":8,\"time\":0.8,\"pause\":false}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 3002,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000241,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 12,
+    "sc": 50000231,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/visitHide/decorate\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_DS_Decoration(Clone)/buttonRight\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 50000251,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 18,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(172.65, 1305.00, 538.38)\"},\r\n{\"type\":0,\"path\":\"CiytMain/root/BuildingPanel/16842800\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842755
+    ]
+  }
+]

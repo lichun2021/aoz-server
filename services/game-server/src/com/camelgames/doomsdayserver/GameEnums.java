@@ -3412,6 +3412,8 @@ public class GameEnums {
         UpgradeTitanLevel(117440720),//任意泰坦等级提升到$0级（等级大于等于即可）
         MiniGameLevel(117440752), // mini小游戏关卡
         NewMiniGameLevel(117440767), // 新小游戏关卡
+        TLOUSLevel(117440779), // 1.3.885 TLOUS打桶关卡
+        TLOZBlock(117440782), // 1.3.885 TLOZ清理街区NO.$0
         ;
 
         static {

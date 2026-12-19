@@ -2271,6 +2271,13 @@ public enum RPCAction implements GameEnum {
     // AOZ 1.3.885 Phase 5: Final 2 non-excluded client RPCs (100.0% non-excluded coverage)
     directFinishStageTask(810042),
     removeMoveFigureNew(810065),
+    // AOZ 1.3.885 SuperHuman (C3 aligned: 940001~940006)
+    superHumanChangeName(940001),
+    superHumanActive(940002),
+    superHumanAddXp(940003),
+    superHumanAdvance(940004),
+    superHumanSkillUpgrade(940005),
+    superHumanShare(940006),
     ;
     private final int id;
 

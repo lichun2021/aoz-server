@@ -1,0 +1,178 @@
+[
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000111,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 1,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(645.00, 880.00, 368.00)\"},{\"type\":3,\"path\":\"root/BuildingPanel/16842781\",\"tipStr\":\"guide_tip_13\"},\r\n{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/CircleBuildingPanel(Clone)/ButtonBackground/right_background/btn3\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\":0,\"path\":\"DD_FP_Hero(Clone)/Officer/ListBg/List/Table/Item(Clone)/Bg(Clone)/Hero1/GameObject/HeroIcon\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},\r\n{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_AppointmentHero(Clone)/Sprite/ConfirmBtn\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"guide_tip_14\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842781
+    ]
+  },
+  {
+    "story": 90001,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000115,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 9,
+    "sc": 0,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/UI_Bottom/bottom_bk/backpack_btn\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_BackPack(Clone)/Top/bpToggle/War\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_BackPack(Clone)/content/Goods_Scroll View/itemH(Clone)/AlliFlyCity/useBtnAnchor/useButton\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_CommonMsg(Clone)/root/up/Button1\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000118,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 13,
+    "sc": 12,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(817.00, 880.00, 312.00)\"},\r\n{\"type\":0,\"path\":\"CiytMain/root/BuildingPanel/16842796\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000120,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 1,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(525.00, 1020.00, 707.00)\"},{\"type\":3,\"path\":\"CiytMain/root/BuildingPanel/16842794\",\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842794
+    ]
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000121,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 60000120,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(525.00, 1020.00, 707.00)\"},{\"type\":3,\"path\":\"CiytMain/root/BuildingPanel/16842794\",\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_MainUI(Clone)/MainUI_CityContent/FloatUIPanel/CircleBuildingPanel(Clone)/ButtonBackground/right_background/btn2\",\"showEffect\":true,\"tipStr\":\"guide_tip_43\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/FunctionGroup/treatment\",\"showEffect\":true,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/Group/treatBtns/treatBtn1\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"guide_tip_44\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/Group/Upgrade\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"health_tips4\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000124,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 60000121,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/FunctionGroup/treatment\",\"showEffect\":true,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_IsolationRoom(Clone)/Main/EducateView/Panel/RecoveryPanel/degree/helpbtn\",\"showEffect\":true,\"effectType\":1,\"tipStr\":\"guide_tip_45\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000125,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 8,
+    "sc": 60000124,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"AutoScalePanel(Clone)/contentAttacher/DD_MB_PuppetChangeNameView(Clone)/BK/newname\",\"showEffect\":true,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 3001,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000231,
+    "isPosterity": 1,
+    "st": 0,
+    "tc2": [],
+    "rt": 12,
+    "sc": 0,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/visitHide/construction\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"decorate_guide3\"},{\"type\":0,\"path\":\"DD_FP_DS_Build(Clone)/Scroll View/item(Clone)\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/topUI/createConfirm/confirm\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":8,\"time\":0.8,\"pause\":false}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 3002,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000241,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 12,
+    "sc": 60000231,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":0,\"path\":\"DD_FP_DS_MainUI(Clone)/visitHide/decorate\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"},{\"type\":0,\"path\":\"DD_FP_DS_Decoration(Clone)/buttonRight\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 0,
+    "sr": []
+  },
+  {
+    "story": 0,
+    "areamark": "",
+    "s_gid": 0,
+    "id": 60000251,
+    "isPosterity": 0,
+    "st": 0,
+    "tc2": [],
+    "rt": 2,
+    "sc": 18,
+    "rt2": 0,
+    "tc": [
+      "[{\"type\":4,\"position\":\"(172.65, 1305.00, 538.38)\"},\r\n{\"type\":0,\"path\":\"CiytMain/root/BuildingPanel/16842800\",\"showEffect\":true,\"effectType\":0,\"tipStr\":\"\"}]\r\n"
+    ],
+    "t": 1,
+    "sr": [
+      16842755
+    ]
+  }
+]
