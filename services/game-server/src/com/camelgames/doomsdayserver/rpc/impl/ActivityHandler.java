@@ -593,6 +593,11 @@ public class ActivityHandler {
             response.pool.add(new Reward(c.getGid(), c.getLevel(), c.getCount()));
         }
         response.userData = LabaActivityManager.instance.getLabaUserDataView(user.getId(), request.activityId, true);
+        com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.QueryLabaTimesRewardViewResponse labaTimes =
+                com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.queryLabaTimesRewardView(user, request.activityId);
+        response.stageRewards = labaTimes.stages;
+        response.curPlayTimes = labaTimes.curPlayTimes;
+        response.nextPlayTimes = labaTimes.nextStageTimes;
         return response;
     }
 
@@ -620,6 +625,12 @@ public class ActivityHandler {
         } else {
             response.userData = LabaActivityManager.instance.getLabaUserDataView(user.getId(), request.activityId, false);
         }
+        com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.recordLabaPlay(user.getId(), request.activityId);
+        com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.QueryLabaTimesRewardViewResponse labaTimes =
+                com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.queryLabaTimesRewardView(user, request.activityId);
+        response.stageRewards = labaTimes.stages;
+        response.curPlayTimes = labaTimes.curPlayTimes;
+        response.nextPlayTimes = labaTimes.nextStageTimes;
 
         return response;
     }

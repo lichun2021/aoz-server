@@ -160,6 +160,8 @@ public class FourthAnniversaryActivityHandler {
         response.viewAnnalsItemList = viewAnnalsItemList;
         response.shareScoreConf = actConf.getShareScore();
         response.state = userAct != null ? userAct.getShareAnnals() : 0;
+        response.annalsRewards = com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getDefaultAnnalsRewards();
+        response.annalsRewardState = Integer.valueOf(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getAnnalsRewardState(user.getId()));
         return response;
     }
 

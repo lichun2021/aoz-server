@@ -33526,4 +33526,62 @@
     <expireTime></expireTime>
     <vnName>Lệnh Bài Liên Minh</vnName>
   </item>
+  <item>
+    <gid>67240490</gid>
+    <level>1</level>
+    <effectGid>0</effectGid>
+    <name>曙光印记</name>
+    <type>3</type>
+    <quality>4</quality>
+    <sequencing>316</sequencing>
+    <effectDesc>可在曙光试炼商店中兑换珍稀道具</effectDesc>
+    <duration></duration>
+    <effectValue1></effectValue1>
+    <effectValue2></effectValue2>
+    <boxType>0</boxType>
+    <effectValue3></effectValue3>
+    <showRatio></showRatio>
+    <canUseInPack>0</canUseInPack>
+    <UseTipBLN>0</UseTipBLN>
+    <canBatchUse>0</canBatchUse>
+    <canOnekeyUse>0</canOnekeyUse>
+    <mojo>0</mojo>
+    <canBuy>0</canBuy>
+    <fragGid></fragGid>
+    <fragLevel></fragLevel>
+    <fragCount></fragCount>
+    <legendPrice></legendPrice>
+    <legendAddPrice></legendAddPrice>
+    <expireTime></expireTime>
+    <vnName>Dấu Ấn Bình Minh</vnName>
+  </item>
+  <item>
+    <gid>67502363</gid>
+    <level>1</level>
+    <effectGid>0</effectGid>
+    <name>庆典养成道具</name>
+    <type>3</type>
+    <quality>4</quality>
+    <sequencing>317</sequencing>
+    <effectDesc>可用于聚合活动养成提升等级并获取积分</effectDesc>
+    <duration></duration>
+    <effectValue1></effectValue1>
+    <effectValue2></effectValue2>
+    <boxType>0</boxType>
+    <effectValue3></effectValue3>
+    <showRatio></showRatio>
+    <canUseInPack>0</canUseInPack>
+    <UseTipBLN>0</UseTipBLN>
+    <canBatchUse>0</canBatchUse>
+    <canOnekeyUse>0</canOnekeyUse>
+    <mojo>0</mojo>
+    <canBuy>0</canBuy>
+    <fragGid></fragGid>
+    <fragLevel></fragLevel>
+    <fragCount></fragCount>
+    <legendPrice></legendPrice>
+    <legendAddPrice></legendAddPrice>
+    <expireTime></expireTime>
+    <vnName>Vật Phẩm Bồi Dưỡng Lễ Hội</vnName>
+  </item>
 </root>

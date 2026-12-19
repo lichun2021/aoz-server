@@ -296,6 +296,14 @@ public class Conf extends MessageBase {
 
     // AOZ 1.3.885 Phase 2: 每日礼包里程碑配置
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ConfPackageMilestone> packageMsConfs = Lists.newArrayList();
+
+    // AOZ 1.3.885 Phase 3: 远征试炼 (ExpeditionTrials) 静态配置
+    com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsGlobal etsGlobalConf;
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsLevel> etsLevelConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsMonster> etsMonsterConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsRegion> etsRegionConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsShop> etsShopConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsTarget> etsTargetConfs = Lists.newArrayList();
     
 
 	@MessageField(name = "v")
@@ -1552,5 +1560,39 @@ public class Conf extends MessageBase {
     @MessageField(name = "gift_pack_m_c")
     public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ConfPackageMilestone> getPackageMsConfs() {
         return packageMsConfs;
+    }
+
+    @MessageField(name = "ets_global")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsGlobal getEtsGlobalConf() {
+        return etsGlobalConf;
+    }
+
+    public void setEtsGlobalConf(com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsGlobal c) {
+        this.etsGlobalConf = c;
+    }
+
+    @MessageField(name = "ets_levels")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsLevel> getEtsLevelConfs() {
+        return etsLevelConfs;
+    }
+
+    @MessageField(name = "ets_monster")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsMonster> getEtsMonsterConfs() {
+        return etsMonsterConfs;
+    }
+
+    @MessageField(name = "ets_regions")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsRegion> getEtsRegionConfs() {
+        return etsRegionConfs;
+    }
+
+    @MessageField(name = "ets_shop")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsShop> getEtsShopConfs() {
+        return etsShopConfs;
+    }
+
+    @MessageField(name = "ets_target")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsTarget> getEtsTargetConfs() {
+        return etsTargetConfs;
     }
 }

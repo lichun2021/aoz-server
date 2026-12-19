@@ -23,5 +23,9 @@ public class RPCForthAnniversaryAnnals {
         public int state;
         @MessageField(name = "share_s_conf", comments = "首次分享年报可获得的积分")
         public int shareScoreConf;
+        @MessageField(name = "a_r", comments = "8周年回忆录独立奖励配置")
+        public List<com.camelgames.doomsdayserver.bean.Reward> annalsRewards;
+        @MessageField(name = "a_r_s", comments = "8周年回忆录独立奖励领取状态(0未领/1已领)")
+        public Integer annalsRewardState;
     }
 }

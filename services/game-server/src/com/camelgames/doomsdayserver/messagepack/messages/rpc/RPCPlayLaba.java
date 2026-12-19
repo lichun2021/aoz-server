@@ -58,6 +58,15 @@ public class RPCPlayLaba {
         @MessageField(name = "v5", client = false)
         public List<Integer> rewardGS = Lists.newArrayList();
 
+        @MessageField(name = "stage_r", comments = "拉霸累计次数阶段奖励")
+        public List<RPCPhase3.ViewLabaTimesStage> stageRewards = Lists.newArrayList();
+
+        @MessageField(name = "curr_pt", comments = "拉霸当前累计抽奖次数")
+        public Integer curPlayTimes;
+
+        @MessageField(name = "next_pt", comments = "拉霸下一个阶段所需抽奖次数")
+        public Integer nextPlayTimes;
+
     }
 
 }

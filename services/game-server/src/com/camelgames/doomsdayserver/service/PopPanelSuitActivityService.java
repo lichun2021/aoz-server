@@ -118,6 +118,8 @@ public class PopPanelSuitActivityService {
         }
         viewAct.viewPopPanelSuits = viewList;
         viewAct.isComplete = userAct == null ? false : CollectionUtils.intersection(actConf.getSuitConfList(), userAct.getSuitParts()).size() == actConf.getSuitConfList().size();
+        viewAct.suitRewards = com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getDefaultPopPanelSuitRewards();
+        viewAct.suitRewardGot = Boolean.valueOf(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.isPopPanelSuitRewardGot(userId));
         return viewAct;
     }
 

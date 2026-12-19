@@ -902,4 +902,8 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "giftp_ot", comments = "每日礼包里程碑隐藏标记(null表示显示)")
     public Integer packageMsCanShow;
+
+    // AOZ 1.3.885 Phase 3: ExpeditionTrials red-dot tip
+    @MessageField(name = "ets_tip", comments = "远征试炼红点提示(>=0表示可挑战)")
+    public Integer expeditionTrialsTip;
 }

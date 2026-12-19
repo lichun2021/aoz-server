@@ -1,5 +1,6 @@
 package com.camelgames.doomsdayserver.messagepack.messages.view;
 
+import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.messages.MessageBase;
 import com.camelgames.messages.MessageField;
 
@@ -10,6 +11,12 @@ public class ViewPopPanelSuitAct extends MessageBase {
     public List<ViewPopPanelSuit> viewPopPanelSuits;
     @MessageField(name = "s_gid")
     public int suitGid;
+
+    @MessageField(name = "s_rwd")
+    public List<Reward> suitRewards;
+
+    @MessageField(name = "s_rwd_got")
+    public Boolean suitRewardGot;
     
     public boolean isComplete;
 }

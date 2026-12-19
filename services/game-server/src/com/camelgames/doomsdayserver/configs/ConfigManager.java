@@ -2389,6 +2389,13 @@ public class ConfigManager {
         conf.setMatchWarConf(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53BService.instance.getMatchWarConf());
         // Phase 2: 每日礼包里程碑静态配置 (gift_pack_m_c)
         conf.getPackageMsConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase2SocialAndCityService.instance.getPackageMilestoneConfs());
+        // Phase 3: 远征试炼静态配置 (ets_global / ets_levels / ets_monster / ets_regions / ets_shop / ets_target)
+        conf.setEtsGlobalConf(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsGlobalConf());
+        conf.getEtsLevelConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsLevelConfs());
+        conf.getEtsMonsterConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsMonsterConfs());
+        conf.getEtsRegionConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsRegionConfs());
+        conf.getEtsShopConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsShopConfs());
+        conf.getEtsTargetConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsTargetConfs());
     }
 
     public void reload() throws Exception {
