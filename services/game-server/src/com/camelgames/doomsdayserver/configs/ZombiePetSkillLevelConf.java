@@ -49,7 +49,31 @@ public class ZombiePetSkillLevelConf extends MessageBase {
                     JsonUtils.toString(effectOriginalData));
             this.effects = new ArrayList<>(effectOriginalData);
             break;
+        case Creator:
+            Assertion.isTrue(effectOriginalData.size() >= 4, "zombie pet creator effect data error!zombiePetGid: %s, effectData=%s", skillType.toString(),
+                    JsonUtils.toString(effectOriginalData));
+            effectRewards = new ArrayList<Reward>();
+            effectRewards.add(new Reward(effectOriginalData.get(0), ConfUtil.getDataLevel(effectOriginalData.get(1)), effectOriginalData.get(2)));
+            effectCount = effectOriginalData.get(3);
+            break;
         }
+    }
+
+    public static ZombiePetSkillLevelConf createCreatorSkillConf(int level, int cd, int itemGid, int itemLevel, int materialCount, int soldierCount) {
+        ZombiePetSkillLevelConf conf = new ZombiePetSkillLevelConf();
+        conf.gid = ZombiePetSkillType.Creator.id();
+        conf.petGid = GlobalType.zombiePet2.id();
+        conf.level = level;
+        conf.cd = cd;
+        conf.effectOriginalData = new ArrayList<Integer>(4);
+        conf.effectOriginalData.add(itemGid);
+        conf.effectOriginalData.add(itemLevel);
+        conf.effectOriginalData.add(materialCount);
+        conf.effectOriginalData.add(soldierCount);
+        conf.effectRewards = new ArrayList<Reward>(1);
+        conf.effectRewards.add(new Reward(itemGid, ConfUtil.getDataLevel(itemLevel), materialCount));
+        conf.effectCount = soldierCount;
+        return conf;
     }
     
     @MessageField(name = "gid", comments = "技能gid")

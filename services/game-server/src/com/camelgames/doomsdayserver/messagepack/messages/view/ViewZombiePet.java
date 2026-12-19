@@ -92,6 +92,15 @@ public class ViewZombiePet extends MessageBase implements ArrayView {
     @MessageField(name = "gro_rew")
     public List<Integer> groupRewardStatus;//剧情收集组可领取情况 groupId,status, status:-1不可领取  0 可领取 1已领取
 
+    @MessageField(name = "power", comments = "宝宝战力(康复+亲密+潜能部件+战斗技能)")
+    public Integer power;
+
+    @MessageField(name = "fi", comments = "宝宝激活倒计时结束时间戳(秒), 0表示无倒计时")
+    public Integer finishTime;
+
+    @MessageField(name = "s", comments = "宝宝激活状态: 0=未激活(X拯救计划/倒计时中), 1=已激活")
+    public Integer status;
+
 
     @Override
     public Object getUniqueKey() {

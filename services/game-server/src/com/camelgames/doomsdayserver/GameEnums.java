@@ -4300,6 +4300,7 @@ public class GameEnums {
         GainBioMaterial(50462859), //获取生物材料
         BioSoldierEffect(50397368), //被动增加生化士兵属性
         AddBioSoldier(50462861), //增加生化士兵数量
+        Creator(50462958), //1.3.885 造物主合并技能: 同时获取生化材料与最高等级生化士兵
         ;
 
         static {

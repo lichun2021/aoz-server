@@ -226,7 +226,9 @@ public class ZombiePetHandler {
         UserInfo user = context.getUser();
         int gid = request.gid;
         ZombiePet pet = ZombiePetService.instance.getZombiePet(user.getId(), gid);
-        
+        Assertion.notNull(pet, RPCErrorType.ErrorFrequentOperation, "ZombiePet is null userId %d petGid %d", user.getId(), gid);
+        ZombiePetService.instance.ensureActivatedPetHealthReady(user, pet);
+
         int petHealthLevel = pet.getHealthLevel();
         Assertion.isTrue(petHealthLevel >= GlobalConf.instance.getZombiePetSearchOpenLevel(), RPCErrorType.ErrorFrequentOperation, "user %d pet %d zombiepet didnt open explore lv %d", user.getId(), gid, petHealthLevel);
 //        Assertion.isTrue(pet.getExploreStatus() == 0, "user %d pet %d zombiepet cant refresh not free status", user.getId(),gid, pet.getExploreStatus());
@@ -275,7 +277,9 @@ public class ZombiePetHandler {
         int gid = request.gid;
         checkExplore(gid);
         ZombiePet pet = ZombiePetService.instance.getZombiePet(user.getId(), gid);
-        
+        Assertion.notNull(pet, RPCErrorType.ErrorFrequentOperation, "ZombiePet is null userId %d petGid %d", user.getId(), gid);
+        ZombiePetService.instance.ensureActivatedPetHealthReady(user, pet);
+
         int petHealthLevel = pet.getHealthLevel();
         Assertion.isTrue(petHealthLevel >= GlobalConf.instance.getZombiePetSearchOpenLevel(), RPCErrorType.ErrorFrequentOperation, "user %d pet %d zombiepet didnt open explore lv %d", user.getId(), gid, petHealthLevel);
         RPCQueryZombiePetExploreRewards.Response response = new RPCQueryZombiePetExploreRewards.Response();
@@ -311,6 +315,8 @@ public class ZombiePetHandler {
         checkExplore(petGid);
         long rewardId = request.rewardId;
         ZombiePet pet = ZombiePetService.instance.getZombiePet(user.getId(), petGid);
+        Assertion.notNull(pet, RPCErrorType.ErrorFrequentOperation, "ZombiePet is null userId %d petGid %d", user.getId(), petGid);
+        ZombiePetService.instance.ensureActivatedPetHealthReady(user, pet);
         ZombiePetExporeReward reward = ZombiePetService.instance.getZombiePetExporeReward(user.getId(), rewardId);
 
         Assertion.isTrue(reward != null, RPCErrorType.ErrorFrequentOperation, "user %d pet %d explore reward is null rewardId %d", user.getId(), petGid, rewardId);
@@ -441,7 +447,8 @@ public class ZombiePetHandler {
         UserInfo user = context.getUser();
         ZombiePet pet = ZombiePetService.instance.getZombiePet(user.getId(), request.gid);
         Assertion.notNull(pet, RPCErrorType.ErrorFrequentOperation, "ZombiePet is null userId %d petGid %d", user.getId(), request.gid);
-        
+        ZombiePetService.instance.ensureActivatedPetHealthReady(user, pet);
+
         ZombiePetConf petConf = ConfigManager.getInstance().getZombiePetConfMap().get(request.gid);
         ZombiePetIntimacyLevelConf currIntimacyLvConf = petConf.getIntimacyLevelConf(pet.getIntimacyLevel());
         //开启亲密度等级需要康复度等级
@@ -517,10 +524,6 @@ public class ZombiePetHandler {
                     } else {
                         break;
                     }
-                }
-                if (currentIntimacyLv == petConf.getIntimacyLevelConfs().size() - 1) {
-                    Assertion.isTrue(currentIntimacyExp <= petConf.getIntimacyLevelConf(currentIntimacyLv).getExp(), RPCErrorType.ErrorFrequentOperation, "item count error! petIntimacy new xp=%d, petIntimacy new level=%d", currentIntimacyExp, currentIntimacyLv
-                    );
                 }
             }
            
@@ -850,6 +853,13 @@ public class ZombiePetHandler {
     public RPCUseZombiePetSkill.Response useZombiePetSkill(RequestContext context, RPCUseZombiePetSkill.Request request) {
         UserInfo user = context.getUser();        
         ZombiePetSkill skill = ZombiePetService.instance.getZombiePetSkill(user.getId(), request.petGid, request.gid);
+        if (skill == null && request.petGid != null) {
+            ZombiePet pet = ZombiePetService.instance.getZombiePet(user.getId(), request.petGid);
+            if (pet != null && ZombiePetService.instance.isPetActivated(user, pet)) {
+                ZombiePetService.instance.checkZombiePetSkills(pet);
+                skill = ZombiePetService.instance.getZombiePetSkill(user.getId(), request.petGid, request.gid);
+            }
+        }
         Assertion.notNull(skill, RPCErrorType.ErrorFrequentOperation, "can not find pet skill data!");
 
         //返回这个错误是防止玩家连续点击

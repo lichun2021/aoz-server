@@ -2567,6 +2567,18 @@ public class XMLConfigLoader {
             levelConfList.add(conf);
         }
 
+        // AOZ 1.3.885: 确保 Saya 合并主动技能 50462958 (造物主: 生化材料 + 最高级生化士兵) 在配置中存在，
+        // 避免客户端 DD_MB_PetProgressInfo / DD_MB_PetSkill / SayaSkillItem 查询时 nil 报错
+        int creatorSkillGid = com.camelgames.doomsdayserver.GameEnums.ZombiePetSkillType.Creator.id();
+        if (!skillConfMap.containsKey(creatorSkillGid)) {
+            List<ZombiePetSkillLevelConf> creatorConfs = Lists.newArrayList();
+            creatorConfs.add(ZombiePetSkillLevelConf.createCreatorSkillConf(0, 86400, 67174429, 0, 2000, 50));
+            creatorConfs.add(ZombiePetSkillLevelConf.createCreatorSkillConf(1, 86400, 67174429, 0, 3000, 75));
+            creatorConfs.add(ZombiePetSkillLevelConf.createCreatorSkillConf(2, 86400, 67174429, 0, 4000, 100));
+            creatorConfs.add(ZombiePetSkillLevelConf.createCreatorSkillConf(3, 86400, 67174429, 0, 5000, 150));
+            skillConfMap.put(creatorSkillGid, creatorConfs);
+        }
+
     }
 
     private static void loadInCityTDConf() throws Exception {

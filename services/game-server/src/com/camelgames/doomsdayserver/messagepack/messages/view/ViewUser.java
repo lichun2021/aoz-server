@@ -875,4 +875,7 @@ public class ViewUser extends ViewCreate {
 
     @MessageField(name = "zom_b_skills", comments = "宝宝潜能战斗技能等级列表")
     public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ViewZombiePetBattleSkill> zombiePetBattleSkills;
+
+    @MessageField(name = "n_z_p", comments = "新版X拯救计划(转化者2.0)开关")
+    public Boolean newZombiePet;
 }

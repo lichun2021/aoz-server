@@ -2735,6 +2735,7 @@ public class ViewService {
             viewMessage.foreverCitySkinSkills = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserForeverCitySkinSkills(user.getId());
             viewMessage.zombiePetPotentialParts = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetPotentialParts(user.getId());
             viewMessage.zombiePetBattleSkills = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetBattleSkills(user.getId());
+            viewMessage.newZombiePet = Boolean.TRUE;
             // 水怪
             {
                 WaterMonsterActivityConf waterMonsterActConf = WaterMonsterActivityManager.instance.getCurrentActivity();
@@ -4823,6 +4824,24 @@ public class ViewService {
                 }
             }
         }
+        // AOZ 1.3.885: 确保 Saya 合并技能 50462958 (造物主) 随 ViewZombiePetSkill 列表下发
+        if (pet.getGid() == GlobalType.zombiePet2.id()) {
+            int creatorGid = ZombiePetSkillType.Creator.id();
+            boolean hasCreator = false;
+            for (ViewZombiePetSkill existing : views) {
+                if (existing.gid != null && existing.gid.intValue() == creatorGid) {
+                    hasCreator = true;
+                    break;
+                }
+            }
+            if (!hasCreator) {
+                int creatorLv = ZombiePetService.instance.getZombiePetSkillLevel(pet.getUserId(), pet.getGid(), creatorGid);
+                ViewZombiePetSkill creatorView = createViewZombiePetSkill(pet.getUserId(), creatorGid, creatorLv, pet.getGid());
+                if (creatorView != null) {
+                    views.add(creatorView);
+                }
+            }
+        }
         return views;
     }
 
@@ -5362,7 +5381,7 @@ public class ViewService {
         view.healthExp = pet.getHealthExp();
         view.intimacyLevel = pet.getIntimacyLevel();
         view.intimacyExp = pet.getIntimacyExp();
-        view.name = pet.getName();
+        view.name = pet.getName() != null ? pet.getName() : "";
         view.freeHealCount = pet.getFreeHealCount();
         view.goldHealCount = pet.getGoldHealCount();
         int freecd = pet.getTotalFreeHealCount() > GlobalConf.instance.getZombiePetHealFreecdCount() ? GlobalConf.instance.getZombiePetHealthFreeCd() : 0;
@@ -5388,7 +5407,11 @@ public class ViewService {
         view.todayDateCount = pet.getTodayDateCount();
         view.collectGids = pet.getCollectGid();
         view.groupRewardStatus = getZombiePetGroupRewardStatus(pet);
-        
+        view.power = ZombiePetService.instance.calcZombiePetPower(pet);
+        boolean activated = ZombiePetService.instance.isPetActivated(user, pet);
+        view.status = activated ? 1 : 0;
+        view.finishTime = activated ? 0 : ZombiePetService.instance.getPetActivationFinishTime(user, pet);
+
         return view;
     }
     

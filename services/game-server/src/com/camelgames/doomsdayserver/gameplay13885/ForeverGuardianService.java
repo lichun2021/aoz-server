@@ -47,6 +47,7 @@ import com.camelgames.doomsdayserver.service.CityBuffService;
 import com.camelgames.doomsdayserver.service.CityService;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.RewardService;
+import com.camelgames.doomsdayserver.service.ViewService;
 import com.camelgames.doomsdayserver.service.ZombiePetService;
 import com.camelgames.doomsdayserver.service.items.ItemService;
 import com.camelgames.rpc.RPCErrorType;
@@ -615,17 +616,45 @@ public class ForeverGuardianService {
     private void initZombiePetParamConf() {
         ZombiePetParamConf p = new ZombiePetParamConf();
         p.baby1ActiveCityLevel = 6;
-        p.baby1ActiveLevel = 0;
+        p.baby1ActiveLevel = 22;
         p.baby1UnlockCityLevel = 6;
-        p.baby1UnlockLevel = 0;
+        p.baby1UnlockLevel = 13;
         p.baby1UnlockTimePotential = 0;
-        p.baby1UnlockTime = 0;
+        p.baby1UnlockTime = 86400;
+        // 5 clues matching official TLOZ_BattlePart_3 (Area 3: levels 13..22) + DD_FP_PetProgress (1=levelIndex, 2=buildUnlock)
+        p.baby1UnlockLevelList = new ArrayList<Integer>();
+        p.baby1UnlockLevelList.add(1); p.baby1UnlockLevelList.add(13);
+        p.baby1UnlockLevelList.add(2); p.baby1UnlockLevelList.add(GlobalType.zombiePetBuilding.id());
+        p.baby1UnlockLevelList.add(1); p.baby1UnlockLevelList.add(17);
+        p.baby1UnlockLevelList.add(1); p.baby1UnlockLevelList.add(21);
+        p.baby1UnlockLevelList.add(1); p.baby1UnlockLevelList.add(22);
+        p.baby1UnlockModels = new ArrayList<Integer>();
+        p.baby1UnlockModels.add(0);
+        p.baby1UnlockModels.add(10);
+        p.baby1UnlockModels.add(25);
+        p.baby1UnlockModels.add(45);
+
         p.baby2ActiveCityLevel = 15;
-        p.baby2ActiveLevel = 0;
+        p.baby2ActiveLevel = 34;
         p.baby2UnlockCityLevel = 15;
-        p.baby2UnlockLevel = 0;
+        p.baby2UnlockLevel = 23;
         p.baby2UnlockTimePotential = 0;
-        p.baby2UnlockTime = 0;
+        p.baby2UnlockTime = 86400;
+        // 5 clues matching official TLOZ_BattlePart_4 (Area 4: levels 23..34)
+        p.baby2UnlockLevelList = new ArrayList<Integer>();
+        p.baby2UnlockLevelList.add(1); p.baby2UnlockLevelList.add(23);
+        p.baby2UnlockLevelList.add(1); p.baby2UnlockLevelList.add(25);
+        p.baby2UnlockLevelList.add(1); p.baby2UnlockLevelList.add(27);
+        p.baby2UnlockLevelList.add(1); p.baby2UnlockLevelList.add(29);
+        p.baby2UnlockLevelList.add(1); p.baby2UnlockLevelList.add(34);
+        p.baby2UnlockModels = new ArrayList<Integer>();
+        p.baby2UnlockModels.add(0);
+        p.baby2UnlockModels.add(10);
+        p.baby2UnlockModels.add(25);
+        p.baby2UnlockModels.add(45);
+
+        p.babyNewStoryIDList = new ArrayList<Integer>();
+        p.babyRemoveStoryIDList = new ArrayList<Integer>();
         petParamConf = p;
     }
 
@@ -1012,6 +1041,82 @@ public class ForeverGuardianService {
             LoggerService.error("[ForeverGuardianService] getUserZombiePetBattleSkills error uid=" + userId, e);
         }
         return out;
+    }
+
+    public int getPetPotentialPower(long userId, int petGid) {
+        try {
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = jdbc().queryForList(
+                    "SELECT COALESCE(SUM(power), 0) AS total_power FROM user_zombie_pet_potential " +
+                    "WHERE user_id = ? AND pet_gid = ?",
+                    new Object[] { userId, petGid });
+            if (rows == null || rows.isEmpty() || rows.get(0).get("total_power") == null) {
+                return 0;
+            }
+            return ((Number) rows.get(0).get("total_power")).intValue();
+        } catch (Exception e) {
+            LoggerService.error("[ForeverGuardianService] getPetPotentialPower error uid=" + userId + " petGid=" + petGid, e);
+            return 0;
+        }
+    }
+
+    public Map<Integer, Integer> getUserZombiePetPotentialEffects(long userId) {
+        ensureConfsLoaded();
+        Map<Integer, Integer> effects = new LinkedHashMap<Integer, Integer>();
+        try {
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = jdbc().queryForList(
+                    "SELECT entry_gid, level FROM user_zombie_pet_potential " +
+                    "WHERE user_id = ? AND entry_type = ?",
+                    new Object[] { userId, POTENTIAL_TYPE_PART });
+            if (rows != null) {
+                for (Map<String, Object> r : rows) {
+                    int partGid = ((Number) r.get("entry_gid")).intValue();
+                    int lv = ((Number) r.get("level")).intValue();
+                    Map<Integer, ZombiePetPotentialConf> lvMap = petPotentialByPartAndLv.get(partGid);
+                    ZombiePetPotentialConf conf = (lvMap != null) ? lvMap.get(lv) : null;
+                    if (conf != null && conf.attributeEffects != null) {
+                        for (int i = 0; i + 1 < conf.attributeEffects.size(); i += 2) {
+                            int effGid = conf.attributeEffects.get(i);
+                            int effVal = conf.attributeEffects.get(i + 1);
+                            Integer old = effects.get(effGid);
+                            effects.put(effGid, (old != null ? old.intValue() : 0) + effVal);
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            LoggerService.error("[ForeverGuardianService] getUserZombiePetPotentialEffects error uid=" + userId, e);
+        }
+        return effects;
+    }
+
+    public int getUserTlousMainMaxStage(long userId) {
+        try {
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = jdbc().queryForList(
+                    "SELECT main_max_stage FROM user_tlous WHERE user_id = ?",
+                    new Object[] { userId });
+            if (rows == null || rows.isEmpty() || rows.get(0).get("main_max_stage") == null) {
+                return 0;
+            }
+            return ((Number) rows.get(0).get("main_max_stage")).intValue();
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private void pushUpdatedZombiePetView(long userId, int petGid) {
+        try {
+            if (ZombiePetService.instance != null && ViewService.instance != null) {
+                ZombiePet pet = ZombiePetService.instance.getZombiePet(userId, petGid);
+                if (pet != null) {
+                    CommonResponse.addUpdateView(userId, ViewService.instance.createZombiePetView(pet));
+                }
+            }
+        } catch (Exception ignored) {
+            // Safe outside active RPC RequestContext
+        }
     }
 
     // ==================== ForeverGuardian / CityGuard Operations (60030-60034) ====================
@@ -1532,6 +1637,7 @@ public class ForeverGuardianService {
                 view.level = nextLv;
                 view.petGid = petGid;
                 pushViewUpdateField(user.getId(), "zombiePetPotentialParts", Collections.singletonList(view));
+                pushUpdatedZombiePetView(user.getId(), petGid);
                 safeRefreshUserEffects(user);
 
                 PotentialLevelUpResult res = new PotentialLevelUpResult();
@@ -1575,6 +1681,7 @@ public class ForeverGuardianService {
                 view.level = nextLv;
                 view.petGid = petGid;
                 pushViewUpdateField(user.getId(), "zombiePetBattleSkills", Collections.singletonList(view));
+                pushUpdatedZombiePetView(user.getId(), petGid);
                 safeRefreshUserEffects(user);
 
                 PotentialLevelUpResult res = new PotentialLevelUpResult();

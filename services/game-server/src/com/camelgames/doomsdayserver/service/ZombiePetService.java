@@ -83,14 +83,126 @@ public class ZombiePetService {
         } else {
             List<ZombiePet> pets = this.getZombiePets(userId);
             if (gid == GlobalType.zombiePet2.id()) {
+                UserInfo user = AccountService.instance != null ? AccountService.instance.getUserInfo(userId) : null;
                 for (ZombiePet p : pets) {
                     if (p.getGid() == GlobalType.zombiePet1.id()) {
-                        return p.getHealthLevel() >= ConfUtil.getDataLevel(GlobalConf.instance.getZombiePet2OpenLevel());
+                        if (p.getHealthLevel() >= ConfUtil.getDataLevel(GlobalConf.instance.getZombiePet2OpenLevel())) {
+                            return true;
+                        }
+                        return isPetActivated(user, p);
                     }
                 }
                 return false;
             }
             return false;
+        }
+    }
+
+    /**
+     * AOZ 1.3.885 X拯救计划(转化者2.0): 判断宝宝是否已激活 (status=1).
+     * 满足以下任意条件即视为已激活:
+     *  - 已有康复/亲密养成等级 (healthLevel > 0 或 intimacyLevel > 0)
+     *  - Baby(201326762): 已建生化研究所(16842794) / 主堡>=6级(0-based>=5) / TLOUS主线>=22关
+     *  - Saya(201326792): 主堡>=15级(0-based>=14) / TLOUS主线>=34关
+     */
+    public boolean isPetActivated(UserInfo user, ZombiePet pet) {
+        if (pet == null) {
+            return false;
+        }
+        if (pet.getHealthLevel() > 0 || pet.getIntimacyLevel() > 0) {
+            return true;
+        }
+        if (user == null) {
+            user = AccountService.instance != null ? AccountService.instance.getUserInfo(pet.getUserId()) : null;
+        }
+        if (user == null) {
+            return false;
+        }
+        com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf paramConf =
+                com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetParamConf();
+        int cityLevel = CityService.instance != null ? CityService.instance.getCityLevel(user.getId()) : 0;
+        int tlousMax = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserTlousMainMaxStage(user.getId());
+        if (pet.getGid() == GlobalType.zombiePet1.id()) {
+            if (CityService.instance != null && CityService.instance.getBuilding(user, GlobalType.zombiePetBuilding.id()) != null) {
+                return true;
+            }
+            int activeCityLv = (paramConf != null && paramConf.baby1ActiveCityLevel != null) ? paramConf.baby1ActiveCityLevel.intValue() : 6;
+            int activeStage = (paramConf != null && paramConf.baby1ActiveLevel != null && paramConf.baby1ActiveLevel.intValue() > 0)
+                    ? paramConf.baby1ActiveLevel.intValue() : 22;
+            return (cityLevel + 1 >= activeCityLv) || (tlousMax >= activeStage);
+        } else if (pet.getGid() == GlobalType.zombiePet2.id()) {
+            int activeCityLv = (paramConf != null && paramConf.baby2ActiveCityLevel != null) ? paramConf.baby2ActiveCityLevel.intValue() : 15;
+            int activeStage = (paramConf != null && paramConf.baby2ActiveLevel != null && paramConf.baby2ActiveLevel.intValue() > 0)
+                    ? paramConf.baby2ActiveLevel.intValue() : 34;
+            return (cityLevel + 1 >= activeCityLv) || (tlousMax >= activeStage);
+        }
+        return false;
+    }
+
+    /**
+     * AOZ 1.3.885: 未激活宝宝的倒计时结束时间戳(秒), 确保 status=0 时 fi > now 以便主城 PetCDUI 展示 X拯救计划 / X拯救计划II.
+     */
+    public int getPetActivationFinishTime(UserInfo user, ZombiePet pet) {
+        if (pet == null || isPetActivated(user, pet)) {
+            return 0;
+        }
+        com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCForeverGuardian.ZombiePetParamConf paramConf =
+                com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getZombiePetParamConf();
+        int duration = 86400;
+        if (paramConf != null) {
+            if (pet.getGid() == GlobalType.zombiePet1.id() && paramConf.baby1UnlockTime != null && paramConf.baby1UnlockTime.intValue() > 0) {
+                duration = paramConf.baby1UnlockTime.intValue();
+            } else if (pet.getGid() == GlobalType.zombiePet2.id() && paramConf.baby2UnlockTime != null && paramConf.baby2UnlockTime.intValue() > 0) {
+                duration = paramConf.baby2UnlockTime.intValue();
+            }
+        }
+        int now = Time.nowInt();
+        int base = pet.getLastOperateTime();
+        if (base > 0 && base + duration > now) {
+            return base + duration;
+        }
+        return now + duration;
+    }
+
+    /**
+     * AOZ 1.3.885: 计算单个宝宝的总战力 (康复战力 + 亲密战力 + 潜能部件与战斗技能战力).
+     */
+    public int calcZombiePetPower(ZombiePet pet) {
+        if (pet == null) {
+            return 0;
+        }
+        int totalPower = 0;
+        ZombiePetConf conf = ConfigManager.getInstance().getZombiePetConfMap().get(pet.getGid());
+        if (conf != null) {
+            ZombiePetHealthLevelConf healthConf = conf.getHealthLevelConf(pet.getHealthLevel());
+            if (healthConf != null) {
+                totalPower += healthConf.getFightPower();
+            }
+            ZombiePetIntimacyLevelConf intimacyConf = conf.getIntimacyLevelConf(pet.getIntimacyLevel());
+            if (intimacyConf != null) {
+                totalPower += intimacyConf.getFightPower();
+            }
+        }
+        totalPower += com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getPetPotentialPower(pet.getUserId(), pet.getGid());
+        return totalPower;
+    }
+
+    /**
+     * AOZ 1.3.885 转化者2.0 去掉了旧版手动治疗按钮, 宝宝激活后自动保证康复等级就绪(满级),
+     * 以免亲密度/探索/生化科技/Saya技能被旧 healthLevel 门槛阻断. 未激活宝宝绝不修改其 DB 状态.
+     */
+    public void ensureActivatedPetHealthReady(UserInfo user, ZombiePet pet) {
+        if (pet == null || !isPetActivated(user, pet)) {
+            return;
+        }
+        ZombiePetConf conf = ConfigManager.getInstance().getZombiePetConfMap().get(pet.getGid());
+        if (conf == null || conf.getHealthLevelConfs() == null || conf.getHealthLevelConfs().isEmpty()) {
+            return;
+        }
+        int maxHealthLv = conf.getHealthLevelConfs().size() - 1;
+        if (pet.getHealthLevel() < maxHealthLv) {
+            pet.setHealthLevel(maxHealthLv);
+            this.updateZombiePet(pet);
         }
     }
 
@@ -206,6 +318,7 @@ public class ZombiePetService {
                 pet.reset();
                 this.updateZombiePet(pet);
             }
+            ensureActivatedPetHealthReady(user, pet);
             checkPetExploreStatus(pet);
             checkLightUpGroupReward(pet);
             checkZombiePetSkills(pet);
@@ -231,6 +344,22 @@ public class ZombiePetService {
                         this.update(petSkill, false);
                     }
                 }
+            }
+        }
+        // AOZ 1.3.885: 确保 Saya 的合并主动技能 50462958 (造物主) 已创建并刷新 CD
+        if (pet.getGid() == GlobalType.zombiePet2.id()) {
+            int creatorGid = ZombiePetSkillType.Creator.id();
+            ZombiePetSkill creatorSkill = this.getZombiePetSkill(pet.getUserId(), pet.getGid(), creatorGid);
+            if (creatorSkill == null) {
+                creatorSkill = new ZombiePetSkill();
+                creatorSkill.setGid(creatorGid);
+                creatorSkill.setPetGid(pet.getGid());
+                creatorSkill.setUserId(pet.getUserId());
+                creatorSkill.markStateAvailable();
+                this.create(creatorSkill);
+            } else if (creatorSkill.inCD() && creatorSkill.getFinishTime() < Time.nowLong() + 60 * Time.Second) {
+                creatorSkill.markStateAvailable();
+                this.update(creatorSkill, false);
             }
         }
     }
@@ -876,11 +1005,13 @@ public class ZombiePetService {
         //Map<Integer, Integer> techEffects = getTechEffectMap(user);
         Map<Integer, Integer> petSkillEffects = getPetSkillEffect(user);
         Map<Integer, Integer> geneEffects = getGenesEffect(user);
+        Map<Integer, Integer> potentialEffects = com.camelgames.doomsdayserver.gameplay13885.ForeverGuardianService.instance.getUserZombiePetPotentialEffects(user.getId());
 
         m = GameUtility.add(healthEffects, intimacyEffects);
         //m = GameUtility.add(m, techEffects);
         m = GameUtility.add(m, geneEffects);
         m = GameUtility.add(m, petSkillEffects);
+        m = GameUtility.add(m, potentialEffects);
         return m;
     }
     
@@ -1045,6 +1176,15 @@ public class ZombiePetService {
         if (pet == null) {
             return 0;
         }
+        if (skillGid == ZombiePetSkillType.Creator.id()) {
+            List<ZombiePetSkillLevelConf> confs = ConfigManager.getInstance().getZombiePetSkillConfMap().get(skillGid);
+            if (confs == null || confs.isEmpty()) {
+                return 0;
+            }
+            int maxLv = confs.size() - 1;
+            int lv = Math.min(maxLv, Math.max(0, pet.getHealthLevel() / 4));
+            return lv;
+        }
         ZombiePetHealthLevelConf levelConf = this.getZombiePetHealthLevelConf(pet.getGid(), pet.getHealthLevel());
         if (levelConf != null) {
             Integer level = levelConf.getAllOpenSkillMap().get(skillGid);
@@ -1057,6 +1197,7 @@ public class ZombiePetService {
         RPCUseZombiePetSkill.Response response = new RPCUseZombiePetSkill.Response();
         int skillLevel = this.getZombiePetSkillLevel(skill.getUserId(), skill.getPetGid(), skill.getGid());
         ZombiePetSkillLevelConf levelConf = this.getZombiePetSkillLevelConf(skill.getGid(), skillLevel);
+        Assertion.notNull(levelConf, RPCErrorType.ErrorDataError, "zombie pet skill level conf not found gid=%d lv=%d", skill.getGid(), skillLevel);
         UserInfo user = AccountService.instance.getUserInfo(skill.getUserId());
         if (skill.getGid() == ZombiePetSkillType.AddBioSoldier.id()) {
             int gid = getMaxLevelZombieSoldier(user);
@@ -1069,6 +1210,21 @@ public class ZombiePetService {
             List<Reward> resultReward = levelConf.getEffectRewards();
             RewardService.getInstance().giveRewards(user, resultReward);
             response.rewards = resultReward;
+        } else if (skill.getGid() == ZombiePetSkillType.Creator.id()) {
+            List<Reward> resultReward = levelConf.getEffectRewards();
+            if (resultReward != null && !resultReward.isEmpty()) {
+                RewardService.getInstance().giveRewards(user, resultReward);
+            }
+            response.rewards = resultReward != null ? resultReward : Lists.<Reward>newArrayList();
+            int gid = getMaxLevelZombieSoldier(user);
+            int addCount = Math.max(0, Math.min(levelConf.getEffectCount(), GuardianService.instance.getAngleLeftNum(user)));
+            Map<Integer, Integer> m = new HashMap<>();
+            m.put(gid, addCount);
+            if (gid > 0 && addCount > 0) {
+                ArmyService.instance.addSoldiers(user, m, "petskill");
+                UserStatisticService.instance.refreshTroop(user);
+            }
+            response.soldiers = GameUtility.convertMapToIntList(m);
         } else {
             Assertion.isTrue(false, "unsupport skill gid!");
         }
