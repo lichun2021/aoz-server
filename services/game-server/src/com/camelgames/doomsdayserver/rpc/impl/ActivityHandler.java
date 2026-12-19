@@ -1305,6 +1305,8 @@ public class ActivityHandler {
                 response.rank = rankUnit.getIndex();
             }
         }
+        com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.populateWorldBossQueryResponse(
+                context.getUser(), request != null ? request.activityType : null, response.damage, response);
         return response;
     }
 
@@ -2315,6 +2317,12 @@ public class ActivityHandler {
         } else {
             resp.guide = false;
         }
+        if (resp.decoGidList == null) {
+            resp.decoGidList = new java.util.ArrayList<Integer>();
+        }
+        resp.isPersonShowed = Boolean.valueOf(
+                com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance
+                        .isGroupPurchasingIndividualPopupShown(user.getId(), act.getActId()));
         return resp;
     }
     

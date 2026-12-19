@@ -106,6 +106,9 @@ public class SandboxPayment13885Service {
         int gid = request != null ? request.gid : 0;
         if (gid == 10001) return 0.99f;
         if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID || gid == PaymentType.ClaimAllWeekCard.id()) return 14.99f;
+        if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER2 || gid == PaymentType.Dr_BuLangPack.id()) return 4.99f;
+        if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER4) return 9.99f;
+        if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER6) return 19.99f;
         if (gid == 7302201 || gid == 7302101) return 4.99f;
         if (gid == 7302202 || gid == 7302102) return 9.99f;
         if (gid == 7302203 || gid == 7302103) return 19.99f;
@@ -275,6 +278,19 @@ public class SandboxPayment13885Service {
                 }
                 RewardService.getInstance().giveRewards(user, granted);
                 LoggerService.info("[SandboxPay] ClaimAllWeekCard(110) fulfilled uid={} gid={} rewards={}",
+                        user.getId(), gid, granted.size());
+            } else if ((gid >= 6155901 && gid <= 6155909) || gid == PaymentType.Dr_BuLangPack.id()) {
+                // Dr_BuLangPack (布朗博士阶梯礼包 PaymentType=91): unlock ladder tier & grant Dr. BuLang shards + Gold + recruits
+                resolvedPayType = PaymentType.Dr_BuLangPack;
+                List<Reward> bulangRewards = Phase4ActivityService.instance.onDrBuLangPackPurchased(user, gid);
+                if (bulangRewards != null && !bulangRewards.isEmpty()) {
+                    granted.addAll(bulangRewards);
+                } else {
+                    granted.add(new Reward(Phase4ActivityService.ITEM_DR_BULANG_SHARD, 0, 15));
+                    granted.add(new Reward(GlobalType.freeMojo, 500));
+                    RewardService.getInstance().giveRewards(user, granted);
+                }
+                LoggerService.info("[SandboxPay] Dr_BuLangPack(91) fulfilled uid={} gid={} rewards={}",
                         user.getId(), gid, granted.size());
             } else if (gid >= 7302100 && gid <= 7302299) {
                 // TitanPlan (泰坦养成计划): ensure row, unlock bought=1 & lock_gid, return PaymentType.TitanPlan (134)

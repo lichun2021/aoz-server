@@ -26,6 +26,8 @@ public class RPCClearOutDungeonLayer {
 
     @MessageAction(action = RPCAction.clearOutLayer)
     public static class Request extends RequestMessage {
+        @MessageField(name = "d", comments = "AOZ 1.3.885 客户端缓存的离线翻格操作列表(x*10000+y*100+status)")
+        public List<Integer> cachedOps;
     }
 
     @MessageAction(action = RPCAction.clearOutLayer)

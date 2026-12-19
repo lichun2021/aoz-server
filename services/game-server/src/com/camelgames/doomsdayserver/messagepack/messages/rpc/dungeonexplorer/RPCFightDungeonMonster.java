@@ -35,6 +35,9 @@ public class RPCFightDungeonMonster {
 
         @MessageField(name = "l", comments = "选择使用的道具等级")
         public int level;
+
+        @MessageField(name = "d", comments = "AOZ 1.3.885 客户端缓存的离线翻格操作列表(x*10000+y*100+status)")
+        public List<Integer> cachedOps;
     }
 
     @MessageAction(action = RPCAction.fightDungeonExplorerMonster)

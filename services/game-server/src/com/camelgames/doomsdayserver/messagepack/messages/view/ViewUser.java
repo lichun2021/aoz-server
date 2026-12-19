@@ -906,4 +906,23 @@ public class ViewUser extends ViewCreate {
     // AOZ 1.3.885 Phase 3: ExpeditionTrials red-dot tip
     @MessageField(name = "ets_tip", comments = "远征试炼红点提示(>=0表示可挑战)")
     public Integer expeditionTrialsTip;
+
+    // AOZ 1.3.885 Phase 4: AgeVerify, PowerReminderTime, ActivityReminders, PocketTips, ParamountInfo, DrBuLangPackPayment
+    @MessageField(name = "o_age", comments = "年龄验证年龄上限(null表示已验证或关闭)")
+    public Integer openAgeVerify;
+
+    @MessageField(name = "pwr_rt", comments = "战力提示抑制截止时间戳(毫秒)")
+    public Long powerReminderTime;
+
+    @MessageField(name = "a_rem", comments = "活动提醒气泡推送列表(update.actReminders)")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewActivityReminder> actReminders;
+
+    @MessageField(name = "p_tips", comments = "活动收纳盒红点计数平铺数组 [actId, count, ...]")
+    public List<Long> pocketTipCounts;
+
+    @MessageField(name = "p_i", comments = "王国元首及至高技能状态(ParamountMiscData)")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase2.ViewParamountInfo paramountInfo;
+
+    @MessageField(name = "v_c_h_n_p", comments = "布朗博士礼包支付项列表(Dr_BuLangPack=91)")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewDrBuLangPackPayment> drBuLangPackPayments;
 }

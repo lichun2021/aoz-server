@@ -37,7 +37,11 @@ public class RPCQueryUserWorldBoss {
         @MessageField(name = "lv")
         public int level; //boss的等级
 
+        @MessageField(name = "maxd")
+        public Long maxDamage; // 历史单轮最高伤害
 
+        @MessageField(name = "miles")
+        public java.util.List<RPCPhase4.ViewWorldBossMilestone> miles = new java.util.ArrayList<RPCPhase4.ViewWorldBossMilestone>();
     }
 
 }

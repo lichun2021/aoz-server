@@ -256,6 +256,28 @@ public class ActivityExhibitionItem extends MessageBase implements ArrayView, Cl
     @MessageField(name = "t_c_l", comments = "全球争霸备战做任务最低主城等级")
     public Integer taskCityLevel;
 
+    // AOZ 1.3.885 Phase 4: CommonWindow(n_cpp), ActivityEntryHub(p_items), AdjutantEvolution(c_h_n_p), Misc(content/c_i_h/str1/str2)
+    @MessageField(name = "n_cpp", comments = "新版通用弹窗活动数据(n_gid/n_icon/n_jump/...)")
+    public com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewCommonWindowPop commonWindowPop;
+
+    @MessageField(name = "p_items", comments = "活动收纳盒入口列表(3101/3102)")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewActivityPocketItem> pocketItems;
+
+    @MessageField(name = "c_h_n_p", comments = "副官特别行动布朗博士阶梯礼包状态")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ViewHeroPackItem> heroPack;
+
+    @MessageField(name = "content", comments = "活动通用富文本/内容字段")
+    public String content;
+
+    @MessageField(name = "c_i_h", comments = "主界面图标展示控制(0展示, 1隐藏)")
+    public Integer hideMainIcon;
+
+    @MessageField(name = "str1", comments = "活动通用扩展字符串1")
+    public String str1;
+
+    @MessageField(name = "str2", comments = "活动通用扩展字符串2")
+    public String str2;
+
     @Override
     public Object getUniqueKey() {
         return id;

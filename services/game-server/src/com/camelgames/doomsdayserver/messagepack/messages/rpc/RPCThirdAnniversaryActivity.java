@@ -36,6 +36,9 @@ public class RPCThirdAnniversaryActivity {
         
         @MessageField(name = "sub", comments = "子活动配置")
         public List<ThirdAnniversarySubActConf> subActs;
-        
+
+        @MessageField(name = "anim", comments = "是否播放开场动画(true=未看过需播放, false=已看过)")
+        public Boolean showAnimation;
+
     }
 }

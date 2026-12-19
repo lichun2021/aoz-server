@@ -2252,6 +2252,22 @@ public enum RPCAction implements GameEnum {
     eTrialsQueryTroops(971412),
     eTrialsQueryBattleData(971413),
     eTrialsQueryRankTop1(971414),
+    // AOZ 1.3.885 Phase 4: Remaining non-SDK / non-Phase5 RPCs (15 actions — 0 missing left)
+    collectHeroPackageReward(61559),
+    worldBossMilestoneReward(71033),
+    gvgRankInfo(72306),
+    syncDungeonExplorerLayerData(73033),
+    useParamountSkill(91024),
+    confirmAgeVerify(100067),
+    queryCommonActivityPocketPanel(730202),
+    queryHotActivityPocketPanel(730203),
+    awQueryRule(800026),
+    rewardDiligenceOneKey(840009),
+    decorateChrisTreeItemLog(860251),
+    thirdAnniversaryShowAnimation(892506),
+    groupPurchasingIndividualPopup(920021),
+    adWarCrossJoinInternal(971154),
+    powerReminderTime(972001),
     ;
     private final int id;
 

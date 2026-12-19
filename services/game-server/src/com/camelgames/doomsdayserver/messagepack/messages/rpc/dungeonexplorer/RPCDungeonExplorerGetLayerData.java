@@ -27,6 +27,9 @@ public class RPCDungeonExplorerGetLayerData {
     public static class Request extends RequestMessage {
         @MessageField(name = "l", comments = "要去往的地牢层级数，默认不传次字段数值，只在打完一层，往下一层时进行传去往的层级数")
         public int layer;
+
+        @MessageField(name = "d", comments = "AOZ 1.3.885 客户端缓存的离线翻格操作列表(x*10000+y*100+status)")
+        public List<Integer> cachedOps;
     }
 
     @MessageAction(action = RPCAction.getDungeonExplorerLayerData)

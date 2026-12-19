@@ -39,5 +39,11 @@ public class GroupPurchasingQuery {
         
         @MessageField(name = "all_n")
         public Boolean alliNoti;
+
+        @MessageField(name = "n_b_p")
+        public java.util.List<Integer> decoGidList = new java.util.ArrayList<Integer>();
+
+        @MessageField(name = "i_p")
+        public Boolean isPersonShowed;
     }
 }

@@ -33,6 +33,9 @@ public class RPCBuyDungeonGoods {
 
         @MessageField(name = "c", comments = "玩家选择购买个数")
         public int count;
+
+        @MessageField(name = "d", comments = "AOZ 1.3.885 客户端缓存的离线翻格操作列表(x*10000+y*100+status)")
+        public java.util.List<Integer> cachedOps;
     }
 
     @MessageAction(action = RPCAction.buyDungeonShopGoods)

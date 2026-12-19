@@ -2396,6 +2396,9 @@ public class ConfigManager {
         conf.getEtsRegionConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsRegionConfs());
         conf.getEtsShopConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsShopConfs());
         conf.getEtsTargetConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase3GameplayService.instance.getETrialsTargetConfs());
+        // Phase 4: 世界Boss伤害里程碑静态配置 (wrd_bs_q_m_c / wrd_bs_i_m_c)
+        conf.getWorldBossQueenMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossQueenMilestoneConfs());
+        conf.getWorldBossIronMilestoneConfs().addAll(com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.getWorldBossIronMilestoneConfs());
     }
 
     public void reload() throws Exception {

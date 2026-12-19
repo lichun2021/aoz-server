@@ -304,6 +304,10 @@ public class Conf extends MessageBase {
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsRegion> etsRegionConfs = Lists.newArrayList();
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsShop> etsShopConfs = Lists.newArrayList();
     List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsTarget> etsTargetConfs = Lists.newArrayList();
+
+    // AOZ 1.3.885 Phase 4: 世界Boss伤害里程碑静态配置 (wrd_bs_q_m_c / wrd_bs_i_m_c)
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> worldBossQueenMilestoneConfs = Lists.newArrayList();
+    List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> worldBossIronMilestoneConfs = Lists.newArrayList();
     
 
 	@MessageField(name = "v")
@@ -1594,5 +1598,15 @@ public class Conf extends MessageBase {
     @MessageField(name = "ets_target")
     public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase3.ConfETrialsTarget> getEtsTargetConfs() {
         return etsTargetConfs;
+    }
+
+    @MessageField(name = "wrd_bs_q_m_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> getWorldBossQueenMilestoneConfs() {
+        return worldBossQueenMilestoneConfs;
+    }
+
+    @MessageField(name = "wrd_bs_i_m_c")
+    public List<com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCPhase4.ConfWorldBossMilestone> getWorldBossIronMilestoneConfs() {
+        return worldBossIronMilestoneConfs;
     }
 }

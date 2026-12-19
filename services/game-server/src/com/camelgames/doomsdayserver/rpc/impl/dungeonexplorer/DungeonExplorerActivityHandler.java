@@ -84,6 +84,9 @@ public class DungeonExplorerActivityHandler {
     @RPCMethodAnnotation
     public RPCDungeonExplorerGetLayerData.Response queryUserDungeonExplorerData(RequestContext context, RPCDungeonExplorerGetLayerData.Request request) {
         UserInfo user = context.getUser();
+        if (request != null && request.cachedOps != null && !request.cachedOps.isEmpty()) {
+            com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.syncDungeonExplorerLayerData(user, request.cachedOps);
+        }
 
         DungeonExplorerActivityConf actConf = DungeonExplorerActivityManager.instance.getCurrentActivity();
         Assertion.isTrue(actConf != null, "Activity is not open");
@@ -526,6 +529,9 @@ public class DungeonExplorerActivityHandler {
     @RPCMethodAnnotation
     public RPCPickUpCellData.Response pickupCellDataByXY(RequestContext context, RPCPickUpCellData.Request request) {
         UserInfo user = context.getUser();
+        if (request != null && request.cachedOps != null && !request.cachedOps.isEmpty()) {
+            com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.syncDungeonExplorerLayerData(user, request.cachedOps);
+        }
 
         checkXYCanOpen(request.x < DungeonExplorerActivityManager.xWidth, "The request x value is too large, plz modify client param",
                 request.y < DungeonExplorerActivityManager.yWidth, "The request y value is too large, plz modify client param");
@@ -655,6 +661,9 @@ public class DungeonExplorerActivityHandler {
     @RPCMethodAnnotation
     public RPCBuyDungeonGoods.Response buyDungeonShopGoods(RequestContext context, RPCBuyDungeonGoods.Request request) {
         UserInfo user = context.getUser();
+        if (request != null && request.cachedOps != null && !request.cachedOps.isEmpty()) {
+            com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.syncDungeonExplorerLayerData(user, request.cachedOps);
+        }
 
         DungeonExplorerActivityConf actConf = DungeonExplorerActivityManager.instance.getCurrentActivity();
         Assertion.isTrue(actConf != null, "Activity is not open");
@@ -713,6 +722,9 @@ public class DungeonExplorerActivityHandler {
     @RPCMethodAnnotation
     public RPCFightDungeonMonster.Response fightMonster(RequestContext context, RPCFightDungeonMonster.Request request) {
         UserInfo user = context.getUser();
+        if (request != null && request.cachedOps != null && !request.cachedOps.isEmpty()) {
+            com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.syncDungeonExplorerLayerData(user, request.cachedOps);
+        }
 
         DungeonExplorerActivityConf actConf = DungeonExplorerActivityManager.instance.getCurrentActivity();
         Assertion.isTrue(actConf != null, "Activity is not open");
@@ -970,6 +982,9 @@ public class DungeonExplorerActivityHandler {
     @RPCMethodAnnotation
     public RPCClearOutDungeonLayer.Response clearOutLayer(RequestContext context, RPCClearOutDungeonLayer.Request request) {
         UserInfo user = context.getUser();
+        if (request != null && request.cachedOps != null && !request.cachedOps.isEmpty()) {
+            com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance.syncDungeonExplorerLayerData(user, request.cachedOps);
+        }
 
         DungeonExplorerActivityConf actConf = DungeonExplorerActivityManager.instance.getCurrentActivity();
 

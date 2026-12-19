@@ -26,6 +26,9 @@ public class ThirdAnniversaryHandler {
         response.pop = conf.getBase().getContent(user.getLanguage());
         response.subActs = ThirdAnniversaryActivityManager.instance.fillSubActTitle(conf, user.getLanguage());
         response.theme = conf.getBase().getTheme();
+        response.showAnimation = Boolean.valueOf(
+                com.camelgames.doomsdayserver.gameplay13885.Phase4ActivityService.instance
+                        .shouldShowThirdAnniversaryAnimation(user.getId(), conf.getBase().getId()));
         
         return response;
     }
