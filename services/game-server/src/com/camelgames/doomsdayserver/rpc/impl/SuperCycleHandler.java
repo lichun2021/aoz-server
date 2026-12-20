@@ -132,7 +132,9 @@ public class SuperCycleHandler {
 
             ViewSuperCycleBox stageView = new ViewSuperCycleBox();
             SuperCycleTaskConf taskConf = conf.getTaskConf(curWar, curWar.getCurType(), user.getId());
+            Assertion.notNull(taskConf, RPCErrorType.ErrorDataError, "Missing cycle task configuration");
             stageView.scorePoints = conf.getPoints(curWar, curWar.getCurType());
+            Assertion.isTrue(!stageView.scorePoints.isEmpty(), RPCErrorType.ErrorDataError, "Missing cycle points");
             stageView.scorePointsType = taskConf.getTaskId();
             stageView.score1 = taskConf.getTarget1();
             stageView.reward1 = taskConf.getReward1();

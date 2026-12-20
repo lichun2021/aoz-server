@@ -1110,7 +1110,7 @@ public class GlobalConf extends MessageBase {
             allianceBossFlagMonsterTimeMax = array[1] * 60 * 1000;
         }
 
-        allianceBossCloseDays = GameUtility.splitAsIntegerList(this.getCell("zombieUprisingCloseTime").getString(""), ",");
+        allianceBossCloseDays = GameUtility.splitAsIntegerList(this.getCell("zombieUprisingCloseTime").getString("2,4"), ",");
         allianceBossCloseDays = Collections.unmodifiableList(allianceBossCloseDays);
 
         Row changeAllianceNameCostStr = rowMap.get("changeAllianceNameCost");
@@ -2788,7 +2788,7 @@ public class GlobalConf extends MessageBase {
         antiBotCaptchaRefreshCD = getCell("securityCode_PopUp_time").getInt(1) * Time.Second;
         antiBotAttackAllianceNodeCount = getCell("securityCode_AttackAllianceBuilding_num").getInt(30);
 
-        allianceBossJumpMinWave = getCell("allianceBossJumpMinWave").getInt(1);
+        allianceBossJumpMinWave = getCell("allianceBossJumpMinWave").getInt(6);
 
         String worldChatCityLevelStr = getCell("worldChatCityLevel").getString();
         if(!StringUtils.isEmpty(worldChatCityLevelStr)){

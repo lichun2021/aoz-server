@@ -59,7 +59,6 @@ import com.camelgames.doomsdayserver.bean.activity.common.MainCityBPActivityConf
 import com.camelgames.doomsdayserver.bean.activity.common.MonopolyConf;
 import com.camelgames.doomsdayserver.bean.activity.common.NewBattlePassActivityConf;
 import com.camelgames.doomsdayserver.bean.activity.common.NewLotteryActivityConf;
-import com.camelgames.doomsdayserver.bean.activity.common.OpenFundActivityConf;
 import com.camelgames.doomsdayserver.bean.activity.common.RoyalWarActivityConf;
 import com.camelgames.doomsdayserver.bean.activity.common.SurvivalWarActivityConf;
 import com.camelgames.doomsdayserver.bean.activity.common.UnrivaledMonthlyActivityConf;
@@ -78,7 +77,6 @@ import com.camelgames.doomsdayserver.bean.activity.user.UserFourthAnniversaryBpA
 import com.camelgames.doomsdayserver.bean.activity.user.UserMainCityBPActInfo;
 import com.camelgames.doomsdayserver.bean.activity.user.UserNewBattlePassActivity;
 import com.camelgames.doomsdayserver.bean.activity.user.UserOpenCustomActivity;
-import com.camelgames.doomsdayserver.bean.activity.user.UserOpenFundActivity;
 import com.camelgames.doomsdayserver.bean.activity.user.UserPackagePaymentActivity;
 import com.camelgames.doomsdayserver.bean.activity.user.UserUraniumWishCard;
 import com.camelgames.doomsdayserver.bean.activity.user.UserWebPayBonusLog;
@@ -252,7 +250,6 @@ import com.camelgames.doomsdayserver.service.activity.common.MonopolyManager;
 import com.camelgames.doomsdayserver.service.activity.common.NewBattlePassActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.NewLotteryActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.OpenCustomActivityManager;
-import com.camelgames.doomsdayserver.service.activity.common.OpenFundActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.RoyalWarActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.SurvivalWarActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.UnrivaledMonthlyActivityManager;
@@ -598,6 +595,9 @@ public class PaymentService {
         }
 
         getDbTool().update(order);
+        if (order.getPaymentType() == PaymentType.fund) {
+            OpenFundActivityService.instance.bindOrder(AccountService.instance.getUserInfo(userId), order);
+        }
         return order;
     }
 
@@ -747,6 +747,9 @@ public class PaymentService {
         }
 
         getDbTool().update(order);
+        if (order.getPaymentType() == PaymentType.fund) {
+            OpenFundActivityService.instance.bindOrder(AccountService.instance.getUserInfo(userId), order);
+        }
         return order;
     }
 
@@ -935,7 +938,7 @@ public class PaymentService {
 
     public ViewFundCard createFundCardView(UserInfo user) {
         PaymentConf conf = PaymentConfManager.instance.getFundConfByChannel(user.getLoginChannel());
-        if (conf != null) {
+        if (conf != null && OpenFundActivityService.instance.canBuy(user, conf.getGid())) {
             ViewFundCard view = new ViewFundCard();
             view.setConf(conf);
             if (user.isRMBClient()) {
@@ -1051,6 +1054,8 @@ public class PaymentService {
         Assertion.notNull(oldAOZCoinMap, RPCErrorType.ErrorDataError, "user {} aoz coin error", order.getUserId());
         order.setOldAOZCoinMap(oldAOZCoinMap); // 特别重要,用于设置拿到礼包前的aozCoin值
         PaymentType type = PaymentConfManager.instance.getPaymentType(order.getConfKey());
+        Assertion.isTrue((type == PaymentType.fund) == (order.getPaymentType() == PaymentType.fund),
+                RPCErrorType.ErrorDataError, "Fund product changed");
         ViewPaymentResult paymentResult = null;
         switch (type) {
             case mojo:
@@ -2558,6 +2563,10 @@ public class PaymentService {
     // =0 代表支付失败，客户端不会consume支付，后面会重发
     // source=giftcard 福利卡绑定用户
     public Response pay3PartyReceipt(UserInfo user, String source, String receipt, String gameOrderId, String iosTransactionId) {
+        if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)) {
+            Assertion.isTrue(com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
+                    RPCErrorType.ErrorDataError, "Sandbox unavailable");
+        }
         Assertion.isFalse(PaymentConfManager.instance.isWebPay(source), RPCErrorType.ErrorDataError, "user {} pay web conf error", user.getId());
         Map<GlobalType, Integer> aozCoinMap = user.getAOZCoinMap();
         if (source.equals("appgallery")) {
@@ -2631,8 +2640,7 @@ public class PaymentService {
         RPCPaymentReceipt.Response receiptResult = null;
         if (source.equals("onestore")) {
             receiptResult = callOnestorePaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
-        } else if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
-                && com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled()) {
+        } else if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)) {
             if (StringUtil.isNullOrTrimEmpty(receiptRequest.receipt)) {
                 receiptRequest.receipt = gameOrderId;
             }
@@ -2770,7 +2778,8 @@ public class PaymentService {
                         return false;
                     }
                 } else if (order.getPaymentType() == PaymentType.fund) {
-                    if (!PaymentConfManager.instance.isValidFundProductId(productId)) {
+                    PaymentConf fundProduct = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+                    if (userId != order.getUserId() || fundProduct == null || !StringUtils.equals(fundProduct.getProductId(), productId)) {
                         LoggerService.payError("payment receipt ProductId not match. user_id {} gameorder {}   clientPId {} ", userId, gameOrderId, productId);
                         return false;
                     }
@@ -2956,6 +2965,9 @@ public class PaymentService {
 
     public Response processReceiptResult(UserInfo user, String source, String receipt, RPCPaymentReceipt.Response receiptResult, String gameOrderId, Map<GlobalType, Integer> oldAOZCoinMap, String invitationCode) {
         RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
+        Assertion.isTrue(!com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
+                || com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
+                RPCErrorType.ErrorDataError, "Sandbox unavailable");
         int status = receiptResult.result.status;
         String productId = receiptResult.result.itemId;
         if (status == 12) {
@@ -3204,21 +3216,12 @@ public class PaymentService {
                 }
             }
         } else if (order.getPaymentType() == PaymentType.fund) {
-            OpenFundActivityConf currActConf = OpenFundActivityManager.instance.getActByCreateTime(user.getCreateTime());
-            if (currActConf != null) {
-                Optional<UserOpenFundActivity> userOpenFund = OpenFundActivityService.instance.findFunds(user.getId()).stream().filter(fund -> {
-                    return fund.getGid() > 0;
-                }).findAny();
-                if (userOpenFund.isPresent()) {
-                    LoggerService.payError("order {} user_id {} duplication payment request user {}, source {}, receipt {}", gameOrderId, order.getUserId(), user.getId(), source, receipt);
-                    PaymentConf fundPayConf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
-                    if (fundPayConf != null) {
-                        duplicate = true;
-                        duplicateConvertCoin = AOZCoinPayService.getAOZCoinFromUsd(fundPayConf.getPrice());
-                    } else {
-                        LoggerService.debug("OpenFund pay duplication, userId: {}, gid: {}, confKey: {} ", order.getUserId(), order.getGid(), order.getConfKey());
-                    }
-                }
+            PaymentConf product = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+            Assertion.isTrue(product != null && !StringUtils.isEmpty(productId) && productId.equals(product.getProductId())
+                    && order.getGid() == product.getGid(), RPCErrorType.ErrorDataError, "Wrong fund product");
+            if (order.getStatus() == 2 || order.getStatus() == 3 || order.getStatus() == -3) {
+                response.status = 4;
+                return response;
             }
         } else if (order.getPaymentType() == PaymentType.uraniumWishCard) {
             UraniumWishCardActivityConf activityConf = UraniumWishCardActivityManager.instance.getCurrentConf();
@@ -3301,6 +3304,7 @@ public class PaymentService {
         int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
+            Assertion.isTrue(order.getPaymentType() != PaymentType.fund, RPCErrorType.ErrorDataError, "Fund receipt not confirmed");
             LoggerService.payError("3rd receipt, payment server logerror!userid {}, sourceOrderId {}, receipt {}, gid {}", user.getId(), sourceOrderId, receipt, order.getGid());
             response.status = 2;
             response.productId = productId;
@@ -3806,6 +3810,9 @@ public class PaymentService {
 
     public RPCGMAddPayment.Response gmAddPaymend(UserInfo user, String source, float currencyAmount, String sourceOrderId, String gameOrderId) {
         Map<GlobalType, Integer> aozCoinMap = user.getAOZCoinMap();
+        Assertion.isTrue(!com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
+                || com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
+                RPCErrorType.ErrorDataError, "Sandbox unavailable");
         RPCGMAddPayment.Response response = new RPCGMAddPayment.Response();
         PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
         if (!StringUtils.isEmpty(sourceOrderId) && PaymentService.instance.isPaymentExist(source, sourceOrderId)) {
@@ -3843,6 +3850,7 @@ public class PaymentService {
         int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
+            Assertion.isTrue(order.getPaymentType() != PaymentType.fund, RPCErrorType.ErrorDataError, "Fund receipt not confirmed");
             LoggerService.payError("gm add payment, payment server logerror!userid {}, sourceOrderId {}, orderid {}, gid {},  status {}", user.getId(), sourceOrderId, gameOrderId, order.getGid(),
                     newStatus);
             switch (newStatus) {
@@ -4353,6 +4361,7 @@ public class PaymentService {
         ViewPaymentResult paymentResult = buildPaymentResult(user, record);
 
 
+        record.setPackageActivityId(OpenFundActivityService.instance.settle(user, order));
         record.setActName("成长基金");
         record.setIp(AccountExtService.instance.getUserIp(user.getId()));
         record.setDeviceId(user.getDeviceId());

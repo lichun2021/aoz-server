@@ -28,3 +28,5 @@ CREATE TABLE IF NOT EXISTS `user_titan_plan` (
     PRIMARY KEY (`user_id`, `act_id`),
     KEY `idx_titan_plan_updated` (`updated_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO schema_migrations(version,description) VALUES ('V001','MonthPay and TitanPlan');

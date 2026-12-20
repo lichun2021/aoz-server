@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.camelgames.doomsdayserver.GameEnums.ActivityType;
+import com.camelgames.doomsdayserver.GameEnums.ActivityStatus;
 import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf;
@@ -109,23 +110,14 @@ public class AcClActivityManager extends ActivityManager {
             } else if (worldUser.getCityLevel() >= currentActivity.getMinCityLv() ) {
                 ActivityExhibitionItem item = currentActivity.getBase().toExhibitonItem(language);
                 if (item != null) {
-                    UserInfo user = AccountService.instance.getUserInfo(userId);
-                    if(user!=null ) {
-                        UserAcClTaskAct userAcClTaskAct = AcClActivityService.instance.getUserConnectLineActByUid(userId);
-                        if (userAcClTaskAct == null) {
-                            userAcClTaskAct = AcClActivityService.instance.getOrCreateUserConnectLineAct(userId, currentActivity);
-                        }
-                        if(userAcClTaskAct!=null&& userAcClTaskAct.getEnd()>=Time.nowInt()) {
-                            AcClActivityService.instance.processLogin(user);
-                            item.actTheme = currentActivity.getTheme();
-                            item.visibleHidden = currentActivity.getVisible();
-                            item.startTime = userAcClTaskAct.getStart();
-                            item.endTime = userAcClTaskAct.getEnd();
-                            return item;
-                        }else {
-                            return null;
-                        }
-
+                    UserAcClTaskAct task = AcClActivityService.instance.getUserConnectLineAct(userId, currentActivity);
+                    int now = Time.nowInt();
+                    if (task != null && task.getStart() <= now && now < task.getEnd()) {
+                        item.actTheme = currentActivity.getTheme();
+                        item.visibleHidden = currentActivity.getVisible();
+                        item.startTime = task.getStart();
+                        item.endTime = Math.min(task.getEnd(), currentActivity.getBase().getEndTime());
+                        return item;
                     }
                 }
             } else {
@@ -141,7 +133,8 @@ public class AcClActivityManager extends ActivityManager {
 
     public AcClActivityConf getCurrentConf() {
         for (AcClActivityConf conf : activityList) {
-            if (conf.getBase().isValid()) {
+            if (conf.getBase().isEnable() && conf.getBase().getStatus() == ActivityStatus.Valid
+                    && conf.getBase().isValid() && Time.nowInt() < conf.getBase().getEndTime()) {
                 return conf;
             }
         }
@@ -180,24 +173,24 @@ public class AcClActivityManager extends ActivityManager {
 
     public List<Long> getActTips(long userId) {
         List<Long> result = new ArrayList<>();
-       AcClActivityConf actConf = getCurrentConf();
+        AcClActivityConf actConf = getCurrentConf();
         if (actConf == null || !actConf.getBase().isValid()) {
             return result;
         }
         WorldUser worldUser = WorldUserManager.getInstance().getUserRead(userId);
-        if (worldUser == null || worldUser.getCityLevel() <= actConf.getMinCityLv()) {
+        if (worldUser == null || worldUser.getCityLevel() < actConf.getMinCityLv()) {
             LoggerService.debug("ac connect line get tips cannot init user act data.uid:{},cityLvl:{}, datetime:{}", userId, worldUser != null ? worldUser.getCityLevel() : 0, LocalDateTime.now());
             return result;
         }
-        UserAcClTaskAct userTask = AcClActivityService.instance.getUserConnectLineActByUid(userId);
+        UserAcClTaskAct userTask = AcClActivityService.instance.getUserConnectLineAct(userId, actConf);
         if (userTask == null) {
             return result;
         }
 
         int now= Time.nowInt();
-        if (userTask.getStart()<=now&&now<= userTask.getEnd()) {
+        if (userTask.getStart()<=now&&now < userTask.getEnd()) {
 
-            UserAcClLineData userLineData = AcClActivityService.instance.getUserConnectLineLineByUid(userId);
+            UserAcClLineData userLineData = AcClActivityService.instance.getUserConnectLineLine(userId, actConf);
 
             if (userLineData != null) {
                 List<ViewStarLvlRwd> views = AcClActivityService.instance.checkStarRwds(userLineData, actConf);

@@ -760,10 +760,8 @@ public class ActivityHandler {
     public RPCQueryFund.Response queryFund(RequestContext context, RPCQueryFund.Request request) {
         UserInfo user = context.getUser();
 
-        OpenFundActivityService.instance.tryRefreshFundData(user.getId());
-
-        UserOpenFundActivity fund = OpenFundActivityService.instance.findFund(user.getId());
-        Assertion.notNull(fund, RPCErrorType.ErrorDataError, "user %d has no fund");
+        UserOpenFundActivity fund = OpenFundActivityService.instance.available(user);
+        Assertion.notNull(fund, RPCErrorType.ErrorDataError, "Fund unavailable");
 
         OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActById(fund.getActivityId());
         Assertion.notNull(currentAct, RPCErrorType.ErrorActivityNoExists, "user %d has no fund activity %d", user.getId(), fund.getActivityId());
@@ -782,18 +780,12 @@ public class ActivityHandler {
                 } else if (cityLevel >= conf.getLevel()) {
                     view.take = 1;
                 }
-            }else {
-            	if(cityLevel >= conf.getLevel()) {
-            		view.take = 1;
-            	}
             }
             funds.add(view);
         }
         RPCQueryFund.Response response = new RPCQueryFund.Response();
         response.funds = funds;
         response.buy = fund.getGid() > 0 ? 1 : 0;
-
-        CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());
         return response;
     }
 
@@ -801,22 +793,8 @@ public class ActivityHandler {
     public void rewardFund(RequestContext context, RPCRewardFund.Request request) {
         UserInfo user = context.getUser();
 
-        UserOpenFundActivity fund = OpenFundActivityService.instance.findFund(user.getId());
-        Assertion.notNull(fund, RPCErrorType.ErrorDataError, "user %d has no fund");
-
+        UserOpenFundActivity fund = OpenFundActivityService.instance.claim(user, request == null ? null : request.level);
         OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActById(fund.getActivityId());
-        Assertion.notNull(currentAct, RPCErrorType.ErrorActivityNoExists, "user %d has no fund activity %d", user.getId(), fund.getActivityId());
-
-        int cityLevel = CityService.instance.getCityLevel(user.getId());
-
-        for (OpenFundActivityRewardConf conf : currentAct.getRulesList()) {
-            if (conf.getLevel() != request.level || fund.getLevels().contains(request.level))
-                continue;
-            Assertion.isTrue(cityLevel >= request.level, RPCErrorType.ErrorDataError, " user %d city level limit");
-            fund.addCityLevel(request.level);
-            OpenFundActivityService.instance.updateFund(fund);
-            RewardService.getInstance().giveRewards(user, conf.getReward());
-        }
         CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());
 
         boolean allFinish = true;

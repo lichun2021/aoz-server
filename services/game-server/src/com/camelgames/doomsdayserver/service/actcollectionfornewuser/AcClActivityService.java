@@ -4,6 +4,12 @@ import java.text.MessageFormat;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import com.camelgames.doomsdayserver.GameUtility;
+import com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger;
 
 import com.camelgames.Assertion;
 import com.camelgames.doomsdayserver.GameEnums;
@@ -114,12 +120,10 @@ public class AcClActivityService {
     }
 
     public UserAcClTaskAct getUserConnectLineActByUid(long userId) {
-        List<UserAcClTaskAct> userActs = storageManager.query(UserAcClTaskAct.class, userId);
-        for (UserAcClTaskAct t : userActs) {
-            return t;
-        }
-        return null;
+        AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
+        return current == null ? null : getUserConnectLineAct(userId, current);
     }
+
     public UserAcClTaskAct getUserConnectLineAct(long userId, AcClActivityConf actConf) {
         List<UserAcClTaskAct> userActs = storageManager.query(UserAcClTaskAct.class, userId);
         for (UserAcClTaskAct t : userActs) {
@@ -218,7 +222,7 @@ public class AcClActivityService {
         userAct.setTasks(taskDatas);
         userAct.setActId(actConf.getBase().getId());
         userAct.setStart(Time.nowInt() );
-        userAct.setEnd(userAct.getStart()+ actConf.getDurationSecs());
+        userAct.setEnd(Math.min(userAct.getStart() + actConf.getDurationSecs(), actConf.getBase().getEndTime()));
 
         //检查合集先开始,连线后登录的模式,初始化连线的开始时间
         UserActCollectionData userActCollectionData = ActCollectionService.instance.queryUserActByUid(userId);
@@ -278,11 +282,8 @@ public class AcClActivityService {
     }
 
     public UserAcClLineData getUserConnectLineLineByUid(long userId) {
-        List<UserAcClLineData> userLines = storageManager.query(UserAcClLineData.class, userId);
-        for (UserAcClLineData l : userLines) {
-            return l;
-        }
-        return null;
+        AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
+        return current == null ? null : getUserConnectLineLine(userId, current);
     }
 
     public UserAcClLineData getOrCreateUserConnectLineLine(long userId, AcClActivityConf actConf) {
@@ -295,8 +296,8 @@ public class AcClActivityService {
         UserAcClLineData userLineData = new UserAcClLineData();
         userLineData.setUserId(userId);
         List<Integer> lineDatas = Lists.newArrayList();
-        for (Map.Entry<Integer, AcClLineConf> e : actConf.getLineMap().entrySet()) {
-            lineDatas.add(e.getKey());
+        for (AcClLineConf line : actConf.getLineConfList()) {
+            lineDatas.add(line.getId());
             lineDatas.add(0);
         }
 
@@ -360,7 +361,7 @@ public class AcClActivityService {
         userAcClTaskAct= AcClActivityService.instance.getUserConnectLineAct(user.getId(), acClActivityConf);
         int now = Time.nowInt();
         //检查是不是活动结束了还有没有领取的连线星级奖励数据
-        if(userAcClTaskAct!=null && userAcClTaskAct.getEnd() < now){
+        if(userAcClTaskAct!=null && userAcClTaskAct.getEnd() <= now){
             UserAcClLineData userAcClLineData = AcClActivityService.instance.getUserConnectLineLine(user.getId(), acClActivityConf);
             if(userAcClLineData !=null) {
                 List<ViewStarLvlRwd> starLvlRwd = AcClActivityService.instance.checkStarRwds(userAcClLineData, acClActivityConf);
@@ -377,6 +378,7 @@ public class AcClActivityService {
                             LoggerService.debug("userAcClLineData no lineConf exists.uid={}, userName={}, lineId={}", user.getId(), user.getName(), r.lvl);
 
                         }
+                        OpeningEventLedger.reserve(user.getId(), acClActivityConf.getBase().getId(), "star", r.lvl);
                         userAcClLineData.getLvlRwds().add(r.lvl);
                         needUpdate = true;
 
@@ -460,7 +462,7 @@ public class AcClActivityService {
 
         UserAcClTaskAct userAct = this.getOrCreateUserConnectLineAct(userId, actConf);
 
-        if (userAct != null && Time.nowInt() > userAct.getEnd()) {
+        if (userAct != null && Time.nowInt() >= userAct.getEnd()) {
             LoggerService.debug("act collection connect line is finished, return ");
             return;
         }
@@ -586,20 +588,36 @@ public class AcClActivityService {
         return false;
     }
 
-    private int calStar(UserAcClLineData userLine) {
-        int size = userLine.getLineIds().size();
-        int num = 0;
-        for (int idx = 0; idx < size; idx += 2) {
-            if (userLine.getLineIds().get(idx + 1) == 1) {
-                num += 1;
-            }
+    private int calStar(UserAcClLineData line, AcClActivityConf conf) {
+        Set<Integer> completed = new HashSet<>();
+        List<Integer> ids = line.getLineIds();
+        for (int i = 0; i + 1 < ids.size(); i += 2) {
+            if (conf.getLineMap().containsKey(ids.get(i)) && ids.get(i + 1) == 1) completed.add(ids.get(i));
         }
-        return num;
+        return completed.size();
+    }
+
+    private UserAcClTaskAct lockTask(long uid, AcClActivityConf conf) {
+        List<UserAcClTaskAct> rows = OpeningEventLedger.transaction(uid).query(
+                "SELECT * FROM user_accl_task_act WHERE user_id=? AND act_id=? FOR UPDATE",
+                new Object[]{uid, conf.getBase().getId()}, (RowMapper) (rs, index) -> {
+                    UserAcClTaskAct task = new UserAcClTaskAct();
+                    task.processRow(rs);
+                    return task;
+                });
+        int now = Time.nowInt();
+        Assertion.isTrue(rows.size() == 1 && conf.getBase().isValid() && now < conf.getBase().getEndTime()
+                && rows.get(0).getStart() <= now && now < rows.get(0).getEnd(),
+                RPCErrorType.ErrorDataError, "Connect activity unavailable");
+        return rows.get(0);
     }
 
     public List<ViewStarLvlRwd> checkStarRwds(UserAcClLineData UserAcClLineData, AcClActivityConf actConf) {
 
-        int starNum = this.calStar(UserAcClLineData);
+        int starNum = this.calStar(UserAcClLineData, actConf);
+        List claimed = storageManager.getDbTool().getJdbcTemplate().queryForList(
+                "SELECT tier FROM opening_event_claim WHERE user_id=? AND activity_id=? AND reward_kind='star'",
+                new Object[]{UserAcClLineData.getUserId(), actConf.getBase().getId()}, Integer.class);
 
         List<ViewStarLvlRwd> list = Lists.newArrayList();
         for (Map.Entry<Integer, AcClProcessConf> ent : actConf.getProcessMap().entrySet()) {
@@ -609,7 +627,7 @@ public class AcClActivityService {
             if (starNum >= ent.getKey()) {
                 view.status = 1;
             }
-            if (UserAcClLineData.hasRewardLvl(ent.getValue().getNum())) {
+            if (UserAcClLineData.hasRewardLvl(ent.getValue().getNum()) || claimed.contains(ent.getKey())) {
                 view.status = 2;
             }
             list.add(view);
@@ -620,11 +638,14 @@ public class AcClActivityService {
     }
 
     public List<Reward> takeTaskReward(List<Integer> takeIds, UserInfo user, UserAcClTaskAct userTask, AcClActivityConf actConf) {
+        userTask.setTasks(lockTask(user.getId(), actConf).getTasks());
+        Assertion.isTrue(takeIds != null && !takeIds.isEmpty(), RPCErrorType.ErrorDataError, "Missing task");
         List<Integer> userTaskArrs = userTask.getTasks();
 
         int userTaskArrsSize = userTaskArrs.size();
         List<Reward> allRwds = Lists.newArrayList();
         for (Integer takeId : takeIds) {
+            boolean found = false;
             for (int i = 0; i < userTaskArrsSize; i += 3) {
                 Integer userTaskId = userTaskArrs.get(i);
                 Integer userTaskState = userTaskArrs.get(i + 1);
@@ -634,14 +655,18 @@ public class AcClActivityService {
                     AcClTaskConf taskConf = actConf.getTaskMap().get(takeId);
 
                     Assertion.isTrue(taskConf != null, RPCErrorType.ErrorDataError, "user %d taskId %d no conf", userTask.getUserId(), takeId);
+                    found = true;
+                    OpeningEventLedger.reserve(user.getId(), actConf.getBase().getId(), "task", takeId);
                     allRwds = RewardUtil.combine(allRwds, taskConf.getRwds());
 
                     userTaskArrs.set(i + 1, GameEnums.BlackFridayTaskStateEnum.GET_REWARD.id());
                 }
             }
+            Assertion.isTrue(found, RPCErrorType.ErrorDataError, "Unknown task");
         }
 
-        RewardService.getInstance().giveRewards(user, allRwds);
+        Assertion.isTrue(RewardService.getInstance().giveRewards(user, allRwds), RPCErrorType.ErrorDataError,
+                "Task reward failed");
         this.storageManager.update(userTask);
 
         CommonResponse.getMessage(user.getId()).getUpdate().actTips = ActivityTipService.getTips(user.getId());
@@ -649,21 +674,32 @@ public class AcClActivityService {
         return allRwds;
     }
 
-    public List<Reward> takeStarReward(int starNum, UserInfo user, UserAcClLineData UserAcClLineData, AcClActivityConf actConf) {
-        AcClProcessConf progressConf = actConf.getProcessMap().get(starNum);
-        Assertion.isTrue(progressConf != null, RPCErrorType.ErrorDataError, "user %d progressConf %d no conf", UserAcClLineData.getUserId(), starNum);
-        List<Integer> lvlRwds = UserAcClLineData.getLvlRwds();
-
-        Assertion.isTrue(!lvlRwds.contains(starNum), RPCErrorType.ErrorDataError, "user %d progressConf %d has already getted", UserAcClLineData.getUserId(), starNum);
-
-        lvlRwds.add(starNum);
-        RewardService.getInstance().giveRewards(user, progressConf.getRwds());
-
-        this.storageManager.update(UserAcClLineData);
-
-        CommonResponse.getMessage(user.getId()).getUpdate().actTips = ActivityTipService.getTips(user.getId());
-
-        return progressConf.getRwds();
+    public List<Reward> takeStarReward(int starNum, UserInfo user, AcClActivityConf actConf) {
+        long uid = user.getId();
+        long period = actConf.getBase().getId();
+        UserAcClTaskAct task = lockTask(uid, actConf);
+        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+        List<UserAcClLineData> lines = db.query(
+                "SELECT * FROM user_accl_line_data WHERE user_id=? AND act_id=? FOR UPDATE",
+                new Object[]{uid, period}, (RowMapper) (rs, index) -> {
+                    UserAcClLineData line = new UserAcClLineData();
+                    line.processRow(rs);
+                    return line;
+                });
+        AcClProcessConf progress = actConf.getProcessMap().get(starNum);
+        Assertion.isTrue(progress != null && starNum > 0 && lines.size() == 1 && Time.nowInt() < task.getEnd(),
+                RPCErrorType.ErrorDataError, "Invalid or expired star tier");
+        UserAcClLineData line = lines.get(0);
+        Assertion.isTrue(!line.hasRewardLvl(starNum) && calStar(line, actConf) >= starNum,
+                RPCErrorType.ErrorDataError, "Star reward unavailable");
+        OpeningEventLedger.reserve(uid, period, "star", starNum);
+        line.getLvlRwds().add(starNum);
+        db.update("UPDATE user_accl_line_data SET lvl_rwds=? WHERE id=?",
+                new Object[]{GameUtility.convertListToString(line.getLvlRwds()), line.getId()});
+        Assertion.isTrue(RewardService.getInstance().giveRewards(user, progress.getRwds()),
+                RPCErrorType.ErrorDataError, "Star reward failed");
+        CommonResponse.getMessage(uid).getUpdate().actTips = ActivityTipService.getTips(uid);
+        return progress.getRwds();
     }
 
     public void addConnectLineTaskComLog(long userId, AcClActivityConf actConf, int taskId) {

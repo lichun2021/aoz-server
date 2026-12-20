@@ -3,7 +3,10 @@ package com.camelgames.doomsdayserver.gameplay13885;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import com.camelgames.Assertion;
+import com.camelgames.rpc.RPCErrorType;
+import com.camelgames.doomsdayserver.GameStorageManager;
+import com.camelgames.doomsdayserver.bean.PaymentOrder;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -19,7 +22,6 @@ import com.camelgames.doomsdayserver.messagepack.messages.view.ViewFirstPurchase
 import com.camelgames.doomsdayserver.service.AOZCoinPayService;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.RewardService;
-import com.camelgames.tools.ApplicationBeanFactory;
 
 /**
  * AOZ 1.3.885 Official KaiDiNew (3100 最佳拍档 凯蒂3日首充) Service.
@@ -32,25 +34,13 @@ public class FirstPurchaseKaidiService {
     public static final long KAIDI_NEW_ACTIVITY_ID = 9100030L;
     public static final int KAIDI_NEW_PAY_GID = 10001;
 
-    private final ConcurrentHashMap<Long, Object> userLocks = new ConcurrentHashMap<Long, Object>();
-
-    private Object lockFor(long userId) {
-        Object lock = userLocks.get(userId);
-        if (lock == null) {
-            Object created = new Object();
-            Object prev = userLocks.putIfAbsent(userId, created);
-            lock = (prev != null) ? prev : created;
-        }
-        return lock;
-    }
-
-    private JdbcTemplate jdbc() {
-        JdbcTemplate tpl = (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
-        if (tpl == null) {
-            throw new IllegalStateException("Spring bean 'jdbcTemplate' is not initialized");
-        }
-        return tpl;
-    }
+    private static final String VERIFIED =
+            " FROM user_first_purchase_kaidi k JOIN opening_event_order e ON e.user_id=k.user_id"
+            + " AND e.activity_id=? AND e.gid=? AND e.paid_at IS NOT NULL AND k.buy_time=e.paid_at DIV 1000"
+            + " JOIN payment_order p ON p.id=e.order_pk AND p.user_id=e.user_id AND p.gid=e.gid"
+            + " WHERE k.user_id=? AND k.buy_status=1 AND p.payment_type=? AND LENGTH(p.source_order_id)>0"
+            + " AND ((p.status=2 AND p.payment_channel<>'sandbox' AND p.source<>'sandbox_test')"
+            + " OR (? AND p.status=3 AND p.payment_channel='sandbox' AND p.source='sandbox_test'))";
 
     public static class KaidiState {
         public long userId;
@@ -89,36 +79,36 @@ public class FirstPurchaseKaidiService {
         return list;
     }
 
-    private KaidiState loadOrCreate(long userId) {
-        JdbcTemplate tpl = jdbc();
-        List<Map<String, Object>> rows = tpl.queryForList(
-                "SELECT buy_status, buy_time, claimed_mask FROM user_first_purchase_kaidi WHERE user_id = ?",
-                new Object[] { userId });
+    private KaidiState load(long userId, boolean lock) {
+        JdbcTemplate db = lock ? OpeningEventLedger.transaction(userId)
+                : GameStorageManager.getInstance().getDbTool().getJdbcTemplate();
+        List<Map<String, Object>> rows = db.queryForList("SELECT k.buy_time,k.claimed_mask" + VERIFIED
+                + (lock ? " FOR UPDATE" : ""), new Object[] {KAIDI_NEW_ACTIVITY_ID, KAIDI_NEW_PAY_GID,
+                        userId, PaymentType.KaiDiNew.id(), SandboxPayment13885Service.isEnabled()});
         KaidiState st = new KaidiState();
         st.userId = userId;
-        if (rows != null && !rows.isEmpty()) {
-            Map<String, Object> r = rows.get(0);
-            st.buyStatus = ((Number) r.get("buy_status")).intValue();
-            st.buyTime = ((Number) r.get("buy_time")).longValue();
-            st.claimedMask = ((Number) r.get("claimed_mask")).intValue();
-        } else {
-            long now = System.currentTimeMillis() / 1000L;
-            tpl.update(
-                    "INSERT INTO user_first_purchase_kaidi (user_id, buy_status, buy_time, claimed_mask, updated_at) " +
-                    "VALUES (?, 0, 0, 0, ?) ON DUPLICATE KEY UPDATE user_id = user_id",
-                    new Object[] { userId, now });
+        if (rows.size() == 1) {
+            st.buyStatus = 1;
+            st.buyTime = ((Number) rows.get(0).get("buy_time")).longValue();
+            st.claimedMask = ((Number) rows.get(0).get("claimed_mask")).intValue();
         }
         return st;
     }
 
-    private void save(KaidiState st) {
-        long now = System.currentTimeMillis() / 1000L;
-        jdbc().update(
-                "INSERT INTO user_first_purchase_kaidi (user_id, buy_status, buy_time, claimed_mask, updated_at) " +
-                "VALUES (?, ?, ?, ?, ?) " +
-                "ON DUPLICATE KEY UPDATE buy_status = VALUES(buy_status), buy_time = VALUES(buy_time), " +
-                "claimed_mask = VALUES(claimed_mask), updated_at = VALUES(updated_at)",
-                new Object[] { st.userId, st.buyStatus, st.buyTime, st.claimedMask, now });
+    // Called only after the sandbox order has been validated and marked settled in this transaction.
+    // A production channel must bind its own verified 133 order before exposing any entitlement.
+    List<Reward> activateSandbox(UserInfo user, PaymentOrder order) {
+        long uid = user.getId();
+        long now = System.currentTimeMillis();
+        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+        db.update("INSERT INTO user_first_purchase_kaidi(user_id,updated_at) VALUES(?,?)"
+                + " ON DUPLICATE KEY UPDATE user_id=user_id", new Object[]{uid, now / 1000});
+        int rows = db.update("UPDATE user_first_purchase_kaidi SET buy_time=?,buy_status=1,updated_at=?"
+                + " WHERE user_id=? AND buy_status=0 AND claimed_mask=0",
+                new Object[]{now / 1000, now / 1000, uid});
+        Assertion.isTrue(rows == 1, RPCErrorType.ErrorPackageExist, "First purchase already used");
+        OpeningEventLedger.settle(order, KAIDI_NEW_ACTIVITY_ID, now);
+        return takeDayReward(user, 1);
     }
 
     private int unlockedDays(KaidiState st) {
@@ -126,63 +116,50 @@ public class FirstPurchaseKaidiService {
             return 0;
         }
         long nowSec = System.currentTimeMillis() / 1000L;
-        if (st.buyTime <= 0 || nowSec <= st.buyTime) {
-            return 1;
+        if (st.buyTime <= 0 || nowSec < st.buyTime) {
+            return 0;
         }
         long elapsedDays = (nowSec - st.buyTime) / 86400L;
         return (int) Math.min(3L, 1L + elapsedDays);
     }
 
     public PanelResult queryPanel(UserInfo user) {
-        synchronized (lockFor(user.getId())) {
-            KaidiState st = loadOrCreate(user.getId());
-            int unlocked = unlockedDays(st);
-            PanelResult res = new PanelResult();
-            res.buyStatus = st.buyStatus;
-            res.rebate = OFFICIAL_REBATE;
-            for (int day = 1; day <= 3; day++) {
-                ViewStageReward stage = new ViewStageReward();
-                boolean claimed = ((st.claimedMask >> (day - 1)) & 1) != 0;
-                if (claimed) {
-                    stage.status = 2;
-                } else if (st.buyStatus == 1 && day <= unlocked) {
-                    stage.status = 1;
-                } else {
-                    stage.status = 0;
-                }
-                stage.rewards = getDayRewards(day);
-                res.stages.add(stage);
+        KaidiState st = load(user.getId(), false);
+        int unlocked = unlockedDays(st);
+        PanelResult res = new PanelResult();
+        res.buyStatus = st.buyStatus;
+        res.rebate = OFFICIAL_REBATE;
+        for (int day = 1; day <= 3; day++) {
+            ViewStageReward stage = new ViewStageReward();
+            boolean claimed = ((st.claimedMask >> (day - 1)) & 1) != 0;
+            if (claimed) {
+                stage.status = 2;
+            } else if (st.buyStatus == 1 && day <= unlocked) {
+                stage.status = 1;
+            } else {
+                stage.status = 0;
             }
-            return res;
+            stage.rewards = getDayRewards(day);
+            res.stages.add(stage);
         }
+        return res;
     }
 
     public List<Reward> takeDayReward(UserInfo user, int day) {
-        if (day < 1 || day > 3) {
-            return new ArrayList<Reward>();
-        }
-        synchronized (lockFor(user.getId())) {
-            KaidiState st = loadOrCreate(user.getId());
-            if (st.buyStatus == 0) {
-                // Local debug / non-SDK fallback: unlock purchase cleanly when explicitly claimed
-                st.buyStatus = 1;
-                st.buyTime = System.currentTimeMillis() / 1000L;
-            }
-            int bit = 1 << (day - 1);
-            if ((st.claimedMask & bit) != 0) {
-                return new ArrayList<Reward>();
-            }
-            if (day > unlockedDays(st)) {
-                return new ArrayList<Reward>();
-            }
-            List<Reward> rewards = getDayRewards(day);
-            RewardService.getInstance().giveRewards(user, rewards);
-            st.claimedMask |= bit;
-            save(st);
-            LoggerService.info("[KaiDiNew] TakeFirstPurchaseRwd uid={} day={} mask={}",
-                    user.getId(), day, st.claimedMask);
-            return rewards;
-        }
+        Assertion.isTrue(day >= 1 && day <= 3, RPCErrorType.ErrorDataError, "Invalid reward day");
+        long uid = user.getId();
+        KaidiState st = load(uid, true);
+        Assertion.isTrue(st.buyStatus == 1 && day <= unlockedDays(st), RPCErrorType.ErrorDataError, "Reward locked");
+        int bit = 1 << (day - 1);
+        int changed = OpeningEventLedger.transaction(uid).update(
+                "UPDATE user_first_purchase_kaidi SET claimed_mask=claimed_mask | ?,updated_at=UNIX_TIMESTAMP()"
+                + " WHERE user_id=? AND buy_status=1 AND (claimed_mask & ?)=0",
+                new Object[]{bit, uid, bit});
+        Assertion.isTrue(changed == 1, RPCErrorType.ErrorDataError, "Reward already claimed");
+        List<Reward> rewards = getDayRewards(day);
+        Assertion.isTrue(RewardService.getInstance().giveRewards(user, rewards), RPCErrorType.ErrorDataError,
+                "First purchase reward failed");
+        return rewards;
     }
 
     /**
@@ -192,6 +169,7 @@ public class FirstPurchaseKaidiService {
         if (user == null) {
             return null;
         }
+        if ((load(user.getId(), false).claimedMask & 7) == 7) return null;
         ViewFirstPurchasePayment view = new ViewFirstPurchasePayment();
         view.gid = KAIDI_NEW_PAY_GID;
         String ch = PaymentConfManager.instance.getPaymentChannel(user.getLoginChannel());
@@ -215,9 +193,7 @@ public class FirstPurchaseKaidiService {
         }
         KaidiState st;
         try {
-            synchronized (lockFor(user.getId())) {
-                st = loadOrCreate(user.getId());
-            }
+            st = load(user.getId(), false);
         } catch (Exception e) {
             LoggerService.error("[KaiDiNew] buildKaiDiNewExhibitionItem load failed uid=" + user.getId(), e);
             return null;
@@ -247,8 +223,8 @@ public class FirstPurchaseKaidiService {
             item.desc = "獲得極品副官凱蒂\n屬性：降低敵軍攻擊，打擊敵軍主力部隊";
             item.content = "新指揮官禮包";
         } else {
-            item.title = "New Commander Pack - Katie";
-            item.desc = "Get Elite Officer Katie\nEffect: Reduces enemy Attack and strikes main enemy forces";
+            item.title = "New Commander Pack - Cattie";
+            item.desc = "Get Elite Officer Cattie\nEffect: Reduces enemy Attack and strikes main enemy forces";
             item.content = "New Pack";
         }
         return item;
@@ -260,10 +236,7 @@ public class FirstPurchaseKaidiService {
     public List<Long> getKaiDiNewActTips(long userId) {
         List<Long> list = new ArrayList<Long>();
         try {
-            KaidiState st;
-            synchronized (lockFor(userId)) {
-                st = loadOrCreate(userId);
-            }
+            KaidiState st = load(userId, false);
             if (st.buyStatus != 1) {
                 return list;
             }

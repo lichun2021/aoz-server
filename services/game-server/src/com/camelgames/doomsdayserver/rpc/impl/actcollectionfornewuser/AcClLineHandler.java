@@ -41,10 +41,11 @@ public class AcClLineHandler {
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d , act collection connect line act conf error", user.getId());
 
 
-        UserAcClTaskAct userAct = AcClActivityService.instance.getOrCreateUserConnectLineAct(user.getId(), actConf);
+        UserAcClTaskAct userAct = AcClActivityService.instance.getUserConnectLineAct(user.getId(), actConf);
 
-        UserAcClLineData userLineData = AcClActivityService.instance.getOrCreateUserConnectLineLine(user.getId(), actConf);
+        UserAcClLineData userLineData = AcClActivityService.instance.getUserConnectLineLine(user.getId(), actConf);
 
+        Assertion.isTrue(userAct != null && userLineData != null, RPCErrorType.ErrorDataError, "Not participating");
         List<UserConnectTaskView> cvs = Lists.newArrayList();
         int size = userAct.getTasks().size();
         for (int i = 0; i < size; i += 3) {
@@ -111,13 +112,6 @@ public class AcClLineHandler {
         resp.curStage = userAct.getCurStage();
         resp.lastStage = userAct.getLastStage() == 0?userAct.getCurStage():userAct.getLastStage();
 
-        if(userAct.getCurStage() != userAct.getLastStage()) {
-            userAct.setLastStage(userAct.getCurStage());
-            //下发完成后更新上次的stage值
-            AcClActivityService.instance.getStorageManager().update(userAct);
-        }
-
-
         return resp;
     }
 
@@ -129,7 +123,7 @@ public class AcClLineHandler {
 
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d takeTaskRwd, act collection connect line act conf error", user.getId());
 
-        UserAcClTaskAct userTask = AcClActivityService.instance.getOrCreateUserConnectLineAct(user.getId(), actConf);
+        UserAcClTaskAct userTask = AcClActivityService.instance.getUserConnectLineAct(user.getId(), actConf);
 
         Assertion.isTrue(userTask != null, RPCErrorType.ErrorDataError, "user %d takeTaskRwd, act collection connect line user task  error", user.getId());
 
@@ -152,11 +146,9 @@ public class AcClLineHandler {
 
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d takeTaskRwd, act collection connect line act conf error", user.getId());
 
-        UserAcClLineData userStar = AcClActivityService.instance.getOrCreateUserConnectLineLine(user.getId(), actConf);
-
-        Assertion.isTrue(userStar != null, RPCErrorType.ErrorDataError, "user %d takeStarRwd, act collection connect line user star  error", user.getId());
+        Assertion.isTrue(request != null && request.num != null, RPCErrorType.ErrorDataError, "Missing star tier");
         RPCAcTakeConnectStarRwd.Response resp = new RPCAcTakeConnectStarRwd.Response();
-        List<Reward> takeRwds = AcClActivityService.instance.takeStarReward(request.num, user, userStar, actConf);
+        List<Reward> takeRwds = AcClActivityService.instance.takeStarReward(request.num, user, actConf);
         resp.rwds = takeRwds;
         return resp;
     }

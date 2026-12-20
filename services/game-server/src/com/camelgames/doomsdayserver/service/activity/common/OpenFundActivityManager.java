@@ -14,8 +14,6 @@ import com.camelgames.doomsdayserver.bean.activity.common.OpenFundActivityConf.O
 import com.camelgames.doomsdayserver.bean.activity.user.UserOpenFundActivity;
 import com.camelgames.doomsdayserver.messagepack.messages.activity.ActivityExhibitionItem;
 import com.camelgames.doomsdayserver.rpc.CommonResponse;
-import com.camelgames.doomsdayserver.schedule.ClearOpenActEvent;
-import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.OpenFundActivityService;
 import com.camelgames.doomsdayserver.service.activity.ActivityManager;
@@ -50,7 +48,7 @@ public class OpenFundActivityManager extends ActivityManager {
         OpenFundActivityConf conf = new OpenFundActivityConf(newConf);
         boolean isExist = false;
         for (int i = 0; i < activityList.size(); i++) {
-            if (activityList.get(i).getId() == newConf.getId()) {
+            if (activityList.get(i).getId() == newConf.getId().longValue()) {
                 activityList.set(i, conf);
                 isExist = true;
                 break;
@@ -84,7 +82,7 @@ public class OpenFundActivityManager extends ActivityManager {
     @Override
     public int getActivityLeftProcess(long userId, long activityId) {
         OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActById(activityId);
-        if (currentAct == null) {
+        if (currentAct == null || currentAct != getCurrConf()) {
             LoggerService.debug("OpenFundActivityConf is null, uid:{}, actId:{}", userId, activityId);
             return 0;
         }
@@ -98,7 +96,8 @@ public class OpenFundActivityManager extends ActivityManager {
     }
     public OpenFundActivityConf getCurrConf() {
         for (OpenFundActivityConf conf : activityList) {
-            if (conf.getBase().isValid()) {
+            if (conf.getBase().isEnable() && conf.getBase().getStatus() == GameEnums.ActivityStatus.Valid
+                    && conf.getBase().isValid() && Time.nowLong() < conf.getBase().getEndTime() * 1000L) {
                 return conf;
             }
         }
@@ -118,12 +117,8 @@ public class OpenFundActivityManager extends ActivityManager {
     }
 
     public OpenFundActivityConf getActByCreateTime(int createTime) {
-        for (OpenFundActivityConf act : activityList) {
-            if (act.isStarted() && createTime * Time.Second <= Time.nowLong() && Time.nowLong() <= createTime * Time.Second + 7 * Time.Day) {
-                return act;
-            }
-        }
-        return null;
+        long age = Time.nowLong() - createTime * 1000L;
+        return age >= 0 && age < 7L * Time.Day ? getCurrConf() : null;
     }
 
     public OpenFundActivityConf getActById(long id) {
@@ -136,13 +131,8 @@ public class OpenFundActivityManager extends ActivityManager {
     }
 
     public ActivityExhibitionItem getCurrentActItem(UserInfo user) {
-        UserOpenFundActivity fund = OpenFundActivityService.instance.findFund(user.getId());
-        if (fund == null){
-            OpenFundActivityService.instance.processLogin(user);
-            fund = OpenFundActivityService.instance.findFund(user.getId());
-        }
-        if (fund == null){
-            //LoggerService.debug("XXXXXY fund is null:{}-{}", user.getId(), user.getName());
+        UserOpenFundActivity fund = OpenFundActivityService.instance.available(user);
+        if (fund == null) {
             return null;
         }
         OpenFundActivityConf act = this.getActById(fund.getActivityId());
@@ -164,25 +154,13 @@ public class OpenFundActivityManager extends ActivityManager {
         }
 
         ActivityExhibitionItem item = act.toExhibitonItem(user.getLanguage());
+        if (item == null) return null;
         if (fund.getGid() > 0) {
             item.hideFundEndTime = 1;
-            item.endTime = (int) ((Time.nowLong() + Time.Week * 20) / Time.Second);
+            item.endTime = act.getBase().getEndTime();
         } else {
-            int endTime = (int) ((fund.getEnterTime() + act.getFinishHour() * Time.Hour) / Time.Second);
-            if (Time.nowInt() >= endTime) {
-                //LoggerService.debug("XXXXXY fund is OUT OF DATE:{}-{}-fundId:{}, fund.getEnterTime():{}, act.getFinishHour():{}, fundEndTime:{}, now:{}",
-                        //user.getId(), user.getName(), fund.getActivityId(), fund.getEnterTime(),act.getFinishHour(), endTime, Time.nowInt());
-
-                return null;
-            }
-            item.endTime = (int) ((fund.getEnterTime() + act.getFinishHour() * Time.Hour) / Time.Second);
+            item.endTime = OpenFundActivityService.instance.purchaseEnd(user, fund, act) / 1000L;
         }
-
-        //LoggerService.debug("XXXXXY fund is ADD ACT_EX ITEM:{}-{}-fundId:{}, fund.getEnterTime():{}, act.getFinishHour():{}, now:{}",
-                //user.getId(), user.getName(), fund.getActivityId(), fund.getEnterTime(),act.getFinishHour(), Time.nowInt());
-
-        ScheduleEventManager.instance.submit(new ClearOpenActEvent(user.getId(), fund.getActivityId(), item.endTime * Time.Second));
         return item;
     }
-
 }

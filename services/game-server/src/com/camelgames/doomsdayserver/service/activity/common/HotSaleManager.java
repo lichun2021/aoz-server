@@ -257,6 +257,8 @@ public class HotSaleManager extends ActivityManager {
             this.minLvl = row.getInt("min_lvl", -1);
             this.maxLvl = row.getInt("max_lvl", -1);
             this.specialItem = row.getInt("special_item");
+            // The special whole-lot client displays and sends maxCount in units, including old XML.
+            if (specialItem == 1) this.count = 1;
         }
 
         public long getActivityId() {
@@ -369,7 +371,7 @@ public class HotSaleManager extends ActivityManager {
     }
 
     public void buyHotSaleItem(UserInfo user, long activityId, int itemId, int buyCount) {
-        if (buyCount < 0 || buyCount > 10000) {
+        if (buyCount <= 0 || buyCount > 10000) {
             throw RPCExceptions.unknow();
         }
         HotSaleConf conf = getConf(activityId, itemId);

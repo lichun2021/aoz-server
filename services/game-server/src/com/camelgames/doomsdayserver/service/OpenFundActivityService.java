@@ -1,6 +1,15 @@
 package com.camelgames.doomsdayserver.service;
 
+import com.camelgames.Assertion;
+import com.camelgames.doomsdayserver.GameEnums.PaymentType;
 import com.camelgames.doomsdayserver.GameStorageManager;
+import com.camelgames.doomsdayserver.bean.PaymentOrder;
+import com.camelgames.doomsdayserver.configs.PaymentConf;
+import com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger;
+import com.camelgames.rpc.RPCErrorType;
+import com.camelgames.rpc.RPCExceptions;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.activity.common.OpenFundActivityConf;
@@ -31,61 +40,129 @@ public class OpenFundActivityService {
         this.storageManager = storageManager;
     }
 
-    public void createFund(UserOpenFundActivity fund) {
-        this.storageManager.create(fund);
+    private JdbcTemplate db() {
+        return storageManager.getDbTool().getJdbcTemplate();
     }
 
-    public void updateFund(UserOpenFundActivity fund) {
-        this.storageManager.update(fund);
-    }
-
-    public void deleteFund(UserOpenFundActivity fund) {
-        this.storageManager.delete(fund);
-    }
+    private static final RowMapper FUND = (rs, index) -> {
+        UserOpenFundActivity fund = new UserOpenFundActivity();
+        fund.processRow(rs);
+        return fund;
+    };
 
     public List<UserOpenFundActivity> findFunds(long userId) {
-        return this.storageManager.query(UserOpenFundActivity.class, userId);
+        return db().query("SELECT * FROM user_open_fund_activity WHERE user_id=?", new Object[]{userId}, FUND);
+    }
+
+    private UserOpenFundActivity current(long uid, OpenFundActivityConf act, boolean lock) {
+        JdbcTemplate jdbc = lock ? OpeningEventLedger.transaction(uid) : db();
+        List<UserOpenFundActivity> rows = jdbc.query(
+                "SELECT * FROM user_open_fund_activity WHERE user_id=? AND activity_id=?" + (lock ? " FOR UPDATE" : ""),
+                new Object[]{uid, act.getId()}, FUND);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
+    private boolean purchased(UserOpenFundActivity fund, OpenFundActivityConf act) {
+        if (fund == null || fund.getGid() <= 0 || !PaymentConfManager.instance.getFundGids().contains(fund.getGid())) {
+            return false;
+        }
+        // Legacy grants need both the persisted fund and a verified order in this period.
+        return db().queryForInt("SELECT COUNT(*) FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id"
+                + " WHERE p.user_id=? AND p.gid=? AND p.payment_type=? AND p.status IN (2,3,-3)"
+                + " AND p.create_time>=? AND p.create_time<?"
+                + " AND ((e.activity_id=? AND e.user_id=p.user_id AND e.gid=p.gid AND e.paid_at IS NOT NULL)"
+                + " OR (e.order_pk IS NULL AND EXISTS(SELECT 1 FROM payment_record r WHERE r.user_id=p.user_id"
+                + " AND r.gid=p.gid AND r.game_order_id=p.order_id AND (COALESCE(r.package_activity,0)=0 OR r.package_activity=?))))",
+                new Object[]{fund.getUserId(), fund.getGid(), PaymentType.fund.id(), act.getBase().getBeginTime()*1000L,
+                        act.getBase().getEndTime()*1000L, act.getId(), act.getId()}) > 0;
     }
 
     public UserOpenFundActivity findFund(long userId) {
-        List<UserOpenFundActivity> list = this.findFunds(userId);
-        for (UserOpenFundActivity l : list) {
-            return l;
-        }
-        return null;
+        OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
+        if (act == null) return null;
+        UserOpenFundActivity fund = current(userId, act, false);
+        return fund != null && (fund.getGid() == 0 || purchased(fund, act)) ? fund : null;
     }
 
-    public void processLogin(UserInfo user) {
-        OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActByCreateTime(user.getCreateTime());
-        if (currentAct == null) {
-            currentAct = OpenFundActivityManager.instance.getCurrConf();
+    // An unpersisted preview is anchored to account creation, never to the current request.
+    public UserOpenFundActivity available(UserInfo user) {
+        OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
+        if (act == null) return null;
+        UserOpenFundActivity fund = current(user.getId(), act, false);
+        if (fund != null && fund.getGid() > 0) return purchased(fund, act) ? fund : null;
+        if (OpenFundActivityManager.instance.getActByCreateTime(user.getCreateTime()) == null) return null;
+        if (fund == null) {
+            fund = new UserOpenFundActivity();
+            fund.setUserId(user.getId());
+            fund.setActivityId(act.getId());
+            fund.setEnterTime(Math.max(user.getCreateTime(), act.getBase().getBeginTime()) * 1000L);
         }
-        if (currentAct != null) {
-            UserOpenFundActivity fund = this.findFund(user.getId());
-            if (fund == null) {
-                fund = new UserOpenFundActivity();
-                fund.setActivityId(currentAct.getId());
-                fund.setUserId(user.getId());
-                fund.setEnterTime(Time.nowLong());
-                this.createFund(fund);
-            }
-        }
-
-        tryRefreshFundData(user.getId());
+        return fund.getEnterTime() <= Time.nowLong() && Time.nowLong() < purchaseEnd(user, fund, act) ? fund : null;
     }
 
-    public void tryRefreshFundData(long userId) {
-        UserOpenFundActivity fund = this.findFund(userId);
-        if (fund == null || fund.getGid() > 0)
-            return;
-        List<Integer> buys = this.storageManager.getDbTool().getJdbcTemplate().queryForList("select gid from payment_record where gid in (" + GameUtility.convertListToString(
-                PaymentConfManager.instance.getFundGids()) + ") and user_id=" + userId, Integer.class);
-        int gid = buys.size() == 0 ? 0 : buys.get(0);
-        if (fund.getGid() != gid) {
-            fund.setGid(gid);
-            this.updateFund(fund);
-        }
+    public long purchaseEnd(UserInfo user, UserOpenFundActivity fund, OpenFundActivityConf act) {
+        return Math.min(act.getBase().getEndTime()*1000L, Math.min(user.getCreateTime()*1000L + 7L*Time.Day,
+                fund.getEnterTime() + act.getFinishHour()*Time.Hour));
+    }
 
+    public boolean canBuy(UserInfo user, int gid) {
+        PaymentConf config = PaymentConfManager.instance.getFundConfByChannel(user.getLoginChannel());
+        UserOpenFundActivity fund = available(user);
+        return config != null && config.getGid() == gid && fund != null && fund.getGid() == 0;
+    }
+
+    public void bindOrder(UserInfo user, PaymentOrder order) {
+        Assertion.isTrue(order.getUserId() == user.getId() && order.getPaymentType() == PaymentType.fund
+                && canBuy(user, order.getGid()), RPCErrorType.ErrorDataError, "Fund unavailable");
+        UserOpenFundActivity fund = available(user);
+        OpeningEventLedger.transaction(user.getId()).update(
+                "INSERT INTO user_open_fund_activity(user_id,activity_id,enter_time,gid,levels) VALUES(?,?,?,0,'')"
+                + " ON DUPLICATE KEY UPDATE id=id", new Object[]{user.getId(), fund.getActivityId(), fund.getEnterTime()});
+        OpeningEventLedger.bind(order, fund.getActivityId());
+    }
+
+    // A verified callback may arrive after the purchase window, but cannot attach to another period.
+    public long settle(UserInfo user, PaymentOrder order) {
+        long uid = user.getId();
+        OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
+        Assertion.isTrue(act != null && order.getUserId() == uid && order.getPaymentType() == PaymentType.fund
+                && order.getStatus() == 1 && PaymentConfManager.instance.getFundGids().contains(order.getGid()),
+                RPCErrorType.ErrorDataError, "Invalid fund receipt");
+        UserOpenFundActivity fund = current(uid, act, true);
+        Assertion.isTrue(fund != null && fund.getGid() == 0 && order.getCreateTime() >= fund.getEnterTime()
+                && order.getCreateTime() >= Math.max(user.getCreateTime(), act.getBase().getBeginTime()) * 1000L
+                && order.getCreateTime() <= Time.nowLong() && order.getCreateTime() < purchaseEnd(user, fund, act),
+                RPCErrorType.ErrorDataError, "Invalid fund period");
+        int matches = db().queryForInt("SELECT COUNT(*) FROM payment_order WHERE id=? AND user_id=? AND gid=?"
+                + " AND order_id=? AND payment_type=? AND create_time=? AND status=1",
+                new Object[]{order.getId(), uid, order.getGid(), order.getOrderId(), PaymentType.fund.id(), order.getCreateTime()});
+        Assertion.isTrue(matches == 1, RPCErrorType.ErrorDataError, "Unverified fund order");
+        OpeningEventLedger.settle(order, act.getId(), Time.nowLong());
+        int rows = db().update("UPDATE user_open_fund_activity SET gid=? WHERE id=? AND gid=0",
+                new Object[]{order.getGid(), fund.getId()});
+        Assertion.isTrue(rows == 1, RPCErrorType.ErrorDataError, "Fund already settled");
+        return act.getId();
+    }
+
+    public UserOpenFundActivity claim(UserInfo user, Integer level) {
+        long uid = user.getId();
+        OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
+        Assertion.isTrue(act != null && level != null, RPCErrorType.ErrorDataError, "Invalid fund request");
+        UserOpenFundActivity fund = current(uid, act, true);
+        Assertion.isTrue(purchased(fund, act) && !fund.getLevels().contains(level),
+                RPCErrorType.ErrorDataError, "Fund unavailable or already claimed");
+        for (OpenFundActivityRewardConf conf : act.getRulesList()) {
+            if (conf.getLevel() != level) continue;
+            Assertion.isTrue(CityService.instance.getCityLevel(uid) >= level, RPCErrorType.ErrorDataError, "City level");
+            OpeningEventLedger.reserve(uid, act.getId(), "fund", level);
+            fund.addCityLevel(level);
+            db().update("UPDATE user_open_fund_activity SET levels=? WHERE id=?",
+                    new Object[]{GameUtility.convertListToString(fund.getLevels()), fund.getId()});
+            Assertion.isTrue(RewardService.getInstance().giveRewards(user, conf.getReward()),
+                    RPCErrorType.ErrorDataError, "Fund reward failed");
+            return fund;
+        }
+        throw RPCExceptions.error(RPCErrorType.ErrorDataError);
     }
 
     public List<Long> getActTips(long userId) {

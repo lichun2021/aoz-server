@@ -19,11 +19,6 @@ SELECT NULL, 'is_city_war_open', 0, 1, NULL, NULL
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM `system_conf` WHERE `name` = 'is_city_war_open');
 
-UPDATE `system_conf` SET `int_value1` = 1 WHERE `name` = 'is_city_war_open';
-
--- Align existing users with 1.3.673 client ABTestIndex==1 (prevents guide301/Uncharted deadlock)
-UPDATE `user_info_ext` SET `tutorial_index` = 1 WHERE `tutorial_index` = 2;
-
-INSERT INTO `schema_migrations` (`version`, `description`)
-VALUES ('V006', 'AOZ 1.3.885 Opening Manual Machine-Gun Defense + Tutorial/CityWar Lv.1 alignment')
-ON DUPLICATE KEY UPDATE `description` = VALUES(`description`);
+-- Preserve operator settings and account progress on bootstrap.
+INSERT IGNORE INTO `schema_migrations` (`version`, `description`)
+VALUES ('V006', 'AOZ 1.3.885 Opening Manual Machine-Gun Defense + Tutorial/CityWar Lv.1 alignment');

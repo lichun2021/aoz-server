@@ -28,6 +28,5 @@ CREATE TABLE IF NOT EXISTS `doomsday_game1`.`user_superhuman` (
     PRIMARY KEY (`user_id`, `wty`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `doomsday_game1`.`schema_migrations` (`version`, `description`)
-VALUES ('V027', '13885 SuperHuman (940001~940006): ChangeName, Active, AddXp, Advance, SkillUpgrade, Share')
-ON DUPLICATE KEY UPDATE `description` = VALUES(`description`);
+INSERT IGNORE INTO `doomsday_game1`.`schema_migrations` (`version`, `description`)
+VALUES ('V027', '13885 SuperHuman (940001~940006): ChangeName, Active, AddXp, Advance, SkillUpgrade, Share');

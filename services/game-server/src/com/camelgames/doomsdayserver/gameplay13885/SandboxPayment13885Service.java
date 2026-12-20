@@ -3,7 +3,8 @@ package com.camelgames.doomsdayserver.gameplay13885;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+import com.camelgames.Assertion;
+import com.camelgames.rpc.RPCErrorType;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -28,10 +29,7 @@ import com.google.common.base.Strings;
 /**
  * Local Sandbox / Non-SDK Direct-Buy Payment Service (Scheme A).
  *
- * - Controlled by JVM system property `aoz.sandbox.pay` (default "true" in local/dev).
- *   When real third-party SDKs (Google/Apple/WeChat/Alipay) are integrated later,
- *   set `-Daoz.sandbox.pay=false` to disable all sandbox payment handling cleanly.
- * - Supports BOTH:
+ * Requires an explicitly isolated sandbox deployment and a separate payment opt-in.
  *   1. All 2,273 legacy XML payment GIDs (MonthCard, WeekCard, Mojo, Packages, etc.)
  *      via real PaymentService.processReceiptResult -> paySuccess.
  *   2. All AOZ 1.3.885 new activity synthetic GIDs (KaiDiNew, TitanPlan, RisingSunStore,
@@ -46,20 +44,12 @@ public class SandboxPayment13885Service {
     public static final SandboxPayment13885Service instance = new SandboxPayment13885Service();
     public static final String SANDBOX_SOURCE = "sandbox_test";
 
-    private final ConcurrentHashMap<Long, Object> userLocks = new ConcurrentHashMap<Long, Object>();
-
     public static boolean isEnabled() {
-        return !"false".equalsIgnoreCase(System.getProperty("aoz.sandbox.pay", "true"));
+        return "sandbox".equals(System.getenv("AOZ_ENVIRONMENT")) && Boolean.getBoolean("aoz.sandbox.pay");
     }
 
-    private Object lockFor(long userId) {
-        Object lock = userLocks.get(userId);
-        if (lock == null) {
-            Object created = new Object();
-            Object prev = userLocks.putIfAbsent(userId, created);
-            lock = (prev != null) ? prev : created;
-        }
-        return lock;
+    private static void requireSandbox() {
+        Assertion.isTrue(isEnabled(), RPCErrorType.ErrorDataError, "Sandbox unavailable");
     }
 
     private JdbcTemplate jdbc() {
@@ -77,33 +67,8 @@ public class SandboxPayment13885Service {
         }
     }
 
-    private float parseUsdPrice(RPCCreatePaymentOrder.Request request) {
-        if (request != null && !Strings.isNullOrEmpty(request.currencyAmount)) {
-            try {
-                float v = Float.parseFloat(request.currencyAmount.replaceAll("[^0-9.]", ""));
-                if (v > 0f && v < 10000f) {
-                    return v;
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        if (request != null && !Strings.isNullOrEmpty(request.displayCurrency)) {
-            try {
-                String cleaned = request.displayCurrency.replaceAll("[^0-9.]", "");
-                if (!cleaned.isEmpty()) {
-                    float v = Float.parseFloat(cleaned);
-                    if (v > 0f && v < 10000f) {
-                        // Convert CNY display (e.g. ¥6.00, ¥30.00, ¥68.00) back to approximate USD
-                        if (request.displayCurrency.contains("¥") || request.displayCurrency.contains("￥")) {
-                            return Math.max(0.99f, Math.round((v / 6.5f) * 100f) / 100f);
-                        }
-                        return v;
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-        }
-        int gid = request != null ? request.gid : 0;
+    // Display currency and amount are client input, never settlement data.
+    private float serverPrice(int gid) {
         if (gid == 10001) return 0.99f;
         if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID || gid == PaymentType.ClaimAllWeekCard.id()) return 14.99f;
         if (gid == Phase4ActivityService.DR_BULANG_PAY_GID_TIER2 || gid == PaymentType.Dr_BuLangPack.id()) return 4.99f;
@@ -120,28 +85,31 @@ public class SandboxPayment13885Service {
      * Create a persisted PaymentOrder for any 1.3.885 synthetic GID not present in legacy XML configs.
      */
     public RPCCreatePaymentOrder.Response createSandboxOrder(UserInfo user, RPCCreatePaymentOrder.Request request) {
-        int gid = request != null ? request.gid : 0;
-        float usdPrice = parseUsdPrice(request);
+        requireSandbox();
+        Assertion.isTrue(request != null && request.gid > 0, RPCErrorType.ErrorDataError, "Missing product");
+        int gid = request.gid;
+        OpeningEventLedger.transaction(user.getId());
+        boolean kaidi = gid == FirstPurchaseKaidiService.KAIDI_NEW_PAY_GID;
+        if (kaidi) {
+            Assertion.isTrue(FirstPurchaseKaidiService.instance.queryPanel(user).buyStatus == 0,
+                    RPCErrorType.ErrorPackageExist, "Already purchased");
+        }
+        float usdPrice = serverPrice(gid);
 
         PaymentOrder order = new PaymentOrder();
         order.setUserId(user.getId());
         order.setGid(gid);
-        order.setPaymentType(PaymentType.pack);
+        order.setPaymentType(kaidi ? PaymentType.KaiDiNew : PaymentType.pack);
         order.setPaymentChannel("sandbox");
         order.setCreateTime(System.currentTimeMillis());
         order.setStatus(0);
         order.setAmmount(usdPrice);
         order.setGameUUID(UUID.randomUUID().toString());
-        if (request != null && !Strings.isNullOrEmpty(request.displayCurrency)) {
-            order.setDisplayCurrency(request.displayCurrency);
-        }
-        if (request != null && !Strings.isNullOrEmpty(request.currencyType)) {
-            order.setLocalCurrencyType(request.currencyType);
-        }
         PaymentService.instance.getDbTool().save(order);
         String orderId = String.format("%d_%d_%d_sbx", user.getId(), gid, order.getId());
         order.setOrderId(orderId);
         PaymentService.instance.updatePaymentOrder(order);
+        if (kaidi) OpeningEventLedger.bind(order, FirstPurchaseKaidiService.KAIDI_NEW_ACTIVITY_ID);
 
         LoggerService.info("[SandboxPay] Created 1.3.885 sandbox order uid={} gid={} price={} orderId={}",
                 user.getId(), gid, usdPrice, orderId);
@@ -189,6 +157,7 @@ public class SandboxPayment13885Service {
      * so they pass through the exact real PaymentService.processReceiptResult -> paySuccess pipeline.
      */
     public RPCPaymentReceipt.Response buildLegacySandboxReceipt(UserInfo user, String gameOrderId) {
+        requireSandbox();
         RPCPaymentReceipt.Response resp = new RPCPaymentReceipt.Response();
         ViewReceiptResult result = new ViewReceiptResult();
         resp.result = result;
@@ -204,7 +173,9 @@ public class SandboxPayment13885Service {
             return resp;
         }
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
-        if (conf == null) {
+        if (conf == null || order.getStatus() != 0 || "sandbox".equals(order.getPaymentChannel())
+                || order.getPaymentType() == PaymentType.KaiDiNew || order.getGid() != conf.getGid()
+                || Float.compare(order.getAmmount(), conf.getPrice()) != 0) {
             result.status = 0;
             return resp;
         }
@@ -221,51 +192,50 @@ public class SandboxPayment13885Service {
      * Fulfill a 1.3.885 synthetic sandbox order directly (returns null if the order belongs to a legacy XML PaymentConf).
      */
     public RPCPay3PartyReceipt.Response tryFulfill13885SandboxOrder(UserInfo user, String gameOrderId) {
-        PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
-        if (order == null || order.getUserId() != user.getId()) {
+        requireSandbox();
+        JdbcTemplate db = OpeningEventLedger.transaction(user.getId());
+        List<?> ids = db.queryForList("SELECT id FROM payment_order WHERE order_id=? FOR UPDATE", new Object[]{gameOrderId});
+        Assertion.isTrue(ids.size() == 1, RPCErrorType.ErrorDataError, "Missing or ambiguous order");
+        PaymentOrder fresh = PaymentService.instance.findPaymentOrder(gameOrderId);
+        Assertion.isTrue(fresh != null && fresh.getUserId() == user.getId() && fresh.getOrderId().equals(gameOrderId),
+                RPCErrorType.ErrorDataError, "Invalid order owner");
+        if (!"sandbox".equals(fresh.getPaymentChannel())) {
             return null;
         }
-        // If this order maps to a real legacy XML PaymentConf, let legacy PaymentService.processReceiptResult handle it!
-        boolean isSyntheticOrder = "sandbox".equals(order.getPaymentChannel())
-                || (gameOrderId != null && gameOrderId.endsWith("_sbx"));
-        if (!isSyntheticOrder) {
-            PaymentConf legacyConf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
-            if (legacyConf != null) {
-                return null;
-            }
+        return fulfillLocked(user, gameOrderId, fresh);
+    }
+
+    private RPCPay3PartyReceipt.Response fulfillLocked(UserInfo user, String gameOrderId, PaymentOrder fresh) {
+        int gid = fresh.getGid();
+        boolean kaidi = gid == FirstPurchaseKaidiService.KAIDI_NEW_PAY_GID;
+        float price = serverPrice(gid);
+        Assertion.isTrue(gameOrderId.equals(user.getId() + "_" + gid + "_" + fresh.getId() + "_sbx")
+                && fresh.getPaymentType() == (kaidi ? PaymentType.KaiDiNew : PaymentType.pack)
+                && Float.compare(fresh.getAmmount(), price) == 0 && price > 0,
+                RPCErrorType.ErrorDataError, "Invalid sandbox order");
+        if (fresh.getStatus() == 2 || fresh.getStatus() == 3) {
+            RPCPay3PartyReceipt.Response dup = new RPCPay3PartyReceipt.Response();
+            dup.status = 4;
+            dup.gid = fresh.getGid();
+            dup.gameOrderId = gameOrderId;
+            dup.sandBox = Boolean.TRUE;
+            return dup;
         }
 
-        synchronized (lockFor(user.getId())) {
-            // Re-read under lock for idempotency
-            PaymentOrder fresh = PaymentService.instance.findPaymentOrder(gameOrderId);
-            if (fresh == null) {
-                fresh = order;
-            }
-            if (fresh.getStatus() == 2 || fresh.getStatus() == 3) {
-                RPCPay3PartyReceipt.Response dup = new RPCPay3PartyReceipt.Response();
-                dup.status = 4;
-                dup.gid = fresh.getGid();
-                dup.gameOrderId = gameOrderId;
-                dup.sandBox = Boolean.TRUE;
-                return dup;
-            }
+        Assertion.isTrue(fresh.getStatus() == 0 && Strings.isNullOrEmpty(fresh.getSourceOrderId()),
+                RPCErrorType.ErrorDataError, "Invalid sandbox status");
+        fresh.setStatus(3);
+        fresh.setSource(SANDBOX_SOURCE);
+        fresh.setSourceOrderId(SANDBOX_SOURCE + "_" + gameOrderId);
+        PaymentService.instance.updatePaymentOrder(fresh);
+        List<Reward> granted = new ArrayList<Reward>();
+        PaymentType resolvedPayType = PaymentType.pack;
 
-            int gid = fresh.getGid();
-            float price = fresh.getAmmount() > 0f ? fresh.getAmmount() : 4.99f;
-            List<Reward> granted = new ArrayList<Reward>();
-            PaymentType resolvedPayType = PaymentType.pack;
-
-            if (gid == 10001) {
-                // KaiDiNew (最佳拍档 3日首充): unlock buy_status=1 + grant Day 1 rewards
-                resolvedPayType = PaymentType.KaiDiNew;
-                List<Reward> day1 = FirstPurchaseKaidiService.instance.takeDayReward(user, 1);
-                if (day1 != null && !day1.isEmpty()) {
-                    granted.addAll(day1);
-                } else {
-                    granted.add(new Reward(GlobalType.freeMojo, 150));
-                    RewardService.getInstance().giveRewards(user, granted);
-                }
-            } else if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID
+        if (kaidi) {
+            resolvedPayType = PaymentType.KaiDiNew;
+            granted.addAll(FirstPurchaseKaidiService.instance.activateSandbox(user, fresh));
+        } else {
+            if (gid == Phase2SocialAndCityService.CLAIM_ALL_WEEKCARD_GID
                     || gid == PaymentType.ClaimAllWeekCard.id()
                     || (gid >= 134229100 && gid <= 134229119)) {
                 // ClaimAllWeekCard (一键周卡 PaymentType=110): activate/extend all 5 core week cards + grant immediate bonus rewards
@@ -913,46 +883,34 @@ public class SandboxPayment13885Service {
                 }
                 RewardService.getInstance().giveRewards(user, granted);
             } else {
-                // Generic 1.3.885 fallback pack
-                int gold = Math.max(150, Math.round(price * 100f));
-                int tickets = Math.max(1, Math.min(20, Math.round(price)));
-                granted.add(new Reward(GlobalType.freeMojo, gold));
-                granted.add(new Reward(67240179, 0, tickets)); // 高级招募令
-                granted.add(new Reward(67240022, 1, Math.max(1, tickets / 2))); // 1小时加速
-                RewardService.getInstance().giveRewards(user, granted);
+                throw com.camelgames.rpc.RPCExceptions.error(RPCErrorType.ErrorDataError, "Unknown sandbox product");
             }
-
-            fresh.setStatus(3);
-            fresh.setSource(SANDBOX_SOURCE);
-            fresh.setSourceOrderId(SANDBOX_SOURCE + "_" + gameOrderId);
-            PaymentService.instance.updatePaymentOrder(fresh);
-
-            int creditGold = Math.max(60, Math.round(price * 100f));
-            int grantedGold = 0;
-            for (Reward rw : granted) {
-                if (rw != null && (rw.getId() == GlobalType.mojo.id() || rw.getId() == GlobalType.freeMojo.id())) {
-                    grantedGold += rw.getCount();
-                }
-            }
-            if (grantedGold > 0) {
-                creditGold = grantedGold;
-            }
-            creditRechargeActivitiesOnPay(user, creditGold);
-
-            RPCPay3PartyReceipt.Response resp = new RPCPay3PartyReceipt.Response();
-            resp.status = 1;
-            resp.firstPay = false;
-            resp.payType = resolvedPayType;
-            resp.gid = gid;
-            resp.price = price;
-            resp.productId = "sandbox_" + gid;
-            resp.gameOrderId = gameOrderId;
-            resp.sandBox = Boolean.TRUE;
-            resp.newRewards = granted;
-
-            LoggerService.info("[SandboxPay] Fulfilled 1.3.885 order uid={} gid={} price={} rewards={} orderId={}",
-                    user.getId(), gid, price, granted.size(), gameOrderId);
-            return resp;
         }
+        int creditGold = Math.max(60, Math.round(price * 100f));
+        int grantedGold = 0;
+        for (Reward rw : granted) {
+            if (rw != null && (rw.getId() == GlobalType.mojo.id() || rw.getId() == GlobalType.freeMojo.id())) {
+                grantedGold += rw.getCount();
+            }
+        }
+        if (grantedGold > 0) {
+            creditGold = grantedGold;
+        }
+        creditRechargeActivitiesOnPay(user, creditGold);
+
+        RPCPay3PartyReceipt.Response resp = new RPCPay3PartyReceipt.Response();
+        resp.status = 1;
+        resp.firstPay = false;
+        resp.payType = resolvedPayType;
+        resp.gid = gid;
+        resp.price = price;
+        resp.productId = "sandbox_" + gid;
+        resp.gameOrderId = gameOrderId;
+        resp.sandBox = Boolean.TRUE;
+        resp.newRewards = granted;
+
+        LoggerService.info("[SandboxPay] Fulfilled 1.3.885 order uid={} gid={} price={} rewards={} orderId={}",
+                user.getId(), gid, price, granted.size(), gameOrderId);
+        return resp;
     }
 }

@@ -7,7 +7,6 @@ import com.camelgames.doomsdayserver.rpc.CommonResponse;
 import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.CityService;
 import com.camelgames.doomsdayserver.service.LoopMojoActivityService;
-import com.camelgames.doomsdayserver.service.OpenFundActivityService;
 import com.camelgames.doomsdayserver.service.OpenServerActivityService;
 import com.camelgames.doomsdayserver.service.activity.common.ExpireNotificationActivityManager;
 import com.camelgames.doomsdayserver.service.activity.common.OpenFundActivityManager;
@@ -32,7 +31,6 @@ public class PaymentSuccessEvent extends ScheduleEvent {
             CityService.instance.speedUpRedFarmWithMonthCard(userId);
         } else if (type == PaymentType.fund) {
             UserInfo user = AccountService.instance.getUserInfo(userId);
-            OpenFundActivityService.instance.processLogin(user);
             ActivityExhibitionItem openFundActItem = OpenFundActivityManager.instance.getCurrentActItem(user);
             if (openFundActItem != null) {
                 CommonResponse.addUpdateView(userId, openFundActItem);

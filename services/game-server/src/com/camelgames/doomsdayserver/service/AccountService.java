@@ -389,8 +389,6 @@ public class AccountService {
         RequestContext.logMonitor("DrawService");
         AllianceRaidService.instance.processLogin(user);
         GuardianService.instance.processLogin(user);
-        OpenFundActivityService.instance.processLogin(user);
-        RequestContext.logMonitor("OpenFundActivityService");
         OpenWishActivityService.instance.processLogin(user);
         LoopMojoActivityService.instance.processLogin(user);
         if (user.isNoviceProtect()) {

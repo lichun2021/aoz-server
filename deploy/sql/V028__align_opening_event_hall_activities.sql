@@ -1,30 +1,12 @@
--- ============================================================================
--- V028: Align All 8 Official 1.3.885 Opening / Event Hall Activities
---
--- Official 1.3.885 Event Hall Activities Aligned (idempotent):
---   1. [3075] 荒原对决第9赛季第4轮 (CampaignFight — already active in Batch6Wave53AService, weight=105)
---   2. [3035] 幸存挑战 (NewbieActivitiesLink / AcClActivityManager, id=9100027, icon_newbieLink, theme=9)
---   3. [1055] 限定特供 (ContinuePay / DailyPay, id=9100010, icon_dailypay — align official title/desc)
---   4. [1021] 周末资源热卖 (HotSale, id=9100008, icon_hotsale — align official title/desc)
---   5. [1032] 成长基金 (OpenFund / OpenFundActivityManager, id=9100028, icon=mojoicon_1, bg=activity_growthfund)
---   6. [3100] 新指挥官礼包-凯蒂 (KaiDiNew / FirstPurchaseKaidiService, id=9100030, icon_novicepack_1, weight=100)
---   7. [1011] 生化暴动 (AllianceBoss / territoryBoss — seed active current-week alliance_boss_global_state)
---   8. [1087] 最强时空指挥官 (SuperCycle / SuperCycleActivityManager, id=9100029, icon_crossserver +
---             doomsday_cross_kingdom_war.super_cycle_time / super_cycle_war / super_cycle_war_realm SpaceWar preview)
--- ============================================================================
-
+-- V028 owns only initial configuration. Existing activity sets are indivisible.
+-- Campaign, alliance boss, cycle scheduling, matching and settlement belong to the services.
 SET NAMES utf8mb4;
-
-SET @v028_now_ms      = UNIX_TIMESTAMP() * 1000;
-SET @v028_begin_ms    = (UNIX_TIMESTAMP() - 86400) * 1000;
-SET @v028_end_ms      = (UNIX_TIMESTAMP() + 365 * 86400) * 1000;
-SET @v028_cur_mon_ms  = UNIX_TIMESTAMP(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY)) * 1000;
-SET @v028_next_mon_ms = UNIX_TIMESTAMP(DATE_ADD(DATE_SUB(CURDATE(), INTERVAL WEEKDAY(CURDATE()) DAY), INTERVAL 7 DAY)) * 1000;
-
--- ============================================================================
--- 1. Align activity_type_weight to official Event Hall display ordering
--- ============================================================================
-INSERT INTO doomsday_activity.activity_type_weight (type_id, name, weight) VALUES
+SET @v028_now_ms = UNIX_TIMESTAMP() * 1000;
+SET @v028_begin_ms = @v028_now_ms - 86400000;
+SET @v028_end_ms = @v028_now_ms + 365 * 86400000;
+DROP TEMPORARY TABLE IF EXISTS seed_weight;
+CREATE TEMPORARY TABLE seed_weight LIKE doomsday_activity.activity_type_weight;
+INSERT INTO seed_weight (type_id, name, weight) VALUES
   (3075, '荒原对决',         105),
   (3035, '幸存挑战',         104),
   (1055, '限定特供',         103),
@@ -32,52 +14,31 @@ INSERT INTO doomsday_activity.activity_type_weight (type_id, name, weight) VALUE
   (1032, '成长基金',         101),
   (3100, '新指挥官礼包-凯蒂', 100),
   (1011, '生化暴动',          99),
-  (1087, '最强时空指挥官',    98)
-ON DUPLICATE KEY UPDATE name = VALUES(name), weight = VALUES(weight);
+  (1087, '最强时空指挥官',    98);
+INSERT INTO doomsday_activity.activity_type_weight(type_id, name, weight)
+SELECT s.type_id, s.name, s.weight FROM seed_weight s
+WHERE NOT EXISTS (SELECT 1 FROM doomsday_activity.activity_type_weight w WHERE w.type_id=s.type_id);
 
--- ============================================================================
--- 2. Align #3 [1055] 限定特供 (id=9100010) official CN/EN title & description
--- ============================================================================
-UPDATE doomsday_activity.activity
-   SET name = '限定特供',
-       description = '天天领豪礼，为繁荣发展助力',
-       last_change_time = @v028_now_ms
- WHERE id = 9100010 AND type = 1055;
+DROP TEMPORARY TABLE IF EXISTS seed_activity;
+CREATE TEMPORARY TABLE seed_activity LIKE doomsday_activity.activity;
+DROP TEMPORARY TABLE IF EXISTS seed_activity_server;
+CREATE TEMPORARY TABLE seed_activity_server LIKE doomsday_activity.activity_server;
+DROP TEMPORARY TABLE IF EXISTS seed_activity_data;
+CREATE TEMPORARY TABLE seed_activity_data LIKE doomsday_activity.activity_data;
+INSERT INTO seed_activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time) VALUES (9100008, 1021, '周末资源热卖', '特惠末日物资，助你加固堡垒', @v028_begin_ms, @v028_end_ms, @v028_now_ms, 1, 23, 1, 'v011_1021.xlsx', 'v011_9100008', 0, 0, 0, 0, 0, 0, 0);
+INSERT INTO seed_activity_server (id, activity_id, server_id, enable) VALUES (9100008, 9100008, 1, 1);
+INSERT INTO seed_activity_data (activity_id, xml_data, last_change_time, enable) VALUES (9100008, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root><text><item><id>1</id><zh_CN>周末资源热卖</zh_CN><zh_TW>週末資源熱賣</zh_TW><en_US>Weekend Resource Sale</en_US></item><item><id>2</id><zh_CN>特惠末日物资，助你加固堡垒</zh_CN><zh_TW>特惠末日物資，助你加固堡壘</zh_TW><en_US>Discounted doomsday supplies to fortify your stronghold!</en_US></item><item><id>3</id><zh_CN>点击购买心仪折扣道具，每项道具限购指定次数。</zh_CN><zh_TW>點擊購買心儀折扣道具，每項道具限購指定次數。</zh_TW><en_US>Grab discounted supplies before purchase limits run out.</en_US></item></text><base_image><item><icon>icon_hotsale</icon><bg>activity_equiptgift</bg><banner>activity_equiptgift</banner></item></base_image><shop><item><item_id>1</item_id><item>67240179,1,1</item><max>20</max><original>1000</original><price>500</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>1</special_item></item><item><item_id>2</item_id><item>67240178,1,5</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>3</item_id><item>67240022,2,5</item><max>30</max><original>600</original><price>250</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>4</item_id><item>67240001,3,1</item><max>10</max><original>1000</original><price>500</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>5</item_id><item>67240008,3,1</item><max>15</max><original>800</original><price>350</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>6</item_id><item>67240110,6,2</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>7</item_id><item>67240092,6,2</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>8</item_id><item>67436554,1,1</item><max>15</max><original>1200</original><price>600</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>1</special_item></item></shop></root>', @v028_now_ms, 1);
+INSERT INTO seed_activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time) VALUES (9100010, 1055, '限定特供', '天天领豪礼，为繁荣发展助力', @v028_begin_ms, @v028_end_ms, @v028_now_ms, 1, 25, 1, 'v011_1055.xlsx', 'v011_9100010', 0, 0, 0, 0, 0, 0, 0);
+INSERT INTO seed_activity_server (id, activity_id, server_id, enable) VALUES (9100010, 9100010, 1, 1);
+INSERT INTO seed_activity_data (activity_id, xml_data, last_change_time, enable) VALUES (9100010, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root><text><item><id>1</id><zh_CN>限定特供</zh_CN><zh_TW>限定特供</zh_TW><en_US>Limited Special Offer</en_US></item><item><id>2</id><zh_CN>天天领豪礼，为繁荣发展助力</zh_CN><zh_TW>天天領豪禮，為繁榮發展助力</zh_TW><en_US>Claim daily rewards to boost your city''s prosperity!</en_US></item><item><id>3</id><zh_CN>每日充值满300黄金即可解锁当日奖励。</zh_CN><zh_TW>每日儲值滿300黃金即可解鎖當日獎勵。</zh_TW><en_US>Recharge 300 Gold daily to unlock each day''s reward.</en_US></item><item><id>4</id><zh_CN>累计充值满$0黄金可领取全部超值奖励！</zh_CN><zh_TW>累計儲值滿$0黃金可領取全部超值獎勵！</zh_TW><en_US>Recharge $0 Gold in total to unlock all bonus rewards!</en_US></item><item><id>6</id><zh_CN>5</zh_CN><zh_TW>5</zh_TW><en_US>5</en_US></item><item><id>101</id><zh_CN>第1天充值达标奖励</zh_CN><en_US>Day 1 Recharge Reward</en_US></item><item><id>102</id><zh_CN>第2天充值达标奖励</zh_CN><en_US>Day 2 Recharge Reward</en_US></item><item><id>103</id><zh_CN>第3天充值达标奖励</zh_CN><en_US>Day 3 Recharge Reward</en_US></item><item><id>104</id><zh_CN>第4天充值达标奖励</zh_CN><en_US>Day 4 Recharge Reward</en_US></item><item><id>105</id><zh_CN>第5天充值达标奖励</zh_CN><en_US>Day 5 Recharge Reward</en_US></item><item><id>106</id><zh_CN>第6天充值达标奖励</zh_CN><en_US>Day 6 Recharge Reward</en_US></item><item><id>107</id><zh_CN>第7天充值达标奖励</zh_CN><en_US>Day 7 Recharge Reward</en_US></item><item><id>201</id><zh_CN>累计充值1档奖励</zh_CN><en_US>Total Tier 1 Reward</en_US></item><item><id>202</id><zh_CN>累计充值2档奖励</zh_CN><en_US>Total Tier 2 Reward</en_US></item><item><id>203</id><zh_CN>累计充值3档奖励</zh_CN><en_US>Total Tier 3 Reward</en_US></item><item><id>204</id><zh_CN>累计充值4档奖励</zh_CN><en_US>Total Tier 4 Reward</en_US></item></text><base_image><item><icon>icon_dailypay</icon><bg>dailypay_new</bg><banner>dailypay_new</banner></item></base_image><constants><item><ifcontinue>1</ifcontinue><ifclose>0</ifclose></item></constants><task><item><day>1</day><pay>300</pay><reward>67240178,1,3;67240022,2,2</reward><text_id>101</text_id><effect>0</effect></item><item><day>2</day><pay>300</pay><reward>67240179,1,1;67240022,2,3</reward><text_id>102</text_id><effect>0</effect></item><item><day>3</day><pay>300</pay><reward>67240179,1,2;67240195,1,2</reward><text_id>103</text_id><effect>1</effect></item><item><day>4</day><pay>300</pay><reward>67240179,1,2;67240022,3,2</reward><text_id>104</text_id><effect>0</effect></item><item><day>5</day><pay>300</pay><reward>67240179,1,3;67436554,1,1</reward><text_id>105</text_id><effect>0</effect></item><item><day>6</day><pay>300</pay><reward>67240179,1,3;67240220,1,2</reward><text_id>106</text_id><effect>0</effect></item><item><day>7</day><pay>300</pay><reward>67240179,1,5;67240220,2,2;67240233,1,2</reward><text_id>107</text_id><effect>1</effect></item></task><task_2><item><rank>1</rank><pay>1000</pay><reward>67240179,1,3;67240022,2,5</reward><text_id>201</text_id><effect>0</effect></item><item><rank>2</rank><pay>3000</pay><reward>67240179,1,6;67436554,1,2</reward><text_id>202</text_id><effect>0</effect></item><item><rank>3</rank><pay>8000</pay><reward>67240179,1,12;67240220,2,3</reward><text_id>203</text_id><effect>1</effect></item><item><rank>4</rank><pay>20000</pay><reward>67240179,1,25;67240233,2,4</reward><text_id>204</text_id><effect>1</effect></item></task_2></root>', @v028_now_ms, 1);
 
-UPDATE doomsday_activity.activity_data
-   SET xml_data = _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root><text><item><id>1</id><zh_CN>限定特供</zh_CN><zh_TW>限定特供</zh_TW><en_US>Limited Special Offer</en_US></item><item><id>2</id><zh_CN>天天领豪礼，为繁荣发展助力</zh_CN><zh_TW>天天領豪禮，為繁榮發展助力</zh_TW><en_US>Claim daily rewards to boost your city''s prosperity!</en_US></item><item><id>3</id><zh_CN>每日充值满300黄金即可解锁当日奖励。</zh_CN><zh_TW>每日儲值滿300黃金即可解鎖當日獎勵。</zh_TW><en_US>Recharge 300 Gold daily to unlock each day''s reward.</en_US></item><item><id>4</id><zh_CN>累计充值满$0黄金可领取全部超值奖励！</zh_CN><zh_TW>累計儲值滿$0黃金可領取全部超值獎勵！</zh_TW><en_US>Recharge $0 Gold in total to unlock all bonus rewards!</en_US></item><item><id>6</id><zh_CN>5</zh_CN><zh_TW>5</zh_TW><en_US>5</en_US></item><item><id>101</id><zh_CN>第1天充值达标奖励</zh_CN><en_US>Day 1 Recharge Reward</en_US></item><item><id>102</id><zh_CN>第2天充值达标奖励</zh_CN><en_US>Day 2 Recharge Reward</en_US></item><item><id>103</id><zh_CN>第3天充值达标奖励</zh_CN><en_US>Day 3 Recharge Reward</en_US></item><item><id>104</id><zh_CN>第4天充值达标奖励</zh_CN><en_US>Day 4 Recharge Reward</en_US></item><item><id>105</id><zh_CN>第5天充值达标奖励</zh_CN><en_US>Day 5 Recharge Reward</en_US></item><item><id>106</id><zh_CN>第6天充值达标奖励</zh_CN><en_US>Day 6 Recharge Reward</en_US></item><item><id>107</id><zh_CN>第7天充值达标奖励</zh_CN><en_US>Day 7 Recharge Reward</en_US></item><item><id>201</id><zh_CN>累计充值1档奖励</zh_CN><en_US>Total Tier 1 Reward</en_US></item><item><id>202</id><zh_CN>累计充值2档奖励</zh_CN><en_US>Total Tier 2 Reward</en_US></item><item><id>203</id><zh_CN>累计充值3档奖励</zh_CN><en_US>Total Tier 3 Reward</en_US></item><item><id>204</id><zh_CN>累计充值4档奖励</zh_CN><en_US>Total Tier 4 Reward</en_US></item></text><base_image><item><icon>icon_dailypay</icon><bg>dailypay_new</bg><banner>dailypay_new</banner></item></base_image><constants><item><ifcontinue>1</ifcontinue><ifclose>0</ifclose></item></constants><task><item><day>1</day><pay>300</pay><reward>67240178,1,3;67240022,2,2</reward><text_id>101</text_id><effect>0</effect></item><item><day>2</day><pay>300</pay><reward>67240179,1,1;67240022,2,3</reward><text_id>102</text_id><effect>0</effect></item><item><day>3</day><pay>300</pay><reward>67240179,1,2;67240195,1,2</reward><text_id>103</text_id><effect>1</effect></item><item><day>4</day><pay>300</pay><reward>67240179,1,2;67240022,3,2</reward><text_id>104</text_id><effect>0</effect></item><item><day>5</day><pay>300</pay><reward>67240179,1,3;67436554,1,1</reward><text_id>105</text_id><effect>0</effect></item><item><day>6</day><pay>300</pay><reward>67240179,1,3;67240220,1,2</reward><text_id>106</text_id><effect>0</effect></item><item><day>7</day><pay>300</pay><reward>67240179,1,5;67240220,2,2;67240233,1,2</reward><text_id>107</text_id><effect>1</effect></item></task><task_2><item><rank>1</rank><pay>1000</pay><reward>67240179,1,3;67240022,2,5</reward><text_id>201</text_id><effect>0</effect></item><item><rank>2</rank><pay>3000</pay><reward>67240179,1,6;67436554,1,2</reward><text_id>202</text_id><effect>0</effect></item><item><rank>3</rank><pay>8000</pay><reward>67240179,1,12;67240220,2,3</reward><text_id>203</text_id><effect>1</effect></item><item><rank>4</rank><pay>20000</pay><reward>67240179,1,25;67240233,2,4</reward><text_id>204</text_id><effect>1</effect></item></task_2></root>',
-       last_change_time = @v028_now_ms
- WHERE activity_id = 9100010;
-
+-- Seed [3035] 幸存挑战 (id=9100027, NewbieActivitiesLink / AcClActivityConf)
 -- ============================================================================
--- 3. Align #4 [1021] 周末资源热卖 (id=9100008) official CN/EN title & desc
--- ============================================================================
-UPDATE doomsday_activity.activity
-   SET name = '周末资源热卖',
-       description = '特惠末日物资，助你加固堡垒',
-       last_change_time = @v028_now_ms
- WHERE id = 9100008 AND type = 1021;
-
-UPDATE doomsday_activity.activity_data
-   SET xml_data = _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root><text><item><id>1</id><zh_CN>周末资源热卖</zh_CN><zh_TW>週末資源熱賣</zh_TW><en_US>Weekend Resource Sale</en_US></item><item><id>2</id><zh_CN>特惠末日物资，助你加固堡垒</zh_CN><zh_TW>特惠末日物資，助你加固堡壘</zh_TW><en_US>Discounted doomsday supplies to fortify your stronghold!</en_US></item><item><id>3</id><zh_CN>点击购买心仪折扣道具，每项道具限购指定次数。</zh_CN><zh_TW>點擊購買心儀折扣道具，每項道具限購指定次數。</zh_TW><en_US>Grab discounted supplies before purchase limits run out.</en_US></item></text><base_image><item><icon>icon_hotsale</icon><bg>activity_equiptgift</bg><banner>activity_equiptgift</banner></item></base_image><shop><item><item_id>1</item_id><item>67240179,1,1</item><max>20</max><original>1000</original><price>500</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>1</special_item></item><item><item_id>2</item_id><item>67240178,1,5</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>3</item_id><item>67240022,2,5</item><max>30</max><original>600</original><price>250</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>4</item_id><item>67240001,3,1</item><max>10</max><original>1000</original><price>500</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>5</item_id><item>67240008,3,1</item><max>15</max><original>800</original><price>350</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>6</item_id><item>67240110,6,2</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>7</item_id><item>67240092,6,2</item><max>30</max><original>500</original><price>200</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>0</special_item></item><item><item_id>8</item_id><item>67436554,1,2</item><max>15</max><original>1200</original><price>600</price><min_lvl>1</min_lvl><max_lvl>40</max_lvl><special_item>1</special_item></item></shop></root>',
-       last_change_time = @v028_now_ms
- WHERE activity_id = 9100008;
-
--- ============================================================================
--- 4. Clean deterministic V028 activity IDs (9100027..9100029) before re-insert
--- ============================================================================
-DELETE FROM doomsday_activity.activity_data   WHERE activity_id IN (9100027, 9100028, 9100029);
-DELETE FROM doomsday_activity.activity_server WHERE activity_id IN (9100027, 9100028, 9100029);
-DELETE FROM doomsday_activity.activity        WHERE id          IN (9100027, 9100028, 9100029);
-
--- ============================================================================
--- 5. Seed #2 [3035] 幸存挑战 (id=9100027, NewbieActivitiesLink / AcClActivityConf)
--- ============================================================================
-INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
+INSERT INTO seed_activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
 VALUES (9100027, 3035, '幸存挑战', '完成连线任务，获取丰厚奖励！', @v028_begin_ms, @v028_end_ms, @v028_now_ms, 1, 2, 1, 'v028_3035.xlsx', 'v028_9100027', 0, 0, 0, 0, 0, 0, 0);
-INSERT INTO doomsday_activity.activity_server (id, activity_id, server_id, enable)
+INSERT INTO seed_activity_server (id, activity_id, server_id, enable)
 VALUES (9100027, 9100027, 1, 1);
-INSERT INTO doomsday_activity.activity_data (activity_id, xml_data, last_change_time, enable)
+INSERT INTO seed_activity_data (activity_id, xml_data, last_change_time, enable)
 VALUES (9100027, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
 <text>
   <item><id>1</id><zh_CN>幸存挑战</zh_CN><zh_TW>倖存挑戰</zh_TW><en_US>Survival Challenge</en_US></item>
@@ -160,13 +121,13 @@ VALUES (9100027, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
 </root>', @v028_now_ms, 1);
 
 -- ============================================================================
--- 6. Seed #5 [1032] 成长基金 (id=9100028, OpenFund / OpenFundActivityConf)
+-- Seed [1032] 成长基金 (id=9100028, OpenFund / OpenFundActivityConf)
 -- ============================================================================
-INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
+INSERT INTO seed_activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
 VALUES (9100028, 1032, '成长基金', '一次投入，伴随成长', @v028_begin_ms, @v028_end_ms, @v028_now_ms, 1, 5, 1, 'v028_1032.xlsx', 'v028_9100028', 0, 0, 0, 0, 0, 0, 0);
-INSERT INTO doomsday_activity.activity_server (id, activity_id, server_id, enable)
+INSERT INTO seed_activity_server (id, activity_id, server_id, enable)
 VALUES (9100028, 9100028, 1, 1);
-INSERT INTO doomsday_activity.activity_data (activity_id, xml_data, last_change_time, enable)
+INSERT INTO seed_activity_data (activity_id, xml_data, last_change_time, enable)
 VALUES (9100028, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
 <text>
   <item><id>1</id><zh_CN>成长基金</zh_CN><zh_TW>成長基金</zh_TW><en_US>Growth Fund</en_US></item>
@@ -193,34 +154,14 @@ VALUES (9100028, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
 </root>', @v028_now_ms, 1);
 
 -- ============================================================================
--- 7. Seed #7 [1011] 生化暴动 (doomsday_game1.alliance_boss_global_state)
---    Official weekly schedule: Mon 00:00 -> Sun 18:00 (end_time = +7d - 6h),
---    reward_time = Mon 00:00 (+7d). If current week already past Sun 18:00,
---    align to next Monday's window so it is never expired.
--- ============================================================================
-SET @v028_boss_start_ms = IF(@v028_now_ms >= (@v028_cur_mon_ms + 7 * 86400000 - 6 * 3600000), @v028_next_mon_ms, @v028_cur_mon_ms);
-SET @v028_boss_end_ms   = @v028_boss_start_ms + 7 * 86400000 - 6 * 3600000;
-SET @v028_boss_rwd_ms   = @v028_boss_start_ms + 7 * 86400000;
-
-INSERT INTO doomsday_game1.alliance_boss_global_state
-  (start_time, end_time, reward_time, send_reward, has_send_unopen_mail, final_wave_alliance, final_wave_time, final_wave_week_count, increase_rate)
-SELECT @v028_boss_start_ms, @v028_boss_end_ms, @v028_boss_rwd_ms, 0, 0, 0, 0, 0, 0
-  FROM DUAL
- WHERE NOT EXISTS (
-   SELECT 1 FROM doomsday_game1.alliance_boss_global_state
-    WHERE send_reward = 0 AND end_time > @v028_now_ms
- );
-
--- ============================================================================
--- 8. Seed #8 [1087] 最强时空指挥官 (id=9100029, SuperCycle / SuperCycleActivityConf)
---    + doomsday_cross_kingdom_war.super_cycle_time / super_cycle_war / super_cycle_war_realm
---    SpaceWar preview for next Monday 00:00 (matches official screenshot "后开启")
--- ============================================================================
-INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
+-- SuperCycle has no hard-coded match. For the three missing scheduled stages
+-- use group 400's existing common task tiers (1 and 6) and the score rows
+-- shared by both other groups for 2, 4 and 5. These are local seeds only.
+INSERT INTO seed_activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
 VALUES (9100029, 1087, '最强时空指挥官', '完成活动目标，获取积分，争做最强时空指挥官', @v028_begin_ms, @v028_end_ms, @v028_now_ms, 1, 8, 1, 'v028_1087.xlsx', 'v028_9100029', 0, 0, 0, 0, 0, 0, 0);
-INSERT INTO doomsday_activity.activity_server (id, activity_id, server_id, enable)
+INSERT INTO seed_activity_server (id, activity_id, server_id, enable)
 VALUES (9100029, 9100029, 1, 1);
-INSERT INTO doomsday_activity.activity_data (activity_id, xml_data, last_change_time, enable)
+INSERT INTO seed_activity_data (activity_id, xml_data, last_change_time, enable)
 VALUES (9100029, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
 <text>
   <item><id>1</id><zh_CN>最强时空指挥官</zh_CN><zh_TW>最強時空指揮官</zh_TW><en_US>Strongest Void Commander</en_US></item>
@@ -346,6 +287,9 @@ VALUES (9100029, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
   <item><group_id>300</group_id><id>4</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5;67240110,3,2</reward1><target2>50000</target2><reward2>67240022,2,3;67240178,1,3</reward2><target3>150000</target3><reward3>67240179,1,2;67174413,0,500</reward3><target4>300000</target4><reward4>67240179,1,3;67240220,2,1</reward4><target5>600000</target5><reward5>67240179,1,5;67174413,0,1000</reward5></item>
   <item><group_id>300</group_id><id>5</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5;67240110,3,2</reward1><target2>50000</target2><reward2>67240022,2,3;67240178,1,3</reward2><target3>150000</target3><reward3>67240179,1,2;67174413,0,500</reward3><target4>300000</target4><reward4>67240179,1,3;67240220,2,1</reward4><target5>600000</target5><reward5>67240179,1,5;67174413,0,1000</reward5></item>
   <item><group_id>400</group_id><id>1</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5</reward1><target2>50000</target2><reward2>67240022,2,3</reward2><target3>150000</target3><reward3>67240179,1,2</reward3><target4>300000</target4><reward4>67240179,1,3</reward4><target5>600000</target5><reward5>67240179,1,5</reward5></item>
+  <item><group_id>400</group_id><id>2</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5</reward1><target2>50000</target2><reward2>67240022,2,3</reward2><target3>150000</target3><reward3>67240179,1,2</reward3><target4>300000</target4><reward4>67240179,1,3</reward4><target5>600000</target5><reward5>67240179,1,5</reward5></item>
+  <item><group_id>400</group_id><id>4</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5</reward1><target2>50000</target2><reward2>67240022,2,3</reward2><target3>150000</target3><reward3>67240179,1,2</reward3><target4>300000</target4><reward4>67240179,1,3</reward4><target5>600000</target5><reward5>67240179,1,5</reward5></item>
+  <item><group_id>400</group_id><id>5</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5</reward1><target2>50000</target2><reward2>67240022,2,3</reward2><target3>150000</target3><reward3>67240179,1,2</reward3><target4>300000</target4><reward4>67240179,1,3</reward4><target5>600000</target5><reward5>67240179,1,5</reward5></item>
   <item><group_id>400</group_id><id>6</id><user_min_level>1</user_min_level><user_max_level>40</user_max_level><target1>10000</target1><reward1>67240022,1,5</reward1><target2>50000</target2><reward2>67240022,2,3</reward2><target3>150000</target3><reward3>67240179,1,2</reward3><target4>300000</target4><reward4>67240179,1,3</reward4><target5>600000</target5><reward5>67240179,1,5</reward5></item>
 </task>
 <point>
@@ -361,6 +305,9 @@ VALUES (9100029, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
   <item><group_id>300</group_id><task_id>5</task_id><count>1</count><level>1</level><gid>0</gid><score>500</score><score2>0</score2></item>
   <item><group_id>400</group_id><task_id>1</task_id><count>1</count><level>1</level><gid>0</gid><score>10</score><score2>0</score2></item>
   <item><group_id>400</group_id><task_id>6</task_id><count>1</count><level>1</level><gid>0</gid><score>10</score><score2>5</score2></item>
+  <item><group_id>400</group_id><task_id>2</task_id><count>1</count><level>1</level><gid>0</gid><score>5</score><score2>0</score2></item>
+  <item><group_id>400</group_id><task_id>4</task_id><count>100</count><level>1</level><gid>67174403</gid><score>1</score><score2>0</score2></item>
+  <item><group_id>400</group_id><task_id>5</task_id><count>1</count><level>1</level><gid>0</gid><score>500</score><score2>0</score2></item>
 </point>
 <stage_reward>
   <item><group_id>200</group_id><task_id>1</task_id><ind>1,1</ind><reward>67174413,0,5000;67240179,1,10</reward></item>
@@ -398,38 +345,27 @@ VALUES (9100029, _utf8mb4'<?xml version="1.0" encoding="UTF-8"?><root>
   <item><group_id>300</group_id><task_id>0</task_id><ind>2,2</ind><reward>67174413,0,2000;67240179,1,5;67240022,2,5</reward></item>
   <item><group_id>400</group_id><task_id>0</task_id><ind>1,1</ind><reward>67174413,0,5000;67240179,1,10</reward></item>
 </realm_reward>
-<match>
-  <item><weekStartTime>2026-12-21</weekStartTime><serverIds>1,2</serverIds><type>0</type></item>
-</match>
+<match/>
 </root>', @v028_now_ms, 1);
 
--- Seed doomsday_cross_kingdom_war SuperCycle SpaceWar next-week preview for server_id = 1
-INSERT INTO doomsday_cross_kingdom_war.super_cycle_time (server_id, next_time, adjust_reward_time)
-VALUES (1, @v028_next_mon_ms, 0)
-ON DUPLICATE KEY UPDATE next_time = VALUES(next_time), adjust_reward_time = VALUES(adjust_reward_time);
+-- Never attach defaults to a custom, disabled, cross-server, orphaned or wrong-type set.
+DELETE s FROM seed_activity s
+LEFT JOIN doomsday_activity.activity a ON a.id=s.id
+LEFT JOIN doomsday_activity.activity_server m ON m.activity_id=s.id OR m.id=s.id
+LEFT JOIN doomsday_activity.activity_data c ON c.activity_id=s.id
+WHERE a.id IS NOT NULL OR m.id IS NOT NULL OR c.activity_id IS NOT NULL;
 
-DELETE FROM doomsday_cross_kingdom_war.super_cycle_war_realm WHERE war_id = 9100029;
-DELETE FROM doomsday_cross_kingdom_war.super_cycle_war       WHERE id     = 9100029;
+SET @expected = (SELECT COUNT(*) FROM seed_activity);
+INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)
+SELECT v.id, v.type, v.name, v.description, v.begin_time, v.end_time, v.last_change_time, v.visible, v.ind, v.status, v.file_name, v.random_file_name, v.preview_time, v.endview_time, v.is_notice, v.scrap, v.recommend, v.recommend_begin_time, v.recommend_end_time FROM seed_activity v;
+INSERT INTO doomsday_activity.activity_server (id, activity_id, server_id, enable)
+SELECT v.id, v.activity_id, v.server_id, v.enable FROM seed_activity_server v JOIN seed_activity a ON v.activity_id=a.id;
+INSERT INTO doomsday_activity.activity_data (activity_id, xml_data, last_change_time, enable)
+SELECT v.activity_id, v.xml_data, v.last_change_time, v.enable FROM seed_activity_data v JOIN seed_activity a ON v.activity_id=a.id;
 
-INSERT INTO doomsday_cross_kingdom_war.super_cycle_war
-  (id, week_start_time, power_st, power_et, recruit_st, recruit_et, farm_st, farm_et, npc_st, npc_et, kill_st, kill_et, carnival1_st, carnival1_et)
-VALUES (
-  9100029,
-  @v028_next_mon_ms,
-  @v028_next_mon_ms,
-  @v028_next_mon_ms + 1 * 86400000,
-  @v028_next_mon_ms + 1 * 86400000,
-  @v028_next_mon_ms + 2 * 86400000,
-  @v028_next_mon_ms + 2 * 86400000,
-  @v028_next_mon_ms + 3 * 86400000,
-  @v028_next_mon_ms + 3 * 86400000,
-  @v028_next_mon_ms + 4 * 86400000,
-  @v028_next_mon_ms + 4 * 86400000,
-  @v028_next_mon_ms + 7 * 86400000,
-  0,
-  0
-);
-
-INSERT INTO doomsday_cross_kingdom_war.super_cycle_war_realm (war_id, server_id) VALUES
-  (9100029, 1),
-  (9100029, 2);
+-- The runner checks this postcondition before committing the version.
+SELECT COUNT(*) INTO @inserted FROM seed_activity s
+JOIN doomsday_activity.activity a ON a.id=s.id AND a.type=s.type
+JOIN doomsday_activity.activity_server m ON m.activity_id=s.id AND m.server_id=1
+JOIN doomsday_activity.activity_data c ON c.activity_id=s.id;
+INSERT IGNORE INTO schema_migrations(version,description) VALUES ('V028','Opening event hall configuration only');

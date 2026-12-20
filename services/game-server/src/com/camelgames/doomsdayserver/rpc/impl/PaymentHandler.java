@@ -41,7 +41,6 @@ import com.camelgames.doomsdayserver.bean.activity.user.UserCatchFishAct;
 import com.camelgames.doomsdayserver.bean.activity.user.UserFifthAnniversaryGiveFlowerActivity;
 import com.camelgames.doomsdayserver.bean.activity.user.UserFourthAnniversaryBpAct;
 import com.camelgames.doomsdayserver.bean.activity.user.UserMainCityBPActInfo;
-import com.camelgames.doomsdayserver.bean.activity.user.UserOpenFundActivity;
 import com.camelgames.doomsdayserver.bean.activity.user.UserUraniumWishCard;
 import com.camelgames.doomsdayserver.bean.activity.user.UserWebPaymentPackActivity;
 import com.camelgames.doomsdayserver.bean.newminigame.UserUnrivaledMonthlyActivity;
@@ -623,12 +622,8 @@ public class PaymentHandler {
             }
             break;
         case fund: {
-            Optional<UserOpenFundActivity> userOpenFund = OpenFundActivityService.instance.findFunds(user.getId()).stream().filter(fund -> {
-                return fund.getGid() > 0;
-            }).findAny();
-            if (userOpenFund.isPresent()) {
-                throw RPCExceptions.error(RPCErrorType.ErrorPackageExist);
-            }
+            Assertion.isTrue(OpenFundActivityService.instance.canBuy(user, request.gid),
+                    RPCErrorType.ErrorDataError, "Fund unavailable");
             break;
         }
         case inCityWar: {
@@ -1085,12 +1080,8 @@ public class PaymentHandler {
             }
             break;
             case fund: {
-                Optional<UserOpenFundActivity> userOpenFund = OpenFundActivityService.instance.findFunds(user.getId()).stream().filter(fund -> {
-                    return fund.getGid() > 0;
-                }).findAny();
-                if (userOpenFund.isPresent()) {
-                    throw RPCExceptions.error(RPCErrorType.ErrorPackageExist);
-                }
+                Assertion.isTrue(OpenFundActivityService.instance.canBuy(user, request.gid),
+                        RPCErrorType.ErrorDataError, "Fund unavailable");
                 break;
             }
             case inCityWar: {
