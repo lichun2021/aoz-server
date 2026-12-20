@@ -1225,6 +1225,7 @@ public class GameEnums {
         WebPaymentWelfareCenter(3065), // 网页支付福利中心
         DigTreasure(3066), // 挖宝活动
         WebPaymentCoupon(3067), // 网页支付优惠券
+        CampaignFight(3075), // 荒原对决(阵营对抗)
         ;
 
         static {

@@ -1055,7 +1055,7 @@ public class RPCBatch6Wave53A {
         public Boolean allianceInBattle;
 
         @MessageField(name = "troops")
-        public List<ViewCampWarTroop> troops = new ArrayList<ViewCampWarTroop>();
+        public List<ViewCampWarTroop> troops;
 
         @MessageField(name = "buff")
         public List<Long> buff = new ArrayList<Long>(); // flat [gid, expireSec, ...]
@@ -2550,7 +2550,7 @@ public class RPCBatch6Wave53A {
         public Integer everyBattleDuration; // minutes
 
         @MessageField(name = "npc_a_t")
-        public Integer npcAppearTime;
+        public List<Integer> npcAppearTime = new ArrayList<Integer>();
 
         @MessageField(name = "app_t")
         public Integer iconShowTime;

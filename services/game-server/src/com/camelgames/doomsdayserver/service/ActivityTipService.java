@@ -107,6 +107,7 @@ public class ActivityTipService {
         list.addAll(UnrivaledMonthlyActivityManager.instance.getTips(user));
         list.addAll(CommunityActivityManager.instance.getTips(user));
         list.addAll(ExpeditionWarActivityManager.instance.getPrepareActivityTips(user));
+        list.addAll(com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance.getCampaignFightActTips(userId));
         return list;
     }
 

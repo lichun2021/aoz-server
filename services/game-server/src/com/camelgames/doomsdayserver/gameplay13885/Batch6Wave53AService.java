@@ -15,6 +15,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.camelgames.doomsdayserver.GameEnums.BattleFieldPosition;
+import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.items.ItemInfo;
@@ -23,8 +24,10 @@ import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.configs.ItemConfManager;
 import com.camelgames.doomsdayserver.configs.WarriorConfManager;
+import com.camelgames.doomsdayserver.messagepack.messages.activity.ActivityExhibitionItem;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData;
+import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
 import com.camelgames.doomsdayserver.service.battle.TroopFormation;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ConfCampWarBattleStage;
@@ -2601,9 +2604,7 @@ public class Batch6Wave53AService {
                 }
             }
         }
-        if (n.isPlayerIn.booleanValue()) {
-            n.troops.add(buildCampWarSelfTroop(user, s, myAlli));
-        }
+        // Official CWSyncMapData omits node.troops (defenders queried via CWDefenceInfo 930449; self troop is in userData.troop).
         return n;
     }
 
@@ -2782,6 +2783,103 @@ public class Batch6Wave53AService {
 
     public int getNextCampWarInspireCost(int curCount) {
         return 15 + Math.max(0, curCount) * 3;
+    }
+
+    /**
+     * Build official 1.3.885 ActivityExhibitionItem for CampaignFight (GActivityType.CampaignFight = 3075, 荒原对决).
+     * Field contract verified from official-apk/extracted/lua/data/activitydatas.txt (lines 101-110, 385-416, 952-985)
+     * and SurvivalWarActivityConf.java (lines 155-188).
+     */
+    public ActivityExhibitionItem buildCampaignFightExhibitionItem(UserInfo user) {
+        if (user == null) {
+            return null;
+        }
+        int seasonId = 1;
+        int roundId = 2;
+        try {
+            List<Map<String, Object>> rows = queryRows(
+                    "SELECT season_id, round_id FROM doomsday_game1.user_campaign_fight WHERE user_id=? AND act_id=? LIMIT 1",
+                    Long.valueOf(user.getId()), Long.valueOf(DEFAULT_CAMPAIGN_FIGHT_ACT_ID));
+            if (rows != null && !rows.isEmpty()) {
+                Map<String, Object> r = rows.get(0);
+                seasonId = Math.max(1, asInt(r.get("season_id")));
+                roundId = Math.max(1, asInt(r.get("round_id")));
+            }
+        } catch (Throwable ignored) {
+        }
+
+        long now = nowSec();
+        ActivityExhibitionItem item = new ActivityExhibitionItem();
+        item.id = DEFAULT_CAMPAIGN_FIGHT_ACT_ID;
+        item.type = 3075;
+        item.icon = "icon_campaign";
+        item.startTime = now - 86400L;
+        item.endTime = now + 86400L * 7L;
+
+        GameLanguage lang = user.getLanguage();
+        if (lang == GameLanguage.zh_TW || lang == GameLanguage.zh_HK) {
+            item.title = "荒原對決";
+            item.desc = "天空聯盟VS聖輝帝國，勝場之巔，誰主沉浮？";
+        } else if (lang == null || lang == GameLanguage.zh_CN) {
+            item.title = "荒原对决";
+            item.desc = "天空联盟VS圣辉帝国，胜场之巅，谁主沉浮？";
+        } else {
+            item.title = "Wasteland Showdown";
+            item.desc = "Sky Alliance VS Sacred Light Empire - who will claim the peak of victory?";
+        }
+
+        item.cwSeasonId = Integer.valueOf(seasonId);
+        item.cwRoundId = Integer.valueOf(roundId);
+        item.cwStageId = Integer.valueOf(4); // Battling (matches buildCampWarRound)
+        item.cwEndTime = Integer.valueOf((int) (now + 86400L));
+        item.cwFightStartTime = Integer.valueOf((int) (now - 600L));
+        item.cwFightEndTime = Integer.valueOf((int) (now + 3600L));
+        item.cwRoundEndTime = Integer.valueOf(86400); // remaining seconds in round
+        item.cwJoin = Boolean.valueOf(user.hasAlliance());
+
+        Integer w = (ActivityConfManager.instance != null)
+                ? ActivityConfManager.instance.getActivityWeight(3075)
+                : null;
+        item.weight = (w != null) ? w : Integer.valueOf(105);
+        return item;
+    }
+
+    /**
+     * Return [actId, count] red-dot tip pair for ActivityTipService.getTips when CampaignFight has claimable rewards.
+     */
+    public List<Long> getCampaignFightActTips(long userId) {
+        if (userId <= 0L) {
+            return Collections.emptyList();
+        }
+        try {
+            CampaignFightState probe = new CampaignFightState();
+            List<Map<String, Object>> rows = queryRows(
+                    "SELECT battle_score, stage_claimed_mask, pay_score, pay_claimed_mask, bp_score, bp_stage_pay, "
+                            + "bp_claimed_free_mask, bp_claimed_p1_mask, bp_claimed_p2_mask "
+                            + "FROM doomsday_game1.user_campaign_fight WHERE user_id=? AND act_id=? LIMIT 1",
+                    Long.valueOf(userId), Long.valueOf(DEFAULT_CAMPAIGN_FIGHT_ACT_ID));
+            if (rows != null && !rows.isEmpty()) {
+                Map<String, Object> r = rows.get(0);
+                probe.battleScore = asInt(r.get("battle_score"));
+                probe.stageClaimedMask = asInt(r.get("stage_claimed_mask"));
+                probe.payScore = asInt(r.get("pay_score"));
+                probe.payClaimedMask = asInt(r.get("pay_claimed_mask"));
+                probe.bpScore = asInt(r.get("bp_score"));
+                probe.bpStagePay = asInt(r.get("bp_stage_pay"));
+                probe.bpClaimedFreeMask = asLong(r.get("bp_claimed_free_mask"));
+                probe.bpClaimedP1Mask = asLong(r.get("bp_claimed_p1_mask"));
+                probe.bpClaimedP2Mask = asLong(r.get("bp_claimed_p2_mask"));
+            }
+            long count = 0L;
+            if (hasCampWarStageRedDot(probe)) count++;
+            if (hasCampWarPayRedDot(probe)) count++;
+            if (hasCampWarBpRedDot(probe)) count++;
+            if (count > 0L) {
+                return Arrays.asList(Long.valueOf(DEFAULT_CAMPAIGN_FIGHT_ACT_ID), Long.valueOf(count));
+            }
+        } catch (Throwable ignored) {
+        }
+        return Collections.emptyList();
     }
 
     // --- CampaignFight Business Operations (all 41 RPCs) ---
@@ -3872,16 +3970,16 @@ public class Batch6Wave53AService {
         c.allianceRankLimit = Integer.valueOf(20);
         c.allianceRankLimit1 = Arrays.asList(Integer.valueOf(4), Integer.valueOf(8));
         c.kickAlliNum = Integer.valueOf(2);
-        c.soliderMax = Integer.valueOf(200000);
+        c.soliderMax = Integer.valueOf(2000000);
         c.queueNum = Integer.valueOf(1);
-        c.marchSpeedRate = Double.valueOf(1.0);
-        c.cureTimePercent = Double.valueOf(0.5);
+        c.marchSpeedRate = Double.valueOf(1.21);
+        c.cureTimePercent = Double.valueOf(70.0);
         c.spyPrice = Integer.valueOf(CF_SPY_PRICE);
         c.spyValidTime = Integer.valueOf(CF_SPY_DURATION_SEC);
-        c.everyBattleDuration = Integer.valueOf(60);
-        c.npcAppearTime = Integer.valueOf(300);
-        c.iconShowTime = Integer.valueOf(1800);
-        c.joinLimitNum = Integer.valueOf(50);
+        c.everyBattleDuration = Integer.valueOf(50);
+        c.npcAppearTime = Arrays.asList(Integer.valueOf(10), Integer.valueOf(20), Integer.valueOf(30), Integer.valueOf(40));
+        c.iconShowTime = Integer.valueOf(60);
+        c.joinLimitNum = Integer.valueOf(100);
         c.baseIds = Arrays.asList(Integer.valueOf(CF_SELF_BASE_NODE), Integer.valueOf(CF_ENEMY_BASE_NODE));
         // Left 7 + Center 5 (12 nodes)
         c.selfAreaIds = Arrays.asList(

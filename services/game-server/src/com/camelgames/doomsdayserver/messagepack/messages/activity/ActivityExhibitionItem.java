@@ -253,6 +253,23 @@ public class ActivityExhibitionItem extends MessageBase implements ArrayView, Cl
     @MessageField(name = "sw_join", comments = "参赛资格")
     public Boolean swJoin;
 
+    @MessageField(name = "cw_season_id", comments = "荒原对决/绝境战场-赛季")
+    public Integer cwSeasonId;
+    @MessageField(name = "cw_r_id", comments = "荒原对决/绝境战场-轮次")
+    public Integer cwRoundId;
+    @MessageField(name = "cw_r_et", comments = "荒原对决-轮次结束倒计时(秒)")
+    public Integer cwRoundEndTime;
+    @MessageField(name = "cw_stage_id", comments = "荒原对决/绝境战场-阶段")
+    public Integer cwStageId;
+    @MessageField(name = "cw_et", comments = "荒原对决/绝境战场-当前阶段结束时间")
+    public Integer cwEndTime;
+    @MessageField(name = "cw_fight_st", comments = "荒原对决/绝境战场-战斗开始时间")
+    public Integer cwFightStartTime;
+    @MessageField(name = "cw_fight_et", comments = "荒原对决/绝境战场-战斗结束时间")
+    public Integer cwFightEndTime;
+    @MessageField(name = "cw_join", comments = "荒原对决-联盟参赛资格")
+    public Boolean cwJoin;
+
     @MessageField(name = "t_c_l", comments = "全球争霸备战做任务最低主城等级")
     public Integer taskCityLevel;
 

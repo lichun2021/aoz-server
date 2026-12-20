@@ -2642,6 +2642,20 @@ public class ViewService {
             actExhibitionList.addAll(SurvivalWarActivityManager.instance.getValidActivityExhibitionItems(user.getId()));
             actExhibitionList.addAll(SurpriseBoxNewActivityManager.instance.getValidActivityExhibitionItem(user));
             actExhibitionList.addAll(UnrivaledMonthlyActivityManager.instance.getValidActivityExhibitionItems(user));
+            boolean hasCampaignFightAct = false;
+            for (ActivityExhibitionItem existingAct : actExhibitionList) {
+                if (existingAct != null && existingAct.type == 3075) {
+                    hasCampaignFightAct = true;
+                    break;
+                }
+            }
+            if (!hasCampaignFightAct) {
+                ActivityExhibitionItem cfActItem = com.camelgames.doomsdayserver.gameplay13885.Batch6Wave53AService.instance
+                        .buildCampaignFightExhibitionItem(user);
+                if (cfActItem != null) {
+                    actExhibitionList.add(cfActItem);
+                }
+            }
             viewMessage.actExItems = actExhibitionList;
 
 
