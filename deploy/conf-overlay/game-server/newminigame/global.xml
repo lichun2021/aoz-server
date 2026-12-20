@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <item><name>teamLifeFactor</name><value>1000</value></item>
+  <item><name>radioQuestTimesGet</name><value>1,2,3</value></item>
+  <item><name>radioQuestTimesReset</name><value>1</value></item>
+  <item><name>itemIntoBattle</name><value>1</value></item>
+</root>

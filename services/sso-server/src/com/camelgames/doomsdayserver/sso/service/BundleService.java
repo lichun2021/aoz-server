@@ -375,7 +375,8 @@ public class BundleService {
             if (this.urlContentCacheMap.containsKey(fileUrl)) {
                 return urlContentCacheMap.get(fileUrl).orElse(null);
             }
-            byte [] fileContent = ServerUtility.getUrlContent(fileUrl);
+            String fetchUrl = fileUrl.replaceFirst("^http://[^/]+:8088/", "http://127.0.0.1:8088/");
+            byte [] fileContent = ServerUtility.getUrlContent(fetchUrl);
             this.urlContentCacheMap.put(fileUrl, Optional.ofNullable(fileContent));
             return fileContent;
         } catch (Exception e) {

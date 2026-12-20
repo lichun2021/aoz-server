@@ -536,7 +536,7 @@ public class AccountHandler {
         response.taiqiUserId = taiqiUserId;
         response.paymentUrl = serverInfo.getHostInfo().getTaiqiPaymentUrl();
         boolean lz4 = request.lz4 != null && request.lz4.intValue() == 1;
-        boolean nomfd = request.nomfd == null || request.nomfd.intValue() == 1;
+        boolean nomfd = request.nomfd != null && request.nomfd.intValue() == 1;
         BundleService.instance.addBundleConfig(response, account.getId(), account.getServerId(), request.channel, request.clientVersion, request.manifestMD5,
                 request.bundleType, countryCode, lz4, nomfd);
 

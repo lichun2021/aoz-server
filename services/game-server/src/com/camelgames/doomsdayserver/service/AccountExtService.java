@@ -33,6 +33,7 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AccountExtService {
 
@@ -40,6 +41,15 @@ public class AccountExtService {
 
     public static AccountExtService instance;
     private GameStorageManager storageManager;
+    private static volatile Boolean appsflyerTableAvailable = null;
+    private static volatile String appsflyerCheckedTable = null;
+    private static final AtomicBoolean appsflyerUnavailableLogged = new AtomicBoolean(false);
+
+    public static void resetAppsflyerAvailability() {
+        appsflyerTableAvailable = null;
+        appsflyerCheckedTable = null;
+        appsflyerUnavailableLogged.set(false);
+    }
 
     public AccountExtService() {
         instance = this;
@@ -114,7 +124,7 @@ public class AccountExtService {
         AccountExtService.instance.update(ext);
 
         RankingManager.instance.recordRanking(RankInfoType.UserMilitary, userInfo.getId());
-        if (!ext.isSyncAfInfo()) {
+        if (!ext.isSyncAfInfo() && isAppsflyerSyncAvailable()) {
             ScheduleEventManager.instance.submit(new SyncAppsflyerInfoEvent(userInfo.getId(), 5 * Time.Minute));
         }
     }
@@ -311,8 +321,66 @@ public class AccountExtService {
         return ext != null && ext.isClientErr() ? 1 : 0;
     }
 
+    public boolean isAppsflyerSyncAvailable() {
+        String mode = ConstantConfig.appsflyerSyncMode == null ? "auto" : ConstantConfig.appsflyerSyncMode.trim();
+        String tableSpec = ConstantConfig.appsflyerInfoNewTable == null ? "" : ConstantConfig.appsflyerInfoNewTable.trim();
+        if ("false".equalsIgnoreCase(mode) || "0".equals(mode) || "off".equalsIgnoreCase(mode)
+                || StringUtils.isEmpty(tableSpec) || "disabled".equalsIgnoreCase(tableSpec)) {
+            if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                LoggerService.info("SyncAppsflyerInfoEvent disabled by config (mode={}, table={}); skipping without SQL queries.", mode, tableSpec);
+            }
+            appsflyerCheckedTable = tableSpec;
+            appsflyerTableAvailable = Boolean.FALSE;
+            return false;
+        }
+        Boolean cached = appsflyerTableAvailable;
+        if (cached != null && tableSpec.equals(appsflyerCheckedTable)) {
+            return cached.booleanValue();
+        }
+        if (this.storageManager == null || this.storageManager.getActivityDBTool() == null) {
+            return false;
+        }
+        try {
+            int dot = tableSpec.indexOf('.');
+            int cnt;
+            if (dot > 0 && dot < tableSpec.length() - 1) {
+                String schemaName = tableSpec.substring(0, dot).replace("`", "").trim();
+                String tableName = tableSpec.substring(dot + 1).replace("`", "").trim();
+                cnt = this.storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
+                        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=? AND table_name=?",
+                        new Object[] { schemaName, tableName });
+            } else {
+                String tableName = tableSpec.replace("`", "").trim();
+                cnt = this.storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
+                        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?",
+                        new Object[] { tableName });
+            }
+            boolean exists = cnt > 0;
+            appsflyerCheckedTable = tableSpec;
+            appsflyerTableAvailable = Boolean.valueOf(exists);
+            if (!exists && appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                LoggerService.info("Optional AppsFlyer table '{}' not found; SyncAppsflyerInfoEvent will skip silently without SQL errors.", tableSpec);
+            }
+            return exists;
+        } catch (DataAccessException e) {
+            appsflyerCheckedTable = tableSpec;
+            appsflyerTableAvailable = Boolean.FALSE;
+            if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                LoggerService.info("Optional AppsFlyer table '{}' probe unavailable ({}); SyncAppsflyerInfoEvent will skip silently.",
+                        tableSpec, e.getClass().getSimpleName());
+            }
+            return false;
+        }
+    }
+
     public void syncAppsflyerInfo(long userId) {
+        if (!isAppsflyerSyncAvailable()) {
+            return;
+        }
         UserInfoExt ext = this.findById(UserInfoExt.class, userId);
+        if (ext == null) {
+            return;
+        }
         if (!ext.isSyncAfInfo()) {
             UserInfoAf userInfoAf = this.findById(UserInfoAf.class, userId);
             if (userInfoAf == null) {
@@ -329,24 +397,33 @@ public class AccountExtService {
                         Time.nowInt());
             } else {
                 final UserInfoAf userInfoAfFinal = userInfoAf;
-                this.storageManager.getActivityDBTool().getJdbcTemplate().query(
-                        "select * from " + ConstantConfig.appsflyerInfoNewTable + " where user_id=? order by id desc limit 1", new Object[] { userId },
-                        new ResultSetExtractor() {
-                            @Override
-                            public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
-                                if (rs.next()) {
-                                    userInfoAfFinal.setAdvertisingId(rs.getString("advertising_id"));
-                                    userInfoAfFinal.setAfChannel(rs.getString("af_channel"));
-                                    userInfoAfFinal.setAgency(rs.getString("agency"));
-                                    userInfoAfFinal.setAppsflyerDeviceId(rs.getString("appsflyer_device_id"));
-                                    userInfoAfFinal.setIdfa(rs.getString("idfa"));
-                                    userInfoAfFinal.setMediaSource(rs.getString("media_source"));
-                                    userInfoAfFinal.setPlatform(rs.getString("platform"));
-                                    userInfoAfFinal.setValid(true);
+                try {
+                    this.storageManager.getActivityDBTool().getJdbcTemplate().query(
+                            "select * from " + ConstantConfig.appsflyerInfoNewTable + " where user_id=? order by id desc limit 1", new Object[] { userId },
+                            new ResultSetExtractor() {
+                                @Override
+                                public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
+                                    if (rs.next()) {
+                                        userInfoAfFinal.setAdvertisingId(rs.getString("advertising_id"));
+                                        userInfoAfFinal.setAfChannel(rs.getString("af_channel"));
+                                        userInfoAfFinal.setAgency(rs.getString("agency"));
+                                        userInfoAfFinal.setAppsflyerDeviceId(rs.getString("appsflyer_device_id"));
+                                        userInfoAfFinal.setIdfa(rs.getString("idfa"));
+                                        userInfoAfFinal.setMediaSource(rs.getString("media_source"));
+                                        userInfoAfFinal.setPlatform(rs.getString("platform"));
+                                        userInfoAfFinal.setValid(true);
+                                    }
+                                    return null;
                                 }
-                                return null;
-                            }
-                        });
+                            });
+                } catch (DataAccessException e) {
+                    appsflyerTableAvailable = Boolean.FALSE;
+                    if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                        LoggerService.info("Optional AppsFlyer query failed for table '{}' ({}); disabling further SyncAppsflyerInfoEvent queries.",
+                                ConstantConfig.appsflyerInfoNewTable, e.getClass().getSimpleName());
+                    }
+                    return;
+                }
                 if (userInfoAf.isValid()) {
                     this.update(userInfoAf);
                     ext.setSyncAfInfo(true);

@@ -3,6 +3,9 @@
   <groupId>GmToolsFor_SLG</groupId>
   <artifactId>GmToolsFor_SLG</artifactId>
   <version>1.0</version>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
     <dependencies>
     
     
@@ -116,7 +119,7 @@
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.17</version>
+            <version>5.1.48</version>
         </dependency>
         <dependency>
             <groupId>freemarker</groupId>
@@ -129,11 +132,7 @@
 			<artifactId>mail</artifactId>
 			<version>1.4</version>
 		</dependency>
-		<dependency>
-			<groupId>com.souhu</groupId>
-			<artifactId>sendcloud</artifactId>
-			<version>1.0.7</version>
-		</dependency>
+		<!-- removed unavailable com.souhu:sendcloud:1.0.7 -->
         <dependency>
             <groupId>c3p0</groupId>
             <artifactId>c3p0</artifactId>
@@ -225,6 +224,122 @@
       <artifactId>gson</artifactId>
       <version>2.8.5</version>
     </dependency>
+    <!-- Local vendor jars under services/ops/gm-tool/lib for offline compilation -->
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>gmtool-framework</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/gmtool_framework.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>slg-framework</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/slg-framework.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>superking</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/superking.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>aws-java-sdk</artifactId>
+      <version>1.10.45</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/aws-java-sdk-1.10.45.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>athena-jdbc42</artifactId>
+      <version>2.0.5</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/AthenaJDBC42_2.0.5.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>excel-to-xml</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/ExcelToXml.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>google-api-translate-java</artifactId>
+      <version>0.97</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/google-api-translate-java-0.97.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>jsoup</artifactId>
+      <version>1.11.2</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/jsoup-1.11.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>microsoft-translator-java-api</artifactId>
+      <version>0.6.2</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/microsoft-translator-java-api-0.6.2.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>msgpack</artifactId>
+      <version>0.6.6</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/msgpack-0.6.6.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>opencsv</artifactId>
+      <version>2.3</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/opencsv-2.3.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>smsapi</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/smsapi.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>spymemcached</artifactId>
+      <version>2.7.3</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/spymemcached-2.7.3.jar</systemPath>
+    </dependency>
+    <dependency>
+      <groupId>com.camelgames.local</groupId>
+      <artifactId>xstream</artifactId>
+      <version>1.4.1</version>
+      <scope>system</scope>
+      <systemPath>${basedir}/lib/xstream-1.4.1.jar</systemPath>
+    </dependency>
     </dependencies>
-  
+  <build>
+    <sourceDirectory>${basedir}/src</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+          <encoding>UTF-8</encoding>
+          <excludes>
+            <exclude>Test.java</exclude>
+            <exclude>commontools/TestAoz.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

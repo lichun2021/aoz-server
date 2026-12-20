@@ -8,8 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.tools.ant.taskdefs.Get;
-
 import com.amazonaws.services.identitymanagement.model.User;
 import com.camelgames.slg.gmtools.log.LoggerService;
 import com.camelgames.slg.gmtools.service.CustomQueryService;

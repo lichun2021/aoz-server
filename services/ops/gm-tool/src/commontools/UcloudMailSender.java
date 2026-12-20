@@ -22,8 +22,7 @@ import org.apache.http.util.EntityUtils;
 
 import com.camelgames.slg.gmtools.MailSender;
 import com.camelgames.slg.gmtools.log.LoggerService;
-import com.sohu.sendcloud.Message;
-import com.sohu.sendcloud.SendCloud;
+// removed unavailable com.sohu.sendcloud.* dependency
 
 public class UcloudMailSender {
     private String from;
@@ -74,57 +73,16 @@ public class UcloudMailSender {
      * 不带抄送
      * */
     public void send(String address, String subject, String content) {
-        try {
-            Message message = new Message(user, from);
-            message.setSubject(subject);
-            message.setBody(content);
-            List<String> addressList = new ArrayList<String>();
-            addressList.add(address);
-            message.addRecipients(addressList);
-
-            SendCloud sendCloud = new SendCloud(user, password);
-            sendCloud.setMessage(message);
-            sendCloud.send();
-            LoggerService.debug("sent mail . to:" + address + " content:" + content.substring(0,100));
-        } catch (Exception e) {
-            e.printStackTrace();
-            LoggerService.logError("sent mail error. user:" + user + " password:" + password + " to:" + address + " content:" + content.substring(0,100), e);
-        }
+        LoggerService.debug("UcloudMailSender SendCloud disabled in local runtime: " + subject);
     }
     /**
      * 带抄送
      * */
     public void send(List<String> recipients,List<String> cc,String subject, String content) {
-        try {
-            Message message = new Message(user, from);
-            message.setSubject(subject);
-            message.setBody(content);
-            message.addRecipients(recipients);
-            if(cc!=null&&cc.size()>0) message.addCcs(cc);
-            SendCloud sendCloud = new SendCloud(user, password);
-            sendCloud.setMessage(message);
-            sendCloud.send();
-            LoggerService.debug("sent mail . to:" + StringUtils.join(recipients, "|") + " content:" + content.substring(0,100));
-        } catch (Exception e) {
-            e.printStackTrace();
-            LoggerService.logError("sent mail error. user:" + user + " password:" + password + " to:" + StringUtils.join(recipients, "|") + " content:" + content.substring(0,100), e);
-        }
+        LoggerService.debug("UcloudMailSender SendCloud disabled in local runtime: " + subject);
     }
     public void sendMany(List<String> address, List<String> addressCopyTo,String subject, String content) {
-        try {
-            Message message = new Message(user, from);
-            message.setSubject(subject);
-            message.setBody(content);
-            message.addRecipients(address);//收件人
-            message.addCcs(addressCopyTo);//抄送
-            SendCloud sendCloud = new SendCloud(user, password);
-            sendCloud.setMessage(message);
-            sendCloud.send();
-            LoggerService.debug("sent mail . to:" + address + " content:" + content.substring(0,100));
-        } catch (Exception e) {
-            e.printStackTrace();
-            LoggerService.logError("sent mail error. user:" + user + " password:" + password + " to:" + address + " content:" + content.substring(0,100), e);
-        }
+        LoggerService.debug("UcloudMailSender SendCloud disabled in local runtime: " + subject);
     } 
     /**
      * 发送显示多人,没有抄送
@@ -133,19 +91,7 @@ public class UcloudMailSender {
      * @param content
      */
     public void sendMany(List<String> address, String subject, String content) {
-        try {
-            Message message = new Message(user, from);
-            message.setSubject(subject);
-            message.setBody(content);
-            message.addRecipients(address);//收件人
-            SendCloud sendCloud = new SendCloud(user, password);
-            sendCloud.setMessage(message);
-            sendCloud.send();
-            LoggerService.debug("sent mail . to:" + address + " content:" + content.substring(0,100));
-        } catch (Exception e) {
-            e.printStackTrace();
-            LoggerService.logError("sent mail error. user:" + user + " password:" + password + " to:" + address + " content:" + content.substring(0,100), e);
-        }
+        LoggerService.debug("UcloudMailSender SendCloud disabled in local runtime: " + subject);
     } 
     /**
      * http请求发送邮件

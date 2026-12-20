@@ -24,7 +24,7 @@ public class Server extends Resource {
         this.getData().put("server_id", serverId);
     }
 
-    public static List<Map> toJson(List<Server> serverList) {
+    public static List<Map> toJsonList(List<Server> serverList) {
         List<Map> ret = new ArrayList<Map>();
         for (Server server : serverList) {
             Map map = new HashMap();

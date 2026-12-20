@@ -10,6 +10,7 @@ import org.keplerproject.luajava.LuaStateFactory;
 
 import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.doomsdayserver.configs.ConfigManager;
+import com.camelgames.doomsdayserver.lua.server.JavaBattleEngineWrapper;
 import com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCBattleFight;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.messages.MyMessagePack;
@@ -28,22 +29,7 @@ public class BattleEngineWrapper {
     private AtomicInteger stateIndex;
 
     public void initLuaStates(int luaStateCount) {
-        try {
-            luaStates = new LuaState[luaStateCount];
-            stateIndex = new AtomicInteger();
-            byte[] confData = MyMessagePack.getInstance().write(ConfigManager.getInstance().getConf());
-            for (int i = 0; i < luaStates.length; ++i) {
-                LuaState L = LuaStateFactory.newLuaState();
-                L.openLibs();
-                L.LdoFile("battle/server/BattleMain.lua");
-                LuaObject loadConfigFunc = L.getLuaObject("loadConfig");
-                loadConfigFunc.call(new Object[] { confData });
-                luaStates[i] = L;
-            }
-
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        LoggerService.info("Native LuaJava battle engine is disabled; BattleEngineWrapper delegates to pure JavaBattleEngineWrapper (requested states={}).", luaStateCount);
     }
 
     public void initLuaStates() {
@@ -96,41 +82,7 @@ public class BattleEngineWrapper {
 
     public RPCBattleFight.Response processFightRequest(RPCBattleFight.Request request, String luaObjectName, boolean needExceptionFile)
             throws LuaException, IOException {
-        LuaState L = getLuaStateNew();
-        long time = Time.nowLong();
-        String threadName = Thread.currentThread().getName();
-        synchronized (L) {
-            LoggerService.debug("battle {} thread {} call synchronized time {}", request.battleData.id, threadName, Time.nowLong() - time);
-            LuaObject func = L.getLuaObject(luaObjectName);
-            byte[] requestData = MyMessagePack.getInstance().write(request);
-            time = Time.nowLong();
-            LoggerService.debug("battle {} thread {} call fight at {}", request.battleData.id, threadName, Time.nowLong());
-            String ret = null;
-            try {
-                ret = (String) func.call(new Object[] { requestData });
-            } catch (Exception e) {
-                byte[] data = MyMessagePack.getInstance().write(request.battleData);
-                BASE64Encoder encoder = new BASE64Encoder();
-                String errorRequestData = encoder.encode(data);
-                LoggerService.error("find battle engine exception! battle id {}", request.battleData.id);
-                if (needExceptionFile) {
-                    FileUtils.writeAllText("battle_request/exception_request_" + request.battleData.id + "." + Time.nowLong() + ".data", errorRequestData);
-                }
-                throw new RuntimeException(e);
-            }
-            LoggerService.debug("batle {} thread {} fight time: {}", request.battleData.id, threadName, (Time.nowLong() - time));
-            BASE64Decoder decoder = new BASE64Decoder();
-            try {
-                byte[] bytes = decoder.decodeBuffer((String) ret);
-                RPCBattleFight.Response response = MyMessagePack.getInstance().read(bytes, RPCBattleFight.Response.class);
-                return response;
-            } catch (Exception e) {
-                if (needExceptionFile) {
-                    FileUtils.writeAllText("battle_request/result" + request.battleData.id + "." + Time.nowLong() + ".data", ret);
-                }
-                throw new RuntimeException(e);
-            }
-        }
+        return JavaBattleEngineWrapper.processFightRequest(request, needExceptionFile);
     }
 
     // public RPCBattleFight.Response

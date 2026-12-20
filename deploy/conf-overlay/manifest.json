@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "authoritative_source": "aoz-server services/game-server/conf + controlled deploy/conf-overlay (live WSL snapshot verified)",
+    "forbid_legacy_aoz_config": true,
+    "forbid_secret_commits": true,
+    "forbid_fabricating_empty_roots": true,
+    "scheme_a_external_payment_disabled": true
+  },
+  "live_wsl_554_xml_audit": {
+    "total_xml": 554,
+    "in_repo_xml": 395,
+    "wsl_only_xml": 159,
+    "parse_errors": 0,
+    "total_empty_roots": 10,
+    "empty_root_files": [
+      {
+        "rel": "cn_wxpay_config.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "expeditionPrepare_pay.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "expedition_prepare_item.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "legend_fix_node.xml",
+        "size": 55,
+        "in_repo": true,
+        "sha256": "10b8259145d548e13ea95cddceabe7a998842d24db9f7286ea59c5a3771d3457"
+      },
+      {
+        "rel": "newminigame/actBossEnhanceLevel.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "newminigame/actBossEnhanceSkill.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "newminigame/challengeGroup.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "newminigame/emergencyReward.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "newminigame/item.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      },
+      {
+        "rel": "newminigame/levelUnlockChallenge.xml",
+        "size": 53,
+        "in_repo": false,
+        "sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b"
+      }
+    ],
+    "audit_note": "All 554 live WSL XMLs parsed with 0 errors. 10 total empty roots = 1 in-repo (legend_fix_node.xml, 55B) + 9 WSL-only 53B empty roots (7 non-payment + 2 payment: cn_wxpay_config.xml, expeditionPrepare_pay.xml)."
+  },
+  "protected_repo_anchors": {
+    "item.xml": {
+      "size": 1035073,
+      "sha256": "ec963d34edc20022491fbb79946fdfc11fbab87372a3e4c1d556df40ef8d05ab"
+    },
+    "warrior.xml": {
+      "size": 740183,
+      "sha256": "ff6a11acff887b1d9a07bc79d2462737587234cba863407d9fc40981528b73b2"
+    },
+    "params.xml": {
+      "size": 116647,
+      "sha256": "c5950b764b659ff6d3200975638c28b55e69dc41e502af22e17e77988749a975"
+    },
+    "fund_payment.xml": {
+      "size": 5369,
+      "sha256": "07e3d506806529b6eeebf1a22258ccb468dec70dc6aab47065372cdf80db5ada"
+    },
+    "mojo_payment.xml": {
+      "size": 58291,
+      "sha256": "0f3d94aa0b71d5ecc02de68d5d4b147b71fa93573ab4f9f5eecc974c7fd800d5"
+    }
+  },
+  "required_startup_overlay_count": 20,
+  "required_startup_overlays": [
+    {
+      "rel_path": "energy_unlock.xml",
+      "loader_ref": "XMLConfigLoader:1017",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/energy_unlock.xml",
+      "live_size": 2322,
+      "live_sha256": "2fb0de3d1dc188a24da3e735af2f2c04159b9b3454aac0771cdd60712174c1d3",
+      "live_xml_root": "root",
+      "live_xml_children": 9,
+      "overlay_size": 2322,
+      "overlay_sha256": "2fb0de3d1dc188a24da3e735af2f2c04159b9b3454aac0771cdd60712174c1d3",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 9,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "energy.xml",
+      "loader_ref": "XMLConfigLoader:1024",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/energy.xml",
+      "live_size": 87858,
+      "live_sha256": "8a9036c50c37fa8e4c5107653b4d1233c5d6bae20344914d0ac5eb2774d06932",
+      "live_xml_root": "root",
+      "live_xml_children": 540,
+      "overlay_size": 87858,
+      "overlay_sha256": "8a9036c50c37fa8e4c5107653b4d1233c5d6bae20344914d0ac5eb2774d06932",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 540,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "review_pop_url.xml",
+      "loader_ref": "XMLConfigLoader:1478",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/review_pop_url.xml",
+      "live_size": 590,
+      "live_sha256": "4c256b9b4200c91417a0e5292e1902be8920b4b1000fb66fc793c27dda40c172",
+      "live_xml_root": "root",
+      "live_xml_children": 4,
+      "overlay_size": 590,
+      "overlay_sha256": "4c256b9b4200c91417a0e5292e1902be8920b4b1000fb66fc793c27dda40c172",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 4,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "google_config.xml",
+      "loader_ref": "XMLConfigLoader:2436",
+      "category": "secret_redacted_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/google_config.xml",
+      "live_size": 1415,
+      "live_sha256": "6c635901a2b2ae27c5ebfd93095d8a1e78df2bd3f9e4ac613fc5c04a720cde05",
+      "live_xml_root": "root",
+      "live_xml_children": 2,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Live file contains external payment channel credentials/keys; NEVER commit secrets to Git. Controlled overlay stores a valid 53-byte empty <root> placeholder for clean builds and Scheme A sandbox isolation (external payment channels stay disabled). Mount external secrets via --external-secrets-dir only if explicitly approved."
+    },
+    {
+      "rel_path": "cn_alipay_config.xml",
+      "loader_ref": "XMLConfigLoader:2443",
+      "category": "secret_redacted_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/cn_alipay_config.xml",
+      "live_size": 2340,
+      "live_sha256": "6c1837156b00bbe4fb242bb134870d98bdd557c79340d3146dd1f59adcfae84d",
+      "live_xml_root": "root",
+      "live_xml_children": 4,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Live file contains external payment channel credentials/keys; NEVER commit secrets to Git. Controlled overlay stores a valid 53-byte empty <root> placeholder for clean builds and Scheme A sandbox isolation (external payment channels stay disabled). Mount external secrets via --external-secrets-dir only if explicitly approved."
+    },
+    {
+      "rel_path": "cn_wxpay_config.xml",
+      "loader_ref": "XMLConfigLoader:2450",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/cn_wxpay_config.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "expedition_prepare_item.xml",
+      "loader_ref": "XMLConfigLoader:3140",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/expedition_prepare_item.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "armament_achievement.xml",
+      "loader_ref": "XMLConfigLoader:3283",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/armament_achievement.xml",
+      "live_size": 2230,
+      "live_sha256": "02eb28cb682467f86d7a1104f54c034bd0aff960e64bb09eb9c1bdd9b8b524b1",
+      "live_xml_root": "root",
+      "live_xml_children": 9,
+      "overlay_size": 2230,
+      "overlay_sha256": "02eb28cb682467f86d7a1104f54c034bd0aff960e64bb09eb9c1bdd9b8b524b1",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 9,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "armament_box.xml",
+      "loader_ref": "XMLConfigLoader:3294",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/armament_box.xml",
+      "live_size": 12695,
+      "live_sha256": "e7798ae2e377a151f290e0521123e80f4dc6f0a184e6f7d867a136cbbf15a9c1",
+      "live_xml_root": "root",
+      "live_xml_children": 52,
+      "overlay_size": 12695,
+      "overlay_sha256": "e7798ae2e377a151f290e0521123e80f4dc6f0a184e6f7d867a136cbbf15a9c1",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 52,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "armament_box_certain.xml",
+      "loader_ref": "XMLConfigLoader:3304",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/armament_box_certain.xml",
+      "live_size": 2305,
+      "live_sha256": "7da99b97a2d52b3ff50b0e191129d79718d332277b2590ec3dcb068ba106a0be",
+      "live_xml_root": "root",
+      "live_xml_children": 12,
+      "overlay_size": 2305,
+      "overlay_sha256": "7da99b97a2d52b3ff50b0e191129d79718d332277b2590ec3dcb068ba106a0be",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 12,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "armament_details.xml",
+      "loader_ref": "XMLConfigLoader:3312",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/armament_details.xml",
+      "live_size": 12551,
+      "live_sha256": "f23458f59b68c52b981c4e03e11ad0cc67686014784a5084d0801189bf7f8a62",
+      "live_xml_root": "root",
+      "live_xml_children": 52,
+      "overlay_size": 12551,
+      "overlay_sha256": "f23458f59b68c52b981c4e03e11ad0cc67686014784a5084d0801189bf7f8a62",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 52,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "armament_skill.xml",
+      "loader_ref": "XMLConfigLoader:3319",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/armament_skill.xml",
+      "live_size": 99659,
+      "live_sha256": "f504780083700f602202dd5ade656ab8e26aac3728a42c8d444c0c11eaa2210e",
+      "live_xml_root": "root",
+      "live_xml_children": 78,
+      "overlay_size": 99659,
+      "overlay_sha256": "f504780083700f602202dd5ade656ab8e26aac3728a42c8d444c0c11eaa2210e",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 78,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "newminigame/levelUnlockChallenge.xml",
+      "loader_ref": "XMLConfigLoader:3590",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/levelUnlockChallenge.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "newminigame/challengeGroup.xml",
+      "loader_ref": "XMLConfigLoader:3597",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/challengeGroup.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "newminigame/emergencyReward.xml",
+      "loader_ref": "XMLConfigLoader:3604",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/emergencyReward.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "newminigame/global.xml",
+      "loader_ref": "XMLConfigLoader:3659",
+      "category": "gameplay_data",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/global.xml",
+      "live_size": 307,
+      "live_sha256": "5feb2818d63cea026f42a6a0e0006a032d775ae2d2530d6b2cecdaf601fd08ea",
+      "live_xml_root": "root",
+      "live_xml_children": 4,
+      "overlay_size": 307,
+      "overlay_sha256": "5feb2818d63cea026f42a6a0e0006a032d775ae2d2530d6b2cecdaf601fd08ea",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 4,
+      "disposition": "Verified non-secret gameplay XML from live WSL conf with valid XML root and non-empty rows; pinned byte-for-byte in controlled overlay."
+    },
+    {
+      "rel_path": "newminigame/actBossEnhanceLevel.xml",
+      "loader_ref": "XMLConfigLoader:3995",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/actBossEnhanceLevel.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "newminigame/actBossEnhanceSkill.xml",
+      "loader_ref": "XMLConfigLoader:4003",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/actBossEnhanceSkill.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "newminigame/item.xml",
+      "loader_ref": "XMLConfigLoader:4011",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/newminigame/item.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    },
+    {
+      "rel_path": "expeditionPrepare_pay.xml",
+      "loader_ref": "PaymentConfManager:742",
+      "category": "live_empty_root",
+      "live_source": "/opt/aoz-runtime/DoomsdayServer1.0/conf/expeditionPrepare_pay.xml",
+      "live_size": 53,
+      "live_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "live_xml_root": "root",
+      "live_xml_children": 0,
+      "overlay_size": 53,
+      "overlay_sha256": "8f80de7a0a4c445a348c9764279c6b6f725941e2877b6d7d25d4961c96c2f92b",
+      "overlay_xml_root": "root",
+      "overlay_xml_children": 0,
+      "disposition": "Verified 53-byte valid empty <root> in live WSL conf; preserved byte-for-byte in controlled overlay without fabricating speculative gameplay rows."
+    }
+  ]
+}

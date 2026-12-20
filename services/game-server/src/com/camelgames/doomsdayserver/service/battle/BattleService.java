@@ -754,46 +754,16 @@ public class BattleService {
             long time = Time.nowLong();
             GameUtility.saveMessageBase(request,
                     GameUtility.getBattleLogPath(time) + "/battle" + battleData.id + "." + Time.nowLong() + ".request");
-            boolean javaBattleEngine = (battleData.isPVP() && SystemConfigService.instance.isOpenJavaBattleEngineInNormalPvP())
-                    || (!battleData.isPVP() && SystemConfigService.instance.isOpenJavaBattleEngineInAlliancePve());
-            RPCBattleFight.Response response = javaBattleEngine ? JavaBattleEngineWrapper.processFightRequest(request)
-                    : this.engineWrapper.processFightRequest(request);
+            RPCBattleFight.Response response = JavaBattleEngineWrapper.processFightRequest(request);
             LoggerService.debug("fight request duration: {}, attack: {}, defence: {} , battletime: {}, troop count: {}",
                     Time.nowLong() - time, request.battleData.attackArmySourceId, request.battleData.defenceArmySourceId,
                     response.totalTime, response.finalBattleData.joinedTroopDataList.size());
-            //LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", response " + response.toString());
-            //LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", request " + request.toString());
-
-            if (SystemConfigService.instance.enableDebugBattleEngineTest()) {
-                RPCBattleFight.Response otherResponse = !javaBattleEngine ? JavaBattleEngineWrapper.processFightRequest(request)
-                        : this.engineWrapper.processFightRequest(request);
-                String compareResult = TestHandler.compareBattleResult(response, otherResponse);
-                if (compareResult != null) {
-                    RPCBattleFight.Response luaBattleResponse = javaBattleEngine ? otherResponse : response;
-                    RPCBattleFight.Response javaBattleResponse = javaBattleEngine ? response : otherResponse;
-                    if (!StringUtils.isEmpty(luaBattleResponse.scoreStr)) {
-                        Map<Long, Map<Integer, List<Double>>> scores = TestHandler.parseBattleScoreStr(luaBattleResponse.scoreStr);
-                        String compareScoreResultNew = TestHandler.compare(scores, javaBattleResponse.battleData.scores); //从Lua字符串中取出的scores,在某些机器上面Lua通过MessagePack转的数字可能有问题
-                        if (compareScoreResultNew == null) {
-                            LoggerService.debug("find battle {} score not same but msgpack string score is match!", battleData.id);
-                            compareResult = null;
-                        } else {
-                            compareResult = "基于Msgpack字段比较结果:" + compareResult + "  基于Msgpack字符串比较结果:" + compareScoreResultNew;
-                        }
-                    }
-                    if (compareResult != null) {
-                        throw new RuntimeException("find java & lua diff!result=" + compareResult + ", battleId=" + battleData.id);
-                    }
-                }
-
-                if (compareResult != null) {
-                    throw new RuntimeException("find java & lua diff!result=" + compareResult + ", battleId=" + battleData.id);
-                }
-            }
             RequestContext.addBattleCost(Time.nowLong() - time);
             return response;
         } catch (Throwable e) {
-            RuntimeException exception = new RuntimeException("battleID:" + battleData.id, e);
+            long bid = battleData != null ? battleData.id : -1L;
+            LoggerService.error("pure java battle engine fight failed, battleID={}", bid, e);
+            RuntimeException exception = new RuntimeException("battleID:" + bid, e);
             throw exception;
         }
     }
@@ -806,12 +776,14 @@ public class BattleService {
             request.operations = operations;
             long time = Time.nowLong();
             GameUtility.saveMessageBase(request, GameUtility.getBattleLogPath(time) + "/battle" + battleData.id + "." + Time.nowLong() + ".request");
-            RPCBattleFight.Response response = this.engineWrapper.processFightPveRequest(request);
+            RPCBattleFight.Response response = JavaBattleEngineWrapper.processFightRequest(request);
             LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", response " + response.toString());
             LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", request " + request.toString());
             return response;
         } catch (Throwable e) {
-            RuntimeException exception = new RuntimeException("battleid=" + battleData.id, e);
+            long bid = battleData != null ? battleData.id : -1L;
+            LoggerService.error("pure java battle engine fightTowerPve failed, battleid={}", bid, e);
+            RuntimeException exception = new RuntimeException("battleid=" + bid, e);
             throw exception;
         }
     }
@@ -819,10 +791,10 @@ public class BattleService {
     public void testFight(String name) {
         try {
             RPCBattleFight.Request request = GameUtility.getMessageBase(name, RPCBattleFight.Request.class);
-            RPCBattleFight.Response response = this.engineWrapper.processFightRequest(request);
+            RPCBattleFight.Response response = JavaBattleEngineWrapper.processFightRequest(request);
             LoggerService.debug("response " + response.toString());
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (Throwable e) {
+            LoggerService.error("pure java battle engine testFight failed, name={}", name, e);
             return;
         }
     }
@@ -2301,24 +2273,22 @@ public class BattleService {
      * 支持设定lua state数量的初始化操作，一般是给命令行程序使用
      */
     public void onBootstrap(int luaStateCount) {
-        long time = Time.nowLong();
-        engineWrapper.initLuaStates(luaStateCount);
-        LoggerService.info("init lua states completed, used " + (Time.nowLong() - time) + " ms.");
-        time = Time.nowLong();
-        JavaBattleEngineWrapper.init(ConfigManager.getInstance().getConf());
-        LoggerService.info("init java battle engine completed, used " + (Time.nowLong() - time) + " ms.");
+        onBootstrap();
     }
 
     /**
-     * 默认游戏服务器的 战斗引擎启动，使用默认的lua state初始化数量
+     * 统一采用纯 Java 战斗引擎并保留异常兜底，不加载原生 LuaJava 库。
      */
     public void onBootstrap() {
         long time = Time.nowLong();
-        engineWrapper.initLuaStates();
-        LoggerService.info("init lua states completed, used " + (Time.nowLong() - time) + " ms.");
-        time = Time.nowLong();
-        JavaBattleEngineWrapper.init(ConfigManager.getInstance().getConf());
-        LoggerService.info("init java battle engine completed, used " + (Time.nowLong() - time) + " ms.");
+        LoggerService.info("Native LuaJava battle engine disabled; initializing pure JavaBattleEngineWrapper.");
+        try {
+            JavaBattleEngineWrapper.init(ConfigManager.getInstance().getConf());
+            LoggerService.info("init java battle engine completed, used " + (Time.nowLong() - time) + " ms.");
+        } catch (Throwable t) {
+            LoggerService.error("init pure java battle engine failed", t);
+            throw (t instanceof RuntimeException) ? (RuntimeException) t : new RuntimeException("init pure java battle engine failed", t);
+        }
     }
 
     public BattleEngineWrapper getEngineWrapper() {

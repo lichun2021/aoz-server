@@ -120,6 +120,7 @@ public class ConstantConfig {
     
     public static int small_server = 0;
     public static String appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+    public static String appsflyerSyncMode = "auto";
     public static boolean taiqiCN = false;
 
     public static String kinesisCredentail = null;
@@ -281,6 +282,11 @@ public class ConstantConfig {
         str = config.getProperty("appsflyer_info_new_table");
         if (!StringUtils.isEmpty(str)) {
             appsflyerInfoNewTable = str;
+        }
+
+        str = config.getProperty("appsflyer_sync_enabled");
+        if (!StringUtils.isEmpty(str)) {
+            appsflyerSyncMode = str.trim();
         }
 
         kinesisCredentail = config.getProperty("kinesis_credential");

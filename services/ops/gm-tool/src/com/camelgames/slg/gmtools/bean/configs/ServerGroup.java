@@ -36,7 +36,7 @@ public class ServerGroup extends Resource {
         }
     }
 
-    public static List<Map> toJson(List<ServerGroup> serverGroupList) {
+    public static List<Map> toJsonList(List<ServerGroup> serverGroupList) {
         List<Map> ret = new ArrayList<Map>();
         for (ServerGroup serverGroup : serverGroupList) {
             Map map = new HashMap();

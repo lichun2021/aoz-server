@@ -28,23 +28,14 @@ public class FightUtils {
             GameUtility.saveMessageBase(request, fileName);
             long time = Time.nowLong();
 
-            RPCBattleFight.Response response = SystemConfigService.instance.isOpenJavaBattleEngineInAlliancePve()
-                    ? JavaBattleEngineWrapper.processFightRequest(request) : BattleService.instance.getEngineWrapper().processFightRequest(request);
+            RPCBattleFight.Response response = JavaBattleEngineWrapper.processFightRequest(request);
             LoggerService.debug("fight request duration: {},battleId:{} ,battleRequestFile:{}", (Time.nowLong() - time), battleData.id, fileName);
-
-            if (SystemConfigService.instance.enableDebugBattleEngineTest()) {
-                RPCBattleFight.Response otherResponse = !SystemConfigService.instance.isOpenJavaBattleEngineInAlliancePve()
-                        ? JavaBattleEngineWrapper.processFightRequest(request) : BattleService.instance.getEngineWrapper().processFightRequest(request);
-                String compareResult = TestHandler.compareBattleResult(response, otherResponse);
-                if (compareResult != null) {
-                    throw new RuntimeException("find java & lua diff!battleId=" + battleData.id);
-                }
-            }
             RequestContext.addBattleCost(Time.nowLong() - time);
             return response;
         } catch (Throwable e) {
-            System.out.println(System.getProperty("java.library.path"));
-            RuntimeException exception = new RuntimeException(e);
+            long bid = battleData != null ? battleData.id : -1L;
+            LoggerService.error("pure java battle engine FightUtils.fight failed, battleId={}", bid, e);
+            RuntimeException exception = new RuntimeException("battleID:" + bid, e);
             throw exception;
         }
     }
