@@ -68,12 +68,15 @@ public class OpenFundActivityService {
         }
         // Legacy grants need both the persisted fund and a verified order in this period.
         return db().queryForInt("SELECT COUNT(*) FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id"
-                + " WHERE p.user_id=? AND p.gid=? AND p.payment_type=? AND p.status IN (2,3,-3)"
+                + " WHERE p.user_id=? AND p.gid=? AND p.payment_type=?"
+                + " AND ((p.status IN (2,-3) AND COALESCE(p.source,'')<>'sandbox_test')"
+                + " OR (p.status=3 AND p.source='sandbox_test' AND ?))"
                 + " AND p.create_time>=? AND p.create_time<?"
                 + " AND ((e.activity_id=? AND e.user_id=p.user_id AND e.gid=p.gid AND e.paid_at IS NOT NULL)"
                 + " OR (e.order_pk IS NULL AND EXISTS(SELECT 1 FROM payment_record r WHERE r.user_id=p.user_id"
                 + " AND r.gid=p.gid AND r.game_order_id=p.order_id AND (COALESCE(r.package_activity,0)=0 OR r.package_activity=?))))",
-                new Object[]{fund.getUserId(), fund.getGid(), PaymentType.fund.id(), act.getBase().getBeginTime()*1000L,
+                new Object[]{fund.getUserId(), fund.getGid(), PaymentType.fund.id(),
+                        com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(), act.getBase().getBeginTime()*1000L,
                         act.getBase().getEndTime()*1000L, act.getId(), act.getId()}) > 0;
     }
 
@@ -121,6 +124,22 @@ public class OpenFundActivityService {
         OpeningEventLedger.bind(order, fund.getActivityId());
     }
 
+    public boolean matchesOrder(UserInfo user, PaymentOrder order) {
+        OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
+        return act != null && user.getId() == order.getUserId() && (order.getStatus() == 0 || order.getStatus() == 1)
+                && db().queryForInt("SELECT COUNT(*) FROM opening_event_order WHERE order_pk=? AND user_id=?"
+                + " AND gid=? AND activity_id=? AND paid_at IS NULL",
+                new Object[]{order.getId(), user.getId(), order.getGid(), act.getId()}) == 1;
+    }
+
+    public void reserveReceipt(PaymentOrder order, String source, String receipt) {
+        JdbcTemplate jdbc = OpeningEventLedger.transaction(order.getUserId());
+        Assertion.isTrue(order.getPaymentType() == PaymentType.fund && source != null && !source.isEmpty()
+                && receipt != null && !receipt.isEmpty(), RPCErrorType.ErrorDataError, "Missing receipt");
+        jdbc.update("INSERT INTO opening_fund_receipt(source_order,source,order_pk) VALUES(?,?,?)",
+                new Object[]{receipt, source, order.getId()});
+    }
+
     // A verified callback may arrive after the purchase window, but cannot attach to another period.
     public long settle(UserInfo user, PaymentOrder order) {
         long uid = user.getId();
@@ -133,7 +152,9 @@ public class OpenFundActivityService {
                 && order.getCreateTime() >= Math.max(user.getCreateTime(), act.getBase().getBeginTime()) * 1000L
                 && order.getCreateTime() <= Time.nowLong() && order.getCreateTime() < purchaseEnd(user, fund, act),
                 RPCErrorType.ErrorDataError, "Invalid fund period");
-        int matches = db().queryForInt("SELECT COUNT(*) FROM payment_order WHERE id=? AND user_id=? AND gid=?"
+        int matches = db().queryForInt("SELECT COUNT(*) FROM payment_order p JOIN opening_fund_receipt r"
+                + " ON r.order_pk=p.id AND r.source=p.source AND r.source_order=BINARY p.source_order_id"
+                + " WHERE p.id=? AND p.user_id=? AND p.gid=?"
                 + " AND order_id=? AND payment_type=? AND create_time=? AND status=1",
                 new Object[]{order.getId(), uid, order.getGid(), order.getOrderId(), PaymentType.fund.id(), order.getCreateTime()});
         Assertion.isTrue(matches == 1, RPCErrorType.ErrorDataError, "Unverified fund order");

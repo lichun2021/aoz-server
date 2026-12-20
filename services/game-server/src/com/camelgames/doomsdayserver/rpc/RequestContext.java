@@ -223,7 +223,12 @@ public class RequestContext implements Context {
         try {
             storageManager.beginTransaction(this);
         } catch (Throwable e) {
-            LoggerService.error(Thread.currentThread().getName() + " begin transaction failed", e);
+            try {
+                storageManager.rollTransaction();
+            } finally {
+                clear();
+            }
+            throw new IllegalStateException("Request transaction could not start", e);
         }
         startTime = Time.nowLong();
     }

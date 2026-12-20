@@ -91,11 +91,16 @@ public class SuperCycleActivityManager extends ActivityManager {
     }
 
     public SuperCycleActivityConf getCurAct() {
+        SuperCycleActivityConf active = null;
         for (SuperCycleActivityConf conf : activityList) {
-            if (conf.isStarted() && !conf.isFinished())
-                return conf;
+            if (conf.getBase().isEnable() && conf.getBase().isVisible()
+                    && conf.getBase().getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
+                    && conf.isStarted() && com.camelgames.tools.Time.nowInt() < conf.getBase().getEndTime()) {
+                if (active != null) return null;
+                active = conf;
+            }
         }
-        return null;
+        return active;
     }
 
     public void syncAct(long userId) {

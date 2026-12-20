@@ -123,6 +123,10 @@ public class FirstPurchaseKaidiService {
         return (int) Math.min(3L, 1L + elapsedDays);
     }
 
+    public boolean isComplete(long userId) {
+        return (load(userId, false).claimedMask & 7) == 7;
+    }
+
     public PanelResult queryPanel(UserInfo user) {
         KaidiState st = load(user.getId(), false);
         int unlocked = unlockedDays(st);
@@ -169,7 +173,7 @@ public class FirstPurchaseKaidiService {
         if (user == null) {
             return null;
         }
-        if ((load(user.getId(), false).claimedMask & 7) == 7) return null;
+        if (!SandboxPayment13885Service.isEnabled() || isComplete(user.getId())) return null;
         ViewFirstPurchasePayment view = new ViewFirstPurchasePayment();
         view.gid = KAIDI_NEW_PAY_GID;
         String ch = PaymentConfManager.instance.getPaymentChannel(user.getLoginChannel());
@@ -198,7 +202,7 @@ public class FirstPurchaseKaidiService {
             LoggerService.error("[KaiDiNew] buildKaiDiNewExhibitionItem load failed uid=" + user.getId(), e);
             return null;
         }
-        // Hide only after all 3 days are claimed (bitmask 0b111 = 7)
+        if (st.buyStatus == 0 && !SandboxPayment13885Service.isEnabled()) return null;
         if ((st.claimedMask & 0x7) == 0x7) {
             return null;
         }

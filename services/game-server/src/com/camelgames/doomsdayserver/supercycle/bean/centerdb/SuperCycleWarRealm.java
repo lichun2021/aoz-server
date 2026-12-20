@@ -312,8 +312,6 @@ public class SuperCycleWarRealm extends EntryObject implements SqlObject {
         	opCarnival1Score = 0; 
 		}
         
-        this.killScore = Math.max(0, this.killScore + o.getKillScore());
-        this.carnival1Score = Math.max(0, this.carnival1Score + o.getCarnival1Score());
         
         this.carnivalRobScore = Math.max(0, this.carnivalRobScore + o.getCarnivalRobScore());
         this.carnivalLostScore = Math.max(0, this.carnivalLostScore + o.getCarnivalLostScore());

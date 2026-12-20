@@ -17,7 +17,7 @@ INSERT INTO seed_weight (type_id, name, weight) VALUES
   (1087, '最强时空指挥官',    98);
 INSERT INTO doomsday_activity.activity_type_weight(type_id, name, weight)
 SELECT s.type_id, s.name, s.weight FROM seed_weight s
-WHERE NOT EXISTS (SELECT 1 FROM doomsday_activity.activity_type_weight w WHERE w.type_id=s.type_id);
+WHERE @aoz_seed=1 AND NOT EXISTS (SELECT 1 FROM doomsday_activity.activity_type_weight w WHERE w.type_id=s.type_id);
 
 DROP TEMPORARY TABLE IF EXISTS seed_activity;
 CREATE TEMPORARY TABLE seed_activity LIKE doomsday_activity.activity;
@@ -353,7 +353,7 @@ DELETE s FROM seed_activity s
 LEFT JOIN doomsday_activity.activity a ON a.id=s.id
 LEFT JOIN doomsday_activity.activity_server m ON m.activity_id=s.id OR m.id=s.id
 LEFT JOIN doomsday_activity.activity_data c ON c.activity_id=s.id
-WHERE a.id IS NOT NULL OR m.id IS NOT NULL OR c.activity_id IS NOT NULL;
+WHERE COALESCE(@aoz_seed,0)<>1 OR a.id IS NOT NULL OR m.id IS NOT NULL OR c.activity_id IS NOT NULL;
 
 SET @expected = (SELECT COUNT(*) FROM seed_activity);
 INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)

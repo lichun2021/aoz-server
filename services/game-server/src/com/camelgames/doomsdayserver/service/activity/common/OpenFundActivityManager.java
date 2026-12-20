@@ -95,13 +95,15 @@ public class OpenFundActivityManager extends ActivityManager {
         return remainNum > 0 ? remainNum : GameEnums.ActivityLeftProcessValue.NoLeft.id();
     }
     public OpenFundActivityConf getCurrConf() {
+        OpenFundActivityConf active = null;
         for (OpenFundActivityConf conf : activityList) {
             if (conf.getBase().isEnable() && conf.getBase().getStatus() == GameEnums.ActivityStatus.Valid
                     && conf.getBase().isValid() && Time.nowLong() < conf.getBase().getEndTime() * 1000L) {
-                return conf;
+                if (active != null) return null;
+                active = conf;
             }
         }
-        return null;
+        return active;
     }
 
     @Override

@@ -166,7 +166,12 @@ public class GameStorageManager {
         if (entryArray != null) {
             return entryArray;
         }
-        entryArray = mysqlStorageProvider.queryEntryArray(clazz, ownerId, dbSelector);
+        boolean serialized = clazz == com.camelgames.doomsdayserver.bean.items.ItemInfo.class
+                || clazz == com.camelgames.doomsdayserver.bean.activity.actcollectionfornewuser.UserAcClTaskAct.class
+                || clazz == com.camelgames.doomsdayserver.bean.activity.actcollectionfornewuser.UserAcClLineData.class;
+        entryArray = context != null && serialized
+                ? mysqlStorageProvider.lockedUserRows(clazz, ownerId)
+                : mysqlStorageProvider.queryEntryArray(clazz, ownerId, dbSelector);
 
         if (entryArray != null && localCache != null) {
             localCache.put(key, entryArray);

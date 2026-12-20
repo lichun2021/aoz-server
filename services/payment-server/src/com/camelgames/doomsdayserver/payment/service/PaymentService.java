@@ -1249,6 +1249,23 @@ public class PaymentService {
     }
 
     public int addPaymentSuccessRecordInternal(ViewPaymentResult paymentResult) {
+        if (paymentResult.verifyFundOnly != null) {
+            if (StringUtils.isBlank(paymentResult.sourceOrderId) || StringUtils.isBlank(paymentResult.gameOrderId)
+                    || StringUtils.isBlank(paymentResult.source)) return payment_already_exist_status;
+            List<Map<String,Object>> rows = dbTool.getJdbcTemplate().queryForList(
+                    "SELECT game_order_id,user_id,gid,source,refund FROM success_record WHERE source_order_id=?",
+                    new Object[]{paymentResult.sourceOrderId});
+            if (!rows.isEmpty() || paymentResult.verifyFundOnly) {
+                if (rows.size() != 1) return payment_already_exist_status;
+                Map<String,Object> row = rows.get(0);
+                boolean exact = paymentResult.gameOrderId.equals(row.get("game_order_id"))
+                        && paymentResult.source.equals(row.get("source"))
+                        && paymentResult.userId.longValue() == ((Number)row.get("user_id")).longValue()
+                        && paymentResult.gid.intValue() == ((Number)row.get("gid")).intValue()
+                        && ("0".equals(String.valueOf(row.get("refund"))) || Boolean.FALSE.equals(row.get("refund")));
+                return exact ? payment_success_status : payment_already_exist_status;
+            }
+        }
         if (!StringUtils.isEmpty(paymentResult.sourceOrderId) && checkPaymentOrderExist(paymentResult.sourceOrderId)) {
             if (checkPaymentOrderAndUserIdExist(paymentResult.sourceOrderId, paymentResult.userId)) {
                 return payment_already_exist_status;

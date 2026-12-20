@@ -39,7 +39,7 @@ DEALLOCATE PREPARE stmt;
 -- 2. Seed server_loop_open_time for server_id = 1 (30 days ago in ms, preserving existing value)
 INSERT INTO doomsday_activity.server_loop_open_time (server_id, open_time)
 SELECT 1, (UNIX_TIMESTAMP() - 30 * 86400) * 1000 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM doomsday_activity.server_loop_open_time WHERE server_id=1);
+WHERE @aoz_seed=1 AND NOT EXISTS (SELECT 1 FROM doomsday_activity.server_loop_open_time WHERE server_id=1);
 
 -- 3. Seed activity_type_weight for native Activity Center UI sorting
 DROP TEMPORARY TABLE IF EXISTS seed_weight;
@@ -71,7 +71,7 @@ INSERT INTO seed_weight (type_id, name, weight) VALUES
   (1006, '打怪经验增益', 56);
 INSERT INTO doomsday_activity.activity_type_weight(type_id, name, weight)
 SELECT s.type_id, s.name, s.weight FROM seed_weight s
-WHERE NOT EXISTS (SELECT 1 FROM doomsday_activity.activity_type_weight w WHERE w.type_id=s.type_id);
+WHERE @aoz_seed=1 AND NOT EXISTS (SELECT 1 FROM doomsday_activity.activity_type_weight w WHERE w.type_id=s.type_id);
 
 -- 4. Keep complete or partial existing activity sets untouched
 SET @v011_now_ms   = UNIX_TIMESTAMP() * 1000;
@@ -210,7 +210,7 @@ DELETE s FROM seed_activity s
 LEFT JOIN doomsday_activity.activity a ON a.id=s.id
 LEFT JOIN doomsday_activity.activity_server m ON m.activity_id=s.id OR m.id=s.id
 LEFT JOIN doomsday_activity.activity_data c ON c.activity_id=s.id
-WHERE a.id IS NOT NULL OR m.id IS NOT NULL OR c.activity_id IS NOT NULL;
+WHERE COALESCE(@aoz_seed,0)<>1 OR a.id IS NOT NULL OR m.id IS NOT NULL OR c.activity_id IS NOT NULL;
 
 SET @expected = (SELECT COUNT(*) FROM seed_activity);
 INSERT INTO doomsday_activity.activity (id, type, name, description, begin_time, end_time, last_change_time, visible, ind, status, file_name, random_file_name, preview_time, endview_time, is_notice, scrap, recommend, recommend_begin_time, recommend_end_time)

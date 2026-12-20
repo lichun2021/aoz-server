@@ -65,6 +65,51 @@ public class SuperCycleActivityConf {
         loadAlliRewardConf();
         loadRealmRewardConf();
         loadMatchConf();
+        validateSchedule();
+    }
+
+    private void validateSchedule() {
+        if (base.getId() == 9100029L && !matchConfs.isEmpty()) {
+            throw new IllegalArgumentException("Legacy seed contains fixed matches");
+        }
+        for (SuperCycleScoreConf point : scoreConfs.values()) {
+            if (point.getCount() <= 0) throw new IllegalArgumentException("Invalid score divisor");
+        }
+        if (ruleOrderConfs.isEmpty()) throw new IllegalArgumentException("Missing cycle rules");
+        for (int group : ruleOrderConfs.keySet()) {
+            for (List<Integer> order : ruleOrderConfs.get(group)) {
+                int days = 0;
+                java.util.Set<Integer> seen = new java.util.HashSet<>();
+                for (int task : order) {
+                    if (!seen.add(task)) throw new IllegalArgumentException("Duplicate cycle stage");
+                    int duration = 0;
+                    for (SuperCycleRuleConf rule : ruleConfs.get(group)) {
+                        if (rule.getTaskId() == task) {
+                            if (duration != 0 || rule.getTime() <= 0) throw new IllegalArgumentException("Invalid cycle rule");
+                            duration = rule.getTime();
+                        }
+                    }
+                    days += duration;
+                    if (duration == 0 || scoreConfs.get(group).stream().noneMatch(p -> p.getTaskId() == task)) {
+                        throw new IllegalArgumentException("Missing cycle rule or points");
+                    }
+                    List<SuperCycleTaskConf> ranges = Lists.newArrayList();
+                    for (SuperCycleTaskConf row : taskConfs.get(group)) {
+                        if (row.getTaskId() == task) ranges.add(row);
+                    }
+                    ranges.sort(java.util.Comparator.comparingInt(SuperCycleTaskConf::getUserMinLevel));
+                    int next = 0;
+                    for (SuperCycleTaskConf row : ranges) {
+                        if (row.getUserMinLevel() != next || row.getUserMaxLevel() < next) {
+                            throw new IllegalArgumentException("Invalid cycle level range");
+                        }
+                        next = row.getUserMaxLevel() + 1;
+                    }
+                    if (next < 40) throw new IllegalArgumentException("Incomplete cycle level coverage");
+                }
+                if (days != 7) throw new IllegalArgumentException("Invalid cycle duration");
+            }
+        }
     }
 
     private void loadRuleConf() {
@@ -898,16 +943,12 @@ public class SuperCycleActivityConf {
     public SuperCycleTaskConf getTaskConf(SuperCycleWar war, SuperCycleType type, long userId) {
         int groupId = SuperCycleGroup.getGroup(war).id();
         int cityLvl = CityService.instance.getCityLevel(userId);
-        List<SuperCycleTaskConf> confs = Lists.newArrayList();
         for (SuperCycleTaskConf conf : this.taskConfs.get(groupId)) {
-            if (conf.getTaskId() == type.id()) {
-                confs.add(conf);
-                if (conf.getUserMinLevel() <= cityLvl && cityLvl <= conf.getUserMaxLevel()) {
-                    return conf;
-                }
+            if (conf.getTaskId() == type.id() && conf.getUserMinLevel() <= cityLvl && cityLvl <= conf.getUserMaxLevel()) {
+                return conf;
             }
         }
-        return confs.isEmpty() ? null : confs.get(confs.size() - 1);
+        return null;
     }
 
     public List<ActivityScorePoint> getPoints(SuperCycleWar war, SuperCycleType type) {

@@ -4244,8 +4244,8 @@ CREATE TABLE `user_open_custom_activity` (
 
 CREATE TABLE `user_open_fund_activity` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `user_id` bigint(20) DEFAULT '0',
-  `activity_id` bigint(20) DEFAULT '0',
+  `user_id` bigint(20) NOT NULL DEFAULT '0',
+  `activity_id` bigint(20) NOT NULL DEFAULT '0',
   `enter_time` bigint(20) DEFAULT '0',
   `gid` int(11) DEFAULT '0',
   `levels` varchar(1000) DEFAULT NULL,

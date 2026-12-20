@@ -134,6 +134,26 @@ public class ActivityBaseConf {
         }
     }
 
+    /** Restore the immutable configuration captured when a period was opened. */
+    public static ActivityBaseConf snapshot(long id, ActivityType type, int start, int end, String xml) {
+        if (id <= 0 || start >= end || xml == null) throw new IllegalArgumentException("Missing activity period");
+        ActivityBaseConf result = new ActivityBaseConf();
+        result.id = id;
+        result.type = type;
+        result.beginTime = start;
+        result.endTime = end;
+        result.enable = true;
+        result.status = ActivityStatus.Valid;
+        result.visible = true;
+        try {
+            result.setXml(org.dom4j.DocumentHelper.parseText(xml));
+            result.initBaseInfo();
+        } catch (org.dom4j.DocumentException ex) {
+            throw new IllegalArgumentException("Invalid activity snapshot", ex);
+        }
+        return result;
+    }
+
     public void initBaseInfo() {
         initTextInfo();
         initBaseImage();

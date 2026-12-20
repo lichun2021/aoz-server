@@ -6,6 +6,10 @@ import com.camelgames.messages.MessageField;
 import java.util.List;
 
 public class ViewPaymentResult extends MessageBase {
+    // Null for ordinary payments. True requires existing exact remote proof, no insert.
+    @MessageField(name = "fund_verify_only")
+    public Boolean verifyFundOnly;
+
     @MessageField(name = "server_id")
     public Integer serverId;
     @MessageField(name = "payment_channel")

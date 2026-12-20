@@ -101,7 +101,9 @@ public class ActivityConfManager {
         loadServerLoopOpenTime(ConstantConfig.server_id);
         loadServerLoopCloseTime(ConstantConfig.server_id);
         JdbcDBTool dbTool = GameStorageManager.getInstance().getActivityDBTool();
-        String sql = "select * from activity act,activity_server server  where server.server_id =? and server.activity_id=act.id and act.scrap = 0";
+        String sql = "select * from activity act,activity_server server  where server.server_id =? and server.activity_id=act.id and act.scrap = 0"
+                + " AND (act.type NOT IN (1021,1032,1087,3035) OR (server.enable=1 AND act.status=1 AND act.visible=1"
+                + " AND EXISTS(SELECT 1 FROM activity_data d WHERE d.activity_id=act.id AND d.enable=1)))";
         List<ActivityBaseConf> list = (List<ActivityBaseConf>) dbTool.getJdbcTemplate().query(sql, new Object[]{ConstantConfig.server_id},
                 new ResultSetExtractor() {
 

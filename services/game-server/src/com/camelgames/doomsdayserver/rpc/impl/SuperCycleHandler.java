@@ -74,14 +74,26 @@ public class SuperCycleHandler {
     @RPCMethodAnnotation
     public RPCQuerySuperCycleInfo.Response querySuperCycleInfo(RequestContext context, RPCQuerySuperCycleInfo.Request request) {
         UserInfo user = context.getUser();
+        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
+        Assertion.notNull(conf, RPCErrorType.ErrorActivityNoExists, "No active cycle");
+        SuperCycleTime sct = SuperCycleService.instance.getCycleTime();
+        Assertion.isTrue(sct != null && sct.getNextTime() > 0, RPCErrorType.ErrorDataError, "Missing cycle time");
+        SuperCycleWar curWar = SuperCycleService.instance.getCurrentWar();
+        SuperCycleWar nextWar = SuperCycleService.instance.getNextWar();
+        if (curWar != null) {
+            Assertion.isTrue(curWar.getCurType() != null && curWar.getCurStageInterval() != null,
+                    RPCErrorType.ErrorDataError, "No active cycle stage");
+        }
+        SuperCycleWar shown = curWar != null ? curWar : nextWar;
+        Assertion.notNull(shown, RPCErrorType.ErrorActivityNoExists, "Missing scheduled cycle");
+        SuperCycleActivityConf bound = shown.periodConfig();
+        Assertion.isTrue(bound != null && bound.getId() == conf.getId(), RPCErrorType.ErrorDataError, "Unbound cycle");
+        conf = bound;
         AllianceInfo allianceInfo = AllianceService.instance.getAllianceInfo(user.getAllianceId());
         JdbcDBTool crossTool = SuperCycleDbToolManager.instance.getReadDbTool();
-
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
         long now = Time.nowLong();
         RPCQuerySuperCycleInfo.Response resp = new RPCQuerySuperCycleInfo.Response();
         resp.superCycle = SuperCycleService.instance.getSuperCycleState();
-        SuperCycleTime sct = SuperCycleService.instance.getCycleTime();
         List<SuperCycleRewardConf> totalRewards = Lists.newArrayList();
         List<SuperCycleRewardConf> stageRewards = Lists.newArrayList();
         List<SuperCycleRewardConf> alliRewards = Lists.newArrayList();
@@ -100,8 +112,7 @@ public class SuperCycleHandler {
             resp.header = conf.getActTitle(groupType, user.getLanguage());
         }
         // 本周无大循环,下周有大循环,展示内容根据下周大循环的类型来展示
-        SuperCycleWar nextWar = SuperCycleService.instance.getNextWar();
-        if (nextWar != null) {
+        if (curWar == null && nextWar != null) {
             SuperCycleGroup groupType = SuperCycleGroup.getGroup(nextWar);
             resp.title = conf.getActTitle(groupType, user.getLanguage());
             resp.subTitle = conf.getActTitleVice(groupType, user.getLanguage());
@@ -114,7 +125,6 @@ public class SuperCycleHandler {
             resp.header = conf.getActTitle(groupType, user.getLanguage());
         }
         // 本周有大循环
-        SuperCycleWar curWar = SuperCycleService.instance.getCurrentWar();
         if (curWar != null) {
             Map<Integer, SuperCycleWarRealm> curWarRealmMap = SuperCycleDbToolManager.instance.findSuperCycleServerMap(curWar.getId());
 

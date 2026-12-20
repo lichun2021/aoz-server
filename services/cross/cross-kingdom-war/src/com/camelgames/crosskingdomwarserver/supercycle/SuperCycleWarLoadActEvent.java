@@ -42,7 +42,13 @@ public class SuperCycleWarLoadActEvent extends ScheduleEvent {
                 if (xmlData != null) {
                     conf.setXml(xmlData);
                     SuperCycleActivityConf actConf = new SuperCycleActivityConf(conf);
-                    SuperCycleWarService.instance.checkWar(actConf);
+                    List<Integer> realms = dbTool.getJdbcTemplate().queryForList(
+                            "SELECT m.server_id FROM activity_server m WHERE m.activity_id=? AND m.enable=1"
+                            + " AND NOT EXISTS (SELECT 1 FROM activity_server s JOIN activity a ON s.activity_id=a.id"
+                            + " WHERE s.server_id=m.server_id AND s.enable=1 AND a.id<>m.activity_id AND a.type=1087"
+                            + " AND a.status=1 AND a.scrap=0 AND a.begin_time<? AND a.end_time>?)",
+                            new Object[]{conf.getId(),conf.getEndTime()*1000L,conf.getBeginTime()*1000L},Integer.class);
+                    if (!realms.isEmpty()) SuperCycleWarService.instance.checkWar(actConf, realms);
                 }
             }
         } catch (Exception e) {
@@ -58,7 +64,9 @@ public class SuperCycleWarLoadActEvent extends ScheduleEvent {
     }
 
     private List<ActivityBaseConf> loadCombineRealmActivity(JdbcDBTool dbTool) {
-        return (List<ActivityBaseConf>) dbTool.getJdbcTemplate().query("select *, 1 as enable from activity where type=?", new Object[] { ActivityType.SuperCycle.id() }, new ResultSetExtractor() {
+        return (List<ActivityBaseConf>) dbTool.getJdbcTemplate().query("SELECT a.*,d.enable FROM activity a JOIN activity_data d ON d.activity_id=a.id"
+                + " WHERE a.type=? AND a.visible=1 AND a.status=1 AND a.scrap=0 AND d.enable=1"
+                + " AND a.begin_time<=? AND a.end_time>?", new Object[] { ActivityType.SuperCycle.id(), Time.nowLong(), Time.nowLong() }, new ResultSetExtractor() {
             @Override
             public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
                 List<ActivityBaseConf> list = Lists.newArrayList();
@@ -80,7 +88,7 @@ public class SuperCycleWarLoadActEvent extends ScheduleEvent {
     }
 
     private Document getConfigData(JdbcDBTool dbTool, long activityId) {
-        String sql = "select xml_data from activity_data where activity_id=?";
+        String sql = "select xml_data from activity_data where activity_id=? and enable=1";
         String xmlData = (String) dbTool.getJdbcTemplate().query(sql, new Object[] { activityId }, new ResultSetExtractor() {
 
             @Override

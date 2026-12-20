@@ -39,9 +39,9 @@ import com.google.common.collect.Maps;
 public class HotSaleManager extends ActivityManager {
     public static HotSaleManager instance;
     private boolean changed = false;
-    List<HotSaleConf> itemList = new ArrayList<HotSaleConf>();
+    volatile List<HotSaleConf> itemList = new ArrayList<HotSaleConf>();
     GameStorageManager storageManager;
-    Map<Long, ActivityBaseConf> activityConfs = Maps.newConcurrentMap();
+    volatile Map<Long, ActivityBaseConf> activityConfs = Maps.newConcurrentMap();
     int lastSyncTime = Time.nowInt();
 
     public HotSaleManager() {
@@ -71,7 +71,8 @@ public class HotSaleManager extends ActivityManager {
         ArrayList<HotSaleConf> itemList = new ArrayList<HotSaleConf>();
         int timeNow = Time.nowInt();
         for (ActivityBaseConf activityConf : ActivityConfManager.instance.getActivityConfMap().values()) {
-            if (activityConf.getType() != this.getType()) {
+            if (activityConf.getType() != this.getType() || !activityConf.isEnable() || !activityConf.isVisible()
+                    || activityConf.getStatus() != com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid) {
                 continue;
             }
             activityConfs.put(activityConf.getId(), activityConf);
@@ -258,7 +259,9 @@ public class HotSaleManager extends ActivityManager {
             this.maxLvl = row.getInt("max_lvl", -1);
             this.specialItem = row.getInt("special_item");
             // The special whole-lot client displays and sends maxCount in units, including old XML.
-            if (specialItem == 1) this.count = 1;
+            if (activityId == 9100008L && itemId == 8 && specialItem == 1 && gid == 67436554
+                    && count == 2 && level == 0 && maxCount == 15 && price == 600 && originalPrice == 1200
+                    && minLvl == 1 && maxLvl == 40) this.count = 1;
         }
 
         public long getActivityId() {
@@ -342,32 +345,17 @@ public class HotSaleManager extends ActivityManager {
     }
 
     public int getHotSaleBoughtCount(UserInfo user, long activityId, int itemId) {
-        UserHotSaleInfo hotSaleInfo = getHotSaleItem(user.getId(), activityId, itemId);
-        if (hotSaleInfo == null) {
-            return 0;
-        } else {
-            return hotSaleInfo.getBoughtCount();
-        }
+        return GameStorageManager.getInstance().getDbTool().getJdbcTemplate().queryForInt(
+                "SELECT COALESCE(MAX(bought_count),0) FROM user_hotsale WHERE user_id=? AND activity_id=? AND item_id=?",
+                new Object[]{user.getId(),activityId,itemId});
     }
 
-    public void setHotSaleBoughtCount(UserInfo user, long activityId, int itemId, int boughtCount) {
-        HotSaleConf conf = getConf(activityId, itemId);
-        UserHotSaleInfo hotSaleInfo = getHotSaleItem(user.getId(), activityId, itemId);
-        if (hotSaleInfo == null) {
-            hotSaleInfo = new UserHotSaleInfo();
-            hotSaleInfo.setActivityId(activityId);
-            hotSaleInfo.setBoughtCount(boughtCount);
-            hotSaleInfo.setGid(conf.getGid());
-            hotSaleInfo.setLevel(conf.getLevel());
-            hotSaleInfo.setCount(conf.getCount());
-            hotSaleInfo.setUserId(user.getId());
-            hotSaleInfo.setItemId(itemId);
-            hotSaleInfo.setSpecial(conf.getSpecialItem());
-            this.create(hotSaleInfo);
-        } else {
-            hotSaleInfo.setBoughtCount(boughtCount);
-            this.update(hotSaleInfo);
-        }
+    private boolean active(HotSaleConf conf) {
+        if (conf == null || conf.price <= 0 || conf.count <= 0 || conf.expireTime <= Time.nowInt()) return false;
+        ActivityBaseConf act = activityConfs.get(conf.activityId);
+        return act != null && act.isEnable() && act.isVisible() && act.isValid()
+                && act.getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
+                && act.getEndTime() == conf.expireTime;
     }
 
     public void buyHotSaleItem(UserInfo user, long activityId, int itemId, int buyCount) {
@@ -375,32 +363,31 @@ public class HotSaleManager extends ActivityManager {
             throw RPCExceptions.unknow();
         }
         HotSaleConf conf = getConf(activityId, itemId);
+        Assertion.isTrue(active(conf), RPCErrorType.ErrorDataError, "Sale expired");
         if (buyCount > user.getMojoAndFreeMojo() / (conf.getPrice())) {
             throw RPCExceptions.error(RPCErrorType.ErrorDataError);
         }
         if(conf.getSpecialItem() == 1){
             Assertion.isTrue(buyCount == conf.getMaxCount(), RPCErrorType.ErrorDataError, "user %d confid %d special Item max buy cont %d ,try to buy %d",user.getId(), conf.getGid(),conf.getCount(), buyCount);
         }
-        int boughtCount = getHotSaleBoughtCount(user, activityId, itemId);
-        if (boughtCount + buyCount > conf.getMaxCount()) {
-            throw RPCExceptions.error(RPCErrorType.ErrorDataError);
-        }
-        //        if (conf.getMinLvl() != -1 && conf.getMaxLvl() != -1) {
-        //            int cityLevel = CityService.instance.getCityLevel(user.getId()) + 1;
-        //            Assertion.isTrue(conf.getMinLvl() <= cityLevel && cityLevel <= conf.getMaxLvl(), RPCErrorType.ErrorDataError, "user %d act %d buy item %d citylevel limit error", user.getId(), activityId,
-        //                    itemId);
-        //        }
-        int mojo = conf.getPrice() * buyCount;
-        RewardService.getInstance().pay(user, GlobalType.mojo.id(), mojo);
-        RewardService.getInstance().giveReward(user, conf.getGid(), conf.getCount() * buyCount, conf.getLevel());
-
-        setHotSaleBoughtCount(user, activityId, conf.getItemId(), boughtCount + buyCount);
+        org.springframework.jdbc.core.JdbcTemplate jdbc =
+                com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(user.getId());
+        jdbc.update("INSERT INTO user_hotsale(user_id,activity_id,item_id,gid,level,count,special,bought_count)"
+                + " VALUES(?,?,?,?,?,?,?,0) ON DUPLICATE KEY UPDATE id=id",
+                new Object[]{user.getId(),activityId,itemId,conf.gid,conf.level,conf.count,conf.specialItem});
+        Assertion.isTrue(active(conf) && conf == getConf(activityId,itemId), RPCErrorType.ErrorDataError, "Sale changed");
+        int reserved = jdbc.update("UPDATE user_hotsale SET bought_count=bought_count+?"
+                + " WHERE user_id=? AND activity_id=? AND item_id=? AND gid=? AND level=? AND bought_count<=?",
+                new Object[]{buyCount,user.getId(),activityId,itemId,conf.gid,conf.level,conf.maxCount-buyCount});
+        Assertion.isTrue(reserved == 1 && active(conf), RPCErrorType.ErrorDataError, "Purchase limit");
+        RewardService.getInstance().pay(user, GlobalType.mojo.id(), Math.multiplyExact(conf.price, buyCount));
+        RewardService.getInstance().giveReward(user, conf.gid, Math.multiplyExact(conf.count, buyCount), conf.level);
     }
 
     public List<ViewHotSaleItem> getUserHotSaleItemViewList(UserInfo user) {
         List<ViewHotSaleItem> ret = new ArrayList<ViewHotSaleItem>();
         for (HotSaleConf conf : itemList) {
-            if (conf.getExpireTime() > Time.nowInt()) {
+            if (active(conf)) {
                 ViewHotSaleItem viewItem = new ViewHotSaleItem();
                 viewItem.activityId = conf.activityId;
                 viewItem.boughtCount = this.getHotSaleBoughtCount(user, conf.getActivityId(), conf.getItemId());

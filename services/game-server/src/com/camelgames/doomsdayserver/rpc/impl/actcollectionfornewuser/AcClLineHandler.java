@@ -45,7 +45,8 @@ public class AcClLineHandler {
 
         UserAcClLineData userLineData = AcClActivityService.instance.getUserConnectLineLine(user.getId(), actConf);
 
-        Assertion.isTrue(userAct != null && userLineData != null, RPCErrorType.ErrorDataError, "Not participating");
+        Assertion.isTrue(AcClActivityService.active(userAct, actConf) && userLineData != null,
+                RPCErrorType.ErrorDataError, "Connect activity unavailable");
         List<UserConnectTaskView> cvs = Lists.newArrayList();
         int size = userAct.getTasks().size();
         for (int i = 0; i < size; i += 3) {

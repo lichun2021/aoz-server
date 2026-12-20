@@ -421,6 +421,11 @@ public class PaymentService {
         order.setUserId(userId);
         order.setGid(gid);
         order.setPaymentType(PaymentConfManager.instance.getPaymentType(confKey));
+        if (order.getPaymentType() == PaymentType.fund) {
+            com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(userId);
+            Assertion.isTrue(OpenFundActivityService.instance.canBuy(AccountService.instance.getUserInfo(userId), gid),
+                    RPCErrorType.ErrorDataError, "Fund unavailable");
+        }
         order.setCreateTime(System.currentTimeMillis());
         order.setStatus(0);
         order.setAmmount(conf.getPrice());
@@ -602,6 +607,8 @@ public class PaymentService {
     }
 
     public PaymentOrder createVnUpayOrder(long userId, int gid, String upayOrderId) {
+        Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(gid), RPCErrorType.ErrorDataError,
+                "Fund unavailable on UPay");
         PaymentOrder order = new PaymentOrder();
         String confKey = getUserPaymentConfKey(userId, gid);
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(confKey);
@@ -609,6 +616,8 @@ public class PaymentService {
         order.setUserId(userId);
         order.setGid(gid);
         order.setPaymentType(PaymentConfManager.instance.getPaymentType(confKey));
+        Assertion.isTrue(order.getPaymentType() != PaymentType.fund, RPCErrorType.ErrorDataError,
+                "Fund unavailable on UPay");
         order.setCreateTime(System.currentTimeMillis());
         order.setStatus(0);
         order.setAmmount(conf.getPrice());
@@ -747,9 +756,6 @@ public class PaymentService {
         }
 
         getDbTool().update(order);
-        if (order.getPaymentType() == PaymentType.fund) {
-            OpenFundActivityService.instance.bindOrder(AccountService.instance.getUserInfo(userId), order);
-        }
         return order;
     }
 
@@ -2502,61 +2508,30 @@ public class PaymentService {
         return response.status;
     }
 
-    private String tryFindGameOrderId(UserInfo user, String productId) {
-        List<PaymentConf> confs = PaymentConfManager.instance.getPaymentConfListByProductId(productId);
-        List<Integer> gids = new ArrayList<Integer>();
-        for (PaymentConf conf : confs) {
-            gids.add(conf.getGid());
+    /** Caller-supplied order numbers can veto a mismatch but never identify a purchase. */
+    public PaymentOrder verifiedOrder(UserInfo user, ViewReceiptResult verified, String supplied) {
+        if (verified == null || StringUtils.isBlank(verified.sourceOrderId) || StringUtils.isBlank(verified.itemId)
+                || (verified.status != 1 && verified.status != 2 && verified.status != 3)) return null;
+        boolean byId = !StringUtils.isBlank(verified.gameOrderId);
+        boolean byUuid = !StringUtils.isBlank(verified.appAccountToken);
+        if (!byId && !byUuid) return null;
+        com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(user.getId());
+        String column = byId ? "order_id" : "game_uuid";
+        List<PaymentOrder> matches = getDbTool().queryList("SELECT * FROM payment_order WHERE " + column + "=? FOR UPDATE",
+                PaymentOrder.class, new Object[]{byId ? verified.gameOrderId : verified.appAccountToken});
+        if (matches.size() != 1) return null;
+        PaymentOrder order = matches.get(0);
+        if (order.getUserId() != user.getId() || StringUtils.isBlank(order.getOrderId())
+                || (byId && !verified.gameOrderId.equals(order.getOrderId()))
+                || (byUuid && !verified.appAccountToken.equals(order.getGameUUID()))
+                || (!StringUtils.isBlank(supplied) && !supplied.equals(order.getOrderId()))) return null;
+        PaymentConf product = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+        if (product == null || product.getGid() != order.getGid() || !verified.itemId.equals(product.getProductId())) return null;
+        if (order.getPaymentType() == PaymentType.fund) {
+            if (verified.purchaseTime != null && verified.purchaseTime > 0 && verified.purchaseTime < order.getCreateTime()) return null;
+            if (!OpenFundActivityService.instance.matchesOrder(user, order)) return null;
         }
-        if (gids.isEmpty()) {
-            return null;
-        }
-        String orderId = (String) getDbTool().getJdbcTemplate().query(
-                "select order_id from payment_order where status=0 and user_id = ? and gid in(" + StringUtils.join(gids, ",") + ") order by id desc limit 1", new Object[] { user.getId() },
-                new ResultSetExtractor() {
-                    @Override
-                    public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
-                        if (rs.next()) {
-                            return rs.getString("order_id");
-                        } else {
-                            return null;
-                        }
-                    }
-                });
-
-        if (orderId == null) {
-            LoggerService.error("get user:{} productId not find payment order.maybe not add in paymentConfManager.getPaymentConfListByProductId() this pid :{} ", user.getId(), productId);
-        }
-        return orderId;
-    }
-
-    private String tryFindGameOrderIdWithGameUUID(UserInfo user, String productId, String gameUUID) {
-        List<PaymentConf> confs = PaymentConfManager.instance.getPaymentConfListByProductId(productId);
-        List<Integer> gids = new ArrayList<Integer>();
-        for (PaymentConf conf : confs) {
-            gids.add(conf.getGid());
-        }
-        if (gids.isEmpty()) {
-            return null;
-        }
-        String orderId = (String) getDbTool().getJdbcTemplate().query(
-                "select order_id from payment_order where status=0 and user_id = ? and gid in(" + StringUtils.join(gids, ",") + ") and game_uuid = ? order by id desc limit 1",
-                new Object[] { user.getId(), gameUUID }, new ResultSetExtractor() {
-                    @Override
-                    public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
-                        if (rs.next()) {
-                            return rs.getString("order_id");
-                        } else {
-                            return null;
-                        }
-                    }
-                }
-        );
-        if (orderId == null) {
-            LoggerService.error("get user:{} gameUUID:{} productId not find payment order.maybe not add in paymentConfManager.getPaymentConfListByProductId() this pid :{} ",
-                    user.getId(), gameUUID, productId);
-        }
-        return orderId;
+        return order;
     }
 
     // result = 2 代表失败但客户端会consume这个支付，不会重发， result = 1代表支付成功，并consume支付， result
@@ -2968,6 +2943,10 @@ public class PaymentService {
         Assertion.isTrue(!com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 || com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
                 RPCErrorType.ErrorDataError, "Sandbox unavailable");
+        if (receiptResult == null || receiptResult.result == null) {
+            response.status = 0;
+            return response;
+        }
         int status = receiptResult.result.status;
         String productId = receiptResult.result.itemId;
         if (status == 12) {
@@ -3007,11 +2986,6 @@ public class PaymentService {
             LoggerService.payError("refund order, userid=" + user.getId(), new RuntimeException());
             response.status = 2;
             return response;
-        } else if (status == 2) { // 支付服务器查询success_record发现是重复订单
-            LoggerService.payError("payment success record exist! receipt = " + receipt);
-            response.status = 5; // 重复订单，客户端直接平台消费掉
-            response.productId = productId;
-            return response;
         }
 
         if (PaymentService.instance.isPaymentExist(source, sourceOrderId)) {
@@ -3029,38 +3003,21 @@ public class PaymentService {
                     return response;
                 }
             } catch (Exception e) {
-                LoggerService.payError("check userId sha256 error", e);
+                response.status = 0;
+                return response;
             }
         }
 
-        if (StringUtils.isEmpty(gameOrderId)) {
-            gameOrderId = receiptResult.result.gameOrderId;
+        PaymentOrder order = verifiedOrder(user, receiptResult.result, gameOrderId);
+        if (order == null || StringUtils.isBlank(source)) {
+            response.status = 0; // No unique server-side proof: hold for reconciliation, never consume.
+            return response;
         }
-        String gameUUID = receiptResult.result.appAccountToken;
-        if (!StringUtils.isEmpty(gameUUID)) {
-            UserInfoExt ext = AccountExtService.instance.findUserInfoExt(user.getId());
-            if (!gameUUID.equals(ext.getCurrentDeviceId())) {
-                RewardLog log = new RewardLog(0, 0, gameUUID, ext.getCurrentDeviceId());
-                log.setLogName("diff_payment_uuid");
-                RequestContext.addRewardLog(user.getId(), log);
-            }
-        }
-        if (StringUtils.isEmpty(gameOrderId)) {
-            if (StringUtils.isEmpty(gameUUID)) {
-                gameOrderId = tryFindGameOrderId(user, productId);
-            } else {
-                gameOrderId = tryFindGameOrderIdWithGameUUID(user, productId, gameUUID);
-            }
-        }
-
-        PaymentOrder order = null;
-        if (gameOrderId != null) {
-            order = PaymentService.instance.findPaymentOrder(gameOrderId);
-        } else {
-            // redeem code payment
-            if (gameOrderId == null && isRedeemPay(productId)) {
-                order = createRedeemCodeOrder(user);
-            }
+        gameOrderId = order.getOrderId();
+        if (status == 2 && order.getPaymentType() != PaymentType.fund) {
+            response.status = 5;
+            response.productId = productId;
+            return response;
         }
 
         if (order != null) {
@@ -3072,17 +3029,7 @@ public class PaymentService {
 
         boolean duplicate = false;
         int duplicateConvertCoin = 0;
-        if (order == null) {
-            LoggerService.payError("order not found, order_id {}, user {}, source {}, receipt {}", gameOrderId, user.getId(), source, receipt);
-            response.status = 1;
-            response.productId = productId;
-            return response;
-        } else if (order.getUserId() != user.getId()) {
-            LoggerService.payError("order {} user_id {} not payment request user {}, source {}, receipt {}", gameOrderId, order.getUserId(), user.getId(), source, receipt);
-            response.status = 1;
-            response.productId = productId;
-            return response;
-        } else if (order.getPaymentType() == PaymentType.pack) {
+        if (order.getPaymentType() == PaymentType.pack) {
             PackagePaymentConf conf = PaymentConfManager.instance.getPackagePaymentConf(order.getConfKey());
             if (this.getPackagePaidCount(order.getUserId(), conf) > 0) {
                 LoggerService.payError("order {} user_id {} duplication payment request user {}, source {}, receipt {}", gameOrderId, order.getUserId(),
@@ -3255,6 +3202,9 @@ public class PaymentService {
             }
         }
 
+        if (order.getPaymentType() == PaymentType.fund) {
+            OpenFundActivityService.instance.reserveReceipt(order, source, sourceOrderId);
+        }
         order.setSource(source);
         PaymentService.instance.updatePaymentOrder(order);
 
@@ -3301,6 +3251,10 @@ public class PaymentService {
             paymentResult.source = order.getSource();
         }
 
+        if (order.getPaymentType() == PaymentType.fund) {
+            paymentResult.source = order.getSource();
+            paymentResult.verifyFundOnly = status == 2;
+        }
         int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {

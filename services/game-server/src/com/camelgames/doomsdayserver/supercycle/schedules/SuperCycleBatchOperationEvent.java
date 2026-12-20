@@ -95,14 +95,9 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
      * 单线程同步玩家,联盟,王国积分数据,同时检查阶段任务是否完成
      */
     public void syncStageMail() {
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
-        if (conf == null) {
-            return;
-        }
         SuperCycleWar war = SuperCycleService.instance.getCurrentWar();
-        if (war == null) {
-            return;
-        }
+        if (war == null || war.periodConfig() == null) return;
+        SuperCycleActivityConf conf = war.periodConfig();
         JdbcDBTool gameDBbTool = GameStorageManager.getInstance().getDbTool();
         List<SuperCycleBatchOperation> batchList = gameDBbTool.queryList("select * from " + SuperCycleBatchOperation.EntryTableName + " limit 100", SuperCycleBatchOperation.class, new Object[] {});
         
@@ -201,7 +196,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
      * 发阶段奖励
      */
     private void checkStageReward(SuperCycleWar war, SuperCycleWarUser cycle) {
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
+        SuperCycleActivityConf conf = war.periodConfig();
         if (conf == null) {
             return;
         }
@@ -461,10 +456,6 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
      * 检查阶段结束后,各个阶段排名和最终排名奖励邮件
      */
     public void syncRankRewardMail() {
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
-        if (conf == null) {
-            return;
-        }
         long time = Time.nowLong() - Time.Minute * 10;
         JdbcDBTool dbTool = SuperCycleDbToolManager.instance.getReadDbTool();
         List<Long> warIds = dbTool.getJdbcTemplate().queryForList("select distinct war_id from " + SuperCycleWarRealm.EntryTableName + " where server_id=" + ConstantConfig.server_id
@@ -472,6 +463,11 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 Long.class);
         ConcurrentMap<Long, SuperCycleWar> warMap = SuperCycleDbToolManager.instance.loadSpecifyWars(warIds);
         for (SuperCycleWar war : warMap.values()) {
+            SuperCycleActivityConf conf = war.periodConfig();
+            if (conf == null) {
+                LoggerService.error("Unbound cycle requires reconciliation, warId={}", war.getId());
+                continue;
+            }
             SuperCycleWarRealm realm = war.getRealmMap().get(ConstantConfig.server_id);
             boolean update = false;
             if (!realm.isPowerReward() && war.getPowerStartTime() > 0 && war.getPowerEndTime() > 0 && war.getPowerEndTime() < time) {

@@ -34,7 +34,14 @@ PREPARE stmt FROM @ddl;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
--- Reject existing duplicates instead of choosing or deleting a player record.
+-- The runner rejects nulls and duplicate periods before any DDL.
+SET @ddl = IF(EXISTS (SELECT 1 FROM information_schema.columns
+    WHERE table_schema=DATABASE() AND table_name='user_open_fund_activity'
+      AND column_name IN ('user_id','activity_id') AND is_nullable='YES'),
+    'ALTER TABLE user_open_fund_activity MODIFY user_id BIGINT NOT NULL DEFAULT 0, MODIFY activity_id BIGINT NOT NULL DEFAULT 0', 'DO 0');
+PREPARE stmt FROM @ddl;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 SET @ddl = IF(EXISTS (SELECT 1 FROM information_schema.statistics
     WHERE table_schema=DATABASE() AND table_name='user_open_fund_activity' AND index_name='uq_opening_period'),
     'DO 0', 'ALTER TABLE user_open_fund_activity ADD UNIQUE KEY uq_opening_period(user_id,activity_id)');

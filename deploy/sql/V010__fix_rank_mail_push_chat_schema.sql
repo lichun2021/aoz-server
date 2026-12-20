@@ -1,7 +1,7 @@
 -- V010: Fix missing columns causing code:202 ("世界通讯系统出现问题") in Rankings, Cross Chat, System Mail & Push Notify
 -- Idempotent across doomsday_cross_kingdom_war, doomsday_activity, doomsday_cross_alli_battle, doomsday_cross_mine, and doomsday_game1.
 
-DROP PROCEDURE IF EXISTS aoz_add_col_if_missing;
+-- CREATE fails closed if the helper name is already occupied.
 DELIMITER //
 CREATE PROCEDURE aoz_add_col_if_missing(
     IN p_schema VARCHAR(128),
@@ -15,7 +15,10 @@ BEGIN
     SELECT COUNT(*) INTO v_tbl_cnt
       FROM information_schema.tables
      WHERE table_schema = p_schema AND table_name = p_table;
-    IF v_tbl_cnt > 0 THEN
+    IF FIND_IN_SET(CONCAT(p_schema,'.',p_table),COALESCE(@aoz_disabled,'')) = 0 THEN
+        IF v_tbl_cnt = 0 THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='V010 enabled table missing or inaccessible';
+        END IF;
         SELECT COUNT(*) INTO v_col_cnt
           FROM information_schema.columns
          WHERE table_schema = p_schema AND table_name = p_table AND column_name = p_col;

@@ -438,10 +438,10 @@ public class ActCollectionService {
             LoggerService.debug("User Sub Act can not get r.subType:{}- uid:{}", ActCollectionType.ConnectLineForNu.id(), userId);
         } else {
             UserAcClTaskAct userAcClTaskAct = AcClActivityService.instance.getUserConnectLineAct(userId, acClActivityConf);
-            if (userAcClTaskAct != null && userAcClTaskAct.getStart() <= now && now <= userAcClTaskAct.getEnd()) {
+            if (userAcClTaskAct != null && userAcClTaskAct.getStart() <= now && now < userAcClTaskAct.getEnd()) {
                 UserAcClLineData userAcClLineData = AcClActivityService.instance.getUserConnectLineLine(userId, acClActivityConf);
                 //只有在活动有效期内才做红点的检查,只是检查星级奖励的状态
-                if (userAcClLineData != null&&userAcClLineData.getStarNum()!= acClActivityConf.getAllStarNum()) {
+                if (userAcClLineData != null) {
                     List<ViewStarLvlRwd> starLvlRwd = AcClActivityService.instance.checkStarRwds(userAcClLineData, acClActivityConf);
                     for (ViewStarLvlRwd r : starLvlRwd) {
                         if (!userAcClLineData.hasRewardLvl(r.lvl) && r.status == 1) {

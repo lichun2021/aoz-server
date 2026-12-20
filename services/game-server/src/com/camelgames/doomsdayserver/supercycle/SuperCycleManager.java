@@ -192,11 +192,9 @@ public class SuperCycleManager {
     }
     
     private void recordCarnivalKillScore(UserInfo user, SuperCycleType cycleType, Map<Integer, Long> superCycleExtMap, float rate, boolean carnivalDef, Map<Long, Map<Integer, Double>> specialDamageMap, boolean isSuperCarnivalCity) {
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
-        if (conf == null) {
-            return;
-        }
         SuperCycleWar war = this.getCurrentWar(user.getFromServerId());
+        SuperCycleActivityConf conf = war == null ? null : war.periodConfig();
+        if (conf == null) return;
         if (war == null || (cycleType == SuperCycleType.power_score && !war.isPowerEvent()) || (cycleType == SuperCycleType.recruit_score && !war.isRecruitEvent())
                 || (cycleType == SuperCycleType.farm_score && !war.isFarmEvent()) || (cycleType == SuperCycleType.npc_score && !war.isNpcEvent()) || (cycleType == SuperCycleType.kill_score && !war
                         .isKillEvent())
@@ -267,11 +265,9 @@ public class SuperCycleManager {
     
 
     private void recordScore(UserInfo user, SuperCycleType cycleType, Map<Integer, Long> superCycleExtMap, float rate, boolean carnivalDef, Map<Long, Map<Integer, Double>> specialDamageMap) {
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
-        if (conf == null) {
-            return;
-        }
         SuperCycleWar war = this.getCurrentWar(user.getFromServerId());
+        SuperCycleActivityConf conf = war == null ? null : war.periodConfig();
+        if (conf == null) return;
         if (war == null || (cycleType == SuperCycleType.power_score && !war.isPowerEvent()) || (cycleType == SuperCycleType.recruit_score && !war.isRecruitEvent())
                 || (cycleType == SuperCycleType.farm_score && !war.isFarmEvent()) || (cycleType == SuperCycleType.npc_score && !war.isNpcEvent()) || (cycleType == SuperCycleType.kill_score && !war
                         .isKillEvent())

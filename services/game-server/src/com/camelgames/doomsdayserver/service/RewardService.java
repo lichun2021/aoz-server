@@ -1310,6 +1310,9 @@ public class RewardService {
             }
         } else {
             ActivityService.instance.recordAnniCakeTask(uInfo.getId(), TaskTypeEnum.USE_STAMINA, -count);
+            if (count < 0) {
+                AcClActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.USE_STAMINA.id(), -count);
+            }
         }
         CommonResponse.getUpdate(uInfo.getId()).stamina = uInfo.getStamina();
         AccountService.instance.update(uInfo);

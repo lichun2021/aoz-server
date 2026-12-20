@@ -48,13 +48,17 @@ public class SuperCycleWarService {
     }
 
     // 参考:svn://192.160.1.200/usa_slg/server/SLGServer1.0.1/辅助文档/时空-无主之地周期计算.xlsx
-    public void checkWar(SuperCycleActivityConf actConf) {
+    public void checkWar(SuperCycleActivityConf actConf, List<Integer> realms) {
         long now = Time.nowLong();
         for (int loop = 0; loop <= Integer.MAX_VALUE; loop++) {
             long weekStartTime = SuperCycleService.getSuperCycleInitTime() + Time.Week * 2 * loop;
             boolean valid = weekStartTime - 2 * Time.Day + Time.Hour * 2 <= now && now < weekStartTime;
             if (valid) {
-                checkWar(actConf, weekStartTime);
+                if (actConf.getBase().isEnable() && actConf.getBase().isVisible() && actConf.getBase().isValid()
+                        && actConf.getBase().getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
+                        && weekStartTime + Time.Week <= actConf.getBase().getEndTime()*1000L) {
+                    checkWar(actConf, weekStartTime, realms);
+                }
                 break;
             }
             if (weekStartTime >= Time.nowLong()) {
@@ -63,10 +67,11 @@ public class SuperCycleWarService {
         }
     }
 
-    private void checkWar(SuperCycleActivityConf actConf, long weekStartTime) {
+    private void checkWar(SuperCycleActivityConf actConf, long weekStartTime, List<Integer> realms) {
         JdbcDBTool dbTool = (JdbcDBTool) ApplicationBeanFactory.getBean("dbTool");
         List<Integer> allServerIds = dbTool.getJdbcTemplate().queryForList("select server_id from " + SuperCycleTime.EntryTableName + " where next_time=" + weekStartTime, Integer.class);
 
+        allServerIds.retainAll(realms);
         List<Integer> existServerIds = dbTool.getJdbcTemplate().queryForList("select server_id from " + SuperCycleWarRealm.EntryTableName + " where war_id in (select id from "
                 + SuperCycleWar.EntryTableName + " where week_start_time=" + weekStartTime + ")", Integer.class);
 
@@ -75,6 +80,10 @@ public class SuperCycleWarService {
                 continue;
             }
 
+            if (!allServerIds.containsAll(conf.getServerIds())) {
+                allServerIds.removeAll(conf.getServerIds());
+                continue;
+            }
             boolean exists = false;
             for (int svr : conf.getServerIds()) {
                 if (existServerIds.contains(svr)) {
@@ -270,6 +279,7 @@ public class SuperCycleWarService {
             }
             i += ent.getValue();
         }
+        war.bindPeriod(actConf);
         createWar(war);
         return war;
     }

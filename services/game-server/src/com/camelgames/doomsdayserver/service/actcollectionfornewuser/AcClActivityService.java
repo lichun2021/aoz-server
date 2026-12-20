@@ -9,6 +9,7 @@ import java.util.Set;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import com.camelgames.doomsdayserver.GameUtility;
+import com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf;
 import com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger;
 
 import com.camelgames.Assertion;
@@ -87,7 +88,7 @@ public class AcClActivityService {
         AcClActivityConf acClActivityConf = AcClActivityManager.instance.getCurrentConf();
         if (acClActivityConf != null && worldUser.getCityLevel() == acClActivityConf.getMinCityLv() ) {
             LoggerService.debug(" acConnectLine init:{}, user city lv:{} ", acClActivityConf.getMinCityLv(), worldUser.getCityLevel());
-            AcClActivityService.instance.getOrCreateUserConnectLineAct(user.getId(), acClActivityConf);
+            if (getOrCreateUserConnectLineAct(user.getId(), acClActivityConf) == null) return;
             AcClActivityService.instance.recordLogin(user.getId());
             AcClActivityManager.instance.syncAct(userId, worldUser.getLanguage());
 
@@ -151,44 +152,23 @@ public class AcClActivityService {
      * @return
      */
     public UserAcClTaskAct getOrCreateUserConnectLineAct(long userId, AcClActivityConf actConf) {
-        UserAcClTaskAct userAct = getUserConnectLineAct(userId, actConf.getBase().getId());
+        if (!open(actConf)) return null;
+        UserAcClTaskAct userAct = getUserConnectLineAct(userId, actConf);
         if (userAct != null) {
-            // 已获取永久黄金队列时，判断任务是否完成
-            if (ActCollectionService.instance.checkBuildQueueBuied(userId)) {
-                Map<Integer, List<Integer>> taskTypeTaskIdListMap = actConf.getTaskTypeTaskIdMap(userAct.getCurStage());
-                if (taskTypeTaskIdListMap.size() == 0) {
-                    // 当前轮次没有配置，打印日志，运营检查活动配置
-                    LoggerService.error("Connect line data error, uid {} is not correct stage.{}", userId, userAct.getCurStage());
-                } else if (taskTypeTaskIdListMap.containsKey(TaskTypeEnum.ACTIVE_GOLDEN_QUEUE.id())) {
-                    // 当前轮次包含黄金队列的情况，检查是否完成
-                    List<Integer> taskTypeTaskIdList = taskTypeTaskIdListMap.get(TaskTypeEnum.ACTIVE_GOLDEN_QUEUE.id()); // 取到本轮任务中所有包含永久黄金队列的任务
-                    int taskCount = 16; // 默认一轮是16个任务 玩家任务记录为3元组 taskId,state,count
-                    List<Integer> dealSubTasks = userAct.getTasks().subList((userAct.getCurStage() - 1) * taskCount * 3, taskCount * 3 * userAct.getCurStage()); // 取出当前轮次的16个任务的三元组共计48个
-                    boolean needCheckAndUpdate = false;
-                    for (Integer tid : taskTypeTaskIdList) {
-                        for (int i = 0; i < dealSubTasks.size(); i += 3) {
-                            if (dealSubTasks.get(i).intValue() == tid.intValue() && dealSubTasks.get(i + 1) == GameEnums.BlackFridayTaskStateEnum.UN_FINISH.id()) {
-                                // 当前任务是永久黄金队列任务，且未完成时。
-                                int idx = (userAct.getCurStage() - 1) * taskCount * 3 + i;
-                                userAct.getTasks().set(idx + 1, GameEnums.BlackFridayTaskStateEnum.COMPLETE.id());
-                                userAct.getTasks().set(idx + 2, 1); // 简化了取配置的操作，默认黄金队列任务完成数为1
-                                addConnectLineTaskComLog(userId, actConf, tid);
-                                needCheckAndUpdate = true;
-                                LoggerService.debug("check gold queen task finished :uid:{}, time:{}", userId, LocalDateTime.now());
-                            }
-                        }
-                    }
-
-                    if (needCheckAndUpdate) {
-                        checkLineComplete(userId, actConf, dealSubTasks, userAct);
-                        this.storageManager.update(userAct);
-                        CommonResponse.getMessage(userId).getUpdate().actTips = ActivityTipService.getTips(userId);
-                        LoggerService.debug("act collection connect add task,uid:{}, type:{}, finish", userId, TaskTypeEnum.ACTIVE_GOLDEN_QUEUE.id());
-                    }
-                }
-            }
-            return userAct;
+            // A permanent queue is advanced by its purchase event, never retrospectively on login.
+            return active(userAct, actConf) ? userAct : null;
         }
+        if (!open(actConf)) return null;
+        ActivityBaseConf base = actConf.getBase();
+        JdbcTemplate db = OpeningEventLedger.transaction(userId);
+        String xml = base.getXml().asXML();
+        db.update("INSERT INTO opening_link_period(activity_id,begin_sec,end_sec,config_xml) VALUES(?,?,?,?)"
+                + " ON DUPLICATE KEY UPDATE activity_id=activity_id",
+                new Object[]{base.getId(),base.getBeginTime(),base.getEndTime(),xml});
+        Assertion.isTrue(db.queryForInt("SELECT COUNT(*) FROM opening_link_period WHERE activity_id=? AND begin_sec=?"
+                + " AND end_sec=? AND BINARY config_xml=BINARY ?",new Object[]{base.getId(),base.getBeginTime(),base.getEndTime(),xml})==1,
+                RPCErrorType.ErrorDataError, "Connect period changed");
+        if (!open(actConf)) return null;
         userAct = new UserAcClTaskAct();
         userAct.setUserId(userId);
         userAct.setCurStage(1);
@@ -239,6 +219,7 @@ public class AcClActivityService {
 
         }
 
+        requireActive(userAct, actConf);
         this.storageManager.create(userAct);
 
         //初始化一下line数据
@@ -303,6 +284,7 @@ public class AcClActivityService {
 
         userLineData.setLineIds(lineDatas);
         userLineData.setActId(actConf.getBase().getId());
+        requireActive(getUserConnectLineAct(userId, actConf), actConf);
         this.storageManager.create(userLineData);
 
         return userLineData;
@@ -328,7 +310,7 @@ public class AcClActivityService {
         UserAcClTaskAct userTask = AcClActivityService.instance.getOrCreateUserConnectLineAct(userId, actConf);
 
         int dayOfYear = LocalDateTime.now().getDayOfYear();
-        if (userTask.getLastLoginDay() == dayOfYear) {
+        if (!active(userTask, actConf) || userTask.getLastLoginDay() == dayOfYear) {
             LoggerService.debug("act collection connect line user login same day ,uid:{}", userId);
             return false;
         } else {
@@ -346,66 +328,98 @@ public class AcClActivityService {
         }
     }
 
-    public UserAcClTaskAct processLogin(UserInfo user) {
-        AcClActivityConf acClActivityConf = AcClActivityManager.instance.getCurrentConf();
-        UserAcClTaskAct userAcClTaskAct = null;
-        if(acClActivityConf==null) {
-            LoggerService.debug("acClActivityConf not exists.uid={}, userName={}, conf", user.getId(), user.getName());
-            return null;
-        }
-        WorldUser worldUser = WorldUserManager.getInstance().getUserRead(user.getId());
-        if(worldUser!=null && worldUser.getCityLevel() < acClActivityConf.getMinCityLv()){
-            LoggerService.debug("userAcClTaskAct not enough main city lv.uid={}, userName={}, mainCityLv={}", user.getId(), user.getName(),worldUser.getMilitaryLevel());
-            return null;
-        }
-        userAcClTaskAct= AcClActivityService.instance.getUserConnectLineAct(user.getId(), acClActivityConf);
+    private static boolean open(AcClActivityConf conf) {
+        return conf != null && conf.getBase().isEnable() && conf.getBase().isVisible()
+                && conf.getBase().getStatus() == GameEnums.ActivityStatus.Valid
+                && conf.getBase().isValid() && Time.nowInt() < conf.getBase().getEndTime();
+    }
+
+    public static boolean active(UserAcClTaskAct task, AcClActivityConf conf) {
         int now = Time.nowInt();
-        //检查是不是活动结束了还有没有领取的连线星级奖励数据
-        if(userAcClTaskAct!=null && userAcClTaskAct.getEnd() <= now){
-            UserAcClLineData userAcClLineData = AcClActivityService.instance.getUserConnectLineLine(user.getId(), acClActivityConf);
-            if(userAcClLineData !=null) {
-                List<ViewStarLvlRwd> starLvlRwd = AcClActivityService.instance.checkStarRwds(userAcClLineData, acClActivityConf);
-                boolean needUpdate = false;
-                List<Reward> sendRwds = Lists.newArrayList();
-                for (ViewStarLvlRwd r : starLvlRwd) {
-                    if (!userAcClLineData.hasRewardLvl(r.lvl) && r.status == 1) {
+        return task != null && open(conf) && task.getActId() == conf.getBase().getId()
+                && task.getStart() <= now && now < task.getEnd();
+    }
 
-                        AcClProcessConf acClProcessConf = acClActivityConf.getProcessMap().get(r.lvl);
+    private static void requireActive(UserAcClTaskAct task, AcClActivityConf conf) {
+        Assertion.isTrue(active(task, conf), RPCErrorType.ErrorDataError, "Connect activity expired");
+    }
 
-                        if(acClProcessConf!=null) {
-                            sendRwds.addAll(acClProcessConf.getRwds());
-                        }else{
-                            LoggerService.debug("userAcClLineData no lineConf exists.uid={}, userName={}, lineId={}", user.getId(), user.getName(), r.lvl);
+    public UserAcClTaskAct processLogin(UserInfo user) {
+        if (user == null || !user.isLocalUser()) return null;
+        settleExpired(user.getId());
+        AcClActivityConf conf = AcClActivityManager.instance.getCurrentConf();
+        if (!open(conf)) return null;
+        WorldUser world = WorldUserManager.getInstance().getUserRead(user.getId());
+        if (world == null || world.getCityLevel() < conf.getMinCityLv()) return null;
+        UserAcClTaskAct task = getUserConnectLineAct(user.getId(), conf);
+        if (task == null || active(task, conf)) {
+            UserPowerStatistic stat = storageManager.getCross(UserPowerStatistic.class, user.getId());
+            if (stat != null) recordTaskProgress(user.getId(), TaskTypeEnum.POWER_UP_TO_XXX.id(), stat.getPower());
+        }
+        return task;
+    }
 
-                        }
-                        OpeningEventLedger.reserve(user.getId(), acClActivityConf.getBase().getId(), "star", r.lvl);
-                        userAcClLineData.getLvlRwds().add(r.lvl);
-                        needUpdate = true;
+    private AcClActivityConf originalPeriod(long period, int start) {
+        JdbcTemplate db = storageManager.getDbTool().getJdbcTemplate();
+        List<AcClActivityConf> rows = db.query("SELECT begin_sec,end_sec,config_xml FROM opening_link_period WHERE activity_id=?",
+                new Object[]{period}, (RowMapper)(rs, i) -> new AcClActivityConf(ActivityBaseConf.snapshot(period,
+                        GameEnums.ActivityType.ConnectLineForActCollections,rs.getInt(1),rs.getInt(2),rs.getString(3))));
+        if (rows.size() == 1) return rows.get(0);
+        // Legacy task: only the original period, with no later configuration revision, can be used.
+        AcClActivityConf original = AcClActivityManager.instance.getActivity(period);
+        if (original != null && original.getBase().getLastChangeTime() > 0
+                && original.getBase().getLastChangeTime() <= start) return original;
+        if (storageManager.getActivityDBTool() == null) return null;
+        rows = storageManager.getActivityDBTool().getJdbcTemplate().query(
+                "SELECT a.begin_time,a.end_time,d.xml_data FROM activity a JOIN activity_data d ON a.id=d.activity_id"
+                + " JOIN activity_server s ON s.activity_id=a.id WHERE a.id=? AND a.type=3035 AND s.server_id=?"
+                + " AND a.begin_time<=? AND a.end_time>? AND a.last_change_time BETWEEN 1 AND ?"
+                + " AND d.last_change_time BETWEEN 1 AND ?",
+                new Object[]{period,com.camelgames.doomsdayserver.configs.ConstantConfig.server_id,start*1000L,
+                    start*1000L,start*1000L+999,start*1000L+999},
+                (RowMapper)(rs, i) -> new AcClActivityConf(ActivityBaseConf.snapshot(period,
+                    GameEnums.ActivityType.ConnectLineForActCollections,(int)(rs.getLong(1)/1000),
+                    (int)(rs.getLong(2)/1000),new String(rs.getBytes(3),java.nio.charset.StandardCharsets.UTF_8))));
+        return rows.size()==1 ? rows.get(0) : null;
+    }
 
-                    }
-                }
-                if(needUpdate) {
-                    sendAcClAutoTakeRwdsMail(MailType.AcClReward, userAcClLineData.getUserId(), acClActivityConf, "100", "101", Lists.newArrayList(), sendRwds);
-                    AcClActivityService.instance.updateUserLineData(userAcClLineData);
-                }
-            }else{
-                LoggerService.debug("userAcClLineData no exists.uid={}, userName={}", user.getId(), user.getName());
+    public void settleExpired(long uid) {
+        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+        List<UserAcClTaskAct> tasks = db.query("SELECT * FROM user_accl_task_act WHERE user_id=? ORDER BY act_id FOR UPDATE",
+                new Object[]{uid}, (RowMapper)(rs, i) -> {
+                    UserAcClTaskAct task = new UserAcClTaskAct();
+                    task.processRow(rs);
+                    return task;
+                });
+        for (UserAcClTaskAct task : tasks) {
+            long period = task.getActId();
+            AcClActivityConf conf = originalPeriod(period, task.getStart());
+            if (conf == null || task.getStart() < conf.getBase().getBeginTime()
+                    || task.getStart() >= conf.getBase().getEndTime()) {
+                LoggerService.error("Unverified connect period {}", period);
+                continue;
             }
-        }else{
-            //新手活动合集,检测当前玩家的战力是不是满足, 满足记录任务完成
-            UserPowerStatistic stat = this.storageManager.getCross(UserPowerStatistic.class, user.getId());
-            if(stat!=null) {
-                AcClActivityService.instance.recordTaskProgress(user.getId(), TaskTypeEnum.POWER_UP_TO_XXX.id(), stat.getPower());
+            if (Time.nowInt() < Math.min(task.getEnd(), conf.getBase().getEndTime())) continue;
+            UserAcClLineData line = lockedLine(db, uid, period);
+            if (line == null) continue;
+            List<Reward> rewards = Lists.newArrayList();
+            for (ViewStarLvlRwd tier : checkStarRwds(line, conf)) {
+                if (tier.status != 1) continue;
+                OpeningEventLedger.reserve(uid, period, "star", tier.lvl);
+                line.getLvlRwds().add(tier.lvl);
+                rewards.addAll(conf.getProcessMap().get(tier.lvl).getRwds());
+            }
+            if (!rewards.isEmpty()) {
+                sendAcClAutoTakeRwdsMail(MailType.AcClReward, uid, conf, "100", "101", Lists.newArrayList(), rewards);
+                db.update("UPDATE user_accl_line_data SET lvl_rwds=? WHERE id=?",
+                        new Object[]{GameUtility.convertListToString(line.getLvlRwds()), line.getId()});
             }
         }
-        return userAcClTaskAct;
     }
 
     public static void sendAcClAutoTakeRwdsMail(MailType mailType, long userId, AcClActivityConf conf, String titleId, String contentId, List<String> contentParams, List<Reward> rewards) {
         UserInfo user = AccountService.instance.getUserInfo(userId);
-        if (user == null || !user.isLocalUser()) {
-            return;
-        }
+        Assertion.isTrue(user != null && user.isLocalUser(), RPCErrorType.ErrorDataError, "Missing local recipient");
         AcClAutoTakeRewardMail mail = new AcClAutoTakeRewardMail();
         mail.setReceiver(userId);
         mail.setUserId(userId);
@@ -462,7 +476,7 @@ public class AcClActivityService {
 
         UserAcClTaskAct userAct = this.getOrCreateUserConnectLineAct(userId, actConf);
 
-        if (userAct != null && Time.nowInt() >= userAct.getEnd()) {
+        if (!active(userAct, actConf)) {
             LoggerService.debug("act collection connect line is finished, return ");
             return;
         }
@@ -508,7 +522,9 @@ public class AcClActivityService {
             LoggerService.debug("act collection connect add task,uid:{}, type:{}, finish, tid:{}", userAct.getUserId(), type, tid);
 
         }
+        requireActive(userAct, actConf);
         checkLineComplete(userId, actConf, dealSubTasks, userAct);
+        requireActive(userAct, actConf);
 
         this.storageManager.update(userAct);
 
@@ -523,6 +539,7 @@ public class AcClActivityService {
     private void checkLineComplete(long userId, AcClActivityConf actConf, List<Integer> userTaskArr, UserAcClTaskAct userAct) {
         UserAcClLineData userLineData = this.getOrCreateUserConnectLineLine(userId, actConf);
 
+        requireActive(userAct, actConf);
         //取出来十条对应的line检查line是不是完成了
         // 此处数据从0~9, 10~19分段检索line完成情况
         int curStage = userAct.getCurStage();
@@ -558,6 +575,7 @@ public class AcClActivityService {
                     }
 
                 }
+                requireActive(userAct, actConf);
                 this.storageManager.update(userLineData);
                 addConnectLineLineComLog(userId, lineConf.getId());
 
@@ -674,11 +692,7 @@ public class AcClActivityService {
         return allRwds;
     }
 
-    public List<Reward> takeStarReward(int starNum, UserInfo user, AcClActivityConf actConf) {
-        long uid = user.getId();
-        long period = actConf.getBase().getId();
-        UserAcClTaskAct task = lockTask(uid, actConf);
-        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+    private UserAcClLineData lockedLine(JdbcTemplate db, long uid, long period) {
         List<UserAcClLineData> lines = db.query(
                 "SELECT * FROM user_accl_line_data WHERE user_id=? AND act_id=? FOR UPDATE",
                 new Object[]{uid, period}, (RowMapper) (rs, index) -> {
@@ -686,10 +700,18 @@ public class AcClActivityService {
                     line.processRow(rs);
                     return line;
                 });
+        return lines.size() == 1 ? lines.get(0) : null;
+    }
+
+    public List<Reward> takeStarReward(int starNum, UserInfo user, AcClActivityConf actConf) {
+        long uid = user.getId();
+        long period = actConf.getBase().getId();
+        UserAcClTaskAct task = lockTask(uid, actConf);
+        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+        UserAcClLineData line = lockedLine(db, uid, period);
         AcClProcessConf progress = actConf.getProcessMap().get(starNum);
-        Assertion.isTrue(progress != null && starNum > 0 && lines.size() == 1 && Time.nowInt() < task.getEnd(),
+        Assertion.isTrue(progress != null && starNum > 0 && line != null && active(task, actConf),
                 RPCErrorType.ErrorDataError, "Invalid or expired star tier");
-        UserAcClLineData line = lines.get(0);
         Assertion.isTrue(!line.hasRewardLvl(starNum) && calStar(line, actConf) >= starNum,
                 RPCErrorType.ErrorDataError, "Star reward unavailable");
         OpeningEventLedger.reserve(uid, period, "star", starNum);

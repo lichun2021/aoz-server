@@ -40,7 +40,7 @@ public class FirstPurchaseKaidiHandler {
         Assertion.notNull(request, RPCErrorType.ErrorDataError, "Missing reward day");
         FirstPurchaseKaidiService service = FirstPurchaseKaidiService.instance;
         resp.rewards = service.takeDayReward(user, request.day);
-        if (service.buildKaiDiNewExhibitionItem(user) == null) {
+        if (service.isComplete(user.getId())) {
             CommonResponse.addDeleteView(user.getId(), ActivityExhibitionItem.class, FirstPurchaseKaidiService.KAIDI_NEW_ACTIVITY_ID);
         }
         CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());

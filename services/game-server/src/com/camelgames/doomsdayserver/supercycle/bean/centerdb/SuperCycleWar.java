@@ -1,5 +1,8 @@
 package com.camelgames.doomsdayserver.supercycle.bean.centerdb;
 
+import com.camelgames.doomsdayserver.GameEnums.ActivityType;
+import com.camelgames.doomsdayserver.bean.activity.common.SuperCycleActivityConf;
+import com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
@@ -40,11 +43,38 @@ public class SuperCycleWar extends EntryObject implements SqlObject {
     // 字段不存库,仅用来在游戏服方便标记是否是本服大循环和跨服大循环,size=1本服大循环,size>1跨服大循环
     private Map<Integer, SuperCycleWarRealm> realmMap = Maps.newHashMap();
 
+    private long openingActivityId;
+    private String openingConfig;
+    private transient SuperCycleActivityConf period;
     private transient Object[] oldColumnValue;
+
+    public void bindPeriod(SuperCycleActivityConf conf) {
+        if (openingActivityId != 0 || weekStartTime < conf.getBase().getBeginTime() * 1000L
+                || weekStartTime + 7L * 86400000 > conf.getBase().getEndTime() * 1000L) {
+            throw new IllegalArgumentException("Cycle outside configuration period");
+        }
+        openingActivityId = conf.getId();
+        openingConfig = conf.getBase().getXml().asXML();
+    }
+
+    public SuperCycleActivityConf periodConfig() {
+        if (openingActivityId <= 0 || openingConfig == null) return null;
+        if (period == null) {
+            ActivityBaseConf base =
+                    ActivityBaseConf.snapshot(openingActivityId,
+                        ActivityType.SuperCycle,
+                        (int)(weekStartTime / 1000), (int)((weekStartTime + 7L * 86400000) / 1000), openingConfig);
+            period = new SuperCycleActivityConf(base);
+        }
+        return period;
+    }
 
     @Override
     public void processRow(ResultSet rs) throws SQLException {
         id = rs.getLong("id");
+        openingActivityId = rs.getLong("opening_activity_id");
+        openingConfig = rs.getString("opening_config");
+        period = null;
         weekStartTime = rs.getLong("week_start_time");
         powerStartTime = rs.getLong("power_st");
         powerEndTime = rs.getLong("power_et");
@@ -68,13 +98,13 @@ public class SuperCycleWar extends EntryObject implements SqlObject {
     @Override
     public String[] getEntryColunms() {
         return new String[] { "id", "week_start_time", "power_st", "power_et", "recruit_st", "recruit_et", "farm_st", "farm_et", "npc_st", "npc_et", "kill_st", "kill_et", "carnival1_st",
-                "carnival1_et" };
+                "carnival1_et", "opening_activity_id", "opening_config" };
     }
 
     @Override
     public Object[] getEntryColunmValues() {
         return new Object[] { id, weekStartTime, powerStartTime, powerEndTime, recruitStartTime, recruitEndTime, farmStartTime, farmEndTime, npcStartTime, npcEndTime, killStartTime, killEndTime,
-                carnival1StartTime, carnival1EndTime };
+                carnival1StartTime, carnival1EndTime, openingActivityId, openingConfig };
     }
 
     @Override

@@ -241,6 +241,8 @@ public class VNHandler {
      **/
     @RPCMethodAnnotation(auth = false)
     public RPCVnPayment.Response vnpayment(RequestContext context, RPCVnPayment.Request request) {
+        com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(request.gId),
+                com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
         RPCVnPayment.Response paymentResponse = new RPCVnPayment.Response();
         UserInfo user = AccountService.instance.getUserInfo(request.userId);
         if (!StringUtils.equalsIgnoreCase("VN", user.getCountryCode())) {
@@ -319,8 +321,7 @@ public class VNHandler {
         RPCPay3PartyReceipt.Response response = vnprocessReceiptResult(user, request.source, requestStr, receiptResult, gameOrderId);
 
         PaymentService.instance.addVNpaymentLog(request, response.status);
-        order.setPaymentChannel(vn_payment_channel);
-        PaymentService.instance.updatePaymentOrder(order);
+        // The receipt handler persisted the final state. Never write back the stale creation snapshot.
         if (oldLoginChannel != null) {
             user.setLoginChannel(oldLoginChannel);
             AccountService.instance.update(user);
@@ -357,6 +358,8 @@ public class VNHandler {
         // return response;
         // }
         PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        com.camelgames.Assertion.isTrue(order != null && order.getPaymentType() != PaymentType.fund,
+                com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
 
         if (order.getPaymentType() == PaymentType.pack) {
 
@@ -462,6 +465,8 @@ public class VNHandler {
      */
     @RPCMethodAnnotation(auth = false)
     public RPCVnUPayToGame.Response vnUpayPayment(RequestContext context, RPCVnUPayToGame.Request requestFromPayServer) {
+        com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(requestFromPayServer.gId),
+                com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
         RPCVnUPayToGame.Response responseToPayServer = new RPCVnUPayToGame.Response();
         UserInfo user = AccountService.instance.getUserInfo(requestFromPayServer.userId);
         if (!StringUtils.equalsIgnoreCase("VN", user.getCountryCode())) {
@@ -646,6 +651,8 @@ public class VNHandler {
         String productId = receiptResult.result.itemId;
         boolean sandbox = receiptResult.result.status == 3;
         PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        com.camelgames.Assertion.isTrue(order != null && order.getPaymentType() != PaymentType.fund,
+                com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
 
         if (order.getPaymentType() == PaymentType.pack) {
             PackagePaymentConf conf = PaymentConfManager.instance.getPackagePaymentConf(order.getConfKey());
@@ -667,7 +674,7 @@ public class VNHandler {
 
         order.setStatus(1);
         order.setSourceOrderId(sourceOrderId);
-
+        PaymentService.instance.updatePaymentOrder(order);
 
         ViewPaymentResult paymentResult = PaymentService.instance.paySuccess(order/*, receipt*/, aozCoinMap, null);
         PaymentRecord record = PaymentService.instance.getPaymentRecordByGameOrderId(gameOrderId);

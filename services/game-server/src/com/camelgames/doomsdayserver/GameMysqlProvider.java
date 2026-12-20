@@ -31,6 +31,7 @@ import com.camelgames.doomsdayserver.service.SystemConfigService;
 import com.camelgames.storage.Context;
 import com.camelgames.storage.DBSelector;
 import com.camelgames.storage.EntryObject;
+import com.camelgames.storage.EntryArray;
 import com.camelgames.storage.OwnerType;
 import com.camelgames.storage.RamCache;
 import com.camelgames.storage.mysql.JdbcDBTool;
@@ -90,6 +91,18 @@ public class GameMysqlProvider extends MysqlStorageProvider {
         }
         addActiveDBTool(jdbcDBTool);
         return jdbcDBTool;
+    }
+
+    // Lock the owner even for an empty bag. The first transactional read must bypass
+    // shared cache; subsequent operations use the same request's pending item changes.
+    public EntryArray lockedUserRows(Class<? extends EntryObject> type, long userId) {
+        JdbcDBTool tool = getDBToolByOwnerId(UserInfo.class, userId);
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(
+                tool.getJdbcTemplate().getDataSource())) {
+            throw new IllegalStateException("User state requires a transaction");
+        }
+        tool.getJdbcTemplate().queryForLong("SELECT id FROM user_info WHERE id=? FOR UPDATE", new Object[]{userId});
+        return loadFromDB(tool, type, userId);
     }
 
     public void addActiveDBTool(JdbcDBTool jdbcDBTool) {
