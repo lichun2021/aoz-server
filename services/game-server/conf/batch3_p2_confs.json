@@ -394,37 +394,26 @@
     ]
   },
   "tlous": {
-    "maxDailyAttempts": 20,
+    "maxDailyAttempts": 9999,
     "mainStages": [
       {
         "stage": 1,
         "name": "末日求生第1关",
-        "rewards": [
-          {
-            "gid": 67240036,
-            "level": 0,
-            "count": 2
-          },
-          {
-            "gid": 67174409,
-            "level": 0,
-            "count": 5000
-          }
-        ]
+        "rewards": []
       },
       {
         "stage": 2,
         "name": "末日求生第2关",
         "rewards": [
           {
-            "gid": 67240036,
-            "level": 0,
-            "count": 2
-          },
-          {
             "gid": 67174409,
             "level": 0,
-            "count": 5000
+            "count": 10000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 10000
           }
         ]
       },
@@ -433,14 +422,14 @@
         "name": "末日求生第3关",
         "rewards": [
           {
-            "gid": 67240036,
-            "level": 0,
-            "count": 2
-          },
-          {
             "gid": 67174409,
             "level": 0,
-            "count": 5000
+            "count": 11000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 11000
           }
         ]
       },
@@ -449,14 +438,14 @@
         "name": "末日求生第4关",
         "rewards": [
           {
-            "gid": 67240036,
-            "level": 0,
-            "count": 2
-          },
-          {
             "gid": 67174409,
             "level": 0,
-            "count": 5000
+            "count": 11000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 11000
           }
         ]
       },
@@ -465,14 +454,19 @@
         "name": "末日求生第5关",
         "rewards": [
           {
-            "gid": 67240036,
+            "gid": 218103832,
             "level": 0,
-            "count": 2
+            "count": 1
           },
           {
             "gid": 67174409,
             "level": 0,
-            "count": 5000
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
           }
         ]
       },
@@ -481,11 +475,2294 @@
         "name": "末日求生第6关",
         "rewards": [
           {
-            "gid": 67174424,
+            "gid": 67174409,
             "level": 0,
-            "count": 1200
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
           }
         ]
+      },
+      {
+        "stage": 7,
+        "name": "末日求生第7关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 16
+          },
+          {
+            "gid": 67240179,
+            "level": 0,
+            "count": 1
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 24000
+          }
+        ]
+      },
+      {
+        "stage": 8,
+        "name": "末日求生第8关",
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67436547,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 9,
+        "name": "末日求生第9关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 10,
+        "name": "末日求生第10关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 20
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 11,
+        "name": "末日求生第11关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 20
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 12,
+        "name": "末日求生第12关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 13,
+        "name": "末日求生第13关",
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67436547,
+            "level": 2,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 14,
+        "name": "末日求生第14关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 15,
+        "name": "末日求生第15关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          }
+        ]
+      },
+      {
+        "stage": 16,
+        "name": "末日求生第16关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 17,
+        "name": "末日求生第17关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          }
+        ]
+      },
+      {
+        "stage": 18,
+        "name": "末日求生第18关",
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67436547,
+            "level": 3,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 19,
+        "name": "末日求生第19关",
+        "rewards": [
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          }
+        ]
+      },
+      {
+        "stage": 20,
+        "name": "末日求生第20关",
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67436547,
+            "level": 3,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 21,
+        "name": "末日求生第21关",
+        "rewards": [
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          }
+        ]
+      },
+      {
+        "stage": 22,
+        "name": "末日求生第22关",
+        "rewards": [
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 13000
+          },
+          {
+            "gid": 67436547,
+            "level": 3,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 23,
+        "name": "末日求生第23关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 24,
+        "name": "末日求生第24关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67436547,
+            "level": 3,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 25,
+        "name": "末日求生第25关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 26,
+        "name": "末日求生第26关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 27,
+        "name": "末日求生第27关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 28,
+        "name": "末日求生第28关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 29,
+        "name": "末日求生第29关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 30,
+        "name": "末日求生第30关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 31,
+        "name": "末日求生第31关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 32,
+        "name": "末日求生第32关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 33,
+        "name": "末日求生第33关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 34,
+        "name": "末日求生第34关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 35,
+        "name": "末日求生第35关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 36,
+        "name": "末日求生第36关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 37,
+        "name": "末日求生第37关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 38,
+        "name": "末日求生第38关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 39,
+        "name": "末日求生第39关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 40,
+        "name": "末日求生第40关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 41,
+        "name": "末日求生第41关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 42,
+        "name": "末日求生第42关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 43,
+        "name": "末日求生第43关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 44,
+        "name": "末日求生第44关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 45,
+        "name": "末日求生第45关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 46,
+        "name": "末日求生第46关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 47,
+        "name": "末日求生第47关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 48,
+        "name": "末日求生第48关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 49,
+        "name": "末日求生第49关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 50,
+        "name": "末日求生第50关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 51,
+        "name": "末日求生第51关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 52,
+        "name": "末日求生第52关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 53,
+        "name": "末日求生第53关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 54,
+        "name": "末日求生第54关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 55,
+        "name": "末日求生第55关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 56,
+        "name": "末日求生第56关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 57,
+        "name": "末日求生第57关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 58,
+        "name": "末日求生第58关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 59,
+        "name": "末日求生第59关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 60,
+        "name": "末日求生第60关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 61,
+        "name": "末日求生第61关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 62,
+        "name": "末日求生第62关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 63,
+        "name": "末日求生第63关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 64,
+        "name": "末日求生第64关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 65,
+        "name": "末日求生第65关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 66,
+        "name": "末日求生第66关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 2
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 14000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 14000
+          }
+        ]
+      },
+      {
+        "stage": 100,
+        "name": "末日求生第100关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 101,
+        "name": "末日求生第101关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 30
+          },
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 4
+          },
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "stage": 102,
+        "name": "末日求生第102关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 80
+          },
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 4
+          },
+          {
+            "gid": 67240064,
+            "level": 0,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "stage": 103,
+        "name": "末日求生第103关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 104,
+        "name": "末日求生第104关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 107,
+        "name": "末日求生第107关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 109,
+        "name": "末日求生第109关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 110,
+        "name": "末日求生第110关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 201,
+        "name": "末日求生第201关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 202,
+        "name": "末日求生第202关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 209,
+        "name": "末日求生第209关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 211,
+        "name": "末日求生第211关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 215,
+        "name": "末日求生第215关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 218,
+        "name": "末日求生第218关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 902,
+        "name": "末日求生第902关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 903,
+        "name": "末日求生第903关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 904,
+        "name": "末日求生第904关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 911,
+        "name": "末日求生第911关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 2400
+          },
+          {
+            "gid": 67240036,
+            "level": 0,
+            "count": 20
+          },
+          {
+            "gid": 67174409,
+            "level": 0,
+            "count": 12000
+          },
+          {
+            "gid": 67174403,
+            "level": 0,
+            "count": 12000
+          }
+        ]
+      },
+      {
+        "stage": 928,
+        "name": "末日求生第928关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 929,
+        "name": "末日求生第929关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 930,
+        "name": "末日求生第930关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 931,
+        "name": "末日求生第931关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 932,
+        "name": "末日求生第932关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 933,
+        "name": "末日求生第933关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 934,
+        "name": "末日求生第934关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 935,
+        "name": "末日求生第935关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 936,
+        "name": "末日求生第936关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 937,
+        "name": "末日求生第937关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 938,
+        "name": "末日求生第938关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 939,
+        "name": "末日求生第939关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 940,
+        "name": "末日求生第940关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 941,
+        "name": "末日求生第941关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 942,
+        "name": "末日求生第942关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 943,
+        "name": "末日求生第943关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 944,
+        "name": "末日求生第944关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 945,
+        "name": "末日求生第945关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 946,
+        "name": "末日求生第946关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 999,
+        "name": "末日求生第999关",
+        "rewards": [
+          {
+            "gid": 67174424,
+            "level": 0,
+            "count": 3000
+          },
+          {
+            "gid": 67240036,
+            "level": 1,
+            "count": 1
+          },
+          {
+            "gid": 67240064,
+            "level": 1,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "stage": 1081,
+        "name": "末日求生第1081关",
+        "rewards": []
       }
     ],
     "challStages": [

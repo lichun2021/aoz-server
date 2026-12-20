@@ -642,11 +642,20 @@ public class CityService {
         for (Building build : list)
             exists.add(build.getGid());
 
+        int tutorialIdx = AccountExtService.instance != null
+                ? AccountExtService.instance.getUserTutorialIndex(user.getId()) : 0;
+        boolean isTlozBlockTutorial = (tutorialIdx == 6 || tutorialIdx == 8 || tutorialIdx == 9 || tutorialIdx == 10);
+
         List<Integer> initBuild = GlobalConf.instance.getInitBuild();
         for (int x = 0; x < initBuild.size(); x = x + 3) {
             int gid = initBuild.get(x);
             int lvl = initBuild.get(x + 1);
             int pos = initBuild.get(x + 2);
+            // Official 1.3.885 TLOZ block1.json unlocks Hospital (16842757 @ pos 3) and Barrack (16842761 @ pos 7)
+            // after Area 1 Lv6 (TLOUS_Global.GetTLOZ_Part1_UnOpenSLotPos). Do not pre-create them at legacy slots.
+            if (isTlozBlockTutorial && ((gid == 16842757 && pos == 3) || (gid == 16842761 && pos == 10))) {
+                continue;
+            }
             Building building = this.getBuildingByPos(user, pos);
             if (building == null) {
                 if (exists.contains(gid)) {

@@ -333,6 +333,16 @@ public class TimeLimitTaskService {
     }
 
     public void onMiniGameLevelPassed(UserInfo user) {
+        onMiniGameLevelPassed(user, -1);
+    }
+
+    /**
+     * Advance Titan Plan (taskType=1) aligned with official 1.3.885 DD_FP_TLOZTitanTask & TLOZ_BattlePart_2:
+     *   - taskId=1 (target=2): Lv9 -> 1/2, Lv11 -> 2/2
+     *   - taskId=2 (target=2): Lv12 -> 2/2 (completes group for reward claim)
+     * When stage < 0 (legacy/non-stage callers), falls back to +1 on first incomplete subtask.
+     */
+    public void onMiniGameLevelPassed(UserInfo user, int stage) {
         if (user == null) return;
         synchronized (Batch2GameplayService.instance.lockFor(user.getId())) {
             @SuppressWarnings("unchecked")
@@ -346,14 +356,38 @@ public class TimeLimitTaskService {
             ViewTimeLimitGroupTask g = loadGroupTask(user.getId(), TASK_TYPE_TITAN);
             if (g.rewardStatus == 3) return;
             boolean progressed = false;
-            for (ViewTimeLimitTask t : g.tasks) {
-                if (t.currentCount < t.targetCount) {
-                    t.currentCount = Math.min(t.targetCount, t.currentCount + 1);
-                    if (t.currentCount >= t.targetCount) {
-                        t.rewardStatus = 2;
+            if (stage > 0) {
+                for (ViewTimeLimitTask t : g.tasks) {
+                    int desired = t.currentCount;
+                    if (t.taskId == 1) {
+                        if (stage >= 11) {
+                            desired = Math.max(desired, Math.min(t.targetCount, 2));
+                        } else if (stage >= 9) {
+                            desired = Math.max(desired, Math.min(t.targetCount, 1));
+                        }
+                    } else if (t.taskId == 2) {
+                        if (stage >= 12) {
+                            desired = Math.max(desired, t.targetCount);
+                        }
                     }
-                    progressed = true;
-                    break;
+                    if (desired > t.currentCount) {
+                        t.currentCount = desired;
+                        if (t.currentCount >= t.targetCount) {
+                            t.rewardStatus = 2;
+                        }
+                        progressed = true;
+                    }
+                }
+            } else {
+                for (ViewTimeLimitTask t : g.tasks) {
+                    if (t.currentCount < t.targetCount) {
+                        t.currentCount = Math.min(t.targetCount, t.currentCount + 1);
+                        if (t.currentCount >= t.targetCount) {
+                            t.rewardStatus = 2;
+                        }
+                        progressed = true;
+                        break;
+                    }
                 }
             }
             if (progressed) {

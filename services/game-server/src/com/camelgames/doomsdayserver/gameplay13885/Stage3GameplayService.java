@@ -78,7 +78,7 @@ public class Stage3GameplayService {
     public static final int DIG_GRID_SIZE = 6;
     public static final int DT_GRID_CELLS = 16;
 
-    public static final int TLOUS_MAX_DAILY_ATTEMPTS = 20;
+    public static final int TLOUS_MAX_DAILY_ATTEMPTS = 9999;
 
     // ==================== Config Models ====================
 
@@ -331,8 +331,10 @@ public class Stage3GameplayService {
                         TlousStageDef d = new TlousStageDef();
                         d.stage = o.getIntValue("stage");
                         d.name = o.getString("name");
-                        d.rewards = parseRewardArray(o.getJSONArray("rewards"),
-                                Collections.singletonList(new Reward(GlobalType.freeMojo, 40)));
+                        JSONArray rArr = o.getJSONArray("rewards");
+                        d.rewards = (rArr != null && rArr.isEmpty())
+                                ? Collections.<Reward> emptyList()
+                                : parseRewardArray(rArr, Collections.singletonList(new Reward(GlobalType.freeMojo, 40)));
                         tlousMainStages.add(d);
                     }
                 }
@@ -2525,7 +2527,7 @@ public class Stage3GameplayService {
                 com.camelgames.doomsdayserver.service.UserStageTaskService.instance.recordStageTask(
                         user.getId(), com.camelgames.doomsdayserver.GameEnums.StageTaskType.TLOUSLevel, stage);
                 if (stage >= 7) {
-                    TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
+                    TimeLimitTaskService.instance.onMiniGameLevelPassed(user, stage);
                 }
                 if (stage >= 13 && com.camelgames.doomsdayserver.service.ZombiePetService.instance != null) {
                     com.camelgames.doomsdayserver.service.ZombiePetService.instance.processLogin(user);
@@ -2547,26 +2549,38 @@ public class Stage3GameplayService {
             for (TlousStageDef d : list) {
                 if (d.stage == stage) { def = d; break; }
             }
+            if (def == null && mode == 0 && stage >= 1) {
+                def = new TlousStageDef();
+                def.stage = stage;
+                def.name = "末日求生第" + stage + "关";
+                def.rewards = Collections.<Reward> emptyList();
+            }
             if (def == null) {
                 return buildTlousResult(st, false, null, "不存在的关卡 stage=" + stage);
             }
             int passedMask = passedMaskForMode(st, mode);
             int rewardedMask = rewardedMaskForMode(st, mode);
-            if (!isBitSet(passedMask, stage)) {
+            boolean hasPassed = (stage <= 30 && isBitSet(passedMask, stage))
+                    || (mode == 0 && stage >= 1 && stage <= st.mainMaxStage);
+            if (!hasPassed) {
                 return buildTlousResult(st, false, null, "请先通关第 " + stage + " 关");
             }
-            if (isBitSet(rewardedMask, stage)) {
+            if (stage <= 30 && isBitSet(rewardedMask, stage)) {
                 return buildTlousResult(st, false, null, "第 " + stage + " 关奖励已领取");
             }
 
-            RewardService.getInstance().giveRewards(user, def.rewards);
+            if (def.rewards != null && !def.rewards.isEmpty()) {
+                RewardService.getInstance().giveRewards(user, def.rewards);
+            }
 
-            if (mode == 0) {
-                st.mainRewardedMask |= (1 << stage);
-            } else if (mode == 1) {
-                st.challRewardedMask |= (1 << stage);
-            } else {
-                st.glevelRewardedMask |= (1 << stage);
+            if (stage >= 1 && stage <= 30) {
+                if (mode == 0) {
+                    st.mainRewardedMask |= (1 << stage);
+                } else if (mode == 1) {
+                    st.challRewardedMask |= (1 << stage);
+                } else {
+                    st.glevelRewardedMask |= (1 << stage);
+                }
             }
             saveTlous(st);
             LoggerService.info("[Stage3Gameplay] TlousReward uid={} mode={} stage={}", user.getId(), mode, stage);

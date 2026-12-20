@@ -1111,7 +1111,6 @@ public class Batch3P2Handler {
         int task = (request != null && request.task != null) ? request.task.intValue() : 1;
         TlousResult res = Stage3GameplayService.instance.passTlous(user, 0, task);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
-        com.camelgames.doomsdayserver.gameplay13885.TimeLimitTaskService.instance.onMiniGameLevelPassed(user);
         com.camelgames.doomsdayserver.rpc.CommonResponse.getUpdate(user.getId()).newTLOUSMaxTask =
                 Integer.valueOf(Math.max(res.mainMaxStage, -1));
         RPCTLOUS.PassTLOUSResponse resp = new RPCTLOUS.PassTLOUSResponse();
@@ -1129,6 +1128,7 @@ public class Batch3P2Handler {
         RPCTLOUS.RewardTLOUSResponse resp = new RPCTLOUS.RewardTLOUSResponse();
         resp.rewarded = rewardedStagesList(res.mainStages);
         resp.rewards = res.grantedRewards;
+        resp.hasReward = Boolean.valueOf(res.grantedRewards != null && !res.grantedRewards.isEmpty());
         return resp;
     }
 
@@ -1246,6 +1246,7 @@ public class Batch3P2Handler {
         RPCTLOUS.RewardGLevelResponse resp = new RPCTLOUS.RewardGLevelResponse();
         resp.rewarded = rewardedStagesList(res.glevelStages);
         resp.rewards = res.grantedRewards;
+        resp.hasReward = Boolean.valueOf(res.grantedRewards != null && !res.grantedRewards.isEmpty());
         return resp;
     }
 

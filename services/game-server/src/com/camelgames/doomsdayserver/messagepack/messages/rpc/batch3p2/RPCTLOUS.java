@@ -71,6 +71,9 @@ public class RPCTLOUS {
 
         @MessageField(name = "r")
         public List<Reward> rewards;
+
+        @MessageField(name = "h_r")
+        public Boolean hasReward;
     }
 
     @MessageAction(action = RPCAction.queryTLOUSChallenge)
@@ -196,5 +199,8 @@ public class RPCTLOUS {
 
         @MessageField(name = "r")
         public List<Reward> rewards;
+
+        @MessageField(name = "h_r")
+        public Boolean hasReward;
     }
 }

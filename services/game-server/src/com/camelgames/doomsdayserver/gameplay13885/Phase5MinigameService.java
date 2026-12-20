@@ -558,9 +558,11 @@ public class Phase5MinigameService {
     public int computeHighestBitStage(int mask) {
         if (mask <= 0) return -1;
         int max = -1;
-        for (int stage = 1; stage <= 31; stage++) {
-            if ((mask & (1 << (stage - 1))) != 0) {
-                max = stage;
+        // Stage3GameplayService sets bit 0 for opening level -1 (ntmt = 0)
+        // and bit S (1 << S) for main/glevel stage S (1..30).
+        for (int bit = 0; bit <= 30; bit++) {
+            if ((mask & (1 << bit)) != 0) {
+                max = bit;
             }
         }
         return max;
