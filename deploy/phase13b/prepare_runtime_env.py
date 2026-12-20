@@ -17,12 +17,16 @@ Design invariants:
 """
 import argparse
 import hashlib
+import ipaddress
 import json
 import os
 import re
 import shutil
 import sys
+import tempfile
+import uuid
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ZERO_IPDATACLOUD_SIZE = 2052
 ZERO_IPDATACLOUD_SHA256 = "e68ca6f7790371a3d94c9b985c0cfe5e1d756fe145e2e8775afd3cb3c2911711"
@@ -43,11 +47,165 @@ AOZ_6_UNITS = [
 # Legacy framework/gameserver jars that must NEVER appear ahead of (or instead of) current target/classes
 BLOCKED_FRAMEWORK_JAR_RE = re.compile(r"(?i)(^|[/\\])doomsday-(?:framework|gameserver)-[^/\\]*\.jar$")
 CHAT_OVERLAY_FILES = ("system.conf", "log4j.properties")
+SYSTEM_SYMLINK_ANCESTORS = {"/tmp", "/var", "/var/tmp", "/var/run", "/run", "/bin", "/sbin", "/lib", "/lib64"}
+SAFE_CDN_URL_RE = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/[A-Za-z0-9._~/-]*$")
+MANAGED_ENV_CONF_MARKER = ".aoz-managed-env-conf.json"
+MANAGED_WEB_MARKER = ".aoz-managed-web.json"
 
 
 def require(cond: bool, msg: str) -> None:
     if not cond:
         raise SystemExit(f"ENV_PREP_ERROR: {msg}")
+
+
+def _reject_symlink_ancestors(target_path: Path, label: str, allow_terminal_symlink: bool = False) -> None:
+    """Reject target_path itself (unless allow_terminal_symlink) or any non-system ancestor symlink
+    BEFORE resolving real paths (including lexical traversal before '..' normalization).
+    """
+    raw = Path(target_path)
+    if not raw.is_absolute():
+        raw = Path(os.getcwd()) / raw
+    cur = Path(raw.anchor) if raw.anchor else Path("/")
+    parts = raw.parts[1:] if raw.anchor else raw.parts
+    for idx, part in enumerate(parts):
+        if part in ("", "."):
+            continue
+        if part == "..":
+            cur = cur.parent
+            continue
+        cur = cur / part
+        is_last = idx == len(parts) - 1
+        if cur.is_symlink():
+            if is_last and allow_terminal_symlink:
+                continue
+            cur_posix = cur.as_posix().rstrip("/")
+            if not is_last and cur_posix in SYSTEM_SYMLINK_ANCESTORS:
+                continue
+            if is_last:
+                require(False, f"refusing symlink {label} path: {cur}")
+            require(False, f"refusing {label} under symlinked ancestor directory: {cur}")
+
+    p = Path(os.path.abspath(str(target_path)))
+    if not allow_terminal_symlink and p.is_symlink():
+        require(False, f"refusing symlink {label} path: {p}")
+    for anc in p.parents:
+        if anc == anc.parent:
+            break
+        if anc.is_symlink():
+            anc_posix = anc.as_posix().rstrip("/")
+            if anc_posix not in SYSTEM_SYMLINK_ANCESTORS:
+                require(False, f"refusing {label} under symlinked ancestor directory: {anc}")
+
+
+def _validate_unit_name(name: str) -> None:
+    require(
+        isinstance(name, str)
+        and bool(name)
+        and Path(name).name == name
+        and name not in (".", "..")
+        and "/" not in name
+        and "\\" not in name,
+        f"invalid unit filename: {name!r}",
+    )
+
+
+def _atomic_write_text(dst: Path, content: str, allow_replace_symlink: bool = False) -> None:
+    if not allow_replace_symlink:
+        require(not dst.is_symlink(), f"refusing to overwrite symlink file: {dst}")
+    require(not (dst.exists() and not dst.is_symlink() and dst.is_dir()), f"refusing directory at file path: {dst}")
+    tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}.{uuid.uuid4().hex[:8]}"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, dst)
+    except BaseException:
+        try:
+            if tmp.exists() or tmp.is_symlink():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def _atomic_copy_file(src: Path, dst: Path, allow_replace_symlink: bool = False) -> None:
+    if not allow_replace_symlink:
+        require(not dst.is_symlink(), f"refusing to overwrite symlink file: {dst}")
+    require(not (dst.exists() and not dst.is_symlink() and dst.is_dir()), f"refusing directory at file path: {dst}")
+    tmp = dst.parent / f".{dst.name}.tmp.{os.getpid()}.{uuid.uuid4().hex[:8]}"
+    try:
+        shutil.copy2(src, tmp)
+        with open(tmp, "rb") as f:
+            os.fsync(f.fileno())
+        os.replace(tmp, dst)
+    except BaseException:
+        try:
+            if tmp.exists() or tmp.is_symlink():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def _atomic_symlink(target: str, dst: Path, replace_regular: bool = False) -> None:
+    if dst.exists() and not dst.is_symlink():
+        require(replace_regular and dst.is_file(), f"refusing to replace non-symlink path: {dst}")
+    tmp = dst.parent / f".{dst.name}.symlink.tmp.{os.getpid()}.{uuid.uuid4().hex[:8]}"
+    try:
+        os.symlink(target, str(tmp))
+        try:
+            os.replace(tmp, dst)
+        except OSError:
+            if os.name == "nt" and (dst.is_symlink() or (replace_regular and dst.is_file())):
+                dst.unlink()
+                os.replace(tmp, dst)
+            else:
+                raise
+    except BaseException:
+        try:
+            if tmp.is_symlink() or tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def _validate_cdn_url(cdn_url: str) -> str:
+    require(isinstance(cdn_url, str) and 1 <= len(cdn_url) <= 512, f"invalid cdn_url: {cdn_url!r}")
+    require(SAFE_CDN_URL_RE.fullmatch(cdn_url) is not None, f"unsafe or invalid cdn_url: {cdn_url!r}")
+    require("--" not in cdn_url and "/*" not in cdn_url and "*/" not in cdn_url, f"unsafe SQL token in cdn_url: {cdn_url!r}")
+    parsed = urlsplit(cdn_url)
+    require(
+        parsed.scheme in ("http", "https")
+        and bool(parsed.hostname)
+        and not parsed.username
+        and not parsed.password
+        and not parsed.query
+        and not parsed.fragment,
+        f"invalid cdn_url structure: {cdn_url!r}",
+    )
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        require(False, f"invalid cdn_url port in {cdn_url!r}: {exc}")
+    if port is not None:
+        require(1 <= port <= 65535, f"cdn_url port out of range: {port}")
+    return cdn_url
+
+
+def _validate_ip(val: str, label: str) -> str:
+    require(isinstance(val, str) and bool(val) and val == val.strip(), f"invalid {label}: {val!r}")
+    try:
+        ipaddress.ip_address(val)
+    except ValueError as exc:
+        require(False, f"invalid {label} IP address {val!r}: {exc}")
+    return val
+
+
+def _validate_port(port: int, label: str) -> int:
+    require(isinstance(port, int) and not isinstance(port, bool) and 1 <= port <= 65535, f"invalid {label} port: {port!r}")
+    return port
 
 
 def sha256_file(path: Path) -> str:
@@ -237,7 +395,7 @@ Description=AOZ Doomsday Game Server (HTTP {p['gs_http']} / TCP {p['gs_tcp']}, S
 After=network.target mysql.service memcached.service aoz-sso.service aoz-payment.service
 
 [Service]
-ExecStartPre=/bin/bash -c 'for i in $(seq 1 30); do ss -tln | grep -q ":{p['sso_http']} " && exit 0; sleep 1; done'
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 30); do ss -tln | grep -q ":{p['sso_http']} " && exit 0; sleep 1; done; exit 1'
 Type=simple
 WorkingDirectory={data}/gameserver
 Environment=AOZ_ENVIRONMENT=sandbox
@@ -317,6 +475,13 @@ def render_mumu_routing_sql(
     """Return forward & rollback SQL for aligning external dispatch addresses to MuMu 12 (10.0.2.2)
     while keeping internal loopback (127.0.0.1) intact.
     """
+    cdn_url = _validate_cdn_url(cdn_url)
+    ext_ip = _validate_ip(ext_ip, "ext_ip")
+    loopback_ip = _validate_ip(loopback_ip, "loopback_ip")
+    gs_tcp_port = _validate_port(gs_tcp_port, "gs_tcp_port")
+    gs_http_port = _validate_port(gs_http_port, "gs_http_port")
+    chat_tcp_port = _validate_port(chat_tcp_port, "chat_tcp_port")
+    chat_http_port = _validate_port(chat_http_port, "chat_http_port")
     apply_sql = f"""-- Phase 13-B2 MuMu 12 external dispatch alignment (10.0.2.2) with 127.0.0.1 loopback preserved.
 CREATE TABLE IF NOT EXISTS doomsday_sso.aoz_p13b_routing_backup (
     item_key VARCHAR(64) NOT NULL PRIMARY KEY,
@@ -380,67 +545,217 @@ COMMIT;
 
 
 def backup_and_install_units(unit_dir: Path, backup_dir: Path, units: dict) -> dict:
-    """Backup existing unit files (if any) into backup_dir with SHA-256 manifest, then write new units."""
-    require(not unit_dir.is_symlink(), f"refusing symlink unit-dir: {unit_dir}")
-    require(not backup_dir.is_symlink(), f"refusing symlink backup-dir: {backup_dir}")
+    """Backup existing unit files & symlinks into a fresh backup_dir with SHA-256 manifest,
+    record newly created units, and atomically write new units with auto-rollback on mid-write failure.
+    """
+    unit_dir = Path(unit_dir)
+    backup_dir = Path(backup_dir)
+    _reject_symlink_ancestors(unit_dir, "unit-dir")
+    _reject_symlink_ancestors(backup_dir, "backup-dir")
+    require(isinstance(units, dict) and len(units) > 0, "units dict must be non-empty")
+    for name in sorted(units):
+        _validate_unit_name(name)
+    require(not (unit_dir.exists() and not unit_dir.is_dir()), f"unit-dir is not a directory: {unit_dir}")
+    require(not (backup_dir.exists() and not backup_dir.is_dir()), f"backup-dir is not a directory: {backup_dir}")
+
+    manifest_path = backup_dir / "units_backup.json"
+    require(
+        not manifest_path.exists() and not manifest_path.is_symlink(),
+        f"refusing to overwrite existing unit backup manifest: {manifest_path}",
+    )
+    if backup_dir.exists():
+        existing_bk = list(backup_dir.iterdir())
+        require(
+            len(existing_bk) == 0,
+            f"refusing to reuse non-empty backup-dir ({len(existing_bk)} existing entries): {backup_dir}",
+        )
+
+    for name in sorted(units):
+        dst = unit_dir / name
+        if not dst.is_symlink() and dst.exists():
+            require(dst.is_file(), f"refusing non-regular unit target: {dst}")
+
     unit_dir.mkdir(parents=True, exist_ok=True)
     backup_dir.mkdir(parents=True, exist_ok=True)
     backed_up = {}
+    backed_up_symlinks = {}
+    created_units = []
     for name in sorted(units):
         dst = unit_dir / name
-        if dst.is_file() and not dst.is_symlink():
+        if dst.is_symlink():
+            backed_up_symlinks[name] = os.readlink(str(dst))
+        elif dst.is_file():
             bk = backup_dir / name
-            shutil.copy2(dst, bk)
+            _atomic_copy_file(dst, bk)
             backed_up[name] = sha256_file(bk)
-    (backup_dir / "units_backup.json").write_text(
-        json.dumps({"backed_up_units": backed_up}, indent=2) + "\n", encoding="utf-8"
+        else:
+            created_units.append(name)
+
+    _atomic_write_text(
+        manifest_path,
+        json.dumps(
+            {
+                "backed_up_units": backed_up,
+                "backed_up_symlinks": backed_up_symlinks,
+                "created_units": created_units,
+            },
+            indent=2,
+        ) + "\n",
     )
+
     installed = {}
-    for name, content in sorted(units.items()):
-        dst = unit_dir / name
-        tmp = unit_dir / (name + ".tmp")
-        tmp.write_text(content, encoding="utf-8", newline="\n")
-        os.replace(tmp, dst)
-        installed[name] = sha256_file(dst)
-    return {"backed_up": backed_up, "installed": installed}
+    written_names = []
+    current_name = None
+    try:
+        for name, content in sorted(units.items()):
+            current_name = name
+            dst = unit_dir / name
+            _atomic_write_text(dst, content, allow_replace_symlink=(name in backed_up_symlinks))
+            written_names.append(name)
+            installed[name] = sha256_file(dst)
+    except BaseException as exc:
+        rollback_errors = []
+        for wname in reversed(written_names):
+            dst = unit_dir / wname
+            try:
+                if wname in backed_up:
+                    _atomic_copy_file(backup_dir / wname, dst, allow_replace_symlink=True)
+                elif wname in backed_up_symlinks:
+                    _atomic_symlink(backed_up_symlinks[wname], dst, replace_regular=True)
+                elif wname in created_units:
+                    if dst.is_symlink() or dst.is_file():
+                        dst.unlink()
+            except BaseException as rb_exc:
+                rollback_errors.append(f"{wname}: {rb_exc}")
+        rb_note = f"; rollback_errors={rollback_errors}" if rollback_errors else ""
+        require(
+            False,
+            f"install-units failed while writing {current_name} and auto-rolled back {len(written_names)} unit(s): {exc}{rb_note}",
+        )
+
+    return {
+        "backed_up": backed_up,
+        "backed_up_symlinks": backed_up_symlinks,
+        "created_units": created_units,
+        "installed": installed,
+    }
 
 
 def rollback_units(unit_dir: Path, backup_dir: Path) -> dict:
-    """Restore original systemd unit files from backup_dir and verify SHA-256."""
+    """Restore original systemd unit files & symlinks from backup_dir, verify SHA-256,
+    and remove units that were newly created during install-units.
+    """
+    unit_dir = Path(unit_dir)
+    backup_dir = Path(backup_dir)
+    _reject_symlink_ancestors(unit_dir, "unit-dir")
+    _reject_symlink_ancestors(backup_dir, "backup-dir")
+    require(unit_dir.is_dir(), f"missing or non-directory unit-dir: {unit_dir}")
     meta_path = backup_dir / "units_backup.json"
-    require(meta_path.is_file(), f"missing backup manifest: {meta_path}")
+    require(meta_path.is_file() and not meta_path.is_symlink(), f"missing or symlink backup manifest: {meta_path}")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     backed_up = meta.get("backed_up_units", {})
+    backed_up_symlinks = meta.get("backed_up_symlinks", {})
+    created_units = meta.get("created_units", [])
+    require(
+        isinstance(backed_up, dict) and isinstance(backed_up_symlinks, dict) and isinstance(created_units, list),
+        f"malformed backup manifest: {meta_path}",
+    )
+    all_names = list(backed_up.keys()) + list(backed_up_symlinks.keys()) + list(created_units)
+    for name in all_names:
+        _validate_unit_name(name)
+    require(len(all_names) == len(set(all_names)), f"overlapping unit entries in backup manifest: {meta_path}")
+
+    # Pre-validate all backup files and targets before mutating unit_dir
+    for name, expected_sha in sorted(backed_up.items()):
+        src = backup_dir / name
+        require(src.is_file() and not src.is_symlink(), f"missing or symlink backup unit: {src}")
+        require(sha256_file(src) == expected_sha, f"backup SHA-256 mismatch for {name}")
+        dst = unit_dir / name
+        require(not (dst.exists() and not dst.is_symlink() and dst.is_dir()), f"refusing directory at unit path: {dst}")
+    for name, link_target in sorted(backed_up_symlinks.items()):
+        require(isinstance(link_target, str) and bool(link_target), f"invalid symlink target for {name}")
+        dst = unit_dir / name
+        require(not (dst.exists() and not dst.is_symlink() and dst.is_dir()), f"refusing directory at unit path: {dst}")
+    for name in created_units:
+        dst = unit_dir / name
+        require(not (dst.exists() and not dst.is_symlink() and dst.is_dir()), f"refusing to remove directory unit: {dst}")
+
     restored = {}
     for name, expected_sha in sorted(backed_up.items()):
         src = backup_dir / name
-        require(src.is_file(), f"missing backup unit: {src}")
-        require(sha256_file(src) == expected_sha, f"backup SHA-256 mismatch for {name}")
         dst = unit_dir / name
-        tmp = unit_dir / (name + ".tmp")
-        shutil.copy2(src, tmp)
-        os.replace(tmp, dst)
-        restored[name] = sha256_file(dst)
-    return {"restored": restored}
+        _atomic_copy_file(src, dst, allow_replace_symlink=True)
+        actual_sha = sha256_file(dst)
+        require(actual_sha == expected_sha, f"restored unit SHA-256 mismatch for {name}")
+        restored[name] = actual_sha
+
+    restored_symlinks = {}
+    for name, link_target in sorted(backed_up_symlinks.items()):
+        dst = unit_dir / name
+        _atomic_symlink(link_target, dst, replace_regular=True)
+        require(dst.is_symlink() and os.readlink(str(dst)) == link_target, f"restored symlink mismatch for {name}")
+        restored_symlinks[name] = link_target
+
+    removed_created = []
+    for name in sorted(created_units):
+        dst = unit_dir / name
+        if dst.is_symlink() or dst.is_file():
+            dst.unlink()
+            removed_created.append(name)
+
+    return {
+        "restored": restored,
+        "restored_symlinks": restored_symlinks,
+        "removed_created": removed_created,
+    }
 
 
 def host_ipdatacloud(src_dat: Path, shared_geoip_dir: Path, target_conf_dirs: list) -> dict:
-    """Verify source ipdatacloud_cn_city.dat, stage it under shared_geoip_dir, and copy into target conf dirs."""
+    """Verify source ipdatacloud_cn_city.dat, reject symlink ancestors/targets, stage it atomically
+    under shared_geoip_dir, and atomically deploy into target conf dirs.
+    """
+    src_dat = Path(src_dat)
+    shared_geoip_dir = Path(shared_geoip_dir)
+    _reject_symlink_ancestors(src_dat, "source-ipdatacloud")
     meta = verify_ipdatacloud_dat(src_dat)
-    shared_geoip_dir.mkdir(parents=True, exist_ok=True)
-    hosted = shared_geoip_dir / "ipdatacloud_cn_city.dat"
-    if src_dat.resolve() != hosted.resolve():
-        shutil.copy2(src_dat, hosted)
-    require(sha256_file(hosted) == meta["sha256"], "hosted ipdatacloud copy SHA-256 mismatch")
-    deployed = []
+    _reject_symlink_ancestors(shared_geoip_dir, "shared-geoip-dir")
+    require(not (shared_geoip_dir.exists() and not shared_geoip_dir.is_dir()), f"shared-geoip-dir is not a directory: {shared_geoip_dir}")
+
+    hosted = Path(os.path.abspath(str(shared_geoip_dir))) / "ipdatacloud_cn_city.dat"
+    require(not hosted.is_symlink(), f"refusing symlink hosted ipdatacloud file: {hosted}")
+    require(not (hosted.exists() and hosted.is_dir()), f"refusing directory at hosted ipdatacloud path: {hosted}")
+
+    validated_targets = []
     for d in target_conf_dirs:
         p = Path(d)
+        _reject_symlink_ancestors(p, "target-conf-dir")
+        require(not (p.exists() and not p.is_dir()), f"target-conf-dir is not a directory: {p}")
+        dst = Path(os.path.abspath(str(p))) / "ipdatacloud_cn_city.dat"
+        require(not dst.is_symlink(), f"refusing symlink target ipdatacloud file: {dst}")
+        require(not (dst.exists() and dst.is_dir()), f"refusing directory at target ipdatacloud path: {dst}")
+        validated_targets.append((p, dst))
+
+    shared_geoip_dir.mkdir(parents=True, exist_ok=True)
+    if src_dat.resolve() != hosted.resolve():
+        _atomic_copy_file(src_dat, hosted)
+    require(not hosted.is_symlink() and sha256_file(hosted) == meta["sha256"], "hosted ipdatacloud copy SHA-256 mismatch")
+
+    deployed = []
+    for p, dst in validated_targets:
         p.mkdir(parents=True, exist_ok=True)
-        dst = p / "ipdatacloud_cn_city.dat"
-        shutil.copy2(hosted, dst)
-        require(sha256_file(dst) == meta["sha256"], f"deployed ipdatacloud SHA-256 mismatch: {dst}")
+        if hosted.resolve() != dst.resolve():
+            _atomic_copy_file(hosted, dst)
+        require(not dst.is_symlink() and sha256_file(dst) == meta["sha256"], f"deployed ipdatacloud SHA-256 mismatch: {dst}")
         deployed.append(str(dst))
     return {"source": meta, "hosted": str(hosted), "deployed": deployed}
+
+
+def _check_no_symlink_under(base_resolved: Path, rel_parts: tuple, label: str) -> Path:
+    cur = base_resolved
+    for part in rel_parts:
+        cur = cur / part
+        require(not cur.is_symlink(), f"refusing symlink in release tree for {label}: {cur}")
+    return cur
 
 
 def prepare_service_dirs(
@@ -449,18 +764,30 @@ def prepare_service_dirs(
     copy_web: bool = False,
 ) -> dict:
     """Prepare isolated persistent data/<svc> and env-conf/<svc> directories directly from the
-    packaged release tree, including the required aoz-chat conf layout:
+    packaged release tree with full pre-validation, symlink ancestor guards, staged atomic swap,
+    and absolute Path.resolve() symlinks:
       - env-conf/chat starts from <current>/services/game-server/conf (1.3.885 assembled XML base),
         and overlays ONLY services/chat-server/conf/{system.conf,log4j.properties}.
-      - data/<svc>/conf symlinks to env-conf/<svc> (outside current/ so switches preserve state).
-      - data/<svc>/web either symlinks to <current>/<mod>/web (default) or copies it (--copy-web
+      - data/<svc>/conf symlinks to resolved env-conf/<svc> (outside current/ so switches preserve state).
+      - data/<svc>/web either symlinks to resolved <current>/<mod>/web (default) or copies it (--copy-web
         for isolated rehearsal where datasource XML points strictly to an isolated MySQL instance).
     """
     rt = Path(runtime_root)
-    cur = Path(release_current) if release_current else (rt / "current")
-    require(cur.exists() and cur.is_dir(), f"release current dir missing: {cur}")
+    _reject_symlink_ancestors(rt, "runtime-root")
+    require(not (rt.exists() and not rt.is_dir()), f"runtime-root is not a directory: {rt}")
+
+    cur_raw = Path(release_current) if release_current else (rt / "current")
+    _reject_symlink_ancestors(cur_raw, "release-current", allow_terminal_symlink=True)
+    require(cur_raw.exists() and cur_raw.is_dir(), f"release current dir missing: {cur_raw}")
+    cur_resolved = cur_raw.resolve()
+
     env_conf = rt / "env-conf"
     data_root = rt / "data"
+    _reject_symlink_ancestors(env_conf, "env-conf")
+    _reject_symlink_ancestors(data_root, "data-root")
+    require(not (env_conf.exists() and not env_conf.is_dir()), f"env-conf is not a directory: {env_conf}")
+    require(not (data_root.exists() and not data_root.is_dir()), f"data-root is not a directory: {data_root}")
+
     svc_mod_map = {
         "sso": "services/sso-server",
         "payment": "services/payment-server",
@@ -468,64 +795,190 @@ def prepare_service_dirs(
         "chat": "services/chat-server",
         "gmtool": "services/ops/gm-tool",
     }
-    gs_conf = cur / "services/game-server/conf"
+    gs_conf = _check_no_symlink_under(cur_resolved, ("services", "game-server", "conf"), "game-server conf")
     require(gs_conf.is_dir(), f"missing assembled game-server conf: {gs_conf}")
 
-    summary = {"runtime_root": str(rt), "services": {}}
+    # Phase 1a: Pre-validate all 5 services' source conf/web directories before any mutation
+    src_plan = {}
     for svc_k, mod_rel in svc_mod_map.items():
-        csrc = cur / mod_rel / "conf"
-        wsrc = cur / mod_rel / "web"
+        mod_parts = tuple(Path(mod_rel).parts)
+        csrc = _check_no_symlink_under(cur_resolved, (*mod_parts, "conf"), f"{svc_k} conf")
+        wsrc = _check_no_symlink_under(cur_resolved, (*mod_parts, "web"), f"{svc_k} web")
         require(csrc.is_dir(), f"missing conf dir for {svc_k}: {csrc}")
         require(wsrc.is_dir(), f"missing web dir for {svc_k}: {wsrc}")
+        src_plan[svc_k] = (csrc, wsrc)
 
+    # Phase 1b: Pre-validate all destination paths (reject symlink ancestors & unmanaged real dirs)
+    extra_subdirs = {
+        "gameserver": ("logs", "battle_report", "battle_request"),
+        "gmtool": ("logs", "upload"),
+    }
+    for svc_k in svc_mod_map:
         cdst = env_conf / svc_k
         ddst = data_root / svc_k
-        (ddst / "logs").mkdir(parents=True, exist_ok=True)
-        if svc_k == "gameserver":
-            (ddst / "battle_report").mkdir(parents=True, exist_ok=True)
-            (ddst / "battle_request").mkdir(parents=True, exist_ok=True)
-        elif svc_k == "gmtool":
-            (ddst / "upload").mkdir(parents=True, exist_ok=True)
-
+        _reject_symlink_ancestors(cdst, f"env-conf/{svc_k}")
+        _reject_symlink_ancestors(ddst, f"data/{svc_k}")
         if cdst.exists():
-            shutil.rmtree(cdst)
-        if svc_k == "chat":
-            shutil.copytree(gs_conf, cdst)
-            overlaid = []
-            for fn in CHAT_OVERLAY_FILES:
-                src_f = csrc / fn
-                if src_f.is_file():
-                    shutil.copy2(src_f, cdst / fn)
-                    overlaid.append(fn)
-            chat_mode = {"base": "services/game-server/conf", "overlay_files": overlaid}
-        else:
-            shutil.copytree(csrc, cdst)
-            chat_mode = None
-
+            require(cdst.is_dir(), f"env-conf/{svc_k} is not a directory: {cdst}")
+            entries = list(cdst.iterdir())
+            if entries and not (cdst / MANAGED_ENV_CONF_MARKER).is_file():
+                require(
+                    False,
+                    f"refusing to overwrite unmanaged non-empty directory env-conf/{svc_k}: {cdst}",
+                )
+        if ddst.exists():
+            require(ddst.is_dir(), f"data/{svc_k} is not a directory: {ddst}")
+        for sub in extra_subdirs.get(svc_k, ("logs",)):
+            sp = ddst / sub
+            require(not sp.is_symlink(), f"refusing symlink runtime subdir: {sp}")
+            require(not (sp.exists() and not sp.is_dir()), f"runtime subdir is not a directory: {sp}")
         conf_link = ddst / "conf"
-        if conf_link.is_symlink() or conf_link.exists():
-            if conf_link.is_symlink() or conf_link.is_file():
-                conf_link.unlink()
-            else:
-                shutil.rmtree(conf_link)
-        os.symlink(str(cdst), str(conf_link))
-
+        if conf_link.exists() and not conf_link.is_symlink():
+            require(False, f"refusing to overwrite non-symlink data/{svc_k}/conf: {conf_link}")
         web_dst = ddst / "web"
-        if web_dst.is_symlink() or web_dst.exists():
-            if web_dst.is_symlink() or web_dst.is_file():
-                web_dst.unlink()
-            else:
-                shutil.rmtree(web_dst)
-        if copy_web:
-            shutil.copytree(wsrc, web_dst)
-        else:
-            os.symlink(str(wsrc), str(web_dst))
+        if web_dst.exists() and not web_dst.is_symlink():
+            if not copy_web:
+                require(False, f"refusing to overwrite non-symlink data/{svc_k}/web: {web_dst}")
+            require(
+                web_dst.is_dir() and (web_dst / MANAGED_WEB_MARKER).is_file(),
+                f"refusing to overwrite unmanaged real directory data/{svc_k}/web: {web_dst}",
+            )
 
+    # Phase 2: Stage all 5 services in isolated staging dirs, then atomically swap with rollback on error
+    env_conf.mkdir(parents=True, exist_ok=True)
+    data_root.mkdir(parents=True, exist_ok=True)
+    rt_abs = rt.resolve()
+    env_conf_abs = rt_abs / "env-conf"
+    data_root_abs = rt_abs / "data"
+
+    staging_root = Path(tempfile.mkdtemp(prefix=".staging-env-conf-", dir=str(env_conf_abs)))
+    backup_root = Path(tempfile.mkdtemp(prefix=".prev-env-conf-", dir=str(env_conf_abs)))
+    web_staging_root = Path(tempfile.mkdtemp(prefix=".staging-web-", dir=str(data_root_abs))) if copy_web else None
+    web_backup_root = Path(tempfile.mkdtemp(prefix=".prev-web-", dir=str(data_root_abs))) if copy_web else None
+
+    swapped_conf = []
+    swapped_conf_links = []
+    swapped_web = []
+    chat_modes = {}
+    try:
+        for svc_k, (csrc, wsrc) in src_plan.items():
+            staged_conf = staging_root / svc_k
+            if svc_k == "chat":
+                shutil.copytree(gs_conf, staged_conf)
+                overlaid = []
+                for fn in CHAT_OVERLAY_FILES:
+                    src_f = csrc / fn
+                    if src_f.is_file():
+                        shutil.copy2(src_f, staged_conf / fn)
+                        overlaid.append(fn)
+                chat_modes[svc_k] = {"base": "services/game-server/conf", "overlay_files": overlaid}
+            else:
+                shutil.copytree(csrc, staged_conf)
+                chat_modes[svc_k] = None
+            (staged_conf / MANAGED_ENV_CONF_MARKER).write_text(
+                json.dumps({"managed_by": "prepare_runtime_env.py", "service": svc_k}, indent=2) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            if copy_web:
+                staged_web = web_staging_root / svc_k
+                shutil.copytree(wsrc, staged_web)
+                (staged_web / MANAGED_WEB_MARKER).write_text(
+                    json.dumps({"managed_by": "prepare_runtime_env.py", "service": svc_k}, indent=2) + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+
+        # Create persistent runtime subdirs
+        for svc_k in svc_mod_map:
+            ddst = data_root_abs / svc_k
+            for sub in extra_subdirs.get(svc_k, ("logs",)):
+                (ddst / sub).mkdir(parents=True, exist_ok=True)
+
+        # Atomic swap of env-conf/<svc>
+        for svc_k in svc_mod_map:
+            cdst = env_conf_abs / svc_k
+            had_prev = cdst.exists()
+            if had_prev:
+                os.rename(cdst, backup_root / svc_k)
+            os.rename(staging_root / svc_k, cdst)
+            swapped_conf.append((svc_k, had_prev))
+
+        # Wire absolute symlinks for data/<svc>/conf and data/<svc>/web (or swap staged web copy)
+        for svc_k, (_, wsrc) in src_plan.items():
+            ddst = data_root_abs / svc_k
+            cdst_abs = (env_conf_abs / svc_k).resolve()
+            conf_link = ddst / "conf"
+            prev_conf_link = os.readlink(str(conf_link)) if conf_link.is_symlink() else None
+            _atomic_symlink(str(cdst_abs), conf_link)
+            swapped_conf_links.append((svc_k, prev_conf_link))
+
+            web_dst = ddst / "web"
+            if copy_web:
+                if web_dst.is_symlink():
+                    old_target = os.readlink(str(web_dst))
+                    web_dst.unlink()
+                    os.rename(web_staging_root / svc_k, web_dst)
+                    swapped_web.append((svc_k, "symlink", old_target))
+                elif web_dst.exists():
+                    os.rename(web_dst, web_backup_root / svc_k)
+                    os.rename(web_staging_root / svc_k, web_dst)
+                    swapped_web.append((svc_k, "dir", None))
+                else:
+                    os.rename(web_staging_root / svc_k, web_dst)
+                    swapped_web.append((svc_k, "none", None))
+            else:
+                prev_web_link = os.readlink(str(web_dst)) if web_dst.is_symlink() else None
+                _atomic_symlink(str(wsrc.resolve()), web_dst)
+                swapped_web.append((svc_k, "symlink" if prev_web_link is not None else "none", prev_web_link))
+    except BaseException:
+        for svc_k, prev_kind, prev_val in reversed(swapped_web):
+            web_dst = data_root_abs / svc_k / "web"
+            try:
+                if web_dst.is_symlink():
+                    web_dst.unlink()
+                elif web_dst.exists() and web_staging_root is not None:
+                    os.rename(web_dst, web_staging_root / svc_k)
+                if prev_kind == "dir" and web_backup_root is not None and (web_backup_root / svc_k).exists():
+                    os.rename(web_backup_root / svc_k, web_dst)
+                elif prev_kind == "symlink" and prev_val:
+                    _atomic_symlink(prev_val, web_dst)
+            except BaseException:
+                pass
+        for svc_k, prev_conf_link in reversed(swapped_conf_links):
+            conf_link = data_root_abs / svc_k / "conf"
+            try:
+                if prev_conf_link is not None:
+                    _atomic_symlink(prev_conf_link, conf_link)
+                elif conf_link.is_symlink():
+                    conf_link.unlink()
+            except BaseException:
+                pass
+        for svc_k, had_prev in reversed(swapped_conf):
+            cdst = env_conf_abs / svc_k
+            try:
+                if cdst.exists() and not cdst.is_symlink():
+                    os.rename(cdst, staging_root / svc_k)
+                if had_prev and (backup_root / svc_k).exists():
+                    os.rename(backup_root / svc_k, cdst)
+            except BaseException:
+                pass
+        raise
+    finally:
+        for tmp_dir in (staging_root, backup_root, web_staging_root, web_backup_root):
+            if tmp_dir is not None and tmp_dir.exists():
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    summary = {"runtime_root": str(rt_abs), "services": {}}
+    for svc_k in svc_mod_map:
+        cdst = (env_conf_abs / svc_k).resolve()
+        ddst = (data_root_abs / svc_k).resolve()
+        chat_mode = chat_modes[svc_k]
         summary["services"][svc_k] = {
             "env_conf": str(cdst),
             "data_dir": str(ddst),
             "web_mode": "copy" if copy_web else "symlink",
-            "conf_file_count": sum(1 for _ in cdst.rglob("*") if _.is_file()),
+            "conf_file_count": sum(1 for f in cdst.rglob("*") if f.is_file() and f.name != MANAGED_ENV_CONF_MARKER),
             **({"chat_conf_composition": chat_mode} if chat_mode else {}),
         }
     return summary
@@ -584,10 +1037,12 @@ def main() -> int:
         return 0
     if args.cmd == "render-mumu-sql":
         out = Path(args.out_dir)
-        out.mkdir(parents=True, exist_ok=True)
+        _reject_symlink_ancestors(out, "out-dir")
+        require(not (out.exists() and not out.is_dir()), f"out-dir is not a directory: {out}")
         sqls = render_mumu_routing_sql(cdn_url=args.cdn_url, ext_ip=args.ext_ip)
-        (out / "mumu_10_0_2_2_apply.sql").write_text(sqls["apply_sql"], encoding="utf-8", newline="\n")
-        (out / "mumu_10_0_2_2_rollback.sql").write_text(sqls["rollback_sql"], encoding="utf-8", newline="\n")
+        out.mkdir(parents=True, exist_ok=True)
+        _atomic_write_text(out / "mumu_10_0_2_2_apply.sql", sqls["apply_sql"])
+        _atomic_write_text(out / "mumu_10_0_2_2_rollback.sql", sqls["rollback_sql"])
         print(json.dumps({"written": [str(out / "mumu_10_0_2_2_apply.sql"), str(out / "mumu_10_0_2_2_rollback.sql")]}, indent=2))
         return 0
     return 1

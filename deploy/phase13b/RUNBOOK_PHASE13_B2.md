@@ -41,9 +41,9 @@ mysqldump --defaults-file=/root/.aoz-b2.cnf \
 chmod 600 "${BK_DIR}/full_live_pre_b2.sql"
 sha256sum "${BK_DIR}/full_live_pre_b2.sql" > "${BK_DIR}/full_live_pre_b2.sql.sha256"
 
-# 1.3 备份原 systemd 单元与现网运行树元数据
-mkdir -p -m 700 "${BK_DIR}/systemd-units"
-cp -a /etc/systemd/system/aoz-*.service "${BK_DIR}/systemd-units/"
+# 1.3 手工冷备原 systemd 单元与现网运行树元数据（独立冷备目录，勿与第 3.3 步受管备份目录混用）
+mkdir -p -m 700 "${BK_DIR}/systemd-units-cold"
+cp -a /etc/systemd/system/aoz-*.service "${BK_DIR}/systemd-units-cold/"
 cp -a /opt/aoz-runtime/manage.sh "${BK_DIR}/manage.sh.orig"
 ```
 
@@ -55,12 +55,12 @@ cp -a /opt/aoz-runtime/manage.sh "${BK_DIR}/manage.sh.orig"
 TARGET_UUID=$(mysql --defaults-file=/root/.aoz-b2.cnf -BN -e "SELECT @@server_uuid")
 LIVE_SOCK="/var/run/mysqld/mysqld.sock"
 
-# 2.1 预检 R1/R2/R3（0 写入）
+# 2.1 预检 R1/R2/R3/R4（0 写入）
 python3 /opt/aoz-release/current/deploy/phase13b/remediate_pre_v028.py \
   --socket "$LIVE_SOCK" --user "$DB_USER" --expected-uuid "$TARGET_UUID" \
   --defaults-file /root/.aoz-b2.cnf --dry-run
 
-# 2.2 备份并执行 R1/R2/R3（幂等、冲突即停）
+# 2.2 备份并执行 R1/R2/R3/R4（单持久会话持有迁移锁、幂等、冲突即停）
 python3 /opt/aoz-release/current/deploy/phase13b/remediate_pre_v028.py \
   --socket "$LIVE_SOCK" --user "$DB_USER" --expected-uuid "$TARGET_UUID" \
   --defaults-file /root/.aoz-b2.cnf --apply
@@ -103,10 +103,19 @@ mysql --defaults-file=/root/.aoz-b2.cnf doomsday_game1 < /opt/aoz-release/curren
    ```
 3. **受控 `systemd` 单元安装与 Classpath/Scheme A 隔离**：
    - 将受控 `release_switch.py` 目标根设为独立受控目录（如 `/opt/aoz-release`），保留原 `/opt/aoz-runtime` 原样不动以支持秒级一键回滚；
+   - 使用独立且为空的受管备份目录 `${BK_DIR}/systemd-units-managed`（严禁复用第 1.3 步手工冷备目录 `${BK_DIR}/systemd-units-cold/`；脚本会拒绝覆盖已有 `units_backup.json` 或非空备份目录）安装 6 个受控单元：
+     ```bash
+     # CDN_DIR 为本地 AssetBundle 静态根目录（与现网 aoz-cdn 一致）
+     python3 /opt/aoz-release/current/deploy/phase13b/prepare_runtime_env.py install-units \
+       --runtime-root /opt/aoz-release \
+       --cdn-dir "${CDN_DIR}" \
+       --unit-dir /etc/systemd/system \
+       --backup-dir "${BK_DIR}/systemd-units-managed"
+     ```
    - `prepare_runtime_env.py install-units` 生成的 6 个 `systemd` 单元强制：
      - Classpath 顺序：`<env-conf>:<current>/<mod>/target/classes[:<current>/services/game-server/target/classes（仅 aoz-chat）]:<current>/framework/target/classes[:<current>/services/ops/gm-tool/lib/*（仅 aoz-gmtool）]:<过滤掉 doomsday-framework-*.jar 与 doomsday-gameserver-*.jar 的 deps.cp>`，彻底杜绝旧 `lib/*` 或 `/root/.m2/.../doomsday-{framework,gameserver}-*.jar` 抢先加载；
      - `-Djava.library.path=`（空值，强制纯 Java 战斗，禁加载原生 Lua `.so`）；
-     - **Scheme A 双开关**：`aoz-gameserver` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone` + `-Daoz.sandbox.pay=true`；`aoz-payment` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone`（`external() == false`）。
+     - **Scheme A 双开关**：`aoz-gameserver` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone` + `-Daoz.sandbox.pay=true`；`aoz-payment` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone`（`external() == false`）；`aoz-gameserver` `ExecStartPre` 等待超时以非 `0`（`exit 1`）退出。
 4. **MuMu 12（`10.0.2.2`）对外地址对齐 + `127.0.0.1` 回环保留**：
    - 使用 `prepare_runtime_env.py render-mumu-sql` 生成 `mumu_10_0_2_2_apply.sql` 与 `mumu_10_0_2_2_rollback.sql` 并执行前向 SQL（更新 `bundle_config.bundle_url='http://10.0.2.2:8088/android/lz4/'`、`host_info(ip='10.0.2.2', tcp_port=9722, http_port=9721, internal_ip='127.0.0.1')`、`battlechat_server_config(extranet_ip='10.0.2.2', extranet_tcp_port=9802, extranet_http_port=9801, intranet_ip='127.0.0.1', intranet_port=9802)`）；
    - 将 `/opt/aoz-release/env-conf/gameserver/system.conf` 的 `server_url` 设为 `10.0.2.2:9722`，`/opt/aoz-release/env-conf/chat/system.conf` 的 `server_url` 设为 `10.0.2.2:9802`，其余内网依赖（`mysql_url`、`memcached_server`、`sso_server_url`、`payment_server_url`）严格保持 `127.0.0.1`。
@@ -135,9 +144,9 @@ for svc in aoz-cdn aoz-gmtool aoz-chat aoz-gameserver aoz-payment aoz-sso; do
   systemctl stop "$svc" || true
 done
 
-# 4.2 恢复原 systemd 单元（带 SHA-256 校验）并 reload
+# 4.2 恢复原 systemd 单元（精确指向第 3.3 步受管备份目录：带 SHA-256 校验还原原文件/软链并清除本次新建单元）并 reload
 python3 /opt/aoz-release/current/deploy/phase13b/prepare_runtime_env.py rollback-units \
-  --unit-dir /etc/systemd/system --backup-dir "${BK_DIR}/systemd-units"
+  --unit-dir /etc/systemd/system --backup-dir "${BK_DIR}/systemd-units-managed"
 systemctl daemon-reload
 
 # 4.3 若仅回滚应用与路由（未需回退 DB schema）：执行 mumu_10_0_2_2_rollback.sql

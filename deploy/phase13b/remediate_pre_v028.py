@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,6 +41,9 @@ V028_PATH = SQL_DIR / "V028__align_opening_event_hall_activities.sql"
 GAME = "doomsday_game1"
 ACT = "doomsday_activity"
 CROSS = "doomsday_cross_kingdom_war"
+MIGRATION_LOCK_NAME = "aoz.doomsday_game1.migrations"
+DEFAULT_LOCK_TIMEOUT = 30
+R2_REWARD_MAIL_TABLES = ("mail_cross_war_reward", "mail_cross_kingdom_war_reward")
 
 # Cryptographic SHA-256 fingerprints of the audited pristine snapshot rows (contains NO raw live PII/UIDs).
 # Any mutation to row PK, user_id, gid, level, count, expire_time, or war/realm fields triggers CONFLICT_ABORT.
@@ -74,23 +78,49 @@ def load_v028_9100029_xml() -> bytes:
 
 
 class MySQLClient:
+    """Single persistent local MySQL CLI session supporting advisory locking across inspect->apply/rollback."""
+
     def __init__(self, socket: str, user: str, expected_uuid: str, defaults_file: str = None):
         self.socket = socket
         self.user = user
         self.expected_uuid = expected_uuid
         self.defaults_file = defaults_file
         self.windows = os.name == "nt"
+        self._current_db = GAME
+        self._lock_held = False
+        self.client = None
         if not self.windows:
             require(Path(socket).is_socket(), f"socket does not exist or is not a Unix socket: {socket}")
         else:
             require(bool(re.fullmatch(r"[A-Za-z0-9_.-]+", socket)), f"invalid Windows pipe name: {socket}")
-        actual_uuid = self.scalar("SELECT @@server_uuid")
-        require(
-            actual_uuid == expected_uuid,
-            f"target server_uuid mismatch (refusing wrong instance): expected={expected_uuid[:8]}.., got={actual_uuid[:8]}..",
+        env = dict(os.environ, MYSQL_TEST_LOGIN_FILE=os.devnull)
+        self.client = subprocess.Popen(
+            self._base_cmd(db=GAME),
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            encoding="utf-8",
+            env=env,
         )
+        try:
+            actual_uuid = self.scalar("SELECT @@server_uuid")
+            require(
+                actual_uuid == expected_uuid,
+                f"target server_uuid mismatch (refusing wrong instance): expected={expected_uuid[:8]}.., got={actual_uuid[:8]}..",
+            )
+            self.connection_id = self.scalar("SELECT CONNECTION_ID()")
+        except BaseException:
+            self.close()
+            raise
 
-    def _base_cmd(self, db: str = GAME, headers: bool = False):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+        return False
+
+    def _base_cmd(self, db: str = GAME):
         cmd = ["mysql"]
         if self.defaults_file:
             cmd.append(f"--defaults-file={self.defaults_file}")
@@ -102,32 +132,62 @@ class MySQLClient:
             cmd.extend(["--protocol=SOCKET", f"--socket={self.socket}"])
         cmd.extend([
             f"--user={self.user}",
+            "--skip-reconnect",
+            "--unbuffered",
             "--batch",
             "--default-character-set=utf8mb4",
         ])
-        if not headers:
-            cmd.append("--skip-column-names")
         if db:
             cmd.append(db)
         return cmd
 
+    def _run_lines(self, sql: str, db: str = GAME) -> list:
+        require(self.client is not None and self.client.poll() is None, "mysql persistent session is closed")
+        prefix = ""
+        if db and db != self._current_db:
+            require(bool(re.fullmatch(r"[A-Za-z0-9_]+", db)), f"invalid database identifier: {db}")
+            prefix = f"USE `{db}`;\n"
+        token = f"__AOZ_SENTINEL_{uuid.uuid4().hex}__"
+        payload = prefix + sql.rstrip("; \r\n") + f";\nSELECT '{token}' AS __aoz_end__;\n"
+        try:
+            self.client.stdin.write(payload)
+            self.client.stdin.flush()
+        except (OSError, ValueError) as exc:
+            raise SystemExit(f"mysql session write failed: {exc}")
+        lines = []
+        for raw_line in self.client.stdout:
+            line = raw_line.rstrip("\r\n")
+            if line == token:
+                if lines and lines[-1] == "__aoz_end__":
+                    lines.pop()
+                if db:
+                    self._current_db = db
+                return lines
+            if line.startswith("mysql: [Warning]"):
+                continue
+            if line.startswith("ERROR "):
+                raise SystemExit(f"mysql error: {line[:400]}")
+            lines.append(line)
+        rc = self.client.wait()
+        detail = "; ".join(lines[-3:])[:400] if lines else "connection closed"
+        raise SystemExit(f"mysql connection lost rc={rc}: {detail}")
+
     def exec(self, sql: str, db: str = GAME, headers: bool = False) -> str:
-        env = dict(os.environ, MYSQL_TEST_LOGIN_FILE=os.devnull)
-        p = subprocess.run(self._base_cmd(db=db, headers=headers), input=sql, capture_output=True, text=True, env=env)
-        if p.returncode != 0:
-            raise SystemExit(f"mysql error rc={p.returncode}: {p.stderr.strip()[:400]}")
-        return p.stdout
+        lines = self._run_lines(sql, db=db)
+        if not headers and lines:
+            lines = lines[1:]
+        return ("\n".join(lines) + "\n") if lines else ""
 
     def scalar(self, sql: str, db: str = GAME) -> str:
-        out = self.exec(sql + ";\n", db=db, headers=False).splitlines()
-        return out[0] if out else ""
+        lines = self._run_lines(sql, db=db)
+        return lines[1] if len(lines) >= 2 else ""
 
     def rows(self, sql: str, db: str = GAME) -> list:
-        out = self.exec(sql + ";\n", db=db, headers=True).splitlines()
-        if not out:
+        lines = self._run_lines(sql, db=db)
+        if len(lines) < 2:
             return []
-        cols = out[0].split("\t")
-        return [dict(zip(cols, line.split("\t"))) for line in out[1:]]
+        cols = lines[0].split("\t")
+        return [dict(zip(cols, line.split("\t"))) for line in lines[1:]]
 
     def table_exists(self, schema: str, table: str) -> bool:
         return self.scalar(
@@ -135,22 +195,71 @@ class MySQLClient:
             f"WHERE table_schema='{schema}' AND table_name='{table}'"
         ) == "1"
 
+    def acquire_lock(self, timeout: int = DEFAULT_LOCK_TIMEOUT) -> None:
+        require(
+            isinstance(timeout, int) and not isinstance(timeout, bool) and 0 <= timeout <= 300,
+            f"invalid lock timeout: {timeout}",
+        )
+        got = self.scalar(f"SELECT GET_LOCK('{MIGRATION_LOCK_NAME}', {timeout})")
+        require(
+            got == "1",
+            f"failed to acquire advisory lock '{MIGRATION_LOCK_NAME}' within {timeout}s (got={got!r})",
+        )
+        self._lock_held = True
+
+    def release_lock(self) -> bool:
+        if not self._lock_held:
+            return False
+        released = False
+        try:
+            if self.client is not None and self.client.poll() is None and self.client.stdin and not self.client.stdin.closed:
+                self._run_lines("ROLLBACK", db=self._current_db)
+                rel = self.scalar(f"SELECT RELEASE_LOCK('{MIGRATION_LOCK_NAME}')")
+                released = rel == "1"
+        except BaseException:
+            released = False
+        finally:
+            self._lock_held = False
+        return released
+
+    def close(self) -> None:
+        if self.client is None:
+            return
+        try:
+            self.release_lock()
+        finally:
+            try:
+                if self.client.stdin and not self.client.stdin.closed:
+                    self.client.stdin.close()
+            except OSError:
+                pass
+            try:
+                self.client.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                self.client.terminate()
+                try:
+                    self.client.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    self.client.kill()
+                    self.client.wait()
+            self.client = None
+
 
 def assert_pre_v028_rollback_allowed(db: MySQLClient) -> None:
     """Script-level rollback is ONLY valid before V028..V033 migrations have been applied.
     Once V028+ has mutated schema/indexes/ledgers, ONLY full pre-B2 logical/physical backup restore is permitted.
     """
     if db.table_exists(GAME, "aoz_migration_log"):
-        post_v27 = int(db.scalar(f"SELECT COUNT(*) FROM {GAME}.aoz_migration_log WHERE version >= 'V028'"))
+        post_v27 = int(db.scalar(f"SELECT COUNT(*) FROM {GAME}.aoz_migration_log WHERE version >= 'V028'") or 0)
         require(
             post_v27 == 0,
             f"post-migration state detected ({post_v27} versions >= V028 in aoz_migration_log); "
             "partial script rollback is forbidden — restore full pre-B2 backup instead",
         )
-    has_uq = db.scalar(
+    has_uq = int(db.scalar(
         f"SELECT COUNT(*) FROM information_schema.statistics "
         f"WHERE table_schema='{GAME}' AND table_name='item_info' AND index_name='uq_item_stack'"
-    ) == "1"
+    ) or 0) > 0
     require(
         not has_uq,
         "V030 uq_item_stack is present on item_info; partial script rollback is forbidden — restore full pre-B2 backup instead",
@@ -233,7 +342,7 @@ def inspect_r1(db: MySQLClient, expected_fp: str = R1_SNAPSHOT_FINGERPRINT_SHA25
     }
 
 
-def apply_r1(db: MySQLClient, info: dict) -> dict:
+def apply_r1(db: MySQLClient, info: dict, expected_fp: str = R1_SNAPSHOT_FINGERPRINT_SHA256) -> dict:
     if info["status"] != "NEEDS_REMEDIATION":
         return {"step": "R1_item_info", "action": "skip", "status": info["status"]}
     all_csv = ",".join(str(i) for i in info["all_ids"])
@@ -260,7 +369,7 @@ def apply_r1(db: MySQLClient, info: dict) -> dict:
         DELETE FROM {GAME}.item_info WHERE id IN ({exc_csv});
         COMMIT;
     """)
-    post = inspect_r1(db)
+    post = inspect_r1(db, expected_fp=expected_fp)
     require(post["dup_groups"] == 0 and post["backup_rows"] == 4, f"R1 post-check failed: {post}")
     return {"step": "R1_item_info", "action": "applied", "deleted_rows": 2, "backup_rows": 4}
 
@@ -297,6 +406,12 @@ def inspect_r2(db: MySQLClient, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA25
     users_cnt = int(db.scalar(f"SELECT COUNT(*) FROM {CROSS}.super_cycle_war_user"))
     alli_cnt = int(db.scalar(f"SELECT COUNT(*) FROM {CROSS}.super_cycle_war_alli"))
     batch_cnt = int(db.scalar(f"SELECT COUNT(*) FROM {GAME}.super_cycle_war_batch_operation"))
+    reward_mail_counts = {}
+    for tbl in R2_REWARD_MAIL_TABLES:
+        if db.table_exists(GAME, tbl):
+            reward_mail_counts[tbl] = int(db.scalar(f"SELECT COUNT(*) FROM {GAME}.{tbl}"))
+        else:
+            reward_mail_counts[tbl] = None
     bk_war = db.table_exists(CROSS, "aoz_p13b_1087_war_backup")
     bk_war_cnt = int(db.scalar(f"SELECT COUNT(*) FROM {CROSS}.aoz_p13b_1087_war_backup")) if bk_war else 0
     if not wars and not realms:
@@ -305,6 +420,7 @@ def inspect_r2(db: MySQLClient, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA25
             "wars": 0,
             "realms": 0,
             "backup_wars": bk_war_cnt,
+            "reward_mail_counts": reward_mail_counts,
         }
     require(len(wars) == 1 and int(wars[0]["id"]) == 9100029, f"R2 unexpected wars: {wars}")
     require(len(realms) == 2, f"R2 unexpected realms count: {len(realms)}")
@@ -312,6 +428,12 @@ def inspect_r2(db: MySQLClient, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA25
     require({int(r["server_id"]) for r in realms} == {1, 2}, "R2 realm server_id mismatch")
     require(users_cnt == 0 and alli_cnt == 0 and batch_cnt == 0,
             f"R2 non-empty participation (users={users_cnt}, alli={alli_cnt}, batch={batch_cnt}); refusing auto-removal")
+    for tbl, cnt in reward_mail_counts.items():
+        if cnt is not None:
+            require(
+                cnt == 0,
+                f"R2 non-empty cross-war reward mail table {GAME}.{tbl} (rows={cnt}); refusing auto-removal",
+            )
     for r in realms:
         for col in (
             "power_score", "power_reward", "recruit_score", "recruit_reward",
@@ -347,10 +469,11 @@ def inspect_r2(db: MySQLClient, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA25
         "users": users_cnt,
         "alliances": alli_cnt,
         "batch_ops": batch_cnt,
+        "reward_mail_counts": reward_mail_counts,
     }
 
 
-def apply_r2(db: MySQLClient, info: dict) -> dict:
+def apply_r2(db: MySQLClient, info: dict, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA256) -> dict:
     if info["status"] != "NEEDS_REMEDIATION":
         return {"step": "R2_1087_war", "action": "skip", "status": info["status"]}
     db.exec(f"""
@@ -367,7 +490,7 @@ def apply_r2(db: MySQLClient, info: dict) -> dict:
         DELETE FROM {CROSS}.super_cycle_war WHERE id=9100029;
         COMMIT;
     """, db=CROSS)
-    post = inspect_r2(db)
+    post = inspect_r2(db, expected_fp=expected_fp)
     require(post["wars"] == 0 and post["realms"] == 0 and post["backup_wars"] == 1, f"R2 post-check failed: {post}")
     return {"step": "R2_1087_war", "action": "applied", "removed_wars": 1, "removed_realms": 2, "backup_wars": 1}
 
@@ -388,7 +511,7 @@ def rollback_r2(db: MySQLClient, expected_fp: str = R2_SNAPSHOT_FINGERPRINT_SHA2
     return {"step": "R2_1087_war", "action": "rolled_back", "restored_wars": 1, "restored_realms": 2, "restored_fingerprint_sha256": post["fingerprint_sha256"]}
 
 
-def inspect_r3(db: MySQLClient, target_xml: bytes) -> dict:
+def inspect_r3(db: MySQLClient, target_xml: bytes, expected_legacy_sha: str = LEGACY_9100029_XML_SHA256) -> dict:
     row = db.rows(f"SELECT activity_id, HEX(xml_data) AS xml_hex, last_change_time, enable FROM {ACT}.activity_data WHERE activity_id=9100029")
     require(len(row) == 1, f"R3 expected 1 row in activity_data for 9100029, got {len(row)}")
     cur_bytes = bytes.fromhex(row[0]["xml_hex"])
@@ -403,8 +526,8 @@ def inspect_r3(db: MySQLClient, target_xml: bytes) -> dict:
             "backup_exists": bk_exists,
         }
     require(
-        cur_sha == LEGACY_9100029_XML_SHA256,
-        f"R3 unexpected 9100029 XML SHA-256: got {cur_sha}, expected legacy {LEGACY_9100029_XML_SHA256}",
+        cur_sha == expected_legacy_sha,
+        f"R3 unexpected 9100029 XML SHA-256: got {cur_sha}, expected legacy {expected_legacy_sha}",
     )
     return {
         "status": "NEEDS_REMEDIATION",
@@ -416,9 +539,10 @@ def inspect_r3(db: MySQLClient, target_xml: bytes) -> dict:
     }
 
 
-def apply_r3(db: MySQLClient, info: dict, target_xml: bytes) -> dict:
+def apply_r3(db: MySQLClient, info: dict, target_xml: bytes, expected_legacy_sha: str = LEGACY_9100029_XML_SHA256) -> dict:
     if info["status"] != "NEEDS_REMEDIATION":
         return {"step": "R3_9100029_xml", "action": "skip", "status": info["status"]}
+    require(bool(re.fullmatch(r"[0-9a-f]{64}", expected_legacy_sha)), f"R3 invalid expected_legacy_sha: {expected_legacy_sha!r}")
     db.exec(f"""
         CREATE TABLE IF NOT EXISTS {ACT}.aoz_p13b_activity_xml_backup (
             activity_id BIGINT NOT NULL PRIMARY KEY,
@@ -433,22 +557,22 @@ def apply_r3(db: MySQLClient, info: dict, target_xml: bytes) -> dict:
     db.exec(f"""
         START TRANSACTION;
         INSERT IGNORE INTO {ACT}.aoz_p13b_activity_xml_backup (activity_id, xml_sha256, xml_data, last_change_time, enable)
-        SELECT activity_id, '{LEGACY_9100029_XML_SHA256}', xml_data, last_change_time, enable
+        SELECT activity_id, '{expected_legacy_sha}', xml_data, last_change_time, enable
         FROM {ACT}.activity_data WHERE activity_id=9100029;
         UPDATE {ACT}.activity_data SET xml_data=CONVERT(0x{hex_xml} USING utf8mb4) WHERE activity_id=9100029;
         COMMIT;
     """, db=ACT)
-    post = inspect_r3(db, target_xml)
+    post = inspect_r3(db, target_xml, expected_legacy_sha=expected_legacy_sha)
     require(post["status"] == "ALREADY_ALIGNED", f"R3 post-check failed: {post}")
     return {
         "step": "R3_9100029_xml",
         "action": "applied",
-        "before_sha256": LEGACY_9100029_XML_SHA256,
+        "before_sha256": expected_legacy_sha,
         "after_sha256": post["current_sha256"],
     }
 
 
-def rollback_r3(db: MySQLClient, target_xml: bytes) -> dict:
+def rollback_r3(db: MySQLClient, target_xml: bytes, expected_legacy_sha: str = LEGACY_9100029_XML_SHA256) -> dict:
     if not db.table_exists(ACT, "aoz_p13b_activity_xml_backup"):
         return {"step": "R3_9100029_xml", "action": "skip_no_backup"}
     assert_pre_v028_rollback_allowed(db)
@@ -460,8 +584,8 @@ def rollback_r3(db: MySQLClient, target_xml: bytes) -> dict:
         WHERE d.activity_id=9100029;
         COMMIT;
     """, db=ACT)
-    post = inspect_r3(db, target_xml)
-    require(post["status"] == "NEEDS_REMEDIATION" and post["current_sha256"] == LEGACY_9100029_XML_SHA256,
+    post = inspect_r3(db, target_xml, expected_legacy_sha=expected_legacy_sha)
+    require(post["status"] == "NEEDS_REMEDIATION" and post["current_sha256"] == expected_legacy_sha,
             f"R3 rollback failed: {post}")
     return {"step": "R3_9100029_xml", "action": "rolled_back", "restored_sha256": post["current_sha256"]}
 
@@ -519,6 +643,8 @@ def main() -> int:
     ap.add_argument("--defaults-file", default=None, help="Optional chmod-600 MySQL defaults file")
     ap.add_argument("--r1-fingerprint", default=R1_SNAPSHOT_FINGERPRINT_SHA256, help="Expected SHA-256 fingerprint of audited R1 rows")
     ap.add_argument("--r2-fingerprint", default=R2_SNAPSHOT_FINGERPRINT_SHA256, help="Expected SHA-256 fingerprint of audited R2 war/realm rows")
+    ap.add_argument("--r3-legacy-sha256", default=LEGACY_9100029_XML_SHA256, help="Expected SHA-256 of legacy 9100029 XML before V028 alignment")
+    ap.add_argument("--lock-timeout", type=int, default=DEFAULT_LOCK_TIMEOUT, help="Advisory GET_LOCK timeout in seconds (default 30)")
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--dry-run", action="store_true", help="Inspect preconditions only (0 writes)")
     mode.add_argument("--apply", action="store_true", help="Backup and apply R1/R2/R3/R4 idempotently")
@@ -527,71 +653,78 @@ def main() -> int:
     args = ap.parse_args()
 
     target_xml = load_v028_9100029_xml()
-    db = MySQLClient(args.socket, args.user, args.expected_uuid, args.defaults_file)
+    with MySQLClient(args.socket, args.user, args.expected_uuid, args.defaults_file) as db:
+        if args.dry_run:
+            res = {
+                "mode": "dry-run",
+                "target_uuid_sha256": hashlib.sha256(args.expected_uuid.encode()).hexdigest(),
+                "R1_item_info": inspect_r1(db, expected_fp=args.r1_fingerprint),
+                "R2_1087_war": inspect_r2(db, expected_fp=args.r2_fingerprint),
+                "R3_9100029_xml": inspect_r3(db, target_xml, expected_legacy_sha=args.r3_legacy_sha256),
+                "R4_battle_chat_share_give_flower": inspect_r4(db),
+            }
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return 0
 
-    if args.dry_run:
-        res = {
-            "mode": "dry-run",
-            "target_uuid_sha256": hashlib.sha256(args.expected_uuid.encode()).hexdigest(),
-            "R1_item_info": inspect_r1(db, expected_fp=args.r1_fingerprint),
-            "R2_1087_war": inspect_r2(db, expected_fp=args.r2_fingerprint),
-            "R3_9100029_xml": inspect_r3(db, target_xml),
-            "R4_battle_chat_share_give_flower": inspect_r4(db),
-        }
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
+        if args.apply:
+            db.acquire_lock(timeout=args.lock_timeout)
+            try:
+                r1_pre = inspect_r1(db, expected_fp=args.r1_fingerprint)
+                r2_pre = inspect_r2(db, expected_fp=args.r2_fingerprint)
+                r3_pre = inspect_r3(db, target_xml, expected_legacy_sha=args.r3_legacy_sha256)
+                r4_pre = inspect_r4(db)
+                res = {
+                    "mode": "apply",
+                    "target_uuid_sha256": hashlib.sha256(args.expected_uuid.encode()).hexdigest(),
+                    "results": [
+                        apply_r1(db, r1_pre, expected_fp=args.r1_fingerprint),
+                        apply_r2(db, r2_pre, expected_fp=args.r2_fingerprint),
+                        apply_r3(db, r3_pre, target_xml, expected_legacy_sha=args.r3_legacy_sha256),
+                        apply_r4(db, r4_pre),
+                    ],
+                }
+                print(json.dumps(res, indent=2, ensure_ascii=False))
+                return 0
+            finally:
+                db.release_lock()
 
-    if args.apply:
-        r1_pre = inspect_r1(db, expected_fp=args.r1_fingerprint)
-        r2_pre = inspect_r2(db, expected_fp=args.r2_fingerprint)
-        r3_pre = inspect_r3(db, target_xml)
-        r4_pre = inspect_r4(db)
-        res = {
-            "mode": "apply",
-            "target_uuid_sha256": hashlib.sha256(args.expected_uuid.encode()).hexdigest(),
-            "results": [
-                apply_r1(db, r1_pre),
-                apply_r2(db, r2_pre),
-                apply_r3(db, r3_pre, target_xml),
-                apply_r4(db, r4_pre),
-            ],
-        }
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
+        if args.verify:
+            r1 = inspect_r1(db, expected_fp=args.r1_fingerprint)
+            r2 = inspect_r2(db, expected_fp=args.r2_fingerprint)
+            r3 = inspect_r3(db, target_xml, expected_legacy_sha=args.r3_legacy_sha256)
+            r4 = inspect_r4(db)
+            require(r1["dup_groups"] == 0, f"R1 not clean: {r1}")
+            require(r2["wars"] == 0 and r2["realms"] == 0, f"R2 not clean: {r2}")
+            require(r3["status"] == "ALREADY_ALIGNED", f"R3 not aligned: {r3}")
+            require(r4["status"] in ("ALREADY_ALIGNED", "TABLE_ABSENT"), f"R4 not aligned: {r4}")
+            res = {
+                "mode": "verify",
+                "ok": True,
+                "R1_item_info": r1,
+                "R2_1087_war": r2,
+                "R3_9100029_xml": r3,
+                "R4_battle_chat_share_give_flower": r4,
+            }
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+            return 0
 
-    if args.verify:
-        r1 = inspect_r1(db, expected_fp=args.r1_fingerprint)
-        r2 = inspect_r2(db, expected_fp=args.r2_fingerprint)
-        r3 = inspect_r3(db, target_xml)
-        r4 = inspect_r4(db)
-        require(r1["dup_groups"] == 0, f"R1 not clean: {r1}")
-        require(r2["wars"] == 0 and r2["realms"] == 0, f"R2 not clean: {r2}")
-        require(r3["status"] == "ALREADY_ALIGNED", f"R3 not aligned: {r3}")
-        require(r4["status"] in ("ALREADY_ALIGNED", "TABLE_ABSENT"), f"R4 not aligned: {r4}")
-        res = {
-            "mode": "verify",
-            "ok": True,
-            "R1_item_info": r1,
-            "R2_1087_war": r2,
-            "R3_9100029_xml": r3,
-            "R4_battle_chat_share_give_flower": r4,
-        }
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
-
-    if args.rollback:
-        assert_pre_v028_rollback_allowed(db)
-        res = {
-            "mode": "rollback",
-            "results": [
-                rollback_r4(db),
-                rollback_r3(db, target_xml),
-                rollback_r2(db, expected_fp=args.r2_fingerprint),
-                rollback_r1(db, expected_fp=args.r1_fingerprint),
-            ],
-        }
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
+        if args.rollback:
+            db.acquire_lock(timeout=args.lock_timeout)
+            try:
+                assert_pre_v028_rollback_allowed(db)
+                res = {
+                    "mode": "rollback",
+                    "results": [
+                        rollback_r4(db),
+                        rollback_r3(db, target_xml, expected_legacy_sha=args.r3_legacy_sha256),
+                        rollback_r2(db, expected_fp=args.r2_fingerprint),
+                        rollback_r1(db, expected_fp=args.r1_fingerprint),
+                    ],
+                }
+                print(json.dumps(res, indent=2, ensure_ascii=False))
+                return 0
+            finally:
+                db.release_lock()
 
     return 1
 
