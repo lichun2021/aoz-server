@@ -297,10 +297,10 @@ def suite(stock, work, plain, q, env, result):
     q("DELETE FROM doomsday_game1.item_info")
     before=snapshot()
     if plain:
-        assert runner('--fresh').stdout.count('apply ')==32
+        assert runner('--fresh').stdout.count('apply ')==33
         after=snapshot()
         assert before <= after
-        assert runner().stdout.count('skip ')==32
+        assert runner().stdout.count('skip ')==33
         final=snapshot()
         assert after==final
         print('uninterrupted',digest(before),digest(before & final),digest(after),digest(final))
@@ -335,7 +335,7 @@ def suite(stock, work, plain, q, env, result):
             assert q(f"SELECT count(*) FROM doomsday_activity.activity WHERE id={aid}")=='0'
         assert before <= snapshot()
         q('DROP TRIGGER doomsday_game1.stop_version')
-    assert runner('--fresh').stdout.count('apply ')==5
+    assert runner('--fresh').stdout.count('apply ')==6
     after = snapshot()
     print('protected',digest(before),digest(before & after),'all',digest(after))
     assert before <= after
@@ -345,7 +345,7 @@ def suite(stock, work, plain, q, env, result):
     print('runtime identical', digest(runtime(after)))
     runner()
     assert snapshot()==after
-    assert q('SELECT count(*) FROM doomsday_game1.aoz_migration_log')=='32'
+    assert q('SELECT count(*) FROM doomsday_game1.aoz_migration_log')=='33'
     for v in [11,16,28]:
         q('USE doomsday_game1;\n'+next((ROOT/'deploy/sql').glob('V%03d__*'%v)).read_text())
     final=snapshot()
@@ -401,6 +401,15 @@ def suite(stock, work, plain, q, env, result):
     alter("ALTER TABLE opening_settlement_stage MODIFY game_committed TINYINT NULL")
     reject('opening_settlement_stage.game_committed')
     alter("ALTER TABLE opening_settlement_stage MODIFY game_committed TINYINT NOT NULL DEFAULT 0")
+    alter("RENAME TABLE doomsday_cross_kingdom_war.opening_cycle_batch_applied TO doomsday_cross_kingdom_war.hidden_cycle_batch")
+    reject('missing or non-InnoDB')
+    alter("RENAME TABLE doomsday_cross_kingdom_war.hidden_cycle_batch TO doomsday_cross_kingdom_war.opening_cycle_batch_applied")
+    alter("ALTER TABLE doomsday_cross_kingdom_war.opening_cycle_batch_applied DROP PRIMARY KEY, ADD PRIMARY KEY(war_id,batch_key,server_id)")
+    reject('invalid cycle batch key')
+    alter("ALTER TABLE doomsday_cross_kingdom_war.opening_cycle_batch_applied DROP PRIMARY KEY, ADD PRIMARY KEY(war_id,batch_key)")
+    alter("ALTER TABLE doomsday_cross_kingdom_war.opening_cycle_batch_applied MODIFY unlocked_mask INT NULL")
+    reject('invalid cycle batch columns')
+    alter("ALTER TABLE doomsday_cross_kingdom_war.opening_cycle_batch_applied MODIFY unlocked_mask INT NOT NULL DEFAULT 0")
     alter("ALTER TABLE opening_event_claim DROP PRIMARY KEY,ADD z INT NOT NULL,ADD PRIMARY KEY(user_id,activity_id,reward_kind,tier,z)")
     reject('columns/unique')
     alter("ALTER TABLE opening_event_claim DROP PRIMARY KEY,DROP z,ADD PRIMARY KEY(user_id,activity_id,reward_kind,tier)")
@@ -425,7 +434,7 @@ def suite(stock, work, plain, q, env, result):
     reject('unrecognized historical prefix','--adopt-f01')
     runner(ok=False)
     q("""USE doomsday_game1; DROP TABLE aoz_bootstrap; DELETE FROM aoz_migration_log;
-    DELETE FROM schema_migrations WHERE version IN ('V001','V028','V029','V030','V031','V032');""")
+    DELETE FROM schema_migrations WHERE version IN ('V001','V028','V029','V030','V031','V032','V033');""")
     assert "legacy or inconsistent" in runner(ok=False).stderr
     q("RENAME TABLE doomsday_game1.user_superhuman TO doomsday_game1.incomplete")
     runner('--baseline','V028',ok=False)
@@ -469,7 +478,7 @@ def suite(stock, work, plain, q, env, result):
     assert q('SELECT game_type FROM doomsday_game1.user_mini_game')=='0'
     jobs=[sp.Popen([sys.executable,str(SCRIPT)],env=env,stdout=sp.PIPE,text=True) for _ in range(2)]
     counts=[j.communicate(timeout=80)[0].count('apply ') for j in jobs]
-    assert sorted(counts)==[0,4] and all(j.returncode==0 for j in jobs)
+    assert sorted(counts)==[0,5] and all(j.returncode==0 for j in jobs)
     print('concurrent applies',counts)
     alter("INSERT INTO super_cycle_war_batch_operation(war_id,user_id,alliance_id,server_id,city_lvl) VALUES(999,1,0,1,1)")
     reject('unbound cycle backlog')

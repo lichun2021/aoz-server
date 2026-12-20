@@ -406,6 +406,10 @@ public class GameStorageManager {
         return crossKingdomWarDbTool;
     }
 
+    public JdbcDBTool getStandaloneCrossKingdomWarDbTool() {
+        return crossKingdomWarDbTool;
+    }
+
     public void setCrossKingdomWarDbTool(JdbcDBTool crossKingdomWarDbTool) {
         this.crossKingdomWarDbTool = crossKingdomWarDbTool;
     }

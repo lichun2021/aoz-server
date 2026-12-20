@@ -146,12 +146,18 @@ public class GameMysqlProvider extends MysqlStorageProvider {
 
         @Override
         public void clear() {
-            updateDBObjects.clear();
-            updateDBObjects = null;
-            activingJdbcToolMap.clear();
-            activingJdbcToolMap = null;
-            activingMemcachedClientMap.clear();
-            activingMemcachedClientMap = null;
+            if (updateDBObjects != null) {
+                updateDBObjects.clear();
+                updateDBObjects = null;
+            }
+            if (activingJdbcToolMap != null) {
+                activingJdbcToolMap.clear();
+                activingJdbcToolMap = null;
+            }
+            if (activingMemcachedClientMap != null) {
+                activingMemcachedClientMap.clear();
+                activingMemcachedClientMap = null;
+            }
         }
 
         @Override
@@ -200,10 +206,37 @@ public class GameMysqlProvider extends MysqlStorageProvider {
 
         @Override
         public void rollBack() {
-            for (JdbcDBTool dbTool : activingJdbcToolMap) {
-                rollbackDBToolConnection(dbTool);
+            Throwable firstFailure = null;
+            try {
+                if (activingJdbcToolMap != null) {
+                    for (JdbcDBTool dbTool : new ArrayList<JdbcDBTool>(activingJdbcToolMap)) {
+                        if (dbTool == null) {
+                            continue;
+                        }
+                        try {
+                            rollbackDBToolConnection(dbTool);
+                        } catch (Throwable t) {
+                            LoggerService.error("rollback dbTool failed", t);
+                            if (firstFailure == null) {
+                                firstFailure = t;
+                            } else {
+                                firstFailure.addSuppressed(t);
+                            }
+                        }
+                    }
+                }
+            } finally {
+                clear();
             }
-            clear();
+            if (firstFailure != null) {
+                if (firstFailure instanceof RuntimeException) {
+                    throw (RuntimeException) firstFailure;
+                }
+                if (firstFailure instanceof Error) {
+                    throw (Error) firstFailure;
+                }
+                throw new RuntimeException(firstFailure);
+            }
         }
 
         @Override

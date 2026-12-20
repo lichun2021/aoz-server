@@ -174,6 +174,14 @@ def check_fences(db, version):
                      amount='decimal(12,2)',refunded='tinyint')
         require(gift.keys()==types.keys() and all(gift[k][:2]==[typ,'NO'] and not gift[k][4]
                 and gift[k][3]==('0' if k=='refunded' else 'NULL') for k,typ in types.items()), 'invalid gift columns')
+    if version >= 33 or exists(db,'opening_cycle_batch_applied',CROSS):
+        batch_ledger = columns(db,CROSS,'opening_cycle_batch_applied')
+        require(keys(db,'opening_cycle_batch_applied',CROSS)=={'PRIMARY':'war_id,batch_key'}, 'invalid cycle batch key')
+        batch_types = dict(war_id='bigint',batch_key='varbinary(160)',server_id='int',
+                           batch_id='bigint',user_id='bigint',unlocked_mask='int')
+        require(batch_ledger.keys()==batch_types.keys() and all(batch_ledger[k][:2]==[typ,'NO'] and not batch_ledger[k][4]
+                and batch_ledger[k][3]==('0' if k=='unlocked_mask' else 'NULL')
+                for k,typ in batch_types.items()), 'invalid cycle batch columns')
     if version >= 9 or exists(db,'user_first_purchase_kaidi'):
         kaidi = columns(db,GAME,'user_first_purchase_kaidi')
         require(set(kaidi)=={'user_id','buy_time','buy_status','claimed_mask','updated_at'}
@@ -361,7 +369,8 @@ def preflight(db, scripts, fresh, baseline, recover):
         if not ids:
             require(not fresh and (history == logged == list(scripts) or
                     history == logged == list(scripts)[:30] or
-                    history == logged == list(scripts)[:31]), 'incomplete empty bootstrap')
+                    history == logged == list(scripts)[:31] or
+                    history == logged == list(scripts)[:32]), 'incomplete empty bootstrap')
         else:
             require(ids == [os.environ['AOZ_INSTANCE_UUID']] and fresh and history == logged == list(scripts)[:len(logged)]
                     and (recover or 0 < len(logged) < len(scripts)), 'invalid or incomplete bootstrap')
@@ -376,7 +385,7 @@ def preflight(db, scripts, fresh, baseline, recover):
             db.check(f'NOT EXISTS(SELECT 1 FROM {schema}.{name})','nonempty '+name)
         for schema,name in [(GAME,table) for table in ('user_month_pay','user_titan_plan','user_first_purchase_kaidi','opening_event_order',
                 'opening_event_claim','opening_fund_receipt','opening_link_period','opening_link_binding','opening_fund_terms',
-                'opening_channel_receipt','opening_cycle_uuid','opening_settlement_delivery','opening_settlement_stage')] + [(ACT,'opening_gift_debit')]:
+                'opening_channel_receipt','opening_cycle_uuid','opening_settlement_delivery','opening_settlement_stage')] + [(ACT,'opening_gift_debit'),(CROSS,'opening_cycle_batch_applied')]:
             if exists(db,name,schema):
                 db.check(f'NOT EXISTS(SELECT 1 FROM {schema}.{name})','residual entitlement '+name)
         if not resumable or recover:

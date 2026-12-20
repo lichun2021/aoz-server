@@ -21,14 +21,17 @@ public class SuperCycleUuidManager {
     public static SuperCycleUuidManager instance = new SuperCycleUuidManager();
 
     public GameStorageManager getStorageManager() {
-        return AccountService.instance.getStorageManager();
+        if (AccountService.instance != null && AccountService.instance.getStorageManager() != null) {
+            return AccountService.instance.getStorageManager();
+        }
+        return GameStorageManager.getInstance();
     }
 
     public void checkDuplicate(List<SuperCycleBatchOperation> batchList) {
         for (SuperCycleBatchOperation op : batchList) {
             if (op.getUuidStr() == null || op.getUuidStr().isEmpty()) continue;
             getStorageManager().getDbTool().getJdbcTemplate().update(
-                    "INSERT INTO opening_cycle_uuid(war_id,uuid_s,uuid_t) VALUES(?,?,?)",
+                    "INSERT IGNORE INTO opening_cycle_uuid(war_id,uuid_s,uuid_t) VALUES(?,?,?)",
                     new Object[]{op.getWarId(),op.getUuidStr(),op.getUuidTime()});
         }
     }
