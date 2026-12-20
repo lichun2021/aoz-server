@@ -37,9 +37,28 @@ SINGLE_SERVER_8_SERVICES = [
 ]
 
 
+def _fs(path: Path) -> str:
+    """Return OS-safe path string (uses \\\\?\\ prefix on Windows to avoid MAX_PATH 260 failures)."""
+    s = str(path.resolve())
+    if os.name == "nt" and not s.startswith("\\\\?\\"):
+        if s.startswith("\\\\"):
+            return "\\\\?\\UNC\\" + s[2:]
+        return "\\\\?\\" + s
+    return s
+
+
+def _copytree(src: Path, dst: Path) -> None:
+    shutil.copytree(_fs(src), _fs(dst))
+
+
+def _rmtree(path: Path) -> None:
+    if path.exists():
+        shutil.rmtree(_fs(path))
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
-    with path.open("rb") as f:
+    with open(_fs(path), "rb") as f:
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
@@ -47,12 +66,19 @@ def sha256_file(path: Path) -> str:
 
 def hash_tree(root: Path) -> dict:
     hashes = {}
-    for p in sorted(root.rglob("*")):
-        if p.is_file():
-            rel = p.relative_to(root).as_posix()
+    root_resolved = root.resolve()
+    for dirpath, dirnames, filenames in os.walk(_fs(root_resolved)):
+        dirnames.sort()
+        for fn in sorted(filenames):
+            full = Path(dirpath) / fn
+            # Strip \\?\ prefix for relative_to calculation
+            raw_full = str(full)
+            if raw_full.startswith("\\\\?\\"):
+                raw_full = raw_full[4:]
+            rel = Path(raw_full).relative_to(root_resolved).as_posix()
             if rel in ("release-manifest.json", "backup.sha256"):
                 continue
-            hashes[rel] = sha256_file(p)
+            hashes[rel] = sha256_file(Path(raw_full))
     return hashes
 
 
@@ -126,21 +152,18 @@ def atomic_swap_current(target_root: Path, new_release_dir: Path) -> None:
         # On Windows without symlink privilege, swap directory atomically via rename dance + atomic pointer file
         old_tmp = target_root / ".current.old"
         staging_copy = target_root / ".current.new"
-        if staging_copy.exists():
-            shutil.rmtree(staging_copy)
-        if old_tmp.exists():
-            shutil.rmtree(old_tmp)
-        shutil.copytree(new_release_dir, staging_copy)
+        _rmtree(staging_copy)
+        _rmtree(old_tmp)
+        _copytree(new_release_dir, staging_copy)
         if current_link.exists():
-            current_link.rename(old_tmp)
+            os.rename(_fs(current_link), _fs(old_tmp))
         try:
-            staging_copy.rename(current_link)
+            os.rename(_fs(staging_copy), _fs(current_link))
         except Exception:
             if old_tmp.exists() and not current_link.exists():
-                old_tmp.rename(current_link)
+                os.rename(_fs(old_tmp), _fs(current_link))
             raise
-        if old_tmp.exists():
-            shutil.rmtree(old_tmp)
+        _rmtree(old_tmp)
 
     manifest = json.loads((new_release_dir / "release-manifest.json").read_text(encoding="utf-8"))
     pointer_tmp.write_text(
@@ -174,7 +197,7 @@ def create_timestamped_backup(target_root: Path) -> Path:
     backups_root = target_root / "backups"
     backups_root.mkdir(parents=True, exist_ok=True)
     backup_dir = backups_root / f"backup-{ts}"
-    shutil.copytree(current_dir, backup_dir)
+    _copytree(current_dir, backup_dir)
     hashes = hash_tree(backup_dir)
     write_sha256sums(backup_dir / "backup.sha256", hashes)
     ok, msg = verify_sha256sums(backup_dir, backup_dir / "backup.sha256")
@@ -186,8 +209,7 @@ def create_timestamped_backup(target_root: Path) -> Path:
 def cmd_package(args) -> int:
     src_root = Path(args.build_root).resolve()
     out_dir = Path(args.out_release).resolve()
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+    _rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     modules_meta = {}
@@ -196,17 +218,25 @@ def cmd_package(args) -> int:
         classes_dir = mod_src / "target" / "classes"
         if not classes_dir.is_dir():
             raise SystemExit(f"Missing compiled classes for {mod}: {classes_dir}")
-        class_files = sorted(classes_dir.rglob("*.class"))
+        class_files = []
+        for dp, dns, fns in os.walk(_fs(classes_dir)):
+            dns.sort()
+            for fn in sorted(fns):
+                if fn.endswith(".class"):
+                    raw_p = os.path.join(dp, fn)
+                    if raw_p.startswith("\\\\?\\"):
+                        raw_p = raw_p[4:]
+                    class_files.append(Path(raw_p))
         if not class_files:
             raise SystemExit(f"Zero compiled classes for {mod}; refusing empty-compile artifact")
         mod_dst = out_dir / mod
-        shutil.copytree(classes_dir, mod_dst / "target" / "classes")
+        _copytree(classes_dir, mod_dst / "target" / "classes")
         if (mod_src / "pom.xml").is_file():
-            shutil.copy2(mod_src / "pom.xml", mod_dst / "pom.xml")
+            shutil.copy2(_fs(mod_src / "pom.xml"), _fs(mod_dst / "pom.xml"))
         if (mod_src / "web").is_dir():
-            shutil.copytree(mod_src / "web", mod_dst / "web")
+            _copytree(mod_src / "web", mod_dst / "web")
         if mod == "services/ops/gm-tool" and (mod_src / "lib").is_dir():
-            shutil.copytree(mod_src / "lib", mod_dst / "lib")
+            _copytree(mod_src / "lib", mod_dst / "lib")
         class_hash_lines = [
             f"{sha256_file(cf)}  {cf.relative_to(classes_dir).as_posix()}" for cf in class_files
         ]
@@ -221,13 +251,13 @@ def cmd_package(args) -> int:
     conf_src = Path(args.assembled_conf).resolve()
     if not conf_src.is_dir():
         raise SystemExit(f"Missing assembled conf dir: {conf_src}")
-    shutil.copytree(conf_src, out_dir / "services/game-server/conf")
+    _copytree(conf_src, out_dir / "services/game-server/conf")
 
     # Copy deploy directory (V001-V033, migrations.py, migrations.sha256, reconcile_*.sql, manage.sh, conf-overlay)
     deploy_src = src_root / "deploy"
     if not deploy_src.is_dir():
         raise SystemExit(f"Missing deploy dir: {deploy_src}")
-    shutil.copytree(deploy_src, out_dir / "deploy")
+    _copytree(deploy_src, out_dir / "deploy")
 
     file_hashes = hash_tree(out_dir)
     manifest = {
@@ -260,7 +290,7 @@ def cmd_switch(args) -> int:
     releases_root.mkdir(parents=True, exist_ok=True)
     ts = datetime.datetime.now().astimezone().strftime("%Y%m%dT%H%M%S_%f")
     staged_release = releases_root / f"rel-{new_manifest['git_commit'][:12]}-{ts}"
-    shutil.copytree(release_dir, staged_release)
+    _copytree(release_dir, staged_release)
     verify_release_bundle(staged_release)
 
     atomic_swap_current(target_root, staged_release)
