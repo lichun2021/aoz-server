@@ -105,6 +105,7 @@ public class PaymentService {
         instance = this;
     }
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         if (ConstantConfig.is_main_server) {
             Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(new Runnable() {
                 @Override
@@ -187,6 +188,7 @@ public class PaymentService {
 
     public ReceiptResult manager3PartyReceipt(String source, String receiptData, long userId, boolean isSubscripon, float amount, String userChannel, String iosTransactionId,
                                               Integer iosType) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult ret = null;
         if (source.equals("app_store")) {
             ret = paymentAppStore(receiptData, userId, iosTransactionId, iosType);
@@ -356,6 +358,7 @@ public class PaymentService {
     }
 
     public ReceiptResult paymentAppStore(String receiptData, long userId, String transactionId, Integer iosType) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         if (StringUtils.isNotBlank(transactionId)) {
             return paymentAppStoreWithServerAPI(receiptData, transactionId, userId, iosType);
         } else {
@@ -368,6 +371,7 @@ public class PaymentService {
     }
 
     public ReceiptResult paymentAppStoreWithServerAPI(String receiptData, String transactionId, long userId, int iosType) {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult receiptResult = new ReceiptResult();
         try {
             ServerResponseData responseData = IosPaymentService.instance.getTransactionInfo(transactionId, iosType, userId);
@@ -683,6 +687,7 @@ public class PaymentService {
     }
 
     public ReceiptResult paymentAppStoreV1(String receiptData, long userId) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult receiptResult = new ReceiptResult();
         try {
 
@@ -976,16 +981,19 @@ public class PaymentService {
     }
 
     public ProductPurchase getPurchaseFromGoogle(Purchase receiptPurchase) {
+        com.camelgames.PaymentDelivery.requireExternal();
 
         ProductPurchase purchase = GooglePublisher.instance.getProductPurchase(receiptPurchase.getPackageName(), receiptPurchase.getSku(), receiptPurchase.getToken());
         return purchase;
     }
 
     public boolean consumePurchase(Purchase receiptPurchase) {
+        com.camelgames.PaymentDelivery.requireExternal();
         return consumePurchase(receiptPurchase.getPackageName(), receiptPurchase.getSku(), receiptPurchase.getToken());
     }
 
     public boolean consumePurchase(String packageName, String productId, String purchaseToken) {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
             googlePayInfo.getPublisher().purchases().products().consume(googlePayInfo.getPackageName(), productId, purchaseToken).execute();
@@ -1027,6 +1035,7 @@ public class PaymentService {
 
 
     public ReceiptResult paymentCheckoutV2(String receiptData, long userId, String userChannel) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult receiptResult = new ReceiptResult();
         String originalJson = null;
         try {
@@ -1116,15 +1125,7 @@ public class PaymentService {
                         } else {
                             receiptResult.setStatus(payment_success_status);
                         }
-                        if (SystemConfigService.instance.isOpenGooglePayConsume()) {
-                            LoggerService.debug("paymentCheckout uid={} source_order_id={} purchaseState={} acknowledgementState={} consumptionState={}", userId, id,
-                                    googleProductPurchase.getPurchaseState(), googleProductPurchase.getAcknowledgementState(), googleProductPurchase.getConsumptionState());
-                            if (googleProductPurchase.getPurchaseState() == 0 && googleProductPurchase.getAcknowledgementState() == 0 && googleProductPurchase.getConsumptionState() == 0) {
-                                if (consumePurchase(purchase)) {
-                                    receiptResult.setAlreadyConsume(true);
-                                }
-                            }
-                        }
+                        // Verification never consumes an order before the game has committed.
                         if (StringUtils.isEmpty(gameOrderId)) {
                             saveGooglePurchaseInfoWithSourceId(id, purchase.getToken(), productid);
                         } else {
@@ -1150,6 +1151,7 @@ public class PaymentService {
     }
 
     public ReceiptResult paymentCheckout(String receiptData, long userId, boolean isSubscripon, float amount, String userChannel) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult receiptResult = new ReceiptResult();
         try {
             String originalInput = new String(Base64.decode(receiptData), "utf-8");
@@ -1296,6 +1298,7 @@ public class PaymentService {
     }
 
     public int addPaymentSuccessRecordInternal(ViewPaymentResult paymentResult) {
+        com.camelgames.PaymentDelivery.requireExternal();
         if (paymentResult == null || paymentResult.verifyFundOnly==null
                 || !identifier(paymentResult.sourceOrderId,1000) || !identifier(paymentResult.gameOrderId,45)
                 || !identifier(paymentResult.source,45) || paymentResult.userId==null || paymentResult.userId<=0
@@ -1527,6 +1530,7 @@ public class PaymentService {
         return count > 0;
     }
     public int updateOrderRefundStatus(String gameOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
       return  dbTool.getJdbcTemplate()
         .update("update success_record set refund =1, refund_time = ? where game_order_id = ? and refund = 0", new Object[] { System.currentTimeMillis() / 1000, gameOrderId });
         
@@ -1581,6 +1585,7 @@ public class PaymentService {
      * 执行退款相关
      * ****************************************************************/
     public void autoCheckAndRefund() throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         List<RefundConfig> refundConfigs = getRefundConfigs();    
         for(RefundConfig config:refundConfigs) {
             LoggerService.debug("payment auto refund get record  channel="+config.getPaymentChannel());
@@ -1729,6 +1734,7 @@ public class PaymentService {
           }
 
     public ReceiptResult paymentAppGallery(String receiptData, long userId) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         ReceiptResult receiptResult = new ReceiptResult();
         try {
             // https://developer.huawei.com/consumer/cn/doc/development/HMSCore-References-V5/json-inapppurchasedata-0000001050986125-V5
@@ -1788,6 +1794,7 @@ public class PaymentService {
     }
 
     public Map paymentAppGallery(String receiptData) throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         LoggerService.debug("appgallery pay step0 receipt data {}", receiptData);
         Map m3 = JsonUtils.fromStringToMap(receiptData);
 
@@ -1943,6 +1950,7 @@ public class PaymentService {
     }
 
     public String douyinPayToGameServer(DouyinPaymentOrder order) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserData userData = PaymentService.instance.getUserInfo(Long.valueOf(order.extra));
         if (userData == null) {
             LoggerService.error("douyin payment user is not exist id=" + order.extra);
@@ -1987,6 +1995,7 @@ public class PaymentService {
     }
     
     public CamelOrderStatus camelpayToGameServer(CamelPaymentOrder  order) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserData userData = PaymentService.instance.getUserInfo(order.userId);
         if (userData == null) {           
           
@@ -2112,6 +2121,7 @@ public class PaymentService {
      *
      */
     public boolean refundWithSourceOrderId(String sourceOrderId, long refundTime) {
+        com.camelgames.PaymentDelivery.requireExternal();
         if (refundTime > Integer.MAX_VALUE) {
             refundTime = refundTime / 1000;
         }

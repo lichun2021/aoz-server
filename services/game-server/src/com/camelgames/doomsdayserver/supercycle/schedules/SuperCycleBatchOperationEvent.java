@@ -104,6 +104,11 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         for (SuperCycleBatchOperation op : batchList) {
             if (op.getWarId()!=war.getId()) throw new IllegalStateException("Cycle batch changed");
         }
+        SuperCycleWarRealm server = SuperCycleDbToolManager.instance.findSuperCycleServer(war.getId(), ConstantConfig.server_id);
+        if (server==null) {
+            LoggerService.error("Missing realm, review warId={}",war.getId());
+            return;
+        }
         SuperCycleUuidManager.instance.checkDuplicate(batchList);
         
         Set<Long> userIds = Sets.newHashSet();
@@ -116,7 +121,6 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                     oper.getRecruitScore(), oper.getKillScore(), oper.getFarmScore(), oper.getNpcScore(), oper.getCarnival1Score());
         }
 
-        SuperCycleWarRealm server = SuperCycleDbToolManager.instance.findSuperCycleServer(war.getId(), ConstantConfig.server_id);
         for (SuperCycleBatchOperation o : batchList) {
             server.addBatchOperation(o);
             LoggerService.debug("super_cycle_batch_event warId={},server={},{}={}+{}+{}+{}+{}+{}+{}+{}", war.getId(), server.getServerId(), server.getTotalScore(),
@@ -461,6 +465,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 continue;
             }
             SuperCycleWarRealm realm = war.getRealmMap().get(ConstantConfig.server_id);
+            if (realm==null) {
+                LoggerService.error("Missing settlement realm, review warId={}",war.getId());
+                continue;
+            }
             boolean update = false;
             if (!realm.isPowerReward() && war.getPowerStartTime() > 0 && war.getPowerEndTime() > 0 && war.getPowerEndTime() < time) {
                 LoggerService.debug("super_cycle_batch_event warId={}, top_power_rank", war.getId());

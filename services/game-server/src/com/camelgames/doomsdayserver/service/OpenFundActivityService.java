@@ -64,14 +64,25 @@ public class OpenFundActivityService {
 
     /** Paid benefits survive withdrawal. Unpaid offers must still be in the live catalog. */
     public OpenFundActivityConf terms(long uid) {
+        if (db().queryForInt("SELECT EXISTS(SELECT 1 FROM user_open_fund_activity WHERE user_id=? AND activity_id<=0"
+                + " AND (gid>0 OR LENGTH(levels)>0)) OR EXISTS(SELECT 1 FROM payment_record"
+                + " WHERE user_id=? AND type=3 AND COALESCE(package_activity,0)<=0)",new Object[]{uid,uid})!=0) return null;
         List<OpenFundActivityConf> paid = db().query(
                 "SELECT t.* FROM opening_fund_terms t JOIN opening_event_order e ON t.order_pk=e.order_pk"
                 + " AND e.activity_id=t.activity_id AND e.user_id=t.user_id AND e.paid_at IS NOT NULL"
                 + " WHERE t.user_id=? AND t.begin_sec<=? AND t.end_sec>?",
-                new Object[]{uid,Time.nowInt(),Time.nowInt()},(RowMapper)(rs,i)->new OpenFundActivityConf(
-                    com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf.snapshot(rs.getLong("activity_id"),
-                    com.camelgames.doomsdayserver.GameEnums.ActivityType.OpenFund,rs.getInt("begin_sec"),
-                    rs.getInt("end_sec"),rs.getString("config_xml"))));
+                new Object[]{uid,Time.nowInt(),Time.nowInt()},(RowMapper)(rs,i)->{
+                    long id=rs.getLong("activity_id");
+                    int start=rs.getInt("begin_sec"),end=rs.getInt("end_sec");
+                    String xml=rs.getString("config_xml");
+                    try {
+                        return new OpenFundActivityConf(com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf.snapshot(
+                                id,com.camelgames.doomsdayserver.GameEnums.ActivityType.OpenFund,start,end,xml));
+                    } catch (RuntimeException invalid) {
+                        LoggerService.error("Invalid fund terms, review period {}",id);
+                        return null;
+                    }
+                });
         if (paid.size()>1) return null;
         return paid.isEmpty() ? OpenFundActivityManager.instance.getCurrConf() : paid.get(0);
     }
@@ -80,23 +91,44 @@ public class OpenFundActivityService {
         if (fund == null || fund.getGid() <= 0 || !PaymentConfManager.instance.getFundGids().contains(fund.getGid())) {
             return false;
         }
-        // Legacy grants need both the persisted fund and a verified order in this period.
-        return db().queryForInt("SELECT COUNT(*) FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id"
-                + " LEFT JOIN opening_fund_terms t ON t.order_pk=p.id LEFT JOIN opening_fund_receipt r ON r.order_pk=p.id"
-                + " WHERE p.user_id=? AND p.gid=? AND p.payment_type=? AND p.create_time>=? AND p.create_time<?"
-                + " AND LENGTH(TRIM(p.source_order_id))>0 AND LENGTH(TRIM(p.source))>0"
-                + " AND ((p.status=2 AND p.source NOT IN ('sandbox_test','giftcard') AND (t.order_pk IS NULL OR t.purchase_kind='store'))"
-                + " OR (p.status=-3 AND t.purchase_kind='gm')"
-                + " OR (p.status=3 AND p.source='giftcard' AND (t.order_pk IS NULL OR t.purchase_kind='gift'))"
-                + " OR (p.status=3 AND ? AND ((p.source='sandbox_test' AND (t.order_pk IS NULL OR t.purchase_kind='local'))"
-                + " OR (p.source NOT IN ('giftcard','sandbox_test') AND t.purchase_kind='store-test'))))"
-                + " AND ((e.activity_id=? AND e.user_id=p.user_id AND e.gid=p.gid AND e.paid_at IS NOT NULL"
-                + " AND (t.order_pk IS NULL OR (t.user_id=p.user_id AND t.activity_id=e.activity_id AND r.source_order=BINARY p.source_order_id AND BINARY r.source=BINARY p.source)))"
-                + " OR (e.order_pk IS NULL AND EXISTS(SELECT 1 FROM payment_record r WHERE r.user_id=p.user_id"
-                + " AND r.gid=p.gid AND BINARY r.game_order_id=BINARY p.order_id AND (COALESCE(r.package_activity,0)=0 OR r.package_activity=?))))",
-                new Object[]{fund.getUserId(), fund.getGid(), PaymentType.fund.id(),act.getBase().getBeginTime()*1000L,
-                        act.getBase().getEndTime()*1000L,com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
-                        act.getId(), act.getId()}) == 1;
+        // Match the read-only audit. Never infer a period from a PID, a zero period or a lone order.
+        // Historical GM (-3) orders stay unchanged for review, including all existing claim bits.
+        if (act.getId()<=0 || fund.getActivityId()!=act.getId()) return false;
+        List<java.util.Map<String,Object>> proofs=db().queryForList(
+                "SELECT p.id,p.source,p.ammount FROM payment_order p"
+                + " JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid"
+                + " JOIN opening_fund_terms t ON t.order_pk=p.id AND t.user_id=p.user_id AND t.activity_id=e.activity_id"
+                + " JOIN opening_fund_receipt f ON f.order_pk=p.id AND BINARY f.source=BINARY p.source AND f.source_order=BINARY p.source_order_id"
+                + " JOIN opening_channel_receipt h ON h.order_pk=p.id AND h.source=BINARY p.source AND h.source_order=BINARY p.source_order_id"
+                + " JOIN payment_record r ON r.user_id=p.user_id AND r.gid=p.gid AND r.type=p.payment_type AND r.package_activity=e.activity_id"
+                + " AND BINARY r.game_order_id=BINARY p.order_id AND BINARY r.source=BINARY p.source"
+                + " AND BINARY r.source_order_id=BINARY p.source_order_id"
+                + " WHERE p.user_id=? AND p.gid=? AND p.payment_type=? AND e.activity_id=? AND e.paid_at>0"
+                + " AND t.begin_sec=? AND t.end_sec=? AND p.create_time>=1000*t.begin_sec AND p.create_time<1000*t.end_sec"
+                + " AND LENGTH(TRIM(p.source_order_id))>0 AND LENGTH(TRIM(p.order_id))>0"
+                + " AND (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id OR x.source_order_id=p.source_order_id)=1"
+                + " AND (SELECT COUNT(*) FROM payment_record x WHERE x.game_order_id=p.order_id OR x.source_order_id=p.source_order_id)=1"
+                + " AND (SELECT COUNT(*) FROM payment_record x WHERE x.user_id=p.user_id AND x.type=3"
+                + " AND (COALESCE(x.package_activity,0)=0 OR x.package_activity=e.activity_id))=1"
+                + " AND NOT EXISTS(SELECT 1 FROM payment_order x LEFT JOIN opening_event_order y ON y.order_pk=x.id"
+                + " WHERE x.user_id=p.user_id AND x.payment_type=3 AND x.id<>p.id AND x.status<>0"
+                + " AND (COALESCE(y.activity_id,0)=0 OR y.user_id<>x.user_id OR y.gid<>x.gid OR y.activity_id=e.activity_id))"
+                + " AND ((p.status=3 AND BINARY p.source='giftcard' AND BINARY t.purchase_kind='gift')"
+                + " OR (p.status=3 AND ? AND BINARY p.source='sandbox_test' AND BINARY t.purchase_kind='local')"
+                + " OR (BINARY p.source IN ('google','app_store','onestore','amazon','appgallery','cnalipay','wechatpay','taiqi','douyin_pay','payflame')"
+                + " AND ((p.status=2 AND BINARY t.purchase_kind='store') OR (p.status=3 AND ? AND BINARY t.purchase_kind='store-test'))))",
+                new Object[]{fund.getUserId(),fund.getGid(),PaymentType.fund.id(),act.getId(),act.getBase().getBeginTime(),
+                        act.getBase().getEndTime(),com.camelgames.PaymentDelivery.local(),com.camelgames.PaymentDelivery.local()});
+        if (proofs.size()!=1) return false;
+        java.util.Map<String,Object> proof=proofs.get(0);
+        if ("giftcard".equals(proof.get("source")) && storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
+                "SELECT COUNT(*) FROM opening_gift_debit WHERE server_id=? AND order_pk=? AND user_id=?"
+                + " AND amount=ROUND(?,2) AND amount>0 AND refunded=0",
+                new Object[]{com.camelgames.doomsdayserver.configs.ConstantConfig.server_id,proof.get("id"),
+                        fund.getUserId(),proof.get("ammount")})!=1) return false;
+        List<Integer> claims=db().queryForList("SELECT tier FROM opening_event_claim WHERE user_id=? AND activity_id=? AND reward_kind='fund'",
+                new Object[]{fund.getUserId(),act.getId()},Integer.class);
+        return fund.getLevels().equals(new java.util.HashSet<Integer>(claims));
     }
 
     public UserOpenFundActivity findFund(long userId) {

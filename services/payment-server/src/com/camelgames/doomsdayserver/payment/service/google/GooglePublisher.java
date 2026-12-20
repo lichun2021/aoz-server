@@ -25,10 +25,12 @@ import java.util.List;
 public class GooglePublisher {
     public static GooglePublisher instance;
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         instance = this;
     }
 
     public List<VoidedPurchase> loadVoidedPurchasesList(String channel, long lastLoadedTime) throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         GooglePayInfoConf googlePayPackageInfo = GooglePayInfoConf.getPayInfo(channel);
         AndroidPublisher publisher = googlePayPackageInfo.getPublisher();
         com.google.api.services.androidpublisher.AndroidPublisher.Purchases.Voidedpurchases.List list = publisher.purchases().voidedpurchases().list(googlePayPackageInfo.getPackageName()).setStartTime(lastLoadedTime);
@@ -52,6 +54,7 @@ public class GooglePublisher {
     }
 
     public ProductPurchase getProductPurchase(String packageName, String productId, String purchaseToken) {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
 
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
@@ -66,6 +69,7 @@ public class GooglePublisher {
     }
 
     public SubscriptionPurchase getSubscriptionPurchase(String packageName, String productId, String purchaseToken) {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
             SubscriptionPurchase subscriptionPurchase = googlePayInfo.getPublisher().purchases().subscriptions().get(googlePayInfo.getPackageName(), productId, purchaseToken).execute();
@@ -77,6 +81,7 @@ public class GooglePublisher {
     }
 
     public boolean cancelSubscription(String packageName,String productId,String purchaseToken) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
             com.google.api.services.androidpublisher.AndroidPublisher.Purchases.Subscriptions.Cancel cancel = googlePayInfo.getPublisher().purchases().subscriptions().cancel(googlePayInfo.getPackageName(), productId, purchaseToken);
@@ -89,6 +94,7 @@ public class GooglePublisher {
     }
 
     public boolean refundSubscription(String packageName,String productId,String purchaseToken) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
             com.google.api.services.androidpublisher.AndroidPublisher.Purchases.Subscriptions.Refund refund = googlePayInfo.getPublisher().purchases().subscriptions().refund(googlePayInfo.getPackageName(), productId, purchaseToken);
@@ -102,6 +108,7 @@ public class GooglePublisher {
     }
 
     public boolean revokeSubscription(String packageName,String productId,String purchaseToken) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             GooglePayInfoConf googlePayInfo = GooglePayInfoConf.getPayInfoByPackageName(packageName);
             com.google.api.services.androidpublisher.AndroidPublisher.Purchases.Subscriptions.Revoke revoke = googlePayInfo.getPublisher().purchases().subscriptions().revoke(googlePayInfo.getPackageName(), productId, purchaseToken);

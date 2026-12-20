@@ -25,6 +25,7 @@ public class GoogleVoidPurchaseService {
     JdbcDBTool dbTool;
 
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         if (ConstantConfig.is_main_server) {
             GooglePayInfoConf.init();
             Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(new Runnable() {

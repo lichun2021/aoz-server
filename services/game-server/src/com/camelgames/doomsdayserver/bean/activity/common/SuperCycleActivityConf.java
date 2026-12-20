@@ -55,7 +55,21 @@ public class SuperCycleActivityConf {
     protected List<SuperCycleMatchConf> matchConfs = Lists.newArrayList();
 
     public SuperCycleActivityConf(ActivityBaseConf baseConf) {
+        this(baseConf,false);
+    }
+
+    public static SuperCycleActivityConf fromWarSnapshot(ActivityBaseConf base) {
+        return new SuperCycleActivityConf(base,true);
+    }
+
+    private SuperCycleActivityConf(ActivityBaseConf baseConf,boolean historical) {
         this.base = baseConf;
+        for (String node : new String[]{"text","base_image","rule","rule_order","task","point","stage_reward",
+                "user_reward","alli_reward","realm_reward","match"}) {
+            Element section=baseConf.getXml().getRootElement().element(node);
+            if (section==null || (!"match".equals(node) && section.element("item")==null))
+                throw new IllegalArgumentException("Missing cycle section "+node);
+        }
         loadRuleConf();
         loadRuleOrderConf();
         loadTaskConf();
@@ -65,10 +79,11 @@ public class SuperCycleActivityConf {
         loadAlliRewardConf();
         loadRealmRewardConf();
         loadMatchConf();
-        validateSchedule();
+        validateSchedule(historical);
     }
 
-    private void validateSchedule() {
+    private void validateSchedule(boolean historical) {
+        int ceiling=0;
         if (base.getId() == 9100029L && !matchConfs.isEmpty()) {
             throw new IllegalArgumentException("Legacy seed contains fixed matches");
         }
@@ -115,7 +130,9 @@ public class SuperCycleActivityConf {
                         }
                         next = row.getUserMaxLevel() + 1;
                     }
-                    if (next != 41) throw new IllegalArgumentException("Incomplete cycle level coverage");
+                    if (ceiling==0) ceiling=next;
+                    if (next!=ceiling || (next!=41 && !(historical && next==40)))
+                        throw new IllegalArgumentException("Incomplete cycle level coverage");
                 }
                 if (days != 7) throw new IllegalArgumentException("Invalid cycle duration");
             }
@@ -558,7 +575,7 @@ public class SuperCycleActivityConf {
         return score;
     }
 
-    private ActivityExhibitionItem toExhibitionItemEndView(long userId, SuperCycleWar preWar, long startTime, long endTime) {
+    public ActivityExhibitionItem toExhibitionItemEndView(long userId, SuperCycleWar preWar, long startTime, long endTime) {
         WorldUser user = WorldUserManager.getInstance().getUserRead(userId);
         if (user == null || !user.isLocalUser()) {
             return null;
@@ -588,25 +605,16 @@ public class SuperCycleActivityConf {
     }
 
     public ActivityExhibitionItem toExhibitonItem(long userId) {
-        SuperCycleTime sct = SuperCycleService.instance.getCycleTime();
-        if (sct == null) {
-            return null;
-        }
-        SuperCycleWar nextWar = SuperCycleService.instance.getNextWar();
-        SuperCycleWar curWar = SuperCycleService.instance.getCurrentWar();
-        if (nextWar == null && curWar == null) {
-            long timeNow = Time.nowLong();
-            long weekStartTime = Time.mondayOfCurrentWeek(timeNow);
-            long finishViewEndTime = weekStartTime + SystemConfigService.instance.getSuperCycleFinishViewDay() * Time.Day;
-            if (timeNow >= weekStartTime && timeNow < finishViewEndTime) {
-                SuperCycleWar preWar = SuperCycleService.instance.getPreWeekWar();
-                if (preWar != null) {
-                    return toExhibitionItemEndView(userId, preWar, weekStartTime, finishViewEndTime);
-                }
-            }
-            return null;
-        }
-        LoggerService.debug("SuperCycleSpecial debug 4");
+        SuperCycleService service=SuperCycleService.instance;
+        SuperCycleWar now=service.getCurrentWar(), next=service.getNextWar();
+        SuperCycleActivityConf selected=com.camelgames.doomsdayserver.service.activity.common.SuperCycleActivityManager
+                .instance.displayConfig(now,next);
+        return selected!=null && selected.getId()==getId() ? selected.toExhibitonItem(userId,now,next) : null;
+    }
+
+    public ActivityExhibitionItem toExhibitonItem(long userId,SuperCycleWar curWar,SuperCycleWar nextWar) {
+        SuperCycleWar shown=curWar!=null ? curWar : nextWar;
+        if (shown==null || shown.periodConfig()!=this) return null;
         WorldUser user = WorldUserManager.getInstance().getUserRead(userId);
         if (user == null || !user.isLocalUser()) {
             return null;
@@ -619,17 +627,7 @@ public class SuperCycleActivityConf {
                 item.icon = this.base.getIcon();
                 item.id = this.base.getId();
                 item.type = this.base.getType().id();
-                // 默认非跨服大循环
-                {
-                    SuperCycleGroup groupType = SuperCycleGroup.NormalWar;
-                    item.title = getActTitle(groupType, user.getLanguage());
-                    item.desc = getActTitleVice(groupType, user.getLanguage());
-                    item.startTime = sct.getNextTime() / Time.Second;
-                    item.endTime = (sct.getNextTime() + Time.Week) / Time.Second;
-                }
-                // 本周无大循环,下周有大循环,展示内容根据下周大循环的类型来展示
-                nextWar = SuperCycleService.instance.getNextWar();
-                if (nextWar != null) {
+                if (curWar == null) {
                     SuperCycleGroup groupType = SuperCycleGroup.getGroup(nextWar);
                     item.title = getActTitle(groupType, user.getLanguage());
                     item.desc = getActTitleVice(groupType, user.getLanguage());
@@ -638,7 +636,6 @@ public class SuperCycleActivityConf {
                     item.superCycleScorePointsType = 0;
                 }
                 // 本周有大循环
-                curWar = SuperCycleService.instance.getCurrentWar();
                 if (curWar != null) {
                     SuperCycleGroup groupType = SuperCycleGroup.getGroup(curWar);
                     item.title = getStageText(groupType, user.getLanguage()) + curWar.getStageStr() + getStageTitle(groupType, curWar.getCurType(), user.getLanguage());
@@ -650,7 +647,7 @@ public class SuperCycleActivityConf {
                         item.superCycleScorePointsType = superCycleType.id();
                     }
                 }
-                item.superCycle = SuperCycleService.instance.getSuperCycleState();
+                item.superCycle = SuperCycleService.instance.getSuperCycleState(shown);
                 return item;
             }
         }

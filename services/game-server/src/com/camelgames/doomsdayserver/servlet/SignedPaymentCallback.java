@@ -30,6 +30,11 @@ public abstract class SignedPaymentCallback extends HttpServlet {
     }
 
     @Override public final void doGet(HttpServletRequest req,HttpServletResponse res) throws IOException {
+        if (!com.camelgames.PaymentDelivery.external()) {
+            res.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            res.getWriter().print(failure());
+            return;
+        }
         boolean committed=false;
         RequestContext context=null;
         try {

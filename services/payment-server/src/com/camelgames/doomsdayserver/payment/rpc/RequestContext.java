@@ -72,6 +72,7 @@ public class RequestContext implements Context {
         try {
             dbTool.beginTransaction();
         } catch (Exception e) {
+            clear();
             LoggerService.error("begin transaction failed", e);
             throw RPCExceptions.error(RPCErrorType.ErrorInvokeError);
         }
@@ -81,7 +82,7 @@ public class RequestContext implements Context {
     public void clear() {
         if (cache != null) cache.clear();
         cache = null;
-        localContext.set(null);
+        if (localContext.get()==this) localContext.remove();
     }
 
     @Override

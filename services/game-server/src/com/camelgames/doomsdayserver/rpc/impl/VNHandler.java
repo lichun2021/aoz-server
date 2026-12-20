@@ -57,6 +57,7 @@ public class VNHandler {
 
     @RPCMethodAnnotation(auth = false)
     public RPCVNGetPaymentItems.Response getVNUserIPaymentItems(RequestContext context, RPCVNGetPaymentItems.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserInfo user = AccountService.instance.getUserInfo(request.userId);
         RPCVNGetPaymentItems.Response response = new RPCVNGetPaymentItems.Response();
         if (user != null && StringUtils.equalsIgnoreCase("VN", user.getCountryCode())) {
@@ -241,6 +242,7 @@ public class VNHandler {
      **/
     @RPCMethodAnnotation(internal = true)
     public RPCVnPayment.Response vnpayment(RequestContext context, RPCVnPayment.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(request.gId),
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
         RPCVnPayment.Response paymentResponse = new RPCVnPayment.Response();
@@ -344,6 +346,7 @@ public class VNHandler {
      **/
     public RPCPay3PartyReceipt.Response vnprocessReceiptResult(UserInfo user, String source, String receipt, RPCPaymentReceipt.Response receiptResult,
             String gameOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<GlobalType, Integer> aozCoinMap = user.getAOZCoinMap();
         RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();// 0失败，1成功
         String sourceOrderId = receiptResult.result.sourceOrderId;
@@ -468,6 +471,7 @@ public class VNHandler {
      */
     @RPCMethodAnnotation(internal = true)
     public RPCVnUPayToGame.Response vnUpayPayment(RequestContext context, RPCVnUPayToGame.Request requestFromPayServer) {
+        com.camelgames.PaymentDelivery.requireExternal();
         com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(requestFromPayServer.gId),
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
         RPCVnUPayToGame.Response responseToPayServer = new RPCVnUPayToGame.Response();
@@ -649,6 +653,7 @@ public class VNHandler {
      */
     public RPCPay3PartyReceipt.Response vnUpayProcessReceiptResult(UserInfo user, String source, String receipt, RPCPaymentReceipt.Response receiptResult,
                                                                    String gameOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
         // 0失败，1成功
         Map<GlobalType, Integer> aozCoinMap = user.getAOZCoinMap();
         RPCPay3PartyReceipt.Response responseFromGsCharge = new RPCPay3PartyReceipt.Response();
@@ -727,6 +732,7 @@ public class VNHandler {
     public RPCPay3PartyReceipt.Response vnUpayProcessCardChagreReceiptResult(UserInfo user, String source, int vnAmount, String receipt,
                                                                              RPCPaymentReceipt.Response receiptResult,
                                                                              PaymentOrder order) {
+        com.camelgames.PaymentDelivery.requireExternal();
         RPCPay3PartyReceipt.Response responseOfExchargeMojo = new RPCPay3PartyReceipt.Response();// 0失败，1成功
         String productId = receiptResult.result.itemId;
         boolean sandbox = receiptResult.result.status == 3;
@@ -778,6 +784,7 @@ public class VNHandler {
 
     @RPCMethodAnnotation(auth = false)
     public RPCVNUpayGetPaymentItems.Response getVNUserUPaymentItems(RequestContext context, RPCVNUpayGetPaymentItems.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserInfo user = AccountService.instance.getUserInfo(request.userId);
         RPCVNUpayGetPaymentItems.Response response = new RPCVNUpayGetPaymentItems.Response();
         if (user != null && StringUtils.equalsIgnoreCase("VN", user.getCountryCode())) {

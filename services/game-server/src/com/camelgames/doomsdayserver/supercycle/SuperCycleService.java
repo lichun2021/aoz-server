@@ -119,7 +119,8 @@ public class SuperCycleService {
     private SuperCycleWar getWarByWeekStartTime(long weekStartTime) {
         SuperCycleWar resultWar = null;
         for (SuperCycleWar war : this.currentServerWarMap.values()) {
-            if (war.getWeekStartTime() == weekStartTime) {
+            if (war.getWeekStartTime() == weekStartTime && war.getRealmMap().containsKey(ConstantConfig.server_id)
+                    && war.periodConfig()!=null) {
                 if (resultWar == null || war.getId() > resultWar.getId()) {
                     resultWar = war;
                 }

@@ -938,9 +938,11 @@ public class TestHandler {
                 }
             }
         } else if ("mypay".equals(request.v3)) {
+            com.camelgames.PaymentDelivery.requireExternal();
             PaymentOrder order = PaymentService.instance.findPaymentOrder(request.v2);
             PaymentService.instance.paySuccess(order, null, null);
         } else if ("testpay".equals(request.v2)) {
+            com.camelgames.PaymentDelivery.requireExternal();
             long userId = request.v4;
             UserInfo user = AccountService.instance.getUserInfo(userId);
             PaymentOrder order = PaymentService.instance.createOrder(request.v4, request.v5.intValue());

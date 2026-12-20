@@ -26,16 +26,24 @@ public class HttpRPCHandler extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest pRequest, HttpServletResponse pResponse) throws IOException, ServletException {
+        if (!com.camelgames.PaymentDelivery.external()) {
+            pResponse.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            pResponse.getWriter().print("FAIL");
+            return;
+        }
         if (StringUtils.equals(pRequest.getServletPath(), "/favicon.ico")) {
             return;
         }
+        RequestContext context = null;
         try {
-            RequestContext context = generateRequest(pRequest, pResponse);
+            context = generateRequest(pRequest, pResponse);
             BaseResponseMessage result = RequestProcessor.getInstance().processRequest(context);
             output(pRequest, pResponse, context, result);
         } catch (Exception e) {
             LoggerService.error("unknown error ", e);
             throw new RuntimeException(e);
+        } finally {
+            if (context!=null) context.clear();
         }
         try {
             pResponse.getOutputStream().flush();

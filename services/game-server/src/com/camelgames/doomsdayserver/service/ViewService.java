@@ -3012,7 +3012,8 @@ public class ViewService {
         viewMessage.bDecoPatchCompose = DecorateService.instance.checkPatchCompose(user.getId());
         viewMessage.miniGameABTest = UserMiniGameService.instance.getUserMineGame(user.getId()).getGameType();
         viewMessage.miniGameHighLight = UserMiniGameService.instance.getTips(user.getId());
-        UserBindGiftcard card = UserBindGiftcardService.instance.findById(user.getId());
+        UserBindGiftcard card = com.camelgames.PaymentDelivery.external()
+                ? UserBindGiftcardService.instance.findById(user.getId()) : null;
         UserInfoExt ext = AccountExtService.instance.findUserInfoExt(user.getId());
         if (card != null && card.getDeviceId().equals(ext.getCurrentDeviceId())) {
             viewMessage.isGiftcardUser = true;

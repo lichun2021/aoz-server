@@ -158,6 +158,7 @@ public class PaymentRefundHandler {
 
     @RPCMethodAnnotation(internal = true)
     public RPCGmPaymentRefund.Response gmPaymentRefund(RequestContext context, RPCGmPaymentRefund.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         StringBuilder sb = new StringBuilder();
 
         long userId = request.refundUid;

@@ -37,27 +37,53 @@ def instance():
         try:
             k=ctypes.WinDLL('kernel32',use_last_error=True)
             pipe='\\\\.\\pipe\\'+sock
-            for _ in range(400):
-                assert proc.poll() is None
-                if pid.exists() and k.WaitNamedPipeW(pipe,100):break
-                time.sleep(.05)
-            assert pid.exists() and int(pid.read_text())==proc.pid
-            k.CreateFileW.restype=w.HANDLE
-            handle=k.CreateFileW(pipe,0x80000000|0x40000000,0,None,3,0,None)
-            assert handle!=w.HANDLE(-1).value,ctypes.get_last_error()
-            owner=w.ULONG()
-            try:
-                assert k.GetNamedPipeServerProcessId(w.HANDLE(handle),ctypes.byref(owner)) and owner.value==proc.pid
-            finally:
-                k.CloseHandle(w.HANDLE(handle))
+            def identify():
+                for _ in range(400):
+                    assert proc.poll() is None
+                    if pid.exists() and k.WaitNamedPipeW(pipe,100):
+                        break
+                    time.sleep(.05)
+                assert pid.exists() and int(pid.read_text())==proc.pid and proc.poll() is None
+                k.CreateFileW.restype=w.HANDLE
+                handle=k.CreateFileW(pipe,0x80000000|0x40000000,0,None,3,0,None)
+                assert handle!=w.HANDLE(-1).value,ctypes.get_last_error()
+                owner=w.ULONG()
+                try:
+                    assert k.GetNamedPipeServerProcessId(w.HANDLE(handle),ctypes.byref(owner)) and owner.value==proc.pid
+                finally:
+                    k.CloseHandle(w.HANDLE(handle))
+                # Closing the owner probe can briefly remove the only named-pipe instance.
+                started=time.monotonic()
+                stable=started
+                while time.monotonic()-stable < .18:
+                    assert proc.poll() is None and time.monotonic()-started < 3
+                    if not k.WaitNamedPipeW(pipe,1):
+                        stable=time.monotonic()
+                    time.sleep(.005)
+                assert int(pid.read_text())==proc.pid and proc.poll() is None
+                print("verified process and named pipe owner",proc.pid)
+
             cli=[mysql,'--no-defaults','--protocol=PIPE','--host=.','--socket='+sock,'--user=root','--default-character-set=utf8mb4','-BN']
             def query(sql):
                 out=sp.run(cli,input=sql.encode('utf8'),capture_output=True,env=env,timeout=40)
                 if out.returncode:
-                    err=re.search(rb'ERROR [0-9]+.*?at line [0-9]+',out.stderr)
-                    raise RuntimeError(err[0].decode() if err else 'mysql refused')
+                    err=re.search(rb'ERROR ([0-9]+)',out.stderr)
+                    code=err[1].decode() if err else 'unknown'
+                    win=re.search(rb'\((\d+)\)\s*$',out.stderr)
+                    raise RuntimeError('mysql failed '+code+(' win32='+win[1].decode() if win else ''))
                 return out.stdout.decode('utf8').replace('\r\n','\n').removesuffix('\n')
-            version,dbpath,pipeid,server,tcp,port=query('SELECT @@version,@@datadir,@@socket,@@server_uuid,@@skip_networking,@@port').split('\t')
+
+            for attempt in range(1,4):
+                identify()
+                try:
+                    version,dbpath,pipeid,server,tcp,port=query(
+                        'SELECT @@version,@@datadir,@@socket,@@server_uuid,@@skip_networking,@@port').split('\t')
+                    break
+                except RuntimeError as failure:
+                    print('initial read-only handshake', attempt, str(failure))
+                    if str(failure) not in ('mysql failed 2016 win32=2','mysql failed 2016 win32=121','mysql failed 2016 win32=231') or attempt==3:
+                        raise
+                    time.sleep(.1*attempt)
             assert version.startswith('8.0.46') and Path(dbpath).resolve()==data.resolve() and pipeid==sock and tcp=='1' and port=='0'
             assert str(uuid.UUID(server))==server
             env['AOZ_INSTANCE_UUID']=server

@@ -29,23 +29,26 @@ public class JdbcDBTool {
     long showLogCounter = 0;
 
     public void beginTransaction() {
+        javax.sql.DataSource source = jdbcTemplate.getDataSource();
+        if (TransactionSynchronizationManager.hasResource(source)) {
+            throw new IllegalStateException("Data source already bound");
+        }
+        Connection connection = null;
         try {
-            Connection conn = jdbcTemplate.getDataSource().getConnection();
-            if (conn.getAutoCommit()) {
-                conn.setAutoCommit(false);
+            connection = source.getConnection();
+            if (connection.getAutoCommit()) connection.setAutoCommit(false);
+            if (connection.getTransactionIsolation() != Connection.TRANSACTION_READ_COMMITTED) {
+                connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             }
-            if (conn.getTransactionIsolation() != Connection.TRANSACTION_READ_COMMITTED) {
-                conn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+            TransactionSynchronizationManager.bindResource(source,new ConnectionHolder(connection));
+            connection = null; // Ownership passes to commit/rollback only after binding.
+        } catch (Exception failure) {
+            throw new IllegalStateException("Cannot start transaction", failure);
+        } finally {
+            if (connection != null) {
+                try { connection.close(); }
+                catch (Exception closeFailure) { LoggerService.error("Cannot close unbound connection", closeFailure); }
             }
-            ConnectionHolder connectionHolder = new ConnectionHolder(conn);
-            if (TransactionSynchronizationManager.hasResource(jdbcTemplate.getDataSource())) {
-                TransactionSynchronizationManager.unbindResource(jdbcTemplate.getDataSource());
-            }
-
-            TransactionSynchronizationManager.bindResource(jdbcTemplate.getDataSource(), connectionHolder);
-        } catch (Exception e) {
-            LoggerService.error("begin transaction failed", e);
-            throw new RuntimeException(e);
         }
     }
 

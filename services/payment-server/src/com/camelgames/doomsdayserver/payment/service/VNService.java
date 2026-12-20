@@ -55,6 +55,7 @@ public class VNService {
 
 
     public Map<String, Object> queryUserProducts(Map<String, Object> params) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<String, Object> result = new HashMap<>();
         result.put("traceId", params.get("traceId"));
         String merchant = (String) params.get("merchant");
@@ -197,6 +198,7 @@ public class VNService {
     }
 
     public Map<String, Object> payment(Map<String, Object> params) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<String, Object> result = new HashMap<>();
         Double rate = getExchangeRate("VN");
         if (rate == null || rate < 20000) {
@@ -337,6 +339,7 @@ public class VNService {
 
 
     public Map<String, Object> queryUpayProducts(Map<String, Object> params) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<String, Object> vnUpayProductMap = new HashMap<>();
         vnUpayProductMap.put("traceId", params.get("traceId"));
         String merchant = (String) params.get("merchant");
@@ -386,6 +389,7 @@ public class VNService {
     }
 
     public Map<String, Object> upayPlaceOrder(Map<String, Object> params) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<String, Object> resultMap = new HashMap<>();
         Double rate = getExchangeRate("VN");
         if (rate == null || rate < 20000) {
@@ -630,6 +634,7 @@ public class VNService {
     }
 
     public boolean vnUpayPayment(Map<String, String> params) {
+        com.camelgames.PaymentDelivery.requireExternal();
         String upayCallbackParams = JsonUtils.toString(params);
         LoggerService.debug("begin upay callback deal , upayCallBackParams={}", upayCallbackParams);
         String traceId = params.get("tradeId");

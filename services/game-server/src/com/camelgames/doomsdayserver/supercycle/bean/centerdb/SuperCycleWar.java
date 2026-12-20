@@ -57,14 +57,19 @@ public class SuperCycleWar extends EntryObject implements SqlObject {
         openingConfig = conf.getBase().getXml().asXML();
     }
 
-    public SuperCycleActivityConf periodConfig() {
-        if (openingActivityId <= 0 || openingConfig == null) return null;
-        if (period == null) {
-            ActivityBaseConf base =
-                    ActivityBaseConf.snapshot(openingActivityId,
-                        ActivityType.SuperCycle,
-                        (int)(weekStartTime / 1000), (int)((weekStartTime + 7L * 86400000) / 1000), openingConfig);
-            period = new SuperCycleActivityConf(base);
+    private transient boolean invalidSnapshot;
+
+    public synchronized SuperCycleActivityConf periodConfig() {
+        if (invalidSnapshot || openingActivityId<=0 || openingConfig==null || weekStartTime<=0) return null;
+        if (period==null) {
+            try {
+                ActivityBaseConf base=ActivityBaseConf.snapshot(openingActivityId, ActivityType.SuperCycle,
+                        (int)(weekStartTime/1000), (int)((weekStartTime+7L*86400000)/1000),openingConfig);
+                period=SuperCycleActivityConf.fromWarSnapshot(base);
+            } catch (RuntimeException invalid) {
+                invalidSnapshot=true;
+                com.camelgames.doomsdayserver.service.LoggerService.error("Invalid cycle snapshot, review warId={}",id);
+            }
         }
         return period;
     }
@@ -74,6 +79,7 @@ public class SuperCycleWar extends EntryObject implements SqlObject {
         id = rs.getLong("id");
         openingActivityId = rs.getLong("opening_activity_id");
         openingConfig = rs.getString("opening_config");
+        invalidSnapshot=false;
         period = null;
         weekStartTime = rs.getLong("week_start_time");
         powerStartTime = rs.getLong("power_st");

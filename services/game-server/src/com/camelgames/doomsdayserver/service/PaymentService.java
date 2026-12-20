@@ -345,6 +345,7 @@ public class PaymentService {
     }
 
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         CnAlipayInfoConf zhaozAlipayConf = CnAlipayInfoConf.getPayInfo(ChannelUtil.camel_google_zhaoz);
         zhaozAlipayClient = new DefaultAlipayClient("https://openapi.alipay.com/gateway.do", zhaozAlipayConf.getAlipayAppid(), zhaozAlipayConf.getAlipayPrivateRsa(), "json",
                 "utf-8", zhaozAlipayConf.getAlipayPublicRsa(), "RSA2");
@@ -414,6 +415,7 @@ public class PaymentService {
     }
 
     public PaymentOrder createOrder(long userId, int gid, boolean wechatpay, String displayCurrency, String currencyType, String currencyAmount) {
+        if (wechatpay || !com.camelgames.PaymentDelivery.local()) com.camelgames.PaymentDelivery.requireExternal();
         PaymentOrder order = new PaymentOrder();
         String confKey = getUserPaymentConfKey(userId, gid);
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(confKey);
@@ -607,6 +609,7 @@ public class PaymentService {
     }
 
     public PaymentOrder createVnUpayOrder(long userId, int gid, String upayOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(gid), RPCErrorType.ErrorDataError,
                 "Fund unavailable on UPay");
         PaymentOrder order = new PaymentOrder();
@@ -760,6 +763,7 @@ public class PaymentService {
     }
 
     public PaymentOrder createVnUpayMojoChargeOrder(long userId, int gid, float amount, String upayOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
         PaymentOrder order = new PaymentOrder();
         order.setUserId(userId);
         order.setGid(gid);
@@ -778,6 +782,7 @@ public class PaymentService {
     }
 
     public ViewPaymentResult payVnCardChargeSuccess(PaymentOrder order, int vnAmount) {
+        com.camelgames.PaymentDelivery.requireExternal();
         ViewPaymentResult paymentResult = payVnUpayMojoSuccess(order, vnAmount);
         if (!order.isRedeemOrder()) {
             AllianceTreasureActivityManager.instance.paySuccess(order, paymentResult);
@@ -1057,6 +1062,7 @@ public class PaymentService {
     }
 
     public ViewPaymentResult paySuccess(PaymentOrder order, Map<GlobalType, Integer> oldAOZCoinMap, String invitationCode) {
+        com.camelgames.PaymentDelivery.requireSource(order==null?null:order.getSource());
         Assertion.notNull(oldAOZCoinMap, RPCErrorType.ErrorDataError, "user {} aoz coin error", order.getUserId());
         order.setOldAOZCoinMap(oldAOZCoinMap); // 特别重要,用于设置拿到礼包前的aozCoin值
         PaymentType type = PaymentConfManager.instance.getPaymentType(order.getConfKey());
@@ -2486,6 +2492,7 @@ public class PaymentService {
     }
 
     public <T extends BaseResponseMessage> T callPaymentServer(BaseRequestMessage request, Class<T> responseClass) {
+        com.camelgames.PaymentDelivery.requireExternal();
         T result = GameUtility.call(ConstantConfig.payment_server_url, request, responseClass);
         return result;
     }
@@ -2496,22 +2503,26 @@ public class PaymentService {
     }
 
     public int paymentServerLog(ViewPaymentResult paymentResult) {
+        com.camelgames.PaymentDelivery.requireExternal();
+        Assertion.notNull(paymentResult,RPCErrorType.ErrorDataError,"Missing payment result");
         if (paymentResult.verifyFundOnly==null) {
             paymentResult.verifyFundOnly=false;
             paymentResult.purchaseKind=Integer.valueOf(-1).equals(paymentResult.freeMojo) ? "store-test" : "store";
         }
         RPCPaymentAddPaymentResult.Request request = new RPCPaymentAddPaymentResult.Request();
         request.paymentVersion = RPCPaymentAddPaymentResult.VERSION;
+        request.probe=true;
         RPCPaymentAddPaymentResult.Response ready = callPaymentServer(request, RPCPaymentAddPaymentResult.Response.class);
-        requireCompatible(ready);
+        requireCompatible(ready,RPCPaymentAddPaymentResult.READY);
+        request.probe=false;
         request.paymentResult = paymentResult;
         RPCPaymentAddPaymentResult.Response result = callPaymentServer(request, RPCPaymentAddPaymentResult.Response.class);
-        requireCompatible(result);
+        requireCompatible(result,1);
         return result.status;
     }
 
-    private void requireCompatible(RPCPaymentAddPaymentResult.Response response) {
-        Assertion.isTrue(response != null && response.success && Integer.valueOf(1).equals(response.status)
+    private void requireCompatible(RPCPaymentAddPaymentResult.Response response,int expected) {
+        Assertion.isTrue(response != null && response.success && Integer.valueOf(expected).equals(response.status)
                 && Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(response.paymentVersion),
                 RPCErrorType.ErrorDataError, "Payment protocol or confirmation mismatch");
     }
@@ -2562,6 +2573,7 @@ public class PaymentService {
     // =0 代表支付失败，客户端不会consume支付，后面会重发
     // source=giftcard 福利卡绑定用户
     public Response pay3PartyReceipt(UserInfo user, String source, String receipt, String gameOrderId, String iosTransactionId) {
+        com.camelgames.PaymentDelivery.requireSource(source);
         if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)) {
             Assertion.isTrue(com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
                     RPCErrorType.ErrorDataError, "Sandbox unavailable");
@@ -2573,7 +2585,7 @@ public class PaymentService {
             if (!checkSucc) {
                 LoggerService.payError("payment receipt ProductId not match. user_id {} gameorder {}", user.getId(), gameOrderId);
                 RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
-                response.status = 2;
+                response.status = 0;
                 return response;
             }
         }
@@ -2594,7 +2606,7 @@ public class PaymentService {
                     String productId = (String) JsonUtils.fromStringToMap(originalJson).get("productId");
                     if (!checkGooglePaymentPackageProductId(user.getId(), productId, gameOrderId)) {
                         RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
-                        response.status = 2;
+                        response.status = 0;
                         response.productId = productId;
                         return response;
                     }
@@ -2615,7 +2627,7 @@ public class PaymentService {
             try {//后面onestore的服务器同时校验purchaseId和productId两个参数是否匹配，所以黑客无法通过伪造receipt的数据来进行攻击
                 if (!checkGooglePaymentPackageProductId(user.getId(), productId, developerPayload)) {
                     RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
-                    response.status = 2;
+                    response.status = 0;
                     response.productId = productId;
                     response.receipt = receipt;
                     return response;
@@ -2633,13 +2645,14 @@ public class PaymentService {
         RPCPaymentReceipt.Request receiptRequest = new RPCPaymentReceipt.Request();
         receiptRequest.receipt = receipt;
         receiptRequest.paymentVersion = RPCPaymentReceipt.VERSION;
+        receiptRequest.probe=false;
         receiptRequest.source = source;
         receiptRequest.uid = user.getId();
         receiptRequest.channel = user.getLoginChannel();
 
         RPCPaymentReceipt.Response receiptResult = null;
         if (source.equals("onestore")) {
-            receiptResult = callOnestorePaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
+            receiptResult = verifiedChannelRequest(receiptRequest,true);
             requireReceiptVersion(receiptResult);
         } else if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)) {
             if (StringUtil.isNullOrTrimEmpty(receiptRequest.receipt)) {
@@ -2673,14 +2686,14 @@ public class PaymentService {
                     receiptRequest.iosType = 1;
                 }
             }
-            receiptResult = callPaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
+            receiptResult = verifiedChannelRequest(receiptRequest,false);
             requireReceiptVersion(receiptResult);
         }
         LoggerService.payError("payment receipt return result! userId=" + user.getId() + ", result=" + receiptResult);
         if (source.startsWith("amazon")) {
             if (!checkGooglePaymentPackageProductId(user.getId(), receiptResult.result.itemId, gameOrderId)) {
                 RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
-                response.status = 2;
+                response.status = 0;
                 response.productId = receiptResult.result.itemId;
                 return response;
             }
@@ -2700,8 +2713,23 @@ public class PaymentService {
         return response;
     }
     
+    private RPCPaymentReceipt.Response verifiedChannelRequest(RPCPaymentReceipt.Request body,boolean onestore) {
+        com.camelgames.PaymentDelivery.requireExternal();
+        RPCPaymentReceipt.Request probe=new RPCPaymentReceipt.Request();
+        probe.paymentVersion=RPCPaymentReceipt.VERSION;
+        probe.probe=true;
+        RPCPaymentReceipt.Response ready=onestore ? callOnestorePaymentServer(probe,RPCPaymentReceipt.Response.class)
+                : callPaymentServer(probe,RPCPaymentReceipt.Response.class);
+        Assertion.isTrue(ready!=null && ready.success && ready.result==null
+                && Integer.valueOf(RPCPaymentReceipt.VERSION).equals(ready.paymentVersion)
+                && Integer.valueOf(RPCPaymentReceipt.READY).equals(ready.probeStatus),
+                RPCErrorType.ErrorDataError,"Unsupported payment receipt protocol");
+        return onestore ? callOnestorePaymentServer(body,RPCPaymentReceipt.Response.class)
+                : callPaymentServer(body,RPCPaymentReceipt.Response.class);
+    }
+
     private void requireReceiptVersion(RPCPaymentReceipt.Response response) {
-        Assertion.isTrue(response!=null && response.success && response.result!=null
+        Assertion.isTrue(response!=null && response.success && response.result!=null && response.probeStatus==null
                 && Integer.valueOf(RPCPaymentReceipt.VERSION).equals(response.paymentVersion),
                 RPCErrorType.ErrorDataError, "Unsupported payment receipt protocol");
     }
@@ -2963,6 +2991,7 @@ public class PaymentService {
     }
 
     public Response processReceiptResult(UserInfo user, String source, String receipt, RPCPaymentReceipt.Response receiptResult, String gameOrderId, Map<GlobalType, Integer> oldAOZCoinMap, String invitationCode) {
+        com.camelgames.PaymentDelivery.requireSource(source);
         RPCPay3PartyReceipt.Response response = new RPCPay3PartyReceipt.Response();
         Assertion.isTrue(!com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 || com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
@@ -3010,7 +3039,7 @@ public class PaymentService {
                 String sha = HexUtil.toHexString(Coder.encryptSHA256(String.valueOf(user.getId()).getBytes(StandardCharsets.UTF_8)));
                 if (!sha.equals(receiptResult.result.userIdSha256)) {
                     createExceptionOrder(0, user.getId(), receiptResult.result.userIdSha256, sourceOrderId, 0);
-                    response.status = 2;
+                    response.status = 0;
                     response.productId = productId;
                     return response;
                 }
@@ -3026,6 +3055,21 @@ public class PaymentService {
         if (order.getStatus()==2 || order.getStatus()==3 || order.getStatus()==-3) {
             Assertion.isTrue(source.equals(order.getSource()) && sourceOrderId.equals(order.getSourceOrderId())
                     && confirmedLocally(order),RPCErrorType.ErrorDataError,"Receipt conflict");
+            if (!"sandbox_test".equals(source)) {
+                ViewPaymentResult proof=new ViewPaymentResult();
+                proof.userId=user.getId();
+                proof.gid=order.getGid();
+                proof.paymentChannel=order.getPaymentChannel();
+                proof.sourceOrderId=sourceOrderId;
+                proof.source=source;
+                proof.gameOrderId=gameOrderId;
+                proof.serverId=ConstantConfig.server_id;
+                proof.purchaseKind=order.getStatus()==-3?"gm":order.getStatus()==2?"store":
+                        "giftcard".equals(source)?"gift":"store-test";
+                proof.freeMojo=order.getStatus()==-3?-3:order.getStatus()==2?0:"giftcard".equals(source)?-2:-1;
+                proof.verifyFundOnly=true;
+                paymentServerLog(proof);
+            }
             response.status=1;
             response.gameOrderId=gameOrderId;
             response.gid=order.getGid();
@@ -3241,7 +3285,7 @@ public class PaymentService {
 
         response.gid = order.getGid();
         if (order.getStatus() == 2) {
-            response.status = 2;
+            response.status = 0;
             response.productId = productId;
             return response;
         } else {
@@ -3290,7 +3334,7 @@ public class PaymentService {
         if (newStatus != 1) {
             Assertion.isTrue(order.getPaymentType() != PaymentType.fund, RPCErrorType.ErrorDataError, "Fund receipt not confirmed");
             LoggerService.payError("3rd receipt, payment server logerror!userid {}, sourceOrderId {}, receipt {}, gid {}", user.getId(), sourceOrderId, receipt, order.getGid());
-            response.status = 2;
+            response.status = 0;
             response.productId = productId;
 
             RewardLog rewardLog = new RewardLog(order.getGid(), ConstantConfig.server_id, sourceOrderId, order.getOrderId(), source, productId);
@@ -3793,6 +3837,7 @@ public class PaymentService {
     }
 
     public RPCGMAddPayment.Response gmAddPaymend(UserInfo user, String source, float currencyAmount, String sourceOrderId, String gameOrderId) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Map<GlobalType, Integer> aozCoinMap = user.getAOZCoinMap();
         Assertion.isTrue(!com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 || com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.isEnabled(),
@@ -4095,6 +4140,7 @@ public class PaymentService {
     }
 
     public String getAlipaySignData2019(PaymentOrder order) {
+        com.camelgames.PaymentDelivery.requireExternal();
         AlipayTradeAppPayRequest request = new AlipayTradeAppPayRequest();
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
         AlipayTradeAppPayModel model = new AlipayTradeAppPayModel();

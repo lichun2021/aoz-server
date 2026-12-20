@@ -94,25 +94,7 @@ public class MysqlStorageProvider {
     }
 
     public static void startDBToolConnection(JdbcDBTool jdbcDbTool) {
-        try {
-            Connection conn = jdbcDbTool.getJdbcTemplate().getDataSource().getConnection();
-            if (conn.getAutoCommit()) {
-                conn.setAutoCommit(false);
-            }
-            if (conn.getTransactionIsolation() != Connection.TRANSACTION_READ_COMMITTED) {
-                conn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
-            }
-            ConnectionHolder connectionHolder = new ConnectionHolder(conn);
-            if (TransactionSynchronizationManager.hasResource(jdbcDbTool.getJdbcTemplate().getDataSource())) {
-                TransactionSynchronizationManager.unbindResource(jdbcDbTool.getJdbcTemplate().getDataSource());
-            }
-
-            TransactionSynchronizationManager.bindResource(jdbcDbTool.getJdbcTemplate().getDataSource(), connectionHolder);
-        } catch (Exception e) {
-            String dataSourceInfo = getDataSourceDebugInfo(jdbcDbTool.getJdbcTemplate().getDataSource());
-            LoggerService.error("begin transaction failed,source=" + dataSourceInfo, e);
-            throw new RuntimeException("dataSource=" + dataSourceInfo, e);
-        }
+        jdbcDbTool.beginTransaction();
     }
 
     private static String getDataSourceDebugInfo(DataSource dataSource) {

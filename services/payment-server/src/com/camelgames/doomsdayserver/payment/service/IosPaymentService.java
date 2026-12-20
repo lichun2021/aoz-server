@@ -126,6 +126,7 @@ public class IosPaymentService {
 
     //如果是cn用户使用国际包支付将出现丢单,这种情况不予处理
     public ServerResponseData getTransactionInfo(String transactionId, int iosType, long userId) throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         IosVerifyConfig config = getIosConfig(iosType);
         if (config == null) {
             LoggerService.error("can not find ios bundle type {},{},{}", iosType, transactionId, userId, new RuntimeException());
@@ -148,6 +149,7 @@ public class IosPaymentService {
     }
 
     public List<ServerResponseData> lookupOrderInfo(String transactionId, int iosType) throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         IosVerifyConfig config = getIosConfig(iosType);
         if (config == null) {
             LoggerService.error("can not find ios bundle type {},{}", iosType, transactionId, new RuntimeException());

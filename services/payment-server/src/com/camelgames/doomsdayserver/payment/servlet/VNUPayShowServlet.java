@@ -35,6 +35,11 @@ public class VNUPayShowServlet extends HttpServlet {
     }
 
     public void doGet(HttpServletRequest pRequest, HttpServletResponse pResponse) throws IOException, ServletException {
+        if (!com.camelgames.PaymentDelivery.external()) {
+            pResponse.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            pResponse.getWriter().print("FAIL");
+            return;
+        }
         RequestContext context = RequestContext.newInstance();
         context.setHttpRequest(pRequest);
         InputStream is = null;

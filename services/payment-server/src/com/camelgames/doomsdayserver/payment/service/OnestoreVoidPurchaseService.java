@@ -36,6 +36,7 @@ public class OnestoreVoidPurchaseService {
 
 
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         if (ConstantConfig.is_main_server) {
             voidedPurchaseCache.setMaxCapacity(10000);
             Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(new Runnable() {

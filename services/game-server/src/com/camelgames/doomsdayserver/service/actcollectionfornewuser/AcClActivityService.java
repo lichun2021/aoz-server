@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf;
+import com.camelgames.doomsdayserver.service.activity.OpeningCatalog;
 import com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger;
 
 import com.camelgames.Assertion;
@@ -153,6 +154,7 @@ public class AcClActivityService {
      */
     public UserAcClTaskAct getOrCreateUserConnectLineAct(long userId, AcClActivityConf actConf) {
         if (!open(actConf)) return null;
+        JdbcTemplate db = lockOwner(userId);
         UserAcClTaskAct userAct = getUserConnectLineAct(userId, actConf);
         if (userAct != null) {
             // A permanent queue is advanced by its purchase event, never retrospectively on login.
@@ -161,8 +163,7 @@ public class AcClActivityService {
         }
         if (!open(actConf)) return null;
         ActivityBaseConf base = actConf.getBase();
-        JdbcTemplate db = OpeningEventLedger.transaction(userId);
-        if (!open(actConf) || AcClActivityManager.instance.getCurrentConf()!=actConf) return null;
+        if (!liveVersion(actConf) || hasFragments(db,userId,base.getId())) return null;
         userAct = new UserAcClTaskAct();
         userAct.setUserId(userId);
         userAct.setCurStage(1);
@@ -214,13 +215,14 @@ public class AcClActivityService {
         }
 
         requireActive(userAct, actConf);
+        Assertion.isTrue(liveVersion(actConf),RPCErrorType.ErrorDataError,"Participation changed");
         this.storageManager.create(userAct);
         db.update("INSERT INTO opening_link_binding(task_id,user_id,activity_id,start_sec,begin_sec,end_sec,config_xml)"
                 + " VALUES(?,?,?,?,?,?,?)",new Object[]{userAct.getId(),userId,base.getId(),userAct.getStart(),
                         base.getBeginTime(),base.getEndTime(),base.getXml().asXML()});
 
-        //初始化一下line数据
-        getOrCreateUserConnectLineLine(userId, actConf);
+        // Creation is allowed only for a fresh three-row set in this transaction.
+        createNewLine(userId,actConf);
 
         return userAct;
     }
@@ -265,12 +267,18 @@ public class AcClActivityService {
     }
 
     public UserAcClLineData getOrCreateUserConnectLineLine(long userId, AcClActivityConf actConf) {
-        List<UserAcClLineData> userLines = storageManager.query(UserAcClLineData.class, userId);
-        for (UserAcClLineData l : userLines) {
-            if (l.getActId() == actConf.getBase().getId()) {
-                return l;
-            }
-        }
+        lockOwner(userId);
+        UserAcClTaskAct task=getUserConnectLineAct(userId,actConf);
+        AcClActivityConf original=originalPeriod(task);
+        Assertion.isTrue(active(task,original) && stillActive(original)
+                && OpeningCatalog.sameVersion(original.getBase(),actConf.getBase()),
+                RPCErrorType.ErrorDataError,"Incomplete participation");
+        UserAcClLineData line=getUserConnectLineLine(userId,original);
+        Assertion.notNull(line,RPCErrorType.ErrorDataError,"Unbound line");
+        return line;
+    }
+
+    private UserAcClLineData createNewLine(long userId, AcClActivityConf actConf) {
         UserAcClLineData userLineData = new UserAcClLineData();
         userLineData.setUserId(userId);
         List<Integer> lineDatas = Lists.newArrayList();
@@ -339,7 +347,7 @@ public class AcClActivityService {
 
     private static void requireActive(UserAcClTaskAct task, AcClActivityConf conf) {
         AcClActivityConf current=AcClActivityManager.instance.getCurrentConf();
-        Assertion.isTrue(active(task,conf) && current!=null && current.getBase().getId().equals(conf.getBase().getId()),
+        Assertion.isTrue(active(task,conf) && open(current) && OpeningCatalog.samePeriod(current.getBase(),conf.getBase()),
                 RPCErrorType.ErrorDataError,"Connect activity expired");
     }
 
@@ -358,14 +366,38 @@ public class AcClActivityService {
         return task;
     }
 
+    private boolean liveVersion(AcClActivityConf candidate) {
+        AcClActivityConf current=AcClActivityManager.instance.getCurrentConf();
+        return open(candidate) && open(current) && OpeningCatalog.sameVersion(candidate.getBase(),current.getBase());
+    }
+
+    private boolean hasFragments(JdbcTemplate db,long uid,long period) {
+        return db.queryForInt("SELECT EXISTS(SELECT 1 FROM user_accl_line_data WHERE user_id=? AND act_id=?)"
+                + " OR EXISTS(SELECT 1 FROM opening_link_binding WHERE user_id=? AND activity_id=?)"
+                + " OR EXISTS(SELECT 1 FROM opening_event_claim WHERE user_id=? AND activity_id=? AND reward_kind IN ('star','task'))",
+                new Object[]{uid,period,uid,period,uid,period})!=0;
+    }
+
     // No inference from the current activity, last-modified timestamp or another participant.
     private AcClActivityConf originalPeriod(UserAcClTaskAct task) {
+        if (task==null) return null;
         List<AcClActivityConf> rows = storageManager.getDbTool().getJdbcTemplate().query(
                 "SELECT begin_sec,end_sec,config_xml FROM opening_link_binding WHERE task_id=? AND user_id=?"
-                + " AND activity_id=? AND start_sec=?",
-                new Object[]{task.getId(),task.getUserId(),task.getActId(),task.getStart()},
-                (RowMapper)(rs,i) -> new AcClActivityConf(ActivityBaseConf.snapshot(task.getActId(),
-                    GameEnums.ActivityType.ConnectLineForActCollections,rs.getInt(1),rs.getInt(2),rs.getString(3))));
+                + " AND activity_id=? AND start_sec=? AND begin_sec<=start_sec AND end_sec>=?"
+                + " AND EXISTS(SELECT 1 FROM user_accl_line_data l WHERE l.user_id=opening_link_binding.user_id"
+                + " AND l.act_id=opening_link_binding.activity_id)",
+                new Object[]{task.getId(),task.getUserId(),task.getActId(),task.getStart(),task.getEnd()},
+                (RowMapper)(rs,i) -> {
+                    int start=rs.getInt(1), end=rs.getInt(2);
+                    String xml=rs.getString(3);
+                    try {
+                        return new AcClActivityConf(ActivityBaseConf.snapshot(task.getActId(),
+                                GameEnums.ActivityType.ConnectLineForActCollections,start,end,xml));
+                    } catch (RuntimeException malformed) {
+                        LoggerService.error("Invalid connect snapshot, review task {}",task.getId());
+                        return null;
+                    }
+                });
         return rows.size()==1 ? rows.get(0) : null;
     }
 
@@ -373,15 +405,15 @@ public class AcClActivityService {
         AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
         if (current == null) return null;
         UserAcClTaskAct task = getUserConnectLineAct(uid,current);
-        if (AcClActivityManager.instance.getCurrentConf()!=current) return null;
-        if (task==null) return current;
+        if (!liveVersion(current)) return null;
+        if (task==null) return hasFragments(storageManager.getDbTool().getJdbcTemplate(),uid,current.getBase().getId()) ? null : current;
         AcClActivityConf bound=originalPeriod(task);
         return open(bound) && stillActive(bound) ? bound : null;
     }
 
     private boolean stillActive(AcClActivityConf period) {
         AcClActivityConf live=AcClActivityManager.instance.getCurrentConf();
-        return open(live) && live.getBase().getId().equals(period.getBase().getId());
+        return open(live) && period!=null && OpeningCatalog.samePeriod(live.getBase(),period.getBase());
     }
 
     private JdbcTemplate lockOwner(long uid) {
@@ -482,6 +514,7 @@ public class AcClActivityService {
 
 
         UserAcClTaskAct userAct = this.getOrCreateUserConnectLineAct(userId, actConf);
+        if (userAct!=null) actConf=originalPeriod(userAct);
 
         if (!active(userAct, actConf)) {
             LoggerService.debug("act collection connect line is finished, return ");

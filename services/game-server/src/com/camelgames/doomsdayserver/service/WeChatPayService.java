@@ -54,6 +54,7 @@ public class WeChatPayService {
     private boolean openWechatPay = false;
 
     private WeChatPayService() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         wxConf = new WechatPayConf();
         wxpay = new WXPay(wxConf, SignType.MD5);
 
@@ -70,6 +71,7 @@ public class WeChatPayService {
     }
 
     public void onBootstrap() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         checkWechatPay();
 
         ScheduleEventManager.instance.submitWithFixedDelay(new ScheduleEvent() {
@@ -91,7 +93,7 @@ public class WeChatPayService {
     }
 
     public boolean isOpenWechatPay() {
-        return openWechatPay;
+        return com.camelgames.PaymentDelivery.external() && openWechatPay;
     }
 
     public WechatPayConf getOldWxConf() {
@@ -137,6 +139,7 @@ public class WeChatPayService {
      * 生成预支付订单，获取prepayId
      */
     public void getWechatPaySignData(PaymentOrder order, RPCCreatePaymentOrder.Response resp) {
+        com.camelgames.PaymentDelivery.requireExternal();
         try {
             LoggerService.debug("wechat , enter 1");
             UserInfo user = AccountService.instance.getUserInfo(order.getUserId());

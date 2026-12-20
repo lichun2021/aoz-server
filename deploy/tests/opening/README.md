@@ -35,15 +35,26 @@ Use --plain for uninterrupted SQL replay, --no-java for SQL only, or --java-only
 JVM tests on an isolated bootstrap. On Unix keep the private loopback-only namespace
 and the LocalSocket relay. The JDK 8 test JVM rejects outgoing TCP connections.
 The two-JVM tests use real MySQL storage, inventory and dual balances. External mail,
-client pushes, unrelated tips and campaign notifications are isolated. Signed callback
-tests use ephemeral test keys. Publisher and order-query transport fixtures do not
-contact the providers. JSONUnpacker uses the actual 201/202 message fields and handlers against an
-independent success_record. Lost responses are injected after that database commits.
+client pushes, unrelated tips and campaign notifications are isolated. The standalone
+test fails on any attempt to call the payment server. A separate network-denied JVM
+uses JSONUnpacker and the real internal 201/202 handlers for protocol checks only.
+The internal ledger fixture is derived from an actual local purchase. No remote
+success row is inserted by hand.
+
+On Windows run python -u deploy/tests/opening/test_windows_handshake.py to inject
+temporary initial-pipe errors and verify the retry limit. This test also asserts
+that permission failures and later statements are never retried. The negative
+cases terminate only the test server created by that test.
 
 ## Migration contract
 
 Only --fresh explicitly authorizes V011/V016/V028 seed insertion on an empty
-installation. Reuse that option only to resume that recorded bootstrap. Routine
+installation. Reuse that option only to resume a recorded bootstrap with V001 or later.
+If the marker contains exactly the verified instance UUID but neither history has
+V001, first confirm the interrupted installation. Run --recover-bootstrap alone
+to repeat the fresh preflight, including residual entitlement and seed checks.
+The V001 description records this recovery and UUID. An empty or foreign marker
+always stops recovery. Routine
 runs preserve withdrawals and never install activity sets. Do not infer a new
 installation from an empty history. An old war without its original snapshot
 requires reconciliation. Never adopt the current XML for an earlier war.
@@ -84,13 +95,18 @@ not enabled by this change. Its future server-side verifier must bind the order
 to the user, product, price and period at creation and verify the provider receipt
 and unique channel order before activating and settling in the same user transaction.
 Neither an unverified historical buy flag nor the claim RPC can perform activation.
-Unbound old pending orders need separate reconciliation. VN/UPay fund sales are
-blocked. Deploy compatible framework and payment-server code together with the game
-changes under separate authorization. Remote duplicate confirmation requires the
-same receipt, source, user, product and order. Protocol version 4 is required for 201/202.
-Missing AOZ_TAIQI_SIGNING_KEY, AOZ_TAIQI_APPROVED_STATUS or AOZ_DOUYIN_SIGNING_KEY
-fail closed. The unsigned Camel servlet returns HTTP 503 pending authentication review.
-Neither a request parameter nor a PID alone identifies a verified purchase.
+The standalone default denies external orders, gift cards, token purchases and
+provider callbacks. Sandbox nodes always deny them, even with an inherited
+AOZ_PAYMENT_MODE=external. The latter setting is reserved for a separate,
+non-sandbox environment and does not authorize any release. For 201/202 version
+5 requires an explicit capability_probe marker. A successful probe returns
+100. Business status 1 requires a body and confirmed settlement.
+
+Run the read-only audits before cutover. Reconcile old unbound orders,
+orphan task/line profiles, mismatched receipts and status -3 manually.
+Preserve prior purchases and claim bits. The gift debit audit scopes
+order keys by the server suffix of the game database. A pre-ledger database
+without the debit table produces an explicit pending gift list.
 
 A checksum mismatch stops a normal run. The separate --adopt-f01 mode accepts only
 the pinned f01 manifest alongside current digests on a verified continuous ledger.

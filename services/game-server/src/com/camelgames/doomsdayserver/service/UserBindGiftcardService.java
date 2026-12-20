@@ -27,6 +27,7 @@ public class UserBindGiftcardService {
     // The activity database has its own commit boundary. A durable order key enables
     // replay after a crash and a conditional reversal after an explicit game rollback.
     public void debit(com.camelgames.doomsdayserver.bean.PaymentOrder order, String device) {
+        com.camelgames.PaymentDelivery.requireExternal();
         long uid=order.getUserId();
         long pk=order.getId();
         int server=com.camelgames.doomsdayserver.configs.ConstantConfig.server_id;

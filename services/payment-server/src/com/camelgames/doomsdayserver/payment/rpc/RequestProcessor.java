@@ -121,6 +121,14 @@ public class RequestProcessor {
     }
 
     public BaseResponseMessage processRequest(RequestContext context) {
+        try {
+            return processBound(context);
+        } finally {
+            context.clear();
+        }
+    }
+
+    private BaseResponseMessage processBound(RequestContext context) {
         long time = Time.nowLong();
         BaseResponseMessage responseMessage = null;
         boolean failed = false;

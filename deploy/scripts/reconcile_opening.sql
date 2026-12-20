@@ -18,6 +18,7 @@ SELECT o.user_id,k.buy_status,k.claimed_mask,
           AND LENGTH(TRIM(p.source))>0 AND LENGTH(TRIM(p.source_order_id))>0
           AND (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id)=1
           AND (SELECT COUNT(*) FROM payment_order x WHERE x.source_order_id=p.source_order_id)=1
+          AND (SELECT COUNT(*) FROM payment_record z WHERE z.game_order_id=p.order_id OR z.source_order_id=p.source_order_id)=1
           AND p.status=2 AND p.source NOT IN ('sandbox_test','giftcard') AND p.payment_channel<>'sandbox'
           AND LENGTH(TRIM(p.payment_channel))>0
           AND (SELECT COUNT(*) FROM payment_record r WHERE r.user_id=p.user_id AND (r.type=133 OR r.gid=10001))=1
@@ -26,7 +27,15 @@ SELECT o.user_id,k.buy_status,k.claimed_mask,
               AND BINARY r.source_order_id=BINARY p.source_order_id))
       AND NOT EXISTS(SELECT 1 FROM opening_event_claim c WHERE c.user_id=o.user_id AND c.activity_id=9100030
             AND (c.reward_kind<>'day' OR c.tier NOT BETWEEN 1 AND 3 OR (k.claimed_mask & (1 << (c.tier-1)))=0))
-    THEN 'preserve-evidence' ELSE 'review-unverified-flag' END AS disposition
+    THEN 'preserve-evidence'
+    WHEN k.buy_status=1 AND k.buy_time>0 AND k.claimed_mask BETWEEN 1 AND 7 AND (k.claimed_mask & 1)=1
+      AND (SELECT COUNT(*) FROM payment_order z WHERE z.user_id=k.user_id AND z.payment_type=133 AND z.status<>0)=1
+      AND EXISTS(SELECT 1 FROM payment_order p JOIN opening_event_order e ON e.order_pk=p.id
+        WHERE e.user_id=k.user_id AND p.user_id=k.user_id AND e.activity_id=9100030 AND p.gid=e.gid AND p.gid=10001
+        AND e.paid_at DIV 1000=k.buy_time AND p.payment_type=133 AND p.status=3 AND BINARY p.source='sandbox_test'
+        AND p.payment_channel='sandbox' AND BINARY p.source_order_id=BINARY CONCAT('sandbox_test_',p.order_id)
+        AND (SELECT COUNT(*) FROM payment_order z WHERE z.order_id=p.order_id OR z.source_order_id=p.source_order_id)=1)
+    THEN 'sandbox-local' ELSE 'review-unverified-flag'  END AS disposition
 FROM owners o LEFT JOIN user_first_purchase_kaidi k ON k.user_id=o.user_id;
 
 -- One disposition per owner and period. Unresolved paid orders taint all candidates for this owner.
@@ -39,7 +48,7 @@ WITH keys_to_check AS (
     UNION SELECT p.user_id,COALESCE(e.activity_id,0) FROM payment_order p
       LEFT JOIN opening_event_order e ON e.order_pk=p.id WHERE p.payment_type=3 AND p.status<>0
 ), receipts AS (
-    SELECT p.user_id,p.gid,e.activity_id,p.id
+    SELECT p.user_id,p.gid,e.activity_id,p.id,t.purchase_kind
     FROM payment_order p JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid
     JOIN opening_fund_receipt f ON f.order_pk=p.id AND f.source_order=BINARY p.source_order_id AND BINARY f.source=BINARY p.source
     JOIN opening_channel_receipt h ON h.order_pk=p.id AND h.source_order=BINARY p.source_order_id AND h.source=BINARY p.source
@@ -52,8 +61,14 @@ WITH keys_to_check AS (
       AND (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id)=1
       AND (SELECT COUNT(*) FROM payment_order x WHERE x.source_order_id=p.source_order_id)=1
       AND (SELECT COUNT(*) FROM payment_record x WHERE x.game_order_id=p.order_id)=1
-      AND ((p.status=2 AND p.source NOT IN ('sandbox_test','giftcard') AND t.purchase_kind='store')
-        OR (p.status=3 AND BINARY p.source='giftcard' AND t.purchase_kind='gift'))
+      AND (SELECT COUNT(*) FROM payment_record x WHERE x.source_order_id=p.source_order_id)=1
+      AND ((BINARY p.source IN ('google','app_store','onestore','amazon','appgallery','cnalipay','wechatpay','taiqi','douyin_pay','payflame')
+             AND ((p.status=2 AND BINARY t.purchase_kind='store') OR (p.status=3 AND BINARY t.purchase_kind='store-test')))
+        OR (p.status=3 AND BINARY p.source='sandbox_test' AND BINARY t.purchase_kind='local')
+        OR (p.status=3 AND BINARY p.source='giftcard' AND BINARY t.purchase_kind='gift'
+           AND EXISTS(SELECT 1 FROM doomsday_activity.opening_gift_debit d WHERE d.order_pk=p.id
+             AND d.server_id=CAST(SUBSTRING_INDEX(DATABASE(),'game',-1) AS UNSIGNED) AND d.user_id=p.user_id
+             AND d.amount=ROUND(p.ammount,2) AND d.amount>0 AND d.refunded=0)))
 )
 SELECT k.user_id,k.activity_id,a.gid,a.levels,
   CASE WHEN a.gid>0 AND k.activity_id>0
@@ -69,7 +84,9 @@ SELECT k.user_id,k.activity_id,a.gid,a.levels,
       =IF(COALESCE(a.levels,'')='',0,1+LENGTH(a.levels)-LENGTH(REPLACE(a.levels,',','')))
     AND NOT EXISTS (SELECT 1 FROM opening_event_claim c WHERE c.user_id=k.user_id AND c.activity_id=k.activity_id
         AND c.reward_kind='fund' AND COALESCE(FIND_IN_SET(c.tier,a.levels),0)=0)
-  THEN 'preserve-evidence' ELSE 'review-ambiguous' END AS disposition
+  THEN CASE WHEN EXISTS(SELECT 1 FROM receipts x WHERE x.user_id=k.user_id AND x.activity_id=k.activity_id
+                  AND x.purchase_kind IN ('local','store-test')) THEN 'sandbox-local' ELSE 'preserve-evidence' END
+  ELSE 'review-ambiguous' END AS disposition
 FROM keys_to_check k LEFT JOIN user_open_fund_activity a ON a.user_id=k.user_id AND a.activity_id=k.activity_id;
 
 SELECT p.id,p.user_id,p.gid,p.status,'review-unbound' AS disposition
@@ -98,7 +115,37 @@ HAVING COUNT(p.id)<>1 OR SUM(IF(p.user_id=r.user_id AND p.gid=r.gid AND p.paymen
 SELECT b.task_id,b.user_id,b.activity_id,'review-unverified-task' AS disposition
 FROM opening_link_binding b LEFT JOIN user_accl_task_act t ON t.id=b.task_id
 WHERE t.id IS NULL OR t.user_id<>b.user_id OR t.act_id<>b.activity_id OR t.start<>b.start_sec
+   OR b.begin_sec>b.start_sec OR t.end>b.end_sec OR LENGTH(TRIM(b.config_xml))=0
 UNION ALL
 SELECT t.id,t.user_id,t.act_id,'review-unbound-task' FROM user_accl_task_act t
 LEFT JOIN opening_link_binding b ON b.task_id=t.id WHERE b.task_id IS NULL;
+SELECT l.id,l.user_id,l.act_id,'review-line-only' AS disposition FROM user_accl_line_data l
+LEFT JOIN user_accl_task_act t ON t.user_id=l.user_id AND t.act_id=l.act_id WHERE t.id IS NULL
+UNION ALL
+SELECT t.id,t.user_id,t.act_id,'review-task-only' FROM user_accl_task_act t
+LEFT JOIN user_accl_line_data l ON l.user_id=t.user_id AND l.act_id=t.act_id WHERE l.id IS NULL;
+SELECT id,user_id,gid,'review-legacy-token' AS disposition FROM payment_order WHERE payment_type=3 AND status=-3;
+SELECT p.id,p.user_id,e.activity_id,'review-pending-period' AS disposition
+FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id
+LEFT JOIN opening_fund_terms t ON t.order_pk=p.id
+LEFT JOIN user_open_fund_activity a ON a.user_id=p.user_id AND a.activity_id=e.activity_id
+WHERE p.payment_type=3 AND p.status=0 AND (e.order_pk IS NULL OR e.activity_id<=0 OR NOT (p.gid<=>e.gid)
+   OR NOT (e.user_id<=>p.user_id) OR e.paid_at IS NOT NULL OR t.order_pk IS NULL OR t.user_id<>p.user_id
+   OR t.activity_id<>e.activity_id OR a.id IS NULL OR t.purchase_kind IS NOT NULL OR p.create_time IS NULL
+   OR p.create_time<1000*t.begin_sec OR p.create_time>=1000*t.end_sec OR LENGTH(t.config_xml)=0);
+WITH local_server AS (
+    SELECT CAST(SUBSTRING_INDEX(DATABASE(),'game',-1) AS UNSIGNED) AS sid
+)
+SELECT p.id,p.user_id,p.status,'review-gift-order' AS disposition
+FROM payment_order p CROSS JOIN local_server s
+LEFT JOIN doomsday_activity.opening_gift_debit d ON d.server_id=s.sid AND d.order_pk=p.id
+WHERE p.source='giftcard' AND (p.status IS NULL OR p.status<>3 OR d.order_pk IS NULL OR NOT (d.user_id<=>p.user_id)
+      OR d.refunded<>0 OR d.amount<=0 OR NOT (d.amount<=>ROUND(p.ammount,2)))
+UNION ALL
+SELECT d.order_pk,d.user_id,p.status,'review-gift-debit'
+FROM doomsday_activity.opening_gift_debit d JOIN local_server s ON s.sid=d.server_id
+LEFT JOIN payment_order p ON p.id=d.order_pk
+WHERE p.id IS NULL OR NOT (d.user_id<=>p.user_id) OR d.amount<=0 OR NOT (d.amount<=>ROUND(p.ammount,2))
+   OR NOT (((d.refunded=0 AND p.status=3 AND BINARY p.source='giftcard')
+        OR (d.refunded=1 AND p.status=0)) IS TRUE);
 ROLLBACK;

@@ -46,6 +46,7 @@ public class SubscriptionService {
     }
 
     public void init() {
+        if (!com.camelgames.PaymentDelivery.external()) return;
         Executors.newSingleThreadScheduledExecutor().scheduleWithFixedDelay(new Runnable() {
 
             @Override
@@ -112,6 +113,7 @@ public class SubscriptionService {
     }
 
     public void createSubscription(Subscription sub) {
+        com.camelgames.PaymentDelivery.requireExternal();
         dbTool.getJdbcTemplate()
                 .update("insert into subscription (user_id,source_order_id,game_order_id,product_id,buy_channel,price_currency_code,price_amount_micros,start_time,expiry_time,active,purchase_token,cancel_reason, current_order_id,payment_state,purchase_type,check_status,auto_renewing,cancel_result,linked_purchase_token,sync_time,main_order_state,new_order,amount,cancel_sync) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         new Object[] { sub.getUserId(), sub.getSourceOrderId(), sub.getGameOrderId(), sub.getProductId(), sub.getBuyChannel(), sub.getPriceCurrencyCode(), sub.getPriceAmountMicros(),
@@ -162,6 +164,7 @@ public class SubscriptionService {
     }
 
     public void createSubscription(long userId, Purchase purchase, float amount) {
+        com.camelgames.PaymentDelivery.requireExternal();
         Subscription oldsub = this.getSubscription(purchase.getDeveloperPayload(), purchase.getOrderId(), purchase.getToken());
         if (oldsub != null) {
             return;
@@ -214,6 +217,7 @@ public class SubscriptionService {
     }
 
     public AndroidPublisher getPublisher() throws FileNotFoundException, IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         GoogleCredential credential = GoogleCredential.fromStream(new FileInputStream("conf/War and Order-efc397e8169b.json")).createScoped(
                 Collections.singleton("https://www.googleapis.com/auth/androidpublisher"));
         AndroidPublisher publisher = new AndroidPublisher.Builder(Utils.getDefaultTransport(), Utils.getDefaultJsonFactory(), credential).setApplicationName("com.camelgames.superking").build();
@@ -222,11 +226,13 @@ public class SubscriptionService {
     }
 
     public Subscription checkOrderFromGoogle(Subscription sub) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         AndroidPublisher publisher = getPublisher();
         return checkOrderFromGoogle(publisher, sub);
     }
 
     public Subscription checkOrderFromGoogle(AndroidPublisher publisher, Subscription sub) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         SubscriptionPurchase subscriptionPurchase = publisher.purchases().subscriptions().get("com.camelgames.superking", sub.getProductId(), sub.getPurchaseToken()).execute();
         if (subscriptionPurchase != null) {
             LoggerService.debug("check subscription from google, user=" + sub.getUserId() + " gameOrder=" + sub.getGameOrderId() + " result:" + subscriptionPurchase.toPrettyString());
@@ -317,6 +323,7 @@ public class SubscriptionService {
     }
 
     public void cancel(AndroidPublisher publisher, Subscription sub) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         // SubscriptionPurchase subscriponPurchase =
         // publisher.purchases().subscriptions().get("com.camelgames.superking",
         // sub.getProductId(), sub.getPurchaseToken()).execute();
@@ -326,6 +333,7 @@ public class SubscriptionService {
     }
 
     public void refund(AndroidPublisher publisher, Subscription sub) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         // SubscriptionPurchase subscriponPurchase =
         // publisher.purchases().subscriptions().get("com.camelgames.superking",
         // sub.getProductId(), sub.getPurchaseToken()).execute();
@@ -335,6 +343,7 @@ public class SubscriptionService {
     }
 
     public void revoke(AndroidPublisher publisher, Subscription sub) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         // SubscriptionPurchase subscriponPurchase =
         // publisher.purchases().subscriptions().get("com.camelgames.superking",
         // sub.getProductId(), sub.getPurchaseToken()).execute();
@@ -428,6 +437,7 @@ public class SubscriptionService {
     }
 
     public void sendCancelSubscriptionNotice() {
+        com.camelgames.PaymentDelivery.requireExternal();
         @SuppressWarnings("unchecked")
         List<Subscription> subs = (List<Subscription>) dbTool.getJdbcTemplate().query("select * from subscription where active=? and cancel_sync=?  and new_order is not null ",
                 new Object[] { false, false }, new ResultSetExtractor() {

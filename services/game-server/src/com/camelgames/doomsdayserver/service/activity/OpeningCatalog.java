@@ -27,6 +27,15 @@ public final class OpeningCatalog {
     public List<HotSaleConf> items() { return Collections.unmodifiableList(items); }
     public Map<Long,ActivityBaseConf> sales() { return Collections.unmodifiableMap(sales); }
 
+    public static boolean samePeriod(ActivityBaseConf a,ActivityBaseConf b) {
+        return a!=null && b!=null && a.getId().equals(b.getId()) && a.getType()==b.getType()
+                && a.getBeginTime()==b.getBeginTime() && a.getEndTime()==b.getEndTime();
+    }
+
+    public static boolean sameVersion(ActivityBaseConf a,ActivityBaseConf b) {
+        return samePeriod(a,b) && a.getXml()!=null && b.getXml()!=null && a.getXml().asXML().equals(b.getXml().asXML());
+    }
+
     static boolean managed(ActivityType type) {
         return type == ActivityType.HotSale || type == ActivityType.OpenFund ||
                 type == ActivityType.SuperCycle || type == ActivityType.ConnectLineForActCollections;

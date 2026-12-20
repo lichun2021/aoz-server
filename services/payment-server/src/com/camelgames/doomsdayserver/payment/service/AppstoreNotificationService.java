@@ -13,6 +13,7 @@ public class AppstoreNotificationService {
 
     @SuppressWarnings("unused")
     public static void notifyOrderRefundV1(Map map, AppstoreNotifyLog log) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         String environment = (String) map.get("environment");
         boolean isSandBox = StringUtils.equals(environment, "SandBox");
         String notification_type = (String) map.get("notification_type");
@@ -56,6 +57,7 @@ public class AppstoreNotificationService {
     }
 
     public static void receiveNotificationV2(Map map) {
+        com.camelgames.PaymentDelivery.requireExternal();
     }
 
     public static class AppstoreNotifyLog {

@@ -213,6 +213,9 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCCreatePaymentOrder.Response createPaymentOrder(RequestContext context, RPCCreatePaymentOrder.Request request) {
+        if (!com.camelgames.PaymentDelivery.external() &&
+                (!com.camelgames.PaymentDelivery.local() || request==null || request.payType!=null))
+            throw RPCExceptions.error(RPCErrorType.ErrorDataError,"Only local purchases are available");
         UserInfo user = context.getUser();
         if (GSService.instance.isCNGroup(ConstantConfig.server_id)) {
             if (user.isCNIOSClientRegister() || user.isCNGoogleClientRegister()) {
@@ -760,7 +763,7 @@ public class PaymentHandler {
         boolean wechatpay = false;
         boolean alipay = false;
 
-        if (user.isCNGoogleClient() || ChannelUtil.isMaJiaChannel(user.getLoginChannel())/* aoz 先注释掉 || CNChannelManager.instance.isCN(user.getLoginChannel())
+        if (com.camelgames.PaymentDelivery.external() && (user.isCNGoogleClient() || ChannelUtil.isMaJiaChannel(user.getLoginChannel()))/* aoz 先注释掉 || CNChannelManager.instance.isCN(user.getLoginChannel())
          */) {
             if (request.payType != null) {
                 if (request.payType == 1) {
@@ -818,6 +821,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCPay3PartyReceipt.Response pay3PartyReceipt(RequestContext context, RPCPay3PartyReceipt.Request request) {
+        com.camelgames.PaymentDelivery.requireSource(request==null?null:request.source);
         UserInfo user = context.getUser();
         String source = request.source;
         String receipt = request.receipt;
@@ -893,6 +897,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCVnUpayCreatePaymentOrder.Response createVnUpayPaymentOrder(RequestContext context, RPCVnUpayCreatePaymentOrder.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserInfo user = context.getUser();
         String confKey = PaymentService.instance.getUserPaymentConfKey(user.getId(), request.gid);
         switch (PaymentConfManager.instance.getPaymentType(confKey)) {
@@ -1221,6 +1226,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation(internal = true)
     public RPCDouyinPaymentReceipt.Response douyinPayReceipt(RequestContext context, RPCDouyinPaymentReceipt.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserInfo user = AccountService.instance.getUserInfo(request.userId);
         Assertion.notNull(user, RPCErrorType.ErrorDataError, "user %d is null", request.userId);
         Assertion.isTrue(user.isLocalUser(), RPCErrorType.ErrorDataError, "user %d not local user", request.userId);
@@ -1256,6 +1262,7 @@ public class PaymentHandler {
     
     @RPCMethodAnnotation(internal = true)
     public RPCCamelPaymentReceipt.Response camelPayReceipt(RequestContext context, RPCCamelPaymentReceipt.Request request) {
+        com.camelgames.PaymentDelivery.requireExternal();
         UserInfo user = AccountService.instance.getUserInfo(request.userId);
         Assertion.notNull(user, RPCErrorType.ErrorDataError, "user %d is null", request.userId);
         Assertion.isTrue(user.isLocalUser(), RPCErrorType.ErrorDataError, "user %d not local user", request.userId);

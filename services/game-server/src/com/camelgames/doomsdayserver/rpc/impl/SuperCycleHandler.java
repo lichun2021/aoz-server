@@ -83,19 +83,9 @@ public class SuperCycleHandler {
                 if (review != null) return review;
             }
         }
-        SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
-        Assertion.notNull(conf, RPCErrorType.ErrorActivityNoExists, "No active cycle");
-        SuperCycleTime sct = SuperCycleService.instance.getCycleTime();
-        Assertion.isTrue(sct != null && sct.getNextTime() > 0, RPCErrorType.ErrorDataError, "Missing cycle time");
-        if (curWar != null) {
-            Assertion.isTrue(curWar.getCurType() != null && curWar.getCurStageInterval() != null,
-                    RPCErrorType.ErrorDataError, "No active cycle stage");
-        }
-        SuperCycleWar shown = curWar != null ? curWar : nextWar;
-        Assertion.notNull(shown, RPCErrorType.ErrorActivityNoExists, "Missing scheduled cycle");
-        SuperCycleActivityConf bound = shown.periodConfig();
-        Assertion.isTrue(bound != null && bound.getId() == conf.getId(), RPCErrorType.ErrorDataError, "Unbound cycle");
-        conf = bound;
+        SuperCycleActivityConf conf=SuperCycleActivityManager.instance.displayConfig(curWar,nextWar);
+        Assertion.notNull(conf,RPCErrorType.ErrorActivityNoExists,"No bound cycle for selected week");
+        SuperCycleTime sct=SuperCycleService.instance.getCycleTime();
         AllianceInfo allianceInfo = AllianceService.instance.getAllianceInfo(user.getAllianceId());
         JdbcDBTool crossTool = SuperCycleDbToolManager.instance.getReadDbTool();
         long now = Time.nowLong();
@@ -277,7 +267,7 @@ public class SuperCycleHandler {
         long weekStartTime = Time.mondayOfCurrentWeek(timeNow);
         int finishViewDay = SystemConfigService.instance.getSuperCycleFinishViewDay();
         long finishViewEndTime = weekStartTime + finishViewDay * Time.Day;
-        if (timeNow > finishViewEndTime) {
+        if (timeNow >= finishViewEndTime) {
             return null;
         }
         RPCQuerySuperCycleInfo.Response resp = new RPCQuerySuperCycleInfo.Response();

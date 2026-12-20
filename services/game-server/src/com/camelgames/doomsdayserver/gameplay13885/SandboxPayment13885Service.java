@@ -45,7 +45,7 @@ public class SandboxPayment13885Service {
     public static final String SANDBOX_SOURCE = "sandbox_test";
 
     public static boolean isEnabled() {
-        return "sandbox".equals(System.getenv("AOZ_ENVIRONMENT")) && Boolean.getBoolean("aoz.sandbox.pay");
+        return com.camelgames.PaymentDelivery.local();
     }
 
     private static void requireSandbox() {

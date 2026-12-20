@@ -57,10 +57,18 @@ def run_java(work, q, result):
     cp=os.pathsep.join([os.environ['TEST_CP'],str(GAME/'target/classes')])
     opts=['-encoding','UTF-8','-XDignore.symbol.file','-cp',cp,'-d',str(work)]
     sp.run(['javac',*opts,*map(str,HERE.glob('*.java'))],check=True)
-    env=dict(os.environ,AOZ_ENVIRONMENT='sandbox',OPENING_PIPE=result[1],OPENING_UUID=result[3])
+    env=dict(os.environ,AOZ_ENVIRONMENT='sandbox',AOZ_PAYMENT_MODE='standalone',OPENING_PIPE=result[1],OPENING_UUID=result[3])
     cmd=['java','-ea','-Dfile.encoding=UTF-8','-cp',str(work)+os.pathsep+cp,'OpeningTest',str(GAME/'conf/params.xml'),result[3]]
     run=sp.run(cmd,cwd=work,env=env,timeout=240)
     assert run.returncode==0,run.returncode
+    audit=q("USE doomsday_game1;"+(ROOT/'deploy/scripts/reconcile_opening.sql').read_text())
+    assert '70001\t1\t1\tsandbox-local' in audit and '70004\t9100028\t700\t4\tsandbox-local' in audit
+    assert 'review-legacy-token' in audit and '75011\t9100028\t700\t4\treview-ambiguous' in audit
+    print("readback 3100/1032 local sandbox classified separately; previous -3 quarantined")
+    # No external provider calls. This process can only test the internal protocol in memory.
+    cmd[-2]='protocol'
+    protocol_env=dict(env,AOZ_ENVIRONMENT='offline-protocol',AOZ_PAYMENT_MODE='external')
+    assert sp.run(cmd,cwd=work,env=protocol_env,timeout=75).returncode==0
 
 
 def run_case(stock, work, plain):
@@ -179,6 +187,16 @@ def suite(stock, work, plain, q, env, result):
     def reject(reason,*args,settings=env):
         result=runner(*args,ok=False,settings=settings)
         assert reason in result.stderr,(reason,result.stderr)
+    def writable(*mode):
+        for name,col,typ in [('item_info','gid','INT'), ('item_info','count','INT'),
+                             ('user_hotsale','bought_count','INT'), ('payment_record','type','INT'),
+                             ('payment_record','source','VARCHAR(45)'),('user_accl_task_act','cur_stage','INT'),
+                             ('user_accl_line_data','star_num','INT')]:
+            q(f"USE doomsday_game1; RENAME TABLE {name} TO original_test_table; CREATE TABLE {name} LIKE original_test_table; "
+              f"ALTER TABLE {name} MODIFY {col} {typ} GENERATED ALWAYS AS (1) STORED NOT NULL")
+            reject(name+'.'+col+' type/writable',*mode)
+            q(f"USE doomsday_game1; DROP TABLE {name}; RENAME TABLE original_test_table TO {name}")
+        print('generated business fields blocked',mode or 'skip')
     if stock:
         reject('missing or non-InnoDB',settings=dict(env,AOZ_V010_DISABLED=''))
         reject("nonempty","--fresh")
@@ -229,7 +247,15 @@ def suite(stock, work, plain, q, env, result):
     for mode in [(),('--fresh',)]: reject('incomplete empty bootstrap',*mode)
     q("INSERT INTO doomsday_game1.aoz_bootstrap VALUES('other')")
     for mode in [(),('--fresh',)]: reject('invalid or incomplete bootstrap',*mode)
+    reject("invalid or incomplete bootstrap","--recover-bootstrap")
     q("DROP TABLE doomsday_game1.aoz_bootstrap")
+    reject("recovery requires bootstrap","--recover-bootstrap")
+    ddl9=next((ROOT/'deploy/sql').glob('V009*')).read_text().split('INSERT IGNORE')[0]
+    q("USE doomsday_game1;"+ddl9+"INSERT INTO user_first_purchase_kaidi VALUES(777,1,1,1,1)")
+    reject("residual entitlement","--fresh")
+    assert q("SELECT claimed_mask FROM doomsday_game1.user_first_purchase_kaidi")=='1'
+    q("DROP TABLE doomsday_game1.user_first_purchase_kaidi")
+    writable('--fresh')
     for table in ('payment_record','kingdom_log'):
         q(f"RENAME TABLE doomsday_game1.{table} TO doomsday_game1.missing")
         reject('missing or non-InnoDB')
@@ -281,9 +307,16 @@ def suite(stock, work, plain, q, env, result):
         return
     q("""CREATE TRIGGER doomsday_activity.fail11 BEFORE INSERT ON doomsday_activity.activity_server
     FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='interrupted';""")
-    reject("1644","--fresh")
+    q("CREATE TABLE doomsday_game1.aoz_bootstrap(server_uuid CHAR(36) PRIMARY KEY) ENGINE=InnoDB AS SELECT @@server_uuid AS server_uuid")
+    for mode in [(),('--fresh',)]: reject('invalid or incomplete bootstrap',*mode)
+    reject("1644","--recover-bootstrap")
+    assert q("SELECT description LIKE 'recovered-before-V001 %' FROM doomsday_game1.schema_migrations WHERE version='V001'")=='1'
+    reject("recovery requires bootstrap","--recover-bootstrap")
+    print("verified pre-V001 recovery audited and non-repeatable")
     assert q("SELECT count(*) FROM doomsday_game1.schema_migrations WHERE version='V011'")=='0'
     assert q('SELECT count(*) FROM doomsday_activity.activity_type_weight')==('2' if stock else '0')
+    # V009 exists but there is no V031 ledger at this point.
+    q('USE doomsday_game1;'+(ROOT/'deploy/scripts/reconcile_preledger.sql').read_text())
     q('DROP TRIGGER doomsday_activity.fail11')
     for version in ('V016','V028'):
         q(f"""USE doomsday_game1;
@@ -323,6 +356,7 @@ def suite(stock, work, plain, q, env, result):
         xml=bytes.fromhex(q('select hex(xml_data) from doomsday_activity.activity_data where activity_id='+str(key)))
         ET.fromstring(xml)
         (work/(str(key)+'.xml')).write_bytes(xml)
+    writable()
     def alter(sql):
         q('USE doomsday_game1;'+sql)
     for table,key in [('user_accl_line_data','act_id'),('user_accl_task_act','act_id'),('user_open_fund_activity','activity_id')]:
@@ -330,6 +364,19 @@ def suite(stock, work, plain, q, env, result):
         reject('unique key mismatch')
         alter(f'ALTER TABLE {table} DROP KEY uq_opening_period, ADD UNIQUE uq_opening_period(user_id,{key})')
         runner()
+    current=(work/'9100029.xml').read_bytes()
+    historical=current.replace(b'<user_max_level>41',b'<user_max_level>40')
+    wars='doomsday_cross_kingdom_war.super_cycle_war'
+    for key,document in [(2001,historical),(2002,current),(2003,b'<bad/>'),(2004,current)]:
+        alter(f"INSERT INTO {wars}(id,week_start_time,opening_activity_id,opening_config) VALUES({key},1,9100029,0x{document.hex()})")
+        if key!=2004:
+            alter(f"INSERT INTO {wars}_realm(war_id,server_id) VALUES({key},1)")
+    captured=snapshot()
+    logs=runner().stdout
+    assert logs.count('review historical cycle')==2 and 'cycle 2003' in logs and 'cycle 2004' in logs
+    assert snapshot()==captured
+    print('historical upper 40/41 accepted, bad XML and no realm reviewed, no mutation')
+    alter(f"DELETE FROM {wars}_realm WHERE war_id BETWEEN 2001 AND 2004; DELETE FROM {wars} WHERE id BETWEEN 2001 AND 2004")
     alter("ALTER TABLE item_info DROP INDEX uq_item_stack, ADD UNIQUE KEY uq_item_stack(user_id,gid,level,((gid+1)))")
     reject('invalid key position')
     alter("ALTER TABLE item_info DROP INDEX uq_item_stack, ADD UNIQUE KEY uq_item_stack(user_id,gid,level)")
@@ -389,6 +436,7 @@ def suite(stock, work, plain, q, env, result):
     alter("ALTER TABLE item_info DROP INDEX uq_item_stack, ADD UNIQUE KEY uq_item_stack(user_id,gid,level,((gid+1)))")
     reject('invalid key position','--baseline','V028')
     alter("ALTER TABLE item_info DROP INDEX uq_item_stack, ADD UNIQUE KEY uq_item_stack(user_id,gid,level)")
+    writable('--baseline','V028')
     runner('--baseline','V028')
     for version in ('V028','V029','V030'):
         alter("INSERT INTO super_cycle_war_batch_operation(war_id,user_id,alliance_id,server_id,city_lvl) VALUES(9000,1,0,1,1)")
@@ -431,26 +479,46 @@ def suite(stock, work, plain, q, env, result):
     INSERT INTO opening_channel_receipt VALUES('rc956',956,'google');
     INSERT INTO opening_fund_receipt VALUES('rc956','google',956);
     INSERT INTO opening_fund_terms VALUES(956,956,46,1,5,'<fixture/>','store');""")
+    alter("""INSERT INTO user_accl_line_data(user_id,act_id) VALUES(961,9100027);
+    INSERT INTO user_accl_task_act(user_id,act_id) VALUES(962,9100027);
+    INSERT INTO user_first_purchase_kaidi VALUES(963,0,33,0,1),(964,1,100,1,1);
+    INSERT INTO payment_order(id,user_id,gid,order_id,payment_type,status,source,source_order_id,create_time,ammount,payment_channel) VALUES
+    (964,964,10001,'local',133,3,'sandbox_test','sandbox_test_local',100000,0.99,'sandbox'),
+    (965,965,700,'wrong',3,2,'google','receipt965',1002,2,'test'),
+    (966,966,700,'no-terms',3,0,NULL,NULL,1000,2,'test'),
+    (967,967,700,'wrong-period',3,0,NULL,NULL,1000,2,'test'),
+    (968,968,700,'token',3,-3,'payflame','receipt968',1002,2,'test'),
+    (969,969,700,'refunded',3,3,'giftcard','receipt969',1002,2,'test'),
+    (970,970,700,'amount',3,3,'giftcard','receipt970',1002,2,'test'),
+    (971,971,700,'wrong-user',3,3,'giftcard','receipt971',1002,2,'test'),
+    (972,972,700,'wrong-server',3,3,'giftcard','receipt972',1002,2,'test');
+    INSERT INTO payment_record(user_id,gid,type,game_order_id) VALUES(999,701,3,'wrong');
+    INSERT INTO opening_event_order(order_pk,user_id,activity_id,gid,paid_at) VALUES(964,964,9100030,10001,100000),
+        (966,966,46,700,NULL),(967,967,46,700,NULL);
+    INSERT INTO opening_fund_terms VALUES(967,967,47,1,10,'<xml/>',NULL);
+    INSERT INTO doomsday_activity.opening_gift_debit VALUES(1,969,969,1,2,1),(1,970,970,1,3,0),
+      (1,971,999,1,2,0),(2,972,972,1,2,0),(1,973,973,1,2,0);""")
     snap=snapshot()
     legacy_audit=(ROOT/'deploy/scripts/reconcile_preledger.sql').read_text()
     pre=q('USE doomsday_game1;'+legacy_audit)
     assert 'review-unbound-flag' in pre and 'review-ambiguous-order-number' in pre
     resultset=q('USE doomsday_game1;'+audit)
     assert 'review-unverified-flag' in resultset and 'review-unbound' in resultset and snapshot()==snap
-    assert 'review-unmatched-record' in resultset
+    assert 'review-unmatched-record' in resultset and 'review-owner-product' in pre
+    for records in (pre,resultset):
+        for tag in ['review-line-only','review-task-only','review-legacy-token','review-gift-debit','review-gift-order']:
+            assert tag in records,tag
+        assert records.count('review-gift-order')==5 and records.count('review-gift-debit')==4
+        assert '963\t0\t' in records
+    assert resultset.count('review-pending-period')==2 and '964\t1\t1\tsandbox-local' in resultset
+    print("audit orphan line/task, time-only 3100, owner/product, legacy -3, pending periods, gifts both directions OK")
     assert resultset.count('preserve-evidence')==1 and '956\t46\t700\t4\tpreserve-evidence' in resultset,resultset
     assert '958\treview-orphan-binding' in resultset and '957\t47\t' in resultset
     assert '952\t0\t1\treview-unverified-flag' in resultset and '955\t45\t700\t4\treview-ambiguous' in resultset
     print('audit cases',resultset.replace('\n',' | '))
     alter("INSERT INTO payment_order(user_id,gid,payment_type,status,order_id) VALUES(956,700,3,3,'mixed')")
     assert 'preserve-evidence' not in q('USE doomsday_game1;'+audit)
-    alter("""DELETE FROM opening_channel_receipt WHERE order_pk=956; DELETE FROM opening_fund_terms WHERE order_pk=956; DELETE FROM opening_fund_receipt WHERE order_pk=956;
-    DELETE FROM opening_event_order WHERE user_id BETWEEN 951 AND 958; DELETE FROM opening_event_claim WHERE user_id BETWEEN 951 AND 958;
-    DELETE FROM user_open_fund_activity WHERE user_id BETWEEN 951 AND 958; DELETE FROM payment_record WHERE user_id BETWEEN 951 AND 958;
-    DELETE FROM user_first_purchase_kaidi WHERE user_id BETWEEN 951 AND 958; DELETE FROM payment_order WHERE user_id BETWEEN 951 AND 958""")
     print("read-only audit identical",digest(snap))
-    if not args.no_java:
-        run_java(work, q, result)
 
 
 parser=argparse.ArgumentParser()
@@ -458,7 +526,13 @@ parser.add_argument('--plain',action='store_true',help='two complete uninterrupt
 parser.add_argument('--no-java',action='store_true')
 parser.add_argument('--java-only',action='store_true')
 args=parser.parse_args()
-for stock in ((False,) if args.java_only else (False, True)):
+# Keep audit counterexamples intact until the temporary process exits. The real RPC
+# harness starts on its own bootstrap, never sharing a database with these fixtures.
+cases=[] if args.java_only else [(False,False),(True,False)]
+if not args.no_java and not args.plain:
+    cases.append((False,True))
+for stock,java_only in cases:
+    args.java_only=java_only
     if os.name == 'nt':
         from windows_mysql import instance
         with instance() as (work,env,q):

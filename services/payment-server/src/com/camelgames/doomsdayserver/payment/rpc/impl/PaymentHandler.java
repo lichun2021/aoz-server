@@ -46,6 +46,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCPaymentUserAOZCoinLog.Response paymentUserFlameLog(RequestContext context, RPCPaymentUserAOZCoinLog.Request request) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
 
         if (request.list != null) {
             for (ViewUserAOZCoinLog l : request.list) {
@@ -78,7 +79,17 @@ public class PaymentHandler {
     public RPCPaymentReceipt.Response payFrom3PartyReceipt(RequestContext context, RPCPaymentReceipt.Request request) throws IOException {
         RPCPaymentReceipt.Response response = new RPCPaymentReceipt.Response();
         response.paymentVersion=RPCPaymentReceipt.VERSION;
-        if (!Integer.valueOf(RPCPaymentReceipt.VERSION).equals(request.paymentVersion)) return response;
+        if (request==null || !Integer.valueOf(RPCPaymentReceipt.VERSION).equals(request.paymentVersion))
+            throw com.camelgames.rpc.RPCExceptions.error(com.camelgames.rpc.RPCErrorType.ErrorDataError);
+        com.camelgames.PaymentDelivery.requireExternal();
+        if (Boolean.TRUE.equals(request.probe) && request.receipt==null && request.source==null && request.uid==null
+                && request.iosTransactionId==null && request.channel==null && request.gameOrderId==null) {
+            response.probeStatus=RPCPaymentReceipt.READY;
+            return response;
+        }
+        if (!Boolean.FALSE.equals(request.probe) || request.uid==null || request.uid<=0 ||
+                request.receipt==null || request.source==null)
+            throw com.camelgames.rpc.RPCExceptions.error(com.camelgames.rpc.RPCErrorType.ErrorDataError);
         response.result = PaymentService.instance
                 .manager3PartyReceipt(request.source, request.receipt, request.uid, request.isSubscripon, request.amount, request.channel, request.iosTransactionId, request.iosType).toView();
         PaymentService.instance.bindReceiptKind(request.source,request.uid,response.result);
@@ -87,6 +98,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCSuccessRecordFlameRefund.Response RPCPaymentRefundFlameLog(RequestContext context, RPCSuccessRecordFlameRefund.Request request) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         for (ViewSuccessRecordFlameRefund f : request.realOrders) {
             PaymentService.instance.getDbTool().getJdbcTemplate().update(
                     "INSERT INTO `success_record_flame_refund` (`user_id`, `server_id`, `source_order_id`, `game_order_id`, `source_create_time`, `source_refund_time`, `refund_source_order_id`, `refund_game_order_id`, `refund_create_time`, `amount_new`, `record_flame`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -104,16 +116,20 @@ public class PaymentHandler {
         RPCPaymentAddPaymentResult.Response response = new RPCPaymentAddPaymentResult.Response();
         response.paymentVersion=RPCPaymentAddPaymentResult.VERSION;
         response.status=0;
-        if (Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(request.paymentVersion)) {
-            // No payment object is ever sent to a peer until this read-only probe succeeds.
-            response.status=request.paymentResult==null ? 1 :
-                    PaymentService.instance.addPaymentSuccessRecordInternal(request.paymentResult);
+        com.camelgames.PaymentDelivery.requireExternal();
+        if (request!=null && Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(request.paymentVersion)) {
+            if (Boolean.TRUE.equals(request.probe) && request.paymentResult==null) {
+                response.status=RPCPaymentAddPaymentResult.READY;
+            } else if (Boolean.FALSE.equals(request.probe) && request.paymentResult!=null) {
+                response.status=PaymentService.instance.addPaymentSuccessRecordInternal(request.paymentResult);
+            }
         }
         return response;
     }
 
     @RPCMethodAnnotation
     public RPCPaymentCheckSubscription.Response checkSubscriponInternal(RequestContext context, RPCPaymentCheckSubscription.Request request) throws IOException {
+        com.camelgames.PaymentDelivery.requireExternal();
         Subscription sub = SubscriptionService.instance.getSubscription(request.uid);
         ViewPaymentSubscripon viewSub = new ViewPaymentSubscripon();
         if (sub != null) {
@@ -146,6 +162,7 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCIOSLookupOrderInfo.Response iosLookupOrderInfo(RequestContext content, RPCIOSLookupOrderInfo.Request request) throws Exception {
+        com.camelgames.PaymentDelivery.requireExternal();
         RPCIOSLookupOrderInfo.Response response = new RPCIOSLookupOrderInfo.Response();
         List<Integer> iosTypes = IosPaymentService.instance.getIOSConfigType();
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
