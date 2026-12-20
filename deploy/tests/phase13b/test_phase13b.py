@@ -850,16 +850,178 @@ def test_prepare_runtime_env():
         assert (rel_rt / "env-conf/unrelated_dir/stay.txt").read_text(encoding="utf-8") == "UNRELATED_OK\n"
         assert (rel_rt / "data/sso/web").is_dir() and not (rel_rt / "data/sso/web").is_symlink()
 
+        # B3 Round 3: Step-2 rename failure rollback (AFTER step-1 backup/unlink succeeds, BEFORE live_target lands)
+        # Case 1: env-conf/gameserver step-2 rename failure (Path(dst) == live_target)
+        b3_s2_conf_rt = root / "b3-step2-env-conf"
+        b3_s2_conf_rt.mkdir(parents=True)
+        os.symlink(str(mock_rel), str(b3_s2_conf_rt / "current"))
+        pre.prepare_service_dirs(b3_s2_conf_rt, copy_web=False)
+        sso_conf_orig = b"SSO_CONF_STEP2_ORIG_v1\n"
+        gs_conf_orig = b"GS_CONF_STEP2_ORIG_v1\n"
+        gs_extra_orig = b"GS_EXTRA_BYTES_0123456789\x00\xff\n"
+        (b3_s2_conf_rt / "env-conf/sso/system.conf").write_bytes(sso_conf_orig)
+        (b3_s2_conf_rt / "env-conf/gameserver/system.conf").write_bytes(gs_conf_orig)
+        (b3_s2_conf_rt / "env-conf/gameserver/orig_payload.bin").write_bytes(gs_extra_orig)
+        gs_conf_live = b3_s2_conf_rt.resolve() / "env-conf" / "gameserver"
+        s2_conf_hits = {"n": 0, "step1_moved": False}
+
+        def _fail_step2_env_conf(src, dst):
+            if (
+                s2_conf_hits["n"] == 0
+                and Path(dst) == gs_conf_live
+                and Path(src).parent.name.startswith(".staging-env-conf-")
+            ):
+                assert not gs_conf_live.exists() and not gs_conf_live.is_symlink()
+                s2_conf_hits["step1_moved"] = True
+                s2_conf_hits["n"] += 1
+                raise OSError("simulated step-2 rename error on env-conf/gameserver")
+            return orig_rename(src, dst)
+
+        os.rename = _fail_step2_env_conf
+        try:
+            try:
+                pre.prepare_service_dirs(b3_s2_conf_rt, copy_web=False)
+                raise AssertionError("step-2 env-conf/gameserver rename failure should propagate")
+            except OSError as exc:
+                assert "simulated step-2 rename error on env-conf/gameserver" in str(exc)
+        finally:
+            os.rename = orig_rename
+        assert s2_conf_hits["n"] == 1 and s2_conf_hits["step1_moved"] is True
+        assert gs_conf_live.is_dir() and not gs_conf_live.is_symlink()
+        assert (gs_conf_live / "system.conf").read_bytes() == gs_conf_orig
+        assert (gs_conf_live / "orig_payload.bin").read_bytes() == gs_extra_orig
+        assert (b3_s2_conf_rt / "env-conf/sso/system.conf").read_bytes() == sso_conf_orig
+        assert not list((b3_s2_conf_rt / "env-conf").glob(".staging-*"))
+        assert not list((b3_s2_conf_rt / "env-conf").glob(".prev-*"))
+        # Subsequent clean retry must succeed
+        pre.prepare_service_dirs(b3_s2_conf_rt, copy_web=False)
+        assert (gs_conf_live / "system.conf").read_text(encoding="utf-8") == "mod=services/game-server\n"
+        assert not (gs_conf_live / "orig_payload.bin").exists()
+
+        # Case 2: copy_web=True data/gameserver/web directory step-2 rename failure (Path(dst) == live_target)
+        b3_s2_web_rt = root / "b3-step2-web-dir"
+        b3_s2_web_rt.mkdir(parents=True)
+        os.symlink(str(mock_rel), str(b3_s2_web_rt / "current"))
+        pre.prepare_service_dirs(b3_s2_web_rt, copy_web=True)
+        sso_web_orig = b"SSO_WEB_DIR_ORIG_v1\n"
+        gs_web_orig = b"GS_WEB_DIR_ORIG_v1\x00\xfe\n"
+        gs_conf_w_orig = b"GS_CONF_BEFORE_WEB_DIR_FAIL=1\n"
+        (b3_s2_web_rt / "data/sso/web/orig_sso_web.bin").write_bytes(sso_web_orig)
+        (b3_s2_web_rt / "data/gameserver/web/orig_gs_web.bin").write_bytes(gs_web_orig)
+        (b3_s2_web_rt / "env-conf/gameserver/system.conf").write_bytes(gs_conf_w_orig)
+        gs_web_live = b3_s2_web_rt.resolve() / "data" / "gameserver" / "web"
+        gs_web_marker_orig = (gs_web_live / pre.MANAGED_WEB_MARKER).read_bytes()
+        s2_web_hits = {"n": 0, "step1_moved": False}
+
+        def _fail_step2_web_dir(src, dst):
+            if (
+                s2_web_hits["n"] == 0
+                and Path(dst) == gs_web_live
+                and Path(src).parent.name.startswith(".staging-web-")
+            ):
+                assert not gs_web_live.exists() and not gs_web_live.is_symlink()
+                s2_web_hits["step1_moved"] = True
+                s2_web_hits["n"] += 1
+                raise OSError("simulated step-2 rename error on data/gameserver/web dir")
+            return orig_rename(src, dst)
+
+        os.rename = _fail_step2_web_dir
+        try:
+            try:
+                pre.prepare_service_dirs(b3_s2_web_rt, copy_web=True)
+                raise AssertionError("step-2 data/gameserver/web dir rename failure should propagate")
+            except OSError as exc:
+                assert "simulated step-2 rename error on data/gameserver/web dir" in str(exc)
+        finally:
+            os.rename = orig_rename
+        assert s2_web_hits["n"] == 1 and s2_web_hits["step1_moved"] is True
+        assert gs_web_live.is_dir() and not gs_web_live.is_symlink()
+        assert (gs_web_live / "orig_gs_web.bin").read_bytes() == gs_web_orig
+        assert (gs_web_live / pre.MANAGED_WEB_MARKER).read_bytes() == gs_web_marker_orig
+        assert (b3_s2_web_rt / "data/sso/web/orig_sso_web.bin").read_bytes() == sso_web_orig
+        assert (b3_s2_web_rt / "env-conf/gameserver/system.conf").read_bytes() == gs_conf_w_orig
+        assert not list((b3_s2_web_rt / "env-conf").glob(".staging-*"))
+        assert not list((b3_s2_web_rt / "env-conf").glob(".prev-*"))
+        assert not list((b3_s2_web_rt / "data").glob(".staging-web-*"))
+        assert not list((b3_s2_web_rt / "data").glob(".prev-web-*"))
+        # Subsequent clean retry must succeed
+        pre.prepare_service_dirs(b3_s2_web_rt, copy_web=True)
+        assert gs_web_live.is_dir() and not gs_web_live.is_symlink()
+        assert (gs_web_live / pre.MANAGED_WEB_MARKER).is_file()
+        assert not (gs_web_live / "orig_gs_web.bin").exists()
+
+        # Case 3: web symlink -> copy_web=True directory: unlink succeeds, then step-2 rename fails
+        b3_s2_sym_rt = root / "b3-step2-web-symlink"
+        b3_s2_sym_rt.mkdir(parents=True)
+        os.symlink(str(mock_rel), str(b3_s2_sym_rt / "current"))
+        pre.prepare_service_dirs(b3_s2_sym_rt, copy_web=False)
+        controlled_web_target = (root / "b3-controlled-web-target").resolve()
+        controlled_web_target.mkdir(parents=True)
+        target_sentinel_orig = b"<web>CONTROLLED_SYMLINK_TARGET_ORIG</web>\n"
+        (controlled_web_target / "sentinel.xml").write_bytes(target_sentinel_orig)
+        gs_sym_live = b3_s2_sym_rt.resolve() / "data" / "gameserver" / "web"
+        gs_sym_live.unlink()
+        expected_link_text = str(controlled_web_target)
+        os.symlink(expected_link_text, str(gs_sym_live))
+        sso_sym_before = os.readlink(str(b3_s2_sym_rt.resolve() / "data" / "sso" / "web"))
+        gs_conf_sym_orig = b"GS_CONF_BEFORE_WEB_SYM_FAIL=1\n"
+        (b3_s2_sym_rt / "env-conf/gameserver/system.conf").write_bytes(gs_conf_sym_orig)
+        s2_sym_hits = {"n": 0, "step1_unlinked": False}
+
+        def _fail_step2_web_symlink(src, dst):
+            if (
+                s2_sym_hits["n"] == 0
+                and Path(dst) == gs_sym_live
+                and Path(src).parent.name.startswith(".staging-web-")
+            ):
+                assert not gs_sym_live.exists() and not gs_sym_live.is_symlink()
+                s2_sym_hits["step1_unlinked"] = True
+                s2_sym_hits["n"] += 1
+                raise OSError("simulated step-2 rename error after web symlink unlink")
+            return orig_rename(src, dst)
+
+        os.rename = _fail_step2_web_symlink
+        try:
+            try:
+                pre.prepare_service_dirs(b3_s2_sym_rt, copy_web=True)
+                raise AssertionError("step-2 web symlink->dir rename failure should propagate")
+            except OSError as exc:
+                assert "simulated step-2 rename error after web symlink unlink" in str(exc)
+        finally:
+            os.rename = orig_rename
+        assert s2_sym_hits["n"] == 1 and s2_sym_hits["step1_unlinked"] is True
+        assert gs_sym_live.is_symlink()
+        assert os.readlink(str(gs_sym_live)) == expected_link_text
+        assert gs_sym_live.resolve() == controlled_web_target
+        assert (controlled_web_target / "sentinel.xml").read_bytes() == target_sentinel_orig
+        assert (gs_sym_live / "sentinel.xml").read_bytes() == target_sentinel_orig
+        assert (b3_s2_sym_rt.resolve() / "data" / "sso" / "web").is_symlink()
+        assert os.readlink(str(b3_s2_sym_rt.resolve() / "data" / "sso" / "web")) == sso_sym_before
+        assert (b3_s2_sym_rt / "env-conf/gameserver/system.conf").read_bytes() == gs_conf_sym_orig
+        assert not list((b3_s2_sym_rt / "env-conf").glob(".staging-*"))
+        assert not list((b3_s2_sym_rt / "env-conf").glob(".prev-*"))
+        assert not list((b3_s2_sym_rt / "data").glob(".staging-web-*"))
+        assert not list((b3_s2_sym_rt / "data").glob(".prev-web-*"))
+        # Subsequent clean retry must succeed while keeping controlled symlink target untouched
+        pre.prepare_service_dirs(b3_s2_sym_rt, copy_web=True)
+        assert gs_sym_live.is_dir() and not gs_sym_live.is_symlink()
+        assert (gs_sym_live / pre.MANAGED_WEB_MARKER).is_file()
+        assert (controlled_web_target / "sentinel.xml").read_bytes() == target_sentinel_orig
+
         # 4. MuMu 12 (10.0.2.2) alignment SQL & system.conf patcher + M2 SQL injection whitelist rejection
         sqls = pre.render_mumu_routing_sql()
         assert "http://10.0.2.2:8088/android/lz4/" in sqls["apply_sql"]
         assert "internal_ip='127.0.0.1'" in sqls["apply_sql"]
         assert "extranet_ip='10.0.2.2'" in sqls["apply_sql"]
         assert "intranet_ip='127.0.0.1'" in sqls["apply_sql"]
-        # Valid https URL accepted
+        # Valid https URL & valid IPv4/unscoped IPv6 target addresses accepted (offline parameter validation only)
         https_sqls = pre.render_mumu_routing_sql(cdn_url="https://cdn.example.com:8443/android/lz4/", ext_ip="10.0.2.2", loopback_ip="127.0.0.1")
         assert "https://cdn.example.com:8443/android/lz4/" in https_sqls["apply_sql"]
-        # M2: Injection & malformed parameter rejections
+        ipv4_sqls = pre.render_mumu_routing_sql(ext_ip="192.0.2.10", loopback_ip="127.0.0.1")
+        assert "ip='192.0.2.10'" in ipv4_sqls["apply_sql"] and "internal_ip='127.0.0.1'" in ipv4_sqls["apply_sql"]
+        ipv6_sqls = pre.render_mumu_routing_sql(ext_ip="2001:db8::1", loopback_ip="::1")
+        assert "ip='2001:db8::1'" in ipv6_sqls["apply_sql"] and "internal_ip='::1'" in ipv6_sqls["apply_sql"]
+        # M2: Injection & malformed parameter rejections (including RFC 4007 IPv6 %scope_id bypasses)
         bad_sql_kwargs = [
             {"cdn_url": "http://10.0.2.2:8088/a'; DROP TABLE bundle_config; --"},
             {"cdn_url": 'http://10.0.2.2:8088/a"b/'},
@@ -874,8 +1036,16 @@ def test_prepare_runtime_env():
             {"ext_ip": "10.0.2.2; DROP TABLE host_info;"},
             {"ext_ip": "not-an-ip.example.com"},
             {"ext_ip": " 10.0.2.2"},
+            {"ext_ip": "fe80::1%eth0'; DROP TABLE host_info;--"},
+            {"ext_ip": "fe80::1%eth0"},
+            {"ext_ip": "fe80::1%1"},
+            {"ext_ip": "::1%lo"},
             {"loopback_ip": "127.0.0.1';--"},
             {"loopback_ip": "999.0.0.1"},
+            {"loopback_ip": "fe80::1%eth0'; DROP TABLE host_info;--"},
+            {"loopback_ip": "fe80::1%eth0"},
+            {"loopback_ip": "fe80::1%1"},
+            {"loopback_ip": "::1%0"},
             {"gs_tcp_port": 0},
             {"gs_http_port": 70000},
             {"chat_tcp_port": True},
@@ -884,8 +1054,8 @@ def test_prepare_runtime_env():
             try:
                 pre.render_mumu_routing_sql(**kw)
                 raise AssertionError(f"render_mumu_routing_sql should reject {kw}")
-            except SystemExit:
-                pass
+            except SystemExit as exc:
+                assert "ENV_PREP_ERROR:" in str(exc), f"expected ENV_PREP_ERROR for {kw}, got {exc}"
         patched = pre.update_system_conf_lines(
             "mysql_url=127.0.0.1:3306\nserver_url=192.0.2.10:9722\nsso_server_url=127.0.0.1:9621\n",
             {"server_url": "10.0.2.2:9722"},

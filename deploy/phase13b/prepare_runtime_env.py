@@ -49,6 +49,7 @@ BLOCKED_FRAMEWORK_JAR_RE = re.compile(r"(?i)(^|[/\\])doomsday-(?:framework|games
 CHAT_OVERLAY_FILES = ("system.conf", "log4j.properties")
 SYSTEM_SYMLINK_ANCESTORS = {"/tmp", "/var", "/var/tmp", "/var/run", "/run", "/bin", "/sbin", "/lib", "/lib64"}
 SAFE_CDN_URL_RE = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/[A-Za-z0-9._~/-]*$")
+SAFE_IP_RE = re.compile(r"^[0-9A-Fa-f:.]+$")
 MANAGED_ENV_CONF_MARKER = ".aoz-managed-env-conf.json"
 MANAGED_WEB_MARKER = ".aoz-managed-web.json"
 
@@ -196,10 +197,12 @@ def _validate_cdn_url(cdn_url: str) -> str:
 
 def _validate_ip(val: str, label: str) -> str:
     require(isinstance(val, str) and bool(val) and val == val.strip(), f"invalid {label}: {val!r}")
+    require("%" not in val and SAFE_IP_RE.fullmatch(val) is not None, f"unsafe or invalid {label} IP address: {val!r}")
     try:
-        ipaddress.ip_address(val)
+        addr = ipaddress.ip_address(val)
     except ValueError as exc:
         require(False, f"invalid {label} IP address {val!r}: {exc}")
+    require(getattr(addr, "scope_id", None) is None, f"scoped IPv6 address not allowed for {label}: {val!r}")
     return val
 
 
@@ -901,8 +904,11 @@ def prepare_service_dirs(
             had_prev = cdst.exists()
             if had_prev:
                 os.rename(cdst, backup_root / svc_k)
-            os.rename(staging_root / svc_k, cdst)
-            swapped_conf.append((svc_k, had_prev))
+                swapped_conf.append((svc_k, True))
+                os.rename(staging_root / svc_k, cdst)
+            else:
+                os.rename(staging_root / svc_k, cdst)
+                swapped_conf.append((svc_k, False))
 
         # Wire absolute symlinks for data/<svc>/conf and data/<svc>/web (or swap staged web copy)
         for svc_k, (_, wsrc) in src_plan.items():
@@ -918,12 +924,12 @@ def prepare_service_dirs(
                 if web_dst.is_symlink():
                     old_target = os.readlink(str(web_dst))
                     web_dst.unlink()
-                    os.rename(web_staging_root / svc_k, web_dst)
                     swapped_web.append((svc_k, "symlink", old_target))
+                    os.rename(web_staging_root / svc_k, web_dst)
                 elif web_dst.exists():
                     os.rename(web_dst, web_backup_root / svc_k)
-                    os.rename(web_staging_root / svc_k, web_dst)
                     swapped_web.append((svc_k, "dir", None))
+                    os.rename(web_staging_root / svc_k, web_dst)
                 else:
                     os.rename(web_staging_root / svc_k, web_dst)
                     swapped_web.append((svc_k, "none", None))
@@ -941,7 +947,7 @@ def prepare_service_dirs(
                     os.rename(web_dst, web_staging_root / svc_k)
                 if prev_kind == "dir" and web_backup_root is not None and (web_backup_root / svc_k).exists():
                     os.rename(web_backup_root / svc_k, web_dst)
-                elif prev_kind == "symlink" and prev_val:
+                elif prev_kind == "symlink" and prev_val is not None:
                     _atomic_symlink(prev_val, web_dst)
             except BaseException:
                 pass
