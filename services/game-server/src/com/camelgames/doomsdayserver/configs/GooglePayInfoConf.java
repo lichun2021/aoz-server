@@ -38,6 +38,9 @@ public class GooglePayInfoConf {
 
     public static GooglePayInfoConf getPayInfo(String channel) {
         List<GooglePayInfoConf> list = getInfoList();
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
         GooglePayInfoConf baseInfo = null;
         for (GooglePayInfoConf info : list) {
             if (StringUtils.equals(info.payChannel, channel)) {

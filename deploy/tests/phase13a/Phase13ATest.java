@@ -5,17 +5,24 @@ import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.doomsdayserver.battlefield.FightUtils;
 import com.camelgames.doomsdayserver.bean.UserInfoAf;
 import com.camelgames.doomsdayserver.bean.UserInfoExt;
+import com.camelgames.doomsdayserver.configs.ArmamentSkillConf;
+import com.camelgames.doomsdayserver.configs.CnAlipayInfoConf;
 import com.camelgames.doomsdayserver.configs.ConfigManager;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
+import com.camelgames.doomsdayserver.configs.GooglePayInfoConf;
 import com.camelgames.doomsdayserver.configs.PaymentConfManager;
+import com.camelgames.doomsdayserver.configs.WarriorConf;
 import com.camelgames.doomsdayserver.configs.XMLConfigLoader;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopWarriorData;
 import com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCBattleFight;
 import com.camelgames.doomsdayserver.payment.rpc.impl.PaymentHandler;
+import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.schedule.SyncAppsflyerInfoEvent;
 import com.camelgames.doomsdayserver.service.AccountExtService;
+import com.camelgames.doomsdayserver.service.PushNotificationGoogleV1Service;
+import com.camelgames.doomsdayserver.service.PushNotificationService;
 import com.camelgames.doomsdayserver.service.SystemConfigService;
 import com.camelgames.doomsdayserver.service.battle.BattleEngineWrapper;
 import com.camelgames.doomsdayserver.service.battle.BattleService;
@@ -24,7 +31,9 @@ import com.camelgames.doomsdayserver.world.WorldUserManager;
 import com.camelgames.messages.internalrpc.RPCPaymentAddPaymentResult;
 import com.camelgames.messages.internalrpc.RPCPaymentReceipt;
 import com.camelgames.messages.view.ViewPaymentResult;
+import com.camelgames.messages.view.ViewUserSimple;
 import com.camelgames.rpc.RPCError;
+import com.camelgames.storage.Context;
 import com.camelgames.storage.mysql.JdbcDBTool;
 import com.camelgames.storage.mysql.MysqlStorageProvider;
 import com.camelgames.tools.Time;
@@ -32,29 +41,45 @@ import org.apache.log4j.AppenderSkeleton;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
 import org.apache.log4j.spi.LoggingEvent;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 
 import java.io.File;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.net.SocketTimeoutException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * Isolated Phase 13-A verification suite:
- *   1. Real XMLConfigLoader + PaymentConfManager (negative: raw repo conf fails; positive: controlled overlay succeeds).
- *   2. Real BattleService pure Java engine + exception fallback with empty java.library.path (zero native .so).
- *   3. Real SyncAppsflyerInfoEvent / AccountExtService with isolated MySQL (no advertiser DB, config disabled, advertiser DB present).
- *   4. Real payment-server PaymentHandler capability_probe READY=100 & Scheme A external-payment gate.
+ * Isolated Phase 13-A Round 2 verification suite:
+ *   1. Real XMLConfigLoader + PaymentConfManager (negative raw repo conf; positive controlled overlay).
+ *   2. Empty-channel push config null-return defense (GooglePayInfoConf / CnAlipayInfoConf / PushNotificationGoogleV1Service / PushNotificationService).
+ *   3. Real pure-Java BattleService with full ViewUserSimple, fixed seed, real troops & armament skills,
+ *      strength-swap winner reversal, non-zero casualties & scores, plus explicit UnsupportedOperationException for fightTowerPve/fightPve.
+ *   4. Real ScheduleEvent.run() transactional SyncAppsflyerInfoEvent / AccountExtService with independent DB readback:
+ *      connection drop/timeout rollback + recovery, missing-column rollback + recovery, missing advertiser DB silent skip,
+ *      explicitly disabled mode, and positive sync mode.
+ *   5. Real payment-server PaymentHandler capability_probe READY=100 & Scheme A external-payment gate.
  */
 public class Phase13ATest {
 
@@ -105,6 +130,7 @@ public class Phase13ATest {
             String dbSocket = args.length >= 3 ? args[2] : System.getenv("DB_SOCKET");
 
             testXmlLoaderNegativeAndPositive(rawConfDir, assembledConfDir);
+            testEmptyChannelPushConfigDefense();
             testPureJavaBattleEngine();
             testSchemeAIsolationGate();
             if (dbSocket != null && !dbSocket.trim().isEmpty()) {
@@ -121,7 +147,6 @@ public class Phase13ATest {
     }
 
     private static void testXmlLoaderNegativeAndPositive(String rawConfDir, String assembledConfDir) throws Exception {
-        // Negative case: raw repo conf without the 20 controlled overlay XMLs must fail real XMLConfigLoader.load()
         ConfigManager.testInit();
         XMLConfigLoader.path = rawConfDir;
         boolean rawFailed = false;
@@ -146,7 +171,6 @@ public class Phase13ATest {
                 "raw repo conf should fail inside Sheet.readSheet due to missing required XML, got: " + rawFailureMsg);
         System.out.println("OK xml_negative: raw repo conf rejected in Sheet.readSheet as expected -> " + rawFailureMsg);
 
-        // Positive case: controlled assembled conf passes real ConfigManager.init() (XMLConfigLoader + AlliBattleMap + 13885 + buildConfMessage) + PaymentConfManager()
         XMLConfigLoader.path = assembledConfDir;
         ConfigManager cm = new ConfigManager();
         cm.init();
@@ -177,8 +201,131 @@ public class Phase13ATest {
                 + ", googleMojoConfs=" + pcm.getMojoPaymentConfsByChannel("camel_google").size());
     }
 
+    private static void testEmptyChannelPushConfigDefense() throws Exception {
+        // After loading redacted empty-root google_config.xml and cn_alipay_config.xml,
+        // empty channel queries must safely return null/false without NPE or uncaught async exceptions.
+        require(GooglePayInfoConf.getPayInfo("camel_google") == null,
+                "GooglePayInfoConf.getPayInfo must return null when google_config.xml is empty");
+        require(CnAlipayInfoConf.getPayInfo("camel_alipay") == null,
+                "CnAlipayInfoConf.getPayInfo must return null when cn_alipay_config.xml is empty");
+
+        PushNotificationGoogleV1Service v1 = new PushNotificationGoogleV1Service();
+        boolean v1Sent = v1.sendCommonMessage("camel_google", "dummy-push-token-13a", "title", "body");
+        require(!v1Sent, "PushNotificationGoogleV1Service.sendCommonMessage must return false when config is empty");
+
+        String oldGcmKey = ConstantConfig.gcm_api_key;
+        ConstantConfig.gcm_api_key = "";
+        MemoryAppender appender = new MemoryAppender();
+        Logger rootLogger = Logger.getRootLogger();
+        rootLogger.addAppender(appender);
+        try {
+            PushNotificationService pns = new PushNotificationService();
+            pns.pushToGoogleFcmServer("camel_google", "dummy-push-token-13a", "title", "body", false);
+            // Synchronize on PushNotificationService's googleScheduleExecutor to verify async task completed cleanly
+            Field execField = PushNotificationService.class.getDeclaredField("googleScheduleExecutor");
+            execField.setAccessible(true);
+            ExecutorService exec = (ExecutorService) execField.get(null);
+            final CountDownLatch fence = new CountDownLatch(1);
+            exec.submit(new Runnable() {
+                @Override
+                public void run() {
+                    fence.countDown();
+                }
+            }).get(5, TimeUnit.SECONDS);
+            require(fence.await(5, TimeUnit.SECONDS), "Async push executor fence timed out");
+            require(appender.throwables.isEmpty(),
+                    "Empty channel push config caused unexpected async throwable: " + appender.throwables);
+            System.out.println("OK empty_channel_push_defense: GooglePayInfoConf/CnAlipayInfoConf returned null; "
+                    + "PushNotificationGoogleV1Service & async PushNotificationService completed with 0 exceptions");
+        } finally {
+            ConstantConfig.gcm_api_key = oldGcmKey;
+            rootLogger.removeAppender(appender);
+        }
+    }
+
+    private static ViewUserSimple buildBattleUserView(long userId, long armySourceId, int level, List<Integer> armamentSkills) {
+        ViewUserSimple v = new ViewUserSimple();
+        v.id = userId;
+        v.armySourceId = armySourceId;
+        v.level = level;
+        v.cityLevel = level;
+        v.name = "u" + userId;
+        v.power = 100000;
+        v.battleTechs = new ArrayList<Integer>();
+        v.battleHiddenTechs = new ArrayList<Integer>();
+        v.armamentSkillBattleInfo = armamentSkills != null ? new ArrayList<Integer>(armamentSkills) : new ArrayList<Integer>();
+        return v;
+    }
+
+    private static BattleData buildRealPvpBattle(
+            long battleId,
+            int seed,
+            int atkWarriorGid, double atkCount, List<Integer> atkArmamentSkills,
+            int defWarriorGid, double defCount, List<Integer> defArmamentSkills) {
+        BattleData bd = new BattleData();
+        bd.id = battleId;
+        bd.attacker = 1001L;
+        bd.defender = 1002L;
+        bd.attackArmySourceId = 1001L;
+        bd.defenceArmySourceId = 1002L;
+        bd.setRandomSeed(seed);
+        bd.snapData.startTime = 1700000000000L;
+        bd.snapData.frameCount = 0;
+        bd.snapData.itemId = 0;
+        bd.snapData.timeNotCounted = 0;
+        bd.maxWarriorInBattle = 100000;
+        bd.disableTech = false;
+
+        BattleTroopData atk = new BattleTroopData();
+        atk.troopId = 1L;
+        atk.userId = 1001L;
+        atk.armyId = 1;
+        atk.armySourceId = 1001L;
+        atk.isAttack = Boolean.TRUE;
+        atk.arriveFrame = 0;
+        atk.userView = buildBattleUserView(1001L, 1001L, 30, atkArmamentSkills);
+        BattleTroopWarriorData w1 = new BattleTroopWarriorData();
+        w1.sourceId = 1001L;
+        w1.soldiers = new HashMap<Integer, Double>();
+        w1.soldiers.put(atkWarriorGid, atkCount);
+        atk.warriors = new ArrayList<BattleTroopWarriorData>(Collections.singletonList(w1));
+
+        BattleTroopData def = new BattleTroopData();
+        def.troopId = 2L;
+        def.userId = 1002L;
+        def.armyId = 2;
+        def.armySourceId = 1002L;
+        def.isAttack = Boolean.FALSE;
+        def.arriveFrame = 0;
+        def.userView = buildBattleUserView(1002L, 1002L, 30, defArmamentSkills);
+        BattleTroopWarriorData w2 = new BattleTroopWarriorData();
+        w2.sourceId = 1002L;
+        w2.soldiers = new HashMap<Integer, Double>();
+        w2.soldiers.put(defWarriorGid, defCount);
+        def.warriors = new ArrayList<BattleTroopWarriorData>(Collections.singletonList(w2));
+
+        bd.marchingTroops = new ArrayList<BattleTroopData>(Arrays.asList(atk, def));
+        bd.joinedTroopDataList = new ArrayList<BattleTroopData>();
+        return bd;
+    }
+
+    private static double[] summarizeUserScore(Map<Long, Map<Integer, List<Double>>> scores, long userId) {
+        double kills = 0.0;
+        double deaths = 0.0;
+        double killPop = 0.0;
+        if (scores != null && scores.containsKey(userId)) {
+            for (List<Double> s : scores.get(userId).values()) {
+                if (s != null && s.size() >= 3) {
+                    kills += s.get(0);
+                    deaths += s.get(1);
+                    killPop += s.get(2);
+                }
+            }
+        }
+        return new double[] { kills, deaths, killPop };
+    }
+
     private static void testPureJavaBattleEngine() throws Exception {
-        // Ensure zero native library availability
         String libPath = System.getProperty("java.library.path", "");
         BattleService bs = new BattleService();
         new SystemConfigService();
@@ -191,57 +338,152 @@ public class Phase13ATest {
         wrapper.initLuaStates(4);
         System.out.println("OK battle_bootstrap: pure Java engine initialized without native .so (java.library.path=" + libPath + ")");
 
-        // 2. Positive case: run a real battle through BattleService.fight() -> JavaBattleEngineWrapper -> BattleMain.fight()
+        // 2. Select real producible human soldier warriors (weak low-tier vs strong high-tier) + real armament skills
+        List<WarriorConf> producible = new ArrayList<WarriorConf>();
+        for (WarriorConf wc : ConfigManager.getInstance().getWarriorConfMap().values()) {
+            if (wc.isCanProduce() && wc.getAttack() > 0 && wc.getHp() > 0 && wc.getPopulation() > 0 && wc.getLevel() >= 1) {
+                producible.add(wc);
+            }
+        }
+        Collections.sort(producible, new Comparator<WarriorConf>() {
+            @Override
+            public int compare(WarriorConf a, WarriorConf b) {
+                int c = Float.compare(a.getPower(), b.getPower());
+                return c != 0 ? c : Integer.compare(a.getGid(), b.getGid());
+            }
+        });
+        require(producible.size() >= 2, "Need at least 2 producible real warriors in ConfigManager");
+        // Pick a strong tier and a nearby lower tier so BOTH sides exchange fire and sustain non-zero casualties,
+        // while the stronger side wins decisively and flips cleanly upon side swap.
+        WarriorConf strongWarrior = producible.get(producible.size() / 2);
+        WarriorConf weakWarrior = producible.get(Math.max(0, (producible.size() / 2) - 4));
+
+        List<Integer> strongArmament = new ArrayList<Integer>();
+        List<Integer> weakArmament = new ArrayList<Integer>();
+        for (ArmamentSkillConf asc : ConfigManager.getInstance().getArmamentSkillConfMap().values()) {
+            if (asc.getLevelConfs() != null && !asc.getLevelConfs().isEmpty()) {
+                int maxLv = asc.getLevelConfs().get(asc.getLevelConfs().size() - 1).getLevel();
+                int minLv = asc.getLevelConfs().get(0).getLevel();
+                strongArmament.add(asc.getGid());
+                strongArmament.add(maxLv);
+                weakArmament.add(asc.getGid());
+                weakArmament.add(minLv);
+                if (strongArmament.size() >= 4) {
+                    break;
+                }
+            }
+        }
+        require(!strongArmament.isEmpty(), "Expected real ArmamentSkillConf entries from controlled overlay");
+
         new File(GameUtility.getBattleLogPath(Time.nowLong())).mkdirs();
-        BattleData bd = new BattleData();
-        bd.id = 130001L;
-        bd.attacker = 1001L;
-        bd.defender = 1002L;
-        bd.snapData.startTime = 1700000000000L;
-        bd.snapData.frameCount = 0;
-        bd.snapData.itemId = 0;
-        bd.snapData.timeNotCounted = 0;
-        bd.maxWarriorInBattle = 10000;
-        bd.disableTech = true;
+        final int FIXED_SEED = 6646;
 
-        // Pick a real warrior gid from loaded ConfigManager
-        Integer sampleWarriorGid = ConfigManager.getInstance().getWarriorConfMap().keySet().iterator().next();
+        // 2a. Match 1: Attacker STRONG (1200 soldiers + max armament skills) vs Defender WEAK (600 soldiers + min armament skills)
+        BattleData bdStrongA = buildRealPvpBattle(
+                130001L, FIXED_SEED,
+                strongWarrior.getGid(), 1200.0, strongArmament,
+                weakWarrior.getGid(), 600.0, weakArmament);
+        RPCBattleFight.Response respStrongA = bs.fight(bdStrongA, 30000);
+        require(respStrongA != null && respStrongA.finalBattleData != null, "Match 1 returned null finalBattleData");
+        require(respStrongA.totalTime > 0, "Match 1 totalTime must be > 0, got " + respStrongA.totalTime);
+        require(respStrongA.finalBattleData.joinedTroopDataList.size() == 2,
+                "Match 1 expected 2 joined troops, got " + respStrongA.finalBattleData.joinedTroopDataList.size());
+        require(Boolean.TRUE.equals(respStrongA.finalBattleData.attackerWin),
+                "Match 1 (A strong vs B weak) expected attackerWin=true, got " + respStrongA.finalBattleData.attackerWin);
 
-        BattleTroopData atk = new BattleTroopData();
-        atk.troopId = 1L;
-        atk.userId = 1001L;
-        atk.armyId = 1;
-        atk.armySourceId = 1001L;
-        atk.isAttack = Boolean.TRUE;
-        atk.arriveFrame = 0;
-        BattleTroopWarriorData w1 = new BattleTroopWarriorData();
-        w1.sourceId = 1001L;
-        w1.soldiers = new HashMap<Integer, Double>();
-        w1.soldiers.put(sampleWarriorGid, 10.0);
-        atk.warriors = new ArrayList<BattleTroopWarriorData>(Collections.singletonList(w1));
+        double[] m1Atk = summarizeUserScore(respStrongA.finalBattleData.scores, 1001L);
+        double[] m1Def = summarizeUserScore(respStrongA.finalBattleData.scores, 1002L);
+        require(m1Atk[0] > 0.0 && m1Def[1] > 0.0 && m1Atk[2] > 0.0 && m1Def[0] > 0.0 && m1Atk[1] > 0.0,
+                "Match 1 expected BOTH sides to have non-zero kills/deaths, got atk=" + Arrays.toString(m1Atk) + ", def=" + Arrays.toString(m1Def));
+        require(Math.abs(m1Atk[0] - m1Def[1]) < 1e-3 && Math.abs(m1Def[0] - m1Atk[1]) < 1e-3,
+                "Match 1 kill/death score conservation mismatch: atk=" + Arrays.toString(m1Atk) + ", def=" + Arrays.toString(m1Def));
+        require(m1Atk[0] > m1Def[0], "Match 1 strong attacker must have more kills than weak defender");
 
-        BattleTroopData def = new BattleTroopData();
-        def.troopId = 2L;
-        def.userId = 1002L;
-        def.armyId = 2;
-        def.armySourceId = 1002L;
-        def.isAttack = Boolean.FALSE;
-        def.arriveFrame = 0;
-        BattleTroopWarriorData w2 = new BattleTroopWarriorData();
-        w2.sourceId = 1002L;
-        w2.soldiers = new HashMap<Integer, Double>();
-        w2.soldiers.put(sampleWarriorGid, 5.0);
-        def.warriors = new ArrayList<BattleTroopWarriorData>(Collections.singletonList(w2));
+        // 2b. Determinism check with identical seed & inputs
+        BattleData bdStrongARepeat = buildRealPvpBattle(
+                130001L, FIXED_SEED,
+                strongWarrior.getGid(), 1200.0, strongArmament,
+                weakWarrior.getGid(), 600.0, weakArmament);
+        RPCBattleFight.Response respRepeat = bs.fight(bdStrongARepeat, 30000);
+        double[] m1RepAtk = summarizeUserScore(respRepeat.finalBattleData.scores, 1001L);
+        require(respRepeat.totalTime != null && respRepeat.totalTime.intValue() == respStrongA.totalTime.intValue()
+                && Boolean.TRUE.equals(respRepeat.finalBattleData.attackerWin)
+                && Math.abs(m1RepAtk[0] - m1Atk[0]) < 1e-6
+                && Math.abs(m1RepAtk[1] - m1Atk[1]) < 1e-6,
+                "Fixed seed battle was not deterministic: repTime=" + respRepeat.totalTime
+                        + ", origTime=" + respStrongA.totalTime
+                        + ", repAtk=" + Arrays.toString(m1RepAtk) + ", origAtk=" + Arrays.toString(m1Atk));
 
-        bd.marchingTroops = new ArrayList<BattleTroopData>(Arrays.asList(atk, def));
-        bd.joinedTroopDataList = new ArrayList<BattleTroopData>();
+        // 2c. Match 2: Swapped sides -> Attacker WEAK (600 soldiers) vs Defender STRONG (1200 soldiers) with same fixed seed
+        BattleData bdWeakA = buildRealPvpBattle(
+                130002L, FIXED_SEED,
+                weakWarrior.getGid(), 600.0, weakArmament,
+                strongWarrior.getGid(), 1200.0, strongArmament);
+        RPCBattleFight.Response respWeakA = bs.fight(bdWeakA, 30000);
+        require(respWeakA != null && respWeakA.finalBattleData != null, "Match 2 returned null finalBattleData");
+        require(respWeakA.totalTime > 0, "Match 2 totalTime must be > 0, got " + respWeakA.totalTime);
+        require(respWeakA.finalBattleData.joinedTroopDataList.size() == 2,
+                "Match 2 expected 2 joined troops, got " + respWeakA.finalBattleData.joinedTroopDataList.size());
+        require(Boolean.FALSE.equals(respWeakA.finalBattleData.attackerWin),
+                "Match 2 (A weak vs B strong) expected attackerWin=false (winner reversal!), got " + respWeakA.finalBattleData.attackerWin);
 
-        RPCBattleFight.Response resp = bs.fight(bd, 30000);
-        require(resp != null && resp.finalBattleData != null, "BattleService.fight returned null response/finalBattleData");
-        System.out.println("OK battle_positive: BattleService.fight executed in pure Java, totalTime="
-                + resp.totalTime + ", joinedTroops=" + resp.finalBattleData.joinedTroopDataList.size());
+        double[] m2Atk = summarizeUserScore(respWeakA.finalBattleData.scores, 1001L);
+        double[] m2Def = summarizeUserScore(respWeakA.finalBattleData.scores, 1002L);
+        require(m2Def[0] > 0.0 && m2Atk[1] > 0.0 && m2Def[2] > 0.0 && m2Atk[0] > 0.0 && m2Def[1] > 0.0,
+                "Match 2 expected BOTH sides to have non-zero kills/deaths, got atk=" + Arrays.toString(m2Atk) + ", def=" + Arrays.toString(m2Def));
+        require(Math.abs(m2Def[0] - m2Atk[1]) < 1e-3 && Math.abs(m2Atk[0] - m2Def[1]) < 1e-3,
+                "Match 2 kill/death score conservation mismatch: atk=" + Arrays.toString(m2Atk) + ", def=" + Arrays.toString(m2Def));
+        require(m2Def[0] > m2Atk[0], "Match 2 strong defender must have more kills than weak attacker");
 
-        // 3. Negative case: exception fallback safety (null BattleData & BattleEngineWrapper direct delegation)
+        System.out.println("OK battle_real_troops_swap: seed=" + FIXED_SEED
+                + ", strongGid=" + strongWarrior.getGid() + "(power=" + strongWarrior.getPower() + ")"
+                + ", weakGid=" + weakWarrior.getGid() + "(power=" + weakWarrior.getPower() + ")"
+                + ", armamentSkills=" + strongArmament
+                + " | M1(A_strong_vs_B_weak): attackerWin=" + respStrongA.finalBattleData.attackerWin
+                + ", totalTime=" + respStrongA.totalTime
+                + ", joined=" + respStrongA.finalBattleData.joinedTroopDataList.size()
+                + ", A_kill=" + m1Atk[0] + ", A_dead=" + m1Atk[1] + ", B_kill=" + m1Def[0] + ", B_dead=" + m1Def[1]
+                + " | M2(A_weak_vs_B_strong): attackerWin=" + respWeakA.finalBattleData.attackerWin
+                + ", totalTime=" + respWeakA.totalTime
+                + ", joined=" + respWeakA.finalBattleData.joinedTroopDataList.size()
+                + ", A_kill=" + m2Atk[0] + ", A_dead=" + m2Atk[1] + ", B_kill=" + m2Def[0] + ", B_dead=" + m2Def[1]);
+
+        // 3. Negative cases: unsupported tower PVE entrypoints must explicitly throw UnsupportedOperationException
+        boolean towerValidRejected = false;
+        try {
+            bs.fightTowerPve(bdStrongA, Collections.singletonList(1));
+        } catch (UnsupportedOperationException e) {
+            towerValidRejected = e.getMessage() != null && e.getMessage().contains("fightTowerPve");
+        }
+        require(towerValidRejected, "BattleService.fightTowerPve(validData) must throw UnsupportedOperationException");
+
+        boolean towerNullRejected = false;
+        try {
+            bs.fightTowerPve(null, Collections.<Integer>emptyList());
+        } catch (UnsupportedOperationException e) {
+            towerNullRejected = e.getMessage() != null && e.getMessage().contains("battleid=-1");
+        }
+        require(towerNullRejected, "BattleService.fightTowerPve(null) must throw UnsupportedOperationException");
+
+        RPCBattleFight.Request pveReq = new RPCBattleFight.Request();
+        pveReq.battleData = bdStrongA;
+        boolean wrapperPveRejected = false;
+        try {
+            wrapper.processFightPveRequest(pveReq);
+        } catch (UnsupportedOperationException e) {
+            wrapperPveRejected = e.getMessage() != null && e.getMessage().contains("fightPve");
+        }
+        require(wrapperPveRejected, "BattleEngineWrapper.processFightPveRequest must throw UnsupportedOperationException");
+
+        boolean wrapperNamedPveRejected = false;
+        try {
+            wrapper.processFightRequest(pveReq, "fightPve", true);
+        } catch (UnsupportedOperationException e) {
+            wrapperNamedPveRejected = e.getMessage() != null && e.getMessage().contains("fightPve");
+        }
+        require(wrapperNamedPveRejected, "BattleEngineWrapper.processFightRequest(..., 'fightPve', ...) must throw UnsupportedOperationException");
+
+        // Null BattleData safety in fight() & FightUtils.fight()
         boolean caughtNull = false;
         try {
             bs.fight(null, 1000);
@@ -249,14 +491,6 @@ public class Phase13ATest {
             caughtNull = e.getMessage() != null && e.getMessage().contains("battleID:-1");
         }
         require(caughtNull, "BattleService.fight(null) did not wrap safely with battleID:-1");
-
-        boolean caughtTowerNull = false;
-        try {
-            bs.fightTowerPve(null, Collections.<Integer>emptyList());
-        } catch (RuntimeException e) {
-            caughtTowerNull = e.getMessage() != null && e.getMessage().contains("battleid=-1");
-        }
-        require(caughtTowerNull, "BattleService.fightTowerPve(null) did not wrap safely");
 
         boolean caughtFightUtilsNull = false;
         try {
@@ -266,18 +500,18 @@ public class Phase13ATest {
         }
         require(caughtFightUtilsNull, "FightUtils.fight(null) did not wrap safely");
 
-        // Ensure wrapper.processFightRequest delegates to Java engine (no native LuaState NPE/UnsatisfiedLinkError)
+        // Wrapper delegation for standard fight
         RPCBattleFight.Request req = new RPCBattleFight.Request();
-        req.battleData = bd;
+        req.battleData = bdStrongARepeat;
         req.fightTime = 30000;
         RPCBattleFight.Response wResp = wrapper.processFightRequest(req);
-        require(wResp != null && wResp.finalBattleData != null, "BattleEngineWrapper delegation failed");
-        System.out.println("OK battle_negative_and_delegation: exception fallback safe, zero native library calls");
+        require(wResp != null && wResp.finalBattleData != null && Boolean.TRUE.equals(wResp.finalBattleData.attackerWin),
+                "BattleEngineWrapper delegation failed");
+        System.out.println("OK battle_tower_pve_rejected_and_safety: fightTowerPve/fightPve explicitly rejected with UnsupportedOperationException, zero native library calls");
     }
 
     private static void testSchemeAIsolationGate() throws Exception {
         PaymentHandler ph = new PaymentHandler();
-        // Scheme A isolation gate: sandbox node MUST keep external payment fail-closed
         require(!PaymentDelivery.external() && PaymentDelivery.local(),
                 "Scheme A isolation state unexpected (require AOZ_ENVIRONMENT=sandbox & -Daoz.sandbox.pay=true)");
 
@@ -306,12 +540,10 @@ public class Phase13ATest {
     }
 
     private static void testPaymentCapabilityProbeContract() throws Exception {
-        // Runs in a dedicated isolated JVM with SecurityManager / no network to verify pure protocol probe READY=100
         require(PaymentDelivery.external() && !PaymentDelivery.local(),
                 "Isolated probe mode requires AOZ_PAYMENT_MODE=external and non-sandbox AOZ_ENVIRONMENT");
         PaymentHandler ph = new PaymentHandler();
 
-        // 201 negative: wrong version, probe=false, probe with payload
         RPCPaymentAddPaymentResult.Request bad201 = new RPCPaymentAddPaymentResult.Request();
         bad201.paymentVersion = RPCPaymentAddPaymentResult.VERSION - 1;
         bad201.probe = Boolean.TRUE;
@@ -323,7 +555,6 @@ public class Phase13ATest {
         payload201.paymentResult = new ViewPaymentResult();
         require(ph.addSuccessRecordInternal(null, payload201).status == 0, "201 probe with payload must return status=0");
 
-        // 201 positive: capability_probe=true, version=5 -> READY=100
         RPCPaymentAddPaymentResult.Request p201 = new RPCPaymentAddPaymentResult.Request();
         p201.paymentVersion = RPCPaymentAddPaymentResult.VERSION;
         p201.probe = Boolean.TRUE;
@@ -332,7 +563,6 @@ public class Phase13ATest {
                 && Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(ok201.paymentVersion),
                 "201 capability_probe did not return READY=100 / VERSION=5");
 
-        // 202 negative: old version & body on probe
         RPCPaymentReceipt.Request bad202 = new RPCPaymentReceipt.Request();
         bad202.paymentVersion = RPCPaymentReceipt.VERSION - 1;
         bad202.probe = Boolean.TRUE;
@@ -356,7 +586,6 @@ public class Phase13ATest {
         }
         require(rejBody202, "202 probe with payload must be rejected");
 
-        // 202 positive: capability_probe=true, version=5 -> READY=100
         RPCPaymentReceipt.Request p202 = new RPCPaymentReceipt.Request();
         p202.paymentVersion = RPCPaymentReceipt.VERSION;
         p202.probe = Boolean.TRUE;
@@ -369,6 +598,10 @@ public class Phase13ATest {
     }
 
     private static Connection openLocalPipe(String sock, String db) throws Exception {
+        return openLocalPipe(sock, db, "root", "");
+    }
+
+    private static Connection openLocalPipe(String sock, String db, String user, String pwd) throws Exception {
         Class.forName("com.mysql.jdbc.Driver");
         boolean win = System.getProperty("os.name", "").toLowerCase().contains("win");
         String url;
@@ -382,32 +615,99 @@ public class Phase13ATest {
                     + "?useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8"
                     + "&socketFactory=LocalSocket";
         }
-        return DriverManager.getConnection(url, "root", "");
+        return DriverManager.getConnection(url, user, pwd);
+    }
+
+    private static SQLException findSqlException(Throwable t) {
+        for (Throwable cur = t; cur != null; cur = cur.getCause()) {
+            if (cur instanceof SQLException) {
+                return (SQLException) cur;
+            }
+        }
+        return null;
+    }
+
+    private static int readBackAfCount(Connection verifyConn, long uid) throws SQLException {
+        PreparedStatement ps = verifyConn.prepareStatement("SELECT COUNT(*) FROM user_info_af WHERE user_id=?");
+        try {
+            ps.setLong(1, uid);
+            ResultSet rs = ps.executeQuery();
+            try {
+                rs.next();
+                return rs.getInt(1);
+            } finally {
+                rs.close();
+            }
+        } finally {
+            ps.close();
+        }
+    }
+
+    private static String readBackAfAdId(Connection verifyConn, long uid) throws SQLException {
+        PreparedStatement ps = verifyConn.prepareStatement(
+                "SELECT advertising_id FROM user_info_af WHERE user_id=? AND valid=1");
+        try {
+            ps.setLong(1, uid);
+            ResultSet rs = ps.executeQuery();
+            try {
+                return rs.next() ? rs.getString(1) : null;
+            } finally {
+                rs.close();
+            }
+        } finally {
+            ps.close();
+        }
+    }
+
+    private static int readBackExtSynced(Connection verifyConn, long uid) throws SQLException {
+        PreparedStatement ps = verifyConn.prepareStatement("SELECT is_sync_af_info FROM user_info_ext WHERE id=?");
+        try {
+            ps.setLong(1, uid);
+            ResultSet rs = ps.executeQuery();
+            try {
+                return rs.next() ? rs.getInt(1) : -1;
+            } finally {
+                rs.close();
+            }
+        } finally {
+            ps.close();
+        }
+    }
+
+    static class CapturingSyncEvent extends SyncAppsflyerInfoEvent {
+        final AtomicReference<Throwable> failedCause = new AtomicReference<Throwable>();
+
+        CapturingSyncEvent(long userId) {
+            super(userId, 0);
+        }
+
+        @Override
+        public void onFailed(Throwable cause) {
+            failedCause.set(cause);
+        }
     }
 
     @SuppressWarnings("unchecked")
     private static void testSyncAppsflyerEvent(String dbSocket) throws Exception {
         Connection gameConn = openLocalPipe(dbSocket, "doomsday_game1");
+        Connection verifyConn = openLocalPipe(dbSocket, "doomsday_game1");
         Connection actConn = openLocalPipe(dbSocket, "doomsday_activity");
         MemoryAppender appender = new MemoryAppender();
         Logger rootLogger = Logger.getRootLogger();
         rootLogger.setLevel(Level.INFO);
         rootLogger.addAppender(appender);
         try {
-            JdbcDBTool gameTool = new JdbcDBTool();
-            gameTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(gameConn, true)));
-            JdbcDBTool actTool = new JdbcDBTool();
-            actTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(actConn, true)));
-
             // Prepare tables in isolated private MySQL
-            gameTool.getJdbcTemplate().execute(
+            JdbcDBTool setupTool = new JdbcDBTool();
+            setupTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(gameConn, true)));
+            setupTool.getJdbcTemplate().execute(
                     "CREATE TABLE IF NOT EXISTS user_info_ext ("
                             + "id BIGINT PRIMARY KEY, is_sync_af_info TINYINT(1) NOT NULL DEFAULT 0,"
                             + " client_err TINYINT(1) NOT NULL DEFAULT 0, sso_server_id INT NOT NULL DEFAULT 0,"
                             + " sso_user_id BIGINT NOT NULL DEFAULT 0, client_touch INT NOT NULL DEFAULT 0,"
                             + " client_power INT NOT NULL DEFAULT 0, client_memory BIGINT NOT NULL DEFAULT 0"
                             + ") ENGINE=InnoDB");
-            gameTool.getJdbcTemplate().execute(
+            setupTool.getJdbcTemplate().execute(
                     "CREATE TABLE IF NOT EXISTS user_info_af ("
                             + "user_id BIGINT PRIMARY KEY, create_time INT NOT NULL DEFAULT 0,"
                             + " appsflyer_device_id VARCHAR(128), media_source VARCHAR(128),"
@@ -415,65 +715,146 @@ public class Phase13ATest {
                             + " advertising_id VARCHAR(128), idfa VARCHAR(128), valid TINYINT(1) NOT NULL DEFAULT 0"
                             + ") ENGINE=InnoDB");
 
-            // Minimal GameStorageManager backed by isolated game & activity JdbcDBTools
-            GameStorageManager gsm = new GameStorageManager();
-            GameMysqlProvider gmp = new GameMysqlProvider();
+            // Enable explicit JDBC transaction control on gameConn so ScheduleEvent.run() -> RequestContext
+            // commits on success and rolls back on exception!
+            gameConn.setAutoCommit(false);
+            verifyConn.setAutoCommit(true);
+            verifyConn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
+
+            final JdbcDBTool gameTool = new JdbcDBTool();
+            gameTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(gameConn, true)));
+            final JdbcDBTool actTool = new JdbcDBTool();
+            actTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(actConn, true)));
+
+            final Connection txGameConn = gameConn;
+            GameMysqlProvider txProvider = new GameMysqlProvider() {
+                @Override
+                public void beginTransaction(Context context) {
+                    // Explicit JDBC transaction already active via autoCommit=false
+                }
+
+                @Override
+                public void commitTransaction() throws Exception {
+                    txGameConn.commit();
+                }
+
+                @Override
+                public void rollTransaction() {
+                    try {
+                        txGameConn.rollback();
+                    } catch (SQLException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            };
             Field dbToolField = MysqlStorageProvider.class.getDeclaredField("dbTool");
             dbToolField.setAccessible(true);
-            dbToolField.set(gmp, gameTool);
-            gsm.setMysqlStorageProvider(gmp);
-            gsm.setActivityDBTool(actTool);
+            dbToolField.set(txProvider, gameTool);
 
-            // Wire AccountExtService with pure SQL find/create/update backed by our isolated JdbcDBTool
-            final JdbcDBTool gToolFinal = gameTool;
-            final UserInfoExt[] extHolder = new UserInfoExt[1];
-            final UserInfoAf[] afHolder = new UserInfoAf[1];
+            WorldEntityManager wem = new WorldEntityManager();
+            wem.buildProcessor();
+
+            GameStorageManager gsm = new GameStorageManager();
+            gsm.setMysqlStorageProvider(txProvider);
+            gsm.setActivityDBTool(actTool);
+            gsm.setWorldEntityManager(wem);
+
+            if (ScheduleEventManager.instance == null) {
+                new ScheduleEventManager();
+            }
+
+            // Wire AccountExtService directly to transactional MySQL gameTool (no in-memory cheat bypass!)
             AccountExtService svc = new AccountExtService() {
                 @Override
                 @SuppressWarnings("unchecked")
                 public <T extends com.camelgames.storage.EntryObject> T findById(Class<T> cls, long id) {
-                    if (cls == UserInfoExt.class) return (T) extHolder[0];
-                    if (cls == UserInfoAf.class) return (T) afHolder[0];
+                    if (cls == UserInfoExt.class) {
+                        List<Map<String, Object>> rows = gameTool.getJdbcTemplate().queryForList(
+                                "SELECT id, is_sync_af_info FROM user_info_ext WHERE id=?", new Object[] { id });
+                        if (rows.isEmpty()) return null;
+                        UserInfoExt ext = new UserInfoExt();
+                        ext.setId(id);
+                        Object flag = rows.get(0).get("is_sync_af_info");
+                        ext.setSyncAfInfo(flag instanceof Boolean ? ((Boolean) flag).booleanValue() : ((Number) flag).intValue() != 0);
+                        return (T) ext;
+                    }
+                    if (cls == UserInfoAf.class) {
+                        List<Map<String, Object>> rows = gameTool.getJdbcTemplate().queryForList(
+                                "SELECT user_id, create_time, valid FROM user_info_af WHERE user_id=?", new Object[] { id });
+                        if (rows.isEmpty()) return null;
+                        UserInfoAf af = new UserInfoAf();
+                        af.setUserId(id);
+                        af.setCreateTime(((Number) rows.get(0).get("create_time")).intValue());
+                        Object v = rows.get(0).get("valid");
+                        af.setValid(v instanceof Boolean ? ((Boolean) v).booleanValue() : ((Number) v).intValue() != 0);
+                        return (T) af;
+                    }
                     return null;
                 }
+
                 @Override
                 public <T extends com.camelgames.storage.EntryObject> void create(T t) {
                     if (t instanceof UserInfoAf) {
-                        afHolder[0] = (UserInfoAf) t;
                         UserInfoAf a = (UserInfoAf) t;
-                        gToolFinal.getJdbcTemplate().update(
-                                "REPLACE INTO user_info_af(user_id,create_time,valid) VALUES (?,?,?)",
+                        gameTool.getJdbcTemplate().update(
+                                "INSERT INTO user_info_af(user_id,create_time,valid) VALUES (?,?,?)",
                                 new Object[] { a.getUserId(), a.getCreateTime(), a.isValid() ? 1 : 0 });
                     }
                 }
+
                 @Override
                 public <T extends com.camelgames.storage.EntryObject> void update(T t) {
                     if (t instanceof UserInfoAf) {
-                        afHolder[0] = (UserInfoAf) t;
                         UserInfoAf a = (UserInfoAf) t;
-                        gToolFinal.getJdbcTemplate().update(
-                                "REPLACE INTO user_info_af(user_id,create_time,appsflyer_device_id,media_source,platform,af_channel,agency,advertising_id,idfa,valid) VALUES (?,?,?,?,?,?,?,?,?,?)",
-                                new Object[] { a.getUserId(), a.getCreateTime(), a.getAppsflyerDeviceId(),
-                                        a.getMediaSource(), a.getPlatform(), a.getAfChannel(), a.getAgency(),
-                                        a.getAdvertisingId(), a.getIdfa(), a.isValid() ? 1 : 0 });
+                        gameTool.getJdbcTemplate().update(
+                                "UPDATE user_info_af SET create_time=?,appsflyer_device_id=?,media_source=?,platform=?,af_channel=?,agency=?,advertising_id=?,idfa=?,valid=? WHERE user_id=?",
+                                new Object[] { a.getCreateTime(), a.getAppsflyerDeviceId(), a.getMediaSource(),
+                                        a.getPlatform(), a.getAfChannel(), a.getAgency(), a.getAdvertisingId(),
+                                        a.getIdfa(), a.isValid() ? 1 : 0, a.getUserId() });
                     } else if (t instanceof UserInfoExt) {
-                        extHolder[0] = (UserInfoExt) t;
+                        UserInfoExt e = (UserInfoExt) t;
+                        gameTool.getJdbcTemplate().update(
+                                "UPDATE user_info_ext SET is_sync_af_info=? WHERE id=?",
+                                new Object[] { e.isSyncAfInfo() ? 1 : 0, e.getId() });
+                    }
+                }
+
+                @Override
+                public <T extends com.camelgames.storage.EntryObject> void delete(T t) {
+                    if (t instanceof UserInfoAf) {
+                        UserInfoAf a = (UserInfoAf) t;
+                        gameTool.getJdbcTemplate().update(
+                                "DELETE FROM user_info_af WHERE user_id=?",
+                                new Object[] { a.getUserId() });
                     }
                 }
             };
             svc.setStorageManager(gsm);
 
-            // Register local user in WorldUserManager so SyncAppsflyerInfoEvent.exec() takes real path
-            long uid = 880001L;
-            WorldEntityManager wem = new WorldEntityManager();
-            wem.buildProcessor();
-            WorldUserManager.getInstance().addLocalUser(uid);
+            // Seed local users in WorldUserManager & user_info_ext
+            long uidMissing = 880001L;
+            long uidLockWait = 880002L;
+            long uidProbeLock = 880003L;
+            long uidConnTimeout = 880004L;
+            long uidConnKill = 880005L;
+            long uidColdPerm = 880006L;
+            long uidNonAdvCold = 880007L;
+            long uidUnrelated1146 = 880008L;
+            long uidMissingCol = 880009L;
+            long uidDisabled = 880010L;
+            long uidPositive = 880011L;
+            long[] allUids = new long[] {
+                    uidMissing, uidLockWait, uidProbeLock, uidConnTimeout, uidConnKill,
+                    uidColdPerm, uidNonAdvCold, uidUnrelated1146, uidMissingCol, uidDisabled, uidPositive
+            };
+            for (long u : allUids) {
+                WorldUserManager.getInstance().addLocalUser(u);
+                gameTool.getJdbcTemplate().update("REPLACE INTO user_info_ext(id, is_sync_af_info) VALUES (?, 0)", new Object[] { u });
+                gameTool.getJdbcTemplate().update("DELETE FROM user_info_af WHERE user_id=?", new Object[] { u });
+            }
+            gameConn.commit();
 
-            UserInfoExt ext = new UserInfoExt();
-            ext.setSyncAfInfo(false);
-            extHolder[0] = ext;
-
-            // Case A (Negative): advertiser database does NOT exist -> 5 runs produce 0 SQL exceptions and at most 1 INFO skip log
+            // === Case 1: True missing optional advertiser DB -> 5 ScheduleEvent.run() rounds produce 0 SQL stacks & 1 INFO skip log ===
             actTool.getJdbcTemplate().execute("DROP DATABASE IF EXISTS advertiser");
             ConstantConfig.appsflyerSyncMode = "auto";
             ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
@@ -482,7 +863,9 @@ public class Phase13ATest {
             appender.throwables.clear();
 
             for (int i = 0; i < 5; i++) {
-                new SyncAppsflyerInfoEvent(uid, 0).exec();
+                CapturingSyncEvent ev = new CapturingSyncEvent(uidMissing);
+                ev.run();
+                require(ev.failedCause.get() == null, "Missing advertiser DB must not fail ScheduleEvent, got: " + ev.failedCause.get());
             }
             require(!svc.isAppsflyerSyncAvailable(), "Expected appsflyer unavailable when advertiser DB missing");
             require(appender.throwables.isEmpty(), "Expected 0 SQL exception stack traces when advertiser DB missing");
@@ -490,48 +873,281 @@ public class Phase13ATest {
             for (String m : appender.messages) {
                 if (m.contains("Optional AppsFlyer table") && m.contains("skip silently")) skipLogs++;
             }
-            require(skipLogs <= 1, "Expected at most 1 controllable skip log, got " + skipLogs);
-            require(!extHolder[0].isSyncAfInfo() && afHolder[0] == null, "Should not write UserInfoAf when advertiser missing");
-            System.out.println("OK appsflyer_missing_db: 5 SyncAppsflyerInfoEvent runs -> 0 SQL exceptions, skipLogs=" + skipLogs);
+            require(skipLogs == 1, "Expected exactly 1 controllable skip log across 5 rounds, got " + skipLogs);
+            require(readBackAfCount(verifyConn, uidMissing) == 0, "Should have 0 user_info_af rows when advertiser missing");
+            System.out.println("OK appsflyer_missing_db: 5 transactional ScheduleEvent.run() rounds -> 0 SQL stacks, skipLogs=" + skipLogs + ", independent_readback_rows=0");
 
-            // Case B (Negative): advertiser exists, but explicitly disabled by config -> 0 queries, 0 updates
-            actTool.getJdbcTemplate().execute("CREATE DATABASE advertiser");
-            actTool.getJdbcTemplate().execute(
-                    "CREATE TABLE advertiser.appsflyer_info_new ("
-                            + "id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT NOT NULL,"
-                            + " advertising_id VARCHAR(64), af_channel VARCHAR(64), agency VARCHAR(64),"
-                            + " appsflyer_device_id VARCHAR(64), idfa VARCHAR(64), media_source VARCHAR(64), platform VARCHAR(32)"
-                            + ") ENGINE=InnoDB");
-            actTool.getJdbcTemplate().update(
-                    "INSERT INTO advertiser.appsflyer_info_new(user_id,advertising_id,af_channel,agency,appsflyer_device_id,idfa,media_source,platform) VALUES (?,?,?,?,?,?,?,?)",
-                    new Object[] { uid, "adid-13a", "chan-13a", "agency-13a", "afdev-13a", "idfa-13a", "organic-13a", "android" });
+            // Create real advertiser database & table for fault & positive cases
+            Connection ctrlConn = openLocalPipe(dbSocket, "doomsday_activity");
+            Connection lockConn = openLocalPipe(dbSocket, "doomsday_activity");
+            try {
+                JdbcDBTool ctrlTool = new JdbcDBTool();
+                ctrlTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(ctrlConn, true)));
+                ctrlTool.getJdbcTemplate().execute("CREATE DATABASE advertiser");
+                ctrlTool.getJdbcTemplate().execute(
+                        "CREATE TABLE advertiser.appsflyer_info_new ("
+                                + "id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT NOT NULL,"
+                                + " advertising_id VARCHAR(64), af_channel VARCHAR(64), agency VARCHAR(64),"
+                                + " appsflyer_device_id VARCHAR(64), idfa VARCHAR(64), media_source VARCHAR(64), platform VARCHAR(32)"
+                                + ") ENGINE=InnoDB");
+                for (long u : allUids) {
+                    if (u == uidMissing) continue;
+                    ctrlTool.getJdbcTemplate().update(
+                            "INSERT INTO advertiser.appsflyer_info_new(user_id,advertising_id,af_channel,agency,appsflyer_device_id,idfa,media_source,platform) VALUES (?,?,?,?,?,?,?,?)",
+                            new Object[] { u, "adid-" + u, "chan-13a", "agency-13a", "afdev-13a", "idfa-13a", "organic-13a", "android" });
+                }
 
-            ConstantConfig.appsflyerSyncMode = "false";
-            AccountExtService.resetAppsflyerAvailability();
-            new SyncAppsflyerInfoEvent(uid, 0).exec();
-            require(!svc.isAppsflyerSyncAvailable(), "Expected disabled when appsflyerSyncMode=false");
-            require(!extHolder[0].isSyncAfInfo() && afHolder[0] == null, "Disabled mode must not sync");
-            System.out.println("OK appsflyer_config_disabled: skipped cleanly even when advertiser table exists");
+                // === Case 2A: Real MySQL 8.0.46 ER_LOCK_WAIT_TIMEOUT (1205) during sync query -> rollback 0 rows + auto-recovery ===
+                ConstantConfig.appsflyerSyncMode = "auto";
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                require(svc.isAppsflyerSyncAvailable(), "Case 2A pre-check available");
+                Statement stLock = lockConn.createStatement();
+                stLock.execute("LOCK TABLES advertiser.appsflyer_info_new WRITE");
+                actTool.getJdbcTemplate().execute("SET SESSION lock_wait_timeout = 1");
+                CapturingSyncEvent evLock = new CapturingSyncEvent(uidLockWait);
+                evLock.run();
+                stLock.execute("UNLOCK TABLES");
+                stLock.close();
+                actTool.getJdbcTemplate().execute("SET SESSION lock_wait_timeout = 31536000");
 
-            // Case C (Positive): advertiser DB & table present + enabled -> real sync populates user_info_af and sets syncAfInfo=true
-            ConstantConfig.appsflyerSyncMode = "auto";
-            AccountExtService.resetAppsflyerAvailability();
-            new SyncAppsflyerInfoEvent(uid, 0).exec();
-            require(svc.isAppsflyerSyncAvailable(), "Expected available when advertiser table exists");
-            require(extHolder[0].isSyncAfInfo(), "Expected ext.isSyncAfInfo()==true after sync");
-            require(afHolder[0] != null && afHolder[0].isValid()
-                    && "adid-13a".equals(afHolder[0].getAdvertisingId())
-                    && "chan-13a".equals(afHolder[0].getAfChannel())
-                    && "organic-13a".equals(afHolder[0].getMediaSource())
-                    && "android".equals(afHolder[0].getPlatform()),
-                    "UserInfoAf fields mismatch after real sync");
-            int dbValid = gameTool.getJdbcTemplate().queryForInt(
-                    "SELECT COUNT(*) FROM user_info_af WHERE user_id=? AND valid=1 AND advertising_id='adid-13a'",
-                    new Object[] { uid });
-            require(dbValid == 1, "DB row user_info_af not persisted");
-            System.out.println("OK appsflyer_positive_db: real advertiser.appsflyer_info_new synced into user_info_af & syncAfInfo=true");
+                SQLException seLock = findSqlException(evLock.failedCause.get());
+                require(seLock != null && seLock.getErrorCode() == 1205,
+                        "Expected real MySQL 1205 lock wait timeout, got: " + evLock.failedCause.get());
+                require(readBackAfCount(verifyConn, uidLockWait) == 0 && readBackExtSynced(verifyConn, uidLockWait) == 0,
+                        "Lock wait timeout must roll back user_info_af to 0 rows");
+                // Recover WITHOUT manual resetAppsflyerAvailability()!
+                CapturingSyncEvent evLockRec = new CapturingSyncEvent(uidLockWait);
+                evLockRec.run();
+                require(evLockRec.failedCause.get() == null
+                        && readBackAfCount(verifyConn, uidLockWait) == 1
+                        && ("adid-" + uidLockWait).equals(readBackAfAdId(verifyConn, uidLockWait))
+                        && readBackExtSynced(verifyConn, uidLockWait) == 1,
+                        "Case 2A same-process auto-recovery failed");
+                System.out.println("OK appsflyer_real_mysql_1205_lock_wait: errCode=1205 preserved, rollback_rows=0, same_process_auto_recovered=1");
+
+                // === Case 2B: Cold probe 1205 / HYT00 lock wait timeout -> NOT cached disabled + auto-recovery ===
+                AccountExtService.resetAppsflyerAvailability();
+                JdbcDBTool probe1205Tool = new JdbcDBTool();
+                probe1205Tool.setJdbcTemplate(new JdbcTemplate() {
+                    @Override
+                    public Object query(String sql, org.springframework.jdbc.core.ResultSetExtractor rse) throws DataAccessException {
+                        throw new DataAccessResourceFailureException("Probe lock wait timeout",
+                                new SQLException("Lock wait timeout exceeded; try restarting transaction", "HYT00", 1205));
+                    }
+                });
+                gsm.setActivityDBTool(probe1205Tool);
+                CapturingSyncEvent evProbe1205 = new CapturingSyncEvent(uidProbeLock);
+                evProbe1205.run();
+                SQLException seProbe1205 = findSqlException(evProbe1205.failedCause.get());
+                require(seProbe1205 != null && seProbe1205.getErrorCode() == 1205 && "HYT00".equals(seProbe1205.getSQLState()),
+                        "Expected probe 1205/HYT00, got: " + evProbe1205.failedCause.get());
+                require(readBackAfCount(verifyConn, uidProbeLock) == 0, "Probe 1205 must leave 0 rows");
+                gsm.setActivityDBTool(actTool);
+                // Recover WITHOUT manual reset!
+                CapturingSyncEvent evProbe1205Rec = new CapturingSyncEvent(uidProbeLock);
+                evProbe1205Rec.run();
+                require(evProbe1205Rec.failedCause.get() == null && readBackAfCount(verifyConn, uidProbeLock) == 1,
+                        "Case 2B same-process auto-recovery without manual reset failed");
+                System.out.println("OK appsflyer_probe_1205_lock_wait: errCode=1205/HYT00 preserved, rows=0, same_process_auto_recovered=1");
+
+                // === Case 3: True Connection Timeout (SocketTimeoutException / 08S01, distinct from 1205) ===
+                AccountExtService.resetAppsflyerAvailability();
+                require(svc.isAppsflyerSyncAvailable(), "Case 3 pre-check available");
+                JdbcDBTool connTimeoutTool = new JdbcDBTool();
+                connTimeoutTool.setJdbcTemplate(new JdbcTemplate() {
+                    @Override
+                    public Object query(String sql, Object[] args, org.springframework.jdbc.core.ResultSetExtractor rse) throws DataAccessException {
+                        SocketTimeoutException ste = new SocketTimeoutException("Read timed out");
+                        SQLException se = new SQLException("Communications link failure due to socket read timeout", "08S01", 0, ste);
+                        throw new DataAccessResourceFailureException("True JDBC connection/socket timeout", se);
+                    }
+                });
+                gsm.setActivityDBTool(connTimeoutTool);
+                CapturingSyncEvent evTimeout = new CapturingSyncEvent(uidConnTimeout);
+                evTimeout.run();
+                SQLException seTo = findSqlException(evTimeout.failedCause.get());
+                require(evTimeout.failedCause.get() instanceof DataAccessResourceFailureException
+                        && seTo != null && "08S01".equals(seTo.getSQLState())
+                        && seTo.getCause() instanceof SocketTimeoutException,
+                        "True connection timeout root cause lost: " + evTimeout.failedCause.get());
+                require(readBackAfCount(verifyConn, uidConnTimeout) == 0 && readBackExtSynced(verifyConn, uidConnTimeout) == 0,
+                        "Connection timeout must roll back user_info_af to 0 rows");
+                gsm.setActivityDBTool(actTool);
+                CapturingSyncEvent evTimeoutRec = new CapturingSyncEvent(uidConnTimeout);
+                evTimeoutRec.run();
+                require(evTimeoutRec.failedCause.get() == null && readBackAfCount(verifyConn, uidConnTimeout) == 1,
+                        "Case 3 same-process auto-recovery failed");
+                System.out.println("OK appsflyer_true_conn_timeout: SocketTimeoutException/08S01 preserved, rollback_rows=0, same_process_auto_recovered=1");
+
+                // === Case 4: Real MySQL KILL connection drop (CommunicationsException / 08S01) ===
+                AccountExtService.resetAppsflyerAvailability();
+                Connection killableConn = openLocalPipe(dbSocket, "doomsday_activity");
+                JdbcDBTool killableTool = new JdbcDBTool();
+                killableTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(killableConn, true)));
+                int killConnId = killableTool.getJdbcTemplate().queryForInt("SELECT CONNECTION_ID()");
+                gsm.setActivityDBTool(killableTool);
+                require(svc.isAppsflyerSyncAvailable(), "Case 4 pre-check available");
+                ctrlTool.getJdbcTemplate().execute("KILL " + killConnId);
+                Thread.sleep(200);
+                CapturingSyncEvent evKill = new CapturingSyncEvent(uidConnKill);
+                evKill.run();
+                try { killableConn.close(); } catch (Throwable ignore) {}
+                SQLException seKill = findSqlException(evKill.failedCause.get());
+                require(seKill != null && seKill.getSQLState() != null && seKill.getSQLState().startsWith("08"),
+                        "Expected real 08* CommunicationsException after KILL, got: " + evKill.failedCause.get());
+                require(readBackAfCount(verifyConn, uidConnKill) == 0 && readBackExtSynced(verifyConn, uidConnKill) == 0,
+                        "KILL connection drop must roll back user_info_af to 0 rows");
+                gsm.setActivityDBTool(actTool);
+                CapturingSyncEvent evKillRec = new CapturingSyncEvent(uidConnKill);
+                evKillRec.run();
+                require(evKillRec.failedCause.get() == null && readBackAfCount(verifyConn, uidConnKill) == 1,
+                        "Case 4 same-process auto-recovery failed");
+                System.out.println("OK appsflyer_real_kill_conn_drop: CommunicationsException/08S01 preserved, rollback_rows=0, same_process_auto_recovered=1");
+
+                // === Case 5 (closes 4B): Cold-start permission error (real MySQL 1142) -> NOT silently degraded, auto-recovers after GRANT without manual reset! ===
+                ctrlTool.getJdbcTemplate().execute("DROP USER IF EXISTS 'aoz_p13_noperm'@'localhost'");
+                ctrlTool.getJdbcTemplate().execute("CREATE USER 'aoz_p13_noperm'@'localhost' IDENTIFIED BY ''");
+                ctrlTool.getJdbcTemplate().execute("GRANT SELECT ON doomsday_activity.* TO 'aoz_p13_noperm'@'localhost'");
+                ctrlTool.getJdbcTemplate().execute("FLUSH PRIVILEGES");
+                Connection noPermConn = openLocalPipe(dbSocket, "doomsday_activity", "aoz_p13_noperm", "");
+                try {
+                    JdbcDBTool noPermTool = new JdbcDBTool();
+                    noPermTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(noPermConn, true)));
+                    ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                    AccountExtService.resetAppsflyerAvailability();
+                    gsm.setActivityDBTool(noPermTool);
+
+                    CapturingSyncEvent evColdPerm = new CapturingSyncEvent(uidColdPerm);
+                    evColdPerm.run();
+                    SQLException seColdPerm = findSqlException(evColdPerm.failedCause.get());
+                    require(seColdPerm != null && seColdPerm.getErrorCode() == 1142,
+                            "Cold-start permission error MUST throw real MySQL 1142 (not degrade!), got: " + evColdPerm.failedCause.get());
+                    require(readBackAfCount(verifyConn, uidColdPerm) == 0 && readBackExtSynced(verifyConn, uidColdPerm) == 0,
+                            "Cold-start permission error must leave 0 rows");
+
+                    // Grant SELECT and re-run in SAME process WITHOUT calling resetAppsflyerAvailability()!
+                    ctrlTool.getJdbcTemplate().execute("GRANT SELECT ON advertiser.appsflyer_info_new TO 'aoz_p13_noperm'@'localhost'");
+                    ctrlTool.getJdbcTemplate().execute("FLUSH PRIVILEGES");
+                    CapturingSyncEvent evColdPermRec = new CapturingSyncEvent(uidColdPerm);
+                    evColdPermRec.run();
+                    require(evColdPermRec.failedCause.get() == null
+                            && readBackAfCount(verifyConn, uidColdPerm) == 1
+                            && ("adid-" + uidColdPerm).equals(readBackAfAdId(verifyConn, uidColdPerm))
+                            && readBackExtSynced(verifyConn, uidColdPerm) == 1,
+                            "Cold-start permission error MUST auto-recover after GRANT without manual reset!");
+                    System.out.println("OK appsflyer_cold_perm_1142_auto_recovery: cold errCode=1142 preserved (not degraded), rows=0, auto-recovered after GRANT without reset=1");
+                } finally {
+                    noPermConn.close();
+                    ctrlTool.getJdbcTemplate().execute("DROP USER IF EXISTS 'aoz_p13_noperm'@'localhost'");
+                }
+                gsm.setActivityDBTool(actTool);
+
+                // === Case 6 (closes 5B): Cold-start non-advertiser missing table -> throws 1146/42S02, NEVER silently degrades ===
+                ctrlTool.getJdbcTemplate().execute("DROP TABLE IF EXISTS doomsday_activity.non_adv_missing_tbl");
+                ConstantConfig.appsflyerInfoNewTable = "doomsday_activity.non_adv_missing_tbl";
+                AccountExtService.resetAppsflyerAvailability();
+                CapturingSyncEvent evNonAdv = new CapturingSyncEvent(uidNonAdvCold);
+                evNonAdv.run();
+                SQLException seNonAdv = findSqlException(evNonAdv.failedCause.get());
+                require(seNonAdv != null && seNonAdv.getErrorCode() == 1146,
+                        "Non-advertiser missing table MUST throw 1146 (never degrade!), got: " + evNonAdv.failedCause.get());
+                require(readBackAfCount(verifyConn, uidNonAdvCold) == 0, "Non-advertiser missing table must leave 0 rows");
+                // Confirm it was NOT cached as disabled (second round still throws 1146)
+                CapturingSyncEvent evNonAdv2 = new CapturingSyncEvent(uidNonAdvCold);
+                evNonAdv2.run();
+                SQLException seNonAdv2 = findSqlException(evNonAdv2.failedCause.get());
+                require(seNonAdv2 != null && seNonAdv2.getErrorCode() == 1146,
+                        "Non-advertiser missing table MUST NOT be cached disabled on second round");
+                System.out.println("OK appsflyer_non_advertiser_1146_rejected: cold & repeat non-advertiser missing table threw 1146/42S02 (0 degradation), rows=0");
+
+                // === Case 7 (closes 5C): Optional advertiser target query throws unrelated table 1146 -> rolls back, NOT degraded, auto-recovers ===
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                require(svc.isAppsflyerSyncAvailable(), "Case 7 pre-check available");
+                JdbcDBTool unrelated1146Tool = new JdbcDBTool();
+                unrelated1146Tool.setJdbcTemplate(new JdbcTemplate() {
+                    @Override
+                    public Object query(String sql, Object[] args, org.springframework.jdbc.core.ResultSetExtractor rse) throws DataAccessException {
+                        SQLException se = new SQLException("Table 'doomsday_activity.unrelated_table' doesn't exist", "42S02", 1146);
+                        throw new BadSqlGrammarException("PreparedStatementCallback", sql, se);
+                    }
+                });
+                gsm.setActivityDBTool(unrelated1146Tool);
+                CapturingSyncEvent evUnrel = new CapturingSyncEvent(uidUnrelated1146);
+                evUnrel.run();
+                SQLException seUnrel = findSqlException(evUnrel.failedCause.get());
+                require(seUnrel != null && seUnrel.getErrorCode() == 1146,
+                        "Unrelated table 1146 MUST NOT be misclassified as optional advertiser degradation, got: " + evUnrel.failedCause.get());
+                require(readBackAfCount(verifyConn, uidUnrelated1146) == 0 && readBackExtSynced(verifyConn, uidUnrelated1146) == 0,
+                        "Unrelated table 1146 must roll back user_info_af to 0 rows");
+                gsm.setActivityDBTool(actTool);
+                // Recover WITHOUT manual reset!
+                CapturingSyncEvent evUnrelRec = new CapturingSyncEvent(uidUnrelated1146);
+                evUnrelRec.run();
+                require(evUnrelRec.failedCause.get() == null
+                        && readBackAfCount(verifyConn, uidUnrelated1146) == 1
+                        && ("adid-" + uidUnrelated1146).equals(readBackAfAdId(verifyConn, uidUnrelated1146)),
+                        "Case 7 same-process auto-recovery without manual reset failed");
+                System.out.println("OK appsflyer_unrelated_1146_rejected_and_recovered: unrelated table 1146 preserved & rolled back (0 rows), auto-recovered without reset=1");
+
+                // === Case 8: Enabled table missing column -> throws, rolls back 0 rows, auto-recovers after DDL fix without manual reset ===
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                ctrlTool.getJdbcTemplate().execute("ALTER TABLE advertiser.appsflyer_info_new DROP COLUMN advertising_id");
+                CapturingSyncEvent evMissingCol = new CapturingSyncEvent(uidMissingCol);
+                evMissingCol.run();
+                Throwable colCause = evMissingCol.failedCause.get();
+                require(colCause instanceof DataAccessException,
+                        "Missing column must throw DataAccessException to trigger rollback, got: " + colCause);
+                require(readBackAfCount(verifyConn, uidMissingCol) == 0,
+                        "Transaction rollback FAILED on missing column: user_info_af row was committed!");
+                ctrlTool.getJdbcTemplate().execute("ALTER TABLE advertiser.appsflyer_info_new ADD COLUMN advertising_id VARCHAR(64)");
+                ctrlTool.getJdbcTemplate().update(
+                        "UPDATE advertiser.appsflyer_info_new SET advertising_id=? WHERE user_id=?",
+                        new Object[] { "adid-" + uidMissingCol, uidMissingCol });
+                CapturingSyncEvent evColRecovered = new CapturingSyncEvent(uidMissingCol);
+                evColRecovered.run();
+                require(evColRecovered.failedCause.get() == null
+                        && readBackAfCount(verifyConn, uidMissingCol) == 1
+                        && ("adid-" + uidMissingCol).equals(readBackAfAdId(verifyConn, uidMissingCol))
+                        && readBackExtSynced(verifyConn, uidMissingCol) == 1,
+                        "Post-column-fix independent readback mismatch");
+                System.out.println("OK appsflyer_missing_column_rollback_and_recovery: missing column rethrown & rolled back (0 rows), not permanently disabled, recovered after DDL fix");
+
+                // === Case 9a: Explicitly disabled mode -> skips even when advertiser table exists ===
+                ConstantConfig.appsflyerSyncMode = "false";
+                AccountExtService.resetAppsflyerAvailability();
+                CapturingSyncEvent evDisabled = new CapturingSyncEvent(uidDisabled);
+                evDisabled.run();
+                require(evDisabled.failedCause.get() == null, "Disabled mode must not fail");
+                require(!svc.isAppsflyerSyncAvailable(), "Expected disabled when appsflyerSyncMode=false");
+                require(readBackAfCount(verifyConn, uidDisabled) == 0 && readBackExtSynced(verifyConn, uidDisabled) == 0,
+                        "Disabled mode must not persist user_info_af or flip is_sync_af_info");
+                System.out.println("OK appsflyer_config_disabled: skipped cleanly even when advertiser table exists");
+
+                // === Case 9b: Normal enabled mode with full table -> syncs & commits ===
+                ConstantConfig.appsflyerSyncMode = "auto";
+                AccountExtService.resetAppsflyerAvailability();
+                ctrlTool.getJdbcTemplate().update(
+                        "UPDATE advertiser.appsflyer_info_new SET advertising_id=? WHERE user_id=?",
+                        new Object[] { "adid-" + uidPositive, uidPositive });
+                CapturingSyncEvent evPos = new CapturingSyncEvent(uidPositive);
+                evPos.run();
+                require(evPos.failedCause.get() == null, "Positive sync failed: " + evPos.failedCause.get());
+                require(svc.isAppsflyerSyncAvailable(), "Expected available when advertiser table exists");
+                require(readBackAfCount(verifyConn, uidPositive) == 1
+                        && ("adid-" + uidPositive).equals(readBackAfAdId(verifyConn, uidPositive))
+                        && readBackExtSynced(verifyConn, uidPositive) == 1,
+                        "Positive mode independent readback mismatch");
+                System.out.println("OK appsflyer_positive_db: real ScheduleEvent transaction committed user_info_af & is_sync_af_info=1 (independent readback verified)");
+            } finally {
+                try { lockConn.close(); } catch (Throwable ignore) {}
+                try { ctrlConn.close(); } catch (Throwable ignore) {}
+            }
         } finally {
             rootLogger.removeAppender(appender);
+            verifyConn.close();
             gameConn.close();
             actConn.close();
         }

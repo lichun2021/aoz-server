@@ -363,13 +363,19 @@ public class PushNotificationService {
         googleScheduleExecutor.submit(new Runnable() {
             @Override
             public void run() {
-                boolean isSendSuccess = googleV1Service.sendCommonMessage(channel, token, title, content);
-                LoggerService.debug("Send notification to Firebase isSendSuccess {}", isSendSuccess);
-                if(isSendSuccess) {
-                    return;
-                }
                 HttpURLConnection conn = null;
                 try {
+                    boolean isSendSuccess = googleV1Service.sendCommonMessage(channel, token, title, content);
+                    LoggerService.debug("Send notification to Firebase isSendSuccess {}", isSendSuccess);
+                    if (isSendSuccess) {
+                        return;
+                    }
+                    GooglePayInfoConf conf = GooglePayInfoConf.getPayInfo(channel);
+                    String apiKey = conf != null ? conf.getGcmApiKey() : ConstantConfig.gcm_api_key;
+                    if (StringUtils.isEmpty(apiKey)) {
+                        LoggerService.debug("Skip google fcm push: empty channel config and gcm_api_key for channel={}", channel);
+                        return;
+                    }
                     JSONObject jGcmData = new JSONObject();
                     // 老的数据格式.
                     JSONObject jData = new JSONObject();
@@ -388,7 +394,6 @@ public class PushNotificationService {
                     LoggerService.debug("pushDebug fcm,json={}", jGcmData.toString());
                     URL url = new URL("https://fcm.googleapis.com/fcm/send");
                     conn = (HttpURLConnection) (fcmProxy == null ? url.openConnection() : url.openConnection(fcmProxy));
-                    GooglePayInfoConf conf = GooglePayInfoConf.getPayInfo(channel);
                     if (conf != null) {
                         conn.setRequestProperty("Authorization", "key=" + conf.getGcmApiKey());
                     } else {

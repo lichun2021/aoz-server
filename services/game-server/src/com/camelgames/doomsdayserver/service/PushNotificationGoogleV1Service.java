@@ -33,6 +33,9 @@ public class PushNotificationGoogleV1Service {
         public GoogleCredentials load(String key) {
             try {
                 GooglePayInfoConf conf = GooglePayInfoConf.getPayInfo(key);
+                if (conf == null || conf.getFcmJson() == null) {
+                    return null;
+                }
                 GoogleCredentials googleCredentials = GoogleCredentials.fromStream(new FileInputStream(conf.getFcmJson())).createScoped(Arrays.asList(SCOPES));
                 return googleCredentials;
             } catch (Exception e) {
@@ -48,8 +51,7 @@ public class PushNotificationGoogleV1Service {
 
     private String getProjectId(String channel) {
         GooglePayInfoConf conf = getCredentialsFile(channel);
-        return conf.getFcmProjectId();
-
+        return conf == null ? null : conf.getFcmProjectId();
     }
 
     private String getSendUrl(String channel) {

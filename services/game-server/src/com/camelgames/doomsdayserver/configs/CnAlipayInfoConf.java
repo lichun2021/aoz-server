@@ -32,6 +32,9 @@ public class CnAlipayInfoConf {
 
     public static CnAlipayInfoConf getPayInfo(String channel) {
         List<CnAlipayInfoConf> list = getInfoList();
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
         CnAlipayInfoConf baseInfo = null;
         for (CnAlipayInfoConf info : list) {
             if (StringUtils.equals(info.payChannel, channel)) {

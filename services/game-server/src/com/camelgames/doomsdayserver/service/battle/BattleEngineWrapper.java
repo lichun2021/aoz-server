@@ -77,11 +77,16 @@ public class BattleEngineWrapper {
     }
 
     public RPCBattleFight.Response processFightPveRequest(RPCBattleFight.Request request) throws LuaException, IOException {
-        return processFightRequest(request, "fightPve", true);
+        long bid = (request != null && request.battleData != null) ? request.battleData.id : -1L;
+        throw new UnsupportedOperationException("Tower PVE battle (fightPve) is unsupported in pure Java battle engine: battleid=" + bid);
     }
 
     public RPCBattleFight.Response processFightRequest(RPCBattleFight.Request request, String luaObjectName, boolean needExceptionFile)
             throws LuaException, IOException {
+        if ("fightPve".equals(luaObjectName)) {
+            long bid = (request != null && request.battleData != null) ? request.battleData.id : -1L;
+            throw new UnsupportedOperationException("Tower PVE battle (fightPve) is unsupported in pure Java battle engine: battleid=" + bid);
+        }
         return JavaBattleEngineWrapper.processFightRequest(request, needExceptionFile);
     }
 

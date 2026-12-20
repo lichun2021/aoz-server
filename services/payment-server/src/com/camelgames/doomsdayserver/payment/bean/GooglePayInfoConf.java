@@ -61,6 +61,9 @@ public class GooglePayInfoConf {
 
     public static GooglePayInfoConf getPayInfo(String channel) {
         List<GooglePayInfoConf> list = getPayInfoList();
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
         GooglePayInfoConf baseInfo = null;
         for (GooglePayInfoConf info : list) {
             if (StringUtils.equals(info.payChannel, channel)) {
@@ -133,6 +136,9 @@ public class GooglePayInfoConf {
 
     public static GooglePayInfoConf getPayInfoByPackageName(String packageName) {
         List<GooglePayInfoConf> list = getPayInfoList();
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
         for (GooglePayInfoConf info : list) {
             if (StringUtils.equals(info.packageName, packageName)) {
                 return info;

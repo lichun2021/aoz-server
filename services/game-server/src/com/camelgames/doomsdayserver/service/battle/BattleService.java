@@ -769,23 +769,10 @@ public class BattleService {
     }
 
     public RPCBattleFight.Response fightTowerPve(BattleData battleData, List<Integer> operations) {
-        try {
-            RPCBattleFight.Request request = new RPCBattleFight.Request();
-            battleData.setArmySourceId();
-            request.battleData = battleData;
-            request.operations = operations;
-            long time = Time.nowLong();
-            GameUtility.saveMessageBase(request, GameUtility.getBattleLogPath(time) + "/battle" + battleData.id + "." + Time.nowLong() + ".request");
-            RPCBattleFight.Response response = JavaBattleEngineWrapper.processFightRequest(request);
-            LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", response " + response.toString());
-            LoggerService.debug("fight request duration: " + (Time.nowLong() - time) + ", request " + request.toString());
-            return response;
-        } catch (Throwable e) {
-            long bid = battleData != null ? battleData.id : -1L;
-            LoggerService.error("pure java battle engine fightTowerPve failed, battleid={}", bid, e);
-            RuntimeException exception = new RuntimeException("battleid=" + bid, e);
-            throw exception;
-        }
+        long bid = battleData != null ? battleData.id : -1L;
+        String msg = "Tower PVE battle (fightTowerPve) is unsupported in pure Java battle engine: battleid=" + bid;
+        LoggerService.error(msg);
+        throw new UnsupportedOperationException(msg);
     }
 
     public void testFight(String name) {

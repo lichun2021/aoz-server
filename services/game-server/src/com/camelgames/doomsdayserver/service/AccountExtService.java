@@ -33,6 +33,7 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AccountExtService {
@@ -321,6 +322,98 @@ public class AccountExtService {
         return ext != null && ext.isClientErr() ? 1 : 0;
     }
 
+    static boolean isOptionalAdvertiserTableSpec(String tableSpec) {
+        if (StringUtils.isBlank(tableSpec)) {
+            return false;
+        }
+        String normalized = tableSpec.replace("`", "").trim().toLowerCase(Locale.ROOT);
+        int dot = normalized.indexOf('.');
+        if (dot > 0 && dot < normalized.length() - 1) {
+            String schema = normalized.substring(0, dot).trim();
+            String table = normalized.substring(dot + 1).trim();
+            return "advertiser".equals(schema) && !table.isEmpty() && table.indexOf('.') < 0;
+        }
+        return "appsflyer_info_new".equals(normalized);
+    }
+
+    private static String extractQuotedIdentifier(String lowerMsg, String prefixToken) {
+        int idx = lowerMsg.indexOf(prefixToken);
+        if (idx < 0) {
+            return null;
+        }
+        int start = idx + prefixToken.length();
+        while (start < lowerMsg.length() && Character.isWhitespace(lowerMsg.charAt(start))) {
+            start++;
+        }
+        if (start >= lowerMsg.length()) {
+            return null;
+        }
+        char quote = lowerMsg.charAt(start);
+        if (quote != '\'' && quote != '`' && quote != '"') {
+            return null;
+        }
+        int end = lowerMsg.indexOf(quote, start + 1);
+        if (end <= start + 1) {
+            return null;
+        }
+        return lowerMsg.substring(start + 1, end).replace("`", "").trim();
+    }
+
+    static boolean isMissingOptionalAdvertiserTableException(Throwable t, String tableSpec) {
+        if (t == null || !isOptionalAdvertiserTableSpec(tableSpec)) {
+            return false;
+        }
+        String normalized = tableSpec.replace("`", "").trim().toLowerCase(Locale.ROOT);
+        int dot = normalized.indexOf('.');
+        String schemaName = (dot > 0 && dot < normalized.length() - 1) ? normalized.substring(0, dot).trim() : null;
+        String tableName = (dot > 0 && dot < normalized.length() - 1) ? normalized.substring(dot + 1).trim() : normalized;
+
+        for (Throwable cur = t; cur != null; cur = cur.getCause()) {
+            if (cur instanceof SQLException) {
+                SQLException se = (SQLException) cur;
+                int code = se.getErrorCode();
+                String state = se.getSQLState();
+                String msg = se.getMessage() == null ? "" : se.getMessage().toLowerCase(Locale.ROOT);
+                // Explicitly exclude column-missing, connection, timeout, lock, and permission errors
+                if (code == 1054 || code == 1044 || code == 1045 || code == 1142 || code == 1205 || code == 1213) {
+                    return false;
+                }
+                if (state != null && (state.startsWith("08") || "42S22".equalsIgnoreCase(state)
+                        || "S0022".equalsIgnoreCase(state) || "40001".equalsIgnoreCase(state)
+                        || "HYT00".equalsIgnoreCase(state) || "28000".equalsIgnoreCase(state))) {
+                    return false;
+                }
+                if (code == 1049) {
+                    if (schemaName != null) {
+                        String reportedDb = extractQuotedIdentifier(msg, "unknown database");
+                        if (schemaName.equals(reportedDb)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+                if ("42000".equalsIgnoreCase(state)) {
+                    return false;
+                }
+                if (code == 1146 || "42S02".equalsIgnoreCase(state)) {
+                    String reportedTable = extractQuotedIdentifier(msg, "table");
+                    if (StringUtils.isBlank(reportedTable)) {
+                        return false;
+                    }
+                    if (schemaName != null) {
+                        if (reportedTable.equals(schemaName + "." + tableName)) {
+                            return true;
+                        }
+                    } else if (reportedTable.equals(tableName) || reportedTable.endsWith("." + tableName)) {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
     public boolean isAppsflyerSyncAvailable() {
         String mode = ConstantConfig.appsflyerSyncMode == null ? "auto" : ConstantConfig.appsflyerSyncMode.trim();
         String tableSpec = ConstantConfig.appsflyerInfoNewTable == null ? "" : ConstantConfig.appsflyerInfoNewTable.trim();
@@ -341,35 +434,30 @@ public class AccountExtService {
             return false;
         }
         try {
-            int dot = tableSpec.indexOf('.');
-            int cnt;
-            if (dot > 0 && dot < tableSpec.length() - 1) {
-                String schemaName = tableSpec.substring(0, dot).replace("`", "").trim();
-                String tableName = tableSpec.substring(dot + 1).replace("`", "").trim();
-                cnt = this.storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
-                        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=? AND table_name=?",
-                        new Object[] { schemaName, tableName });
-            } else {
-                String tableName = tableSpec.replace("`", "").trim();
-                cnt = this.storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
-                        "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name=?",
-                        new Object[] { tableName });
-            }
-            boolean exists = cnt > 0;
+            // Directly probe the target table (never rely on information_schema.tables returning 0,
+            // which hides unprivileged tables and conflates permission errors with missing tables).
+            this.storageManager.getActivityDBTool().getJdbcTemplate().query(
+                    "SELECT 1 FROM " + tableSpec + " WHERE 1=0 LIMIT 1",
+                    new ResultSetExtractor() {
+                        @Override
+                        public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
+                            return null;
+                        }
+                    });
             appsflyerCheckedTable = tableSpec;
-            appsflyerTableAvailable = Boolean.valueOf(exists);
-            if (!exists && appsflyerUnavailableLogged.compareAndSet(false, true)) {
-                LoggerService.info("Optional AppsFlyer table '{}' not found; SyncAppsflyerInfoEvent will skip silently without SQL errors.", tableSpec);
-            }
-            return exists;
+            appsflyerTableAvailable = Boolean.TRUE;
+            return true;
         } catch (DataAccessException e) {
-            appsflyerCheckedTable = tableSpec;
-            appsflyerTableAvailable = Boolean.FALSE;
-            if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
-                LoggerService.info("Optional AppsFlyer table '{}' probe unavailable ({}); SyncAppsflyerInfoEvent will skip silently.",
-                        tableSpec, e.getClass().getSimpleName());
+            if (isMissingOptionalAdvertiserTableException(e, tableSpec)) {
+                appsflyerCheckedTable = tableSpec;
+                appsflyerTableAvailable = Boolean.FALSE;
+                if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                    LoggerService.info("Optional AppsFlyer table '{}' not found ({}); SyncAppsflyerInfoEvent will skip silently without SQL errors.",
+                            tableSpec, e.getClass().getSimpleName());
+                }
+                return false;
             }
-            return false;
+            throw e;
         }
     }
 
@@ -383,12 +471,14 @@ public class AccountExtService {
         }
         if (!ext.isSyncAfInfo()) {
             UserInfoAf userInfoAf = this.findById(UserInfoAf.class, userId);
+            boolean createdNewAf = false;
             if (userInfoAf == null) {
                 userInfoAf = new UserInfoAf();
                 userInfoAf.setUserId(userId);
                 userInfoAf.setCreateTime(Time.nowInt());
                 userInfoAf.setValid(false);
                 this.create(userInfoAf);
+                createdNewAf = true;
             }
             if (Time.nowInt() - userInfoAf.getCreateTime() > 7 * 24 * 3600) {
                 ext.setSyncAfInfo(true);
@@ -417,12 +507,19 @@ public class AccountExtService {
                                 }
                             });
                 } catch (DataAccessException e) {
-                    appsflyerTableAvailable = Boolean.FALSE;
-                    if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
-                        LoggerService.info("Optional AppsFlyer query failed for table '{}' ({}); disabling further SyncAppsflyerInfoEvent queries.",
-                                ConstantConfig.appsflyerInfoNewTable, e.getClass().getSimpleName());
+                    if (isMissingOptionalAdvertiserTableException(e, ConstantConfig.appsflyerInfoNewTable)) {
+                        appsflyerCheckedTable = ConstantConfig.appsflyerInfoNewTable == null ? "" : ConstantConfig.appsflyerInfoNewTable.trim();
+                        appsflyerTableAvailable = Boolean.FALSE;
+                        if (createdNewAf) {
+                            this.delete(userInfoAf);
+                        }
+                        if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                            LoggerService.info("Optional AppsFlyer table '{}' not found ({}); disabling further SyncAppsflyerInfoEvent queries.",
+                                    ConstantConfig.appsflyerInfoNewTable, e.getClass().getSimpleName());
+                        }
+                        return;
                     }
-                    return;
+                    throw e;
                 }
                 if (userInfoAf.isValid()) {
                     this.update(userInfoAf);
