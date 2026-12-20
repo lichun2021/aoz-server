@@ -386,7 +386,7 @@ public class OpeningTest {
             if(f.getType()==Map.class)f.set(cfg,new HashMap<>());
             if(f.getType()==Set.class)f.set(cfg,new HashSet<>());
         }
-        PaymentConf fund=new PaymentConf(){{gid=700;paymentChannel="camel_google";productId="test";price=2;rmbPrice=6;type=3;}};
+        PaymentConf fund=new PaymentConf(){{gid=134219108;paymentChannel="camel_google";productId="com.camelgames.aoz.pack10";price=9.99f;type=3;}};
         MojoPaymentConf mojo=new MojoPaymentConf(){{gid=701;paymentChannel="camel_google";productId="test";price=2;rmbPrice=6;type=0;}};
         field(MojoPaymentConf.class,"mojo").set(mojo,500);
         field(MojoPaymentConf.class,"firstTimeMojo").set(mojo,5);
@@ -455,7 +455,7 @@ public class OpeningTest {
     static void localFund(){
         use(70004);fixture();
         System.setProperty("aoz.sandbox.pay","true");
-        String id=tx(()->pay.createOrder(UID,700)).getOrderId();
+        String id=tx(()->pay.createOrder(UID,134219108)).getOrderId();
         System.clearProperty("aoz.sandbox.pay");
         deny("local sandbox off",()->pay.pay3PartyReceipt(u,"sandbox_test",id,id,null));
         System.setProperty("aoz.sandbox.pay","true");

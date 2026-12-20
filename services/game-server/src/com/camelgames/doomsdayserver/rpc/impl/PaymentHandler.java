@@ -216,6 +216,7 @@ public class PaymentHandler {
         if (!com.camelgames.PaymentDelivery.external() &&
                 (!com.camelgames.PaymentDelivery.local() || request==null || request.payType!=null))
             throw RPCExceptions.error(RPCErrorType.ErrorDataError,"Only local purchases are available");
+        PaymentService.checkOrderCurrency(request.displayCurrency, request.currencyType);
         UserInfo user = context.getUser();
         if (GSService.instance.isCNGroup(ConstantConfig.server_id)) {
             if (user.isCNIOSClientRegister() || user.isCNGoogleClientRegister()) {

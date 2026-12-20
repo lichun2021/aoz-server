@@ -414,7 +414,15 @@ public class PaymentService {
         }
     }
 
+    public static void checkOrderCurrency(String displayCurrency, String currencyType) {
+        if ((displayCurrency != null && "COIN".equalsIgnoreCase(displayCurrency.trim()))
+                || (currencyType != null && "COIN".equalsIgnoreCase(currencyType.trim()))) {
+            com.camelgames.PaymentDelivery.requireExternal();
+        }
+    }
+
     public PaymentOrder createOrder(long userId, int gid, boolean wechatpay, String displayCurrency, String currencyType, String currencyAmount) {
+        checkOrderCurrency(displayCurrency, currencyType);
         if (wechatpay || !com.camelgames.PaymentDelivery.local()) com.camelgames.PaymentDelivery.requireExternal();
         PaymentOrder order = new PaymentOrder();
         String confKey = getUserPaymentConfKey(userId, gid);

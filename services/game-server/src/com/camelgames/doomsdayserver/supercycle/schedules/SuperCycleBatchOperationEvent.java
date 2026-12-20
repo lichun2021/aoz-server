@@ -100,7 +100,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         JdbcDBTool gameDBbTool = GameStorageManager.getInstance().getDbTool();
         List<SuperCycleBatchOperation> batchList = gameDBbTool.queryList("select * from " + SuperCycleBatchOperation.EntryTableName + " WHERE war_id=? ORDER BY id LIMIT 100 FOR UPDATE", SuperCycleBatchOperation.class, new Object[] {war.getId()});
         
-        if (batchList.isEmpty()) return;
+        if (batchList.isEmpty() || !war.periodConfig().hasValidStageRewards()) return;
         for (SuperCycleBatchOperation op : batchList) {
             if (op.getWarId()!=war.getId()) throw new IllegalStateException("Cycle batch changed");
         }
@@ -205,7 +205,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
             return;
         }
         SuperCycleTaskConf power = conf.getTaskConf(war, SuperCycleType.power_score, cycle.getUserId());
-        if (power != null) {
+        if (power != null && power.hasValidRewards()) {
             if (power.getTarget1() > 0 && cycle.getPowerScore() >= power.getTarget1() && !cycle.isPowerBox1()) {
                 cycle.setPowerBox1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget1(), power.getReward1());
@@ -239,7 +239,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
 
         SuperCycleTaskConf recruit = conf.getTaskConf(war, SuperCycleType.recruit_score, cycle.getUserId());
-        if (recruit != null) {
+        if (recruit != null && recruit.hasValidRewards()) {
             if (recruit.getTarget1() > 0 && cycle.getRecruitScore() >= recruit.getTarget1() && !cycle.isRecruitBox1()) {
                 cycle.setRecruitBox1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget1(), recruit.getReward1());
@@ -273,7 +273,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
 
         SuperCycleTaskConf farm = conf.getTaskConf(war, SuperCycleType.farm_score, cycle.getUserId());
-        if (farm != null) {
+        if (farm != null && farm.hasValidRewards()) {
             if (farm.getTarget1() > 0 && cycle.getFarmScore() >= farm.getTarget1() && !cycle.isFarmBox1()) {
                 cycle.setFarmBox1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget1(), farm.getReward1());
@@ -307,7 +307,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
 
         SuperCycleTaskConf npc = conf.getTaskConf(war, SuperCycleType.npc_score, cycle.getUserId());
-        if (npc != null) {
+        if (npc != null && npc.hasValidRewards()) {
             if (npc.getTarget1() > 0 && cycle.getNpcScore() >= npc.getTarget1() && !cycle.isNpcBox1()) {
                 cycle.setNpcBox1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget1(), npc.getReward1());
@@ -341,7 +341,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
 
         SuperCycleTaskConf kill = conf.getTaskConf(war, SuperCycleType.kill_score, cycle.getUserId());
-        if (kill != null) {
+        if (kill != null && kill.hasValidRewards()) {
             if (kill.getTarget1() > 0 && cycle.getKillScore() >= kill.getTarget1() && !cycle.isKillBox1()) {
                 cycle.setKillBox1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget1(), kill.getReward1());
@@ -375,7 +375,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
 
         SuperCycleTaskConf carnival1 = conf.getTaskConf(war, SuperCycleType.carnival1_score, cycle.getUserId());
-        if (carnival1 != null) {
+        if (carnival1 != null && carnival1.hasValidRewards()) {
             if (carnival1.getTarget1() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget1() && !cycle.isCarnival1Box1()) {
                 cycle.setCarnival1Box1(true);
                 sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget1(), carnival1.getReward1());

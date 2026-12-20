@@ -157,7 +157,7 @@ public class StandaloneTest extends OpeningTest {
         for(String kind:new String[]{"get","isolation"}){
             game.fault=kind;
             RequestContext broken=RequestContext.newInstance();
-            try{broken.begin();pay.createOrder(UID,700);throw new AssertionError();}
+            try{broken.begin();pay.createOrder(UID,134219108);throw new AssertionError();}
             catch(RPCError expected){assert expected.getCode()!=0;}
             finally{broken.fail();broken.clear();}
             game.fault=null;game.check(RequestContext.class);
@@ -228,7 +228,7 @@ public class StandaloneTest extends OpeningTest {
     }
     static void funds()throws Exception{
         fresh(75011);
-        RPCCreatePaymentOrder.Request order=new RPCCreatePaymentOrder.Request();order.gid=700;
+        RPCCreatePaymentOrder.Request order=new RPCCreatePaymentOrder.Request();order.gid=134219108;
         String id=tx(()->new PaymentHandler().createPaymentOrder(ctx,order)).gameOrderId;
         RPCPay3PartyReceipt.Request purchase=new RPCPay3PartyReceipt.Request();
         purchase.gameOrderId=id;purchase.receipt=id;purchase.source="sandbox_test";
@@ -243,7 +243,7 @@ public class StandaloneTest extends OpeningTest {
             db.update("UPDATE payment_record SET package_activity=9100028,type=3,source='sandbox_test',source_order_id=?"+where,
                        new Object[]{"sandbox_test_"+id});
         }
-        db.update("INSERT INTO payment_record(user_id,gid,game_order_id,package_activity,type,source) VALUES(?,700,?,9100028,3,'wrong')",new Object[]{UID,id});
+        db.update("INSERT INTO payment_record(user_id,gid,game_order_id,package_activity,type,source) VALUES(?,134219108,?,9100028,3,'wrong')",new Object[]{UID,id});
         deny("1032 conflicting receipt",()->claimFund(4));
         db.update("DELETE FROM payment_record WHERE source='wrong' AND user_id="+UID);
         assert count("opening_event_claim"+where)==0;

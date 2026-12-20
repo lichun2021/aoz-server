@@ -39,7 +39,47 @@ SELECT o.user_id,k.buy_status,k.claimed_mask,
 FROM owners o LEFT JOIN user_first_purchase_kaidi k ON k.user_id=o.user_id;
 
 -- One disposition per owner and period. Unresolved paid orders taint all candidates for this owner.
-WITH keys_to_check AS (
+-- Exact fund_payment.xml pairs. Only the MaJia order path writes a login alias
+-- to payment_record (PaymentService.buildCommonPaymentRecord, ChannelUtil).
+WITH fund_products(gid,channel) AS (
+    VALUES ROW(134219108,'camel_google'),
+        ROW(134219109,'camel_ios'),
+        ROW(134220442,'camel_google_arab'),
+        ROW(134220443,'camel_ios_arab'),
+        ROW(134221212,'camel_google_arabic'),
+        ROW(134220526,'camel_google_zhaoz'),
+        ROW(134220527,'camel_ios_zhaoz'),
+        ROW(134220571,'camel_onestore'),
+        ROW(134220593,'camel_google_taiqi'),
+        ROW(134220620,'camel_ios_taiqi'),
+        ROW(134220647,'camel_ios_cn'),
+        ROW(134224296,'camel_google_vn'),
+        ROW(134220684,'camel_appgallery'),
+        ROW(134219110,'camel_cn_ios'),
+        ROW(134219111,'camel_jk_ios'),
+        ROW(134219112,'camel_amazon'),
+        ROW(134219113,'camel_zh_ios'),
+        ROW(134219114,'camel_taiqi'),
+        ROW(134219115,'camel_cn_google'),
+        ROW(134220982,'camel_zh2_ios'),
+        ROW(134223102,'camel_ch_ios')
+), fund_channels(gid,order_channel,record_channel) AS (
+    SELECT gid,channel,channel FROM fund_products
+    UNION ALL
+    SELECT gid,channel,alias_name FROM fund_products CROSS JOIN (
+        VALUES ROW('camel_google_cn'),
+        ROW('camel_google_cn_taptap'),
+        ROW('camel_google_cn_baidu'),
+        ROW('camel_google_cn_tencent'),
+        ROW('camel_google_cn_3839'),
+        ROW('camel_google_cn_baiduyuansheng'),
+        ROW('camel_google_cn_kuaishou'),
+        ROW('camel_google_cn_xingtu'),
+        ROW('camel_google_yuyitt'),
+        ROW('camel_google_cn_tiktok'),
+        ROW('camel_google_cn_wenming')
+    ) AS aliases(alias_name) WHERE channel='camel_google_zhaoz'
+), keys_to_check AS (
     SELECT user_id,activity_id FROM user_open_fund_activity WHERE gid<>0 OR LENGTH(levels)>0
     UNION SELECT user_id,activity_id FROM opening_event_order WHERE activity_id<>9100030 AND paid_at IS NOT NULL
     UNION SELECT user_id,activity_id FROM opening_fund_terms WHERE purchase_kind IS NOT NULL
@@ -55,6 +95,8 @@ WITH keys_to_check AS (
     JOIN opening_fund_terms t ON t.order_pk=p.id AND t.user_id=p.user_id AND t.activity_id=e.activity_id
     JOIN payment_record r ON r.user_id=p.user_id AND r.gid=p.gid AND r.package_activity=e.activity_id
       AND BINARY r.game_order_id=BINARY p.order_id AND BINARY r.source=BINARY p.source AND BINARY r.source_order_id=BINARY p.source_order_id
+    JOIN fund_channels fc ON fc.gid=p.gid AND BINARY fc.order_channel=BINARY p.payment_channel
+      AND BINARY fc.record_channel=BINARY r.payment_channel
     WHERE e.paid_at>0 AND e.activity_id>0 AND p.payment_type=3 AND r.type=3 AND p.gid>0
       AND p.create_time>=1000*t.begin_sec AND p.create_time<1000*t.end_sec
       AND LENGTH(TRIM(p.order_id))>0 AND LENGTH(TRIM(p.source_order_id))>0 AND LENGTH(TRIM(p.source))>0
@@ -87,7 +129,13 @@ SELECT k.user_id,k.activity_id,a.gid,a.levels,
   THEN CASE WHEN EXISTS(SELECT 1 FROM receipts x WHERE x.user_id=k.user_id AND x.activity_id=k.activity_id
                   AND x.purchase_kind IN ('local','store-test')) THEN 'sandbox-local' ELSE 'preserve-evidence' END
   ELSE 'review-ambiguous' END AS disposition
-FROM keys_to_check k LEFT JOIN user_open_fund_activity a ON a.user_id=k.user_id AND a.activity_id=k.activity_id;
+FROM keys_to_check k LEFT JOIN user_open_fund_activity a ON a.user_id=k.user_id AND a.activity_id=k.activity_id
+UNION ALL
+SELECT r.user_id,COALESCE(r.package_activity,0),r.gid,NULL,CONCAT('review-channel-record ',r.id)
+FROM payment_record r JOIN payment_order p ON p.order_id=r.game_order_id AND p.user_id=r.user_id AND p.gid=r.gid
+LEFT JOIN fund_channels fc ON fc.gid=r.gid AND BINARY fc.order_channel=BINARY p.payment_channel
+  AND BINARY fc.record_channel=BINARY r.payment_channel
+WHERE r.type=3 AND p.payment_type=3 AND fc.gid IS NULL;
 
 SELECT p.id,p.user_id,p.gid,p.status,'review-unbound' AS disposition
 FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid
@@ -110,6 +158,7 @@ WHERE r.type IN (3,133) OR r.gid=10001
 GROUP BY r.id,r.user_id,r.gid
 HAVING COUNT(p.id)<>1 OR SUM(IF(p.user_id=r.user_id AND p.gid=r.gid AND p.payment_type=r.type
     AND BINARY p.order_id=BINARY r.game_order_id AND BINARY p.source=BINARY r.source
+    AND (r.type<>3 OR (LENGTH(TRIM(p.payment_channel))>0 AND LENGTH(TRIM(r.payment_channel))>0))
     AND BINARY p.source_order_id=BINARY r.source_order_id AND p.status IN (2,3,-3),1,0))<>1;
 
 SELECT b.task_id,b.user_id,b.activity_id,'review-unverified-task' AS disposition

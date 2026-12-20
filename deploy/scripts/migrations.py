@@ -220,6 +220,30 @@ def check_cycle(db):
         validate_cycle(row, False)
 
 
+def validate_cycle_rewards(task):
+    # Match SuperCycleTaskConf: decimal Java ints, positive item/count, level zero allowed.
+    def number(text, minimum):
+        require(re.fullmatch('[0-9]+', text) is not None, 'invalid cycle reward integer')
+        digits = text.lstrip('0') or '0'
+        require(len(digits) <= 10 and minimum <= int(digits) <= 2147483647, 'invalid cycle reward range')
+
+    ended = False
+    for tier in range(1, 6):
+        targets = task.findall('target' + str(tier))
+        rewards = task.findall('reward' + str(tier))
+        if tier > 3 and not targets and not rewards:
+            ended = True
+            continue
+        require(not ended and len(targets) == len(rewards) == 1 and not len(targets[0]) and not len(rewards[0]),
+                'invalid cycle reward pair ' + str(tier))
+        number((targets[0].text or '').strip(' \t\r\n'), 1)
+        for item in (rewards[0].text or '').split(';'):
+            parts = item.split(',')
+            require(len(parts) == 3, 'invalid cycle reward triple')
+            for text, minimum in zip(parts, (1, 0, 1)):
+                number(text.strip(' \t\r\n'), minimum)
+
+
 def validate_cycle(row, historical):
     try:
         root = ET.fromstring(bytes.fromhex(row))
@@ -244,6 +268,8 @@ def validate_cycle(row, historical):
     for group, ids in groups.items():
         orders = [i.findtext('task_order','').split(',') for i in root.findall('rule_order/item') if i.findtext('group_id') == group]
         require(all(set(order)==ids and len(order)==len(ids) for order in orders), 'incomplete group '+group+' order')
+    for item in root.findall('task/item'):
+        validate_cycle_rewards(item)
     ceiling=None
     for group,task in [(g,k) for g,ids in groups.items() for k in sorted(ids)]:
         scores = [i for i in root.findall('point/item') if i.findtext('group_id')==group and i.findtext('task_id')==task]

@@ -87,6 +87,18 @@ public class OpenFundActivityService {
         return paid.isEmpty() ? OpenFundActivityManager.instance.getCurrConf() : paid.get(0);
     }
 
+    private static boolean matchesFundChannel(int gid, String order, String record) {
+        if (order == null || order.isEmpty() || record == null || record.isEmpty()) return false;
+        PaymentConfManager manager = PaymentConfManager.instance;
+        PaymentConf product = manager.getFundConfByChannel(order);
+        // getPaymentChannel falls back to Google for unknown channels. Never rely on that fallback as proof.
+        if (product == null || product.getGid() != gid || !order.equals(product.getPaymentChannel())) return false;
+        if (order.equals(record)) return true;
+        return com.camelgames.ChannelUtil.isMaJiaChannel(order)
+                && (com.camelgames.ChannelUtil.isMaJiaChannel(record) || com.camelgames.ChannelUtil.isCNGoogleClient(record))
+                && order.equals(manager.getPaymentChannel(record));
+    }
+
     private boolean purchased(UserOpenFundActivity fund, OpenFundActivityConf act) {
         if (fund == null || fund.getGid() <= 0 || !PaymentConfManager.instance.getFundGids().contains(fund.getGid())) {
             return false;
@@ -95,7 +107,8 @@ public class OpenFundActivityService {
         // Historical GM (-3) orders stay unchanged for review, including all existing claim bits.
         if (act.getId()<=0 || fund.getActivityId()!=act.getId()) return false;
         List<java.util.Map<String,Object>> proofs=db().queryForList(
-                "SELECT p.id,p.source,p.ammount FROM payment_order p"
+                "SELECT p.id,p.source,p.ammount,p.payment_channel AS order_channel,r.payment_channel AS record_channel"
+                + " FROM payment_order p"
                 + " JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid"
                 + " JOIN opening_fund_terms t ON t.order_pk=p.id AND t.user_id=p.user_id AND t.activity_id=e.activity_id"
                 + " JOIN opening_fund_receipt f ON f.order_pk=p.id AND BINARY f.source=BINARY p.source AND f.source_order=BINARY p.source_order_id"
@@ -121,6 +134,8 @@ public class OpenFundActivityService {
                         act.getBase().getEndTime(),com.camelgames.PaymentDelivery.local(),com.camelgames.PaymentDelivery.local()});
         if (proofs.size()!=1) return false;
         java.util.Map<String,Object> proof=proofs.get(0);
+        if (!matchesFundChannel(fund.getGid(), (String) proof.get("order_channel"), (String) proof.get("record_channel")))
+            return false;
         if ("giftcard".equals(proof.get("source")) && storageManager.getActivityDBTool().getJdbcTemplate().queryForInt(
                 "SELECT COUNT(*) FROM opening_gift_debit WHERE server_id=? AND order_pk=? AND user_id=?"
                 + " AND amount=ROUND(?,2) AND amount>0 AND refunded=0",

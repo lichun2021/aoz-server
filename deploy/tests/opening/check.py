@@ -62,8 +62,8 @@ def run_java(work, q, result):
     run=sp.run(cmd,cwd=work,env=env,timeout=240)
     assert run.returncode==0,run.returncode
     audit=q("USE doomsday_game1;"+(ROOT/'deploy/scripts/reconcile_opening.sql').read_text())
-    assert '70001\t1\t1\tsandbox-local' in audit and '70004\t9100028\t700\t4\tsandbox-local' in audit
-    assert 'review-legacy-token' in audit and '75011\t9100028\t700\t4\treview-ambiguous' in audit
+    assert '70001\t1\t1\tsandbox-local' in audit and '70004\t9100028\t134219108\t4\tsandbox-local' in audit
+    assert 'review-legacy-token' in audit and '75011\t9100028\t134219108\t4\treview-ambiguous' in audit
     print("readback 3100/1032 local sandbox classified separately; previous -3 quarantined")
     # No external provider calls. This process can only test the internal protocol in memory.
     cmd[-2]='protocol'
@@ -468,14 +468,16 @@ def suite(stock, work, plain, q, env, result):
     INSERT INTO payment_order(id,user_id,gid,order_id,payment_type,status,source,source_order_id,create_time) VALUES
         (952,952,10001,'p952',133,2,'google','rc952',1001),(953,953,700,'same',3,2,'google','rc953',1001),
         (954,953,700,'same',3,3,'giftcard','rc954',1001),(955,955,700,'p955',3,2,'google','rc955',1001),
-        (956,956,700,'p956',3,2,'google','rc956',1001);
+        (956,956,134219108,'p956',3,2,'google','rc956',1001);
+    UPDATE payment_order SET payment_channel='camel_google' WHERE id=956;
     INSERT INTO payment_record(user_id,gid,game_order_id,package_activity,source,source_order_id,type) VALUES
         (953,700,'same',0,'google','rc953',3),(955,700,'p955',45,'google','rc955',3),
-        (956,700,'p956',46,'google','rc956',3),(952,10001,'p952',9100030,'google','rc952',133);
-    INSERT INTO user_open_fund_activity(user_id,activity_id,gid,levels) VALUES(953,0,700,'4'),(955,45,700,'4'),(956,46,700,'4');
+        (956,134219108,'p956',46,'google','rc956',3),(952,10001,'p952',9100030,'google','rc952',133);
+    UPDATE payment_record SET payment_channel='camel_google' WHERE user_id=956;
+    INSERT INTO user_open_fund_activity(user_id,activity_id,gid,levels) VALUES(953,0,700,'4'),(955,45,700,'4'),(956,46,134219108,'4');
     INSERT INTO opening_event_claim VALUES(957,47,'fund',4),(956,46,'fund',4);
     INSERT INTO opening_event_order(order_pk,user_id,activity_id,gid,paid_at) VALUES
-        (952,952,9100030,10001,1000),(958,958,48,700,1001),(956,956,46,700,1001);
+        (952,952,9100030,10001,1000),(958,958,48,700,1001),(956,956,46,134219108,1001);
     INSERT INTO opening_channel_receipt VALUES('rc956',956,'google');
     INSERT INTO opening_fund_receipt VALUES('rc956','google',956);
     INSERT INTO opening_fund_terms VALUES(956,956,46,1,5,'<fixture/>','store');""")
@@ -512,11 +514,11 @@ def suite(stock, work, plain, q, env, result):
         assert '963\t0\t' in records
     assert resultset.count('review-pending-period')==2 and '964\t1\t1\tsandbox-local' in resultset
     print("audit orphan line/task, time-only 3100, owner/product, legacy -3, pending periods, gifts both directions OK")
-    assert resultset.count('preserve-evidence')==1 and '956\t46\t700\t4\tpreserve-evidence' in resultset,resultset
+    assert resultset.count('preserve-evidence')==1 and '956\t46\t134219108\t4\tpreserve-evidence' in resultset,resultset
     assert '958\treview-orphan-binding' in resultset and '957\t47\t' in resultset
     assert '952\t0\t1\treview-unverified-flag' in resultset and '955\t45\t700\t4\treview-ambiguous' in resultset
     print('audit cases',resultset.replace('\n',' | '))
-    alter("INSERT INTO payment_order(user_id,gid,payment_type,status,order_id) VALUES(956,700,3,3,'mixed')")
+    alter("INSERT INTO payment_order(user_id,gid,payment_type,status,order_id) VALUES(956,134219108,3,3,'mixed')")
     assert 'preserve-evidence' not in q('USE doomsday_game1;'+audit)
     print("read-only audit identical",digest(snap))
 

@@ -161,6 +161,10 @@ public class SuperCycleActivityConf {
         }
     }
 
+    public boolean hasValidStageRewards() {
+        return taskConfs.values().stream().allMatch(SuperCycleTaskConf::hasValidRewards);
+    }
+
     private void loadTaskConf() {
         Element root = base.getXml().getRootElement().element("task");
         List<Element> childElements = root.elements();
@@ -306,16 +310,49 @@ public class SuperCycleActivityConf {
             taskId = row.getCellByName("id").getInt();
             userMinLevel = ConfUtil.getDataLevel(row.getCellByName("user_min_level").getInt());
             userMaxLevel = ConfUtil.getDataLevel(row.getCellByName("user_max_level").getInt());
-            target1 = row.getCellByName("target1").getInt();
-            reward1 = ConfUtil.parseRewardStr(row.getCellByName("reward1").getString());
-            target2 = row.getCellByName("target2").getInt();
-            reward2 = ConfUtil.parseRewardStr(row.getCellByName("reward2").getString());
-            target3 = row.getCellByName("target3").getInt();
-            reward3 = ConfUtil.parseRewardStr(row.getCellByName("reward3").getString());
-            target4 = row.getCellByName("target4").getInt(0);
-            reward4 = ConfUtil.parseRewardStr(row.getCellByName("reward4").getString(""));
-            target5 = row.getCellByName("target5").getInt(0);
-            reward5 = ConfUtil.parseRewardStr(row.getCellByName("reward5").getString(""));
+            target1 = readTier(row, 1, reward1);
+            target2 = readTier(row, 2, reward2);
+            target3 = readTier(row, 3, reward3);
+            target4 = readTier(row, 4, reward4);
+            target5 = readTier(row, 5, reward5);
+            if (target4 == 0 && target5 != 0) throw new IllegalArgumentException("Missing cycle tier 4");
+        }
+
+        private static int number(String raw, int minimum) {
+            String value = raw.trim();
+            if (!value.matches("[0-9]+")) throw new IllegalArgumentException("Invalid cycle reward integer");
+            int parsed = Integer.parseInt(value);
+            if (parsed < minimum) throw new IllegalArgumentException("Invalid cycle reward range");
+            return parsed;
+        }
+
+        // ConfUtil.parseRewardStr skips malformed entries. A milestone must pay the entire list.
+        private static int readTier(Row row, int tier, List<Reward> out) {
+            List<Element> targets = row.root.elements("target" + tier);
+            List<Element> rewards = row.root.elements("reward" + tier);
+            if (tier > 3 && targets.isEmpty() && rewards.isEmpty()) return 0;
+            if (targets.size() != 1 || rewards.size() != 1 || !targets.get(0).elements().isEmpty()
+                    || !rewards.get(0).elements().isEmpty()) {
+                throw new IllegalArgumentException("Invalid cycle reward pair " + tier);
+            }
+            int target = number(targets.get(0).getText(), 1);
+            for (String item : rewards.get(0).getText().split(";", -1)) {
+                String[] parts = item.split(",", -1);
+                if (parts.length != 3) throw new IllegalArgumentException("Invalid cycle reward triple");
+                out.add(new Reward(number(parts[0], 1), ConfUtil.getDataLevel(number(parts[1], 0)), number(parts[2], 1)));
+            }
+            return target;
+        }
+
+        private static boolean payable(int target, List<Reward> items) {
+            if (items == null) return false;
+            if (target == 0) return items.isEmpty();
+            return target > 0 && !items.isEmpty() && items.stream().allMatch(r -> r != null && r.getId() > 0 && r.getCount() > 0);
+        }
+
+        public boolean hasValidRewards() {
+            return payable(target1, reward1) && payable(target2, reward2) && payable(target3, reward3)
+                    && payable(target4, reward4) && payable(target5, reward5);
         }
 
         public int getTaskId() {

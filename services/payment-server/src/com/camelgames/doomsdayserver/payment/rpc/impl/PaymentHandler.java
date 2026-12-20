@@ -83,7 +83,8 @@ public class PaymentHandler {
             throw com.camelgames.rpc.RPCExceptions.error(com.camelgames.rpc.RPCErrorType.ErrorDataError);
         com.camelgames.PaymentDelivery.requireExternal();
         if (Boolean.TRUE.equals(request.probe) && request.receipt==null && request.source==null && request.uid==null
-                && request.iosTransactionId==null && request.channel==null && request.gameOrderId==null) {
+                && request.iosTransactionId==null && request.channel==null && request.gameOrderId==null
+                && request.iosType==null && !request.isSubscripon && Float.compare(request.amount,0f)==0) {
             response.probeStatus=RPCPaymentReceipt.READY;
             return response;
         }
