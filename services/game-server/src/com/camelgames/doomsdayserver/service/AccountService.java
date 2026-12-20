@@ -224,6 +224,12 @@ public class AccountService {
         userInfo.setRegisterChannel(channel);
         userInfo.setCountryCode(countryCode);
         initNewUser(userInfo);
+        // Official 1.3.885 TLOZHERO: set tutorialIndex=10 before initUserBuilding so CityService skips legacy pos 3/10 slots
+        UserInfoExt initExt = AccountExtService.instance.findUserInfoExt(userInfo.getId());
+        if (initExt != null && initExt.getTutorialIndex() == 0) {
+            initExt.setTutorialIndex(10);
+            AccountExtService.instance.update(initExt);
+        }
         CityService.instance.initUserBuilding(userInfo);
         ArmyService.instance.createUserArmy(userInfo.getId());
         AcademyTechService.instance.createAcademyTech(userInfo.getId());
