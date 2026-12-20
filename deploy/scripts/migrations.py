@@ -145,14 +145,19 @@ def check_fences(db, version):
          {'PRIMARY':'source_order','one_order':'order_pk'}),
         ('opening_fund_terms',31,{'order_pk':'bigint','user_id':'bigint','activity_id':'bigint','begin_sec':'int',
           'end_sec':'int','config_xml':'mediumtext','purchase_kind':'varchar(16)'},{'PRIMARY':'order_pk'}),
-        ('opening_cycle_uuid',31,{'war_id':'bigint','uuid_s':'varbinary(160)','uuid_t':'int'},{'PRIMARY':'war_id,uuid_s'})]:
+        ('opening_cycle_uuid',31,{'war_id':'bigint','uuid_s':'varbinary(160)','uuid_t':'int'},{'PRIMARY':'war_id,uuid_s'}),
+        ('opening_settlement_delivery',32,{'activity_type':'int','period_id':'bigint','recipient_id':'bigint',
+          'reward_kind':'varchar(32)','tier':'int'},{'PRIMARY':'activity_type,period_id,recipient_id,reward_kind,tier'}),
+        ('opening_settlement_stage',32,{'activity_type':'int','period_id':'bigint','stage_kind':'varchar(32)',
+          'game_committed':'tinyint'},{'PRIMARY':'activity_type,period_id,stage_kind'})]:
         if version < v and not exists(db, name):
             continue
         actual = columns(db, GAME, name)
         require(keys(db, name) == indexes and actual.keys() == expected.keys(), name + ' columns/unique mismatch')
         for col, typ in expected.items():
             nullable = 'YES' if col in ('paid_at','settled','purchase_kind') else 'NO'
-            require(actual[col][:2] == [typ, nullable] and actual[col][3] == 'NULL'
+            default = '0' if col == 'game_committed' else 'NULL'
+            require(actual[col][:2] == [typ, nullable] and actual[col][3] == default
                     and actual[col][4] == ('STORED GENERATED' if col == 'settled' else ''), name + '.' + col)
         if name == 'opening_event_order':
             expr, = db.run("SELECT generation_expression FROM information_schema.columns WHERE table_schema=DATABASE() "
@@ -355,7 +360,8 @@ def preflight(db, scripts, fresh, baseline, recover):
         ids = db.run('SELECT server_uuid FROM aoz_bootstrap')
         if not ids:
             require(not fresh and (history == logged == list(scripts) or
-                    history == logged == list(scripts)[:30]), 'incomplete empty bootstrap')
+                    history == logged == list(scripts)[:30] or
+                    history == logged == list(scripts)[:31]), 'incomplete empty bootstrap')
         else:
             require(ids == [os.environ['AOZ_INSTANCE_UUID']] and fresh and history == logged == list(scripts)[:len(logged)]
                     and (recover or 0 < len(logged) < len(scripts)), 'invalid or incomplete bootstrap')
@@ -370,7 +376,7 @@ def preflight(db, scripts, fresh, baseline, recover):
             db.check(f'NOT EXISTS(SELECT 1 FROM {schema}.{name})','nonempty '+name)
         for schema,name in [(GAME,table) for table in ('user_month_pay','user_titan_plan','user_first_purchase_kaidi','opening_event_order',
                 'opening_event_claim','opening_fund_receipt','opening_link_period','opening_link_binding','opening_fund_terms',
-                'opening_channel_receipt','opening_cycle_uuid')] + [(ACT,'opening_gift_debit')]:
+                'opening_channel_receipt','opening_cycle_uuid','opening_settlement_delivery','opening_settlement_stage')] + [(ACT,'opening_gift_debit')]:
             if exists(db,name,schema):
                 db.check(f'NOT EXISTS(SELECT 1 FROM {schema}.{name})','residual entitlement '+name)
         if not resumable or recover:

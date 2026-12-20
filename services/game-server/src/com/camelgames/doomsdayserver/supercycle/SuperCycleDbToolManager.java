@@ -1,8 +1,12 @@
 package com.camelgames.doomsdayserver.supercycle;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentMap;
 
 import com.camelgames.doomsdayserver.GameStorageManager;
@@ -96,8 +100,45 @@ public class SuperCycleDbToolManager {
         this.getWriteDbTool().update(user);
     }
 
+    private static final Set<String> ALLOWED_REWARD_FLAGS = Collections.unmodifiableSet(new HashSet<String>(
+            Arrays.asList("power_reward", "recruit_reward", "farm_reward", "npc_reward", "kill_reward", "carnival1_reward", "total_reward")));
+
     public void updateSuperCycleServer(SuperCycleWarRealm server) {
         this.getWriteDbTool().update(server);
+    }
+
+    /**
+     * Atomically updates only the settled reward flag columns on super_cycle_war_realm
+     * inside a dedicated cross-DB transaction (invoked only after game-DB commit succeeds).
+     */
+    public void markRealmRewardFlags(long warId, int serverId, List<String> flagColumns) {
+        if (flagColumns == null || flagColumns.isEmpty()) {
+            return;
+        }
+        StringBuilder sql = new StringBuilder("update ").append(SuperCycleWarRealm.EntryTableName).append(" set ");
+        for (int i = 0; i < flagColumns.size(); i++) {
+            String col = flagColumns.get(i);
+            if (!ALLOWED_REWARD_FLAGS.contains(col)) {
+                throw new IllegalArgumentException("Invalid super_cycle_war_realm reward flag: " + col);
+            }
+            if (i > 0) {
+                sql.append(", ");
+            }
+            sql.append(col).append("=1");
+        }
+        sql.append(" where war_id=? and server_id=?");
+        JdbcDBTool writeTool = GameStorageManager.getInstance().getCrossKingdomWarDbTool();
+        writeTool.beginTransaction();
+        try {
+            writeTool.executeUpdate(sql.toString(), new Object[] { warId, serverId });
+            writeTool.commitTransaction();
+        } catch (Throwable t) {
+            writeTool.rollbackTransaction();
+            if (t instanceof RuntimeException) {
+                throw (RuntimeException) t;
+            }
+            throw new RuntimeException(t);
+        }
     }
 
     public SuperCycleTime findSuperCycleTime(int serverId) {

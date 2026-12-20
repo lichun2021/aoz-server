@@ -45,6 +45,7 @@ import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.Mails;
 import com.camelgames.doomsdayserver.service.OfflineMsgService;
+import com.camelgames.doomsdayserver.service.OpeningSettlementLedger;
 import com.camelgames.doomsdayserver.service.TickerNoticeService;
 import com.camelgames.doomsdayserver.service.TroopService;
 import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
@@ -655,13 +656,15 @@ public class AllianceBossService {
             UserAllianceBoss userBoss = getUserAllianceBoss(mem.getUserId(), st.getGlobalStateId());
             if (userBoss != null && userBoss.getAllianceId() == allianceId) {
                 LoggerService.debug("closeAllianceBossState send userScoreReward userId:{},allianceId{},score:{}", mem.getUserId(), mem.getAllianceId(), userBoss.getScore());
-                if (isMainCityDestroy) {
-                    Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.main_city_destroy);
-                } else {
-                    if (isPassAll) {
-                        Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.pass_all);
+                if (OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_ALLIANCE_BOSS, st.getGlobalStateId(), mem.getUserId(), "boss_user_score", 0)) {
+                    if (isMainCityDestroy) {
+                        Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.main_city_destroy);
                     } else {
-                        Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.failed_close);
+                        if (isPassAll) {
+                            Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.pass_all);
+                        } else {
+                            Mails.sendAllianceBossUserScoreReward(userBoss, st, AllianceBossCloseType.failed_close);
+                        }
                     }
                 }
             } else {

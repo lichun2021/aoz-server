@@ -400,7 +400,9 @@ public class GameStorageManager {
     }
 
     public JdbcDBTool getCrossKingdomWarDbTool() {
-       this.mysqlStorageProvider.addActiveDBTool(getDbTool());
+        if (crossKingdomWarDbTool != null) {
+            this.mysqlStorageProvider.addActiveDBTool(crossKingdomWarDbTool);
+        }
         return crossKingdomWarDbTool;
     }
 

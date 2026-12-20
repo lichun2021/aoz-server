@@ -17,12 +17,14 @@ import com.camelgames.doomsdayserver.bean.mail.MailText;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.crosskingdomwar.CrossKingdomWarMailManager;
+import com.camelgames.doomsdayserver.rpc.RequestContext;
 import com.camelgames.doomsdayserver.schedule.ScheduleEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.CityBuffService;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.MailService;
+import com.camelgames.doomsdayserver.service.OpeningSettlementLedger;
 import com.camelgames.doomsdayserver.service.PopularityService;
 import com.camelgames.doomsdayserver.service.TextService;
 import com.camelgames.doomsdayserver.service.UserAchieveService;
@@ -208,31 +210,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (power != null && power.hasValidRewards()) {
             if (power.getTarget1() > 0 && cycle.getPowerScore() >= power.getTarget1() && !cycle.isPowerBox1()) {
                 cycle.setPowerBox1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget1(), power.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, 1, power.getTarget1(), power.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} power1={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getPowerScore(), power.getTarget1(), RewardUtil
                         .convertListToStr(power.getReward1()));
             }
             if (power.getTarget2() > 0 && cycle.getPowerScore() >= power.getTarget2() && !cycle.isPowerBox2()) {
                 cycle.setPowerBox2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget2(), power.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, 2, power.getTarget2(), power.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} power2={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getPowerScore(), power.getTarget2(), RewardUtil
                         .convertListToStr(power.getReward2()));
             }
             if (power.getTarget3() > 0 && cycle.getPowerScore() >= power.getTarget3() && !cycle.isPowerBox3()) {
                 cycle.setPowerBox3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget3(), power.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, 3, power.getTarget3(), power.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} power3={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getPowerScore(), power.getTarget3(), RewardUtil
                         .convertListToStr(power.getReward3()));
             }
             if (power.getTarget4() > 0 && cycle.getPowerScore() >= power.getTarget4() && !cycle.isPowerBox4()) {
                 cycle.setPowerBox4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget4(), power.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, 4, power.getTarget4(), power.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} power4={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getPowerScore(), power.getTarget4(), RewardUtil
                         .convertListToStr(power.getReward4()));
             }
             if (power.getTarget5() > 0 && cycle.getPowerScore() >= power.getTarget5() && !cycle.isPowerBox5()) {
                 cycle.setPowerBox5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, power.getTarget5(), power.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.power_score, 5, power.getTarget5(), power.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} power5={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getPowerScore(), power.getTarget5(), RewardUtil
                         .convertListToStr(power.getReward5()));
             }
@@ -242,31 +244,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (recruit != null && recruit.hasValidRewards()) {
             if (recruit.getTarget1() > 0 && cycle.getRecruitScore() >= recruit.getTarget1() && !cycle.isRecruitBox1()) {
                 cycle.setRecruitBox1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget1(), recruit.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, 1, recruit.getTarget1(), recruit.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} recruit1={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getRecruitScore(), recruit.getTarget1(), RewardUtil
                         .convertListToStr(recruit.getReward1()));
             }
             if (recruit.getTarget2() > 0 && cycle.getRecruitScore() >= recruit.getTarget2() && !cycle.isRecruitBox2()) {
                 cycle.setRecruitBox2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget2(), recruit.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, 2, recruit.getTarget2(), recruit.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} recruit2={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getRecruitScore(), recruit.getTarget1(), RewardUtil
                         .convertListToStr(recruit.getReward2()));
             }
             if (recruit.getTarget3() > 0 && cycle.getRecruitScore() >= recruit.getTarget3() && !cycle.isRecruitBox3()) {
                 cycle.setRecruitBox3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget3(), recruit.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, 3, recruit.getTarget3(), recruit.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} recruit3={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getRecruitScore(), recruit.getTarget1(), RewardUtil
                         .convertListToStr(recruit.getReward3()));
             }
             if (recruit.getTarget4() > 0 && cycle.getRecruitScore() >= recruit.getTarget4() && !cycle.isRecruitBox4()) {
                 cycle.setRecruitBox4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget4(), recruit.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, 4, recruit.getTarget4(), recruit.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} recruit4={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getRecruitScore(), recruit.getTarget1(), RewardUtil
                         .convertListToStr(recruit.getReward4()));
             }
             if (recruit.getTarget5() > 0 && cycle.getRecruitScore() >= recruit.getTarget5() && !cycle.isRecruitBox5()) {
                 cycle.setRecruitBox5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, recruit.getTarget5(), recruit.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.recruit_score, 5, recruit.getTarget5(), recruit.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} recruit5={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getRecruitScore(), recruit.getTarget1(), RewardUtil
                         .convertListToStr(recruit.getReward5()));
             }
@@ -276,31 +278,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (farm != null && farm.hasValidRewards()) {
             if (farm.getTarget1() > 0 && cycle.getFarmScore() >= farm.getTarget1() && !cycle.isFarmBox1()) {
                 cycle.setFarmBox1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget1(), farm.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, 1, farm.getTarget1(), farm.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} farm1={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getFarmScore(), farm.getTarget1(), RewardUtil
                         .convertListToStr(farm.getReward1()));
             }
             if (farm.getTarget2() > 0 && cycle.getFarmScore() >= farm.getTarget2() && !cycle.isFarmBox2()) {
                 cycle.setFarmBox2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget2(), farm.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, 2, farm.getTarget2(), farm.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} farm2={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getFarmScore(), farm.getTarget2(), RewardUtil
                         .convertListToStr(farm.getReward2()));
             }
             if (farm.getTarget3() > 0 && cycle.getFarmScore() >= farm.getTarget3() && !cycle.isFarmBox3()) {
                 cycle.setFarmBox3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget3(), farm.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, 3, farm.getTarget3(), farm.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} farm3={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getFarmScore(), farm.getTarget3(), RewardUtil
                         .convertListToStr(farm.getReward3()));
             }
             if (farm.getTarget4() > 0 && cycle.getFarmScore() >= farm.getTarget4() && !cycle.isFarmBox4()) {
                 cycle.setFarmBox4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget4(), farm.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, 4, farm.getTarget4(), farm.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} farm4={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getFarmScore(), farm.getTarget4(), RewardUtil
                         .convertListToStr(farm.getReward4()));
             }
             if (farm.getTarget5() > 0 && cycle.getFarmScore() >= farm.getTarget5() && !cycle.isFarmBox5()) {
                 cycle.setFarmBox5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, farm.getTarget5(), farm.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.farm_score, 5, farm.getTarget5(), farm.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} farm5={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getFarmScore(), farm.getTarget5(), RewardUtil
                         .convertListToStr(farm.getReward5()));
             }
@@ -310,31 +312,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (npc != null && npc.hasValidRewards()) {
             if (npc.getTarget1() > 0 && cycle.getNpcScore() >= npc.getTarget1() && !cycle.isNpcBox1()) {
                 cycle.setNpcBox1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget1(), npc.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, 1, npc.getTarget1(), npc.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} npc1={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getNpcScore(), npc.getTarget1(), RewardUtil
                         .convertListToStr(npc.getReward1()));
             }
             if (npc.getTarget2() > 0 && cycle.getNpcScore() >= npc.getTarget2() && !cycle.isNpcBox2()) {
                 cycle.setNpcBox2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget2(), npc.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, 2, npc.getTarget2(), npc.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} npc2={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getNpcScore(), npc.getTarget2(), RewardUtil
                         .convertListToStr(npc.getReward2()));
             }
             if (npc.getTarget3() > 0 && cycle.getNpcScore() >= npc.getTarget3() && !cycle.isNpcBox3()) {
                 cycle.setNpcBox3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget3(), npc.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, 3, npc.getTarget3(), npc.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} npc3={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getNpcScore(), npc.getTarget3(), RewardUtil
                         .convertListToStr(npc.getReward3()));
             }
             if (npc.getTarget4() > 0 && cycle.getNpcScore() >= npc.getTarget4() && !cycle.isNpcBox4()) {
                 cycle.setNpcBox4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget4(), npc.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, 4, npc.getTarget4(), npc.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} npc4={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getNpcScore(), npc.getTarget4(), RewardUtil
                         .convertListToStr(npc.getReward4()));
             }
             if (npc.getTarget5() > 0 && cycle.getNpcScore() >= npc.getTarget5() && !cycle.isNpcBox5()) {
                 cycle.setNpcBox5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, npc.getTarget5(), npc.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.npc_score, 5, npc.getTarget5(), npc.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} npc5={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getNpcScore(), npc.getTarget5(), RewardUtil
                         .convertListToStr(npc.getReward5()));
             }
@@ -344,31 +346,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (kill != null && kill.hasValidRewards()) {
             if (kill.getTarget1() > 0 && cycle.getKillScore() >= kill.getTarget1() && !cycle.isKillBox1()) {
                 cycle.setKillBox1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget1(), kill.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, 1, kill.getTarget1(), kill.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} kill1={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getKillScore(), kill.getTarget1(), RewardUtil
                         .convertListToStr(kill.getReward1()));
             }
             if (kill.getTarget2() > 0 && cycle.getKillScore() >= kill.getTarget2() && !cycle.isKillBox2()) {
                 cycle.setKillBox2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget2(), kill.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, 2, kill.getTarget2(), kill.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} kill2={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getKillScore(), kill.getTarget2(), RewardUtil
                         .convertListToStr(kill.getReward2()));
             }
             if (kill.getTarget3() > 0 && cycle.getKillScore() >= kill.getTarget3() && !cycle.isKillBox3()) {
                 cycle.setKillBox3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget3(), kill.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, 3, kill.getTarget3(), kill.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} kill3={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getKillScore(), kill.getTarget3(), RewardUtil
                         .convertListToStr(kill.getReward3()));
             }
             if (kill.getTarget4() > 0 && cycle.getKillScore() >= kill.getTarget4() && !cycle.isKillBox4()) {
                 cycle.setKillBox4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget4(), kill.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, 4, kill.getTarget4(), kill.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} kill4={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getKillScore(), kill.getTarget4(), RewardUtil
                         .convertListToStr(kill.getReward4()));
             }
             if (kill.getTarget5() > 0 && cycle.getKillScore() >= kill.getTarget5() && !cycle.isKillBox5()) {
                 cycle.setKillBox5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, kill.getTarget5(), kill.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.kill_score, 5, kill.getTarget5(), kill.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} kill5={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getKillScore(), kill.getTarget5(), RewardUtil
                         .convertListToStr(kill.getReward5()));
             }
@@ -378,31 +380,31 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         if (carnival1 != null && carnival1.hasValidRewards()) {
             if (carnival1.getTarget1() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget1() && !cycle.isCarnival1Box1()) {
                 cycle.setCarnival1Box1(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget1(), carnival1.getReward1());
+                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, 1, carnival1.getTarget1(), carnival1.getReward1());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} carnival11={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getCarnival1Score(), carnival1.getTarget1(),
                         RewardUtil.convertListToStr(carnival1.getReward1()));
             }
             if (carnival1.getTarget2() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget2() && !cycle.isCarnival1Box2()) {
                 cycle.setCarnival1Box2(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget2(), carnival1.getReward2());
+                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, 2, carnival1.getTarget2(), carnival1.getReward2());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} carnival12={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getCarnival1Score(), carnival1.getTarget2(),
                         RewardUtil.convertListToStr(carnival1.getReward2()));
             }
             if (carnival1.getTarget3() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget3() && !cycle.isCarnival1Box3()) {
                 cycle.setCarnival1Box3(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget3(), carnival1.getReward3());
+                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, 3, carnival1.getTarget3(), carnival1.getReward3());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} carnival13={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getCarnival1Score(), carnival1.getTarget3(),
                         RewardUtil.convertListToStr(carnival1.getReward3()));
             }
             if (carnival1.getTarget4() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget4() && !cycle.isCarnival1Box4()) {
                 cycle.setCarnival1Box4(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget4(), carnival1.getReward4());
+                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, 4, carnival1.getTarget4(), carnival1.getReward4());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} carnival14={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getCarnival1Score(), carnival1.getTarget4(),
                         RewardUtil.convertListToStr(carnival1.getReward4()));
             }
             if (carnival1.getTarget5() > 0 && cycle.getCarnival1Score() >= carnival1.getTarget5() && !cycle.isCarnival1Box5()) {
                 cycle.setCarnival1Box5(true);
-                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, carnival1.getTarget5(), carnival1.getReward5());
+                sendStageRewardMail(war, conf, user, SuperCycleType.carnival1_score, 5, carnival1.getTarget5(), carnival1.getReward5());
                 LoggerService.debug("super_cycle_batch_event warId={} user={} carnival15={}>{} rewards={}", war.getId(), cycle.getUserId(), cycle.getCarnival1Score(), carnival1.getTarget5(),
                         RewardUtil.convertListToStr(carnival1.getReward5()));
             }
@@ -411,7 +413,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         //BattlePassService.instance.recordSetCount(user.getId(), RealmTaskType.CycleGroupRank, (int) Math.min(Integer.MAX_VALUE, cycle.getTotalScore()));
     }
 
-    private void sendStageRewardMail(SuperCycleWar war, SuperCycleActivityConf conf, WorldUser user, SuperCycleType type, long target, List<Reward> rewards) {
+    private void sendStageRewardMail(SuperCycleWar war, SuperCycleActivityConf conf, WorldUser user, SuperCycleType type, int boxTier, long target, List<Reward> rewards) {
+        if (!OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), user.getId(), "stage_box_" + type.id(), boxTier)) {
+            return;
+        }
         SuperCycleGroup groupType = SuperCycleGroup.getGroup(war);
         String title = conf.getStageTitle(groupType, type, user.getLanguage());
         String content = conf.getStageRewardMailContent(groupType, type, user.getLanguage(), target);
@@ -448,6 +453,30 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
     }
 
+    private static final class PendingCrossFlags {
+        final long warId;
+        final int serverId;
+        final List<String> flags;
+
+        PendingCrossFlags(long warId, int serverId, List<String> flags) {
+            this.warId = warId;
+            this.serverId = serverId;
+            this.flags = flags;
+        }
+    }
+
+    private void settleStageRank(SuperCycleActivityConf conf, SuperCycleWar war, SuperCycleWarRealm realm,
+            SuperCycleType type, String flagCol, List<String> settledFlags) {
+        String stageKind = "rank_" + type.name();
+        if (!OpeningSettlementLedger.lockStageAndIsGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind)) {
+            LoggerService.debug("super_cycle_batch_event warId={}, top_{}_rank", war.getId(), type.name());
+            List<Map> topNameRows = checkRankReward(conf, war, realm, type, SuperCycleReward.Stage);
+            checkNextMail(conf, war, realm, topNameRows, type, war.getCurType());
+            OpeningSettlementLedger.markStageGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind);
+        }
+        settledFlags.add(flagCol);
+    }
+
     /**
      * 检查阶段结束后,各个阶段排名和最终排名奖励邮件
      */
@@ -455,10 +484,19 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         long time = Time.nowLong() - Time.Minute * 10;
         JdbcDBTool dbTool = SuperCycleDbToolManager.instance.getReadDbTool();
         List<Long> warIds = dbTool.getJdbcTemplate().queryForList("select distinct war_id from " + SuperCycleWarRealm.EntryTableName + " where server_id=" + ConstantConfig.server_id
-                        + " and (power_reward=0 or recruit_reward=0 or farm_reward=0 or npc_reward=0 or kill_reward=0 or total_reward=0 or carnival1_reward=0)",
+                        + " and (power_reward=0 or recruit_reward=0 or farm_reward=0 or npc_reward=0 or kill_reward=0 or total_reward=0 or carnival1_reward=0) order by war_id asc",
                 Long.class);
+        if (warIds.isEmpty()) {
+            return;
+        }
+        Collections.sort(warIds);
         ConcurrentMap<Long, SuperCycleWar> warMap = SuperCycleDbToolManager.instance.loadSpecifyWars(warIds);
-        for (SuperCycleWar war : warMap.values()) {
+        final List<PendingCrossFlags> pendingCrossUpdates = new ArrayList<PendingCrossFlags>();
+        for (Long warId : warIds) {
+            SuperCycleWar war = warMap.get(warId);
+            if (war == null) {
+                continue;
+            }
             SuperCycleActivityConf conf = war.periodConfig();
             if (conf == null) {
                 LoggerService.error("Unbound cycle requires reconciliation, warId={}", war.getId());
@@ -469,77 +507,54 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 LoggerService.error("Missing settlement realm, review warId={}",war.getId());
                 continue;
             }
-            boolean update = false;
+            List<String> settledFlags = new ArrayList<String>();
             if (!realm.isPowerReward() && war.getPowerStartTime() > 0 && war.getPowerEndTime() > 0 && war.getPowerEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_power_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.power_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.power_score, war.getCurType());
-
-                realm.setPowerReward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.power_score, "power_reward", settledFlags);
             }
             if (!realm.isRecruitReward() && war.getRecruitStartTime() > 0 && war.getRecruitEndTime() > 0 && war.getRecruitEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_recruit_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.recruit_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.recruit_score, war.getCurType());
-
-                realm.setRecruitReward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.recruit_score, "recruit_reward", settledFlags);
             }
             if (!realm.isFarmReward() && war.getFarmStartTime() > 0 && war.getFarmEndTime() > 0 && war.getFarmEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_farm_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.farm_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.farm_score, war.getCurType());
-
-                realm.setFarmReward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.farm_score, "farm_reward", settledFlags);
             }
             if (!realm.isNpcReward() && war.getNpcStartTime() > 0 && war.getNpcEndTime() > 0 && war.getNpcEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_npc_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.npc_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.npc_score, war.getCurType());
-
-                realm.setNpcReward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.npc_score, "npc_reward", settledFlags);
             }
             if (!realm.isKillReward() && war.getKillStartTime() > 0 && war.getKillEndTime() > 0 && war.getKillEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_kill_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.kill_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.kill_score, war.getCurType());
-
-                realm.setKillReward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.kill_score, "kill_reward", settledFlags);
             }
             if (!realm.isCarnival1Reward() && war.getCarnival1StartTime() > 0 && war.getCarnival1EndTime() > 0 && war.getCarnival1EndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_carnival1_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, SuperCycleType.carnival1_score, SuperCycleReward.Stage);
-
-                checkNextMail(conf, war, realm, topNameRows, SuperCycleType.carnival1_score, war.getCurType());
-
-                realm.setCarnival1Reward(true);
-                update = true;
+                settleStageRank(conf, war, realm, SuperCycleType.carnival1_score, "carnival1_reward", settledFlags);
             }
             if (!realm.isTotalReward() && war.getMaxEndTime() > 0 && war.getMaxEndTime() < time) {
-                LoggerService.debug("super_cycle_batch_event warId={}, top_user_rank", war.getId());
-                List<Map> topNameRows = checkRankReward(conf, war, realm, null, SuperCycleReward.User);
+                String stageKind = "rank_total";
+                if (!OpeningSettlementLedger.lockStageAndIsGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind)) {
+                    LoggerService.debug("super_cycle_batch_event warId={}, top_user_rank", war.getId());
+                    List<Map> topNameRows = checkRankReward(conf, war, realm, null, SuperCycleReward.User);
 
-                checkNextMail(conf, war, realm, topNameRows, null, null);
+                    checkNextMail(conf, war, realm, topNameRows, null, null);
 
-                LoggerService.debug("super_cycle_batch_event warId={}, top_alli_rank", war.getId());
-                checkTopAlli(conf, war);
-                LoggerService.debug("super_cycle_batch_event warId={}, top_realm_rank", war.getId());
-                checkTopRealm(conf, war);
-                realm.setTotalReward(true);
-                update = true;
+                    LoggerService.debug("super_cycle_batch_event warId={}, top_alli_rank", war.getId());
+                    checkTopAlli(conf, war);
+                    LoggerService.debug("super_cycle_batch_event warId={}, top_realm_rank", war.getId());
+                    checkTopRealm(conf, war);
+                    OpeningSettlementLedger.markStageGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind);
+                }
+                settledFlags.add("total_reward");
             }
-            if (update) {
-                SuperCycleDbToolManager.instance.updateSuperCycleServer(realm);
+            if (!settledFlags.isEmpty()) {
+                pendingCrossUpdates.add(new PendingCrossFlags(war.getId(), ConstantConfig.server_id, settledFlags));
             }
+        }
+        if (!pendingCrossUpdates.isEmpty()) {
+            RequestContext.onAfterCommit(new Runnable() {
+                @Override
+                public void run() {
+                    for (PendingCrossFlags item : pendingCrossUpdates) {
+                        SuperCycleDbToolManager.instance.markRealmRewardFlags(item.warId, item.serverId, item.flags);
+                    }
+                }
+            });
         }
     }
 
@@ -571,8 +586,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         LoggerService.debug("SuperCycleBatchOperationEvent.checkTopAlli. war={}, alliance={}", war.getId(), JsonUtils.toString(contentParams));
 
         Map<Long, List<Reward>> rewardMap = Maps.newHashMap();
+        Map<Long, Integer> rankTierMap = Maps.newHashMap();
         for (long userId : this.getActiveUserIds()) {
             rewardMap.put(userId, new ArrayList<Reward>());
+            rankTierMap.put(userId, 0);
         }
         int rankIdx = 0;
         for (Map row : rows) {
@@ -585,6 +602,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
             Set<Long> userIds = AllianceService.instance.getAllianceMemberIdList(allianceId);
             for (long uid : userIds) {
                 rewardMap.put(uid, conf.getRewardRankList(SuperCycleGroup.getGroup(war), SuperCycleReward.Alli, rankIdx, null));
+                rankTierMap.put(uid, rankIdx);
             }
         }
 
@@ -594,10 +612,15 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 LoggerService.error("SuperCycleBatch AlliReward {} not exist", userId);
                 continue;
             }
+            List<Reward> rewards = rewardMap.get(userId);
+            int userTier = rankTierMap.containsKey(userId) ? rankTierMap.get(userId) : 0;
+            String rewardKind = rewards.size() > 0 ? "rank_total_alli" : "anno_total_alli";
+            if (!OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), userId, rewardKind, userTier)) {
+                continue;
+            }
             String title = conf.getTextById(titleIds.get(0), user.getLanguage());
             String content = MessageFormat.format(conf.getTextById(titleIds.get(1), user.getLanguage()), contentParams.toArray(new String[0]));
 
-            List<Reward> rewards = rewardMap.get(userId);
             ActivityMail mail = new ActivityMail();
             mail.setReceiver(userId);
             mail.setUserId(userId);
@@ -655,6 +678,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 String title = conf.getTextById(rankIdx == 1 ? titleIds.get(0) : titleIds.get(2), user.getLanguage());
                 String content = conf.getTextById(rankIdx == 1 ? titleIds.get(1) : titleIds.get(3), user.getLanguage());
                 List<Reward> rewards = conf.getRewardRankList(SuperCycleGroup.getGroup(war), SuperCycleReward.Realm, rankIdx, null);
+                String rewardKind = rewards.size() > 0 ? "rank_total_realm" : "anno_total_realm";
+                if (!OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), userId, rewardKind, rankIdx)) {
+                    continue;
+                }
                 ActivityMail mail = new ActivityMail();
                 mail.setReceiver(userId);
                 mail.setUserId(userId);
@@ -719,14 +746,17 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                         title = conf.getTopTitle(groupType, user.getLanguage());
                         content = conf.getTotalRewardMailContent(groupType, user.getLanguage(), rankIdx);
                     }
-                    List<Reward> rewards = conf.getRewardRankList(groupType, rewardType, rankIdx, cycleType);
-                    sendRankRewardMail(conf, user, cycleType, rankIdx, score, rewards, title, content);
-                    if (cycleType == null && rewardType == SuperCycleReward.User && war.getCarnival1StartTime() > 0 && war.getCarnival1EndTime() > 0) {
-                        UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.GodOfScWar, rankIdx, null, null);
-                        UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.SilverGodOfScWar, rankIdx, null, null);
-                    } else if (cycleType == null && rewardType == SuperCycleReward.User && war.getKillStartTime() > 0 && war.getKillEndTime() > 0) {
-                        UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.GodOfSpWar, rankIdx, null, null);
-                        UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.SilverGodOfSpWar, rankIdx, null, null);
+                    String rewardKind = cycleType == null ? "rank_total_user" : ("rank_stage_" + cycleType.id());
+                    if (OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), user.getId(), rewardKind, rankIdx)) {
+                        List<Reward> rewards = conf.getRewardRankList(groupType, rewardType, rankIdx, cycleType);
+                        sendRankRewardMail(conf, user, cycleType, rankIdx, score, rewards, title, content);
+                        if (cycleType == null && rewardType == SuperCycleReward.User && war.getCarnival1StartTime() > 0 && war.getCarnival1EndTime() > 0) {
+                            UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.GodOfScWar, rankIdx, null, null);
+                            UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.SilverGodOfScWar, rankIdx, null, null);
+                        } else if (cycleType == null && rewardType == SuperCycleReward.User && war.getKillStartTime() > 0 && war.getKillEndTime() > 0) {
+                            UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.GodOfSpWar, rankIdx, null, null);
+                            UserAchieveService.instance.recordAch(user.getId(), GameEnums.AchieveCate.SilverGodOfSpWar, rankIdx, null, null);
+                        }
                     }
                 }
             }
@@ -755,13 +785,18 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
 
             rewards = noTitleRewards;
             if (titleRewards.size() > 0) {
-                ScheduleEventManager.instance.exeuteEvent(new ScheduleEvent() {
+                RequestContext.onAfterCommit(new Runnable() {
                     @Override
-                    public void exec() {
-                        for (Reward r : titleRewards) {
-                            CityBuffService.instance.addTitleSkinBuff(AccountService.instance.getUserInfo(user.getId()), GlobalType.get(r.getId()),
-                                    r.getLevel());
-                        }
+                    public void run() {
+                        ScheduleEventManager.instance.exeuteEvent(new ScheduleEvent() {
+                            @Override
+                            public void exec() {
+                                for (Reward r : titleRewards) {
+                                    CityBuffService.instance.addTitleSkinBuff(AccountService.instance.getUserInfo(user.getId()), GlobalType.get(r.getId()),
+                                            r.getLevel());
+                                }
+                            }
+                        });
                     }
                 });
             }
@@ -814,6 +849,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         for (long userId : getActiveUserIds()) {
             WorldUser user = WorldUserManager.getInstance().getUserRead(userId);
             if (user == null || !user.isLocalUser()) {
+                continue;
+            }
+            String rewardKind = oldType == null ? "anno_next_total" : ("anno_next_" + oldType.id());
+            if (!OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), user.getId(), rewardKind, 0)) {
                 continue;
             }
             String title = conf.getTopTitle(groupType, user.getLanguage());

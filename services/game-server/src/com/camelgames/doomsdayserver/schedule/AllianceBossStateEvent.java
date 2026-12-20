@@ -14,12 +14,8 @@ public class AllianceBossStateEvent extends ScheduleEvent {
     @Override
     public void exec() {
         LoggerService.debug("check AllianceBossStateEvent start...");
-        try {
-            AllianceBossWarManager.instance.check();
-            LoggerService.debug("check AllianceBossStateEvent end...");
-        } catch (Exception e) {
-            LoggerService.error("check AllianceBossStateEvent error!", e);
-        }
+        AllianceBossWarManager.instance.check();
+        LoggerService.debug("check AllianceBossStateEvent end...");
     }
 
     @Override

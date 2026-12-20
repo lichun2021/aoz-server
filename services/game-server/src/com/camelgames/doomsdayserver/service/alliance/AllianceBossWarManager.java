@@ -19,10 +19,12 @@ import com.camelgames.doomsdayserver.bean.activity.cycle.CycleGroupRankActivityC
 import com.camelgames.doomsdayserver.configs.AllianceBossConfManager;
 import com.camelgames.doomsdayserver.configs.GlobalConf;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewAllianceBossGlobalState;
+import com.camelgames.doomsdayserver.rpc.RequestContext;
 import com.camelgames.doomsdayserver.schedule.ScheduleEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.Mails;
+import com.camelgames.doomsdayserver.service.OpeningSettlementLedger;
 import com.camelgames.doomsdayserver.service.SystemConfigService;
 import com.camelgames.doomsdayserver.service.activity.ActivityService;
 import com.camelgames.doomsdayserver.service.activity.cycle.CycleGroupRankActManager;
@@ -30,6 +32,7 @@ import com.camelgames.doomsdayserver.service.rank.RankUnit;
 import com.camelgames.doomsdayserver.world.RankingManager;
 import com.camelgames.doomsdayserver.world.TerritoryManager;
 import com.camelgames.doomsdayserver.world.WorldAllianceManager;
+import com.camelgames.storage.EntryStatus;
 import com.camelgames.storage.mysql.JdbcDBTool;
 import com.camelgames.tools.JsonUtils;
 import com.camelgames.tools.Time;
@@ -45,11 +48,30 @@ public class AllianceBossWarManager {
     // 约束:截至到发奖时间 : 不会再出怪,不能对联盟旗帜做任何操作,再下一个30秒,保证全部战斗结束
     //
     public synchronized void check() {
-        AllianceBossGlobalState globalState = getNewestAllianceBossState();
         if (refresh) {
             refreshViewState();
         }
         long now = Time.nowLong();
+        List<Long> pendingIds = getPendingRewardStateIds(now);
+        for (Long pendingId : pendingIds) {
+            AllianceBossGlobalState lockedState = lockGlobalStateForUpdate(pendingId);
+            if (lockedState == null || lockedState.hasGotRewards() || now < lockedState.getRewardTime()) {
+                continue;
+            }
+            if (lockedState.getIncreaseRate() < 0) {
+                AllianceBossService.instance.initFinalWaveWeekCount(lockedState);
+            }
+            if (settleGlobalState(lockedState)) {
+                RequestContext.onAfterCommit(new Runnable() {
+                    @Override
+                    public void run() {
+                        refresh = true;
+                    }
+                });
+            }
+        }
+
+        AllianceBossGlobalState globalState = getNewestAllianceBossState();
         if (globalState == null || globalState.hasGotRewards()) {
             if (canCeate(now)) {
                 createNewBossState();
@@ -58,15 +80,16 @@ public class AllianceBossWarManager {
             if (globalState.getIncreaseRate() < 0) {
                 AllianceBossService.instance.initFinalWaveWeekCount(globalState);
             }
-            if (now >= globalState.getRewardTime()) {
-                tryToSendReward(globalState);
-                refresh = true;
-            } else {
+            if (now < globalState.getRewardTime()) {
                 // 如果还有1天boss战结束
                 if (globalState.isFigthTime()) {
                     if ((now + 86400 * 1000L) >= globalState.getEndTime() && !globalState.isHasSendUnOpenMail()) {
+                        AllianceBossGlobalState modGlobalState = lockGlobalStateForUpdate(globalState.getId());
+                        if (modGlobalState == null || modGlobalState.hasGotRewards() || modGlobalState.isHasSendUnOpenMail()) {
+                            return;
+                        }
                         List<Long> allAllianceIdList = new ArrayList<Long>(WorldAllianceManager.getInstance().getAllAllianceIds());
-                        List<AllianceBossState> list = queryAllAllianceBossState(globalState);
+                        List<AllianceBossState> list = queryAllAllianceBossState(modGlobalState);
                         Set<Long> allianceSet = new HashSet<Long>();
                         for (AllianceBossState st : list) {
                             allianceSet.add(st.getAllianceId());
@@ -81,11 +104,14 @@ public class AllianceBossWarManager {
                             }
                         }
 
-                        AllianceBossGlobalState modGlobalState = AllianceBossService.instance.getAllianceBossGlobalStateById(globalState.getId());
                         modGlobalState.setHasSendUnOpenMail(true);
                         AllianceBossService.instance.updateGlobalState(modGlobalState);
-                        refresh = true;
-
+                        RequestContext.onAfterCommit(new Runnable() {
+                            @Override
+                            public void run() {
+                                refresh = true;
+                            }
+                        });
                     }
                 }
             }
@@ -216,6 +242,11 @@ public class AllianceBossWarManager {
     }
 
     protected void tryToSendReward(AllianceBossGlobalState globalState) {
+        settleGlobalState(globalState);
+    }
+
+    private boolean settleGlobalState(AllianceBossGlobalState globalState) {
+        OpeningSettlementLedger.activeGameJdbc();
         if (!globalState.hasGotRewards()) {
             // 首先检查所有的联盟boss活动是否结束,如果没有结束,等下一个30秒结束
             List<AllianceBossState> list = queryAllAllianceBossState(globalState);
@@ -239,7 +270,7 @@ public class AllianceBossWarManager {
 
             if (!allClose) {
                 LoggerService.error("globalStateId:{} has uncomplete alliance:{},finishAlliance:{}", globalState.getId(), JsonUtils.toString(failedAlliance), JsonUtils.toString(optAlliance));
-                return;
+                return false;
             }
 
             LoggerService.debug("AllianceBossWarManager sendAllianceBossRank-reward globalStateId:{}", globalState.getId());
@@ -255,8 +286,11 @@ public class AllianceBossWarManager {
                 // 发送奖励邮件
                 AllianceBossState allianceState = bossStateMap.get(unit.getId());
                 List<AllianceMember> memberList = AllianceService.instance.getAllianceMembers(unit.getId());
+                int rankTier = unit.getIndex() + 1;
                 for (AllianceMember member : memberList) {
-                    Mails.sendAllianceBossMail(member.getUserId(), member.getAllianceId(), unit.getIndex(), rewards, allianceState.getCurrentWave(), allianceState.getScore());
+                    if (OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_ALLIANCE_BOSS, globalState.getId(), member.getUserId(), "boss_alli_rank", rankTier)) {
+                        Mails.sendAllianceBossMail(member.getUserId(), member.getAllianceId(), unit.getIndex(), rewards, allianceState.getCurrentWave(), allianceState.getScore());
+                    }
                 }
             }
 
@@ -270,17 +304,46 @@ public class AllianceBossWarManager {
                 }
                 // 发送奖励邮件
                 LoggerService.debug("AllianceBossWarManager sendAllianceBossRank-reward userId:{},globalStateId:{},rank:{}", unit.getId(), globalState.getId(), unit.getIndex());
-                Mails.sendAllianceBossUserRankMail(unit.getId(), unit.getIndex(), rewards);
+                int rankTier = unit.getIndex() + 1;
+                if (OpeningSettlementLedger.claimDelivery(OpeningSettlementLedger.ACT_ALLIANCE_BOSS, globalState.getId(), unit.getId(), "boss_user_rank", rankTier)) {
+                    Mails.sendAllianceBossUserRankMail(unit.getId(), unit.getIndex(), rewards);
+                }
             }
             globalState.markGotReward();
+            GameStorageManager.getInstance().getDbTool().executeUpdate(
+                    "UPDATE " + AllianceBossGlobalState.EntryTableName + " SET send_reward = 1 WHERE id = ?",
+                    new Object[] { globalState.getId() });
             AllianceBossService.instance.updateGlobalState(globalState);
             int increaseRate = AllianceBossService.instance.computeIncreaseRate(globalState);
             if (increaseRate > 0 && increaseRate != globalState.getIncreaseRate()) {
                 LoggerService.debug("Alliance boss increaseRate is %d", increaseRate);
             }
+            return true;
         } else {
             LoggerService.error("globalStateId:" + globalState.getId() + " has already got reward!");
+            return false;
         }
+    }
+
+    private List<Long> getPendingRewardStateIds(long now) {
+        JdbcDBTool dbTool = GameStorageManager.getInstance().getDbTool();
+        String sql = "select id from " + AllianceBossGlobalState.EntryTableName
+                + " where coalesce(send_reward, 0) = 0 and reward_time is not null and reward_time <= ? order by id asc";
+        return dbTool.getJdbcTemplate().queryForList(sql, new Object[] { now }, Long.class);
+    }
+
+    private AllianceBossGlobalState lockGlobalStateForUpdate(long id) {
+        OpeningSettlementLedger.activeGameJdbc();
+        JdbcDBTool dbTool = GameStorageManager.getInstance().getDbTool();
+        String sql = "select * from " + AllianceBossGlobalState.EntryTableName + " where id = ? for update";
+        List<AllianceBossGlobalState> list = dbTool.queryList(sql, AllianceBossGlobalState.class, new Object[] { id });
+        if (list.isEmpty()) {
+            return null;
+        }
+        AllianceBossGlobalState state = list.get(0);
+        state.setPersistentStatus(EntryStatus.db);
+        state.setOldColumnValue(state.getEntryColunmValues());
+        return state;
     }
 
     // 尝试关闭一个联盟的boss战,因为发奖时间到了

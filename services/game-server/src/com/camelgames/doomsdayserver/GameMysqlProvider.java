@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -128,7 +129,7 @@ public class GameMysqlProvider extends MysqlStorageProvider {
 
     protected class Transaction implements MysqlTransaction {
         Map<EntryObject, DBSelector> updateDBObjects = new LinkedHashMap<EntryObject, DBSelector>();
-        Set<JdbcDBTool> activingJdbcToolMap = new HashSet<JdbcDBTool>();
+        Set<JdbcDBTool> activingJdbcToolMap = new LinkedHashSet<JdbcDBTool>();
         Map<Long, MemcachedClient> activingMemcachedClientMap = new HashMap<Long, MemcachedClient>();
         Context context;
 

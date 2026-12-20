@@ -259,6 +259,7 @@ public class RequestContext implements Context {
     }
 
     private Runnable giftRollback;
+    private List<Runnable> afterCommits;
 
     public static void onGiftRollback(Runnable rollback) {
         RequestContext context=localContext.get();
@@ -266,10 +267,29 @@ public class RequestContext implements Context {
         context.giftRollback=rollback;
     }
 
+    public static void onAfterCommit(Runnable action) {
+        RequestContext context = localContext.get();
+        if (context == null) throw new IllegalStateException("Missing request context");
+        if (context.afterCommits == null) {
+            context.afterCommits = new ArrayList<Runnable>();
+        }
+        context.afterCommits.add(action);
+    }
+
     private void compensateGift() {
         Runnable rollback=giftRollback;
         giftRollback=null;
         if (rollback!=null) rollback.run();
+    }
+
+    private void runAfterCommits() {
+        List<Runnable> hooks = afterCommits;
+        afterCommits = null;
+        if (hooks != null) {
+            for (Runnable hook : hooks) {
+                hook.run();
+            }
+        }
     }
 
     public void clear() {
@@ -285,6 +305,7 @@ public class RequestContext implements Context {
         worldCache = null;
         cache = null;
         events = null;
+        afterCommits = null;
         currentUser = null;
         Map<String, ReentrantLock> locks = localLocks.get();
         if (locks != null && locks.size() > 0) {
@@ -310,6 +331,7 @@ public class RequestContext implements Context {
             giftRollback=null;
             submitAllEvents();
         } catch (Exception e) {
+            afterCommits = null;
             LoggerService.error(Thread.currentThread().getName() + " commit failed, try rollback", e);
             try {
                 storageManager.rollTransaction();
@@ -318,6 +340,13 @@ public class RequestContext implements Context {
             }
             compensateGift();
             throw RPCExceptions.error(RPCErrorType.ErrorInvokeError);
+        }
+
+        try {
+            runAfterCommits();
+        } catch (RuntimeException e) {
+            LoggerService.error(Thread.currentThread().getName() + " after-commit failed", e);
+            throw e;
         }
 
         endTime = Time.nowLong();
@@ -408,6 +437,7 @@ public class RequestContext implements Context {
             LoggerService.error("save token failed", e);
         }
         try {
+            afterCommits = null;
             storageManager.rollTransaction();
             compensateGift();
         } catch (Exception e) {
