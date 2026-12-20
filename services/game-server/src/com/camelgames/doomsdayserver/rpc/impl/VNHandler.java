@@ -239,7 +239,7 @@ public class VNHandler {
     /**
      * status:0失败，1成功，2重复购买
      **/
-    @RPCMethodAnnotation(auth = false)
+    @RPCMethodAnnotation(internal = true)
     public RPCVnPayment.Response vnpayment(RequestContext context, RPCVnPayment.Request request) {
         com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(request.gId),
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
@@ -317,6 +317,7 @@ public class VNHandler {
         }
         receiptResult.result.sourceOrderId = request.orderId;
         receiptResult.result.itemId = conf.getProductId();
+        receiptResult.result.gameOrderId = gameOrderId;
 
         RPCPay3PartyReceipt.Response response = vnprocessReceiptResult(user, request.source, requestStr, receiptResult, gameOrderId);
 
@@ -357,9 +358,10 @@ public class VNHandler {
         // response.productId = productId;
         // return response;
         // }
-        PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        PaymentOrder order = PaymentService.instance.verifiedOrder(user,receiptResult.result,gameOrderId);
         com.camelgames.Assertion.isTrue(order != null && order.getPaymentType() != PaymentType.fund,
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
+        PaymentService.instance.reserveChannel(order,source,sourceOrderId);
 
         if (order.getPaymentType() == PaymentType.pack) {
 
@@ -422,6 +424,7 @@ public class VNHandler {
         if (sandbox) {
             paymentResult.freeMojo = -1;// 标记为沙盒充值
         }
+        paymentResult.source=order.getSource();
         int newStatus = PaymentService.instance.paymentServerLog(paymentResult);
         // 支付服返回错误，失败
         if (newStatus != 1) {
@@ -463,7 +466,7 @@ public class VNHandler {
      * @param requestFromPayServer
      * @return
      */
-    @RPCMethodAnnotation(auth = false)
+    @RPCMethodAnnotation(internal = true)
     public RPCVnUPayToGame.Response vnUpayPayment(RequestContext context, RPCVnUPayToGame.Request requestFromPayServer) {
         com.camelgames.Assertion.isFalse(PaymentConfManager.instance.getFundGids().contains(requestFromPayServer.gId),
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
@@ -532,6 +535,7 @@ public class VNHandler {
         }
         receiptResult.result.sourceOrderId = requestFromPayServer.orderId;
         receiptResult.result.itemId = conf.getProductId();
+        receiptResult.result.gameOrderId = gameOrderId;
 
         RPCPay3PartyReceipt.Response response = vnUpayProcessReceiptResult(user, requestFromPayServer.source, requestStr, receiptResult, gameOrderId);
 
@@ -575,7 +579,8 @@ public class VNHandler {
             buildVnUpayReceiptResult.result.status = 1;
         }
         buildVnUpayReceiptResult.result.sourceOrderId = requestFromPayServer.orderId;
-        buildVnUpayReceiptResult.result.itemId = "Vn pay mojo";
+        buildVnUpayReceiptResult.result.itemId = String.valueOf(order.getGid());
+        buildVnUpayReceiptResult.result.gameOrderId=order.getOrderId();
 
         //执行兑换黄金
         Double vnAmountDoubleValue = requestFromPayServer.vnAmount;
@@ -650,9 +655,10 @@ public class VNHandler {
         String sourceOrderId = receiptResult.result.sourceOrderId;
         String productId = receiptResult.result.itemId;
         boolean sandbox = receiptResult.result.status == 3;
-        PaymentOrder order = PaymentService.instance.findPaymentOrder(gameOrderId);
+        PaymentOrder order = PaymentService.instance.verifiedOrder(user,receiptResult.result,gameOrderId);
         com.camelgames.Assertion.isTrue(order != null && order.getPaymentType() != PaymentType.fund,
                 com.camelgames.rpc.RPCErrorType.ErrorDataError, "Fund unavailable on VN/UPay");
+        PaymentService.instance.reserveChannel(order,source,sourceOrderId);
 
         if (order.getPaymentType() == PaymentType.pack) {
             PackagePaymentConf conf = PaymentConfManager.instance.getPackagePaymentConf(order.getConfKey());
@@ -688,6 +694,7 @@ public class VNHandler {
         if (sandbox) {
             paymentResult.freeMojo = -1;// 标记为沙盒充值
         }
+        paymentResult.source=order.getSource();
         int newStatus = PaymentService.instance.paymentServerLog(paymentResult);
         // 支付服返回错误，失败
         if (newStatus != 1) {
@@ -711,6 +718,7 @@ public class VNHandler {
         responseFromGsCharge.rewards = paymentResult.rewards;
         responseFromGsCharge.newRewards = RewardUtil.fromList(paymentResult.rewards);
         responseFromGsCharge.gameOrderId = order.getOrderId();
+        order.setStatus(sandbox ? 3 : 2);
         order.setPaymentChannel("upay");
         PaymentService.instance.updatePaymentOrder(order);
         return responseFromGsCharge;
@@ -724,6 +732,12 @@ public class VNHandler {
         boolean sandbox = receiptResult.result.status == 3;
 
         order.setSource(source);
+        com.camelgames.Assertion.isTrue(order.getPaymentType()==PaymentType.vn_upay_mojo
+                && order.getUserId()==user.getId() && order.getOrderId().equals(receiptResult.result.gameOrderId)
+                && String.valueOf(order.getGid()).equals(productId)
+                && order.getSourceOrderId().equals(receiptResult.result.sourceOrderId),
+                com.camelgames.rpc.RPCErrorType.ErrorDataError,"Invalid card receipt");
+        PaymentService.instance.reserveChannel(order,source,order.getSourceOrderId());
         responseOfExchargeMojo.gid = order.getGid();
         order.setStatus(1);
         PaymentService.instance.updatePaymentOrder(order);
@@ -734,6 +748,7 @@ public class VNHandler {
 
         paymentResultInGS.currencyAmount = order.getAmmount();
 
+        if (sandbox) paymentResultInGS.freeMojo=-1;
         int newStatus = PaymentService.instance.paymentServerLog(paymentResultInGS);
         // 支付服返回错误，失败
         if (newStatus != 1) {
@@ -757,6 +772,7 @@ public class VNHandler {
         } else {
             order.setStatus(2);
         }
+        PaymentService.instance.updatePaymentOrder(order);
         return responseOfExchargeMojo;
     }
 

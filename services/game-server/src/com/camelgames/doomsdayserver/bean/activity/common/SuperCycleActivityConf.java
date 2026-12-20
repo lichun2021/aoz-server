@@ -75,9 +75,19 @@ public class SuperCycleActivityConf {
         for (SuperCycleScoreConf point : scoreConfs.values()) {
             if (point.getCount() <= 0) throw new IllegalArgumentException("Invalid score divisor");
         }
-        if (ruleOrderConfs.isEmpty()) throw new IllegalArgumentException("Missing cycle rules");
+        java.util.Set<Integer> groups = new java.util.HashSet<>(java.util.Arrays.asList(200,300,400));
+        if (!ruleOrderConfs.keySet().equals(groups) || !taskConfs.keySet().equals(groups)
+                || !ruleConfs.keySet().equals(groups) || !scoreConfs.keySet().equals(groups))
+            throw new IllegalArgumentException("Missing or unknown cycle group");
         for (int group : ruleOrderConfs.keySet()) {
+            java.util.Set<Integer> allowed = new java.util.HashSet<>(java.util.Arrays.asList(1,2,4,5,group==400 ? 6 : 3));
+            if (taskConfs.get(group).stream().anyMatch(t -> !allowed.contains(t.getTaskId()))
+                    || ruleConfs.get(group).stream().anyMatch(t -> !allowed.contains(t.getTaskId()))
+                    || scoreConfs.get(group).stream().anyMatch(t -> !allowed.contains(t.getTaskId())))
+                throw new IllegalArgumentException("Unexpected cycle task");
             for (List<Integer> order : ruleOrderConfs.get(group)) {
+                if (order.size()!=allowed.size() || !order.containsAll(allowed))
+                    throw new IllegalArgumentException("Incomplete cycle order");
                 int days = 0;
                 java.util.Set<Integer> seen = new java.util.HashSet<>();
                 for (int task : order) {
@@ -105,7 +115,7 @@ public class SuperCycleActivityConf {
                         }
                         next = row.getUserMaxLevel() + 1;
                     }
-                    if (next < 40) throw new IllegalArgumentException("Incomplete cycle level coverage");
+                    if (next != 41) throw new IllegalArgumentException("Incomplete cycle level coverage");
                 }
                 if (days != 7) throw new IllegalArgumentException("Invalid cycle duration");
             }

@@ -36,20 +36,10 @@ public class SuperCycleWarLoadActEvent extends ScheduleEvent {
             return;
         try {
             JdbcDBTool dbTool = (JdbcDBTool) ApplicationBeanFactory.getBean("activityDBTool");
-            List<ActivityBaseConf> baseList = this.loadCombineRealmActivity(dbTool);
-            for (ActivityBaseConf conf : baseList) {
-                Document xmlData = getConfigData(dbTool, conf.getId());
-                if (xmlData != null) {
-                    conf.setXml(xmlData);
-                    SuperCycleActivityConf actConf = new SuperCycleActivityConf(conf);
-                    List<Integer> realms = dbTool.getJdbcTemplate().queryForList(
-                            "SELECT m.server_id FROM activity_server m WHERE m.activity_id=? AND m.enable=1"
-                            + " AND NOT EXISTS (SELECT 1 FROM activity_server s JOIN activity a ON s.activity_id=a.id"
-                            + " WHERE s.server_id=m.server_id AND s.enable=1 AND a.id<>m.activity_id AND a.type=1087"
-                            + " AND a.status=1 AND a.scrap=0 AND a.begin_time<? AND a.end_time>?)",
-                            new Object[]{conf.getId(),conf.getEndTime()*1000L,conf.getBeginTime()*1000L},Integer.class);
-                    if (!realms.isEmpty()) SuperCycleWarService.instance.checkWar(actConf, realms);
-                }
+            long week = SuperCycleWarService.nextWeek(Time.nowLong());
+            for (SuperCycleActivityConf conf : candidates(dbTool,week)) {
+                List<Integer> realms = eligibleServers(dbTool,conf.getId(),week);
+                if (!realms.isEmpty()) SuperCycleWarService.instance.checkWar(conf,realms);
             }
         } catch (Exception e) {
             LoggerService.error(this.getId() + " error {}", e);
@@ -63,10 +53,39 @@ public class SuperCycleWarLoadActEvent extends ScheduleEvent {
         return this.getClass().getSimpleName();
     }
 
-    private List<ActivityBaseConf> loadCombineRealmActivity(JdbcDBTool dbTool) {
+    public List<Integer> eligibleServers(JdbcDBTool dbTool,long id,long week) {
+        return dbTool.getJdbcTemplate().queryForList(
+                "SELECT DISTINCT m.server_id FROM activity_server m JOIN activity c ON c.id=m.activity_id"
+                + " JOIN activity_data cd ON cd.activity_id=c.id AND cd.enable=1"
+                + " WHERE m.activity_id=? AND m.enable=1 AND c.type=1087 AND c.status=1 AND c.visible=1 AND c.scrap=0"
+                + " AND c.begin_time<=? AND c.end_time>=?"
+                + " AND NOT EXISTS (SELECT 1 FROM activity_server s JOIN activity a ON s.activity_id=a.id"
+                + " JOIN activity_data d ON d.activity_id=a.id AND d.enable=1"
+                + " WHERE s.server_id=m.server_id AND s.enable=1 AND a.id<>m.activity_id AND a.type=1087"
+                + " AND a.status=1 AND a.visible=1 AND a.scrap=0 AND a.begin_time<=? AND a.end_time>=?)",
+                new Object[]{id,week,week+Time.Week,week,week+Time.Week},Integer.class);
+    }
+
+    public List<SuperCycleActivityConf> candidates(JdbcDBTool dbTool,long week) {
+        List<SuperCycleActivityConf> result=Lists.newArrayList();
+        for (ActivityBaseConf conf : loadCombineRealmActivity(dbTool,week)) {
+            try {
+                Document xml = getConfigData(dbTool,conf.getId());
+                if (xml==null) continue;
+                conf.setXml(xml);
+                conf.initBaseInfo();
+                result.add(new SuperCycleActivityConf(conf));
+            } catch (RuntimeException malformed) {
+                LoggerService.error("Rejected cycle configuration {}",conf.getId());
+            }
+        }
+        return result;
+    }
+
+    private List<ActivityBaseConf> loadCombineRealmActivity(JdbcDBTool dbTool,long week) {
         return (List<ActivityBaseConf>) dbTool.getJdbcTemplate().query("SELECT a.*,d.enable FROM activity a JOIN activity_data d ON d.activity_id=a.id"
                 + " WHERE a.type=? AND a.visible=1 AND a.status=1 AND a.scrap=0 AND d.enable=1"
-                + " AND a.begin_time<=? AND a.end_time>?", new Object[] { ActivityType.SuperCycle.id(), Time.nowLong(), Time.nowLong() }, new ResultSetExtractor() {
+                + " AND a.begin_time<=? AND a.end_time>=? ORDER BY a.id", new Object[] { ActivityType.SuperCycle.id(), week, week+Time.Week }, new ResultSetExtractor() {
             @Override
             public Object extractData(ResultSet rs) throws SQLException, DataAccessException {
                 List<ActivityBaseConf> list = Lists.newArrayList();

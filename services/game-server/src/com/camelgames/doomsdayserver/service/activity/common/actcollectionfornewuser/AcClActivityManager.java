@@ -3,6 +3,8 @@ package com.camelgames.doomsdayserver.service.activity.common.actcollectionforne
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
+import com.camelgames.doomsdayserver.service.activity.OpeningCatalog;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.camelgames.doomsdayserver.GameEnums.ActivityType;
@@ -33,6 +35,11 @@ public class AcClActivityManager extends ActivityManager {
 
     public AcClActivityManager() {
         instance = this;
+    }
+
+    private List<AcClActivityConf> currentList() {
+        OpeningCatalog current = ActivityConfManager.catalog();
+        return current == null ? activityList : current.links();
     }
 
     protected CopyOnWriteArrayList<AcClActivityConf> activityList = new CopyOnWriteArrayList<>();
@@ -102,7 +109,7 @@ public class AcClActivityManager extends ActivityManager {
     public ActivityExhibitionItem getValidActivityExhibitionItem(GameLanguage language, Long userId) {
         ActivityExhibitionItem activityExhibitionItem = null;
 
-        AcClActivityConf currentActivity = getCurrentConf();
+        AcClActivityConf currentActivity = AcClActivityService.instance.periodFor(userId);
         if (currentActivity != null) {
             WorldUser worldUser = WorldUserManager.getInstance().getUserRead(userId);
             if (worldUser == null) {
@@ -132,17 +139,19 @@ public class AcClActivityManager extends ActivityManager {
 
 
     public AcClActivityConf getCurrentConf() {
-        for (AcClActivityConf conf : activityList) {
-            if (conf.getBase().isEnable() && conf.getBase().getStatus() == ActivityStatus.Valid
-                    && conf.getBase().isValid() && Time.nowInt() < conf.getBase().getEndTime()) {
-                return conf;
+        AcClActivityConf active=null;
+        for (AcClActivityConf conf : currentList()) {
+            if (conf.getBase().isEnable() && conf.getBase().isVisible() && conf.getBase().getStatus()==ActivityStatus.Valid
+                    && conf.getBase().isValid() && Time.nowInt()<conf.getBase().getEndTime()) {
+                if (active!=null) return null;
+                active=conf;
             }
         }
-        return null;
+        return active;
     }
 
     public AcClActivityConf getActivity(long activityId) {
-        for (AcClActivityConf conf : activityList) {
+        for (AcClActivityConf conf : currentList()) {
             if (conf.getBase().getId() == activityId) {
                 return conf;
             }
@@ -155,7 +164,7 @@ public class AcClActivityManager extends ActivityManager {
     public List<ActivityExhibitionItem> getValidActivityItems(long userId) {
 
         List<ActivityExhibitionItem> list = Lists.newArrayList();
-        for (AcClActivityConf conf : this.activityList) {
+        for (AcClActivityConf conf : currentList()) {
             ActivityExhibitionItem item = conf.toExhibitonItem(userId);
             if (item != null) {
                 list.add(item);
@@ -173,7 +182,7 @@ public class AcClActivityManager extends ActivityManager {
 
     public List<Long> getActTips(long userId) {
         List<Long> result = new ArrayList<>();
-        AcClActivityConf actConf = getCurrentConf();
+        AcClActivityConf actConf = AcClActivityService.instance.periodFor(userId);
         if (actConf == null || !actConf.getBase().isValid()) {
             return result;
         }

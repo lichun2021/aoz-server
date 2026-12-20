@@ -433,7 +433,7 @@ public class ActCollectionService {
 
     public List<Long> checkAcClTips(long userId, int now) {
         List<Long> list = Lists.newArrayList();
-        AcClActivityConf acClActivityConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf acClActivityConf = AcClActivityService.instance.periodFor(userId);
         if (acClActivityConf == null) {
             LoggerService.debug("User Sub Act can not get r.subType:{}- uid:{}", ActCollectionType.ConnectLineForNu.id(), userId);
         } else {

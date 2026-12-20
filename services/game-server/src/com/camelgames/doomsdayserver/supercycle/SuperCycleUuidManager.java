@@ -25,34 +25,11 @@ public class SuperCycleUuidManager {
     }
 
     public void checkDuplicate(List<SuperCycleBatchOperation> batchList) {
-        String str = "";
-        for (SuperCycleBatchOperation o : batchList) {
-            if (o.getUuidStr().isEmpty()) {
-                continue;
-            }
-            str += "'" + o.getUuidStr() + "',";
-        }
-        if (str.endsWith(",")) {
-            str = str.substring(0, str.lastIndexOf(","));
-        }
-        if (str.isEmpty()) {
-            return;
-        }
-        List<String> duplicate = this.getStorageManager().getDbTool().getJdbcTemplate().queryForList("select uuid_s from " + SuperCycleBatchOperationUUID.EntryTableName + " where uuid_s in (" + str
-                + ")", String.class);
-
-        // 如果报错告警,要手动执行sql清理数据(常发生在读写库切换时): 这个会不停的报错导致告警,但是不会造成脏数据,错误的数据
-        // delete from super_cycle_war_batch_operation where uuid_s in (select uuid_s from super_cycle_war_batch_operation_uuid);
-        Assertion.isTrue(duplicate.isEmpty(), "super_cycle_batch_event uuid %s duplicate", JSON.toJSONString(duplicate));
-
-        for (SuperCycleBatchOperation o : batchList) {
-            if (o.getUuidStr().isEmpty()) {
-                continue;
-            }
-            SuperCycleBatchOperationUUID uuid = new SuperCycleBatchOperationUUID();
-            uuid.setUuidStr(o.getUuidStr());
-            uuid.setUuidTime(o.getUuidTime());
-            getStorageManager().create(uuid);
+        for (SuperCycleBatchOperation op : batchList) {
+            if (op.getUuidStr() == null || op.getUuidStr().isEmpty()) continue;
+            getStorageManager().getDbTool().getJdbcTemplate().update(
+                    "INSERT INTO opening_cycle_uuid(war_id,uuid_s,uuid_t) VALUES(?,?,?)",
+                    new Object[]{op.getWarId(),op.getUuidStr(),op.getUuidTime()});
         }
     }
 

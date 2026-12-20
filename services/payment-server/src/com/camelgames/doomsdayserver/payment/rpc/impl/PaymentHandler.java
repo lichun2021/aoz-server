@@ -77,8 +77,11 @@ public class PaymentHandler {
     @RPCMethodAnnotation
     public RPCPaymentReceipt.Response payFrom3PartyReceipt(RequestContext context, RPCPaymentReceipt.Request request) throws IOException {
         RPCPaymentReceipt.Response response = new RPCPaymentReceipt.Response();
+        response.paymentVersion=RPCPaymentReceipt.VERSION;
+        if (!Integer.valueOf(RPCPaymentReceipt.VERSION).equals(request.paymentVersion)) return response;
         response.result = PaymentService.instance
                 .manager3PartyReceipt(request.source, request.receipt, request.uid, request.isSubscripon, request.amount, request.channel, request.iosTransactionId, request.iosType).toView();
+        PaymentService.instance.bindReceiptKind(request.source,request.uid,response.result);
         return response;
     }
 
@@ -98,9 +101,14 @@ public class PaymentHandler {
 
     @RPCMethodAnnotation
     public RPCPaymentAddPaymentResult.Response addSuccessRecordInternal(RequestContext context, RPCPaymentAddPaymentResult.Request request) throws IOException {
-        int status = PaymentService.instance.addPaymentSuccessRecordInternal(request.paymentResult);
         RPCPaymentAddPaymentResult.Response response = new RPCPaymentAddPaymentResult.Response();
-        response.status = status;
+        response.paymentVersion=RPCPaymentAddPaymentResult.VERSION;
+        response.status=0;
+        if (Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(request.paymentVersion)) {
+            // No payment object is ever sent to a peer until this read-only probe succeeds.
+            response.status=request.paymentResult==null ? 1 :
+                    PaymentService.instance.addPaymentSuccessRecordInternal(request.paymentResult);
+        }
         return response;
     }
 

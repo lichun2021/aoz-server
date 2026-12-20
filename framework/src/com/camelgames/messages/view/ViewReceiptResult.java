@@ -11,6 +11,8 @@ public class ViewReceiptResult extends MessageBase {
     public String gameOrderId;
     @MessageField(name = "item_id")
     public String itemId;
+    @MessageField(name = "purchase_kind")
+    public String purchaseKind;
     @MessageField(name = "status")
     public int status = 0; // 0:失败，1:成功, 2:订单已存在重复, 3沙盒，4非法
 

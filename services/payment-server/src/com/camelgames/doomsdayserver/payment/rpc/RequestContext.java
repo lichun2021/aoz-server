@@ -73,12 +73,13 @@ public class RequestContext implements Context {
             dbTool.beginTransaction();
         } catch (Exception e) {
             LoggerService.error("begin transaction failed", e);
+            throw RPCExceptions.error(RPCErrorType.ErrorInvokeError);
         }
         startTime = Time.nowLong();
     }
 
     public void clear() {
-        cache.clear();
+        if (cache != null) cache.clear();
         cache = null;
         localContext.set(null);
     }

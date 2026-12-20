@@ -1,16 +1,39 @@
 import java.lang.reflect.*;
+import com.camelgames.doomsdayserver.payment.bean.DouyinPaymentOrder;
+import com.camelgames.doomsdayserver.payment.bean.UserData;
+import com.camelgames.doomsdayserver.payment.messagepack.messages.rpc.RPCDouyinPaymentReceipt;
+import com.camelgames.doomsdayserver.payment.servlet.DouyinPayServlet;
+import com.camelgames.doomsdayserver.messagepack.messages.ResponseMessage;
+import com.camelgames.doomsdayserver.payment.bean.GooglePayInfoConf;
+import com.camelgames.tools.checkout.Purchase;
+import com.google.api.services.androidpublisher.model.ProductPurchase;
+import com.camelgames.tools.JsonUtils;
+import com.github.wxpay.sdk.WXPayConstants.SignType;
+import com.github.wxpay.sdk.WXPayUtil;
+import com.alipay.api.internal.util.AlipaySignature;
+import com.camelgames.doomsdayserver.utils.MD5Util;
 import java.nio.file.*;
 import java.util.*;
+import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
+import com.camelgames.doomsdayserver.service.activity.cycle.send.LoadActivityEvent;
+import com.camelgames.doomsdayserver.schedule.*;
+import com.camelgames.doomsdayserver.supercycle.*;
+import com.camelgames.doomsdayserver.supercycle.schedules.*;
+import com.camelgames.messages.internalrpc.*;
+import com.camelgames.doomsdayserver.servlet.*;
+import com.camelgames.doomsdayserver.messagepack.messages.rpc.actcollectionfornewuser.RPCAcTakeConnectTaskRwd;
+import java.io.*;
+import java.security.*;
+import javax.servlet.http.*;
+import org.msgpack.MessagePack;
 import com.camelgames.doomsdayserver.service.items.ItemService;
 import com.camelgames.doomsdayserver.service.activity.ActivityService;
 import com.camelgames.doomsdayserver.service.activity.common.ExpireNotificationActivityManager;
 import com.camelgames.doomsdayserver.service.actcollectionfornewuser.ActCollectionService;
 import com.camelgames.doomsdayserver.world.*;
 import com.camelgames.doomsdayserver.supercycle.SuperCycleService;
-import com.camelgames.doomsdayserver.supercycle.bean.gamedb.SuperCycleBatchOperation;
 import com.camelgames.doomsdayserver.supercycle.bean.centerdb.*;
 import com.camelgames.doomsdayserver.configs.blackfriday.TaskTypeEnum;
-import com.camelgames.messages.view.ViewReceiptResult;
 import com.camelgames.messages.view.ViewPaymentResult;
 import com.camelgames.doomsdayserver.bean.mail.MailBasic;
 import com.camelgames.doomsdayserver.bean.trans.TransBasic;
@@ -18,13 +41,11 @@ import com.camelgames.storage.mysql.JdbcDBTool;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
-import org.dom4j.DocumentHelper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 import com.camelgames.doomsdayserver.*;
 import com.camelgames.doomsdayserver.GameEnums.*;
 import com.camelgames.doomsdayserver.bean.*;
-import com.camelgames.doomsdayserver.bean.activity.ActivityBaseConf;
 import com.camelgames.doomsdayserver.bean.activity.common.*;
 import com.camelgames.doomsdayserver.configs.*;
 import com.camelgames.doomsdayserver.gameplay13885.*;
@@ -44,8 +65,8 @@ import com.camelgames.tools.Time;
 
 /** Synthetic users. Real MySQL storage and inventory, no payment network or external grants. */
 public class OpeningTest {
-    static final long UID = 70001;
-    static final UserInfo u = new UserInfo();
+    static long UID = 70001;
+    static UserInfo u = new UserInfo();
     static final GameStorageManager storage = new GameStorageManager();
     static final GameMysqlProvider provider = new GameMysqlProvider();
     static final FirstPurchaseKaidiService first = FirstPurchaseKaidiService.instance;
@@ -54,8 +75,8 @@ public class OpeningTest {
     };
     static JdbcTemplate db;
     static RequestContext ctx;
-    static boolean fail, realBag;
-    static int price, units;
+    static boolean fail;
+
     static Field field(Class<?> c,String name) throws Exception {
         Field f=c.getDeclaredField(name);
         f.setAccessible(true);
@@ -63,14 +84,15 @@ public class OpeningTest {
     }
     static <T> T tx(Supplier<T> action) {
         ctx=RequestContext.newInstance();
-        ctx.setCurrentUser(u);
         ctx.begin();
+        u=storage.getCross(UserInfo.class,UID);
+        ctx.setCurrentUser(u);
         try {
             T value=action.get();
-            storage.commitTransaction();
+            ctx.end();
             return value;
         } catch (Throwable ex) {
-            storage.rollTransaction();
+            ctx.fail();
             if (ex instanceof RuntimeException) throw (RuntimeException)ex;
             throw new AssertionError(ex);
         } finally {ctx.clear();}
@@ -84,28 +106,16 @@ public class OpeningTest {
             System.out.println("reject "+name+" code="+e.getCode());
         }
     }
-    static void rollback(Supplier<?> action) {
-        int before=count();
-        fail=true;
-        try {
-            tx(action);
-            throw new AssertionError("expected reward failure");
-        } catch (IllegalStateException ex) {
-            assert "injected".equals(ex.getMessage());
-        } finally { fail=false; }
-        assert count()==before;
-        System.out.println("reward failure rolled back, receipt rows="+before);
-    }
-    static int count() {return db.queryForInt("SELECT COUNT(*) FROM receipts");}
     static void init(String uuid) throws Exception {
         org.apache.log4j.BasicConfigurator.configure();
         org.apache.log4j.Logger.getRootLogger().setLevel(org.apache.log4j.Level.OFF);
-        DriverManagerDataSource ds=new DriverManagerDataSource();
+        DriverManagerDataSource ds=new PipeDS();
         ds.setDriverClassName("com.mysql.jdbc.Driver");
-        ds.setUrl("jdbc:mysql://127.0.0.1:33917/doomsday_game1?socketFactory=LocalSocket&useSSL=false&useUnicode=true&characterEncoding=UTF-8");
+        ds.setUrl(url("doomsday_game1"));
         ds.setUsername("root");
         db=new JdbcTemplate(ds);
         if (!uuid.equals(db.queryForObject("SELECT @@server_uuid",String.class))) throw new AssertionError("instance");
+        ConstantConfig.server_id=1;
         provider.setJdbcTemplate(db);
         provider.setDisableMemcache(true);
         storage.setMysqlStorageProvider(provider);
@@ -114,7 +124,7 @@ public class OpeningTest {
         u.setLanguage(GameLanguage.zh_CN);
         u.setLoginChannel("camel_google");
         u.setCreateTime(Time.nowInt()-3600);
-        u.setMojo(10000);
+
         WorldEntityManager world = new WorldEntityManager();
         storage.setWorldEntityManager(world);
         WorldUserManager wm = new WorldUserManager() {
@@ -122,11 +132,15 @@ public class OpeningTest {
             public boolean isLocalUser(long id){return false;}
         };
         ((Map)field(WorldEntityManager.class,"processors").get(world)).put(WorldUser.class,wm);
+        ((Map)field(WorldEntityManager.class,"processors").get(world)).put(MapNode.class,new MapNodeManager(){public void lockNode(long ignored){}});
+        new ViewService(){public void fillResponseMessage(ResponseMessage response){}};
+        new WorldMessageManager(){public void send(long id,ResponseMessage response){}};
         new ItemService().setStorageManager(storage);
         new OperateLogService(){public void logRes(long id,int gid){}};
         new ExpireNotificationActivityManager(){public void recordItem(long id,int gid,int count){}};
         new ActivityService(){public void recordAnniCakeTask(long id,TaskTypeEnum type,int count){}};
-        new ActCollectionService(){
+        ActCollectionService.instance=new ActCollectionService(){
+            public com.camelgames.doomsdayserver.bean.activity.actcollectionfornewuser.UserActCollectionData queryUserActByUid(long uid){return null;}
             public boolean checkBuildQueueBuied(long uid){return true;}
             public void recordProgress(long id,int type){}
         };
@@ -136,47 +150,11 @@ public class OpeningTest {
         }};
         ConfigManager config = new ConfigManager();
         field(ConfigManager.class,"instance").set(null,config);
-        for(int gid : new int[]{67240179,67436554})config.getItemConfMap().put(gid,new ItemConf());
-        new PaymentService(){@Override public void init() {}};
-        new AccountService(){
-            @Override public UserInfo getUserInfo(long id){return u;}
-            @Override public void update(UserInfo user){
-                db.update("UPDATE user_info SET stamina=? WHERE id=?",new Object[]{user.getStamina(),UID});
-            }
-        };
-        new CityService(){@Override public int getCityLevel(long id){return 10;}};
+        for(int gid : new int[]{67240179,67436554,67240022,67240110,67240178,67174413,67698789,67240177,67240036})config.getItemConfMap().put(gid,new ItemConf());
+        new CityService(){@Override public int getCityLevel(long id){return 40;}};
         new RewardService(){
-            @Override public void giveReward(UserInfo user,Reward r) {
-                if (realBag && r.getId()==67240179) {
-                    super.giveReward(user,r);
-                    if(fail)throw new IllegalStateException("injected");
-                    return;
-                }
-                db.update("INSERT INTO receipts(gid,qty) VALUES(?,?)",new Object[]{r.getId(),r.getCount()});
-                if (fail) throw new IllegalStateException("injected");
-            }
-            @Override public void pay(UserInfo user,int gid,int qty){
-                if(gid==GlobalType.stamina.id()){super.pay(user,gid,qty);return;}
-                price=qty;
-                assert db.update("UPDATE user_info SET mojo=mojo-? WHERE id=? AND mojo>=?",new Object[]{qty,UID,qty})==1;
-            }
-            @Override public void giveReward(UserInfo user,int gid,int qty,int lvl){
-                units=qty;super.giveReward(user,gid,qty,lvl);
-            }
+            @Override protected void recordMojoSpend(int amount,UserInfo user,boolean inActivity) {}
         };
-    }
-    static ActivityBaseConf base(long id,ActivityType type) throws Exception {
-        ActivityBaseConf a=new ActivityBaseConf();
-        a.setId(id);
-        a.setType(type);
-        a.setXml(DocumentHelper.parseText(new String(Files.readAllBytes(Paths.get(id+".xml")),"UTF-8")));
-        a.initBaseInfo();
-        field(ActivityBaseConf.class,"beginTime").set(a,Time.nowInt()-86400);
-        field(ActivityBaseConf.class,"endTime").set(a,Time.nowInt()+365*86400);
-        field(ActivityBaseConf.class,"status").set(a,ActivityStatus.Valid);
-        field(ActivityBaseConf.class,"enable").set(a,true);
-        field(ActivityBaseConf.class,"visible").set(a,true);
-        return a;
     }
     static Object take(int day) {
         RPCFirstPurchaseKaidi.TakeRequest r=new RPCFirstPurchaseKaidi.TakeRequest();
@@ -185,90 +163,6 @@ public class OpeningTest {
         return new FirstPurchaseKaidiHandler().takeFirstPurchaseRwd(ctx,r);
     }
     static int callback(String id) {return sandbox.tryFulfill13885SandboxOrder(u,id).status;}
-    static void child(int day) throws Exception {
-        db.update("INSERT INTO barrier(day_no) VALUES("+day+")");
-        while(db.queryForInt("SELECT COUNT(*) FROM barrier WHERE day_no="+day)<2) Thread.sleep(10);
-        try {
-            tx(()->{
-                Object result=take(day);
-                try {Thread.sleep(250);} catch(InterruptedException e){throw new AssertionError(e);}
-                return result;
-            });
-            System.out.println("committed day "+day);
-        } catch(RPCError e) {
-            assert e.getCode()==1002;
-            System.out.println("duplicate day "+day+" code="+e.getCode());
-            System.exit(10);
-        }
-    }
-    static void kaidi(String uuid) throws Exception {
-        RPCCreatePaymentOrder.Request req=new RPCCreatePaymentOrder.Request();
-        req.gid=10001;
-        req.currencyAmount="9000";
-        req.displayCurrency="9000";
-        System.clearProperty("aoz.sandbox.pay");
-        assert first.buildKaiDiNewExhibitionItem(u)==null && first.buildFirstPurchasePaymentView(u)==null;
-        db.execute("RENAME TABLE opening_event_order TO hidden_order");
-        try {first.isComplete(UID);throw new AssertionError("query failure treated as completion");}
-        catch(org.springframework.dao.DataAccessException expected){}
-        finally {db.execute("RENAME TABLE hidden_order TO opening_event_order");}
-        System.out.println("3100 disabled views and completion failure separated");
-        deny("disabled",()->sandbox.createSandboxOrder(u,req));
-        deny("disabled receipt",()->PaymentService.instance.pay3PartyReceipt(u,"sandbox_test",null,"invalid",null));
-        System.setProperty("aoz.sandbox.pay","true");
-        assert first.queryPanel(u).buyStatus==0;
-        u.setLanguage(GameLanguage.en_US);
-        assert first.buildKaiDiNewExhibitionItem(u).title.contains("Cattie");
-        u.setLanguage(GameLanguage.zh_CN);
-        assert first.getKaiDiNewActTips(UID).isEmpty();
-        assert first.buildKaiDiNewExhibitionItem(u).type==3100;
-        deny("unpaid",()->take(1));
-        deny("bad day",()->take(4));
-        assert db.queryForInt("SELECT COUNT(*) FROM user_first_purchase_kaidi")==0;
-        db.update("INSERT INTO user_first_purchase_kaidi VALUES(70001,1,1,0,1)");
-        deny("flag without order",()->take(1));
-        db.update("DELETE FROM user_first_purchase_kaidi WHERE user_id=70001");
-        String a=tx(()->sandbox.createSandboxOrder(u,req)).gameOrderId;
-        String b=tx(()->sandbox.createSandboxOrder(u,req)).gameOrderId;
-        assert db.queryForInt("SELECT COUNT(*) FROM payment_order WHERE ROUND(ammount,2)=0.99 AND payment_type=133")==2;
-        db.update("UPDATE payment_order SET ammount=99 WHERE order_id=?",new Object[]{a});
-        deny("wrong price",()->callback(a));
-        db.update("UPDATE payment_order SET user_id=70002 WHERE order_id=?",new Object[]{a});
-        deny("wrong owner",()->callback(a));
-        db.update("UPDATE payment_order SET user_id=70001 WHERE order_id=?",new Object[]{a});
-        db.update("UPDATE payment_order SET ammount=0.99 WHERE order_id=?",new Object[]{a});
-        rollback(()->callback(a));
-        assert db.queryForInt("SELECT SUM(status) FROM payment_order")==0 && first.queryPanel(u).buyStatus==0;
-        assert tx(()->callback(a))==1 && tx(()->callback(a))==4 && count()==5;
-        deny("other order",()->callback(b));
-        assert count()==5;
-        System.clearProperty("aoz.sandbox.pay");
-        deny("sandbox entitlement disabled",()->take(2));
-        assert first.queryPanel(u).buyStatus==0;
-        System.setProperty("aoz.sandbox.pay","true");
-        deny("day1 again",()->take(1));
-        deny("day2 early",()->take(2));
-        deny("day3 early",()->take(3));
-        for(int day=2;day<=3;day++){
-            long time=System.currentTimeMillis()-86400000L*(day-1)-2000;
-            db.update("UPDATE user_first_purchase_kaidi SET buy_time=?",new Object[]{time/1000});
-            db.update("UPDATE opening_event_order SET paid_at=? WHERE paid_at IS NOT NULL",new Object[]{time});
-            int d=day;
-            rollback(()->take(d));
-            assert first.getKaiDiNewActTips(UID).equals(Arrays.asList(9100030L,1L));
-            ProcessBuilder command=new ProcessBuilder("java","-ea","-Daoz.sandbox.pay=true","-cp",
-                    System.getProperty("java.class.path"),"OpeningTest","child",uuid,String.valueOf(day)).inheritIO();
-            Process p=command.start(),q=command.start();
-            assert p.waitFor(20,TimeUnit.SECONDS) && q.waitFor(20,TimeUnit.SECONDS);
-            assert (p.exitValue()==10 && q.exitValue()==0)||(p.exitValue()==0 && q.exitValue()==10);
-            assert count()==day*5;
-        }
-        assert first.getKaiDiNewActTips(UID).isEmpty() && first.buildKaiDiNewExhibitionItem(u)==null;
-        assert db.queryForInt("SELECT COUNT(*) FROM opening_event_order WHERE paid_at IS NOT NULL")==1;
-        assert first.buildFirstPurchasePaymentView(u)==null;
-        assert db.queryForInt("SELECT claimed_mask FROM user_first_purchase_kaidi")==7;
-        System.out.println("3100 OK 15 reward rows, all claimed, hidden");
-    }
     static Object claimFund(int level) {
         RPCRewardFund.Request r=new RPCRewardFund.Request();
         r.level=level;
@@ -276,442 +170,679 @@ public class OpeningTest {
         new ActivityHandler().rewardFund(ctx,r);
         return true;
     }
-    static void fund() throws Exception {
-        // No channel initialization. Only an in-memory synthetic product.
-        sun.misc.Unsafe unsafe=(sun.misc.Unsafe)field(sun.misc.Unsafe.class,"theUnsafe").get(null);
-        PaymentConfManager cfg=(PaymentConfManager)unsafe.allocateInstance(PaymentConfManager.class);
-        PaymentConf product=new PaymentConf(){{gid=700;paymentChannel="camel_google";productId="test";price=2;}};
-        for(String name:new String[]{"packagePaymentConfMap","mojoPaymentConfMap","newLotteryPaymentConfMap",
-                "monthCardConfMap","fadeCardConfMap","fundChannelMap","fundConfMap"}) {
-            Map<String,PaymentConf> m=new HashMap<>();
-            if(name.equals("fundChannelMap"))m.put(product.getPaymentChannel(),product);
-            if(name.equals("fundConfMap"))m.put(product.getConfKey(),product);
-            field(PaymentConfManager.class,name).set(cfg,m);
-        }
-        PaymentConfManager.instance=cfg;
-        OpenFundActivityManager manager=new OpenFundActivityManager();
-        OpenFundActivityService service=new OpenFundActivityService();
-        service.setStorageManager(storage);
-        ActivityBaseConf conf=base(9100028,ActivityType.OpenFund);
-        manager.addActivityConf(conf);
-        failBegin();
-        int now=Time.nowInt();
-        for(int age:new int[]{604801,864000,-60}){
-            u.setCreateTime(now-age);
-            assert manager.getCurrentActItem(u)==null && !service.canBuy(u,700);
-            deny("age "+age,()->PaymentService.instance.createOrder(UID,700));
-        }
-        u.setCreateTime(Time.nowInt()-604799);
-        assert service.canBuy(u,700);
-        u.setCreateTime(Time.nowInt()-3600);
-        long end=manager.getCurrentActItem(u).endTime;
-        assert end==manager.getCurrentActItem(u).endTime && end==u.getCreateTime()+604800;
-        assert db.queryForInt("SELECT COUNT(*) FROM user_open_fund_activity")==0;
-        assert !service.canBuy(u,701);
-        deny("VN UPay disabled",()->PaymentService.instance.createVnUpayOrder(UID,700,"vn"));
-        ActivityBaseConf overlap=base(9100028,ActivityType.OpenFund);
-        overlap.setId(9188888L);
-        manager.addActivityConf(overlap);
-        assert manager.getCurrConf()==null && !service.canBuy(u,700);
-        System.out.println("1032 overlapping periods blocked");
-        ((List)field(OpenFundActivityManager.class,"activityList").get(manager)).remove(1);
-        deny("80029 unpaid",()->claimFund(4));
-        assert !tx(()->new ActivityHandler().queryFund(ctx,new RPCQueryFund.Request())).funds.stream().anyMatch(f->f.take!=0);
-        assert db.queryForInt("SELECT COUNT(*) FROM user_open_fund_activity")==0;
-        db.update("INSERT INTO user_open_fund_activity(user_id,activity_id,enter_time,gid,levels) VALUES(70001,9100028,?,0,'')",
-                new Object[]{Time.nowLong()-721L*Time.Hour});
-        assert manager.getCurrentActItem(u)==null && !service.canBuy(u,700);
-        db.update("DELETE FROM user_open_fund_activity WHERE user_id=70001");
-        System.out.println("1032 no implicit creation, stale 720h window closed");
-        PaymentOrder older=tx(()->PaymentService.instance.createOrder(UID,700));
-        PaymentOrder newer=tx(()->PaymentService.instance.createOrder(UID,700));
-        receiptCases(older,newer,service);
-        newer.setSource("fixture");newer.setSourceOrderId("synthetic");newer.setStatus(1);
-        older.setStatus(1);
-        PaymentService.instance.updatePaymentOrder(older);
-        db.update("UPDATE opening_event_order SET activity_id=99 WHERE order_pk=?",new Object[]{older.getId()});
-        deny("wrong period",()->service.settle(u,older));
-        db.update("UPDATE opening_event_order SET activity_id=9100028 WHERE order_pk=?",new Object[]{older.getId()});
-        tx(()->{
-            service.reserveReceipt(newer,"fixture","synthetic");
-            PaymentService.instance.updatePaymentOrder(newer);
-            service.settle(u,newer);
-            newer.setStatus(2);
-            PaymentService.instance.updatePaymentOrder(newer);
-            return true;
-        });
-        deny("late older callback",()->service.settle(u,older));
-        newer.setStatus(1);
-        deny("duplicate callback",()->service.settle(u,newer));
-        db.update("UPDATE user_open_fund_activity SET gid=701 WHERE user_id=70001");
-        deny("wrong gid",()->claimFund(4));
-        db.update("UPDATE user_open_fund_activity SET gid=700 WHERE user_id=70001");
-        db.update("UPDATE payment_order SET status=3,source='sandbox_test' WHERE id=?",new Object[]{newer.getId()});
-        System.clearProperty("aoz.sandbox.pay");
-        assert service.available(u)==null;
-        System.out.println("1032 sandbox receipt isolated");
-        db.update("UPDATE payment_order SET status=2,source='fixture' WHERE id=?",new Object[]{newer.getId()});
-        System.setProperty("aoz.sandbox.pay","true");
-        u.setCreateTime(Time.nowInt()-864000);
-        assert manager.getCurrentActItem(u).endTime==conf.getEndTime() && !service.canBuy(u,700);
-        rollback(()->claimFund(4));
-        tx(()->claimFund(4));
-        deny("fund duplicate",()->claimFund(4));
-        field(ActivityBaseConf.class,"endTime").set(conf,Time.nowInt()-1);
-        deny("expired fund",()->claimFund(6));
-        assert service.getActTips(UID).isEmpty();
-        System.out.println("1032 OK");
-    }
     static Object star() {
         RPCAcTakeConnectStarRwd.Request r=new RPCAcTakeConnectStarRwd.Request();
         r.num=2;
         assert r.getAction()==730104;
         return new AcClLineHandler().takeStarRwd(ctx,r);
     }
-    static void line() throws Exception {
-        AcClActivityManager m=new AcClActivityManager();
-        m.addActivityConf(base(9100027,ActivityType.ConnectLineForActCollections));
-        new AcClActivityService().setStorageManager(storage);
-        deny("missing period",OpeningTest::star);
-        assert db.queryForInt("SELECT COUNT(*) FROM user_accl_task_act")==0;
-        assert db.queryForInt("SELECT COUNT(*) FROM user_accl_line_data")==0;
-        db.update("INSERT INTO user_accl_task_act(user_id,act_id,start,end) VALUES(70001,9100027,1,UNIX_TIMESTAMP()+600)");
-        db.update("INSERT INTO user_accl_line_data(user_id,act_id,task_ids,star_num) VALUES(70001,9100027,'1,0,2,0',99)");
-        deny("zero stars",OpeningTest::star);
-        db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,0'");
-        deny("one short",OpeningTest::star);
-        db.update("UPDATE user_accl_line_data SET task_ids='1,1,1,1'");
-        deny("duplicate line",OpeningTest::star);
-        db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,1'");
-        db.update("UPDATE user_accl_task_act SET end=UNIX_TIMESTAMP()-1");
-        deny("expired stars",OpeningTest::star);
-        db.update("UPDATE user_accl_task_act SET end=UNIX_TIMESTAMP()+600");
-        rollback(OpeningTest::star);
-        tx(OpeningTest::star);
-        deny("duplicate star",OpeningTest::star);
-        System.out.println("3035 OK");
-    }
-    static void configs(String params) throws Exception {
-        HotSaleManager hot=hot();
-        assert hot.getUserHotSaleItemViewList(u).get(7).count==1;
-        SuperCycleActivityConf cycle=new SuperCycleActivityConf(base(9100029,ActivityType.SuperCycle));
-        SuperCycleWar war=new SuperCycleWar();
-        war.setCarnival1StartTime(1);
-        for(SuperCycleType type:SuperCycleType.values())if(type.id()!=3 && type.id()<=6){
-            assert cycle.getTaskConf(war,type,UID)!=null && !cycle.getPoints(war,type).isEmpty();
-        }
-        assert cycle.getMatchConfs().isEmpty();
-        Map<Integer,Integer> rule=cycle.getRuleOrder(com.camelgames.doomsdayserver.supercycle.SuperCycleService.SuperCycleGroup.CarnivalWar);
-        assert new ArrayList<>(rule.keySet()).equals(Arrays.asList(1,2,4,5,6));
-        assert rule.values().stream().mapToInt(Integer::intValue).sum()==7;
-        System.out.println("1021 OK 15 units 9000; 1087 OK group 400 tasks 1/2/4/5/6");
-        GlobalConf.instance.init(Sheet.create(new org.dom4j.io.SAXReader().read(new java.io.File(params)).getRootElement()));
-        assert GlobalConf.instance.getAllianceBossJumpMinWave()==6;
-        assert GlobalConf.instance.getAllianceBossCloseDays().equals(Arrays.asList(2,4));
-        System.out.println("1011 OK 2/4 and 6");
-    }
-    static void receiptCases(PaymentOrder a,PaymentOrder b,OpenFundActivityService service)throws Exception{
-        ViewReceiptResult proof=new ViewReceiptResult();
-        proof.status=1;proof.itemId="test";proof.sourceOrderId="synthetic";proof.gameOrderId=b.getOrderId();
-        PaymentService payments=PaymentService.instance;
-        db.update("INSERT INTO payment_order(order_id,user_id,gid,payment_type,status,payment_channel) VALUES('same-pid-mojo',70001,701,0,0,'camel_google')");
-        PaymentConf other=new PaymentConf(){{gid=701;paymentChannel="camel_google";productId="test";price=2;}};
-        ((Map)field(PaymentConfManager.class,"mojoPaymentConfMap").get(PaymentConfManager.instance)).put(other.getConfKey(),other);
-        assert tx(()->payments.verifiedOrder(u,proof,"same-pid-mojo"))==null;
-        assert tx(()->payments.verifiedOrder(u,proof,a.getOrderId()))==null;
-        assert tx(()->payments.verifiedOrder(u,proof,null)).getId()==b.getId();
-        proof.status=4;
-        assert tx(()->payments.verifiedOrder(u,proof,null))==null;
-        proof.status=1;proof.gameOrderId=null;
-        assert tx(()->payments.verifiedOrder(u,proof,b.getOrderId()))==null;
-        proof.appAccountToken=b.getGameUUID();
-        assert tx(()->payments.verifiedOrder(u,proof,null)).getId()==b.getId();
-        proof.gameOrderId=a.getOrderId();
-        assert tx(()->payments.verifiedOrder(u,proof,null))==null;
-        proof.gameOrderId=b.getOrderId();proof.purchaseTime=b.getCreateTime()-1;
-        assert tx(()->payments.verifiedOrder(u,proof,null))==null;
-        proof.purchaseTime=b.getCreateTime();proof.itemId="wrong";
-        assert tx(()->payments.verifiedOrder(u,proof,null))==null;
-        proof.itemId="test";
-
-        // Independent JDBC connection for the external, already-committed confirmation.
-        DriverManagerDataSource remote=new DriverManagerDataSource();
-        remote.setUrl(((DriverManagerDataSource)db.getDataSource()).getUrl());
-        remote.setUsername("root");
-        JdbcTemplate receiptDb=new JdbcTemplate(remote);
-        receiptDb.execute("CREATE TABLE success_record(source_order_id varchar(40),game_order_id varchar(45),source varchar(45),user_id bigint,gid int,refund int)");
-        JdbcDBTool tool=new JdbcDBTool();tool.setJdbcTemplate(receiptDb);
-        com.camelgames.doomsdayserver.payment.service.PaymentService confirm=new com.camelgames.doomsdayserver.payment.service.PaymentService();
-        confirm.setDbTool(tool);
-        ViewPaymentResult result=new ViewPaymentResult();
-        result.sourceOrderId="synthetic";result.gameOrderId=b.getOrderId();result.userId=UID;
-        result.gid=700;result.source="fixture";result.verifyFundOnly=true;
-        assert confirm.addPaymentSuccessRecordInternal(result)!=1;
-        try{
-            tx(()->{
-                PaymentOrder order=payments.verifiedOrder(u,proof,null);
-                service.reserveReceipt(order,"fixture","synthetic");
-                order.setStatus(1);order.setSource("fixture");order.setSourceOrderId("synthetic");
-                payments.updatePaymentOrder(order);service.settle(u,order);
-                receiptDb.update("INSERT INTO success_record VALUES(?,?,?,?,?,0)",
-                        new Object[]{result.sourceOrderId,result.gameOrderId,result.source,UID,700});
-                throw new IllegalStateException("local rollback");
-            });
-            throw new AssertionError();
-        }catch(IllegalStateException e){assert e.getMessage().equals("local rollback");}
-        assert db.queryForInt("SELECT COUNT(*) FROM opening_fund_receipt")==0;
-        assert payments.findPaymentOrder(b.getOrderId()).getStatus()==0;
-        result.gameOrderId=a.getOrderId();
-        assert confirm.addPaymentSuccessRecordInternal(result)!=1;
-        result.gameOrderId=b.getOrderId();
-        proof.status=2;
-        assert confirm.addPaymentSuccessRecordInternal(result)==1;
-        assert tx(()->payments.verifiedOrder(u,proof,null)).getId()==b.getId();
-        System.out.println("1032 exact trusted ID/UUID, wrong, missing, reversed, rejected, independent confirmation recovery");
-    }
-
-    static HotSaleManager hot()throws Exception{
-        HotSaleManager m=new HotSaleManager();
-        ActivityBaseConf a=base(9100008,ActivityType.HotSale);
-        ((Map)field(HotSaleManager.class,"activityConfs").get(m)).put(a.getId(),a);
-        List items=(List)field(HotSaleManager.class,"itemList").get(m);
-        for(Object o:a.getXml().getRootElement().element("shop").elements()){
-            Row row=new Row((org.dom4j.Element)o);
-            items.add(new HotSaleManager.HotSaleConf(a.getId(),a.getEndTime(),row));
-            if(row.getInt("item_id")==8){
-                org.dom4j.Element old=(org.dom4j.Element)((org.dom4j.Element)o).clone();
-                old.element("item").setText("67436554,1,2");
-                assert new HotSaleManager.HotSaleConf(9100008,a.getEndTime(),new Row(old)).getCount()==1;
-                assert new HotSaleManager.HotSaleConf(9100009,a.getEndTime(),new Row(old)).getCount()==2;
-            }
-        }
-        return m;
-    }
-    static void cycle()throws Exception{
-        for(boolean carnival:new boolean[]{true,false}){
-            SuperCycleBatchOperation op=new SuperCycleBatchOperation();
-            if(carnival)op.setCarnival1Score(10);else op.setKillScore(10);
-            SuperCycleWarRealm realm=new SuperCycleWarRealm();
-            SuperCycleWarAlli alli=new SuperCycleWarAlli();
-            SuperCycleWarUser user=new SuperCycleWarUser();
-            realm.addBatchOperation(op);alli.addBatchOperation(op);user.addBatchOperation(op);
-            assert realm.getTotalScore()==10 && alli.getTotalScore()==10 && user.getTotalScore()==10;
-            assert (carnival ? realm.getCarnival1Score():realm.getKillScore())==10;
-            assert (carnival ? alli.getCarnival1Score():alli.getKillScore())==10;
-            assert (carnival ? user.getCarnival1Score():user.getKillScore())==10;
-        }
-        SuperCycleActivityManager m=new SuperCycleActivityManager();
-        Supplier<Object> rpc=()->new SuperCycleHandler().querySuperCycleInfo(ctx,new RPCQuerySuperCycleInfo.Request());
-        deny("860039 missing configuration",rpc);
-        ActivityBaseConf a=base(9100029,ActivityType.SuperCycle);
-        m.addActivityConf(a);
-        deny("860039 missing time",rpc);
-        SuperCycleWar w=new SuperCycleWar();w.setWeekStartTime(Time.nowLong());
-        w.bindPeriod(m.getCurAct());
-        SuperCycleTime time=new SuperCycleTime();time.setNextTime(Time.nowLong()+Time.Week);
-        SuperCycleService.instance=new SuperCycleService(){
-            public SuperCycleTime getCycleTime(){return time;}
-            public SuperCycleWar getCurrentWar(){return w;}
-            public SuperCycleWar getNextWar(){return null;}
-        };
-        deny("860039 missing stage",rpc);
-        m.removeActivityConf(9100029);
-        ActivityBaseConf next=base(9100029,ActivityType.SuperCycle);next.setId(9100999L);m.addActivityConf(next);
-        assert w.periodConfig().getId()==9100029 && m.getCurAct().getId()==9100999;
-        assert new SuperCycleWar().periodConfig()==null;
-        DriverManagerDataSource warDs=new DriverManagerDataSource();
-        warDs.setUrl(((DriverManagerDataSource)db.getDataSource()).getUrl().replace("doomsday_game1","doomsday_cross_kingdom_war"));
-        warDs.setUsername("root");
-        JdbcDBTool warDb=new JdbcDBTool();
-        warDb.setJdbcTemplate(new JdbcTemplate(warDs));
-        warDb.getJdbcTemplate().update("INSERT INTO super_cycle_war(id,week_start_time,opening_activity_id,opening_config) VALUES(91,?,?,?)",
-                new Object[]{w.getWeekStartTime(),a.getId(),a.getXml().asXML()});
-        SuperCycleWar loaded=warDb.queryList("SELECT * FROM super_cycle_war WHERE id=91",SuperCycleWar.class,new Object[]{}).get(0);
-        assert loaded.periodConfig().getId()==9100029 && loaded.periodConfig().getBase().getTitle(GameLanguage.zh_CN).equals(a.getTitle(GameLanguage.zh_CN));
-        for(String[] change:new String[][]{{"<count>1</count>","<count>0</count>"},
-                {"<user_min_level>1","<user_min_level>3"},{"<match/>","<match><item/></match>"}}){
-            ActivityBaseConf bad=base(9100029,ActivityType.SuperCycle);
-            String xml=bad.getXml().asXML().replace(change[0],change[1]);
-            bad.setXml(DocumentHelper.parseText(xml));
-            try {new SuperCycleActivityConf(bad);throw new AssertionError(change[0]);}
-            catch(RuntimeException expected){}
-        }
-        System.out.println("1087 bound original, invalid level/divisor/match rejected, both scores 10/10/10");
-    }
-
-    static void failBegin()throws Exception {
-        GameStorageManager broken=new GameStorageManager(){
-            public void beginTransaction(RequestContext ignored){throw new IllegalStateException("offline");}
-            public void rollTransaction(){}
-        };
-        broken.setMysqlStorageProvider(provider);
-        int orders=db.queryForInt("SELECT COUNT(*) FROM payment_order");
-        try {
-            RequestContext.newInstance().begin();
-            PaymentService.instance.createOrder(UID,700);
-            throw new AssertionError();
-        } catch(IllegalStateException expected){assert expected.getMessage().contains("transaction");}
-        finally{field(GameStorageManager.class,"instance").set(null,storage);}
-        try{PaymentService.instance.createOrder(UID,700);throw new AssertionError();}
-        catch(IllegalStateException expected){}
-        assert db.queryForInt("SELECT COUNT(*) FROM payment_order")==orders;
-        System.out.println("begin failure, no transaction and no orphan order");
-    }
-
-    static void initLine()throws Exception{
-        new AcClActivityManager().addActivityConf(base(9100027,ActivityType.ConnectLineForActCollections));
-        new AcClActivityService().setStorageManager(storage);
-    }
     static int bag(int gid){
         return db.queryForInt("SELECT COALESCE(SUM(count),0) FROM item_info WHERE user_id=70001 AND level=0 AND gid="+gid);
     }
-    static void worker(String job,int group)throws Exception{
-        initLine();
-        HotSaleManager hot=hot();
-        realBag=true;
-        db.update("INSERT INTO barrier(day_no) VALUES("+group+")");
-        while(db.queryForInt("SELECT COUNT(*) FROM barrier WHERE day_no="+group)<2)Thread.sleep(10);
-        try{
-            tx(()->{
-                if(job.equals("day"))take(2);
-                else if(job.equals("line"))star();
-                else if(job.equals("shop"))hot.buyHotSaleItem(u,9100008,8,15);
-                else if(job.equals("expiry"))AcClActivityService.instance.settleExpired(UID);
-                else throw new AssertionError();
-                try { Thread.sleep(150); }catch(InterruptedException e){throw new AssertionError(e);}
-                return true;
-            });
-        } catch(RPCError e) {
-            if(!job.equals("shop") && group!=24)throw e;
-            assert e.getCode()==1002;
-            System.exit(10);
-        }
-    }
-    static void race(String uuid,String a,String b,int group)throws Exception {
-        Process[] procs=new Process[2];
-        int i=0;
-        for(String job:Arrays.asList(a,b)){
-            procs[i++]=new ProcessBuilder("java","-ea","-Daoz.sandbox.pay=true","-cp",
-                  System.getProperty("java.class.path"),"OpeningTest",job,uuid,String.valueOf(group)).inheritIO().start();
-        }
-        for(Process proc:procs)assert proc.waitFor(30,TimeUnit.SECONDS);
-        int r=procs[0].exitValue(),s=procs[1].exitValue();
-        System.out.println("race "+a+"/"+b+" rc="+r+","+s);
-        assert group>=23?(r==0&&s==10||r==10&&s==0):(r==0&&s==0);
-    }
-    static void inventory(String uuid)throws Exception {
-        realBag=true;
-        for(int initial:new int[]{10,0}){
-            db.update("DELETE FROM item_info");
-            if(initial>0)db.update("INSERT INTO item_info(user_id,gid,level,count) VALUES(70001,67240179,0,10)");
-            db.update("DELETE FROM opening_event_claim WHERE activity_id=9100027");
-            db.update("UPDATE user_accl_line_data SET lvl_rwds='',task_ids='1,1,2,1'");
-            db.update("UPDATE user_first_purchase_kaidi SET claimed_mask=1");
-            rollback(()->take(2));
-            rollback(OpeningTest::star);
-            assert bag(67240179)==initial;
-            race(uuid,"day","line",initial==10?21:22);
-            assert db.queryForInt("SELECT COUNT(*) FROM item_info WHERE user_id=70001 AND gid=67240179 AND level=0")==1;
-            System.out.println("item_info previous="+initial+" final="+bag(67240179)+" rows=1");
-            assert bag(67240179)==initial+7;
-        }
-        race(uuid,"shop","shop",23);
-        HotSaleManager sale=hot();
-        assert sale.getUserHotSaleItemViewList(u).get(7).count==1;
-        assert sale.getUserHotSaleItemViewList(u).get(7).maxCount==15;
-        assert sale.getUserHotSaleItemViewList(u).get(7).boughtCount==15;
-        assert db.queryForInt("SELECT mojo FROM user_info WHERE id=70001")==1000 && bag(67436554)==15;
-        deny("1021 repeated",()->{sale.buyHotSaleItem(u,9100008,8,15);return true;});
-        ActivityBaseConf active=(ActivityBaseConf)((Map)field(HotSaleManager.class,"activityConfs").get(sale)).get(9100008L);
-        field(ActivityBaseConf.class,"endTime").set(active,Time.nowInt());
-        deny("1021 expired",()->{sale.buyHotSaleItem(u,9100008,1,20);return true;});
-        ((Map)field(HotSaleManager.class,"activityConfs").get(sale)).clear();
-        deny("1021 removed",()->{sale.buyHotSaleItem(u,9100008,8,15);return true;});
-        System.out.println("1021 SQL readback c=1 mc=15 bc=15 charge=9000 units=15");
-    }
 
-    static void deadlines(String uuid)throws Exception {
+    static String url(String database) throws Exception {
+        String pipe=System.getenv("OPENING_PIPE");
+        if(File.separatorChar=='/' && new File("test.sock").getCanonicalPath().equals(pipe))
+            return "jdbc:mysql://127.0.0.1:33917/"+database+"?socketFactory=LocalSocket&useSSL=false&useUnicode=true&characterEncoding=UTF-8";
+        if(!pipe.matches("opening_[0-9a-f]+")) throw new IllegalArgumentException("pipe");
+        return "jdbc:mysql://localhost/"+database+"?socketFactory=com.mysql.jdbc.NamedPipeSocketFactory&namedPipePath="
+            +java.net.URLEncoder.encode("\\\\.\\pipe\\"+pipe,"UTF-8")+"&useSSL=false&useUnicode=true&characterEncoding=UTF-8";
+    }
+    static JdbcDBTool tool(String database)throws Exception{
+        DriverManagerDataSource ds=new PipeDS();
+        ds.setUrl(url(database));ds.setUsername("root");
+        JdbcDBTool t=new JdbcDBTool();
+        t.setJdbcTemplate(new JdbcTemplate(ds));return t;
+    }
+    static HotSaleManager hot;
+    static void managers() throws Exception{
+        storage.setActivityDBTool(tool("doomsday_activity"));
+        storage.setCrossKingdomWarDbTool(tool("doomsday_cross_kingdom_war"));
+        storage.setReadCrossKingdomWarDbTool(storage.getCrossKingdomWarDbTool());
+        new SystemConfigService(){
+            public void setServerLoopOpenTime(){}
+            public void setServerLoopCloseTime(){}
+            public int getSuperCycleFinishViewDay(){return 7;}
+            public boolean isLogDBOperation(){return false;}
+        };
+        new ScheduleEventManager(){public void submit(ScheduleEvent e){}};
+        new AccountService(){
+            public UserInfo getUserInfo(long id){return storage.getCross(UserInfo.class,id);}
+            public void update(UserInfo x){storage.update(x);}
+        }.setStorageManager(storage);
+        new AccountExtService(){
+            public UserInfoExt findUserInfoExt(long id){UserInfoExt ext=new UserInfoExt();ext.setCurrentDeviceId("test-device");return ext;}
+            public String getUserIp(long id){return "";}
+            public <T extends com.camelgames.storage.EntryObject> void update(T t){}
+        };
+        new AcClActivityService().setStorageManager(storage);
+        new OpenFundActivityService().setStorageManager(storage);
+        ActivityConfManager m=new ActivityConfManager();
+        hot=new HotSaleManager();hot.setStorageManager(storage);
+        m.setManagerList(Arrays.asList(hot,new AcClActivityManager(),new SuperCycleActivityManager(),new OpenFundActivityManager()));
+        m.init();
+        m.loadAllActivity();
+    }
+    static void state(boolean live){
+        assert (hot.getConf(9100008,8)!=null)==live : "hot";
+        assert (OpenFundActivityManager.instance.getCurrConf()!=null)==live : "fund";
+        assert (SuperCycleActivityManager.instance.getCurAct()!=null)==live : "cycle";
+        assert (AcClActivityManager.instance.getCurrentConf()!=null)==live : "line";
+    }
+    static Object buy(int item){
+        hot.buyHotSaleItem(u,9100008,item,item==1?20:15);
+        return true;
+    }
+    static void reload(){
+        state(true);
+        for(String spec:new String[]{"activity_server.enable","activity_data.enable","activity.visible","activity.status"}){
+            String[] pair=spec.split("\\.");
+            String sql="UPDATE doomsday_activity."+pair[0]+" SET "+pair[1]+"=? WHERE "
+                +(pair[0].equals("activity")?"id":"activity_id")+" IN(9100008,9100027,9100028,9100029)";
+            assert db.update(sql,new Object[]{0})>=4;
+            new LoadActivityEvent().exec();state(false);
+            deny(spec,()->buy(8));
+            db.update(sql,new Object[]{1});
+            new LoadActivityEvent().exec();state(true);
+        }
+        System.out.println("LoadActivityEvent live/off/live x4, blocked direct purchases");
+    }
+    static void lineInit(){
         AcClActivityService svc=AcClActivityService.instance;
-        ActivityBaseConf a=base(9100027,ActivityType.ConnectLineForActCollections);
-        int start=Time.nowInt()-600;
-        List<Integer> tasks=new ArrayList<>();
-        List<Integer> lines=new ArrayList<>();
-        for(int i=1;i<=16;i++)tasks.addAll(Arrays.asList(10000+i,i==10||i==16?0:1,0));
-        for(int i=1;i<=10;i++)lines.addAll(Arrays.asList(i,0));
-        String progress=GameUtility.convertListToString(tasks);
-        db.update("DELETE FROM opening_event_claim WHERE activity_id=9100027");
-        db.update("UPDATE user_accl_line_data SET task_ids=?,star_num=0,lvl_rwds=''",new Object[]{GameUtility.convertListToString(lines)});
-        db.update("UPDATE user_accl_task_act SET start=?,end=?,tasks=?,cur_stage=1,last_stage=1",
-                new Object[]{start,Time.nowInt()+600,progress});
-        db.update("INSERT INTO opening_link_period VALUES(?,?,?,?)",new Object[]{a.getId(),a.getBeginTime(),a.getEndTime(),a.getXml().asXML()});
-        u.setStamina(100);
-        try {
-            tx(()->{RewardService.getInstance().pay(u,GlobalType.stamina.id(),50);throw new IllegalStateException("after stamina");});
-            throw new AssertionError();
-        } catch(IllegalStateException e){assert e.getMessage().equals("after stamina");}
-        assert db.queryForInt("SELECT stamina FROM user_info")==100;
-        assert progress.equals(db.queryForObject("SELECT tasks FROM user_accl_task_act",String.class));
-        u.setStamina(100);
-        tx(()->{RewardService.getInstance().pay(u,GlobalType.stamina.id(),50);return true;});
-        assert db.queryForInt("SELECT stamina FROM user_info")==50;
-        assert ((String)db.queryForObject("SELECT tasks FROM user_accl_task_act",String.class)).contains("10010,1,50");
-        System.out.println("10010 stamina 50 real debit event and rollback OK");
-        for(int delta:new int[]{-1,0,1}){
-            db.update("UPDATE user_accl_task_act SET tasks=?",new Object[]{progress});
-            db.update("UPDATE user_accl_line_data SET task_ids=?,star_num=0",new Object[]{GameUtility.convertListToString(lines)});
-            while(System.currentTimeMillis()%1000>250)Thread.sleep(10);
-            db.update("UPDATE user_accl_task_act SET end=?",new Object[]{Time.nowInt()+delta});
-            tx(()->{svc.recordTaskProgress(UID,TaskTypeEnum.ACTIVE_GOLDEN_QUEUE.id(),2);return true;});
-            boolean changed=!progress.equals(db.queryForObject("SELECT tasks FROM user_accl_task_act",String.class));
-            int stars=db.queryForInt("SELECT star_num FROM user_accl_line_data");
-            assert changed==(delta>0) && ((stars>0)==changed);
-            System.out.println("10016 time-to-deadline="+delta+" changed="+changed+" stars="+stars);
+        assert tx(()->svc.getOrCreateUserConnectLineAct(UID,AcClActivityManager.instance.getCurrentConf()))!=null;
+        assert db.queryForInt("SELECT COUNT(*) FROM opening_link_binding WHERE user_id=70001")==1;
+        assert db.queryForInt("SELECT COUNT(*) FROM opening_link_binding WHERE user_id=70001 AND config_xml LIKE '%67240179,1,2</reward>%'")==1;
+        db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,1' WHERE user_id=70001");
+        db.update("UPDATE doomsday_activity.activity_data SET xml_data=REPLACE(xml_data,'67240179,1,2</reward>','67240179,1,99</reward>') WHERE activity_id=9100027");
+        new LoadActivityEvent().exec();
+        assert AcClActivityManager.instance.getCurrentConf().getBase().getXml().asXML().contains("67240179,1,99</reward>");
+        assert tx(()->svc.periodFor(UID).getBase().getXml().asXML()).contains("67240179,1,2</reward>");
+    }
+    static Object task(){
+        RPCAcTakeConnectTaskRwd.Request r=new RPCAcTakeConnectTaskRwd.Request();
+        r.taskIds=Arrays.asList(10001);
+        assert r.getAction()==730103;
+        return new AcClLineHandler().takeTaskRwd(ctx,r);
+    }
+    static void worker(String job,int group)throws Exception{
+        db.update("INSERT INTO barrier(day_no) VALUES("+group+")");
+        long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(20);
+        while(db.queryForInt("SELECT COUNT(*) FROM barrier WHERE day_no="+group)<2){
+            if(System.nanoTime()>until) throw new AssertionError("barrier");
+            Thread.sleep(10);
         }
-        db.update("UPDATE user_accl_task_act SET end=UNIX_TIMESTAMP()+120");
-        db.update("UPDATE user_accl_line_data SET star_num=10,task_ids='1,1,2,1,3,1,4,1,5,1,6,1,7,1,8,1,9,1,10,1'");
-        assert !tx(()->ActCollectionService.instance.checkAcClTips(UID,Time.nowInt())).isEmpty();
-        db.update("UPDATE user_accl_task_act SET end=UNIX_TIMESTAMP()-1");
-        deny("expired panel",()->new AcClLineHandler().queryConnectPanel(ctx,
-                new com.camelgames.doomsdayserver.messagepack.messages.rpc.actcollectionfornewuser.RPCAcQueryConnectPanel.Request()));
-        db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,1',star_num=2");
-        int n=count();
-        race(uuid,"line","expiry",24);
-        assert count()==n+1 && db.queryForInt("SELECT COUNT(*) FROM opening_event_claim WHERE activity_id=9100027")==1;
-        tx(()->{svc.settleExpired(UID);return true;});
-        assert count()==n+1;
-        // An earlier period is no longer in the active manager. Its frozen two-star entitlement survives.
-        db.update("INSERT INTO opening_link_period SELECT 9100011,begin_sec,end_sec,config_xml FROM opening_link_period WHERE activity_id=9100027");
-        db.update("INSERT INTO user_accl_task_act(user_id,act_id,start,end,cur_stage) VALUES(70001,9100011,?,UNIX_TIMESTAMP()-10,1)",new Object[]{start});
-        db.update("INSERT INTO user_accl_line_data(user_id,act_id,task_ids,star_num) VALUES(70001,9100011,'1,1,2,1',2)");
-        tx(()->{svc.settleExpired(UID);return true;});
-        tx(()->{svc.settleExpired(UID);return true;});
-        assert count()==n+2 && db.queryForInt("SELECT COUNT(*) FROM opening_event_claim WHERE activity_id=9100011")==1;
-        System.out.println("3035 manual vs mail, offline period and retry OK");
+        if(job.startsWith("stress")){
+            for(int i=0;i<12;i++){
+                use(70100+i);
+                if(job.equals("stress-task"))tx(OpeningTest::task);else tx(OpeningTest::star);
+            }
+            return;
+        }
+        try{
+            if(job.equals("card")){
+                products();
+                String id=(String)db.queryForObject("SELECT order_id FROM payment_order WHERE user_id=70001 AND gid=701 AND status IN (0,3) ORDER BY id DESC LIMIT 1",String.class);
+                assert tx(()->gift(id,id))==1;return;
+            }
+            tx(()->{
+                if(job.equals("star"))return star();
+                if(job.equals("task"))return task();
+                if(job.equals("star5")){
+                    RPCAcTakeConnectStarRwd.Request r=new RPCAcTakeConnectStarRwd.Request();r.num=5;
+                    return new AcClLineHandler().takeStarRwd(ctx,r);
+                }
+                if(job.equals("mail")){AcClActivityService.instance.settleExpired(UID);return true;}
+                return buy(Integer.parseInt(job));
+            });
+            System.out.println("committed "+job);
+        }catch(RPCError e){
+            System.out.println("denied "+job+" code="+e.getCode());
+            if(group==1 || job.equals("mail"))throw e;
+            System.exit(2);
+        }
+    }
+    static int pair(int group,String... jobs)throws Exception{
+        List<Process> children=new ArrayList<>();
+        for(String name:jobs)children.add(new ProcessBuilder("java","-ea","-Dfile.encoding=UTF-8","-cp",
+            System.getProperty("java.class.path"),"OpeningTest",name,System.getenv("OPENING_UUID"),""+group)
+            .inheritIO().start());
+        int ok=0;
+        for(Process child:children){
+            assert child.waitFor(45,TimeUnit.SECONDS);
+            assert child.exitValue()==0 || child.exitValue()==2;
+            if(child.exitValue()==0)ok++;
+        }
+        return ok;
+    }
+    static int balance(){
+        return db.queryForInt("SELECT mojo+free_mojo FROM user_info WHERE id=70001");
+    }
+    static void race()throws Exception{
+        lineInit();
+        int old=bag(67240179);
+        assert pair(1,"star","task")==2;
+        assert bag(67240179)==old+2 : bag(67240179);
+        deny("repeat 730104",OpeningTest::star);
+        System.out.println("A to B version retained +2, 730103 and 730104");
+        System.out.println("post star balance "+balance());
+        db.update("UPDATE user_info SET mojo=6000,free_mojo=4000 WHERE id=70001");
+        assert balance()==10000;
+        try{tx(()->{buy(8);throw new IllegalStateException("inject");});}
+        catch(IllegalStateException ex){assert ex.getMessage().equals("inject");}
+        assert balance()==10000 && db.queryForInt("SELECT COUNT(*) FROM user_hotsale")==0 && bag(67436554)==0;
+        assert pair(2,"1","8")==1;
+        assert db.queryForInt("SELECT COUNT(*) FROM user_hotsale")==1;
+        int item=db.queryForInt("SELECT item_id FROM user_hotsale");
+        assert balance()==(item==1?0:1000) && db.queryForInt("SELECT free_mojo FROM user_info WHERE id=70001")==0;
+        assert bag(67240179)==old+2+(item==1?20:0) && bag(67436554)==(item==8?15:0);
+        db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,1,3,1,4,1,5,1' WHERE user_id=70001");
+        db.update("UPDATE user_accl_task_act SET end=UNIX_TIMESTAMP() WHERE user_id=70001");
+        assert pair(3,"star5","mail")==1;
+        assert db.queryForInt("SELECT COUNT(*) FROM receipts WHERE gid=-1")==1;
+        assert db.queryForInt("SELECT COUNT(*) FROM opening_event_claim WHERE user_id=70001 AND reward_kind='star'")==2;
+        System.out.println("OK 3035 expired manual and mail exactly one");
+        System.out.println("1021 real wallet race 6000+4000, item="+item+" remaining="+balance()+" inventory verified");
+    }
+    public static void main(String[] args){
+        try{
+            System.setSecurityManager(new SecurityManager(){
+                public void checkPermission(java.security.Permission p){}
+                public void checkConnect(String host,int port){if(port>=0)throw new SecurityException("TCP disabled");}
+            });
+            init(args[1]);managers();
+            if(args.length>2)worker(args[0],Integer.parseInt(args[2]));
+            else {reload();payments();channels();douyin();google();protocol();localFund();tokens();cycle();kaidi();race();stress();}
+            System.exit(0);
+        }catch(Throwable e){e.printStackTrace();System.exit(1);}
     }
 
-    public static void main(String[] args) throws Exception {
-        try {
-            init(args[1]);
-            if(args.length==3 && !args[0].equals("child"))worker(args[0],Integer.parseInt(args[2]));
-            else if(args.length==3) child(Integer.parseInt(args[2]));
-            else {
-                db.execute("CREATE TABLE receipts(id INT PRIMARY KEY AUTO_INCREMENT,gid INT,qty INT) ENGINE=InnoDB");
-                db.execute("CREATE TABLE barrier(day_no INT)");
-                kaidi(args[1]);
-                fund();
-                line();
-                configs(args[0]);
-                cycle();
-                inventory(args[1]);
-                deadlines(args[1]);
+    static class PipeDS extends DriverManagerDataSource {
+        protected java.sql.Connection getConnectionFromDriver(Properties props)throws java.sql.SQLException{
+            for(int n=0;;n++){
+                if (fail){fail=false;throw new java.sql.SQLException("injected failure");}
+                try{return super.getConnectionFromDriver(props);}
+                catch(java.sql.SQLException e){
+                    Throwable root=e;
+                    while(root.getCause()!=null)root=root.getCause();
+                    if(n>=45 || !(root instanceof FileNotFoundException))throw e;
+                    java.util.concurrent.locks.LockSupport.parkNanos(10000000);
+                }
             }
-            System.exit(0);
-        } catch(Throwable e) {
-            for(Throwable t=e;t!=null;t=t.getCause()){
-                System.err.println(t.getClass().getName());
-                for(int i=0;i<Math.min(6,t.getStackTrace().length);i++) System.err.println(t.getStackTrace()[i]);
-            }
-            System.exit(1);
         }
     }
+
+
+    static final MessagePack wire=new MessagePack();
+    static <T> T transport(Object message,Class<T> type)throws IOException{
+        byte[] bytes=message.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        return new org.msgpack.util.json.JSONUnpacker(new ByteArrayInputStream(bytes)).read(type);
+    }
+    static boolean interrupt;
+    static ViewPaymentResult last;
+    static final com.camelgames.doomsdayserver.payment.rpc.impl.PaymentHandler handler=
+            new com.camelgames.doomsdayserver.payment.rpc.impl.PaymentHandler();
+    static class LocalPayment extends PaymentService{
+        public void init(){}
+        protected void publishFund(PaymentOrder o, PaymentRecord r){}
+        protected void publishMojo(UserInfo u,MojoPaymentConf c,PaymentRecord r){}
+        protected void publishPayment(PaymentOrder o, PaymentType t,ViewPaymentResult v){}
+        public <T extends BaseResponseMessage>T callPaymentServer(BaseRequestMessage req,Class<T> type){
+            try{
+                BaseResponseMessage reply;
+                remote.beginTransaction();
+                try {
+                if(req instanceof RPCPaymentAddPaymentResult.Request){
+                    assert req.getAction()==201;
+                    RPCPaymentAddPaymentResult.Request q=transport(req,RPCPaymentAddPaymentResult.Request.class);
+                    if(q.paymentResult!=null)last=q.paymentResult;
+                    RPCPaymentAddPaymentResult.Response r=handler.addSuccessRecordInternal(null,q);
+                    remote.commitTransaction();
+                    if(q.paymentResult!=null && r.status==1 && interrupt){
+                        interrupt=false;
+                        throw new IllegalStateException("ack lost");
+                    }
+                    reply=r;
+                }else if(req instanceof RPCPaymentReceipt.Request){
+                    assert req.getAction()==202;
+                    reply=handler.payFrom3PartyReceipt(null,transport(req,RPCPaymentReceipt.Request.class));
+                remote.commitTransaction();
+                }else throw new AssertionError();
+                }catch(Throwable failure){remote.rollbackTransaction();throw failure;}
+                reply.success=true; // dispatcher transport bit only
+                return transport(reply,type);
+            }catch(IOException e){throw new AssertionError(e);}
+        }
+    }
+    static LocalPayment pay;
+    static JdbcDBTool remote;
+    static void products() throws Exception{
+        sun.misc.Unsafe unsafe=(sun.misc.Unsafe)field(sun.misc.Unsafe.class,"theUnsafe").get(null);
+        PaymentConfManager cfg=(PaymentConfManager)unsafe.allocateInstance(PaymentConfManager.class);
+        for(Field f:PaymentConfManager.class.getDeclaredFields()){
+            if(Modifier.isStatic(f.getModifiers()))continue;
+            f.setAccessible(true);
+            if(f.getType()==Map.class)f.set(cfg,new HashMap<>());
+            if(f.getType()==Set.class)f.set(cfg,new HashSet<>());
+        }
+        PaymentConf fund=new PaymentConf(){{gid=700;paymentChannel="camel_google";productId="test";price=2;rmbPrice=6;type=3;}};
+        MojoPaymentConf mojo=new MojoPaymentConf(){{gid=701;paymentChannel="camel_google";productId="test";price=2;rmbPrice=6;type=0;}};
+        field(MojoPaymentConf.class,"mojo").set(mojo,500);
+        field(MojoPaymentConf.class,"firstTimeMojo").set(mojo,5);
+        ((Map)field(PaymentConfManager.class,"mojoPaymentConfMap").get(cfg)).put(mojo.getConfKey(),mojo);
+        ((Map)field(PaymentConfManager.class,"fundChannelMap").get(cfg)).put(fund.getPaymentChannel(),fund);
+        ((Map)field(PaymentConfManager.class,"fundConfMap").get(cfg)).put(fund.getConfKey(),fund);
+        PaymentConfManager.instance=cfg;
+        pay=new LocalPayment();pay.setStorageManager(storage);
+        new UserBindGiftcardService().setStorageManager(storage);
+        new com.camelgames.doomsdayserver.payment.service.PaymentService(){
+            public UserData getUserInfo(long id){
+                UserData data=new UserData();data.id=id;data.serverId=1;return data;
+            }
+            protected RPCDouyinPaymentReceipt.Response sendDouyin(UserData data,RPCDouyinPaymentReceipt.Request request)throws Exception{
+                try{
+                com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCDouyinPaymentReceipt.Request decoded=
+                    wire.read(wire.write(request),com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCDouyinPaymentReceipt.Request.class);
+                int status=tx(()->new PaymentHandler().douyinPayReceipt(ctx,decoded)).status;
+                RPCDouyinPaymentReceipt.Response r=new RPCDouyinPaymentReceipt.Response();r.success=true;r.status=status;
+                return r;
+                }catch(Exception e){
+                    if(!"ack lost".equals(e.getMessage()))throw new AssertionError(e);
+                    throw e;
+                }
+            }
+            // Only the outbound Google Publisher transport is local. Signed data verified before this call.
+            public ProductPurchase getPurchaseFromGoogle(Purchase p){
+                if(!"fixture".equals(p.getPackageName()) || !"test".equals(p.getSku()))return null;
+                return publisher.get(p.getToken());
+            }
+        }.setDbTool(remote=tool("doomsday_payment"));
+        new com.camelgames.doomsdayserver.payment.service.SystemConfigService(){
+            public boolean isOpenGooglePayConsume(){return false;}
+        };
+    }
+    static int card(){return db.queryForInt("SELECT balance FROM doomsday_activity.user_bind_giftcard WHERE user_id=70001");}
+    static int gift(String id,String supplied){return pay.pay3PartyReceipt(u,"giftcard",id,supplied,null).status;}
+    static void payments()throws Exception{
+        products();
+        RequestContext broken=RequestContext.newInstance();
+        fail=true;
+        try{broken.begin();throw new AssertionError("expected begin failure");}
+        catch(RPCError e){System.out.println("reject connection failure code="+e.getCode());}
+        finally{broken.fail();broken.clear();broken.clear();}
+        assert db.queryForInt("SELECT COUNT(*) FROM payment_order")==0;
+        String a=tx(()->pay.createOrder(UID,700)).getOrderId();
+        String b=tx(()->pay.createOrder(UID,701)).getOrderId();
+        db.update("UPDATE user_info SET create_time=UNIX_TIMESTAMP()-691200 WHERE id=70001");
+        deny("expired gift",()->gift(a,a));
+        deny("expired tokens",()->pay.pay3PartyReceipt(u,"payflame",a,a,null));
+        db.update("UPDATE user_info SET create_time=UNIX_TIMESTAMP()-3600 WHERE id=70001");
+        assert card()==20 && db.queryForInt("SELECT COUNT(*) FROM doomsday_activity.opening_gift_debit")==0;
+        assert a!=null && b!=null;
+        System.out.println("same thread retry successful");
+        com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCVnPayment.Request vn=
+            new com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCVnPayment.Request();
+        com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCVnUPayToGame.Request up=
+            new com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCVnUPayToGame.Request();
+        vn.gId=700;up.gId=700;
+        deny("VN fund",()->new VNHandler().vnpayment(ctx,vn));
+        deny("UPay fund",()->new VNHandler().vnUpayPayment(ctx,up));
+        assert db.queryForInt("SELECT COUNT(*) FROM payment_order")==2;
+        deny("wrong order",()->gift(a,b));
+        assert card()==20;
+        deny("wrong token order",()->pay.pay3PartyReceipt(u,"payflame",a,b,null));
+        db.update("UPDATE doomsday_activity.activity_server SET enable=0 WHERE activity_id=9100028");
+        new LoadActivityEvent().exec();
+        deny("inactive gift",()->gift(a,a));
+        deny("inactive tokens",()->pay.pay3PartyReceipt(u,"payflame",a,a,null));
+        assert card()==20;
+        db.update("UPDATE doomsday_activity.activity_server SET enable=1 WHERE activity_id=9100028");
+        new LoadActivityEvent().exec();
+        interrupt=true;
+        try{tx(()->gift(a,a));throw new AssertionError();}
+        catch(IllegalStateException e){if(!"ack lost".equals(e.getMessage()))throw e;}
+        assert card()==20 && db.queryForInt("SELECT COUNT(*) FROM payment_record")==0;
+        assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record")==1;
+        assert tx(()->gift(a,a))==1 && card()==18;
+        assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record")==1;
+        assert db.queryForInt("SELECT COUNT(*) FROM payment_order WHERE status=3 AND source='giftcard'")==1;
+        db.update("UPDATE doomsday_activity.activity_data SET enable=0 WHERE activity_id=9100028");
+        new LoadActivityEvent().exec();
+        assert OpenFundActivityManager.instance.getCurrConf()==null;
+        tx(()->claimFund(4));
+        db.update("UPDATE doomsday_activity.activity_data SET enable=1 WHERE activity_id=9100028");
+        new LoadActivityEvent().exec();
+        deny("repeat 80029",()->claimFund(4));
+        int replies=pair(4,"card","card");
+        System.out.println("OK concurrent card confirmations="+replies+" balance="+card());
+        assert replies>=1 && card()==16;
+        assert db.queryForInt("SELECT COUNT(*) FROM payment_record")==2;
+        assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record")==2;
+        System.out.println("OK 1032 gift 20/20/18, 80029, dual JVM non-fund same PID paid=16");
+    }
+
+
+    static void kaidi(){
+        RPCCreatePaymentOrder.Request req=new RPCCreatePaymentOrder.Request();
+        req.gid=10001;req.currencyAmount="9000";req.displayCurrency="9000";
+        System.clearProperty("aoz.sandbox.pay");
+        assert tx(()->first.buildFirstPurchasePaymentView(u))==null;
+        System.setProperty("aoz.sandbox.pay","true");
+        String id=tx(()->sandbox.createSandboxOrder(u,req)).gameOrderId;
+        assert tx(()->callback(id))==1;
+        System.clearProperty("aoz.sandbox.pay");
+        assert tx(()->first.buildKaiDiNewExhibitionItem(u))!=null;
+        assert tx(()->first.buildFirstPurchasePaymentView(u))!=null;
+        db.execute("RENAME TABLE opening_event_order TO missing_order");
+        try {first.isComplete(UID);throw new AssertionError();}
+        catch(org.springframework.dao.DataAccessException expected){System.out.println("OK query failure separated from settled");}
+        finally {db.execute("RENAME TABLE missing_order TO opening_event_order");}
+        assert tx(()->first.queryPanel(u)).buyStatus==1;
+        System.out.println("OK 3100 sandbox off before purchase hidden and after day one visible");
+    }
+
+
+    static String notify(HttpServlet servlet,Map<String,String> values,String body)throws Exception{
+        StringWriter response=new StringWriter();
+        HttpServletRequest req=(HttpServletRequest)Proxy.newProxyInstance(OpeningTest.class.getClassLoader(),
+            new Class[]{HttpServletRequest.class},(proxy,m,args)->{
+                if(m.getName().equals("getMethod"))return "POST";
+                if(m.getName().equals("getInputStream"))return new javax.servlet.ServletInputStream(){
+                    ByteArrayInputStream data=new ByteArrayInputStream(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    public int read(){return data.read();}
+                };
+                if(m.getName().equals("getReader"))return new BufferedReader(new StringReader(body));
+                if(m.getName().equals("getParameter"))return values.get(args[0]);
+                if(m.getName().equals("getParameterMap")){
+                    Map<String,String[]> all=new HashMap<>();
+                    values.forEach((k,v)->all.put(k,new String[]{v}));return all;
+                }
+                return null;
+            });
+        HttpServletResponse resp=(HttpServletResponse)Proxy.newProxyInstance(OpeningTest.class.getClassLoader(),
+            new Class[]{HttpServletResponse.class},(proxy,m,args)->m.getName().equals("getWriter")?new PrintWriter(response):null);
+        servlet.service(req,resp);
+        return response.toString();
+    }
+    static KeyPair testKeys;
+    static void channels()throws Exception{
+        KeyPairGenerator gen=KeyPairGenerator.getInstance("RSA");gen.initialize(2048);
+        testKeys=gen.generateKeyPair();
+        String key=UUID.randomUUID().toString();
+        String pub=Base64.getEncoder().encodeToString(testKeys.getPublic().getEncoded());
+        Bootstrap.started=true;
+        for(int ix=0;ix<3;ix++){
+            String order=tx(()->pay.createOrder(UID,701)).getOrderId();
+            String receipt="Channel-"+ix;
+            SignedPaymentCallback servlet;
+            Map<String,String> data=new HashMap<>();
+            if(ix==0){
+                servlet=new AliPayCallback(){protected List<String> verificationKeys(){return Arrays.asList(pub);}};
+                data.put("out_trade_no",order);data.put("trade_no",receipt);
+                data.put("trade_status","TRADE_SUCCESS");data.put("total_amount","6.00");
+                String pk=Base64.getEncoder().encodeToString(testKeys.getPrivate().getEncoded());
+                data.put("sign",AlipaySignature.rsaSign("out_trade_no="+order+"&total_amount=6.00&trade_no="+receipt+"&trade_status=TRADE_SUCCESS",pk,"UTF-8","RSA2"));data.put("sign_type","RSA2");
+            }else if(ix==1){
+                servlet=new WechatPayCallback(){protected List<String> verificationKeys(){return Arrays.asList(key);}};
+                data.put("return_code","SUCCESS");data.put("result_code","SUCCESS");
+                data.put("out_trade_no",order);data.put("transaction_id",receipt);data.put("total_fee","600");
+                data.put("sign",WXPayUtil.generateSignature(data,key,SignType.MD5));
+            }else{
+                servlet=new TaiqiPayCallback(){
+                    protected String signingKey(){return key;}
+                    protected String approvedStatus(){return "OK";}
+                };
+                data.put("transId",receipt);data.put("markMsg",order);data.put("respCode","OK");
+                data.put("channelId","fixture");data.put("amount","6");data.put("userId","70001");
+                data.put("signature",MD5Util.md5Hex(receipt+order+"OK6fixture70001"+key));
+            }
+            int rows=db.queryForInt("SELECT COUNT(*) FROM payment_record");
+            Map<String,String> corrupt=new HashMap<>(data);corrupt.put(ix==2?"signature":"sign","bad");
+            assert !"success".equals(notify(servlet,corrupt,WXPayUtil.mapToXml(corrupt)));
+            assert db.queryForInt("SELECT COUNT(*) FROM payment_record")==rows;
+            String body=WXPayUtil.mapToXml(data);
+            interrupt=true;
+            assert !"success".equals(notify(servlet,data,body)) && !interrupt : "ack lost "+ix;
+            assert db.queryForInt("SELECT COUNT(*) FROM payment_record")==rows;
+            assert "success".equals(notify(servlet,data,body)) : "ack "+ix;
+            assert "success".equals(notify(servlet,data,body));
+            assert db.queryForInt("SELECT COUNT(*) FROM payment_record")==rows+1;
+            assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record WHERE source_order_id=?",new Object[]{receipt})==1;
+            System.out.println("OK "+new String[]{"Ali","WeChat","Taiqi"}[ix]+" bad signature, lost ack, valid retry, replay");
+        }
+        Bootstrap.started=false;
+    }
+
+
+    static void cycle()throws Exception{
+        SuperCycleWar w=new SuperCycleWar();
+        w.setId(91L);w.setWeekStartTime(Time.mondayOfCurrentWeek(Time.nowLong())-Time.Week);
+        db.update("UPDATE doomsday_activity.activity SET begin_time=begin_time-1500000000 WHERE id=9100029");
+        new LoadActivityEvent().exec();
+        w.bindPeriod(SuperCycleActivityManager.instance.getCurAct());
+        assert w.periodConfig().getTaskConf(w,SuperCycleType.kill_score,UID).getUserMaxLevel()==40;
+        cross();
+        SuperCycleWar previous=new SuperCycleWar();
+        previous.setId(90);previous.setWeekStartTime(w.getWeekStartTime());
+        previous.bindPeriod(SuperCycleActivityManager.instance.getCurAct());
+        final SuperCycleWar[] current={w};
+        SuperCycleService.instance=new SuperCycleService(){
+            public SuperCycleWar getCurrentWar(){return current[0];}
+            public SuperCycleWar getPreWeekWar(){return previous;}
+            public SuperCycleWar getNextWar(){return null;}
+        };
+        String realm="doomsday_cross_kingdom_war.super_cycle_war_realm";
+        db.update("INSERT INTO "+realm+"(war_id,server_id) VALUES(91,1),(92,1)");
+        db.update("INSERT INTO super_cycle_war_batch_operation(war_id,user_id,alliance_id,server_id,city_lvl,kill_score,uuid_s,uuid_t) "
+                +" VALUES(91,70001,?,1,40,10,'batch',1),(92,70001,?,1,40,19,'batch',1)",
+                new Object[]{AllianceInfo.NO_ALLIANCE,AllianceInfo.NO_ALLIANCE});
+        tx(()->{new SuperCycleBatchOperationEvent().syncStageMail();return true;});
+        assert db.queryForInt("SELECT COUNT(*) FROM super_cycle_war_batch_operation")==1;
+        assert db.queryForInt("SELECT war_id FROM super_cycle_war_batch_operation")==92;
+        assert db.queryForInt("SELECT war_id FROM opening_cycle_uuid")==91;
+        assert db.queryForInt("SELECT total_score FROM "+realm+" WHERE war_id=91")==10;
+        assert db.queryForInt("SELECT total_score FROM "+realm+" WHERE war_id=92")==0;
+        current[0]=null;
+        db.update("UPDATE doomsday_activity.activity SET visible=0 WHERE id=9100029");
+        new LoadActivityEvent().exec();
+        assert SuperCycleActivityManager.instance.getCurAct()==null;
+        RPCQuerySuperCycleInfo.Response view=tx(()->new SuperCycleHandler().querySuperCycleInfo(ctx,new RPCQuerySuperCycleInfo.Request()));
+        assert view.endView && view.title!=null;
+        db.update("UPDATE doomsday_activity.activity SET visible=1 WHERE id=9100029");
+        db.update("UPDATE doomsday_activity.activity_data SET xml_data=REPLACE(xml_data,'<item><group_id>200</group_id><task_order>1,2,4,5,3</task_order></item>','') WHERE activity_id=9100029");
+        new LoadActivityEvent().exec();
+        assert SuperCycleActivityManager.instance.getCurAct()==null;
+        assert tx(()->new SuperCycleHandler().querySuperCycleInfo(ctx,new RPCQuerySuperCycleInfo.Request())).endView;
+        System.out.println("OK 1087 missing group rejected and bound review preserved");
+        System.out.println("OK 1087 mixed batch 91=10, 92=0 queued, original end view");
+    }
+
+
+    static Map<String,ProductPurchase> publisher=new HashMap<>();
+    static String signedGoogle(String order,String id,boolean sandbox)throws Exception{
+        String nonce=UUID.randomUUID().toString();
+        ProductPurchase purchase=new ProductPurchase().setOrderId(id).setPurchaseState(0);
+        if(sandbox)purchase.setPurchaseType(0);
+        publisher.put(nonce,purchase);
+        Map<String,Object> record=new HashMap<>();
+        record.put("packageName","fixture");record.put("productId","test");record.put("purchaseState",0);
+        record.put("orderId",id);record.put("developerPayload",order);record.put("purchaseToken",nonce);
+        record.put("purchaseTime",System.currentTimeMillis());
+        String json=JsonUtils.toString(record);
+        Signature sig=Signature.getInstance("SHA1withRSA");
+        sig.initSign(testKeys.getPrivate());sig.update(json.getBytes("UTF-8"));
+        Map<String,Object> receipt=new HashMap<>();
+        receipt.put("d_rep",json);receipt.put("d_sig",Base64.getEncoder().encodeToString(sig.sign()));
+        receipt.put("userIdSha256",com.camelgames.doomsdayserver.utils.HexUtil.toHexString(
+                com.camelgames.doomsdayserver.utils.Coder.encryptSHA256((""+UID).getBytes("UTF-8"))));
+        return JsonUtils.toString(receipt);
+    }
+    static void google()throws Exception{
+        GooglePayInfoConf info=new GooglePayInfoConf();
+        info.setPayChannel("camel_google");
+        info.setSecurity3vKey(Base64.getEncoder().encodeToString(testKeys.getPublic().getEncoded()));
+        field(GooglePayInfoConf.class,"infoList").set(null,Arrays.asList(info));
+        for(boolean test:new boolean[]{true,false}){
+            use(test?70002:70003);
+            fixture();
+            String a=tx(()->pay.createOrder(UID,700)).getOrderId();
+            String b=tx(()->pay.createOrder(UID,700)).getOrderId();
+            String id=test ? "Store-"+UID : "Store-"+String.join("",Collections.nCopies(780,"z"))+UID;
+            String receipt=signedGoogle(b,id,test);
+            deny("invalid signed content",()->pay.pay3PartyReceipt(u,"google",receipt.replace(id,"forged"),b,null));
+            deny("same PID wrong order",()->pay.pay3PartyReceipt(u,"google",receipt,a,null));
+            interrupt=true;
+            try{tx(()->pay.pay3PartyReceipt(u,"google",receipt,b,null));throw new AssertionError();}
+            catch(IllegalStateException e){if(!"ack lost".equals(e.getMessage()))throw e;}
+            assert db.queryForInt("SELECT COUNT(*) FROM payment_record WHERE user_id="+UID)==0;
+            assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record WHERE user_id="+UID)==1;
+            assert tx(()->pay.pay3PartyReceipt(u,"google",receipt,b,null)).status==1;
+            assert db.queryForInt("SELECT status FROM payment_order WHERE order_id=?",new Object[]{b})==(test?3:2);
+            assert db.queryForInt("SELECT COUNT(*) FROM payment_record WHERE user_id="+UID)==1;
+            assert db.queryForInt("SELECT COUNT(*) FROM opening_fund_terms WHERE user_id=? AND purchase_kind=?",
+                    new Object[]{UID,test?"store-test":"store"})==1;
+            assert db.queryForInt("SELECT status FROM payment_order WHERE order_id=?",new Object[]{a})==0;
+            if(test){
+                deny("store test switch off",()->claimFund(4));
+                System.setProperty("aoz.sandbox.pay","true");
+            }
+            tx(()->claimFund(4));System.clearProperty("aoz.sandbox.pay");
+            System.out.println("OK signed Google 202 to 201 ack lost, recovery test="+test+" 80029");
+        }
+        UID=70001;
+    }
+
+
+    static void protocol()throws Exception{
+        RPCPaymentAddPaymentResult.Request q=new RPCPaymentAddPaymentResult.Request();
+        q.paymentResult=last;
+        assert pay.callPaymentServer(q,RPCPaymentAddPaymentResult.Response.class).status==0;
+        RPCPaymentReceipt.Request missing=new RPCPaymentReceipt.Request();
+        assert pay.callPaymentServer(missing,RPCPaymentReceipt.Response.class).result==null;
+        q.paymentVersion=RPCPaymentAddPaymentResult.VERSION;
+        Supplier<Integer> code=()->pay.callPaymentServer(q,RPCPaymentAddPaymentResult.Response.class).status;
+        String id=q.paymentResult.sourceOrderId,order=q.paymentResult.gameOrderId;
+        assert id.length()>767;
+        assert q.paymentResult.verifyFundOnly && code.get()==1;
+        assert q.toString().contains("fund_verify_only") && q.toString().contains("payment_version");
+        q.paymentResult.verifyFundOnly=null;assert code.get()==0;
+        q.paymentResult.verifyFundOnly=false;assert code.get()==1;
+        q.paymentResult.verifyFundOnly=true;
+        q.paymentResult.sourceOrderId=id.toLowerCase(Locale.ROOT);assert code.get()==0;
+        q.paymentResult.sourceOrderId=id.substring(0,id.length()-1)+"4";assert code.get()==0;
+        q.paymentResult.sourceOrderId=null;assert code.get()==0;
+        q.paymentResult.sourceOrderId=id;q.paymentResult.gameOrderId=order.toUpperCase(Locale.ROOT);
+        assert code.get()==0;
+        q.paymentResult.gameOrderId=order;assert code.get()==1;
+        db.update("UPDATE doomsday_payment.success_record SET refund=1 WHERE source_order_id=?",new Object[]{id});
+        assert code.get()==0;
+        System.out.println("OK version mismatch and absent/null/false/true, case variants, refund");
+    }
+
+
+    static void cross()throws Exception{
+        com.camelgames.crosskingdomwarserver.supercycle.SuperCycleWarLoadActEvent event=
+            new com.camelgames.crosskingdomwarserver.supercycle.SuperCycleWarLoadActEvent();
+        JdbcDBTool activity=storage.getActivityDBTool();
+        JdbcTemplate d=activity.getJdbcTemplate();
+        long start=Time.mondayOfCurrentWeek(Time.nowLong())+Time.Week;
+        d.update("INSERT INTO activity(id,type,name,begin_time,end_time,visible,status) VALUES(9299,1087,'alt',?,?,1,1)",
+                 new Object[]{start,start+Time.Week});
+        d.update("INSERT INTO activity_server VALUES(9299,9299,1,1)");
+        d.update("INSERT INTO activity_data VALUES(9299,'<bad>',1,1)");
+        List<SuperCycleActivityConf> valid=event.candidates(activity,start);
+        assert valid.size()==1 && valid.get(0).getId()==9100029;
+        assert event.eligibleServers(activity,9100029,start).isEmpty();
+        d.update("UPDATE activity_data SET enable=0 WHERE activity_id=9299");
+        assert event.eligibleServers(activity,9100029,start).contains(1);
+        d.update("UPDATE activity_data SET enable=1 WHERE activity_id=9299");
+        d.update("UPDATE activity SET visible=0 WHERE id=9299");
+        assert event.eligibleServers(activity,9100029,start).contains(1);
+        d.update("UPDATE activity SET visible=1,end_time=begin_time+1 WHERE id=9299");
+        assert event.eligibleServers(activity,9100029,start).contains(1);
+        System.out.println("OK cross exclusion visibility, data enable, target week");
+    }
+    static void tokens()throws Exception{
+        String order=tx(()->pay.createOrder(UID,701)).getOrderId();
+        deny("insufficient tokens",()->pay.pay3PartyReceipt(u,"payflame",order,order,null));
+        db.update("UPDATE user_info SET free_flame=200 WHERE id=70001");
+        assert tx(()->pay.pay3PartyReceipt(u,"payflame",order,order,null)).status==1;
+        assert db.queryForInt("SELECT free_flame FROM user_info WHERE id=70001")==0;
+        assert db.queryForInt("SELECT COUNT(*) FROM doomsday_payment.success_record_flame WHERE record_free_flame=-200")==1;
+        deny("repeat tokens",()->pay.pay3PartyReceipt(u,"payflame",order,order,null));
+        System.out.println("OK tokens rejected then 200 to 0 once");
+    }
+
+
+    static void use(long uid){
+        UID=uid;
+        storage.setOwnerDBId(UserInfo.class,UID,ConstantConfig.server_id);
+    }
+    static void fixture(){
+            db.update("INSERT INTO user_info(id,name,language,stamina,mojo,free_mojo,create_time,server_id,login_channel,register_channel,device_id,device_model) "
+                     +"VALUES(?,CONCAT('fixture',?),1,100,6000,4000,UNIX_TIMESTAMP()-3600,1,'camel_google','camel_google','test-device','test-model')",new Object[]{UID,UID});
+    }
+    static void localFund(){
+        use(70004);fixture();
+        String id=tx(()->pay.createOrder(UID,700)).getOrderId();
+        deny("local sandbox off",()->pay.pay3PartyReceipt(u,"sandbox_test",id,id,null));
+        System.setProperty("aoz.sandbox.pay","true");
+        assert tx(()->pay.pay3PartyReceipt(u,"sandbox_test",id,id,null)).status==1;
+        System.clearProperty("aoz.sandbox.pay");
+        deny("local claim off",()->claimFund(4));
+        System.setProperty("aoz.sandbox.pay","true");
+        tx(()->claimFund(4));
+        System.clearProperty("aoz.sandbox.pay");
+        System.out.println("OK 1032 local flag and claim gate");
+        use(70001);
+    }
+    static void stress()throws Exception{
+        AcClActivityService svc=AcClActivityService.instance;
+        use(70005);fixture();
+        db.update("INSERT INTO user_accl_task_act(user_id,act_id,start,end) VALUES(70005,9100027,UNIX_TIMESTAMP()-3,UNIX_TIMESTAMP()+600)");
+        assert tx(()->svc.periodFor(UID))==null;
+        deny("unbound legacy task",OpeningTest::task);
+        for(int i=0;i<12;i++){
+            use(70100+i);fixture();
+            tx(()->svc.getOrCreateUserConnectLineAct(UID,AcClActivityManager.instance.getCurrentConf()));
+            db.update("UPDATE user_accl_line_data SET task_ids='1,1,2,1' WHERE user_id="+UID);
+        }
+        use(70001);
+        assert pair(5,"stress-task","stress-star")==2;
+        assert db.queryForInt("SELECT COUNT(*) FROM opening_event_claim WHERE user_id BETWEEN 70100 AND 70111")==24;
+        assert db.queryForInt("SELECT COUNT(*) FROM item_info WHERE user_id BETWEEN 70100 AND 70111 AND gid=67240179 AND count=99")==12;
+        System.out.println("OK 730103/730104 twelve B users 24 claims, no deadlocks, unbound isolated");
+    }
+
+
+    static void douyin()throws Exception{
+        org.springframework.context.support.StaticApplicationContext app=new org.springframework.context.support.StaticApplicationContext();
+        app.getBeanFactory().registerSingleton("dbTool",tool("doomsday_payment"));
+        new com.camelgames.tools.ApplicationBeanFactory().setApplicationContext(app);
+        String key=UUID.randomUUID().toString();
+        String order=tx(()->pay.createOrder(UID,701)).getOrderId();
+        DouyinPaymentOrder detail=new DouyinPaymentOrder();
+        detail.gameOrderId=order;detail.isOnline=true;detail.orderAmount=600;detail.payType="ALI_PAY";
+        detail.extra="70001";detail.sourceOrderId="D-1";detail.code=0;detail.status="WAIT_PAY";
+        DouyinPayServlet servlet=new DouyinPayServlet(){
+            protected String signingKey(){return key;}
+            protected DouyinPaymentOrder queryOrder(String id){return detail;}
+        };
+        Map<String,Object> form=new HashMap<>();
+        form.put("order_id",order);form.put("order_amount",600);form.put("is_online",true);form.put("status","SUCCESS");
+        form.put("pay_type","ALI_PAY");form.put("extra","70001");form.put("sign","bad");
+        assert "FAIL".equals(notify(servlet,null,JsonUtils.toString(form)));
+        form.put("sign",com.camelgames.tools.MD5.Encoder("extra=70001&is_online=true&order_amount=600&order_id="
+                 +order+"&pay_type=ALI_PAY&status=SUCCESS&secret="+key));
+        String body=JsonUtils.toString(form);
+        assert "FAIL".equals(notify(servlet,null,body));
+        detail.status="SUCCESS";interrupt=true;
+        assert "FAIL".equals(notify(servlet,null,body)) && !interrupt;
+        assert "SUCCESS".equals(notify(servlet,null,body));
+        assert "SUCCESS".equals(notify(servlet,null,body));
+        assert db.queryForInt("SELECT COUNT(*) FROM payment_record WHERE source_order_id='D-1'")==1;
+        String blocked=notify(new com.camelgames.doomsdayserver.payment.servlet.CamelPayServlet(),null,"{}");
+        assert "NOTIFICATION_SERVER_ERROR".equals(blocked);
+        System.out.println("OK Douyin signature, pending channel, lost ack, retry and duplicate; unsigned Camel held");
+    }
+
 }

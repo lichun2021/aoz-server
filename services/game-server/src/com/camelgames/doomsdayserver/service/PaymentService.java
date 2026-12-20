@@ -1008,7 +1008,7 @@ public class PaymentService {
 
     public PaymentOrder findPaymentOrder(String orderId) {
         List<PaymentOrder> orders = getDbTool().findBy(PaymentOrder.class, new String[] { "order_id" }, new Object[] { orderId });
-        if (orders.size() > 0) {
+        if (orders.size() == 1 && orderId != null && orderId.equals(orders.get(0).getOrderId())) {
             return orders.get(0);
         } else {
             return null;
@@ -1207,6 +1207,11 @@ public class PaymentService {
                 throw RPCExceptions.unknow();
         }
         //刷新首充活动状态
+        publishPayment(order,type,paymentResult);
+        return paymentResult;
+    }
+
+    protected void publishPayment(PaymentOrder order,PaymentType type,ViewPaymentResult paymentResult) {
         refreshFirstPay(order);
 
         if (!order.isRedeemOrder() && type != PaymentType.newLotteryTicket && type != PaymentType.webPayPack) {
@@ -1238,7 +1243,6 @@ public class PaymentService {
             GroupPurchasingActivityManager.instance.paySucess(paymentResult);
         }
         ScheduleEventManager.instance.submit(new PaymentSuccessEvent(paymentResult.userId, type));
-        return paymentResult;
     }
 
     private ViewPaymentResult paySurvivalWarSuccess(PaymentOrder order) {
@@ -1892,15 +1896,18 @@ public class PaymentService {
         record.setDeviceId(user.getDeviceId());
 
         createPaymentRecord(record);
+        publishMojo(user,conf,record);
+        return buildPaymentResult(user,record);
+    }
+
+    protected void publishMojo(UserInfo user, MojoPaymentConf conf,PaymentRecord record) {
         ContinuePayService.instance.recordPay(record);
         UserDiligenceService.instance.record(user.getId(), DiligenceType.PayGetMojo, conf.getMojo());
 
         Mails.sendPaymentRecordMail(PaymentType.mojo, record, "");
 
         InviteService.instance.paymentSuccess(user.getId(), record.getMojo() + record.getFreeMojo());
-        ViewPaymentResult paymentResult = buildPaymentResult(user, record);
-        UserPromoteTaskActivityManager.instance.addUserPromoteTaskActivityScore(user, UserPromoteActiveTaskType.buyMojo, paymentResult.mojo + paymentResult.freeMojo);
-        return paymentResult;
+        UserPromoteTaskActivityManager.instance.addUserPromoteTaskActivityScore(user, UserPromoteActiveTaskType.buyMojo, record.getMojo()+record.getFreeMojo());
     }
     // 新转盘的抽奖券
     private ViewPaymentResult payNewLotteryTicketSuccess(PaymentOrder order) {
@@ -2469,20 +2476,7 @@ public class PaymentService {
             return resp;
         }
         
-        UserInfo user = AccountService.instance.getUserInfo(userId);
-        UserBindGiftcard card = UserBindGiftcardService.instance.findById(userId);
-        UserInfoExt ext = AccountExtService.instance.findUserInfoExt(user.getId());
-        if (card == null || !card.getDeviceId().equals(ext.getCurrentDeviceId())) {
-            result.status = 0;
-            return resp;
-        }
-        card = UserBindGiftcardService.instance.checkWeeklyRefresh(card);
-        if (order.getAmmount() > card.getBalance()) {
-            result.status = 0;
-            return resp;
-        }
-        card.pay(order.getAmmount());
-        UserBindGiftcardService.instance.update(card);
+        Assertion.isTrue(order.getUserId()==userId, RPCErrorType.ErrorDataError,"Invalid card order owner");
         result.gameOrderId = gameOrderId;
         result.sourceOrderId = sourceOrderId;
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
@@ -2502,10 +2496,40 @@ public class PaymentService {
     }
 
     public int paymentServerLog(ViewPaymentResult paymentResult) {
+        if (paymentResult.verifyFundOnly==null) {
+            paymentResult.verifyFundOnly=false;
+            paymentResult.purchaseKind=Integer.valueOf(-1).equals(paymentResult.freeMojo) ? "store-test" : "store";
+        }
         RPCPaymentAddPaymentResult.Request request = new RPCPaymentAddPaymentResult.Request();
+        request.paymentVersion = RPCPaymentAddPaymentResult.VERSION;
+        RPCPaymentAddPaymentResult.Response ready = callPaymentServer(request, RPCPaymentAddPaymentResult.Response.class);
+        requireCompatible(ready);
         request.paymentResult = paymentResult;
-        RPCPaymentAddPaymentResult.Response response = callPaymentServer(request, RPCPaymentAddPaymentResult.Response.class);
-        return response.status;
+        RPCPaymentAddPaymentResult.Response result = callPaymentServer(request, RPCPaymentAddPaymentResult.Response.class);
+        requireCompatible(result);
+        return result.status;
+    }
+
+    private void requireCompatible(RPCPaymentAddPaymentResult.Response response) {
+        Assertion.isTrue(response != null && response.success && Integer.valueOf(1).equals(response.status)
+                && Integer.valueOf(RPCPaymentAddPaymentResult.VERSION).equals(response.paymentVersion),
+                RPCErrorType.ErrorDataError, "Payment protocol or confirmation mismatch");
+    }
+
+    public void reserveChannel(PaymentOrder order,String source,String receipt) {
+        Assertion.isTrue(order != null && order.getStatus()==0 && StringUtils.isNotBlank(source)
+                && StringUtils.isNotBlank(receipt) && receipt.equals(receipt.trim()) && source.equals(source.trim()),
+                RPCErrorType.ErrorDataError,"Unverified channel receipt");
+        com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(order.getUserId()).update(
+                "INSERT INTO opening_channel_receipt(source_order,source,order_pk) VALUES(?,?,?)",
+                new Object[]{receipt,source,order.getId()});
+    }
+
+    public boolean confirmedLocally(PaymentOrder order) {
+        return getDbTool().getJdbcTemplate().queryForInt(
+                "SELECT COUNT(*) FROM payment_record WHERE user_id=? AND gid=? AND BINARY game_order_id=BINARY ?"
+                + " AND BINARY source=BINARY ? AND BINARY source_order_id=BINARY ?",
+                new Object[]{order.getUserId(),order.getGid(),order.getOrderId(),order.getSource(),order.getSourceOrderId()})==1;
     }
 
     /** Caller-supplied order numbers can veto a mismatch but never identify a purchase. */
@@ -2527,7 +2551,7 @@ public class PaymentService {
                 || (!StringUtils.isBlank(supplied) && !supplied.equals(order.getOrderId()))) return null;
         PaymentConf product = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
         if (product == null || product.getGid() != order.getGid() || !verified.itemId.equals(product.getProductId())) return null;
-        if (order.getPaymentType() == PaymentType.fund) {
+        if (order.getPaymentType() == PaymentType.fund && order.getStatus()==0) {
             if (verified.purchaseTime != null && verified.purchaseTime > 0 && verified.purchaseTime < order.getCreateTime()) return null;
             if (!OpenFundActivityService.instance.matchesOrder(user, order)) return null;
         }
@@ -2608,6 +2632,7 @@ public class PaymentService {
         }
         RPCPaymentReceipt.Request receiptRequest = new RPCPaymentReceipt.Request();
         receiptRequest.receipt = receipt;
+        receiptRequest.paymentVersion = RPCPaymentReceipt.VERSION;
         receiptRequest.source = source;
         receiptRequest.uid = user.getId();
         receiptRequest.channel = user.getLoginChannel();
@@ -2615,6 +2640,7 @@ public class PaymentService {
         RPCPaymentReceipt.Response receiptResult = null;
         if (source.equals("onestore")) {
             receiptResult = callOnestorePaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
+            requireReceiptVersion(receiptResult);
         } else if (com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)) {
             if (StringUtil.isNullOrTrimEmpty(receiptRequest.receipt)) {
                 receiptRequest.receipt = gameOrderId;
@@ -2648,6 +2674,7 @@ public class PaymentService {
                 }
             }
             receiptResult = callPaymentServer(receiptRequest, RPCPaymentReceipt.Response.class);
+            requireReceiptVersion(receiptResult);
         }
         LoggerService.payError("payment receipt return result! userId=" + user.getId() + ", result=" + receiptResult);
         if (source.startsWith("amazon")) {
@@ -2661,6 +2688,9 @@ public class PaymentService {
         }
 
         RPCPay3PartyReceipt.Response response = processReceiptResult(user, source, receipt, receiptResult, gameOrderId, aozCoinMap, null);
+        if ("giftcard".equals(source) || AOZCoinPayService.isAOZPay(source)) {
+            Assertion.isTrue(response.status==1,RPCErrorType.ErrorDataError,"Unconfirmed local purchase");
+        }
         if (source.equals("onestore")) {
             response.receipt = receipt;
         }
@@ -2670,6 +2700,12 @@ public class PaymentService {
         return response;
     }
     
+    private void requireReceiptVersion(RPCPaymentReceipt.Response response) {
+        Assertion.isTrue(response!=null && response.success && response.result!=null
+                && Integer.valueOf(RPCPaymentReceipt.VERSION).equals(response.paymentVersion),
+                RPCErrorType.ErrorDataError, "Unsupported payment receipt protocol");
+    }
+
     private RPCPaymentReceipt.Response aozCoinPayment(RPCPaymentReceipt.Request request) {
         RPCPaymentReceipt.Response resp = new RPCPaymentReceipt.Response();
         ViewReceiptResult result = new ViewReceiptResult();
@@ -2693,22 +2729,10 @@ public class PaymentService {
             return resp;
         }
 
-        int useAOZCoin = AOZCoinPayService.getAOZCoinFromUsd(order.getAmmount());
-
+        Assertion.isTrue(order.getUserId()==userId, RPCErrorType.ErrorDataError,"Invalid token order owner");
         UserInfo user = AccountService.instance.getUserInfo(userId);
-        if (user.getAOZCoinAndFreeAOZCoin() < useAOZCoin || useAOZCoin <= 0) {
-            result.status = 0;
-            return resp;
-        }
-        if (user.getGmAozCoin() > 0) {
-            RewardService.getInstance().pay(user, GlobalType.gmAozCoin.id(), useAOZCoin);
-            result.status = 3;
-            result.coinBuy = AOZCoinBuyType.GmCoin;
-        } else {
-            RewardService.getInstance().pay(user, GlobalType.freeAozCoin.id(), useAOZCoin);
-            result.status = 1;
-            result.coinBuy = AOZCoinBuyType.CoinOrFreeCoin;
-        }
+        result.coinBuy = user.getGmAozCoin()>0 ? AOZCoinBuyType.GmCoin : AOZCoinBuyType.CoinOrFreeCoin;
+        result.status = user.getGmAozCoin()>0 ? 3 : 1;
         result.gameOrderId = gameOrderId;
         result.sourceOrderId = sourceOrderId;
         result.itemId = conf.getProductId();
@@ -2960,7 +2984,12 @@ public class PaymentService {
             return response;
         }
         String sourceOrderId = receiptResult.result.sourceOrderId;
-        boolean sandbox = receiptResult.result.status == 3;
+        String kind = receiptResult.result.purchaseKind;
+        if ("giftcard".equals(source)) kind="gift";
+        else if ("sandbox_test".equals(source)) kind="local";
+        else if (receiptResult.result.coinBuy==AOZCoinBuyType.GmCoin) kind="gm";
+        else if (status!=2) kind=status==3 ? "store-test" : "store";
+        boolean sandbox = "store-test".equals(kind) || "local".equals(kind) || "gift".equals(kind) || "gm".equals(kind);
         // 20:订单source_order_id已经被其他请求占用
         if (status == 20) { // 订单source_order_id已经被其他请求占用
             LoggerService.payError("payment user {} source {} sourceOrderId {} gameOrderId {} produceId {} sourceOrderId is busy", user.getId(), source, sourceOrderId, gameOrderId, productId);
@@ -2973,26 +3002,9 @@ public class PaymentService {
             return response;
         }
 
-        if (status == 0) {
-            LoggerService.payError("wrong receipt!receipt=" + receipt + ", payment response=" + receiptResult);
-            response.status = 0;
-            return response;
-        } else if (status == 4) {// 可能是假的支付记录，也可能是苹果重发订单玩家切换分区导致的
-            LoggerService.payError("maybe fake order!payment exists and userid wrong!userid=" + user.getId(), new RuntimeException());
-            response.status = 2;
-            response.productId = productId;
-            return response;
-        } else if (status == 5) {// refund
-            LoggerService.payError("refund order, userid=" + user.getId(), new RuntimeException());
-            response.status = 2;
-            return response;
-        }
+        Assertion.isTrue(status==1 || status==2 || status==3, RPCErrorType.ErrorDataError, "Receipt not approved");
+        Assertion.isTrue(!StringUtils.isBlank(kind),RPCErrorType.ErrorDataError,"Missing receipt origin");
 
-        if (PaymentService.instance.isPaymentExist(source, sourceOrderId)) {
-            response.status = 2;
-            response.productId = productId;
-            return response;
-        }
         if (!StringUtils.isEmpty(receiptResult.result.userIdSha256)) {
             try {
                 String sha = HexUtil.toHexString(Coder.encryptSHA256(String.valueOf(user.getId()).getBytes(StandardCharsets.UTF_8)));
@@ -3009,16 +3021,19 @@ public class PaymentService {
         }
 
         PaymentOrder order = verifiedOrder(user, receiptResult.result, gameOrderId);
-        if (order == null || StringUtils.isBlank(source)) {
-            response.status = 0; // No unique server-side proof: hold for reconciliation, never consume.
-            return response;
-        }
+        Assertion.isTrue(order != null && !StringUtils.isBlank(source), RPCErrorType.ErrorDataError, "Receipt needs reconciliation");
         gameOrderId = order.getOrderId();
-        if (status == 2 && order.getPaymentType() != PaymentType.fund) {
-            response.status = 5;
-            response.productId = productId;
+        if (order.getStatus()==2 || order.getStatus()==3 || order.getStatus()==-3) {
+            Assertion.isTrue(source.equals(order.getSource()) && sourceOrderId.equals(order.getSourceOrderId())
+                    && confirmedLocally(order),RPCErrorType.ErrorDataError,"Receipt conflict");
+            response.status=1;
+            response.gameOrderId=gameOrderId;
+            response.gid=order.getGid();
+            response.productId=productId;
             return response;
         }
+        Assertion.isTrue(order.getStatus()==0 && !isPaymentExist(source,sourceOrderId),
+                RPCErrorType.ErrorDataError, "Receipt already used");
 
         if (order != null) {
             if (SyncUserJailBreakLogToPaymentEvent.inJailBreak(user, sourceOrderId, order, receipt, productId, receiptResult.result.uuid)) {
@@ -3202,8 +3217,24 @@ public class PaymentService {
             }
         }
 
+        reserveChannel(order,source,sourceOrderId);
         if (order.getPaymentType() == PaymentType.fund) {
-            OpenFundActivityService.instance.reserveReceipt(order, source, sourceOrderId);
+            OpenFundActivityService.instance.reserveReceipt(user,order,source,sourceOrderId,kind);
+        }
+        if ("giftcard".equals(source)) {
+            UserBindGiftcardService.instance.debit(order,AccountExtService.instance.findUserInfoExt(user.getId()).getCurrentDeviceId());
+        } else if (AOZCoinPayService.isAOZPay(source)) {
+            // A second JVM may have spent this user's tokens since loading UserInfo.
+            Map balances=getDbTool().getJdbcTemplate().queryForMap(
+                    "SELECT flame,free_flame,gm_flame FROM user_info WHERE id=? FOR UPDATE",new Object[]{user.getId()});
+            Assertion.isTrue(((Number)balances.get("flame")).intValue()==user.getAozCoin()
+                    && ((Number)balances.get("free_flame")).intValue()==user.getFreeAozCoin()
+                    && ((Number)balances.get("gm_flame")).intValue()==user.getGmAozCoin(),
+                    RPCErrorType.ErrorDataError,"Token balance changed, retry");
+            int amount=AOZCoinPayService.getAOZCoinFromUsd(order.getAmmount());
+            Assertion.isTrue(amount>0 && user.getAOZCoinAndFreeAOZCoin()>=amount,RPCErrorType.ErrorDataError,"Insufficient tokens");
+            RewardService.getInstance().pay(user, receiptResult.result.coinBuy==AOZCoinBuyType.GmCoin ?
+                    GlobalType.gmAozCoin.id() : GlobalType.freeAozCoin.id(), amount);
         }
         order.setSource(source);
         PaymentService.instance.updatePaymentOrder(order);
@@ -3251,10 +3282,9 @@ public class PaymentService {
             paymentResult.source = order.getSource();
         }
 
-        if (order.getPaymentType() == PaymentType.fund) {
-            paymentResult.source = order.getSource();
-            paymentResult.verifyFundOnly = status == 2;
-        }
+        paymentResult.source = order.getSource();
+        paymentResult.purchaseKind=kind;
+        paymentResult.verifyFundOnly = status == 2;
         int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
@@ -3787,6 +3817,9 @@ public class PaymentService {
             response.status = 0;
             return response;
         }
+        Assertion.isTrue(order.getPaymentType()!=PaymentType.fund && order.getPaymentType().id()!=133,
+                RPCErrorType.ErrorDataError,"Manual orders do not verify opening purchases");
+        reserveChannel(order,source,sourceOrderId);
         order.setSource(source);
         PaymentService.instance.updatePaymentOrder(order);
 
@@ -3801,6 +3834,7 @@ public class PaymentService {
         }
 
         ViewPaymentResult paymentResult = paySuccess(order, aozCoinMap, null);
+        paymentResult.source=order.getSource();
         int newStatus = com.camelgames.doomsdayserver.gameplay13885.SandboxPayment13885Service.SANDBOX_SOURCE.equals(source)
                 ? 1 : paymentServerLog(paymentResult);
         if (newStatus != 1) {
@@ -4320,13 +4354,17 @@ public class PaymentService {
         record.setIp(AccountExtService.instance.getUserIp(user.getId()));
         record.setDeviceId(user.getDeviceId());
         createPaymentRecord(record);
-        ContinuePayService.instance.recordPay(record);
         paymentResult.rewards = Lists.newArrayList();
+        publishFund(order,record);
+        return paymentResult;
+    }
+
+    protected void publishFund(PaymentOrder order,PaymentRecord record) {
+        ContinuePayService.instance.recordPay(record);
         Mails.sendPaymentRecordMail(PaymentType.fund, record, "");
 
         ActCollectionService.instance.recordProgress(order.getUserId(), ActCollectionType.OpenFund.id());
 
-        return paymentResult;
     }
 
     private ViewPaymentResult payCustomSuccess(PaymentOrder order) {

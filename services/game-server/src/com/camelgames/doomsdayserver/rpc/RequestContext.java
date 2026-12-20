@@ -225,16 +225,18 @@ public class RequestContext implements Context {
         } catch (Throwable e) {
             try {
                 storageManager.rollTransaction();
+            } catch (Throwable cleanup) {
+                e.addSuppressed(cleanup);
             } finally {
                 clear();
             }
-            throw new IllegalStateException("Request transaction could not start", e);
+            throw RPCExceptions.error(RPCErrorType.ErrorInvokeError,"Request transaction could not start");
         }
         startTime = Time.nowLong();
     }
 
     public void logCacheInfo() {
-        if (Bootstrap.isStarted() && SystemConfigService.instance.isLogDBOperation() && cache.size() > 0) {
+        if (cache != null && Bootstrap.isStarted() && SystemConfigService.instance.isLogDBOperation() && !cache.isEmpty()) {
             int userInfoCount = 0;
             for (Entry e : cache.values()) {
                 if (e instanceof UserInfo) {
@@ -256,7 +258,22 @@ public class RequestContext implements Context {
         }
     }
 
+    private Runnable giftRollback;
+
+    public static void onGiftRollback(Runnable rollback) {
+        RequestContext context=localContext.get();
+        if (context==null || context.giftRollback!=null) throw new IllegalStateException("Missing payment context");
+        context.giftRollback=rollback;
+    }
+
+    private void compensateGift() {
+        Runnable rollback=giftRollback;
+        giftRollback=null;
+        if (rollback!=null) rollback.run();
+    }
+
     public void clear() {
+        if (cache == null) return;
         logCacheInfo();
         cache.clear();
         if (worldCache != null) {
@@ -290,6 +307,7 @@ public class RequestContext implements Context {
 
         try {
             storageManager.commitTransaction();
+            giftRollback=null;
             submitAllEvents();
         } catch (Exception e) {
             LoggerService.error(Thread.currentThread().getName() + " commit failed, try rollback", e);
@@ -298,7 +316,7 @@ public class RequestContext implements Context {
             } catch (Exception e1) {
                 LoggerService.error(Thread.currentThread().getName() + " rollback failed after commit failed", e1);
             }
-            e.printStackTrace();
+            compensateGift();
             throw RPCExceptions.error(RPCErrorType.ErrorInvokeError);
         }
 
@@ -380,6 +398,7 @@ public class RequestContext implements Context {
 
     @Override
     public void fail() {
+        if (cache == null) return;
         try {
             if (MemcachedClientFactory.getInstance() != null && token != null) {
                 RPCTokenManager rpcTokeManager = GameStorageManager.getInstance().getTokenManager();
@@ -390,6 +409,7 @@ public class RequestContext implements Context {
         }
         try {
             storageManager.rollTransaction();
+            compensateGift();
         } catch (Exception e) {
             LoggerService.error(Thread.currentThread().getName() + " rollback request failed", e);
         }

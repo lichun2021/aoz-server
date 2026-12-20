@@ -1,7 +1,7 @@
 # Opening event regression (MySQL 8.0 and JDK 8)
 
 Use a disposable copy of framework, game-server, payment-server and cross-kingdom-war
-sources and POMs with the game base SQL, params.xml, deploy scripts, SQL and tests.
+sources and POMs with game and payment base SQL, params.xml, deploy scripts, SQL and tests.
 Build offline as an ordinary user in a private work directory. No live configuration
 is required. Use matching private cache and offline mirror metadata.
 
@@ -18,21 +18,27 @@ build framework install
 build services/game-server install dependency:build-classpath -Dmdep.outputFile="$cache/game.cp"
 build services/payment-server compile dependency:build-classpath -Dmdep.outputFile="$cache/pay.cp"
 build services/cross/cross-kingdom-war compile
-cp="$PWD/services/payment-server/target/classes:$PWD/services/cross/cross-kingdom-war/target/classes:$(cat "$cache/game.cp"):$(cat "$cache/pay.cp")"
+cp="$PWD/framework/target/classes:$PWD/services/game-server/target/classes:$PWD/services/payment-server/target/classes:$PWD/services/cross/cross-kingdom-war/target/classes:$(cat "$cache/game.cp"):$(cat "$cache/pay.cp")"
 sudo unshare -n -- runuser -u "$(id -un)" -- env TEST_CP="$cp" python3 -u deploy/tests/opening/check.py
 ~~~
 
-Use --plain for uninterrupted replay, --no-java for SQL only, or --java-only for
-the JVM tests on an isolated bootstrap. The harness checks the network namespace,
-PID, server UUID, private Unix socket and data directory with TCP disabled. LocalSocket
-only transports Connector/J over the private socket on JDK 8. It needs Python 3.
+On Windows use a private directory containing the verified 8.0.46 MySQL tools, JDK 8
+and offline Maven 3.9.9. Build the four modules as above. Include the compiled
+classes first on TEST_CP, followed by both dependency classpaths, with semicolons
+as Windows path separators. Set AOZ_TEST_TMP to the private directory.
+Run python -u deploy/tests/opening/check.py from the archive root with assertions enabled.
+The runner starts its own mysqld with a fresh random pipe, proves PID and pipe ownership,
+data directory and server UUID, and checks that TCP is disabled before loading data.
+Never supply credentials or an existing socket.
 
-The two-JVM inventory regression calls the real reward, item and storage code for
-the shared item and sale item. It reads back item_info and user_hotsale. Other
-rewards, user and wallet fixtures, external effects, mail delivery, unrelated
-tips and SDK endpoints are isolated. The recovery probe uses independent
-connections and an injected committed success record. It does not exercise
-a payment network or simulate a user transaction on a service installation.
+Use --plain for uninterrupted SQL replay, --no-java for SQL only, or --java-only for
+JVM tests on an isolated bootstrap. On Unix keep the private loopback-only namespace
+and the LocalSocket relay. The JDK 8 test JVM rejects outgoing TCP connections.
+The two-JVM tests use real MySQL storage, inventory and dual balances. External mail,
+client pushes, unrelated tips and campaign notifications are isolated. Signed callback
+tests use ephemeral test keys. Publisher and order-query transport fixtures do not
+contact the providers. JSONUnpacker uses the actual 201/202 message fields and handlers against an
+independent success_record. Lost responses are injected after that database commits.
 
 ## Migration contract
 
@@ -47,7 +53,7 @@ All V010 targets are required unless explicitly named in AOZ_V010_DISABLED
 the corresponding base DDL and reconcile missing columns under separate review
 before removing the exclusion. A conflicting helper routine stops the runner.
 Use the preledger SELECT script on V009+ installations without opening_event_order
-and reconcile_opening.sql on later schemas with a SELECT-only account. Keep the
+and reconcile_opening.sql on V031 schemas with a SELECT-only account. Keep the
 export restricted. Neither script changes orders, rewards or claim flags.
 
 The runner requires an explicit DB_SOCKET, DB_USER, DB_NAME=doomsday_game1 and
@@ -81,5 +87,14 @@ Neither an unverified historical buy flag nor the claim RPC can perform activati
 Unbound old pending orders need separate reconciliation. VN/UPay fund sales are
 blocked. Deploy compatible framework and payment-server code together with the game
 changes under separate authorization. Remote duplicate confirmation requires the
-same receipt, source, user, product and order. A legacy checksum disagreement always
-stops execution. Do not overwrite an earlier checksum to force adoption.
+same receipt, source, user, product and order. Protocol version 4 is required for 201/202.
+Missing AOZ_TAIQI_SIGNING_KEY, AOZ_TAIQI_APPROVED_STATUS or AOZ_DOUYIN_SIGNING_KEY
+fail closed. The unsigned Camel servlet returns HTTP 503 pending authentication review.
+Neither a request parameter nor a PID alone identifies a verified purchase.
+
+A checksum mismatch stops a normal run. The separate --adopt-f01 mode accepts only
+the pinned f01 manifest alongside current digests on a verified continuous ledger.
+Review the exact deployment and reconcile pending wars, incompatible old XML, nulls
+and key definitions first. It rechecks changed versions and leaves old checksums
+intact, so subsequent runs against the same historical prefix require this explicit mode.
+Do not edit history or infer missing participation snapshots from another user.

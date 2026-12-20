@@ -1341,6 +1341,38 @@ public class RewardService {
         }
     }
 
+    public void payHotSale(UserInfo user, int amount) {
+        Assertion.isTrue(amount > 0, RPCErrorType.ErrorDataError, "Invalid sale amount");
+        org.springframework.jdbc.core.JdbcTemplate db =
+                com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(user.getId());
+        Map balance = db.queryForMap("SELECT mojo,free_mojo FROM user_info WHERE id=? FOR UPDATE",new Object[]{user.getId()});
+        int paid = ((Number)balance.get("mojo")).intValue();
+        int free = ((Number)balance.get("free_mojo")).intValue();
+        Object[] old = user.getOldColumnValue();
+        List<String> columns = java.util.Arrays.asList(user.getEntryColunms());
+        int m=columns.indexOf("mojo"), f=columns.indexOf("free_mojo");
+        if (old != null) {
+            paid=Math.addExact(paid,user.getMojo()-((Number)old[m]).intValue());
+            free=Math.addExact(free,user.getFreeMojo()-((Number)old[f]).intValue());
+        }
+        Assertion.isTrue(paid>=0 && free>=0 && (long)paid+free>=amount, RPCErrorType.ErrorNoMoreSource, "Insufficient balance");
+        int freeUsed=Math.min(free,amount);
+        int paidUsed=amount-freeUsed;
+        int rows=db.update("UPDATE user_info SET mojo=?,free_mojo=? WHERE id=? AND mojo=? AND free_mojo=?",
+                new Object[]{paid-paidUsed,free-freeUsed,user.getId(),balance.get("mojo"),balance.get("free_mojo")});
+        Assertion.isTrue(rows==1, RPCErrorType.ErrorNoMoreSource, "Balance changed");
+        user.setMojo(paid-paidUsed);
+        user.setFreeMojo(free-freeUsed);
+        if (old!=null) {
+            old[m]=user.getMojo();
+            old[f]=user.getFreeMojo();
+        }
+        if (paidUsed>0) RequestContext.addRewardLog(user.getId(),new RewardLog(GlobalType.mojo.id(),-paidUsed,RewardLogRequestType.DeltaReward,String.valueOf(user.getMojo())));
+        if (freeUsed>0) RequestContext.addRewardLog(user.getId(),new RewardLog(GlobalType.freeMojo.id(),-freeUsed,RewardLogRequestType.DeltaReward,String.valueOf(user.getFreeMojo())));
+        recordMojoSpend(-amount,user,true);
+        CommonResponse.getUpdate(user.getId()).mojo=user.getMojoAndFreeMojo();
+    }
+
     private void deltaMojo(int count, UserInfo uInfo, boolean isInActivity) {
         if (uInfo.getMojoAndFreeMojo() + count < 0) {
             AccountService.instance.update(uInfo);
@@ -1367,31 +1399,35 @@ public class RewardService {
                     RequestContext.addRewardLog(uInfo.getId(), new RewardLog(GlobalType.mojo.getId(), deltaCount, RewardLogRequestType.DeltaReward, String.valueOf(uInfo.getMojo())));
                 }
             }
-            if (isInActivity) {
-                UserPromoteTaskActivityManager.instance.addUserPromoteTaskActivityScore(uInfo, UserPromoteActiveTaskType.payMojo, -count);
-                AccumulateConsumeActivityManager.instance.consumeMojo(uInfo.getId(), -count);
-                LoopMojoActivityService.instance.recordLoopMojo(uInfo.getId(), -count, ActivityType.LoopConsume);
-                UserRealmTaskService.instance.recordLog(uInfo.getId(), RealmTaskType.UseMojo, -count);
-                UserRealmExciteService.instance.recordUseMojo(uInfo.getId(), -count);
-            }
-            AllianceBountyActivityManager.instance.recordBounty(uInfo.getId(), GameEnums.allianceBountyTaskType.spendGold.id(), -count);
-            EmergencyTrainingActivityService.instance.recordTask(uInfo.getId(), GameEnums.EmergencyTrainingTaskType.spendGold, -count);
-
-            //黑五黄金消耗
-            ConnectLineActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
-            BigHitActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
-
-            //新手活动合集
-            AcClActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
-            BuildActivityService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
-            ActivityService.instance.recordAnniCakeTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
-            MonopolyService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
-            UraniumWishCardActivityService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
-            SurpriseBoxService.getInstance().recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
-            ExpeditionWarPrepareService.instance.recordPrepareTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+            recordMojoSpend(count,uInfo,isInActivity);
         }
         AccountService.instance.update(uInfo);
         CommonResponse.get(uInfo.getId()).getMessage().getUpdate().mojo = uInfo.getMojoAndFreeMojo();
+    }
+
+    protected void recordMojoSpend(int count, UserInfo uInfo, boolean isInActivity) {
+        if (isInActivity) {
+            UserPromoteTaskActivityManager.instance.addUserPromoteTaskActivityScore(uInfo, UserPromoteActiveTaskType.payMojo, -count);
+            AccumulateConsumeActivityManager.instance.consumeMojo(uInfo.getId(), -count);
+            LoopMojoActivityService.instance.recordLoopMojo(uInfo.getId(), -count, ActivityType.LoopConsume);
+            UserRealmTaskService.instance.recordLog(uInfo.getId(), RealmTaskType.UseMojo, -count);
+            UserRealmExciteService.instance.recordUseMojo(uInfo.getId(), -count);
+        }
+        AllianceBountyActivityManager.instance.recordBounty(uInfo.getId(), GameEnums.allianceBountyTaskType.spendGold.id(), -count);
+        EmergencyTrainingActivityService.instance.recordTask(uInfo.getId(), GameEnums.EmergencyTrainingTaskType.spendGold, -count);
+
+        //黑五黄金消耗
+        ConnectLineActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
+        BigHitActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
+
+        //新手活动合集
+        AcClActivityService.instance.recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY.id(), -count);
+        BuildActivityService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+        ActivityService.instance.recordAnniCakeTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+        MonopolyService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+        UraniumWishCardActivityService.instance.recordTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+        SurpriseBoxService.getInstance().recordTaskProgress(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
+        ExpeditionWarPrepareService.instance.recordPrepareTask(uInfo.getId(), TaskTypeEnum.MOJO_PAY, -count);
     }
 
     private void deltaLuckCoin(int count, UserInfo uInfo) {

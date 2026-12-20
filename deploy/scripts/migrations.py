@@ -40,13 +40,16 @@ class Session:
     def __init__(self):
         sock = os.environ.get('DB_SOCKET', '')
         user = os.environ.get('DB_USER', '')
-        require(user and Path(sock).is_socket() and os.environ.get('DB_NAME') == GAME
+        windows = os.name == 'nt'
+        local = re.fullmatch(r'opening_[a-f0-9]{32}',sock) if windows else Path(sock).is_socket()
+        require(user and local and os.environ.get('DB_NAME') == GAME
                 and os.environ.get('AOZ_INSTANCE_UUID'), 'set DB_USER, DB_SOCKET, DB_NAME and AOZ_INSTANCE_UUID')
         self.client = subprocess.Popen([
-            'mysql', '--no-defaults', '--protocol=SOCKET', '--socket=' + sock, '--user=' + user,
+            'mysql', '--no-defaults', *(['--protocol=PIPE','--host=.'] if windows else ['--protocol=SOCKET']),
+            '--socket=' + sock, '--user=' + user,
             '--skip-reconnect', '--unbuffered', '--batch', '--silent', '--skip-column-names',
             '--default-character-set=utf8mb4', GAME], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT, encoding='utf-8', env=dict(os.environ, MYSQL_TEST_LOGIN_FILE='/dev/null'))
+            stderr=subprocess.STDOUT, encoding='utf-8', env=dict(os.environ, MYSQL_TEST_LOGIN_FILE=os.devnull))
 
     def run(self, sql):
         token = uuid.uuid4().hex
@@ -94,11 +97,19 @@ def columns(db, schema, table):
     return {a[0]: a[1:] for a in (r.split('\t') for r in db.run(f'SHOW COLUMNS FROM {schema}.{table}'))}
 
 
-def keys(db, table):
-    return {r.split('\t')[0]: r.split('\t')[1] for r in db.run(
-        "SELECT index_name,GROUP_CONCAT(IF(sub_part IS NULL,column_name,'prefix') ORDER BY seq_in_index) "
-        "FROM information_schema.statistics WHERE table_schema=DATABASE() AND non_unique=0 "
-        f"AND table_name='{table}' GROUP BY index_name")}
+def keys(db, table, schema=GAME):
+    result = {}
+    for line in db.run("SELECT index_name,non_unique,seq_in_index,COALESCE(column_name,''),"
+                       "sub_part IS NULL,expression IS NULL FROM information_schema.statistics "
+                       f"WHERE table_schema='{schema}' AND table_name='{table}' ORDER BY index_name,seq_in_index"):
+        name, nonunique, pos, col, whole, plain = line.split('\t')
+        if nonunique != '0':
+            require(name not in ('uq_item_stack','uq_user_hotsale','uq_opening_period'), table+' nonunique fence')
+            continue
+        parts = result.setdefault(name, [])
+        require(col and int(pos) == len(parts)+1 and whole == plain == '1', table+' invalid key position: '+name)
+        parts.append(col)
+    return {name: ','.join(parts) for name, parts in result.items()}
 
 
 def check_fences(db, version):
@@ -108,7 +119,7 @@ def check_fences(db, version):
         for col in names.split(','):
             expected = 'int' if col in ('level','gid','item_id') else 'bigint'
             require(fields.get(col, [''])[0] == expected, name + '.' + col + ' type')
-            if index == 'uq_opening_period' and (required or name != 'user_open_fund_activity'):
+            if required or name in ('user_accl_task_act','user_accl_line_data'):
                 require(fields[col][1] == 'NO', name + '.' + col + ' nullable')
         unique = keys(db, name)
         if required or index in unique:
@@ -126,13 +137,21 @@ def check_fences(db, version):
         ('opening_fund_receipt', 30, {'source_order':'varbinary(1000)','source':'varchar(45)','order_pk':'bigint'},
          {'PRIMARY':'source_order','one_receipt':'order_pk'}),
         ('opening_link_period', 30, {'activity_id':'bigint','begin_sec':'int','end_sec':'int','config_xml':'mediumtext'},
-         {'PRIMARY':'activity_id'})]:
+         {'PRIMARY':'activity_id'}),
+        ('opening_link_binding',31,{'task_id':'bigint','user_id':'bigint','activity_id':'bigint',
+          'start_sec':'int','begin_sec':'int','end_sec':'int','config_xml':'mediumtext'},
+         {'PRIMARY':'task_id','one_task_period':'user_id,activity_id'}),
+        ('opening_channel_receipt',31,{'source_order':'varbinary(1000)','source':'varbinary(45)','order_pk':'bigint'},
+         {'PRIMARY':'source_order','one_order':'order_pk'}),
+        ('opening_fund_terms',31,{'order_pk':'bigint','user_id':'bigint','activity_id':'bigint','begin_sec':'int',
+          'end_sec':'int','config_xml':'mediumtext','purchase_kind':'varchar(16)'},{'PRIMARY':'order_pk'}),
+        ('opening_cycle_uuid',31,{'war_id':'bigint','uuid_s':'varbinary(160)','uuid_t':'int'},{'PRIMARY':'war_id,uuid_s'})]:
         if version < v and not exists(db, name):
             continue
         actual = columns(db, GAME, name)
         require(keys(db, name) == indexes and actual.keys() == expected.keys(), name + ' columns/unique mismatch')
         for col, typ in expected.items():
-            nullable = 'YES' if col in ('paid_at','settled') else 'NO'
+            nullable = 'YES' if col in ('paid_at','settled','purchase_kind') else 'NO'
             require(actual[col][:2] == [typ, nullable] and actual[col][3] == 'NULL'
                     and actual[col][4] == ('STORED GENERATED' if col == 'settled' else ''), name + '.' + col)
         if name == 'opening_event_order':
@@ -142,13 +161,31 @@ def check_fences(db, version):
     war = columns(db, CROSS, 'super_cycle_war')
     for col, typ in [('opening_activity_id','bigint'),('opening_config','mediumtext')]:
         if version >= 30 or col in war:
-            require(war.get(col,[])[:2] == [typ,'YES'], 'incompatible war binding')
+            require(war.get(col) == [typ,'YES','','NULL',''], 'incompatible war binding')
+    if version >= 31 or exists(db,'opening_gift_debit',ACT):
+        gift = columns(db,ACT,'opening_gift_debit')
+        require(keys(db,'opening_gift_debit',ACT)=={'PRIMARY':'server_id,order_pk'}, 'invalid gift key')
+        types = dict(server_id='int',order_pk='bigint',user_id='bigint',active_time='bigint',
+                     amount='decimal(12,2)',refunded='tinyint')
+        require(gift.keys()==types.keys() and all(gift[k][:2]==[typ,'NO'] and not gift[k][4]
+                and gift[k][3]==('0' if k=='refunded' else 'NULL') for k,typ in types.items()), 'invalid gift columns')
+    if version >= 9 or exists(db,'user_first_purchase_kaidi'):
+        kaidi = columns(db,GAME,'user_first_purchase_kaidi')
+        require(set(kaidi)=={'user_id','buy_time','buy_status','claimed_mask','updated_at'}
+                and keys(db,'user_first_purchase_kaidi') == {'PRIMARY':'user_id'}, 'invalid V009 primary key')
+        for col, typ in [('user_id','bigint'), ('buy_time','bigint'), ('updated_at','bigint'),
+                         ('buy_status','int'), ('claimed_mask','int')]:
+            default = 'NULL' if col in ('user_id','updated_at') else '0'
+            require(kaidi.get(col,[])[:2] == [typ,'NO'] and kaidi[col][3:]==[default,''], 'invalid V009 '+col)
 
 
 def check_optional(db, sql, applied):
     declarations = re.findall(r"^CALL aoz_add_col_if_missing\('(\w+)', '(\w+)', '(\w+)', '([^']+)", sql, re.M)
     disabled = set(filter(None, os.environ.get('AOZ_V010_DISABLED','').split(',')))
-    optional = {s+'.'+t for s,t,_,_ in declarations if s != GAME}
+    optional = {s+'.'+t for s,t,_,_ in declarations if s not in (GAME,ACT)}
+    for name in disabled & optional:
+        schema, table = name.split('.')
+        require(not exists(db, table, schema), 'installed V010 module cannot be disabled: '+name)
     require(disabled <= optional, 'unrecognized disabled V010 module')
     for full in sorted(disabled):
         print('V010 disabled by operator:', full, 'install base DDL then explicitly repair before enabling')
@@ -185,16 +222,28 @@ def check_cycle(db):
         except (ValueError, ET.ParseError):
             raise SystemExit('invalid cycle XML')
         require(root.find('match/item') is None, 'reconcile legacy fixed matches')
-        order = [i.findtext('task_order','').split(',') for i in root.findall('rule_order/item')
-                 if i.findtext('group_id') == '400']
-        require(order and all(sorted(ids) == ['1','2','4','5','6'] for ids in order), 'incomplete group 400 order')
-        for task in ('1','2','4','5','6'):
-            scores = [i for i in root.findall('point/item') if i.findtext('group_id')=='400' and i.findtext('task_id')==task]
+        groups = {'200': {'1','2','3','4','5'},'300': {'1','2','3','4','5'},'400': {'1','2','4','5','6'}}
+        for tag, key in [('task','id'),('point','task_id'),('rule','task_id')]:
+            specs = root.findall(tag+'/item')
+            for group, ids in groups.items():
+                group_rows=[i for i in specs if i.findtext('group_id')==group]
+                if tag=='rule':
+                    durations=[int(i.findtext('time','0')) for i in group_rows]
+                    require({i.findtext(key) for i in group_rows}==ids and len(durations)==len(ids)
+                            and min(durations)>0 and sum(durations)==7,'invalid cycle rule')
+            for row in specs:
+                require(row.findtext(key) in groups.get(row.findtext('group_id'),set()),'unknown cycle task')
+        require({i.findtext('group_id') for i in root.findall('rule_order/item')} == groups.keys(), 'missing cycle order group')
+        for group, ids in groups.items():
+            orders = [i.findtext('task_order','').split(',') for i in root.findall('rule_order/item') if i.findtext('group_id') == group]
+            require(all(set(order)==ids and len(order)==len(ids) for order in orders), 'incomplete group '+group+' order')
+        for group,task in [(g,k) for g,ids in groups.items() for k in sorted(ids)]:
+            scores = [i for i in root.findall('point/item') if i.findtext('group_id')==group and i.findtext('task_id')==task]
             levels = sorted((int(i.findtext('user_min_level')),int(i.findtext('user_max_level')))
-                            for i in root.findall('task/item') if i.findtext('group_id')=='400' and i.findtext('id')==task)
+                            for i in root.findall('task/item') if i.findtext('group_id')==group and i.findtext('id')==task)
             require(scores and all(int(i.findtext('count','0')) > 0 for i in scores) and levels
-                    and levels[0][0]==1 and levels[-1][1]>=40 and all(a<=b for a,b in levels)
-                    and all(a[1]+1==b[0] for a,b in zip(levels,levels[1:])), 'incomplete group 400: '+task)
+                    and levels[0][0]==1 and levels[-1][1]==41 and all(a<=b for a,b in levels)
+                    and all(a[1]+1==b[0] for a,b in zip(levels,levels[1:])), 'incomplete group '+group+': '+task)
 
 
 def preflight(db, scripts, fresh, baseline):
@@ -236,8 +285,40 @@ def preflight(db, scripts, fresh, baseline):
         require(pay[name][0] == typ and pay[name][3:] == ['NULL',''], name+' definition')
     check_optional(db,scripts['V010'][0], 'V010' in logged or (baseline and baseline >= 'V010'))
     check_fences(db,len(logged))
+    if 'V009' in history:
+        require(exists(db,'user_first_purchase_kaidi'),'missing V009')
+    grants = db.run('SHOW GRANTS FOR CURRENT_USER')
+    def permitted(priv, schema):
+        for grant in grants:
+            match = re.match(r'^GRANT (.+?) ON (.+?) TO ',grant)
+            if not match: continue
+            privileges, scope = match.groups()
+            if scope.replace(chr(96),'') not in ('*.*',schema+'.*'): continue
+            if privileges == 'ALL PRIVILEGES' or priv in privileges.split(', '): return True
+        return False
+    for schema in (GAME,ACT,CROSS):
+        for privilege in ('SELECT','INSERT','UPDATE','DELETE','CREATE','ALTER','CREATE TEMPORARY TABLES'):
+            require(permitted(privilege,schema),'missing migration privilege '+schema+' '+privilege)
+    for name in filter(None, os.environ.get('AOZ_V010_DISABLED','').split(',')):
+        require(permitted('SELECT', name.split('.')[0]),'cannot verify optional module visibility: '+name)
+    if 'V010' not in logged:
+        for privilege in ('CREATE ROUTINE','ALTER ROUTINE','EXECUTE'):
+            require(permitted(privilege,GAME),'missing routine privilege '+privilege)
+        for schema,table in re.findall(r"^CALL aoz_add_col_if_missing\('(\w+)', '(\w+)'",scripts['V010'][0],re.M):
+            if schema+'.'+table not in os.environ.get('AOZ_V010_DISABLED','').split(','):
+                require(permitted('ALTER',schema),'missing ALTER '+schema)
     # Explicit bootstrap authorization survives only a verified incomplete run on this UUID.
-    resumable = exists(db,'aoz_bootstrap') and db.run('SELECT server_uuid FROM aoz_bootstrap') == [os.environ['AOZ_INSTANCE_UUID']]
+    resumable = False
+    if exists(db,'aoz_bootstrap'):
+        require(columns(db,GAME,'aoz_bootstrap')=={'server_uuid':['char(36)','NO','PRI','NULL','']},'invalid bootstrap schema')
+        ids = db.run('SELECT server_uuid FROM aoz_bootstrap')
+        if not ids:
+            require(not fresh and (history == logged == list(scripts) or
+                    history == logged == list(scripts)[:30]), 'incomplete empty bootstrap')
+        else:
+            require(ids == [os.environ['AOZ_INSTANCE_UUID']] and fresh and history == logged == list(scripts)[:len(logged)]
+                    and 0 < len(logged) < len(scripts), 'invalid or incomplete bootstrap')
+            resumable = True
     if fresh:
         require(not baseline and (resumable or (not logged and not history and not exists(db,'aoz_bootstrap'))),
                 'fresh requires a new installation')
@@ -251,8 +332,8 @@ def preflight(db, scripts, fresh, baseline):
                 db.check(f'NOT EXISTS(SELECT 1 FROM {ACT}.{name})','fresh conflicts with '+name)
     else:
         require(not resumable,'incomplete bootstrap: verify before resuming')
+    check_cycle(db)
     if 'V028' not in logged:
-        check_cycle(db)
         pending = " OR ".join(f"(w.{stage}_et>0 AND COALESCE(r.{stage}_reward,0)=0)"
                               for stage in ('power','recruit','farm','npc','kill','carnival1'))
         db.check(f"NOT EXISTS(SELECT 1 FROM {CROSS}.super_cycle_war_realm r LEFT JOIN {CROSS}.super_cycle_war w "
@@ -268,6 +349,21 @@ def preflight(db, scripts, fresh, baseline):
                         db.check(f"NOT EXISTS(SELECT 1 FROM {ACT}.activity WHERE id={aid}) AND "
                                  f"NOT EXISTS(SELECT 1 FROM {ACT}.activity_server WHERE activity_id={aid} OR id={aid}) AND "
                                  f"NOT EXISTS(SELECT 1 FROM {ACT}.activity_data WHERE activity_id={aid})",'bootstrap collision '+aid)
+    # Independent from V028: never attribute legacy batches to a new period.
+    war = columns(db,CROSS,'super_cycle_war')
+    bound = ("w.opening_activity_id>0 AND LENGTH(w.opening_config)>0"
+             if {'opening_activity_id','opening_config'} <= war.keys() else 'FALSE')
+    pending = ' OR '.join(f"(w.{stage}_et>0 AND COALESCE(r.{stage}_reward,0)=0)"
+                          for stage in ('power','recruit','farm','npc','kill','carnival1'))
+    db.check(f"NOT EXISTS(SELECT 1 FROM {CROSS}.super_cycle_war w LEFT JOIN {CROSS}.super_cycle_war_realm r ON w.id=r.war_id "
+             f"WHERE NOT COALESCE(({bound}),0) AND (r.war_id IS NULL OR COALESCE(r.total_reward,0)=0 OR {pending}))",
+             'pending cycle settlement lacks original binding')
+    db.check(f"NOT EXISTS(SELECT 1 FROM {CROSS}.super_cycle_war_realm r LEFT JOIN {CROSS}.super_cycle_war w ON w.id=r.war_id WHERE w.id IS NULL)",
+             'orphan cycle realm')
+    require(exists(db,'super_cycle_war_batch_operation'),'missing cycle backlog table')
+    if exists(db,'super_cycle_war_batch_operation'):
+        db.check(f"NOT EXISTS(SELECT 1 FROM super_cycle_war_batch_operation b LEFT JOIN {CROSS}.super_cycle_war w ON w.id=b.war_id "
+                 f"WHERE NOT COALESCE(({bound}),0))", 'unbound cycle backlog')
     return resumable
 
 
@@ -289,6 +385,8 @@ def check_tables(db, sql):
 
 def verify(db, n, sql, baseline=False):
     check_tables(db, sql)
+    if n == 9:
+        require(exists(db,'user_first_purchase_kaidi'),'missing V009')
     if n == 10:
         check_optional(db,sql,True)
     if n >= 29:
@@ -321,7 +419,7 @@ def verify(db, n, sql, baseline=False):
                      "WHERE type_id IN (3075,3035,1055,1021,1032,3100,1011,1087))=8", 'missing V028 weights')
 
 
-def migrate(db, scripts, baseline, fresh):
+def migrate(db, scripts, baseline, fresh, approved=None):
     require(db.run('SELECT @@server_uuid,DATABASE()') == [os.environ['AOZ_INSTANCE_UUID'] + '\t' + GAME],
             'unexpected server UUID or database')
     db.check("GET_LOCK('aoz.doomsday_game1.migrations',30)=1", 'migration busy')
@@ -329,7 +427,7 @@ def migrate(db, scripts, baseline, fresh):
     resume = preflight(db, scripts, fresh, baseline)
     db.run('SET @aoz_seed=' + ('1' if fresh else '0'))
     if fresh and not resume:
-        db.run('CREATE TABLE aoz_bootstrap(server_uuid CHAR(36) PRIMARY KEY) ENGINE=InnoDB; INSERT INTO aoz_bootstrap VALUES (@@server_uuid)')
+        db.run('CREATE TABLE aoz_bootstrap(server_uuid CHAR(36) PRIMARY KEY) ENGINE=InnoDB AS SELECT @@server_uuid AS server_uuid')
     db.run("""CREATE TABLE IF NOT EXISTS schema_migrations (
         version VARCHAR(32) PRIMARY KEY, description VARCHAR(255) NOT NULL,
         applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -358,8 +456,15 @@ def migrate(db, scripts, baseline, fresh):
         return
     require(legacy == versions[:len(legacy)] and len(log) == len(legacy),
             'legacy or inconsistent history: verify before --baseline')
+    if approved is not None:
+        require(len(log)>=28 and all(r.split('\t')[1] in (approved.get(v),scripts[v][1]) for r,v in zip(log,legacy)),
+                'unrecognized historical prefix')
     for row, v in zip(log, legacy):
-        require(row == v + '\t' + scripts[v][1], v + ' recorded checksum mismatch')
+        require(row.split('\t')[0]==v,'history version mismatch')
+        if row != v + '\t' + scripts[v][1]:
+            require(approved is not None and approved.get(v) == row.split('\t')[1], v+' recorded checksum mismatch')
+            verify(db,int(v[1:]),scripts[v][0],True)
+            print('verified historical checksum (unchanged)', v)
     for v, (sql, digest) in scripts.items():
         if v in legacy:
             if int(v[1:]) in SEEDS:
@@ -386,11 +491,18 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--baseline', metavar='VNNN', help='verify an independently confirmed historical prefix, then stop')
     parser.add_argument('--fresh',action='store_true',help='explicitly bootstrap a verified empty installation')
+    parser.add_argument('--adopt-f01',action='store_true',help='verify the pinned, separately reviewed f01 prefix without rewriting it')
     args = parser.parse_args()
     scripts = plan()
     db = Session()
     try:
-        migrate(db, scripts, args.baseline, args.fresh)
+        approved = None
+        if args.adopt_f01:
+            require(not args.baseline and not args.fresh, 'adoption is a separate mode')
+            old = (HERE/'f01.sha256').read_bytes().replace(b'\r\n',b'\n')
+            require(hashlib.sha256(old).hexdigest() == '980b2999328141fac1170d34b13b49303f17069bd9e0df01e6d3f9572dec9997', 'unknown historical manifest')
+            approved = {r.split()[1][:4]:r.split()[0] for r in old.decode().splitlines()}
+        migrate(db, scripts, args.baseline, args.fresh, approved)
     except (OSError, subprocess.SubprocessError):
         sys.exit('migration I/O failed')
     finally:

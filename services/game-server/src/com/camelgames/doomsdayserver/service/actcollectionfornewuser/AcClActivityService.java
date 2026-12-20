@@ -85,7 +85,7 @@ public class AcClActivityService {
             LoggerService.debug("AcClActivityConf no exist or out of date,or world user is null ");
             return;
         }
-        AcClActivityConf acClActivityConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf acClActivityConf = periodFor(userId);
         if (acClActivityConf != null && worldUser.getCityLevel() == acClActivityConf.getMinCityLv() ) {
             LoggerService.debug(" acConnectLine init:{}, user city lv:{} ", acClActivityConf.getMinCityLv(), worldUser.getCityLevel());
             if (getOrCreateUserConnectLineAct(user.getId(), acClActivityConf) == null) return;
@@ -121,7 +121,7 @@ public class AcClActivityService {
     }
 
     public UserAcClTaskAct getUserConnectLineActByUid(long userId) {
-        AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf current = periodFor(userId);
         return current == null ? null : getUserConnectLineAct(userId, current);
     }
 
@@ -156,19 +156,13 @@ public class AcClActivityService {
         UserAcClTaskAct userAct = getUserConnectLineAct(userId, actConf);
         if (userAct != null) {
             // A permanent queue is advanced by its purchase event, never retrospectively on login.
-            return active(userAct, actConf) ? userAct : null;
+            AcClActivityConf bound = originalPeriod(userAct);
+            return active(userAct,bound) && stillActive(bound) ? userAct : null;
         }
         if (!open(actConf)) return null;
         ActivityBaseConf base = actConf.getBase();
         JdbcTemplate db = OpeningEventLedger.transaction(userId);
-        String xml = base.getXml().asXML();
-        db.update("INSERT INTO opening_link_period(activity_id,begin_sec,end_sec,config_xml) VALUES(?,?,?,?)"
-                + " ON DUPLICATE KEY UPDATE activity_id=activity_id",
-                new Object[]{base.getId(),base.getBeginTime(),base.getEndTime(),xml});
-        Assertion.isTrue(db.queryForInt("SELECT COUNT(*) FROM opening_link_period WHERE activity_id=? AND begin_sec=?"
-                + " AND end_sec=? AND BINARY config_xml=BINARY ?",new Object[]{base.getId(),base.getBeginTime(),base.getEndTime(),xml})==1,
-                RPCErrorType.ErrorDataError, "Connect period changed");
-        if (!open(actConf)) return null;
+        if (!open(actConf) || AcClActivityManager.instance.getCurrentConf()!=actConf) return null;
         userAct = new UserAcClTaskAct();
         userAct.setUserId(userId);
         userAct.setCurStage(1);
@@ -221,6 +215,9 @@ public class AcClActivityService {
 
         requireActive(userAct, actConf);
         this.storageManager.create(userAct);
+        db.update("INSERT INTO opening_link_binding(task_id,user_id,activity_id,start_sec,begin_sec,end_sec,config_xml)"
+                + " VALUES(?,?,?,?,?,?,?)",new Object[]{userAct.getId(),userId,base.getId(),userAct.getStart(),
+                        base.getBeginTime(),base.getEndTime(),base.getXml().asXML()});
 
         //初始化一下line数据
         getOrCreateUserConnectLineLine(userId, actConf);
@@ -263,7 +260,7 @@ public class AcClActivityService {
     }
 
     public UserAcClLineData getUserConnectLineLineByUid(long userId) {
-        AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf current = periodFor(userId);
         return current == null ? null : getUserConnectLineLine(userId, current);
     }
 
@@ -291,7 +288,7 @@ public class AcClActivityService {
     }
 
     public boolean checkCumuLogin(long userId) {
-        AcClActivityConf actConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf actConf = periodFor(userId);
         if (actConf == null || !actConf.getBase().isValid()) {
             return false;
         }
@@ -341,13 +338,15 @@ public class AcClActivityService {
     }
 
     private static void requireActive(UserAcClTaskAct task, AcClActivityConf conf) {
-        Assertion.isTrue(active(task, conf), RPCErrorType.ErrorDataError, "Connect activity expired");
+        AcClActivityConf current=AcClActivityManager.instance.getCurrentConf();
+        Assertion.isTrue(active(task,conf) && current!=null && current.getBase().getId().equals(conf.getBase().getId()),
+                RPCErrorType.ErrorDataError,"Connect activity expired");
     }
 
     public UserAcClTaskAct processLogin(UserInfo user) {
         if (user == null || !user.isLocalUser()) return null;
         settleExpired(user.getId());
-        AcClActivityConf conf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf conf = periodFor(user.getId());
         if (!open(conf)) return null;
         WorldUser world = WorldUserManager.getInstance().getUserRead(user.getId());
         if (world == null || world.getCityLevel() < conf.getMinCityLv()) return null;
@@ -359,32 +358,40 @@ public class AcClActivityService {
         return task;
     }
 
-    private AcClActivityConf originalPeriod(long period, int start) {
-        JdbcTemplate db = storageManager.getDbTool().getJdbcTemplate();
-        List<AcClActivityConf> rows = db.query("SELECT begin_sec,end_sec,config_xml FROM opening_link_period WHERE activity_id=?",
-                new Object[]{period}, (RowMapper)(rs, i) -> new AcClActivityConf(ActivityBaseConf.snapshot(period,
-                        GameEnums.ActivityType.ConnectLineForActCollections,rs.getInt(1),rs.getInt(2),rs.getString(3))));
-        if (rows.size() == 1) return rows.get(0);
-        // Legacy task: only the original period, with no later configuration revision, can be used.
-        AcClActivityConf original = AcClActivityManager.instance.getActivity(period);
-        if (original != null && original.getBase().getLastChangeTime() > 0
-                && original.getBase().getLastChangeTime() <= start) return original;
-        if (storageManager.getActivityDBTool() == null) return null;
-        rows = storageManager.getActivityDBTool().getJdbcTemplate().query(
-                "SELECT a.begin_time,a.end_time,d.xml_data FROM activity a JOIN activity_data d ON a.id=d.activity_id"
-                + " JOIN activity_server s ON s.activity_id=a.id WHERE a.id=? AND a.type=3035 AND s.server_id=?"
-                + " AND a.begin_time<=? AND a.end_time>? AND a.last_change_time BETWEEN 1 AND ?"
-                + " AND d.last_change_time BETWEEN 1 AND ?",
-                new Object[]{period,com.camelgames.doomsdayserver.configs.ConstantConfig.server_id,start*1000L,
-                    start*1000L,start*1000L+999,start*1000L+999},
-                (RowMapper)(rs, i) -> new AcClActivityConf(ActivityBaseConf.snapshot(period,
-                    GameEnums.ActivityType.ConnectLineForActCollections,(int)(rs.getLong(1)/1000),
-                    (int)(rs.getLong(2)/1000),new String(rs.getBytes(3),java.nio.charset.StandardCharsets.UTF_8))));
+    // No inference from the current activity, last-modified timestamp or another participant.
+    private AcClActivityConf originalPeriod(UserAcClTaskAct task) {
+        List<AcClActivityConf> rows = storageManager.getDbTool().getJdbcTemplate().query(
+                "SELECT begin_sec,end_sec,config_xml FROM opening_link_binding WHERE task_id=? AND user_id=?"
+                + " AND activity_id=? AND start_sec=?",
+                new Object[]{task.getId(),task.getUserId(),task.getActId(),task.getStart()},
+                (RowMapper)(rs,i) -> new AcClActivityConf(ActivityBaseConf.snapshot(task.getActId(),
+                    GameEnums.ActivityType.ConnectLineForActCollections,rs.getInt(1),rs.getInt(2),rs.getString(3))));
         return rows.size()==1 ? rows.get(0) : null;
     }
 
+    public AcClActivityConf periodFor(long uid) {
+        AcClActivityConf current = AcClActivityManager.instance.getCurrentConf();
+        if (current == null) return null;
+        UserAcClTaskAct task = getUserConnectLineAct(uid,current);
+        if (AcClActivityManager.instance.getCurrentConf()!=current) return null;
+        if (task==null) return current;
+        AcClActivityConf bound=originalPeriod(task);
+        return open(bound) && stillActive(bound) ? bound : null;
+    }
+
+    private boolean stillActive(AcClActivityConf period) {
+        AcClActivityConf live=AcClActivityManager.instance.getCurrentConf();
+        return open(live) && live.getBase().getId().equals(period.getBase().getId());
+    }
+
+    private JdbcTemplate lockOwner(long uid) {
+        JdbcTemplate jdbc = OpeningEventLedger.transaction(uid);
+        jdbc.queryForLong("SELECT id FROM user_info WHERE id=? FOR UPDATE",new Object[]{uid});
+        return jdbc;
+    }
+
     public void settleExpired(long uid) {
-        JdbcTemplate db = OpeningEventLedger.transaction(uid);
+        JdbcTemplate db = lockOwner(uid);
         List<UserAcClTaskAct> tasks = db.query("SELECT * FROM user_accl_task_act WHERE user_id=? ORDER BY act_id FOR UPDATE",
                 new Object[]{uid}, (RowMapper)(rs, i) -> {
                     UserAcClTaskAct task = new UserAcClTaskAct();
@@ -393,7 +400,7 @@ public class AcClActivityService {
                 });
         for (UserAcClTaskAct task : tasks) {
             long period = task.getActId();
-            AcClActivityConf conf = originalPeriod(period, task.getStart());
+            AcClActivityConf conf = originalPeriod(task);
             if (conf == null || task.getStart() < conf.getBase().getBeginTime()
                     || task.getStart() >= conf.getBase().getEndTime()) {
                 LoggerService.error("Unverified connect period {}", period);
@@ -452,7 +459,7 @@ public class AcClActivityService {
     public void recordTaskProgress(long userId, int type, int addValue) {
 
         LoggerService.debug("act collection connect line add task,uid:{}, type:{}, addV:{}", userId, type, addValue);
-        AcClActivityConf actConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf actConf = periodFor(userId);
         if (actConf == null || !actConf.getBase().isValid()) {
             return;
         }
@@ -616,7 +623,7 @@ public class AcClActivityService {
     }
 
     private UserAcClTaskAct lockTask(long uid, AcClActivityConf conf) {
-        List<UserAcClTaskAct> rows = OpeningEventLedger.transaction(uid).query(
+        List<UserAcClTaskAct> rows = lockOwner(uid).query(
                 "SELECT * FROM user_accl_task_act WHERE user_id=? AND act_id=? FOR UPDATE",
                 new Object[]{uid, conf.getBase().getId()}, (RowMapper) (rs, index) -> {
                     UserAcClTaskAct task = new UserAcClTaskAct();
@@ -656,7 +663,11 @@ public class AcClActivityService {
     }
 
     public List<Reward> takeTaskReward(List<Integer> takeIds, UserInfo user, UserAcClTaskAct userTask, AcClActivityConf actConf) {
-        userTask.setTasks(lockTask(user.getId(), actConf).getTasks());
+        UserAcClTaskAct locked = lockTask(user.getId(),actConf);
+        actConf = originalPeriod(locked);
+        Assertion.isTrue(active(locked,actConf) && stillActive(actConf),
+                RPCErrorType.ErrorDataError, "No verified task period");
+        userTask.setTasks(locked.getTasks());
         Assertion.isTrue(takeIds != null && !takeIds.isEmpty(), RPCErrorType.ErrorDataError, "Missing task");
         List<Integer> userTaskArrs = userTask.getTasks();
 
@@ -709,6 +720,8 @@ public class AcClActivityService {
         UserAcClTaskAct task = lockTask(uid, actConf);
         JdbcTemplate db = OpeningEventLedger.transaction(uid);
         UserAcClLineData line = lockedLine(db, uid, period);
+        actConf = originalPeriod(task);
+        Assertion.isTrue(active(task,actConf) && stillActive(actConf), RPCErrorType.ErrorDataError, "No verified star period");
         AcClProcessConf progress = actConf.getProcessMap().get(starNum);
         Assertion.isTrue(progress != null && starNum > 0 && line != null && active(task, actConf),
                 RPCErrorType.ErrorDataError, "Invalid or expired star tier");

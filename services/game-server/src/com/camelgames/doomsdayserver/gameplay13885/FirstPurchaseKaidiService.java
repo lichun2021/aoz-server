@@ -40,7 +40,7 @@ public class FirstPurchaseKaidiService {
             + " JOIN payment_order p ON p.id=e.order_pk AND p.user_id=e.user_id AND p.gid=e.gid"
             + " WHERE k.user_id=? AND k.buy_status=1 AND p.payment_type=? AND LENGTH(p.source_order_id)>0"
             + " AND ((p.status=2 AND p.payment_channel<>'sandbox' AND p.source<>'sandbox_test')"
-            + " OR (? AND p.status=3 AND p.payment_channel='sandbox' AND p.source='sandbox_test'))";
+            + " OR (p.status=3 AND p.payment_channel='sandbox' AND p.source='sandbox_test'))";
 
     public static class KaidiState {
         public long userId;
@@ -84,7 +84,7 @@ public class FirstPurchaseKaidiService {
                 : GameStorageManager.getInstance().getDbTool().getJdbcTemplate();
         List<Map<String, Object>> rows = db.queryForList("SELECT k.buy_time,k.claimed_mask" + VERIFIED
                 + (lock ? " FOR UPDATE" : ""), new Object[] {KAIDI_NEW_ACTIVITY_ID, KAIDI_NEW_PAY_GID,
-                        userId, PaymentType.KaiDiNew.id(), SandboxPayment13885Service.isEnabled()});
+                        userId, PaymentType.KaiDiNew.id()});
         KaidiState st = new KaidiState();
         st.userId = userId;
         if (rows.size() == 1) {
@@ -173,7 +173,8 @@ public class FirstPurchaseKaidiService {
         if (user == null) {
             return null;
         }
-        if (!SandboxPayment13885Service.isEnabled() || isComplete(user.getId())) return null;
+        KaidiState state = load(user.getId(),false);
+        if ((state.claimedMask & 7)==7 || (state.buyStatus==0 && !SandboxPayment13885Service.isEnabled())) return null;
         ViewFirstPurchasePayment view = new ViewFirstPurchasePayment();
         view.gid = KAIDI_NEW_PAY_GID;
         String ch = PaymentConfManager.instance.getPaymentChannel(user.getLoginChannel());

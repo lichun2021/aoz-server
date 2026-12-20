@@ -324,8 +324,8 @@ public class GameStorageManager {
         } catch (Throwable e) {
             LoggerService.error(Thread.currentThread().getName() + " rollback db failed", e);
         } finally {
-            worldEntityManager.rollback();
-            contextLocal.remove();
+            try { worldEntityManager.rollback(); }
+            finally { contextLocal.remove(); }
         }
     }
 

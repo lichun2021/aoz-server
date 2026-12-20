@@ -26,6 +26,7 @@ import com.camelgames.doomsdayserver.schedule.RefreshHotSaleEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.service.RewardService;
 import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
+import com.camelgames.doomsdayserver.service.activity.OpeningCatalog;
 import com.camelgames.doomsdayserver.service.activity.ActivityManager;
 import com.camelgames.doomsdayserver.utils.RewardUtil;
 import com.camelgames.doomsdayserver.world.WorldUser;
@@ -65,37 +66,21 @@ public class HotSaleManager extends ActivityManager {
     }
 
 
-    private void updateConf() {
-        Map<Long, ActivityBaseConf> activityConfs = Maps.newConcurrentMap();
+    private List<HotSaleConf> currentItems() {
+        OpeningCatalog snapshot = ActivityConfManager.catalog();
+        return snapshot == null ? itemList : snapshot.items();
+    }
 
-        ArrayList<HotSaleConf> itemList = new ArrayList<HotSaleConf>();
-        int timeNow = Time.nowInt();
-        for (ActivityBaseConf activityConf : ActivityConfManager.instance.getActivityConfMap().values()) {
-            if (activityConf.getType() != this.getType() || !activityConf.isEnable() || !activityConf.isVisible()
-                    || activityConf.getStatus() != com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid) {
-                continue;
-            }
-            activityConfs.put(activityConf.getId(), activityConf);
-            Element root = activityConf.getXml().getRootElement().element("shop");
-            Sheet sheet = null;
-            try {
-                sheet = Sheet.create(root);
-            } catch (Exception e) {
-                LoggerService.error(root.asXML(), e);
-            }
-            if (timeNow < activityConf.getBeginTime()) {
-                ScheduleEventManager.instance.submit(new RefreshHotSaleEvent(activityConf.getId(), (activityConf.getBeginTime() - timeNow) * 1000L + 1));
-            } else if (timeNow <= activityConf.getEndTime()) {
-                for (Row row : sheet.rows) {
-                    itemList.add(new HotSaleConf(activityConf.getId(), activityConf.getEndTime(), row));
-                }
-            }
-        }
-        Map<Long, ActivityBaseConf> oldConfs = this.activityConfs;
-        this.activityConfs = activityConfs;
-        this.itemList = itemList;
-        syncView(oldConfs, activityConfs);
+    private Map<Long,ActivityBaseConf> currentSales() {
+        OpeningCatalog snapshot = ActivityConfManager.catalog();
+        return snapshot == null ? activityConfs : snapshot.sales();
+    }
+
+    private void updateConf() {
+        Map<Long,ActivityBaseConf> old = activityConfs;
+        activityConfs = currentSales();
         changed = false;
+        syncView(old, activityConfs);
     }
 
     private void syncView(Map<Long, ActivityBaseConf> oldConfs, Map<Long, ActivityBaseConf> newConfs) {
@@ -168,7 +153,7 @@ public class HotSaleManager extends ActivityManager {
         List<UserHotSaleInfo> items = storageManager.query(UserHotSaleInfo.class, userId);
         if (items.isEmpty()) {
             LoggerService.debug("UserHotSaleInfo data is empty:uid:{}, activityId:{}", userId, activityId);
-            return itemList.size();
+            return currentItems().size();
         }
 
         Map<Integer, UserHotSaleInfo> userHotSaleInfoMap = Maps.newHashMap();
@@ -178,7 +163,7 @@ public class HotSaleManager extends ActivityManager {
 
         int allNum = 0;
         int getedNum = 0;
-        for (HotSaleConf conf : itemList) {
+        for (HotSaleConf conf : currentItems()) {
             UserHotSaleInfo info = userHotSaleInfoMap.get(conf.getItemId());
             if (info != null) {
                 getedNum += info.getBoughtCount();
@@ -193,7 +178,7 @@ public class HotSaleManager extends ActivityManager {
     @Override
     public List<ActivityExhibitionItem> getValidActivityExhibitionItems(GameLanguage language) {
         List<ActivityExhibitionItem> retList = new ArrayList<ActivityExhibitionItem>();
-        for (ActivityBaseConf conf : activityConfs.values()) {
+        for (ActivityBaseConf conf : currentSales().values()) {
             if (conf.isValid() && conf.isVisible()) {
                 ActivityExhibitionItem item = conf.toExhibitonItem(language);
                 if (item != null) {
@@ -207,7 +192,7 @@ public class HotSaleManager extends ActivityManager {
 //    public List<ActivityBaseConf> getTickerConfList(long userId) {
 //        UserInfo user = AccountService.instance.getUserInfo(userId);
 //        List<ActivityBaseConf> list = Lists.newArrayList();
-//        for (ActivityBaseConf conf : activityConfs.values()) {
+//        for (ActivityBaseConf conf : currentSales().values()) {
 //            if (conf.getTickerIds().isEmpty()) {
 //                continue;
 //            }
@@ -222,7 +207,7 @@ public class HotSaleManager extends ActivityManager {
 //    }
 
     public HotSaleConf getConf(long activityId, int itemId) {
-        for (HotSaleConf conf : itemList) {
+        for (HotSaleConf conf : currentItems()) {
             if (conf.getItemId() == itemId && conf.getActivityId() == activityId) {
                 return conf;
             }
@@ -352,7 +337,7 @@ public class HotSaleManager extends ActivityManager {
 
     private boolean active(HotSaleConf conf) {
         if (conf == null || conf.price <= 0 || conf.count <= 0 || conf.expireTime <= Time.nowInt()) return false;
-        ActivityBaseConf act = activityConfs.get(conf.activityId);
+        ActivityBaseConf act = currentSales().get(conf.activityId);
         return act != null && act.isEnable() && act.isVisible() && act.isValid()
                 && act.getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
                 && act.getEndTime() == conf.expireTime;
@@ -364,14 +349,13 @@ public class HotSaleManager extends ActivityManager {
         }
         HotSaleConf conf = getConf(activityId, itemId);
         Assertion.isTrue(active(conf), RPCErrorType.ErrorDataError, "Sale expired");
-        if (buyCount > user.getMojoAndFreeMojo() / (conf.getPrice())) {
-            throw RPCExceptions.error(RPCErrorType.ErrorDataError);
-        }
         if(conf.getSpecialItem() == 1){
             Assertion.isTrue(buyCount == conf.getMaxCount(), RPCErrorType.ErrorDataError, "user %d confid %d special Item max buy cont %d ,try to buy %d",user.getId(), conf.getGid(),conf.getCount(), buyCount);
         }
         org.springframework.jdbc.core.JdbcTemplate jdbc =
                 com.camelgames.doomsdayserver.gameplay13885.OpeningEventLedger.transaction(user.getId());
+        jdbc.queryForLong("SELECT id FROM user_info WHERE id=? FOR UPDATE",new Object[]{user.getId()});
+        Assertion.isTrue(active(conf) && conf==getConf(activityId,itemId),RPCErrorType.ErrorDataError,"Sale changed");
         jdbc.update("INSERT INTO user_hotsale(user_id,activity_id,item_id,gid,level,count,special,bought_count)"
                 + " VALUES(?,?,?,?,?,?,?,0) ON DUPLICATE KEY UPDATE id=id",
                 new Object[]{user.getId(),activityId,itemId,conf.gid,conf.level,conf.count,conf.specialItem});
@@ -380,13 +364,13 @@ public class HotSaleManager extends ActivityManager {
                 + " WHERE user_id=? AND activity_id=? AND item_id=? AND gid=? AND level=? AND bought_count<=?",
                 new Object[]{buyCount,user.getId(),activityId,itemId,conf.gid,conf.level,conf.maxCount-buyCount});
         Assertion.isTrue(reserved == 1 && active(conf), RPCErrorType.ErrorDataError, "Purchase limit");
-        RewardService.getInstance().pay(user, GlobalType.mojo.id(), Math.multiplyExact(conf.price, buyCount));
+        RewardService.getInstance().payHotSale(user, Math.multiplyExact(conf.price, buyCount));
         RewardService.getInstance().giveReward(user, conf.gid, Math.multiplyExact(conf.count, buyCount), conf.level);
     }
 
     public List<ViewHotSaleItem> getUserHotSaleItemViewList(UserInfo user) {
         List<ViewHotSaleItem> ret = new ArrayList<ViewHotSaleItem>();
-        for (HotSaleConf conf : itemList) {
+        for (HotSaleConf conf : currentItems()) {
             if (active(conf)) {
                 ViewHotSaleItem viewItem = new ViewHotSaleItem();
                 viewItem.activityId = conf.activityId;
@@ -409,7 +393,7 @@ public class HotSaleManager extends ActivityManager {
     }
 
     public boolean hasHotSale() {
-        for (ActivityBaseConf conf : activityConfs.values()) {
+        for (ActivityBaseConf conf : currentSales().values()) {
             if (conf.isValid()) {
                 return true;
             }
@@ -423,7 +407,7 @@ public class HotSaleManager extends ActivityManager {
 //        boolean hasEnd = false;
 //        int now = Time.nowInt();
 //        if (this.getType().id() == remindTextConf.getActivityType()) {
-//            for (ActivityBaseConf conf : activityConfs.values()) {
+//            for (ActivityBaseConf conf : currentSales().values()) {
 //                if (conf.isValid()) {
 //                    if (now <= conf.getBeginTime() + remindTextConf.getStartMinute()) {
 //                        hasStart = true;

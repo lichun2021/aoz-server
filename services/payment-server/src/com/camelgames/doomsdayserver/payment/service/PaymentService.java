@@ -223,7 +223,9 @@ public class PaymentService {
             }
             String developerPayload = purchaseMap.get("developerPayload").toString();
 
-            if (!StringUtils.equals(developerPayload, clientGameOrderId)) {
+            if (!StringUtils.equals(developerPayload, clientGameOrderId)
+                    || !sourceOrderId.equals(purchaseMap.get("orderId"))
+                    || !productId.equals(purchaseMap.get("productId"))) {
                 LoggerService.error(
                         "onestore error, developerPayload not equals clientGameOrderId! receiptData = {}, developerPayload = {}, clientGameOrderID={}",
                         receiptData, developerPayload, clientGameOrderId);
@@ -413,7 +415,7 @@ public class PaymentService {
                 } else if (bid == null || !ios_bundle_ids.contains(bid)) {
                     receiptResult.setStatus(payment_failed_status);
                     isFalseOrder = true;
-                } else if (!transactionId.equalsIgnoreCase(transactionInfoGetId)) {
+                } else if (!transactionId.equals(transactionInfoGetId)) {
                     LoggerService.error("has error transactionId id:{},getId:{},user:{}", transactionId, transactionInfoGetId, userId);
                     receiptResult.setStatus(payment_failed_status);
                     isFalseOrder = true;
@@ -1248,44 +1250,96 @@ public class PaymentService {
         dbTool.getJdbcTemplate().update(" update success_record set refund=1, refund_time=? where source_order_id = ? ", new Object[] { System.currentTimeMillis() / 1000, sourceOrderId });
     }
 
-    public int addPaymentSuccessRecordInternal(ViewPaymentResult paymentResult) {
-        if (paymentResult.verifyFundOnly != null) {
-            if (StringUtils.isBlank(paymentResult.sourceOrderId) || StringUtils.isBlank(paymentResult.gameOrderId)
-                    || StringUtils.isBlank(paymentResult.source)) return payment_already_exist_status;
-            List<Map<String,Object>> rows = dbTool.getJdbcTemplate().queryForList(
-                    "SELECT game_order_id,user_id,gid,source,refund FROM success_record WHERE source_order_id=?",
-                    new Object[]{paymentResult.sourceOrderId});
-            if (!rows.isEmpty() || paymentResult.verifyFundOnly) {
-                if (rows.size() != 1) return payment_already_exist_status;
-                Map<String,Object> row = rows.get(0);
-                boolean exact = paymentResult.gameOrderId.equals(row.get("game_order_id"))
-                        && paymentResult.source.equals(row.get("source"))
-                        && paymentResult.userId.longValue() == ((Number)row.get("user_id")).longValue()
-                        && paymentResult.gid.intValue() == ((Number)row.get("gid")).intValue()
-                        && ("0".equals(String.valueOf(row.get("refund"))) || Boolean.FALSE.equals(row.get("refund")));
-                return exact ? payment_success_status : payment_already_exist_status;
-            }
+    private static boolean identifier(String value, int max) {
+        return StringUtils.isNotBlank(value) && value.length() <= max && value.equals(value.trim())
+                && java.nio.charset.StandardCharsets.ISO_8859_1.newEncoder().canEncode(value);
+    }
+
+    // The latin1 prefix index is not a proof of equality. Reject all ambiguous aliases.
+    private List<Map<String,Object>> candidates(String receipt, String order) {
+        return dbTool.getJdbcTemplate().queryForList(
+                "SELECT server_id,payment_channel,source_order_id,game_order_id,user_id,gid,source,refund,free_mojo FROM success_record"
+                + " WHERE source_order_id=? OR game_order_id=? FOR UPDATE", new Object[]{receipt,order});
+    }
+
+    private static String kind(Map<String,Object> row) {
+
+        Object marker=row.get("free_mojo");
+        if (marker==null) return null;
+        int n=((Number)marker).intValue();
+        if ("giftcard".equals(row.get("source"))) return n==-2 ? "gift" : null;
+        if ("sandbox_test".equals(row.get("source"))) return n==-1 ? "local" : null;
+        return n==-1 ? "store-test" : n==-3 ? "gm" : n>=0 ? "store" : null;
+    }
+
+    public void bindReceiptKind(String source, long uid, com.camelgames.messages.view.ViewReceiptResult receipt) {
+        if (receipt==null) return;
+        if (receipt.status!=2) {
+            receipt.purchaseKind=receipt.status==3 ? "store-test" : "store";
+            return;
         }
-        if (!StringUtils.isEmpty(paymentResult.sourceOrderId) && checkPaymentOrderExist(paymentResult.sourceOrderId)) {
-            if (checkPaymentOrderAndUserIdExist(paymentResult.sourceOrderId, paymentResult.userId)) {
-                return payment_already_exist_status;
-            } else {
-                return payment_alread_exist_and_not_the_same_user;
-            }
+        if (!identifier(receipt.sourceOrderId,1000)) { receipt.status=0; return; }
+        List<Map<String,Object>> rows=dbTool.getJdbcTemplate().queryForList(
+                "SELECT source_order_id,game_order_id,source,user_id,refund,free_mojo FROM success_record WHERE source_order_id=?",
+                new Object[]{receipt.sourceOrderId});
+        if (rows.size()!=1) { receipt.status=0; return; }
+        Map<String,Object> row=rows.get(0);
+        if (!receipt.sourceOrderId.equals(row.get("source_order_id")) || !source.equals(row.get("source"))
+                || !Long.valueOf(uid).equals(row.get("user_id")) || !"0".equals(String.valueOf(row.get("refund")))
+                || (!StringUtils.isBlank(receipt.gameOrderId) && !receipt.gameOrderId.equals(row.get("game_order_id")))
+                || !identifier((String)row.get("game_order_id"),45) || kind(row)==null) {
+            receipt.status=0;
+            return;
+        }
+        receipt.gameOrderId=(String)row.get("game_order_id");
+        receipt.purchaseKind=kind(row);
+    }
+
+    public int addPaymentSuccessRecordInternal(ViewPaymentResult paymentResult) {
+        if (paymentResult == null || paymentResult.verifyFundOnly==null
+                || !identifier(paymentResult.sourceOrderId,1000) || !identifier(paymentResult.gameOrderId,45)
+                || !identifier(paymentResult.source,45) || paymentResult.userId==null || paymentResult.userId<=0
+                || paymentResult.gid==null || paymentResult.gid<=0 || paymentResult.freeMojo==null
+                || paymentResult.serverId==null || !identifier(paymentResult.paymentChannel,45)
+                || StringUtils.isBlank(paymentResult.purchaseKind)) return payment_failed_status;
+        Map<String,Object> expected=new java.util.HashMap<>();
+        expected.put("source",paymentResult.source);
+        expected.put("free_mojo",paymentResult.freeMojo);
+        if (!paymentResult.purchaseKind.equals(kind(expected))) return payment_failed_status;
+        // The legacy indexes are non-unique. Use InnoDB next-key locks for this RPC,
+        // including an absent receipt. A deadlock aborts the RPC and the caller retries.
+        javax.sql.DataSource dataSource = dbTool.getJdbcTemplate().getDataSource();
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(dataSource))
+            return payment_failed_status;
+        dbTool.getJdbcTemplate().execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ");
+        int serverId=ConstantConfig.isTestServer(paymentResult.serverId) ? 0 : paymentResult.serverId;
+        List<Map<String,Object>> rows=candidates(paymentResult.sourceOrderId,paymentResult.gameOrderId);
+        if (!rows.isEmpty() || paymentResult.verifyFundOnly) {
+            if (rows.size()!=1) return payment_failed_status;
+            Map<String,Object> row=rows.get(0);
+            boolean exact=Integer.valueOf(serverId).equals(row.get("server_id"))
+                    && paymentResult.paymentChannel.equals(row.get("payment_channel"))
+                    && paymentResult.sourceOrderId.equals(row.get("source_order_id"))
+                    && paymentResult.gameOrderId.equals(row.get("game_order_id"))
+                    && paymentResult.source.equals(row.get("source"))
+                    && paymentResult.userId.equals(row.get("user_id"))
+                    && paymentResult.gid.equals(row.get("gid"))
+                    && paymentResult.purchaseKind.equals(kind(row)) && "0".equals(String.valueOf(row.get("refund")));
+            return exact ? payment_success_status : payment_failed_status;
         } else {
-        	int serverId = paymentResult.serverId;
-            //如果是非0服的支付信息,更新成0服，方便统计日后排除
-            if(ConstantConfig.isTestServer(paymentResult.serverId)) {
-                serverId = 0;
-            }
             dbTool.getJdbcTemplate()
-                    .update(" insert into success_record(server_id,payment_channel,payment_channel_taiqi,source_order_id,game_order_id,gid,amount,user_id,mojo,"
-                            + "free_mojo,total_mojo,total_free_mojo,create_time,user_name,level,city_level,country_code,user_channel,rewards,source,redeem,item_mojo) value (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                            new Object[] { serverId, paymentResult.paymentChannel, paymentResult.paymentChannelTaiqi, paymentResult.sourceOrderId,
+                    .update(" insert into success_record(server_id,payment_channel,source_order_id,game_order_id,gid,amount,user_id,mojo,"
+                            + "free_mojo,total_mojo,total_free_mojo,create_time,user_name,level,city_level,country_code,user_channel,rewards,source,redeem,item_mojo) value (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                            new Object[] { serverId, paymentResult.paymentChannel, paymentResult.sourceOrderId,
                                     paymentResult.gameOrderId, paymentResult.gid, paymentResult.currencyAmount, paymentResult.userId, paymentResult.mojo,
                                     paymentResult.freeMojo, paymentResult.totalMojo, paymentResult.totalFreeMojo, paymentResult.createTime,
                                     paymentResult.userName, paymentResult.level, paymentResult.cityLevel, paymentResult.countryCode, paymentResult.userChannel,
                                     JsonUtils.toString(paymentResult.rewards), paymentResult.source, paymentResult.redeem, paymentResult.itemMojo });
+            // The optional legacy Taiqi extension is absent in payment-server/sql/create.sql.
+            if (StringUtils.isNotBlank(paymentResult.paymentChannelTaiqi)) {
+                dbTool.getJdbcTemplate().update("UPDATE success_record SET payment_channel_taiqi=? WHERE id=LAST_INSERT_ID()",
+                        new Object[]{paymentResult.paymentChannelTaiqi});
+            }
             addPaymentSuccessDevice(paymentResult);
             addFlame(paymentResult);
             TransactionExpire.remove(paymentResult.sourceOrderId);
@@ -1460,7 +1514,6 @@ public class PaymentService {
         } else {
             GooglePayInfoConf info = GooglePayInfoConf.getPayInfo(userChannel);
             if (info != null) {
-                LoggerService.debug("find pay config!channel={}, securityKey={}", userChannel, info.getSecurity3vKey());
                 PublicKey key = Security.generatePublicKey(info.getSecurity3vKey());
                 return Security3v.verifyPurchase(key, originalJson, signature);
             } else {
@@ -1885,6 +1938,10 @@ public class PaymentService {
         }
     }
 
+    protected RPCDouyinPaymentReceipt.Response sendDouyin(UserData userData, RPCDouyinPaymentReceipt.Request request) throws Exception {
+        return ServerUtility.call(userData.serverHost + ":" + userData.httpPort,request,RPCDouyinPaymentReceipt.Response.class);
+    }
+
     public String douyinPayToGameServer(DouyinPaymentOrder order) {
         UserData userData = PaymentService.instance.getUserInfo(Long.valueOf(order.extra));
         if (userData == null) {
@@ -1901,7 +1958,7 @@ public class PaymentService {
         request.currencyAmount = order.orderAmount / 100.0d;
         request.sandBox = !order.isOnline;
         try {
-            RPCDouyinPaymentReceipt.Response response = ServerUtility.call(userData.serverHost + ":" + userData.httpPort, request, RPCDouyinPaymentReceipt.Response.class);
+            RPCDouyinPaymentReceipt.Response response = sendDouyin(userData,request);
             LoggerService.debug("douyin payment from server server=" + userData.serverId + ",url=" + userData.serverHost + ":" + userData.httpPort + " user=" + userData.id
                     + "result:" + response);
             if(response == null) {
@@ -1913,7 +1970,7 @@ public class PaymentService {
                         + userData.id + " result ="+response);
                 return "FAIL";
             } else {
-                if (response.status == 1 || response.status == 2) {
+                if (response.status == 1) {
                     LoggerService.debug("douyin payment from server server=" + userData.serverId + ",url=" + userData.serverHost + ":" + userData.httpPort + " user="
                             + userData.id + " result ="+response.status+" success");
                     return "SUCCESS";
@@ -1964,7 +2021,7 @@ public class PaymentService {
                 LoggerService.error("camel payment from server server=" + userData.serverId + ",url=" + userData.serverHost + ":" + userData.httpPort + " user=" + userData.id + " result ="+response);
                 return CamelOrderStatus.NOTIFICATION_SERVER_ERROR;   
             } else {
-                if (response.status == 1 || response.status == 2) {
+                if (response.status == 1) {
                     LoggerService.debug("camel payment from server server=" + userData.serverId + ",url=" + userData.serverHost + ":" + userData.httpPort + " user=" + userData.id + " result ="+response.status+" success");
                     return CamelOrderStatus.SUCCESS;
                 } else {

@@ -1,32 +1,104 @@
--- Run with an audited SELECT-only account. Exports internal row IDs, no channel receipt data.
+-- MySQL 8. Run with SELECT-only grants. Never infer a purchase from a flag or a PID.
 START TRANSACTION READ ONLY;
-SELECT k.user_id,k.buy_status,k.claimed_mask,
-       CASE WHEN COUNT(p.id)=1 AND MAX(p.status)=2 THEN 'preserve-evidence'
-            WHEN MAX(p.status)=3 THEN 'review-sandbox' ELSE 'review-unverified-flag' END AS disposition
-FROM user_first_purchase_kaidi k
-LEFT JOIN opening_event_order e ON e.user_id=k.user_id AND e.activity_id=9100030 AND e.paid_at IS NOT NULL
-LEFT JOIN payment_order p ON p.id=e.order_pk AND p.user_id=k.user_id AND p.payment_type=133
- AND e.paid_at DIV 1000=k.buy_time AND p.gid=e.gid AND p.gid=10001 AND p.status IN (2,3) AND LENGTH(p.source_order_id)>0
-WHERE k.buy_status<>0 OR k.claimed_mask<>0
-GROUP BY k.user_id,k.buy_status,k.claimed_mask;
 
-SELECT f.id,f.user_id,f.activity_id,f.gid,f.levels,
-       CASE WHEN COUNT(p.id)=1 AND MAX(p.status)=2 THEN 'preserve-evidence'
-            WHEN MAX(p.status)=3 THEN 'review-sandbox' ELSE 'review-ambiguous' END AS disposition
-FROM user_open_fund_activity f
-LEFT JOIN payment_record r ON r.user_id=f.user_id AND r.gid=f.gid AND r.package_activity=f.activity_id
-LEFT JOIN payment_order p ON p.user_id=f.user_id AND p.gid=f.gid AND p.order_id=r.game_order_id
- AND p.payment_type=3 AND p.status IN (2,3,-3)
-WHERE f.gid>0 OR LENGTH(f.levels)>0
-GROUP BY f.id,f.user_id,f.activity_id,f.gid,f.levels;
+WITH owners AS (
+    SELECT user_id FROM user_first_purchase_kaidi WHERE buy_status<>0 OR claimed_mask<>0 OR buy_time<>0
+    UNION SELECT user_id FROM payment_order WHERE (payment_type=133 OR gid=10001) AND status<>0
+    UNION SELECT user_id FROM opening_event_order WHERE activity_id=9100030 AND paid_at IS NOT NULL
+    UNION SELECT user_id FROM opening_event_claim WHERE activity_id=9100030
+    UNION SELECT user_id FROM payment_record WHERE type=133 OR gid=10001
+)
+SELECT o.user_id,k.buy_status,k.claimed_mask,
+    CASE WHEN k.buy_status=1 AND k.buy_time>0 AND k.claimed_mask BETWEEN 1 AND 7 AND (k.claimed_mask & 1)=1
+      AND (SELECT COUNT(*) FROM payment_order x WHERE x.user_id=o.user_id AND (x.payment_type=133 OR x.gid=10001) AND x.status<>0)=1
+      AND EXISTS (
+        SELECT 1 FROM opening_event_order e JOIN payment_order p ON p.id=e.order_pk
+        WHERE e.user_id=o.user_id AND e.activity_id=9100030 AND e.gid=10001 AND e.paid_at DIV 1000=k.buy_time
+          AND p.user_id=e.user_id AND p.gid=e.gid AND p.payment_type=133 AND LENGTH(TRIM(p.order_id))>0
+          AND LENGTH(TRIM(p.source))>0 AND LENGTH(TRIM(p.source_order_id))>0
+          AND (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id)=1
+          AND (SELECT COUNT(*) FROM payment_order x WHERE x.source_order_id=p.source_order_id)=1
+          AND p.status=2 AND p.source NOT IN ('sandbox_test','giftcard') AND p.payment_channel<>'sandbox'
+          AND LENGTH(TRIM(p.payment_channel))>0
+          AND (SELECT COUNT(*) FROM payment_record r WHERE r.user_id=p.user_id AND (r.type=133 OR r.gid=10001))=1
+          AND EXISTS(SELECT 1 FROM payment_record r WHERE r.user_id=p.user_id AND r.gid=p.gid AND r.type=133
+              AND BINARY r.game_order_id=BINARY p.order_id AND BINARY r.source=BINARY p.source
+              AND BINARY r.source_order_id=BINARY p.source_order_id))
+      AND NOT EXISTS(SELECT 1 FROM opening_event_claim c WHERE c.user_id=o.user_id AND c.activity_id=9100030
+            AND (c.reward_kind<>'day' OR c.tier NOT BETWEEN 1 AND 3 OR (k.claimed_mask & (1 << (c.tier-1)))=0))
+    THEN 'preserve-evidence' ELSE 'review-unverified-flag' END AS disposition
+FROM owners o LEFT JOIN user_first_purchase_kaidi k ON k.user_id=o.user_id;
 
-SELECT p.id,p.user_id,p.gid,p.payment_type,p.status,'review-unbound' AS disposition
-FROM payment_order p LEFT JOIN opening_event_order e
- ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid
-WHERE (p.payment_type IN (3,133) OR p.gid=10001)
- AND (e.order_pk IS NULL OR (p.status IN (2,3,-3) AND e.paid_at IS NULL));
-SELECT p.id,p.user_id,p.gid,p.status,'review-ambiguous-order-number' AS disposition
-FROM payment_order p JOIN (SELECT order_id FROM payment_order WHERE order_id IS NOT NULL
-GROUP BY order_id HAVING COUNT(*)>1) d ON d.order_id=p.order_id
-WHERE p.payment_type IN (3,133) OR p.gid=10001;
+-- One disposition per owner and period. Unresolved paid orders taint all candidates for this owner.
+WITH keys_to_check AS (
+    SELECT user_id,activity_id FROM user_open_fund_activity WHERE gid<>0 OR LENGTH(levels)>0
+    UNION SELECT user_id,activity_id FROM opening_event_order WHERE activity_id<>9100030 AND paid_at IS NOT NULL
+    UNION SELECT user_id,activity_id FROM opening_fund_terms WHERE purchase_kind IS NOT NULL
+    UNION SELECT user_id,activity_id FROM opening_event_claim WHERE reward_kind='fund'
+    UNION SELECT user_id,COALESCE(package_activity,0) FROM payment_record WHERE type=3
+    UNION SELECT p.user_id,COALESCE(e.activity_id,0) FROM payment_order p
+      LEFT JOIN opening_event_order e ON e.order_pk=p.id WHERE p.payment_type=3 AND p.status<>0
+), receipts AS (
+    SELECT p.user_id,p.gid,e.activity_id,p.id
+    FROM payment_order p JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid
+    JOIN opening_fund_receipt f ON f.order_pk=p.id AND f.source_order=BINARY p.source_order_id AND BINARY f.source=BINARY p.source
+    JOIN opening_channel_receipt h ON h.order_pk=p.id AND h.source_order=BINARY p.source_order_id AND h.source=BINARY p.source
+    JOIN opening_fund_terms t ON t.order_pk=p.id AND t.user_id=p.user_id AND t.activity_id=e.activity_id
+    JOIN payment_record r ON r.user_id=p.user_id AND r.gid=p.gid AND r.package_activity=e.activity_id
+      AND BINARY r.game_order_id=BINARY p.order_id AND BINARY r.source=BINARY p.source AND BINARY r.source_order_id=BINARY p.source_order_id
+    WHERE e.paid_at>0 AND e.activity_id>0 AND p.payment_type=3 AND r.type=3 AND p.gid>0
+      AND p.create_time>=1000*t.begin_sec AND p.create_time<1000*t.end_sec
+      AND LENGTH(TRIM(p.order_id))>0 AND LENGTH(TRIM(p.source_order_id))>0 AND LENGTH(TRIM(p.source))>0
+      AND (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id)=1
+      AND (SELECT COUNT(*) FROM payment_order x WHERE x.source_order_id=p.source_order_id)=1
+      AND (SELECT COUNT(*) FROM payment_record x WHERE x.game_order_id=p.order_id)=1
+      AND ((p.status=2 AND p.source NOT IN ('sandbox_test','giftcard') AND t.purchase_kind='store')
+        OR (p.status=3 AND BINARY p.source='giftcard' AND t.purchase_kind='gift'))
+)
+SELECT k.user_id,k.activity_id,a.gid,a.levels,
+  CASE WHEN a.gid>0 AND k.activity_id>0
+    AND (SELECT COUNT(*) FROM receipts r WHERE r.user_id=k.user_id AND r.activity_id=k.activity_id AND r.gid=a.gid)=1
+    AND NOT EXISTS (SELECT 1 FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id
+      WHERE p.user_id=k.user_id AND p.payment_type=3 AND p.status<>0
+      AND (COALESCE(e.activity_id,0)=0 OR e.user_id<>p.user_id OR e.gid<>p.gid
+        OR (e.activity_id=k.activity_id AND NOT EXISTS(SELECT 1 FROM receipts r WHERE r.id=p.id))))
+    AND NOT EXISTS (SELECT 1 FROM payment_record r WHERE r.user_id=k.user_id AND r.type=3 AND COALESCE(r.package_activity,0)=0)
+    AND (SELECT COUNT(*) FROM payment_record r WHERE r.user_id=k.user_id AND r.type=3 AND r.package_activity=k.activity_id)=1
+    AND (COALESCE(a.levels,'')='' OR a.levels REGEXP '^[1-9][0-9]*(,[1-9][0-9]*)*$')
+    AND (SELECT COUNT(*) FROM opening_event_claim c WHERE c.user_id=k.user_id AND c.activity_id=k.activity_id AND c.reward_kind='fund')
+      =IF(COALESCE(a.levels,'')='',0,1+LENGTH(a.levels)-LENGTH(REPLACE(a.levels,',','')))
+    AND NOT EXISTS (SELECT 1 FROM opening_event_claim c WHERE c.user_id=k.user_id AND c.activity_id=k.activity_id
+        AND c.reward_kind='fund' AND COALESCE(FIND_IN_SET(c.tier,a.levels),0)=0)
+  THEN 'preserve-evidence' ELSE 'review-ambiguous' END AS disposition
+FROM keys_to_check k LEFT JOIN user_open_fund_activity a ON a.user_id=k.user_id AND a.activity_id=k.activity_id;
+
+SELECT p.id,p.user_id,p.gid,p.status,'review-unbound' AS disposition
+FROM payment_order p LEFT JOIN opening_event_order e ON e.order_pk=p.id AND e.user_id=p.user_id AND e.gid=p.gid
+WHERE (p.payment_type IN (3,133) OR p.gid=10001) AND (e.order_pk IS NULL OR ((p.status=0)<>(e.paid_at IS NULL))
+    OR (SELECT COUNT(*) FROM payment_order x WHERE x.order_id=p.order_id)<>1);
+WITH refs AS (
+    SELECT order_pk FROM opening_event_order UNION SELECT order_pk FROM opening_fund_terms
+    UNION SELECT order_pk FROM opening_fund_receipt UNION SELECT order_pk FROM opening_channel_receipt
+)
+SELECT b.order_pk,'review-orphan-binding' AS disposition FROM refs b
+LEFT JOIN payment_order p ON p.id=b.order_pk LEFT JOIN opening_event_order e ON e.order_pk=b.order_pk
+LEFT JOIN opening_fund_terms t ON t.order_pk=b.order_pk LEFT JOIN opening_fund_receipt f ON f.order_pk=b.order_pk
+WHERE p.id IS NULL OR ((p.payment_type IN (3,133) OR e.order_pk IS NOT NULL OR t.order_pk IS NOT NULL OR f.order_pk IS NOT NULL)
+ AND (e.order_pk IS NULL OR e.gid<>p.gid OR e.user_id<>p.user_id OR (t.order_pk IS NOT NULL AND (t.activity_id<>e.activity_id OR t.user_id<>p.user_id))
+ OR (f.order_pk IS NOT NULL AND (p.payment_type<>3 OR e.paid_at IS NULL OR NOT (f.source_order<=>BINARY p.source_order_id)))));
+-- Verify orphan / multiple candidates even if the user entitlement never materialized.
+SELECT r.id,r.user_id,r.gid,COUNT(p.id) AS candidate_orders,'review-unmatched-record' AS disposition
+FROM payment_record r LEFT JOIN payment_order p ON p.order_id=r.game_order_id
+WHERE r.type IN (3,133) OR r.gid=10001
+GROUP BY r.id,r.user_id,r.gid
+HAVING COUNT(p.id)<>1 OR SUM(IF(p.user_id=r.user_id AND p.gid=r.gid AND p.payment_type=r.type
+    AND BINARY p.order_id=BINARY r.game_order_id AND BINARY p.source=BINARY r.source
+    AND BINARY p.source_order_id=BINARY r.source_order_id AND p.status IN (2,3,-3),1,0))<>1;
+
+SELECT b.task_id,b.user_id,b.activity_id,'review-unverified-task' AS disposition
+FROM opening_link_binding b LEFT JOIN user_accl_task_act t ON t.id=b.task_id
+WHERE t.id IS NULL OR t.user_id<>b.user_id OR t.act_id<>b.activity_id OR t.start<>b.start_sec
+UNION ALL
+SELECT t.id,t.user_id,t.act_id,'review-unbound-task' FROM user_accl_task_act t
+LEFT JOIN opening_link_binding b ON b.task_id=t.id WHERE b.task_id IS NULL;
 ROLLBACK;

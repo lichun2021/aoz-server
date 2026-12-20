@@ -36,7 +36,7 @@ public class AcClLineHandler {
         UserInfo user = context.getUser();
        RPCAcQueryConnectPanel.Response resp = new RPCAcQueryConnectPanel.Response();
 
-       AcClActivityConf actConf = AcClActivityManager.instance.getCurrentConf();
+       AcClActivityConf actConf = AcClActivityService.instance.periodFor(user.getId());
 
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d , act collection connect line act conf error", user.getId());
 
@@ -120,7 +120,7 @@ public class AcClLineHandler {
     @RPCMethodAnnotation
     public RPCAcTakeConnectTaskRwd.Response takeTaskRwd(RequestContext context, RPCAcTakeConnectTaskRwd.Request request) {
         UserInfo user = context.getUser();
-        AcClActivityConf actConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf actConf = AcClActivityService.instance.periodFor(user.getId());
 
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d takeTaskRwd, act collection connect line act conf error", user.getId());
 
@@ -143,7 +143,7 @@ public class AcClLineHandler {
     @RPCMethodAnnotation
     public RPCAcTakeConnectStarRwd.Response takeStarRwd(RequestContext context, RPCAcTakeConnectStarRwd.Request request) {
         UserInfo user = context.getUser();
-        AcClActivityConf actConf = AcClActivityManager.instance.getCurrentConf();
+        AcClActivityConf actConf = AcClActivityService.instance.periodFor(user.getId());
 
         Assertion.isTrue(actConf != null, RPCErrorType.ErrorDataError, "user %d takeTaskRwd, act collection connect line act conf error", user.getId());
 

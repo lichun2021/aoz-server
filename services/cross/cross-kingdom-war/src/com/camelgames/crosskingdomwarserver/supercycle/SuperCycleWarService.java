@@ -48,22 +48,20 @@ public class SuperCycleWarService {
     }
 
     // 参考:svn://192.160.1.200/usa_slg/server/SLGServer1.0.1/辅助文档/时空-无主之地周期计算.xlsx
+    static long nextWeek(long now) {
+        long first = SuperCycleService.getSuperCycleInitTime();
+        long stride = Time.Week * 2L;
+        return now < first ? first : first + ((now-first)/stride+1)*stride;
+    }
+
     public void checkWar(SuperCycleActivityConf actConf, List<Integer> realms) {
         long now = Time.nowLong();
-        for (int loop = 0; loop <= Integer.MAX_VALUE; loop++) {
-            long weekStartTime = SuperCycleService.getSuperCycleInitTime() + Time.Week * 2 * loop;
-            boolean valid = weekStartTime - 2 * Time.Day + Time.Hour * 2 <= now && now < weekStartTime;
-            if (valid) {
-                if (actConf.getBase().isEnable() && actConf.getBase().isVisible() && actConf.getBase().isValid()
-                        && actConf.getBase().getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
-                        && weekStartTime + Time.Week <= actConf.getBase().getEndTime()*1000L) {
-                    checkWar(actConf, weekStartTime, realms);
-                }
-                break;
-            }
-            if (weekStartTime >= Time.nowLong()) {
-                break;
-            }
+        long week = nextWeek(now);
+        if (week - 2 * Time.Day + Time.Hour * 2 <= now && actConf.getBase().isEnable()
+                && actConf.getBase().isVisible() && week >= actConf.getBase().getBeginTime()*1000L
+                && actConf.getBase().getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
+                && week + Time.Week <= actConf.getBase().getEndTime()*1000L) {
+            checkWar(actConf, week, realms);
         }
     }
 

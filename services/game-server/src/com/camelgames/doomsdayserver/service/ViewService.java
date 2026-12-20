@@ -2423,8 +2423,12 @@ public class ViewService {
             viewMessage.wechatPay = WeChatPayService.instance.isOpenWechatPay() ? 1 : 0;
             viewMessage.monthCard = FadeCardService.instance.getAllMonthCards(user);
             viewMessage.fundCard = PaymentService.instance.createFundCardView(user);
-            viewMessage.firstPurchasePayment = com.camelgames.doomsdayserver.gameplay13885.FirstPurchaseKaidiService.instance
-                    .buildFirstPurchasePaymentView(user);
+            try {
+                viewMessage.firstPurchasePayment = com.camelgames.doomsdayserver.gameplay13885.FirstPurchaseKaidiService.instance
+                        .buildFirstPurchasePaymentView(user);
+            } catch (RuntimeException failure) {
+                LoggerService.error("Optional first purchase view unavailable");
+            }
             viewMessage.battlePassCard = PaymentService.instance.createBattlePassCardView(user);
             viewMessage.newBattlePassCard = PaymentService.instance.createNewBattlePassCardView(user);
             viewMessage.viewHandOfMidasBuyItems = DungeonExplorerActivityManager.instance.getViewsForBuyWhenLogin(user);

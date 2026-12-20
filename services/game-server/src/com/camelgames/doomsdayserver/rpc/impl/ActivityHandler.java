@@ -763,7 +763,7 @@ public class ActivityHandler {
         UserOpenFundActivity fund = OpenFundActivityService.instance.available(user);
         Assertion.notNull(fund, RPCErrorType.ErrorDataError, "Fund unavailable");
 
-        OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActById(fund.getActivityId());
+        OpenFundActivityConf currentAct = OpenFundActivityService.instance.terms(user.getId());
         Assertion.notNull(currentAct, RPCErrorType.ErrorActivityNoExists, "user %d has no fund activity %d", user.getId(), fund.getActivityId());
 
         int cityLevel = CityService.instance.getCityLevel(user.getId());
@@ -794,7 +794,7 @@ public class ActivityHandler {
         UserInfo user = context.getUser();
 
         UserOpenFundActivity fund = OpenFundActivityService.instance.claim(user, request == null ? null : request.level);
-        OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActById(fund.getActivityId());
+        OpenFundActivityConf currentAct = OpenFundActivityService.instance.terms(user.getId());
         CommonResponse.getUpdate(user.getId()).actTips = ActivityTipService.getTips(user.getId());
 
         boolean allFinish = true;

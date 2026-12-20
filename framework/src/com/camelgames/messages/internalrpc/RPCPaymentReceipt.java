@@ -6,8 +6,11 @@ import com.camelgames.messages.view.ViewReceiptResult;
 import com.camelgames.rpc.RPCAction;
 
 public class RPCPaymentReceipt {
+    public static final int VERSION = 4;
     @MessageAction(action = RPCAction.paymentReceipt)
     public static class Request extends BaseRequestMessage {
+        @MessageField(name = "payment_version")
+        public Integer paymentVersion;
         @MessageField(name = "receipt")
         public String receipt;
         @MessageField(name = "source")
@@ -34,6 +37,8 @@ public class RPCPaymentReceipt {
 
     @MessageAction(action = RPCAction.paymentReceipt)
     public static class Response extends BaseResponseMessage {
+        @MessageField(name = "payment_version")
+        public Integer paymentVersion;
         @MessageField(name = "result")
         public ViewReceiptResult result;
     }

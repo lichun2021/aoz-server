@@ -97,6 +97,10 @@ public class WorldEntityManager {
 
     public void rollback() {
         RequestContext context = contextLocal.get();
+        if (context == null || context.getWorldEntityCache() == null) {
+            contextLocal.remove(); // JDBC begin can fail before world.begin
+            return;
+        }
         LinkedHashMap<String, WorldEntity> cache = context.getWorldEntityCache();
         List<String> keys = new ArrayList<String>(cache.keySet());
         Collections.reverse(keys);

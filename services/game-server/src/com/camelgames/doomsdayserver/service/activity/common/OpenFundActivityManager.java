@@ -2,6 +2,8 @@ package com.camelgames.doomsdayserver.service.activity.common;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
+import com.camelgames.doomsdayserver.service.activity.OpeningCatalog;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.camelgames.doomsdayserver.GameEnums;
@@ -29,6 +31,11 @@ public class OpenFundActivityManager extends ActivityManager {
 
     public OpenFundActivityManager() {
         instance = this;
+    }
+
+    private List<OpenFundActivityConf> currentList() {
+        OpeningCatalog current = ActivityConfManager.catalog();
+        return current == null ? activityList : current.funds();
     }
 
     protected CopyOnWriteArrayList<OpenFundActivityConf> activityList = new CopyOnWriteArrayList<OpenFundActivityConf>();
@@ -96,7 +103,7 @@ public class OpenFundActivityManager extends ActivityManager {
     }
     public OpenFundActivityConf getCurrConf() {
         OpenFundActivityConf active = null;
-        for (OpenFundActivityConf conf : activityList) {
+        for (OpenFundActivityConf conf : currentList()) {
             if (conf.getBase().isEnable() && conf.getBase().getStatus() == GameEnums.ActivityStatus.Valid
                     && conf.getBase().isValid() && Time.nowLong() < conf.getBase().getEndTime() * 1000L) {
                 if (active != null) return null;
@@ -124,7 +131,7 @@ public class OpenFundActivityManager extends ActivityManager {
     }
 
     public OpenFundActivityConf getActById(long id) {
-        for (OpenFundActivityConf act : activityList) {
+        for (OpenFundActivityConf act : currentList()) {
             if (act.getId() == id) {
                 return act;
             }
@@ -137,7 +144,7 @@ public class OpenFundActivityManager extends ActivityManager {
         if (fund == null) {
             return null;
         }
-        OpenFundActivityConf act = this.getActById(fund.getActivityId());
+        OpenFundActivityConf act = OpenFundActivityService.instance.terms(user.getId());
         if (act == null) {
             //LoggerService.debug("XXXXXY OpenFundActivityConf is null:{}-{}-fundId:{}", user.getId(), user.getName(), fund.getActivityId());
             return null;

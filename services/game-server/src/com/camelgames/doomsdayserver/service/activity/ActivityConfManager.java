@@ -46,7 +46,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ActivityConfManager {
 
     public static ActivityConfManager instance;
-    private ConcurrentHashMap<Long, ActivityBaseConf> allConfMap = new ConcurrentHashMap<Long, ActivityBaseConf>(); // 所有活动集合
+    private volatile OpeningCatalog published = new OpeningCatalog(new ConcurrentHashMap<Long, ActivityBaseConf>());
+
+    public static OpeningCatalog catalog() {
+        return instance == null ? null : instance.published;
+    }
     private ConcurrentHashMap<ActivityType, ActivityManager> managerMap;
     private ConcurrentHashMap<Integer, Integer> weightMap = new ConcurrentHashMap<Integer, Integer>(); //所有活动展示排序权重
     private JdbcDBTool dbTool = GameStorageManager.getInstance().getActivityDBTool();
@@ -78,7 +82,7 @@ public class ActivityConfManager {
     }
 
     public Map<Long, ActivityBaseConf> getActivityConfMap() {
-        return this.allConfMap;
+        return this.published.all;
     }
 
     /***************************************************************
@@ -97,13 +101,16 @@ public class ActivityConfManager {
      * 加载所有活动
      ***/
     @SuppressWarnings("unchecked")
-    public void loadAllActivity() {
+    public synchronized void loadAllActivity() {
         loadServerLoopOpenTime(ConstantConfig.server_id);
         loadServerLoopCloseTime(ConstantConfig.server_id);
         JdbcDBTool dbTool = GameStorageManager.getInstance().getActivityDBTool();
-        String sql = "select * from activity act,activity_server server  where server.server_id =? and server.activity_id=act.id and act.scrap = 0"
-                + " AND (act.type NOT IN (1021,1032,1087,3035) OR (server.enable=1 AND act.status=1 AND act.visible=1"
-                + " AND EXISTS(SELECT 1 FROM activity_data d WHERE d.activity_id=act.id AND d.enable=1)))";
+        String sql = "SELECT act.*,server.enable, d.enable AS data_enabled,d.xml_data AS opening_xml "
+                + "FROM activity act JOIN activity_server server ON server.activity_id=act.id "
+                + "LEFT JOIN activity_data d ON d.activity_id=act.id AND act.type IN (1021,1032,1087,3035) "
+                + "WHERE server.server_id=? AND act.scrap=0";
+        OpeningCatalog previous = published;
+        ConcurrentHashMap<Long,ActivityBaseConf> allConfMap = previous.all;
         List<ActivityBaseConf> list = (List<ActivityBaseConf>) dbTool.getJdbcTemplate().query(sql, new Object[]{ConstantConfig.server_id},
                 new ResultSetExtractor() {
 
@@ -116,6 +123,12 @@ public class ActivityConfManager {
                             ActivityBaseConf conf = new ActivityBaseConf();
                             try {
                                 conf.processRow(rs);
+                                if (OpeningCatalog.managed(conf.getType())) {
+                                    if (!conf.isEnable() || !conf.isVisible() || !rs.getBoolean("data_enabled")
+                                            || conf.getStatus() != ActivityStatus.Valid) continue;
+                                    conf.setXml(DocumentHelper.parseText(new String(rs.getBytes("opening_xml"),"UTF-8")));
+                                    conf.initBaseInfo();
+                                }
                             } catch (ActivityTypeException e) {
                                 int activityType = rs.getInt("type");
                                 LoggerService.error("load activity error, id={}, can not find activityType={}", id, activityType);
@@ -134,8 +147,17 @@ public class ActivityConfManager {
                 });
 
         ConcurrentHashMap<Long, ActivityBaseConf> newAllMap = new ConcurrentHashMap<Long, ActivityBaseConf>();
+        OpeningCatalog next = new OpeningCatalog(newAllMap);
         for (int i = 0; i < list.size(); i++) {
             ActivityBaseConf newConf = list.get(i);
+            if (OpeningCatalog.managed(newConf.getType())) {
+                try {
+                    next.add(newConf);
+                } catch (RuntimeException badConfig) {
+                    changeActivityDebugStatus(newConf.getId(), "Rejected opening configuration", badConfig);
+                }
+                continue;
+            }
             // 无效的移除，
             if (newConf.getStatus() == ActivityStatus.Invalid || !newConf.isEnable()) {
                 deleteToManagers(newConf.getType(), newConf);
@@ -172,8 +194,12 @@ public class ActivityConfManager {
                 }
             }
         }
-        this.allConfMap = newAllMap;
-        LoggerService.debug("load all activity finished size=" + allConfMap.size());
+        // All four managers read from this one publication, even if a row disappeared.
+        published = next;
+        if (com.camelgames.doomsdayserver.service.activity.common.HotSaleManager.instance != null) {
+            com.camelgames.doomsdayserver.service.activity.common.HotSaleManager.instance.forceUpdate();
+        }
+        LoggerService.debug("load all activity finished size=" + published.all.size());
         calActivityVersion();
         loadWelfares();
         loadActivityWeight();
@@ -206,7 +232,7 @@ public class ActivityConfManager {
 
     private void calActivityVersion() {
         List<ActivityBaseConf> list = new ArrayList<ActivityBaseConf>();
-        list.addAll(allConfMap.values());
+        list.addAll(published.all.values());
         Collections.sort(list, new Comparator<ActivityBaseConf>() {
             @Override
             public int compare(ActivityBaseConf o1, ActivityBaseConf o2) {
@@ -364,11 +390,11 @@ public class ActivityConfManager {
     }
 
     public ActivityBaseConf getActivityBaseConf(long id) {
-        return allConfMap.get(id);
+        return published.all.get(id);
     }
 
     public boolean isRecommend(long id) {
-        ActivityBaseConf conf = allConfMap.get(id);
+        ActivityBaseConf conf = published.all.get(id);
         return conf != null && conf.isRecommend();
     }
 
@@ -534,7 +560,7 @@ public class ActivityConfManager {
 
     public List<ActivityBaseConf> getAllActivityBaseConf() {
         List<ActivityBaseConf> list = new ArrayList<ActivityBaseConf>();
-        list.addAll(this.allConfMap.values());
+        list.addAll(this.published.all.values());
         return list;
     }
 

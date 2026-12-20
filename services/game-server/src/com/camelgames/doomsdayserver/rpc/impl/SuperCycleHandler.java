@@ -74,12 +74,19 @@ public class SuperCycleHandler {
     @RPCMethodAnnotation
     public RPCQuerySuperCycleInfo.Response querySuperCycleInfo(RequestContext context, RPCQuerySuperCycleInfo.Request request) {
         UserInfo user = context.getUser();
+        SuperCycleWar curWar = SuperCycleService.instance.getCurrentWar();
+        SuperCycleWar nextWar = SuperCycleService.instance.getNextWar();
+        if (curWar == null && nextWar == null) {
+            SuperCycleWar previous = SuperCycleService.instance.getPreWeekWar();
+            if (previous != null && previous.periodConfig() != null) {
+                RPCQuerySuperCycleInfo.Response review = querySuperCycleInfoEndView(user,Time.nowLong(),previous);
+                if (review != null) return review;
+            }
+        }
         SuperCycleActivityConf conf = SuperCycleActivityManager.instance.getCurAct();
         Assertion.notNull(conf, RPCErrorType.ErrorActivityNoExists, "No active cycle");
         SuperCycleTime sct = SuperCycleService.instance.getCycleTime();
         Assertion.isTrue(sct != null && sct.getNextTime() > 0, RPCErrorType.ErrorDataError, "Missing cycle time");
-        SuperCycleWar curWar = SuperCycleService.instance.getCurrentWar();
-        SuperCycleWar nextWar = SuperCycleService.instance.getNextWar();
         if (curWar != null) {
             Assertion.isTrue(curWar.getCurType() != null && curWar.getCurStageInterval() != null,
                     RPCErrorType.ErrorDataError, "No active cycle stage");
@@ -235,12 +242,6 @@ public class SuperCycleHandler {
             }
         }
 
-        if (nextWar == null && curWar == null) {
-            RPCQuerySuperCycleInfo.Response endViewResponse = querySuperCycleInfoEndView(user, now, conf);
-            if (endViewResponse != null) {
-                return endViewResponse;
-            }
-        }
         SuperCycleWar previousWar = SuperCycleService.instance.getPreviousWar();
         if (curWar == null && previousWar != null) {
             List<ViewUserSimple> list = this.getTopUserList(previousWar.getId(), "total_score", 1);
@@ -271,15 +272,12 @@ public class SuperCycleHandler {
      * @param user
      * @return
      */
-    private RPCQuerySuperCycleInfo.Response querySuperCycleInfoEndView(UserInfo user, long timeNow, SuperCycleActivityConf conf) {
+    private RPCQuerySuperCycleInfo.Response querySuperCycleInfoEndView(UserInfo user, long timeNow, SuperCycleWar preWar) {
+        SuperCycleActivityConf conf = preWar.periodConfig();
         long weekStartTime = Time.mondayOfCurrentWeek(timeNow);
         int finishViewDay = SystemConfigService.instance.getSuperCycleFinishViewDay();
         long finishViewEndTime = weekStartTime + finishViewDay * Time.Day;
         if (timeNow > finishViewEndTime) {
-            return null;
-        }
-        SuperCycleWar preWar = SuperCycleService.instance.getPreWeekWar();
-        if (preWar == null) {
             return null;
         }
         RPCQuerySuperCycleInfo.Response resp = new RPCQuerySuperCycleInfo.Response();

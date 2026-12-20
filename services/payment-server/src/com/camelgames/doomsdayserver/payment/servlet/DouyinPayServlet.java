@@ -27,7 +27,7 @@ public class DouyinPayServlet extends HttpServlet {
     private static final long serialVersionUID = - 6245240334626096677L;
     private static final String appId = "15006";
     private static final String packageName = "com.yungame.aoz.tt";
-    private static final String secret = "3bae0b9d4ac8d9d5d6773f8b6f601c87";
+    protected String signingKey() { return System.getenv("AOZ_DOUYIN_SIGNING_KEY"); }
 
     public void doPost(HttpServletRequest pRequest, HttpServletResponse pResponse) throws IOException, ServletException {
         doGet(pRequest, pResponse);
@@ -39,12 +39,16 @@ public class DouyinPayServlet extends HttpServlet {
         context.setHttpRequest(pRequest);
         InputStream is = null;
         String contentStr = null;
+        String acknowledgement = "FAIL";
 
         try {
+            if (Strings.isNullOrEmpty(signingKey())) {
+                pResponse.getWriter().print("FAIL");
+                return;
+            }
             context.begin();
             is = pRequest.getInputStream();
             contentStr = IOUtil.toString(is, "utf-8");
-            LoggerService.debug("from douyin pay callback:" + contentStr);
             Map map = JsonUtils.fromStringToMap(contentStr);
             String sign1 = (String) map.get("sign");
             String orderId = (String) map.get("order_id");
@@ -57,52 +61,54 @@ public class DouyinPayServlet extends HttpServlet {
             if (! status.equals("SUCCESS")) {
                 LoggerService.debug("douyin pay notify order unsuccesss status {} {}", status, JsonUtils.toString(map));
             } else {
-                String param = "is_online=" + isOnline + "&order_amount=" + orderAmount + "&order_id=" + orderId + "&pay_type=" + payType + "&status=" + status + "&secret=" + secret;
+                String param = "is_online=" + isOnline + "&order_amount=" + orderAmount + "&order_id=" + orderId + "&pay_type=" + payType + "&status=" + status + "&secret=" + signingKey();
                 if (!Strings.isNullOrEmpty(extra)) {
                     param = "extra=" + extra + "&" + param;
                 }
                 String sign = MD5.Encoder(param);
                 if (!sign.equals(sign1)) {
-                    LoggerService.error("douyin pay notify sign error {}", JsonUtils.toString(map));
-                    pResponse.getWriter().print("FAIL");
+                    LoggerService.error("Douyin signature mismatch");
+                    acknowledgement = "FAIL";
                 } else {
                     DouyinPaymentOrder order = this.queryOrder(orderId);
-                    if (order.code == 0) {
+                    if (order != null && order.code == 0 && "SUCCESS".equals(order.status)
+                            && orderId != null && orderId.equals(order.gameOrderId)
+                            && orderAmount > 0 && order.orderAmount==orderAmount && isOnline==order.isOnline
+                            && payType!=null && payType.equals(order.payType) && extra!=null && extra.equals(order.extra)
+                            && !Strings.isNullOrEmpty(order.sourceOrderId)) {
                         LoggerService.debug("douyin pay notify order 1 {} {}", orderId, order);
                         if (status.equals("SUCCESS")) {
                             String result = PaymentService.instance.douyinPayToGameServer(order);
-                            pResponse.getWriter().print(result);
+                            acknowledgement = result;
                         } else {
                             LoggerService.debug("douyin pay notify order 2 not finish {} {}", orderId, order);
-                            pResponse.getWriter().print("FAIL");
+                            acknowledgement = "FAIL";
                         }
                     } else {
                         LoggerService.error("douyin pay notify order {} not finish : {}", orderId, order);
-                        pResponse.getWriter().print("FAIL");
+                        acknowledgement = "FAIL";
                     }
                 }
             }
-            pResponse.getWriter().flush();
             context.end();
         } catch (Exception e) {
-            LoggerService.error("douyin pay notify error, data:" + contentStr, e);
-            pResponse.getWriter().print("FAIL");
-            pResponse.getWriter().flush();
+            acknowledgement="FAIL";
             context.fail();
+            LoggerService.error("Douyin verification or settlement failed");
         } finally {
-
+            context.clear();
         }
+        pResponse.getWriter().print(acknowledgement);
     }
 
-
-    private DouyinPaymentOrder queryOrder(String orderId) {
+    protected DouyinPaymentOrder queryOrder(String orderId) {
         String remoteUrl = "https://cgp.snssdk.com/";
         String rest = "open/api/v1/pay/order/status/query";
 
 
         long time = Time.nowLong();
 
-        String params = "app_id=" + appId + "&order_id=" + orderId + "&package_name=" + packageName + "&timestamp=" + time + "&secret=" + secret;
+        String params = "app_id=" + appId + "&order_id=" + orderId + "&package_name=" + packageName + "&timestamp=" + time + "&secret=" + signingKey();
         String sign = MD5.Encoder(params);
 
         Map<String, Object> data = new HashMap<>();
@@ -155,7 +161,7 @@ public class DouyinPayServlet extends HttpServlet {
                 return order;
             }
         } catch (Exception e) {
-            LoggerService.error("douyin login error, param {} sign {} e {}", params, sign, e.getMessage());
+            LoggerService.error("Douyin order query failed");
         } finally {
             return order;
         }

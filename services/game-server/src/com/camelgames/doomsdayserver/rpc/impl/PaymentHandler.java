@@ -1230,18 +1230,21 @@ public class PaymentHandler {
         Assertion.notNull(order, RPCErrorType.ErrorDataError, "order %d not fount", request.gameOrderId);
         Assertion.isTrue(order.getUserId() == request.userId, RPCErrorType.ErrorDataError, "order %s not for user %d", request.gameOrderId, request.userId);
 
-//        PaymentConf paymentConf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
-//        Assertion.isTrue(Math.abs(paymentConf.getRmbPrice() * 100 - request.currencyAmount * 100) <= 1, RPCErrorType.ErrorDataError,
-//                "order %d price error! conf price %d, order price %d", request.gameOrderId, paymentConf.getRmbPrice(), request.currencyAmount);
-
         RPCPaymentReceipt.Response receiptResult = new RPCPaymentReceipt.Response();
         receiptResult.result = new ViewReceiptResult();
         receiptResult.result.status = 1;
         receiptResult.result.sourceOrderId = request.sourceOrderId;
-        receiptResult.result.itemId = "";
+        PaymentConf verifiedProduct=PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+        Assertion.isTrue(verifiedProduct!=null && "douyin_pay".equals(request.source)
+                && verifiedProduct.getRmbPrice()>0 && Math.abs(verifiedProduct.getRmbPrice()-request.currencyAmount)<0.005,
+                RPCErrorType.ErrorDataError,"Invalid signed product or amount");
+        receiptResult.result.gameOrderId=order.getOrderId();
+        receiptResult.result.itemId=verifiedProduct.getProductId();
+        receiptResult.result.status=Boolean.TRUE.equals(request.sandBox) ? 3 : 1;
         receiptResult.result.recordAmount = request.currencyAmount;
         RPCPay3PartyReceipt.Response pay3Resp = PaymentService.instance.processReceiptResult(user, request.source, "", receiptResult, order.getOrderId(), user.getAOZCoinMap(),
                 null);
+        Assertion.isTrue(pay3Resp.status==1,RPCErrorType.ErrorDataError,"Payment not settled");
         ViewService.instance.fillResponseMessage(pay3Resp);
         pay3Resp.commonResponse = context.getDefaultCommonResponse().getMessage();
         WorldMessageManager.instance.send(user.getId(), pay3Resp);
@@ -1292,10 +1295,15 @@ public class PaymentHandler {
         receiptResult.result = new ViewReceiptResult();
         receiptResult.result.status = 1;
         receiptResult.result.sourceOrderId = request.sourceOrderId;
-        receiptResult.result.itemId = "";
+        PaymentConf verifiedProduct=PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+        Assertion.notNull(verifiedProduct,RPCErrorType.ErrorDataError,"Missing channel product");
+        receiptResult.result.gameOrderId=order.getOrderId();
+        receiptResult.result.itemId=verifiedProduct.getProductId();
+        receiptResult.result.status=Boolean.TRUE.equals(request.sandBox) ? 3 : 1;
         receiptResult.result.recordAmount = request.recordAmount;
 
         RPCPay3PartyReceipt.Response pay3Resp = PaymentService.instance.processReceiptResult(user, request.source, "", receiptResult, order.getOrderId(), user.getAOZCoinMap(), request.invitationCode);
+        Assertion.isTrue(pay3Resp.status==1,RPCErrorType.ErrorDataError,"Payment not settled");
         ViewService.instance.fillResponseMessage(pay3Resp);
         pay3Resp.commonResponse = context.getDefaultCommonResponse().getMessage();
         WorldMessageManager.instance.send(user.getId(), pay3Resp);

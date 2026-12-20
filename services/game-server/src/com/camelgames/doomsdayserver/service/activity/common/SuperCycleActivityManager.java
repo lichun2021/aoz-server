@@ -2,6 +2,8 @@ package com.camelgames.doomsdayserver.service.activity.common;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.camelgames.doomsdayserver.service.activity.ActivityConfManager;
+import com.camelgames.doomsdayserver.service.activity.OpeningCatalog;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import com.camelgames.doomsdayserver.GameEnums.ActivityType;
@@ -19,6 +21,11 @@ public class SuperCycleActivityManager extends ActivityManager {
 
     public SuperCycleActivityManager() {
         instance = this;
+    }
+
+    private List<SuperCycleActivityConf> currentList() {
+        OpeningCatalog current = ActivityConfManager.catalog();
+        return current == null ? activityList : current.cycles();
     }
 
     protected CopyOnWriteArrayList<SuperCycleActivityConf> activityList = new CopyOnWriteArrayList<SuperCycleActivityConf>();
@@ -48,7 +55,7 @@ public class SuperCycleActivityManager extends ActivityManager {
             activityList.add(conf);
         }
         sendActivity(conf);
-        return isExist;
+        return true;
     }
 
     @Override
@@ -92,7 +99,7 @@ public class SuperCycleActivityManager extends ActivityManager {
 
     public SuperCycleActivityConf getCurAct() {
         SuperCycleActivityConf active = null;
-        for (SuperCycleActivityConf conf : activityList) {
+        for (SuperCycleActivityConf conf : currentList()) {
             if (conf.getBase().isEnable() && conf.getBase().isVisible()
                     && conf.getBase().getStatus() == com.camelgames.doomsdayserver.GameEnums.ActivityStatus.Valid
                     && conf.isStarted() && com.camelgames.tools.Time.nowInt() < conf.getBase().getEndTime()) {
