@@ -118,6 +118,9 @@ public class ViewCreate extends MessageBase {
     @MessageField(name = "fund_p")
     public ViewFundCard fundCard;
 
+    @MessageField(name = "f_p_b")
+    public ViewFirstPurchasePayment firstPurchasePayment;
+
     @MessageField(name = "bp_p")
     public ViewBattlePassCard battlePassCard;
 

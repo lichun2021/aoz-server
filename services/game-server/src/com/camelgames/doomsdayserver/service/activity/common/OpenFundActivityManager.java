@@ -138,6 +138,10 @@ public class OpenFundActivityManager extends ActivityManager {
     public ActivityExhibitionItem getCurrentActItem(UserInfo user) {
         UserOpenFundActivity fund = OpenFundActivityService.instance.findFund(user.getId());
         if (fund == null){
+            OpenFundActivityService.instance.processLogin(user);
+            fund = OpenFundActivityService.instance.findFund(user.getId());
+        }
+        if (fund == null){
             //LoggerService.debug("XXXXXY fund is null:{}-{}", user.getId(), user.getName());
             return null;
         }

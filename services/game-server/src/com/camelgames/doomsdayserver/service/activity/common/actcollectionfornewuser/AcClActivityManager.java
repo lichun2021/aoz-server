@@ -112,6 +112,9 @@ public class AcClActivityManager extends ActivityManager {
                     UserInfo user = AccountService.instance.getUserInfo(userId);
                     if(user!=null ) {
                         UserAcClTaskAct userAcClTaskAct = AcClActivityService.instance.getUserConnectLineActByUid(userId);
+                        if (userAcClTaskAct == null) {
+                            userAcClTaskAct = AcClActivityService.instance.getOrCreateUserConnectLineAct(userId, currentActivity);
+                        }
                         if(userAcClTaskAct!=null&& userAcClTaskAct.getEnd()>=Time.nowInt()) {
                             AcClActivityService.instance.processLogin(user);
                             item.actTheme = currentActivity.getTheme();

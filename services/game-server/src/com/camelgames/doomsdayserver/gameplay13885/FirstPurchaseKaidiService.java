@@ -7,9 +7,16 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import com.camelgames.doomsdayserver.GameEnums.ActivityType;
+import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
+import com.camelgames.doomsdayserver.GameEnums.PaymentType;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
+import com.camelgames.doomsdayserver.configs.PaymentConfManager;
+import com.camelgames.doomsdayserver.messagepack.messages.activity.ActivityExhibitionItem;
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCFirstPurchaseKaidi.ViewStageReward;
+import com.camelgames.doomsdayserver.messagepack.messages.view.ViewFirstPurchasePayment;
+import com.camelgames.doomsdayserver.service.AOZCoinPayService;
 import com.camelgames.doomsdayserver.service.LoggerService;
 import com.camelgames.doomsdayserver.service.RewardService;
 import com.camelgames.tools.ApplicationBeanFactory;
@@ -22,6 +29,8 @@ public class FirstPurchaseKaidiService {
 
     public static final FirstPurchaseKaidiService instance = new FirstPurchaseKaidiService();
     public static final int OFFICIAL_REBATE = 23767;
+    public static final long KAIDI_NEW_ACTIVITY_ID = 9100030L;
+    public static final int KAIDI_NEW_PAY_GID = 10001;
 
     private final ConcurrentHashMap<Long, Object> userLocks = new ConcurrentHashMap<Long, Object>();
 
@@ -174,5 +183,104 @@ public class FirstPurchaseKaidiService {
                     user.getId(), day, st.claimedMask);
             return rewards;
         }
+    }
+
+    /**
+     * Build official 1.3.885 FirstPurchasePayment (ViewCreate.f_p_b) for KaiDiNew (3100).
+     */
+    public ViewFirstPurchasePayment buildFirstPurchasePaymentView(UserInfo user) {
+        if (user == null) {
+            return null;
+        }
+        ViewFirstPurchasePayment view = new ViewFirstPurchasePayment();
+        view.gid = KAIDI_NEW_PAY_GID;
+        String ch = PaymentConfManager.instance.getPaymentChannel(user.getLoginChannel());
+        view.paymentChannel = (ch != null && !ch.isEmpty()) ? ch : "camel_google";
+        view.productId = "com.camelgames.aoz.pack1";
+        view.price = user.isRMBClient() ? 6.0f : 0.99f;
+        view.type = PaymentType.KaiDiNew.id();
+        view.discount = OFFICIAL_REBATE;
+        view.rewards = getDayRewards(1);
+        view.aozCoinPrice = AOZCoinPayService.getAOZCoinFromUsd(0.99f);
+        return view;
+    }
+
+    /**
+     * Build official 1.3.885 Event Hall item for KaiDiNew (type=3100, icon_novicepack_1).
+     * Matches official screenshot: 新指挥官礼包-凯蒂 / 获得极品副官凯蒂\n属性：降低敌军攻击，打击敌军主力部队.
+     */
+    public ActivityExhibitionItem buildKaiDiNewExhibitionItem(UserInfo user) {
+        if (user == null) {
+            return null;
+        }
+        KaidiState st;
+        try {
+            synchronized (lockFor(user.getId())) {
+                st = loadOrCreate(user.getId());
+            }
+        } catch (Exception e) {
+            LoggerService.error("[KaiDiNew] buildKaiDiNewExhibitionItem load failed uid=" + user.getId(), e);
+            return null;
+        }
+        // Hide only after all 3 days are claimed (bitmask 0b111 = 7)
+        if ((st.claimedMask & 0x7) == 0x7) {
+            return null;
+        }
+        long nowSec = System.currentTimeMillis() / 1000L;
+        ActivityExhibitionItem item = new ActivityExhibitionItem();
+        item.id = KAIDI_NEW_ACTIVITY_ID;
+        item.type = ActivityType.KaiDiNew.id();
+        item.icon = "icon_novicepack_1";
+        item.background = "activity_tyrannosaurus";
+        item.banner = "";
+        item.startTime = nowSec - 86400L;
+        item.endTime = nowSec + 1471L * 86400L + 21L * 3600L;
+        item.hideMainIcon = 0;
+
+        GameLanguage lang = user.getLanguage();
+        if (lang == GameLanguage.zh_CN) {
+            item.title = "新指挥官礼包-凯蒂";
+            item.desc = "获得极品副官凯蒂\n属性：降低敌军攻击，打击敌军主力部队";
+            item.content = "新指挥官礼包";
+        } else if (lang == GameLanguage.zh_TW) {
+            item.title = "新指揮官禮包-凱蒂";
+            item.desc = "獲得極品副官凱蒂\n屬性：降低敵軍攻擊，打擊敵軍主力部隊";
+            item.content = "新指揮官禮包";
+        } else {
+            item.title = "New Commander Pack - Katie";
+            item.desc = "Get Elite Officer Katie\nEffect: Reduces enemy Attack and strikes main enemy forces";
+            item.content = "New Pack";
+        }
+        return item;
+    }
+
+    /**
+     * Event Hall / right-HUD red dot for claimable KaiDiNew days.
+     */
+    public List<Long> getKaiDiNewActTips(long userId) {
+        List<Long> list = new ArrayList<Long>();
+        try {
+            KaidiState st;
+            synchronized (lockFor(userId)) {
+                st = loadOrCreate(userId);
+            }
+            if (st.buyStatus != 1) {
+                return list;
+            }
+            int unlocked = unlockedDays(st);
+            long claimable = 0L;
+            for (int day = 1; day <= unlocked; day++) {
+                if (((st.claimedMask >> (day - 1)) & 1) == 0) {
+                    claimable++;
+                }
+            }
+            if (claimable > 0L) {
+                list.add(KAIDI_NEW_ACTIVITY_ID);
+                list.add(claimable);
+            }
+        } catch (Exception e) {
+            // non-fatal
+        }
+        return list;
     }
 }

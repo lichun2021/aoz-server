@@ -57,6 +57,9 @@ public class OpenFundActivityService {
 
     public void processLogin(UserInfo user) {
         OpenFundActivityConf currentAct = OpenFundActivityManager.instance.getActByCreateTime(user.getCreateTime());
+        if (currentAct == null) {
+            currentAct = OpenFundActivityManager.instance.getCurrConf();
+        }
         if (currentAct != null) {
             UserOpenFundActivity fund = this.findFund(user.getId());
             if (fund == null) {

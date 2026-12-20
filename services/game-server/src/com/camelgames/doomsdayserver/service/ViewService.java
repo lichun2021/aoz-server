@@ -2423,6 +2423,8 @@ public class ViewService {
             viewMessage.wechatPay = WeChatPayService.instance.isOpenWechatPay() ? 1 : 0;
             viewMessage.monthCard = FadeCardService.instance.getAllMonthCards(user);
             viewMessage.fundCard = PaymentService.instance.createFundCardView(user);
+            viewMessage.firstPurchasePayment = com.camelgames.doomsdayserver.gameplay13885.FirstPurchaseKaidiService.instance
+                    .buildFirstPurchasePaymentView(user);
             viewMessage.battlePassCard = PaymentService.instance.createBattlePassCardView(user);
             viewMessage.newBattlePassCard = PaymentService.instance.createNewBattlePassCardView(user);
             viewMessage.viewHandOfMidasBuyItems = DungeonExplorerActivityManager.instance.getViewsForBuyWhenLogin(user);
@@ -2654,6 +2656,20 @@ public class ViewService {
                         .buildCampaignFightExhibitionItem(user);
                 if (cfActItem != null) {
                     actExhibitionList.add(cfActItem);
+                }
+            }
+            boolean hasKaiDiNewAct = false;
+            for (ActivityExhibitionItem existingAct : actExhibitionList) {
+                if (existingAct != null && existingAct.type == 3100) {
+                    hasKaiDiNewAct = true;
+                    break;
+                }
+            }
+            if (!hasKaiDiNewAct) {
+                ActivityExhibitionItem kaidiActItem = com.camelgames.doomsdayserver.gameplay13885.FirstPurchaseKaidiService.instance
+                        .buildKaiDiNewExhibitionItem(user);
+                if (kaidiActItem != null) {
+                    actExhibitionList.add(kaidiActItem);
                 }
             }
             viewMessage.actExItems = actExhibitionList;
