@@ -1,7 +1,10 @@
 package com.camelgames.doomsdayserver.supercycle;
 
 import java.text.SimpleDateFormat;
+import java.util.Collection;
 import java.util.Date;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentMap;
 
 import com.camelgames.GameEnum;
@@ -20,6 +23,7 @@ import com.camelgames.doomsdayserver.supercycle.schedules.SuperCycleMatchEvent;
 import com.camelgames.doomsdayserver.supercycle.schedules.SuperCycleSyncActEvent;
 import com.camelgames.doomsdayserver.supercycle.schedules.SuperCycleTicketEvent;
 import com.camelgames.tools.Time;
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 
 /**
@@ -127,6 +131,38 @@ public class SuperCycleService {
             }
         }
         return resultWar;
+    }
+
+    public Map<Long, SuperCycleWar> resolveServerWars(Collection<Long> warIds) {
+        Map<Long, SuperCycleWar> result = Maps.newHashMap();
+        if (warIds == null || warIds.isEmpty()) {
+            return result;
+        }
+        List<Long> missing = Lists.newArrayList();
+        for (Long warId : warIds) {
+            if (warId == null || warId <= 0) {
+                continue;
+            }
+            SuperCycleWar cached = this.currentServerWarMap.get(warId);
+            if (cached != null) {
+                if (cached.getRealmMap().containsKey(ConstantConfig.server_id)) {
+                    result.put(warId, cached);
+                }
+            } else {
+                missing.add(warId);
+            }
+        }
+        if (!missing.isEmpty()) {
+            ConcurrentMap<Long, SuperCycleWar> fetched = SuperCycleDbToolManager.instance.loadSpecifyWars(missing);
+            for (Long warId : missing) {
+                SuperCycleWar war = fetched.get(warId);
+                if (war != null && war.getRealmMap().containsKey(ConstantConfig.server_id)) {
+                    SuperCycleWar existing = this.currentServerWarMap.putIfAbsent(warId, war);
+                    result.put(warId, existing != null ? existing : war);
+                }
+            }
+        }
+        return result;
     }
 
     public static enum SuperCycleType implements GameEnum {

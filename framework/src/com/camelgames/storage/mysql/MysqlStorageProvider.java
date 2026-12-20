@@ -82,8 +82,11 @@ public class MysqlStorageProvider {
         }
 
         public void rollBack() {
-            rollbackDBToolConnection(dbTool);
-            clear();
+            try {
+                rollbackDBToolConnection(dbTool);
+            } finally {
+                clear();
+            }
         }
 
         @Override
@@ -130,23 +133,65 @@ public class MysqlStorageProvider {
         LoggerService.performanceLog("commit conn time {}", System.currentTimeMillis() - time);
     }
 
-    public static void rollbackDBToolConnection(JdbcDBTool jdbcDbTool) {
-        ConnectionHolder connectionHolder = (ConnectionHolder) TransactionSynchronizationManager.getResource(jdbcDbTool.getJdbcTemplate().getDataSource());
-        if (connectionHolder != null) {
-            try {
-                connectionHolder.getConnection().rollback();
-            } catch (Exception e1) {
-                LoggerService.error("rollback failed after commit failed", e1);
-                throw new RuntimeException(e1);
-            } finally {
-                try {
-                    connectionHolder.getConnection().close();
-                    connectionHolder.released();
-                } catch (Exception e) {
-                    LoggerService.error("close conn failed", e);
-                }
-                TransactionSynchronizationManager.unbindResource(jdbcDbTool.getJdbcTemplate().getDataSource());
+    private static Throwable recordCleanupFailure(Throwable firstFailure, Throwable failure) {
+        if (firstFailure == null) {
+            if (failure instanceof RuntimeException || failure instanceof Error) {
+                return failure;
             }
+            return new RuntimeException(failure);
+        }
+        firstFailure.addSuppressed(failure);
+        return firstFailure;
+    }
+
+    public static void rollbackDBToolConnection(JdbcDBTool jdbcDbTool) {
+        DataSource dataSource = jdbcDbTool.getJdbcTemplate().getDataSource();
+        ConnectionHolder connectionHolder = (ConnectionHolder) TransactionSynchronizationManager.getResource(dataSource);
+        if (connectionHolder == null) {
+            return;
+        }
+        Throwable firstFailure = null;
+        Connection connection = null;
+        try {
+            connection = connectionHolder.getConnection();
+            if (connection != null) {
+                connection.rollback();
+            }
+        } catch (Throwable t) {
+            LoggerService.error("rollback failed after commit failed", t);
+            firstFailure = recordCleanupFailure(firstFailure, t);
+        } finally {
+            if (connection != null) {
+                try {
+                    connection.close();
+                } catch (Throwable t) {
+                    LoggerService.error("close conn failed", t);
+                    firstFailure = recordCleanupFailure(firstFailure, t);
+                }
+            }
+            try {
+                connectionHolder.released();
+            } catch (Throwable t) {
+                LoggerService.error("release conn holder failed", t);
+                firstFailure = recordCleanupFailure(firstFailure, t);
+            }
+            try {
+                if (TransactionSynchronizationManager.hasResource(dataSource)) {
+                    TransactionSynchronizationManager.unbindResource(dataSource);
+                }
+            } catch (Throwable t) {
+                LoggerService.error("unbind resource failed", t);
+                firstFailure = recordCleanupFailure(firstFailure, t);
+            }
+        }
+        if (firstFailure != null) {
+            if (firstFailure instanceof RuntimeException) {
+                throw (RuntimeException) firstFailure;
+            }
+            if (firstFailure instanceof Error) {
+                throw (Error) firstFailure;
+            }
+            throw new RuntimeException(firstFailure);
         }
     }
 

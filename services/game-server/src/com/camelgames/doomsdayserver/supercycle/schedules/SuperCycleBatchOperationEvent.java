@@ -67,6 +67,8 @@ import java.util.concurrent.atomic.AtomicLong;
 public class SuperCycleBatchOperationEvent extends ScheduleEvent {
 
     private static final AtomicLong AutoIdx = new AtomicLong(1);
+    private static final int STAGE_BATCH_LIMIT = 100;
+    private static final int MAX_RANK_DRAIN_ROUNDS = 50;
 
     private List<Long> activeUserIds = Lists.newArrayList();
 
@@ -93,19 +95,29 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
     }
 
-    /**
-     * 单线程同步玩家,联盟,王国积分数据,同时检查阶段任务是否完成
-     */
-    public void syncStageMail() {
-        final SuperCycleWar war = SuperCycleService.instance.getCurrentWar();
-        if (war == null || war.periodConfig() == null) return;
-        SuperCycleActivityConf conf = war.periodConfig();
-        JdbcDBTool gameDBbTool = GameStorageManager.getInstance().getDbTool();
-        List<SuperCycleBatchOperation> batchList = gameDBbTool.queryList("select * from " + SuperCycleBatchOperation.EntryTableName + " WHERE war_id=? ORDER BY id LIMIT 100 FOR UPDATE", SuperCycleBatchOperation.class, new Object[] {war.getId()});
-        
-        if (batchList.isEmpty() || !conf.hasValidStageRewards()) return;
+    private static boolean isWarStarted(SuperCycleWar war, long now) {
+        if (war == null || war.getWeekStartTime() <= 0 || war.getWeekStartTime() > now) {
+            return false;
+        }
+        long earliestStageStart = Long.MAX_VALUE;
+        long[] starts = new long[] {
+                war.getPowerStartTime(), war.getRecruitStartTime(), war.getFarmStartTime(),
+                war.getNpcStartTime(), war.getKillStartTime(), war.getCarnival1StartTime()
+        };
+        for (long st : starts) {
+            if (st > 0 && st < earliestStageStart) {
+                earliestStageStart = st;
+            }
+        }
+        return earliestStageStart == Long.MAX_VALUE || earliestStageStart <= now;
+    }
+
+    private boolean applyAndConsumeStageBatch(SuperCycleWar war, SuperCycleActivityConf conf,
+            JdbcDBTool gameDBbTool, List<SuperCycleBatchOperation> batchList) {
         for (SuperCycleBatchOperation op : batchList) {
-            if (op.getWarId()!=war.getId()) throw new IllegalStateException("Cycle batch changed");
+            if (op.getWarId() != war.getId()) {
+                throw new IllegalStateException("Cycle batch changed");
+            }
         }
 
         Map<Long, WorldUser> localUsers = Maps.newHashMap();
@@ -138,7 +150,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 war.getId(), ConstantConfig.server_id, batchList, localUserTaskConfs);
         if (applied == null) {
             LoggerService.error("Missing realm, review warId={}", war.getId());
-            return;
+            return false;
         }
 
         // 跨服库已确认入账，在游戏库同一事务内完成本地宝箱发信（含防重账本）、时空门票、UUID 登记与批次消费删除。
@@ -154,8 +166,43 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
             deleteIds.add(b.getId());
         }
         int removed = gameDBbTool.getJdbcTemplate().update("DELETE FROM " + SuperCycleBatchOperation.EntryTableName
-                + " WHERE war_id=? AND id IN (" + GameUtility.convertListToString(deleteIds) + ")",new Object[]{war.getId()});
-        if (removed != batchList.size()) throw new IllegalStateException("Cycle batch changed");
+                + " WHERE war_id=? AND id IN (" + GameUtility.convertListToString(deleteIds) + ")", new Object[] { war.getId() });
+        if (removed != batchList.size()) {
+            throw new IllegalStateException("Cycle batch changed");
+        }
+        return true;
+    }
+
+    /**
+     * 单线程同步玩家,联盟,王国积分数据,同时检查阶段任务是否完成
+     */
+    public void syncStageMail() {
+        JdbcDBTool gameDBbTool = GameStorageManager.getInstance().getDbTool();
+        List<Long> pendingWarIds = gameDBbTool.getJdbcTemplate().queryForList(
+                "select distinct war_id from " + SuperCycleBatchOperation.EntryTableName + " order by war_id asc",
+                Long.class);
+        if (pendingWarIds.isEmpty()) {
+            return;
+        }
+        long now = Time.nowLong();
+        Map<Long, SuperCycleWar> serverWars = SuperCycleService.instance.resolveServerWars(pendingWarIds);
+        for (Long warId : pendingWarIds) {
+            SuperCycleWar war = serverWars.get(warId);
+            if (war == null || !war.getRealmMap().containsKey(ConstantConfig.server_id) || !isWarStarted(war, now)) {
+                continue;
+            }
+            SuperCycleActivityConf conf = war.periodConfig();
+            if (conf == null || !conf.hasValidStageRewards()) {
+                continue;
+            }
+            List<SuperCycleBatchOperation> batchList = gameDBbTool.queryList(
+                    "select * from " + SuperCycleBatchOperation.EntryTableName + " WHERE war_id=? ORDER BY id LIMIT " + STAGE_BATCH_LIMIT + " FOR UPDATE",
+                    SuperCycleBatchOperation.class, new Object[] { war.getId() });
+            if (batchList.isEmpty()) {
+                continue;
+            }
+            applyAndConsumeStageBatch(war, conf, gameDBbTool, batchList);
+        }
     }
 
     private static long getTaskTarget(SuperCycleTaskConf conf, int tier) {
@@ -277,12 +324,59 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         }
     }
 
+    private enum DrainOutcome {
+        NO_PENDING,
+        DRAINED,
+        BLOCKED
+    }
+
+    private DrainOutcome drainStageBatchesForWar(SuperCycleWar war, SuperCycleActivityConf conf, long now) {
+        JdbcDBTool gameDBbTool = GameStorageManager.getInstance().getDbTool();
+        boolean drainedAny = false;
+        for (int round = 0; round < MAX_RANK_DRAIN_ROUNDS; round++) {
+            List<SuperCycleBatchOperation> batchList = gameDBbTool.queryList(
+                    "select * from " + SuperCycleBatchOperation.EntryTableName + " WHERE war_id=? ORDER BY id LIMIT " + STAGE_BATCH_LIMIT + " FOR UPDATE",
+                    SuperCycleBatchOperation.class, new Object[] { war.getId() });
+            if (batchList.isEmpty()) {
+                return drainedAny ? DrainOutcome.DRAINED : DrainOutcome.NO_PENDING;
+            }
+            if (!war.getRealmMap().containsKey(ConstantConfig.server_id) || !isWarStarted(war, now)
+                    || conf == null || !conf.hasValidStageRewards()) {
+                LoggerService.error("Cannot drain stage batches for unstarted or invalid warId={}, deferring rank settlement", war.getId());
+                return DrainOutcome.BLOCKED;
+            }
+            if (!applyAndConsumeStageBatch(war, conf, gameDBbTool, batchList)) {
+                return DrainOutcome.BLOCKED;
+            }
+            drainedAny = true;
+        }
+        List<SuperCycleBatchOperation> remaining = gameDBbTool.queryList(
+                "select * from " + SuperCycleBatchOperation.EntryTableName + " WHERE war_id=? ORDER BY id LIMIT 1 FOR UPDATE",
+                SuperCycleBatchOperation.class, new Object[] { war.getId() });
+        if (!remaining.isEmpty()) {
+            LoggerService.error("Pending stage batches remain for warId={} after {} drain rounds, deferring rank settlement",
+                    war.getId(), MAX_RANK_DRAIN_ROUNDS);
+            return DrainOutcome.BLOCKED;
+        }
+        return drainedAny ? DrainOutcome.DRAINED : DrainOutcome.NO_PENDING;
+    }
+
+    private JdbcDBTool getCrossRankQueryDbTool(boolean preferPrimary) {
+        if (preferPrimary) {
+            JdbcDBTool primary = GameStorageManager.getInstance().getStandaloneCrossKingdomWarDbTool();
+            if (primary != null) {
+                return primary;
+            }
+        }
+        return SuperCycleDbToolManager.instance.getReadDbTool();
+    }
+
     private void settleStageRank(SuperCycleActivityConf conf, SuperCycleWar war, SuperCycleWarRealm realm,
-            SuperCycleType type, String flagCol, List<String> settledFlags) {
+            SuperCycleType type, String flagCol, List<String> settledFlags, JdbcDBTool rankDbTool) {
         String stageKind = "rank_" + type.name();
         if (!OpeningSettlementLedger.lockStageAndIsGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind)) {
             LoggerService.debug("super_cycle_batch_event warId={}, top_{}_rank", war.getId(), type.name());
-            List<Map> topNameRows = checkRankReward(conf, war, realm, type, SuperCycleReward.Stage);
+            List<Map> topNameRows = checkRankReward(conf, war, realm, type, SuperCycleReward.Stage, rankDbTool);
             checkNextMail(conf, war, realm, topNameRows, type, war.getCurType());
             OpeningSettlementLedger.markStageGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind);
         }
@@ -293,7 +387,8 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
      * 检查阶段结束后,各个阶段排名和最终排名奖励邮件
      */
     public void syncRankRewardMail() {
-        long time = Time.nowLong() - Time.Minute * 10;
+        long now = Time.nowLong();
+        long time = now - Time.Minute * 10;
         JdbcDBTool dbTool = SuperCycleDbToolManager.instance.getReadDbTool();
         List<Long> warIds = dbTool.getJdbcTemplate().queryForList("select distinct war_id from " + SuperCycleWarRealm.EntryTableName + " where server_id=" + ConstantConfig.server_id
                         + " and (power_reward=0 or recruit_reward=0 or farm_reward=0 or npc_reward=0 or kill_reward=0 or total_reward=0 or carnival1_reward=0) order by war_id asc",
@@ -319,37 +414,52 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
                 LoggerService.error("Missing settlement realm, review warId={}",war.getId());
                 continue;
             }
+            boolean duePower = !realm.isPowerReward() && war.getPowerStartTime() > 0 && war.getPowerEndTime() > 0 && war.getPowerEndTime() < time;
+            boolean dueRecruit = !realm.isRecruitReward() && war.getRecruitStartTime() > 0 && war.getRecruitEndTime() > 0 && war.getRecruitEndTime() < time;
+            boolean dueFarm = !realm.isFarmReward() && war.getFarmStartTime() > 0 && war.getFarmEndTime() > 0 && war.getFarmEndTime() < time;
+            boolean dueNpc = !realm.isNpcReward() && war.getNpcStartTime() > 0 && war.getNpcEndTime() > 0 && war.getNpcEndTime() < time;
+            boolean dueKill = !realm.isKillReward() && war.getKillStartTime() > 0 && war.getKillEndTime() > 0 && war.getKillEndTime() < time;
+            boolean dueCarnival1 = !realm.isCarnival1Reward() && war.getCarnival1StartTime() > 0 && war.getCarnival1EndTime() > 0 && war.getCarnival1EndTime() < time;
+            boolean dueTotal = !realm.isTotalReward() && war.getMaxEndTime() > 0 && war.getMaxEndTime() < time;
+            if (!duePower && !dueRecruit && !dueFarm && !dueNpc && !dueKill && !dueCarnival1 && !dueTotal) {
+                continue;
+            }
+            DrainOutcome drainOutcome = drainStageBatchesForWar(war, conf, now);
+            if (drainOutcome == DrainOutcome.BLOCKED) {
+                continue;
+            }
+            JdbcDBTool rankDbTool = getCrossRankQueryDbTool(drainOutcome == DrainOutcome.DRAINED);
             List<String> settledFlags = new ArrayList<String>();
-            if (!realm.isPowerReward() && war.getPowerStartTime() > 0 && war.getPowerEndTime() > 0 && war.getPowerEndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.power_score, "power_reward", settledFlags);
+            if (duePower) {
+                settleStageRank(conf, war, realm, SuperCycleType.power_score, "power_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isRecruitReward() && war.getRecruitStartTime() > 0 && war.getRecruitEndTime() > 0 && war.getRecruitEndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.recruit_score, "recruit_reward", settledFlags);
+            if (dueRecruit) {
+                settleStageRank(conf, war, realm, SuperCycleType.recruit_score, "recruit_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isFarmReward() && war.getFarmStartTime() > 0 && war.getFarmEndTime() > 0 && war.getFarmEndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.farm_score, "farm_reward", settledFlags);
+            if (dueFarm) {
+                settleStageRank(conf, war, realm, SuperCycleType.farm_score, "farm_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isNpcReward() && war.getNpcStartTime() > 0 && war.getNpcEndTime() > 0 && war.getNpcEndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.npc_score, "npc_reward", settledFlags);
+            if (dueNpc) {
+                settleStageRank(conf, war, realm, SuperCycleType.npc_score, "npc_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isKillReward() && war.getKillStartTime() > 0 && war.getKillEndTime() > 0 && war.getKillEndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.kill_score, "kill_reward", settledFlags);
+            if (dueKill) {
+                settleStageRank(conf, war, realm, SuperCycleType.kill_score, "kill_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isCarnival1Reward() && war.getCarnival1StartTime() > 0 && war.getCarnival1EndTime() > 0 && war.getCarnival1EndTime() < time) {
-                settleStageRank(conf, war, realm, SuperCycleType.carnival1_score, "carnival1_reward", settledFlags);
+            if (dueCarnival1) {
+                settleStageRank(conf, war, realm, SuperCycleType.carnival1_score, "carnival1_reward", settledFlags, rankDbTool);
             }
-            if (!realm.isTotalReward() && war.getMaxEndTime() > 0 && war.getMaxEndTime() < time) {
+            if (dueTotal) {
                 String stageKind = "rank_total";
                 if (!OpeningSettlementLedger.lockStageAndIsGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind)) {
                     LoggerService.debug("super_cycle_batch_event warId={}, top_user_rank", war.getId());
-                    List<Map> topNameRows = checkRankReward(conf, war, realm, null, SuperCycleReward.User);
+                    List<Map> topNameRows = checkRankReward(conf, war, realm, null, SuperCycleReward.User, rankDbTool);
 
                     checkNextMail(conf, war, realm, topNameRows, null, null);
 
                     LoggerService.debug("super_cycle_batch_event warId={}, top_alli_rank", war.getId());
-                    checkTopAlli(conf, war);
+                    checkTopAlli(conf, war, rankDbTool);
                     LoggerService.debug("super_cycle_batch_event warId={}, top_realm_rank", war.getId());
-                    checkTopRealm(conf, war);
+                    checkTopRealm(conf, war, rankDbTool);
                     OpeningSettlementLedger.markStageGameCommitted(OpeningSettlementLedger.ACT_SUPER_CYCLE, war.getId(), stageKind);
                 }
                 settledFlags.add("total_reward");
@@ -371,6 +481,10 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
     }
 
     public void checkTopAlli(SuperCycleActivityConf conf, SuperCycleWar war) {
+        checkTopAlli(conf, war, SuperCycleDbToolManager.instance.getReadDbTool());
+    }
+
+    private void checkTopAlli(SuperCycleActivityConf conf, SuperCycleWar war, JdbcDBTool rankDbTool) {
         SuperCycleGroup groupType = SuperCycleGroup.getGroup(war);
         List<String> titleIds = conf.getTopAlliContent(groupType);
         if (titleIds.isEmpty()) {
@@ -380,7 +494,7 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
         String sql = "select alliance_id, server_id, alli_name from " + SuperCycleWarAlli.EntryTableName + " where war_id=" + war.getId() + " order by total_score desc, alliance_id asc limit "
                 + limitCnt;
 
-        List<Map> rows = SuperCycleDbToolManager.instance.getReadDbTool().getList(sql, new Object[] {});
+        List<Map> rows = rankDbTool.getList(sql, new Object[] {});
         if (rows.isEmpty()) {
             return;
         }
@@ -465,13 +579,17 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
     }
 
     public void checkTopRealm(SuperCycleActivityConf conf, SuperCycleWar war) {
+        checkTopRealm(conf, war, SuperCycleDbToolManager.instance.getReadDbTool());
+    }
+
+    private void checkTopRealm(SuperCycleActivityConf conf, SuperCycleWar war, JdbcDBTool rankDbTool) {
         SuperCycleGroup groupType = SuperCycleGroup.getGroup(war);
         List<String> titleIds = conf.getTopRealmContent(groupType);
         if (titleIds.isEmpty()) {
             return;
         }
         String sql = "select server_id from " + SuperCycleWarRealm.EntryTableName + " where war_id=" + war.getId() + " order by total_score desc, server_id asc";
-        List<Integer> rows = SuperCycleDbToolManager.instance.getReadDbTool().getJdbcTemplate().queryForList(sql, Integer.class);
+        List<Integer> rows = rankDbTool.getJdbcTemplate().queryForList(sql, Integer.class);
         if (rows.isEmpty()) {
             return;
         }
@@ -530,14 +648,14 @@ public class SuperCycleBatchOperationEvent extends ScheduleEvent {
      * 阶段排名奖励, 最强领主排名奖励
      */
     private List<Map> checkRankReward(SuperCycleActivityConf conf, SuperCycleWar war, SuperCycleWarRealm realm, SuperCycleType cycleType,
-            SuperCycleReward rewardType) {
+            SuperCycleReward rewardType, JdbcDBTool rankDbTool) {
         SuperCycleGroup groupType = SuperCycleGroup.getGroup(war);
         int limitCnt = conf.getRewardConfLimit(groupType, rewardType, cycleType);
         String scoreName = cycleType == null ? "total_score" : cycleType.name();
         String sql = "select user_id, server_id, " + scoreName + " as score, user_name as un from " + SuperCycleWarUser.EntryTableName + " where war_id=" + war.getId() + " and " + scoreName
                 + ">0 order by " + scoreName + " desc, user_id asc limit " + limitCnt;
 
-        List<Map> rows = SuperCycleDbToolManager.instance.getReadDbTool().getList(sql, new Object[] {});
+        List<Map> rows = rankDbTool.getList(sql, new Object[] {});
         int rankIdx = 1;
 
         for (Map row : rows) {
