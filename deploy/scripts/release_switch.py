@@ -134,6 +134,23 @@ def _paths_overlap(a: Path, b: Path) -> bool:
     return ra == rb or ra in rb.parents or rb in ra.parents
 
 
+SYSTEM_SYMLINK_ANCESTORS = {"/tmp", "/var", "/var/tmp", "/var/run", "/run", "/bin", "/sbin", "/lib", "/lib64"}
+
+
+def _reject_symlink_ancestors(target_path: Path, label: str) -> None:
+    """Reject target_path itself or any non-system ancestor directory that is a symlink."""
+    p = Path(os.path.abspath(str(target_path)))
+    if p.is_symlink():
+        raise SystemExit(f"Refusing symlink {label} path: {p}")
+    for anc in p.parents:
+        if anc == anc.parent:
+            break
+        if anc.is_symlink():
+            anc_posix = anc.as_posix().rstrip("/")
+            if anc_posix not in SYSTEM_SYMLINK_ANCESTORS:
+                raise SystemExit(f"Refusing {label} under symlinked ancestor directory: {anc}")
+
+
 def _reject_symlinks_in_tree(root: Path, label: str) -> None:
     if root.is_symlink():
         raise SystemExit(f"Refusing symlink for {label}: {root}")
@@ -207,6 +224,25 @@ def _compute_dir_source_manifest(mod_dir: Path) -> tuple:
                 fp = Path(raw_p)
                 rel = "src/" + fp.relative_to(src_resolved).as_posix()
                 entries[rel] = sha256_file(fp)
+    lines = [f"{entries[k]}  {k}" for k in sorted(entries)]
+    return len(entries), hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+def _compute_dir_deploy_manifest(deploy_dir: Path) -> tuple:
+    """Compute (file_count, sha256) over deploy/** using exact key format of _compute_archive_digests."""
+    entries = {}
+    deploy_resolved = deploy_dir.resolve()
+    for dp, dns, fns in os.walk(_fs(deploy_resolved), followlinks=False):
+        dns.sort()
+        for fn in sorted(fns):
+            raw_p = os.path.join(dp, fn)
+            if raw_p.startswith("\\\\?\\"):
+                raw_p = raw_p[4:]
+            fp = Path(raw_p)
+            if fp.is_symlink():
+                raise SystemExit(f"Refusing symlink inside deploy directory: {fp}")
+            rel = "deploy/" + fp.relative_to(deploy_resolved).as_posix()
+            entries[rel] = sha256_file(fp)
     lines = [f"{entries[k]}  {k}" for k in sorted(entries)]
     return len(entries), hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
 
@@ -532,6 +568,8 @@ def _verify_provenance_doc(prov_path: Path) -> dict:
         )
     if not prov.get("git_commit") or not prov.get("git_tree") or not prov.get("source_archive_sha256"):
         raise SystemExit("Build provenance missing git_commit, git_tree, or source_archive_sha256")
+    if not prov.get("deploy_source_manifest_sha256"):
+        raise SystemExit("Build provenance missing deploy_source_manifest_sha256")
     return prov
 
 
@@ -566,6 +604,8 @@ def verify_release_bundle(bundle_dir: Path, expected_commit: str = None, expecte
         raise SystemExit("Release manifest commit/tree mismatch against build-provenance.json")
     if prov["source_archive_sha256"] != manifest.get("source_archive_sha256"):
         raise SystemExit("Release manifest source_archive_sha256 mismatch against build-provenance.json")
+    if manifest.get("deploy_source_manifest_sha256") != prov["deploy_source_manifest_sha256"]:
+        raise SystemExit("Release manifest deploy_source_manifest_sha256 mismatch against build-provenance.json")
 
     # Anti-mixed-version & single-module bytecode/deps tamper gate
     mods = manifest.get("modules", {})
@@ -614,6 +654,23 @@ def verify_release_bundle(bundle_dir: Path, expected_commit: str = None, expecte
 
     # Verify 6 config anchors and all 20 required startup XMLs in game-server/conf
     _verify_conf_anchors_and_20_xmls(bundle_dir / "services" / "game-server" / "conf", bundle_dir / "deploy")
+
+    # Verify entire deploy/** tree strictly matches independent build provenance digest
+    deploy_dir = bundle_dir / "deploy"
+    if not deploy_dir.is_dir():
+        raise SystemExit(f"Required deploy directory missing in release bundle: {deploy_dir}")
+    actual_dep_cnt, actual_dep_sha = _compute_dir_deploy_manifest(deploy_dir)
+    expected_dep_sha = prov.get("deploy_source_manifest_sha256", "")
+    if not expected_dep_sha or actual_dep_sha != expected_dep_sha:
+        raise SystemExit(
+            f"Deploy directory tamper/mismatch vs build provenance: "
+            f"actual=({actual_dep_cnt},{actual_dep_sha[:16]}), provenance={expected_dep_sha[:16]}"
+        )
+    if prov.get("deploy_file_count") is not None and actual_dep_cnt != int(prov["deploy_file_count"]):
+        raise SystemExit(
+            f"Deploy file count mismatch vs build provenance: "
+            f"actual={actual_dep_cnt}, provenance={prov['deploy_file_count']}"
+        )
 
     # Verify every single file hash in bundle
     expected_files = manifest.get("file_hashes", {})
@@ -1146,8 +1203,7 @@ def cmd_record_provenance(args) -> int:
         raise SystemExit("Specify --build-root (to verify against clean rebuild) and/or --emit-build-root (to emit verified clean build)")
 
     out_raw = Path(os.path.abspath(args.out))
-    if out_raw.is_symlink():
-        raise SystemExit(f"Refusing symlink provenance output path: {out_raw}")
+    _reject_symlink_ancestors(out_raw, "provenance output")
 
     ext_build_root = None
     if args.build_root:
@@ -1161,8 +1217,7 @@ def cmd_record_provenance(args) -> int:
     emit_state = None
     if args.emit_build_root:
         emit_raw = Path(os.path.abspath(args.emit_build_root))
-        if emit_raw.is_symlink():
-            raise SystemExit(f"Refusing symlink emit-build-root path: {emit_raw}")
+        _reject_symlink_ancestors(emit_raw, "emit-build-root")
         if emit_raw.exists():
             if not emit_raw.is_dir():
                 raise SystemExit(f"emit-build-root exists and is not a directory: {emit_raw}")
@@ -1219,6 +1274,16 @@ def cmd_record_provenance(args) -> int:
             expected_sha_file_digest=arch_info["migrations_sha256_file_digest"] or None,
         )
         if ext_build_root is not None:
+            ext_deploy_dir = ext_build_root / "deploy"
+            if not ext_deploy_dir.is_dir():
+                raise SystemExit(f"Missing deploy dir in build-root: {ext_deploy_dir}")
+            ext_dep_cnt, ext_dep_sha = _compute_dir_deploy_manifest(ext_deploy_dir)
+            if ext_dep_cnt != arch_info["deploy_file_count"] or ext_dep_sha != arch_info["deploy_source_manifest_sha256"]:
+                raise SystemExit(
+                    f"Deploy directory mismatch between build-root and immutable source archive: "
+                    f"build=({ext_dep_cnt},{ext_dep_sha[:16]}), "
+                    f"archive=({arch_info['deploy_file_count']},{arch_info['deploy_source_manifest_sha256'][:16]})"
+                )
             _verify_sql_migrations(
                 ext_build_root / "deploy",
                 expected_sha_file_digest=arch_info["migrations_sha256_file_digest"] or None,
@@ -1295,6 +1360,7 @@ def cmd_record_provenance(args) -> int:
             "source_archive_sha256": arch_info["source_archive_sha256"],
             "git_commit": git_commit,
             "git_tree": git_tree,
+            "deploy_file_count": arch_info["deploy_file_count"],
             "deploy_source_manifest_sha256": arch_info["deploy_source_manifest_sha256"],
             "migrations_sha256_file_digest": mig_info["migrations_sha256_file_digest"],
             "recorded_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -1339,10 +1405,7 @@ def cmd_record_provenance(args) -> int:
 
 
 def _check_package_output_dir(out_raw: Path, replace_owned: bool) -> str:
-    if out_raw.is_symlink():
-        raise SystemExit(f"Refusing symlink out-release path: {out_raw}")
-    if out_raw.parent.is_symlink() and str(out_raw.parent) not in ("/tmp", "/var", "/var/tmp"):
-        raise SystemExit(f"Refusing out-release under symlinked parent: {out_raw.parent}")
+    _reject_symlink_ancestors(out_raw, "out-release")
     if out_raw.exists():
         if not out_raw.is_dir():
             raise SystemExit(f"out-release exists and is not a directory: {out_raw}")
@@ -1415,11 +1478,13 @@ def cmd_package(args) -> int:
         arch_info = _compute_archive_digests(Path(args.source_archive).read_bytes())
         if arch_info["source_archive_sha256"] != prov["source_archive_sha256"]:
             raise SystemExit("source-archive SHA-256 mismatch against build provenance")
+        if arch_info["deploy_source_manifest_sha256"] != prov["deploy_source_manifest_sha256"]:
+            raise SystemExit("source-archive deploy_source_manifest_sha256 mismatch against build provenance")
         for m in REQUIRED_SINGLE_SERVER_MODULES:
             if arch_info["modules"][m]["source_manifest_sha256"] != prov["modules"][m]["source_manifest_sha256"]:
                 raise SystemExit(f"source-archive module digest mismatch for {m}")
 
-    # 2. Pre-validate deploy dir, 33 SQLs against migrations.sha256, and 6 anchors + 20 XMLs BEFORE staging
+    # 2. Pre-validate deploy dir provenance digest, 33 SQLs against migrations.sha256, and 6 anchors + 20 XMLs BEFORE staging
     deploy_src = src_root / "deploy"
     if not deploy_src.is_dir():
         raise SystemExit(f"Missing deploy dir: {deploy_src}")
@@ -1428,6 +1493,17 @@ def cmd_package(args) -> int:
             raise SystemExit(f"Missing required deploy artifact in build-root: {req_rel}")
     _verify_sql_migrations(deploy_src, expected_sha_file_digest=prov.get("migrations_sha256_file_digest"))
     _verify_conf_anchors_and_20_xmls(conf_src, deploy_src)
+    dep_cnt, dep_sha = _compute_dir_deploy_manifest(deploy_src)
+    if dep_sha != prov["deploy_source_manifest_sha256"]:
+        raise SystemExit(
+            f"Deploy directory tamper/mismatch in build-root vs build provenance: "
+            f"actual=({dep_cnt},{dep_sha[:16]}), provenance={prov['deploy_source_manifest_sha256'][:16]}"
+        )
+    if prov.get("deploy_file_count") is not None and dep_cnt != int(prov["deploy_file_count"]):
+        raise SystemExit(
+            f"Deploy file count mismatch in build-root vs build provenance: "
+            f"actual={dep_cnt}, provenance={prov['deploy_file_count']}"
+        )
 
     # 3. Pre-validate all 7 modules (classes digest, source digest if present, pom digest, and runtime deps JARs)
     prov_mods = prov.get("modules", {})
@@ -1508,6 +1584,8 @@ def cmd_package(args) -> int:
             "git_tree": git_tree,
             "source_archive_sha256": prov["source_archive_sha256"],
             "provenance_sha256": prov["provenance_sha256"],
+            "deploy_file_count": dep_cnt,
+            "deploy_source_manifest_sha256": prov["deploy_source_manifest_sha256"],
             "migrations_sha256_file_digest": prov["migrations_sha256_file_digest"],
             "built_at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
             "single_server_services": SINGLE_SERVER_8_SERVICES,
@@ -1585,8 +1663,7 @@ def cmd_switch(args) -> int:
         raise SystemExit(f"--health-timeout must be > 0, got {args.health_timeout}")
 
     target_root_raw = Path(os.path.abspath(args.target_root))
-    if target_root_raw.is_symlink():
-        raise SystemExit(f"Refusing symlink target-root: {target_root_raw}")
+    _reject_symlink_ancestors(target_root_raw, "target-root")
     release_dir = Path(args.release_dir).resolve()
 
     with _TargetRootLock(target_root_raw, action="switch", timeout=args.lock_timeout):
@@ -1690,15 +1767,13 @@ def cmd_switch(args) -> int:
 
 def cmd_rollback(args) -> int:
     target_root_raw = Path(os.path.abspath(args.target_root))
-    if target_root_raw.is_symlink():
-        raise SystemExit(f"Refusing symlink target-root: {target_root_raw}")
+    _reject_symlink_ancestors(target_root_raw, "target-root")
 
     with _TargetRootLock(target_root_raw, action="rollback", timeout=args.lock_timeout):
         target_root = target_root_raw.resolve()
         if args.backup_dir:
             backup_dir = Path(os.path.abspath(args.backup_dir))
-            if backup_dir.is_symlink():
-                raise SystemExit(f"Refusing symlink backup-dir: {backup_dir}")
+            _reject_symlink_ancestors(backup_dir, "backup-dir")
         else:
             backups = sorted(p for p in (target_root / "backups").glob("backup-*") if p.is_dir() and not p.is_symlink())
             if not backups:

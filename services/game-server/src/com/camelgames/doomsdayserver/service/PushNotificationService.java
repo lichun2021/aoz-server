@@ -252,13 +252,30 @@ public class PushNotificationService {
         }
     }
 
-    private void pushToGoogleGcmServer(String channel, final String token, final String title, final String content, final boolean openSound) {
+    static boolean isBlankOrPlaceholderApiKey(String apiKey) {
+        if (StringUtils.isBlank(apiKey)) {
+            return true;
+        }
+        String trimmed = apiKey.trim();
+        return trimmed.regionMatches(true, 0, "REDACTED_", 0, 9);
+    }
+
+    private void pushToGoogleGcmServer(final String channel, final String token, final String title, final String content, final boolean openSound) {
         if (StringUtils.isEmpty(channel) || StringUtils.isEmpty(token) || StringUtils.isEmpty(title) || StringUtils.isEmpty(content))
             return;
+        if (isBlankOrPlaceholderApiKey(ConstantConfig.gcm_api_key)) {
+            LoggerService.debug("Skip google gcm push: empty or placeholder gcm_api_key for channel={}", channel);
+            return;
+        }
         googleScheduleExecutor.submit(new Runnable() {
             @Override
             public void run() {
                 try {
+                    String apiKey = ConstantConfig.gcm_api_key;
+                    if (isBlankOrPlaceholderApiKey(apiKey)) {
+                        LoggerService.debug("Skip google gcm push: empty or placeholder gcm_api_key for channel={}", channel);
+                        return;
+                    }
 
                     JSONObject jGcmData = new JSONObject();
                     JSONObject jData = new JSONObject();
@@ -273,7 +290,7 @@ public class PushNotificationService {
 
                     URL url = new URL("https://android.googleapis.com/gcm/send");
                     HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                    conn.setRequestProperty("Authorization", "key=" + ConstantConfig.gcm_api_key);
+                    conn.setRequestProperty("Authorization", "key=" + apiKey.trim());
                     conn.setRequestProperty("Content-Type", "application/json");
                     conn.setRequestMethod("POST");
                     conn.setDoOutput(true);
@@ -372,8 +389,8 @@ public class PushNotificationService {
                     }
                     GooglePayInfoConf conf = GooglePayInfoConf.getPayInfo(channel);
                     String apiKey = conf != null ? conf.getGcmApiKey() : ConstantConfig.gcm_api_key;
-                    if (StringUtils.isEmpty(apiKey)) {
-                        LoggerService.debug("Skip google fcm push: empty channel config and gcm_api_key for channel={}", channel);
+                    if (isBlankOrPlaceholderApiKey(apiKey)) {
+                        LoggerService.debug("Skip google fcm push: empty or placeholder gcm_api_key for channel={}", channel);
                         return;
                     }
                     JSONObject jGcmData = new JSONObject();
@@ -395,10 +412,10 @@ public class PushNotificationService {
                     URL url = new URL("https://fcm.googleapis.com/fcm/send");
                     conn = (HttpURLConnection) (fcmProxy == null ? url.openConnection() : url.openConnection(fcmProxy));
                     if (conf != null) {
-                        conn.setRequestProperty("Authorization", "key=" + conf.getGcmApiKey());
+                        conn.setRequestProperty("Authorization", "key=" + apiKey.trim());
                     } else {
                         LoggerService.error("can not find google push config! use default! channel={}, token={}", channel, token);
-                        conn.setRequestProperty("Authorization", "key=" + ConstantConfig.gcm_api_key);
+                        conn.setRequestProperty("Authorization", "key=" + apiKey.trim());
                     }
                     conn.setRequestProperty("Content-Type", "application/json");
                     conn.setRequestMethod("POST");

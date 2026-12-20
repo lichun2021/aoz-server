@@ -125,7 +125,7 @@ public class AccountExtService {
         AccountExtService.instance.update(ext);
 
         RankingManager.instance.recordRanking(RankInfoType.UserMilitary, userInfo.getId());
-        if (!ext.isSyncAfInfo() && isAppsflyerSyncAvailable()) {
+        if (!ext.isSyncAfInfo() && shouldScheduleAppsflyerSync()) {
             ScheduleEventManager.instance.submit(new SyncAppsflyerInfoEvent(userInfo.getId(), 5 * Time.Minute));
         }
     }
@@ -412,6 +412,25 @@ public class AccountExtService {
             }
         }
         return false;
+    }
+
+    public boolean shouldScheduleAppsflyerSync() {
+        String mode = ConstantConfig.appsflyerSyncMode == null ? "auto" : ConstantConfig.appsflyerSyncMode.trim();
+        String tableSpec = ConstantConfig.appsflyerInfoNewTable == null ? "" : ConstantConfig.appsflyerInfoNewTable.trim();
+        if ("false".equalsIgnoreCase(mode) || "0".equals(mode) || "off".equalsIgnoreCase(mode)
+                || StringUtils.isEmpty(tableSpec) || "disabled".equalsIgnoreCase(tableSpec)) {
+            if (appsflyerUnavailableLogged.compareAndSet(false, true)) {
+                LoggerService.info("SyncAppsflyerInfoEvent disabled by config (mode={}, table={}); skipping without SQL queries.", mode, tableSpec);
+            }
+            appsflyerCheckedTable = tableSpec;
+            appsflyerTableAvailable = Boolean.FALSE;
+            return false;
+        }
+        Boolean cached = appsflyerTableAvailable;
+        if (Boolean.FALSE.equals(cached) && tableSpec.equals(appsflyerCheckedTable)) {
+            return false;
+        }
+        return true;
     }
 
     public boolean isAppsflyerSyncAvailable() {

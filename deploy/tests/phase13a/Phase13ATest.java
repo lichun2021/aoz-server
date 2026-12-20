@@ -3,6 +3,8 @@ import com.camelgames.doomsdayserver.GameMysqlProvider;
 import com.camelgames.doomsdayserver.GameStorageManager;
 import com.camelgames.doomsdayserver.GameUtility;
 import com.camelgames.doomsdayserver.battlefield.FightUtils;
+import com.camelgames.doomsdayserver.bean.UserBindChannel;
+import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.UserInfoAf;
 import com.camelgames.doomsdayserver.bean.UserInfoExt;
 import com.camelgames.doomsdayserver.configs.ArmamentSkillConf;
@@ -18,9 +20,12 @@ import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopWarriorData;
 import com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCBattleFight;
 import com.camelgames.doomsdayserver.payment.rpc.impl.PaymentHandler;
+import com.camelgames.doomsdayserver.rpc.RequestContext;
+import com.camelgames.doomsdayserver.schedule.ScheduleEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.schedule.SyncAppsflyerInfoEvent;
 import com.camelgames.doomsdayserver.service.AccountExtService;
+import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.PushNotificationGoogleV1Service;
 import com.camelgames.doomsdayserver.service.PushNotificationService;
 import com.camelgames.doomsdayserver.service.SystemConfigService;
@@ -45,12 +50,19 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 
 import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.net.Proxy;
+import java.net.ProxySelector;
+import java.net.SocketAddress;
 import java.net.SocketTimeoutException;
+import java.net.URI;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -64,10 +76,14 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.AbstractExecutorService;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
@@ -85,11 +101,16 @@ public class Phase13ATest {
 
     static class MemoryAppender extends AppenderSkeleton {
         final List<String> messages = new CopyOnWriteArrayList<String>();
+        final List<String> errorMessages = new CopyOnWriteArrayList<String>();
         final List<Throwable> throwables = new CopyOnWriteArrayList<Throwable>();
 
         @Override
         protected void append(LoggingEvent event) {
-            messages.add(String.valueOf(event.getRenderedMessage()));
+            String msg = String.valueOf(event.getRenderedMessage());
+            messages.add(msg);
+            if (event.getLevel() != null && event.getLevel().isGreaterOrEqual(Level.ERROR)) {
+                errorMessages.add(msg);
+            }
             if (event.getThrowableInformation() != null && event.getThrowableInformation().getThrowable() != null) {
                 throwables.add(event.getThrowableInformation().getThrowable());
             }
@@ -120,6 +141,20 @@ public class Phase13ATest {
             if (args.length == 1 && "--probe-201-202".equals(args[0])) {
                 testPaymentCapabilityProbeContract();
                 System.out.println("ALL_PROBE_201_202_PASSED");
+                System.exit(0);
+            }
+            if (args.length == 2 && "--push-default-fresh".equals(args[0])) {
+                String assembledConfDir = ensureTrailingSlash(args[1]);
+                XMLConfigLoader.path = assembledConfDir;
+                Method loadGoogle = XMLConfigLoader.class.getDeclaredMethod("loadGoogleConfMap");
+                loadGoogle.setAccessible(true);
+                loadGoogle.invoke(null);
+                Method loadAlipay = XMLConfigLoader.class.getDeclaredMethod("loadCnAlipayConfMap");
+                loadAlipay.setAccessible(true);
+                loadAlipay.invoke(null);
+                testEmptyChannelPushConfigDefense();
+                testConstantConfigGcmApiKeyOverride();
+                System.out.println("ALL_PUSH_DEFAULT_FRESH_PASSED");
                 System.exit(0);
             }
             if (args.length < 2) {
@@ -203,43 +238,169 @@ public class Phase13ATest {
 
     private static void testEmptyChannelPushConfigDefense() throws Exception {
         // After loading redacted empty-root google_config.xml and cn_alipay_config.xml,
-        // empty channel queries must safely return null/false without NPE or uncaught async exceptions.
+        // empty channel queries must safely return null/false without NPE, ERROR logs, outbound connections, or uncaught async exceptions.
+        // CRITICAL: Never clear ConstantConfig.gcm_api_key before testing default runtime behavior!
+        require("".equals(ConstantConfig.gcm_api_key),
+                "Default runtime ConstantConfig.gcm_api_key must be empty string (no REDACTED placeholder!), got: "
+                        + ConstantConfig.gcm_api_key);
         require(GooglePayInfoConf.getPayInfo("camel_google") == null,
                 "GooglePayInfoConf.getPayInfo must return null when google_config.xml is empty");
         require(CnAlipayInfoConf.getPayInfo("camel_alipay") == null,
                 "CnAlipayInfoConf.getPayInfo must return null when cn_alipay_config.xml is empty");
 
         PushNotificationGoogleV1Service v1 = new PushNotificationGoogleV1Service();
-        boolean v1Sent = v1.sendCommonMessage("camel_google", "dummy-push-token-13a", "title", "body");
+        boolean v1Sent = v1.sendCommonMessage("camel_google", "dummy-push-token-13a-r3", "title", "body");
         require(!v1Sent, "PushNotificationGoogleV1Service.sendCommonMessage must return false when config is empty");
 
+        final AtomicInteger connectAttempts = new AtomicInteger(0);
+        final List<String> attemptedUris = new CopyOnWriteArrayList<String>();
+        ProxySelector prevSelector = ProxySelector.getDefault();
+        ProxySelector.setDefault(new ProxySelector() {
+            @Override
+            public List<Proxy> select(URI uri) {
+                connectAttempts.incrementAndGet();
+                attemptedUris.add(String.valueOf(uri));
+                throw new RuntimeException("Blocked unexpected outbound push connect attempt: " + uri);
+            }
+            @Override
+            public void connectFailed(URI uri, SocketAddress sa, IOException ioe) {}
+        });
+
+        Field execField = PushNotificationService.class.getDeclaredField("googleScheduleExecutor");
+        execField.setAccessible(true);
+        ExecutorService prevExec = (ExecutorService) execField.get(null);
+        final ExecutorService backing = Executors.newSingleThreadExecutor();
+        final List<Future<?>> trackedFutures = new CopyOnWriteArrayList<Future<?>>();
+        final List<Throwable> uncaughtAsync = new CopyOnWriteArrayList<Throwable>();
+        ExecutorService trackingExec = new AbstractExecutorService() {
+            @Override public void shutdown() { backing.shutdown(); }
+            @Override public List<Runnable> shutdownNow() { return backing.shutdownNow(); }
+            @Override public boolean isShutdown() { return backing.isShutdown(); }
+            @Override public boolean isTerminated() { return backing.isTerminated(); }
+            @Override public boolean awaitTermination(long t, TimeUnit u) throws InterruptedException { return backing.awaitTermination(t, u); }
+            @Override
+            public void execute(final Runnable command) {
+                trackedFutures.add(backing.submit(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            command.run();
+                        } catch (Throwable t) {
+                            uncaughtAsync.add(t);
+                        }
+                    }
+                }));
+            }
+        };
+        execField.set(null, trackingExec);
+
         String oldGcmKey = ConstantConfig.gcm_api_key;
-        ConstantConfig.gcm_api_key = "";
         MemoryAppender appender = new MemoryAppender();
         Logger rootLogger = Logger.getRootLogger();
+        Level oldLevel = rootLogger.getLevel();
+        rootLogger.setLevel(Level.INFO);
         rootLogger.addAppender(appender);
         try {
             PushNotificationService pns = new PushNotificationService();
-            pns.pushToGoogleFcmServer("camel_google", "dummy-push-token-13a", "title", "body", false);
-            // Synchronize on PushNotificationService's googleScheduleExecutor to verify async task completed cleanly
-            Field execField = PushNotificationService.class.getDeclaredField("googleScheduleExecutor");
-            execField.setAccessible(true);
-            ExecutorService exec = (ExecutorService) execField.get(null);
-            final CountDownLatch fence = new CountDownLatch(1);
-            exec.submit(new Runnable() {
-                @Override
-                public void run() {
-                    fence.countDown();
-                }
-            }).get(5, TimeUnit.SECONDS);
-            require(fence.await(5, TimeUnit.SECONDS), "Async push executor fence timed out");
-            require(appender.throwables.isEmpty(),
-                    "Empty channel push config caused unexpected async throwable: " + appender.throwables);
-            System.out.println("OK empty_channel_push_defense: GooglePayInfoConf/CnAlipayInfoConf returned null; "
-                    + "PushNotificationGoogleV1Service & async PushNotificationService completed with 0 exceptions");
+            Method gcmMethod = PushNotificationService.class.getDeclaredMethod(
+                    "pushToGoogleGcmServer", String.class, String.class, String.class, String.class, boolean.class);
+            gcmMethod.setAccessible(true);
+
+            // Case A: Untouched default runtime config (ConstantConfig.gcm_api_key == "") with non-empty test token
+            pns.pushToGoogleFcmServer("camel_google", "dummy-push-token-13a-default-fcm", "title", "body", false);
+            gcmMethod.invoke(pns, "camel_google", "dummy-push-token-13a-default-gcm", "title", "body", false);
+            for (Future<?> f : trackedFutures) {
+                f.get(10, TimeUnit.SECONDS);
+            }
+            require(connectAttempts.get() == 0,
+                    "Default config FCM/GCM attempted outbound connection: count=" + connectAttempts.get() + " uris=" + attemptedUris);
+            require(appender.errorMessages.isEmpty(),
+                    "Default config FCM/GCM emitted ERROR logs: " + appender.errorMessages);
+            require(appender.throwables.isEmpty() && uncaughtAsync.isEmpty(),
+                    "Default config FCM/GCM caused async throwable: logs=" + appender.throwables + " uncaught=" + uncaughtAsync);
+
+            // Case B: Explicit REDACTED_FCM_SERVER_KEY placeholder with non-empty test token
+            trackedFutures.clear();
+            appender.errorMessages.clear();
+            appender.throwables.clear();
+            ConstantConfig.gcm_api_key = "REDACTED_FCM_SERVER_KEY";
+            pns.pushToGoogleFcmServer("camel_google", "dummy-push-token-13a-redacted-fcm", "title", "body", false);
+            gcmMethod.invoke(pns, "camel_google", "dummy-push-token-13a-redacted-gcm", "title", "body", false);
+            for (Future<?> f : trackedFutures) {
+                f.get(10, TimeUnit.SECONDS);
+            }
+            require(connectAttempts.get() == 0,
+                    "REDACTED placeholder FCM/GCM attempted outbound connection: count=" + connectAttempts.get() + " uris=" + attemptedUris);
+            require(appender.errorMessages.isEmpty(),
+                    "REDACTED placeholder FCM/GCM emitted ERROR logs: " + appender.errorMessages);
+            require(appender.throwables.isEmpty() && uncaughtAsync.isEmpty(),
+                    "REDACTED placeholder FCM/GCM caused async throwable: logs=" + appender.throwables + " uncaught=" + uncaughtAsync);
+
+            System.out.println("OK empty_channel_push_defense: default gcm_api_key='' & explicit REDACTED_FCM_SERVER_KEY placeholder -> "
+                    + "FCM & GCM connectAttempts=0, errorLogs=0, asyncThrowables=0");
         } finally {
             ConstantConfig.gcm_api_key = oldGcmKey;
+            execField.set(null, prevExec);
+            backing.shutdownNow();
+            ProxySelector.setDefault(prevSelector);
             rootLogger.removeAppender(appender);
+            if (oldLevel != null) {
+                rootLogger.setLevel(oldLevel);
+            }
+        }
+    }
+
+    private static void testConstantConfigGcmApiKeyOverride() throws Exception {
+        // Verify ConstantConfig.loadSystemConf() clears prior value when gcm_api_key= is empty or REDACTED_*
+        File sysConf = new File("system.conf");
+        boolean existed = sysConf.exists();
+        String prevGcm = ConstantConfig.gcm_api_key;
+        if (existed) {
+            return;
+        }
+        try {
+            // 1. Explicit empty gcm_api_key= must clear prior value
+            ConstantConfig.gcm_api_key = "SOME_PREVIOUS_KEY";
+            java.io.FileWriter fw1 = new java.io.FileWriter(sysConf);
+            try {
+                fw1.write("config_version=344\nserver_id=1\ngcm_api_key=\n");
+            } finally {
+                fw1.close();
+            }
+            ConstantConfig.loadSystemConf();
+            require("".equals(ConstantConfig.gcm_api_key),
+                    "Empty gcm_api_key= in system.conf must clear gcm_api_key, got: " + ConstantConfig.gcm_api_key);
+
+            // 2. REDACTED_* placeholder in system.conf must normalize to ""
+            ConstantConfig.gcm_api_key = "SOME_PREVIOUS_KEY";
+            java.io.FileWriter fw2 = new java.io.FileWriter(sysConf);
+            try {
+                fw2.write("config_version=344\nserver_id=1\ngcm_api_key=REDACTED_FCM_SERVER_KEY\n");
+            } finally {
+                fw2.close();
+            }
+            ConstantConfig.loadSystemConf();
+            require("".equals(ConstantConfig.gcm_api_key),
+                    "REDACTED_FCM_SERVER_KEY in system.conf must normalize to '', got: " + ConstantConfig.gcm_api_key);
+
+            // 3. Absent gcm_api_key property in system.conf must normalize to ""
+            ConstantConfig.gcm_api_key = "SOME_PREVIOUS_KEY";
+            java.io.FileWriter fw3 = new java.io.FileWriter(sysConf);
+            try {
+                fw3.write("config_version=344\nserver_id=1\n");
+            } finally {
+                fw3.close();
+            }
+            ConstantConfig.loadSystemConf();
+            require("".equals(ConstantConfig.gcm_api_key),
+                    "Absent gcm_api_key in system.conf must normalize to '', got: " + ConstantConfig.gcm_api_key);
+
+            System.out.println("OK constant_config_gcm_api_key_override: empty/REDACTED/absent system.conf all normalize gcm_api_key=''");
+        } finally {
+            ConstantConfig.gcm_api_key = prevGcm;
+            if (sysConf.exists()) {
+                sysConf.delete();
+            }
         }
     }
 
@@ -674,6 +835,49 @@ public class Phase13ATest {
         }
     }
 
+    private static int readBackExtAnonGift(Connection verifyConn, long uid) throws SQLException {
+        PreparedStatement ps = verifyConn.prepareStatement("SELECT anonymous_send_gift FROM user_info_ext WHERE id=?");
+        try {
+            ps.setLong(1, uid);
+            ResultSet rs = ps.executeQuery();
+            try {
+                return rs.next() ? rs.getInt(1) : -1;
+            } finally {
+                rs.close();
+            }
+        } finally {
+            ps.close();
+        }
+    }
+
+    private static void runProcessLoginTx(AccountExtService svc, long uid, int nowSec, int loginSeqMarker) {
+        UserInfo u = new UserInfo();
+        u.setId(uid);
+        RequestContext ctx = RequestContext.newInstance();
+        ctx.begin();
+        try {
+            UserInfoExt ext = svc.findById(UserInfoExt.class, uid);
+            if (ext != null) {
+                ext.setWelfareTime(nowSec);
+                ext.setAnonymousSendGift(loginSeqMarker);
+                svc.update(ext);
+            }
+            svc.processLogin(u);
+            ctx.end();
+        } catch (Throwable t) {
+            try {
+                ctx.fail();
+            } finally {
+                ctx.clear();
+            }
+            if (t instanceof RuntimeException) {
+                throw (RuntimeException) t;
+            }
+            throw new RuntimeException(t);
+        }
+        ctx.clear();
+    }
+
     static class CapturingSyncEvent extends SyncAppsflyerInfoEvent {
         final AtomicReference<Throwable> failedCause = new AtomicReference<Throwable>();
 
@@ -705,7 +909,8 @@ public class Phase13ATest {
                             + "id BIGINT PRIMARY KEY, is_sync_af_info TINYINT(1) NOT NULL DEFAULT 0,"
                             + " client_err TINYINT(1) NOT NULL DEFAULT 0, sso_server_id INT NOT NULL DEFAULT 0,"
                             + " sso_user_id BIGINT NOT NULL DEFAULT 0, client_touch INT NOT NULL DEFAULT 0,"
-                            + " client_power INT NOT NULL DEFAULT 0, client_memory BIGINT NOT NULL DEFAULT 0"
+                            + " client_power INT NOT NULL DEFAULT 0, client_memory BIGINT NOT NULL DEFAULT 0,"
+                            + " welfare_time INT NOT NULL DEFAULT 0, anonymous_send_gift INT NOT NULL DEFAULT 0"
                             + ") ENGINE=InnoDB");
             setupTool.getJdbcTemplate().execute(
                     "CREATE TABLE IF NOT EXISTS user_info_af ("
@@ -759,9 +964,19 @@ public class Phase13ATest {
             gsm.setActivityDBTool(actTool);
             gsm.setWorldEntityManager(wem);
 
-            if (ScheduleEventManager.instance == null) {
-                new ScheduleEventManager();
-            }
+            final List<ScheduleEvent> submittedOnCommit = new CopyOnWriteArrayList<ScheduleEvent>();
+            new ScheduleEventManager() {
+                @Override
+                public void submitOnCommit(ScheduleEvent event) {
+                    submittedOnCommit.add(event);
+                }
+            };
+            new AccountService() {
+                @Override
+                public List<UserBindChannel> getBindChannel(long uid) {
+                    return Collections.emptyList();
+                }
+            };
 
             // Wire AccountExtService directly to transactional MySQL gameTool (no in-memory cheat bypass!)
             AccountExtService svc = new AccountExtService() {
@@ -770,12 +985,14 @@ public class Phase13ATest {
                 public <T extends com.camelgames.storage.EntryObject> T findById(Class<T> cls, long id) {
                     if (cls == UserInfoExt.class) {
                         List<Map<String, Object>> rows = gameTool.getJdbcTemplate().queryForList(
-                                "SELECT id, is_sync_af_info FROM user_info_ext WHERE id=?", new Object[] { id });
+                                "SELECT id, is_sync_af_info, welfare_time, anonymous_send_gift FROM user_info_ext WHERE id=?", new Object[] { id });
                         if (rows.isEmpty()) return null;
                         UserInfoExt ext = new UserInfoExt();
                         ext.setId(id);
                         Object flag = rows.get(0).get("is_sync_af_info");
                         ext.setSyncAfInfo(flag instanceof Boolean ? ((Boolean) flag).booleanValue() : ((Number) flag).intValue() != 0);
+                        ext.setWelfareTime(((Number) rows.get(0).get("welfare_time")).intValue());
+                        ext.setAnonymousSendGift(((Number) rows.get(0).get("anonymous_send_gift")).intValue());
                         return (T) ext;
                     }
                     if (cls == UserInfoAf.class) {
@@ -794,7 +1011,12 @@ public class Phase13ATest {
 
                 @Override
                 public <T extends com.camelgames.storage.EntryObject> void create(T t) {
-                    if (t instanceof UserInfoAf) {
+                    if (t instanceof UserInfoExt) {
+                        UserInfoExt e = (UserInfoExt) t;
+                        gameTool.getJdbcTemplate().update(
+                                "INSERT INTO user_info_ext(id, is_sync_af_info, welfare_time, anonymous_send_gift) VALUES (?,?,?,?)",
+                                new Object[] { e.getId(), e.isSyncAfInfo() ? 1 : 0, e.getWelfareTime(), e.getAnonymousSendGift() });
+                    } else if (t instanceof UserInfoAf) {
                         UserInfoAf a = (UserInfoAf) t;
                         gameTool.getJdbcTemplate().update(
                                 "INSERT INTO user_info_af(user_id,create_time,valid) VALUES (?,?,?)",
@@ -814,8 +1036,8 @@ public class Phase13ATest {
                     } else if (t instanceof UserInfoExt) {
                         UserInfoExt e = (UserInfoExt) t;
                         gameTool.getJdbcTemplate().update(
-                                "UPDATE user_info_ext SET is_sync_af_info=? WHERE id=?",
-                                new Object[] { e.isSyncAfInfo() ? 1 : 0, e.getId() });
+                                "UPDATE user_info_ext SET is_sync_af_info=?, welfare_time=?, anonymous_send_gift=? WHERE id=?",
+                                new Object[] { e.isSyncAfInfo() ? 1 : 0, e.getWelfareTime(), e.getAnonymousSendGift(), e.getId() });
                     }
                 }
 
@@ -1141,6 +1363,299 @@ public class Phase13ATest {
                         && readBackExtSynced(verifyConn, uidPositive) == 1,
                         "Positive mode independent readback mismatch");
                 System.out.println("OK appsflyer_positive_db: real ScheduleEvent transaction committed user_info_af & is_sync_af_info=1 (independent readback verified)");
+
+                // === Round 3 Case 10: Real AccountExtService.processLogin() 2-phase transactional regression ===
+                // Distinguishes login transaction (RequestContext.begin -> processLogin -> end) from async ScheduleEvent.run() transaction.
+                // Verifies 0 synchronous activity DB probes during login/relogin under all 4 cold-start faults (1142, 1205, 08S01, non-advertiser 1146),
+                // login commit + SyncAppsflyerInfoEvent scheduling, async root-cause throw & 0-row rollback, auto-recovery without manual reset,
+                // plus explicit disable & in-memory known-missing table skip.
+                final AtomicInteger activityProbeCounter = new AtomicInteger(0);
+                long uidLogin1142 = 880101L;
+                long uidLogin1205 = 880102L;
+                long uidLogin08S01 = 880103L;
+                long uidLogin1146NonAdv = 880104L;
+                long uidLoginDisabled = 880105L;
+                long uidLoginCachedMissing = 880106L;
+                long uidLoginTableChanged = 880107L;
+                long[] loginUids = new long[] {
+                        uidLogin1142, uidLogin1205, uidLogin08S01, uidLogin1146NonAdv,
+                        uidLoginDisabled, uidLoginCachedMissing, uidLoginTableChanged
+                };
+                int nowSec = Time.nowInt();
+                for (long u : loginUids) {
+                    WorldUserManager.getInstance().addLocalUser(u);
+                    gameTool.getJdbcTemplate().update("DELETE FROM user_info_ext WHERE id=?", new Object[] { u });
+                    gameTool.getJdbcTemplate().update("DELETE FROM user_info_af WHERE user_id=?", new Object[] { u });
+                    ctrlTool.getJdbcTemplate().update(
+                            "INSERT INTO advertiser.appsflyer_info_new(user_id,advertising_id,af_channel,agency,appsflyer_device_id,idfa,media_source,platform) VALUES (?,?,?,?,?,?,?,?)",
+                            new Object[] { u, "adid-" + u, "chan-r3", "agency-r3", "afdev-r3", "idfa-r3", "organic-r3", "android" });
+                }
+                gameConn.commit();
+
+                // Seed pre-existing ext rows with welfare_time=nowSec so processLogin skips ActivityService.sendWelfareReward
+                // while updating user_info_ext in the login transaction (proving login tx commits to MySQL!)
+                for (long u : loginUids) {
+                    gameTool.getJdbcTemplate().update(
+                            "REPLACE INTO user_info_ext(id, is_sync_af_info, welfare_time, anonymous_send_gift) VALUES (?, 0, ?, 0)",
+                            new Object[] { u, nowSec });
+                }
+                gameConn.commit();
+
+                // 10A: Cold-start real MySQL 1142 (permission denied) during login & relogin
+                ctrlTool.getJdbcTemplate().execute("DROP USER IF EXISTS 'aoz_p13r3_noperm'@'localhost'");
+                ctrlTool.getJdbcTemplate().execute("CREATE USER 'aoz_p13r3_noperm'@'localhost' IDENTIFIED BY ''");
+                ctrlTool.getJdbcTemplate().execute("GRANT SELECT ON doomsday_activity.* TO 'aoz_p13r3_noperm'@'localhost'");
+                ctrlTool.getJdbcTemplate().execute("FLUSH PRIVILEGES");
+                Connection r3NoPermConn = openLocalPipe(dbSocket, "doomsday_activity", "aoz_p13r3_noperm", "");
+                try {
+                    final JdbcTemplate rawNoPermTpl = new JdbcTemplate(new SingleConnectionDataSource(r3NoPermConn, true));
+                    JdbcDBTool countingNoPermTool = new JdbcDBTool();
+                    countingNoPermTool.setJdbcTemplate(new JdbcTemplate() {
+                        @Override
+                        public Object query(String sql, ResultSetExtractor rse) throws DataAccessException {
+                            activityProbeCounter.incrementAndGet();
+                            return rawNoPermTpl.query(sql, rse);
+                        }
+                        @Override
+                        public Object query(String sql, Object[] args, ResultSetExtractor rse) throws DataAccessException {
+                            activityProbeCounter.incrementAndGet();
+                            return rawNoPermTpl.query(sql, args, rse);
+                        }
+                    });
+                    ConstantConfig.appsflyerSyncMode = "auto";
+                    ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                    AccountExtService.resetAppsflyerAvailability();
+                    gsm.setActivityDBTool(countingNoPermTool);
+
+                    // Login tx + relogin tx: both must succeed with 0 sync probes and schedule SyncAppsflyerInfoEvent
+                    for (int pass = 0; pass < 2; pass++) {
+                        submittedOnCommit.clear();
+                        activityProbeCounter.set(0);
+                        runProcessLoginTx(svc, uidLogin1142, nowSec, pass + 1);
+                        require(activityProbeCounter.get() == 0,
+                                "processLogin(1142 pass=" + pass + ") must execute 0 sync activity DB probes, got " + activityProbeCounter.get());
+                        require(readBackExtAnonGift(verifyConn, uidLogin1142) == pass + 1,
+                                "processLogin(1142 pass=" + pass + ") login transaction was NOT committed!");
+                        require(submittedOnCommit.size() == 1 && submittedOnCommit.get(0) instanceof SyncAppsflyerInfoEvent,
+                                "processLogin(1142 pass=" + pass + ") did not schedule SyncAppsflyerInfoEvent");
+                    }
+                    // Async phase: throws real 1142, rolls back 0 user_info_af rows, preserves committed user_info_ext
+                    CapturingSyncEvent evLogin1142 = new CapturingSyncEvent(uidLogin1142);
+                    evLogin1142.run();
+                    SQLException seL1142 = findSqlException(evLogin1142.failedCause.get());
+                    require(seL1142 != null && seL1142.getErrorCode() == 1142,
+                            "Async 1142 root cause lost: " + evLogin1142.failedCause.get());
+                    require(readBackAfCount(verifyConn, uidLogin1142) == 0 && readBackExtSynced(verifyConn, uidLogin1142) == 0,
+                            "Async 1142 must leave 0 user_info_af rows");
+                    require(readBackExtAnonGift(verifyConn, uidLogin1142) == 2,
+                            "Async 1142 must not affect earlier committed login transaction");
+                    // Recovery WITHOUT manual reset
+                    ctrlTool.getJdbcTemplate().execute("GRANT SELECT ON advertiser.appsflyer_info_new TO 'aoz_p13r3_noperm'@'localhost'");
+                    ctrlTool.getJdbcTemplate().execute("FLUSH PRIVILEGES");
+                    CapturingSyncEvent evLogin1142Rec = new CapturingSyncEvent(uidLogin1142);
+                    evLogin1142Rec.run();
+                    require(evLogin1142Rec.failedCause.get() == null
+                            && readBackAfCount(verifyConn, uidLogin1142) == 1
+                            && ("adid-" + uidLogin1142).equals(readBackAfAdId(verifyConn, uidLogin1142))
+                            && readBackExtSynced(verifyConn, uidLogin1142) == 1,
+                            "10A processLogin->async 1142 recovery without manual reset failed");
+                    System.out.println("OK processLogin_cold_1142: login+relogin 0 sync probes & committed, scheduled=1, async err=1142 rows=0, recovered without reset=1");
+                } finally {
+                    r3NoPermConn.close();
+                    ctrlTool.getJdbcTemplate().execute("DROP USER IF EXISTS 'aoz_p13r3_noperm'@'localhost'");
+                }
+
+                // 10B: Cold-start real MySQL 1205 (lock wait timeout) during login
+                final JdbcTemplate rawActTpl = actTool.getJdbcTemplate();
+                JdbcDBTool countingActTool = new JdbcDBTool();
+                countingActTool.setJdbcTemplate(new JdbcTemplate() {
+                    @Override
+                    public Object query(String sql, ResultSetExtractor rse) throws DataAccessException {
+                        activityProbeCounter.incrementAndGet();
+                        return rawActTpl.query(sql, rse);
+                    }
+                    @Override
+                    public Object query(String sql, Object[] args, ResultSetExtractor rse) throws DataAccessException {
+                        activityProbeCounter.incrementAndGet();
+                        return rawActTpl.query(sql, args, rse);
+                    }
+                });
+                ConstantConfig.appsflyerSyncMode = "auto";
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                gsm.setActivityDBTool(countingActTool);
+                Statement stLockR3 = lockConn.createStatement();
+                stLockR3.execute("LOCK TABLES advertiser.appsflyer_info_new WRITE");
+                rawActTpl.execute("SET SESSION lock_wait_timeout = 1");
+                try {
+                    submittedOnCommit.clear();
+                    activityProbeCounter.set(0);
+                    runProcessLoginTx(svc, uidLogin1205, nowSec, 11);
+                    require(activityProbeCounter.get() == 0,
+                            "processLogin(1205) must execute 0 sync activity DB probes, got " + activityProbeCounter.get());
+                    require(readBackExtAnonGift(verifyConn, uidLogin1205) == 11,
+                            "processLogin(1205) login transaction was NOT committed!");
+                    require(submittedOnCommit.size() == 1 && submittedOnCommit.get(0) instanceof SyncAppsflyerInfoEvent,
+                            "processLogin(1205) did not schedule SyncAppsflyerInfoEvent");
+
+                    CapturingSyncEvent evLogin1205 = new CapturingSyncEvent(uidLogin1205);
+                    evLogin1205.run();
+                    SQLException seL1205 = findSqlException(evLogin1205.failedCause.get());
+                    require(seL1205 != null && seL1205.getErrorCode() == 1205,
+                            "Async cold 1205 root cause lost: " + evLogin1205.failedCause.get());
+                    require(readBackAfCount(verifyConn, uidLogin1205) == 0 && readBackExtSynced(verifyConn, uidLogin1205) == 0,
+                            "Async cold 1205 must leave 0 user_info_af rows");
+                } finally {
+                    stLockR3.execute("UNLOCK TABLES");
+                    stLockR3.close();
+                    rawActTpl.execute("SET SESSION lock_wait_timeout = 31536000");
+                }
+                // Recovery WITHOUT manual reset
+                CapturingSyncEvent evLogin1205Rec = new CapturingSyncEvent(uidLogin1205);
+                evLogin1205Rec.run();
+                require(evLogin1205Rec.failedCause.get() == null
+                        && readBackAfCount(verifyConn, uidLogin1205) == 1
+                        && ("adid-" + uidLogin1205).equals(readBackAfAdId(verifyConn, uidLogin1205))
+                        && readBackExtSynced(verifyConn, uidLogin1205) == 1,
+                        "10B processLogin->async 1205 recovery without manual reset failed");
+                System.out.println("OK processLogin_cold_1205: login 0 sync probes & committed, scheduled=1, async err=1205 rows=0, recovered without reset=1");
+
+                // 10C: Cold-start 08S01 connection timeout/drop during login
+                ConstantConfig.appsflyerSyncMode = "auto";
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                JdbcDBTool cold08S01Tool = new JdbcDBTool();
+                cold08S01Tool.setJdbcTemplate(new JdbcTemplate() {
+                    @Override
+                    public Object query(String sql, ResultSetExtractor rse) throws DataAccessException {
+                        activityProbeCounter.incrementAndGet();
+                        SQLException se = new SQLException("Communications link failure", "08S01", 0, new SocketTimeoutException("Read timed out"));
+                        throw new DataAccessResourceFailureException("Cold 08S01 connection timeout", se);
+                    }
+                    @Override
+                    public Object query(String sql, Object[] args, ResultSetExtractor rse) throws DataAccessException {
+                        activityProbeCounter.incrementAndGet();
+                        SQLException se = new SQLException("Communications link failure", "08S01", 0, new SocketTimeoutException("Read timed out"));
+                        throw new DataAccessResourceFailureException("Cold 08S01 connection timeout", se);
+                    }
+                });
+                gsm.setActivityDBTool(cold08S01Tool);
+                submittedOnCommit.clear();
+                activityProbeCounter.set(0);
+                runProcessLoginTx(svc, uidLogin08S01, nowSec, 22);
+                require(activityProbeCounter.get() == 0,
+                        "processLogin(08S01) must execute 0 sync activity DB probes, got " + activityProbeCounter.get());
+                require(readBackExtAnonGift(verifyConn, uidLogin08S01) == 22,
+                        "processLogin(08S01) login transaction was NOT committed!");
+                require(submittedOnCommit.size() == 1 && submittedOnCommit.get(0) instanceof SyncAppsflyerInfoEvent,
+                        "processLogin(08S01) did not schedule SyncAppsflyerInfoEvent");
+
+                CapturingSyncEvent evLogin08S01 = new CapturingSyncEvent(uidLogin08S01);
+                evLogin08S01.run();
+                SQLException seL08 = findSqlException(evLogin08S01.failedCause.get());
+                require(seL08 != null && "08S01".equals(seL08.getSQLState()) && seL08.getCause() instanceof SocketTimeoutException,
+                        "Async cold 08S01 root cause lost: " + evLogin08S01.failedCause.get());
+                require(readBackAfCount(verifyConn, uidLogin08S01) == 0 && readBackExtSynced(verifyConn, uidLogin08S01) == 0,
+                        "Async cold 08S01 must leave 0 user_info_af rows");
+                gsm.setActivityDBTool(countingActTool);
+                // Recovery WITHOUT manual reset
+                CapturingSyncEvent evLogin08S01Rec = new CapturingSyncEvent(uidLogin08S01);
+                evLogin08S01Rec.run();
+                require(evLogin08S01Rec.failedCause.get() == null
+                        && readBackAfCount(verifyConn, uidLogin08S01) == 1
+                        && ("adid-" + uidLogin08S01).equals(readBackAfAdId(verifyConn, uidLogin08S01))
+                        && readBackExtSynced(verifyConn, uidLogin08S01) == 1,
+                        "10C processLogin->async 08S01 recovery without manual reset failed");
+                System.out.println("OK processLogin_cold_08S01: login 0 sync probes & committed, scheduled=1, async err=08S01/SocketTimeout rows=0, recovered without reset=1");
+
+                // 10D: Cold-start non-advertiser missing table 1146 during login
+                ctrlTool.getJdbcTemplate().execute("DROP TABLE IF EXISTS doomsday_activity.non_adv_login_missing_tbl");
+                ConstantConfig.appsflyerSyncMode = "auto";
+                ConstantConfig.appsflyerInfoNewTable = "doomsday_activity.non_adv_login_missing_tbl";
+                AccountExtService.resetAppsflyerAvailability();
+                gsm.setActivityDBTool(countingActTool);
+                submittedOnCommit.clear();
+                activityProbeCounter.set(0);
+                runProcessLoginTx(svc, uidLogin1146NonAdv, nowSec, 33);
+                require(activityProbeCounter.get() == 0,
+                        "processLogin(non-adv 1146) must execute 0 sync activity DB probes, got " + activityProbeCounter.get());
+                require(readBackExtAnonGift(verifyConn, uidLogin1146NonAdv) == 33,
+                        "processLogin(non-adv 1146) login transaction was NOT committed!");
+                require(submittedOnCommit.size() == 1 && submittedOnCommit.get(0) instanceof SyncAppsflyerInfoEvent,
+                        "processLogin(non-adv 1146) did not schedule SyncAppsflyerInfoEvent");
+
+                CapturingSyncEvent evLogin1146 = new CapturingSyncEvent(uidLogin1146NonAdv);
+                evLogin1146.run();
+                SQLException seL1146 = findSqlException(evLogin1146.failedCause.get());
+                require(seL1146 != null && seL1146.getErrorCode() == 1146,
+                        "Async non-advertiser 1146 root cause lost: " + evLogin1146.failedCause.get());
+                require(readBackAfCount(verifyConn, uidLogin1146NonAdv) == 0 && readBackExtSynced(verifyConn, uidLogin1146NonAdv) == 0,
+                        "Async non-advertiser 1146 must leave 0 user_info_af rows");
+                // Create the non-advertiser table and verify auto-recovery WITHOUT manual reset!
+                ctrlTool.getJdbcTemplate().execute(
+                        "CREATE TABLE doomsday_activity.non_adv_login_missing_tbl ("
+                                + "id BIGINT AUTO_INCREMENT PRIMARY KEY, user_id BIGINT NOT NULL,"
+                                + " advertising_id VARCHAR(64), af_channel VARCHAR(64), agency VARCHAR(64),"
+                                + " appsflyer_device_id VARCHAR(64), idfa VARCHAR(64), media_source VARCHAR(64), platform VARCHAR(32)"
+                                + ") ENGINE=InnoDB");
+                try {
+                    ctrlTool.getJdbcTemplate().update(
+                            "INSERT INTO doomsday_activity.non_adv_login_missing_tbl(user_id,advertising_id,af_channel,agency,appsflyer_device_id,idfa,media_source,platform) VALUES (?,?,?,?,?,?,?,?)",
+                            new Object[] { uidLogin1146NonAdv, "adid-" + uidLogin1146NonAdv, "chan-r3", "agency-r3", "afdev-r3", "idfa-r3", "organic-r3", "android" });
+                    CapturingSyncEvent evLogin1146Rec = new CapturingSyncEvent(uidLogin1146NonAdv);
+                    evLogin1146Rec.run();
+                    require(evLogin1146Rec.failedCause.get() == null
+                            && readBackAfCount(verifyConn, uidLogin1146NonAdv) == 1
+                            && ("adid-" + uidLogin1146NonAdv).equals(readBackAfAdId(verifyConn, uidLogin1146NonAdv))
+                            && readBackExtSynced(verifyConn, uidLogin1146NonAdv) == 1,
+                            "10D processLogin->async non-advertiser 1146 recovery without manual reset failed");
+                } finally {
+                    ctrlTool.getJdbcTemplate().execute("DROP TABLE IF EXISTS doomsday_activity.non_adv_login_missing_tbl");
+                }
+                System.out.println("OK processLogin_cold_1146_non_adv: login 0 sync probes & committed, scheduled=1, async err=1146 rows=0, recovered without reset=1");
+
+                // 10E: Explicit config disabled -> processLogin skips scheduling with 0 sync probes
+                ConstantConfig.appsflyerSyncMode = "false";
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                AccountExtService.resetAppsflyerAvailability();
+                submittedOnCommit.clear();
+                activityProbeCounter.set(0);
+                runProcessLoginTx(svc, uidLoginDisabled, nowSec, 44);
+                require(activityProbeCounter.get() == 0, "processLogin(disabled) must execute 0 sync probes");
+                require(readBackExtAnonGift(verifyConn, uidLoginDisabled) == 44, "processLogin(disabled) must commit login tx");
+                require(submittedOnCommit.isEmpty(), "processLogin(disabled) must NOT schedule SyncAppsflyerInfoEvent");
+                System.out.println("OK processLogin_explicit_disabled: 0 sync probes, login committed, scheduled=0");
+
+                // 10F: Same tableSpec already known missing in memory -> processLogin skips scheduling in memory (0 probes)
+                //      Changing to a different tableSpec resumes scheduling (still 0 sync probes during login!)
+                ConstantConfig.appsflyerSyncMode = "auto";
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.optional_missing_tbl_r3";
+                AccountExtService.resetAppsflyerAvailability();
+                // First async run probes & caches Boolean.FALSE for advertiser.optional_missing_tbl_r3
+                CapturingSyncEvent evCacheMiss = new CapturingSyncEvent(uidLoginCachedMissing);
+                evCacheMiss.run();
+                require(evCacheMiss.failedCause.get() == null, "Optional missing advertiser table should silently cache FALSE");
+                // Now processLogin for same tableSpec must skip in memory with 0 JDBC queries & 0 scheduled events
+                submittedOnCommit.clear();
+                activityProbeCounter.set(0);
+                runProcessLoginTx(svc, uidLoginCachedMissing, nowSec, 55);
+                require(activityProbeCounter.get() == 0, "processLogin(cached missing) must execute 0 sync probes");
+                require(readBackExtAnonGift(verifyConn, uidLoginCachedMissing) == 55, "processLogin(cached missing) must commit login tx");
+                require(submittedOnCommit.isEmpty(), "processLogin(cached missing same tableSpec) must NOT schedule SyncAppsflyerInfoEvent");
+                // Switch tableSpec to existing advertiser.appsflyer_info_new -> must schedule again (still 0 sync probes!)
+                ConstantConfig.appsflyerInfoNewTable = "advertiser.appsflyer_info_new";
+                submittedOnCommit.clear();
+                activityProbeCounter.set(0);
+                runProcessLoginTx(svc, uidLoginTableChanged, nowSec, 66);
+                require(activityProbeCounter.get() == 0, "processLogin(changed tableSpec) must execute 0 sync probes");
+                require(readBackExtAnonGift(verifyConn, uidLoginTableChanged) == 66, "processLogin(changed tableSpec) must commit login tx");
+                require(submittedOnCommit.size() == 1 && submittedOnCommit.get(0) instanceof SyncAppsflyerInfoEvent,
+                        "processLogin(changed tableSpec) must schedule SyncAppsflyerInfoEvent");
+                CapturingSyncEvent evChangedRec = new CapturingSyncEvent(uidLoginTableChanged);
+                evChangedRec.run();
+                require(evChangedRec.failedCause.get() == null && readBackAfCount(verifyConn, uidLoginTableChanged) == 1,
+                        "Changed tableSpec async sync failed");
+                System.out.println("OK processLogin_cached_missing_memory_check: same missing tableSpec scheduled=0 (0 probes), changed tableSpec scheduled=1 & synced=1");
             } finally {
                 try { lockConn.close(); } catch (Throwable ignore) {}
                 try { ctrlConn.close(); } catch (Throwable ignore) {}

@@ -250,6 +250,20 @@ def test_item_2_1(source_tree: Path, work: Path) -> None:
         assert sym_out.is_symlink(), "Symlink itself should not be deleted"
         assert sha256_tree_snapshot(victim) == victim_snap, "External symlink target mutated!"
 
+        # 2.1c2: Multi-level non-system ancestor symlinks (1-level, 2-level, 3-level) MUST be rejected before mkdir/write!
+        victim_entries_before = sorted(p.name for p in victim.iterdir())
+        for nested_rel in ("new_conf", "sub/new_conf", "a/b/new_conf"):
+            nested_out = sym_out / nested_rel
+            p_anc = run_py(asm, [
+                "--repo-conf", repo_conf, "--overlay", overlay_dir, "--manifest", manifest,
+                "--output", nested_out,
+            ])
+            assert p_anc.returncode != 0 and "symlinked ancestor" in p_anc.stdout, \
+                f"Expected ancestor symlink rejection for {nested_out}: {p_anc.stdout}"
+            assert sha256_tree_snapshot(victim) == victim_snap, f"Victim mutated via ancestor symlink {nested_out}!"
+            assert sorted(p.name for p in victim.iterdir()) == victim_entries_before, \
+                f"Unexpected subdir created inside victim via ancestor symlink {nested_out}!"
+
     # 2.1d: Source/destination path overlap (same dir, child dir, parent dir)
     repo_copy = tdir / "repo_copy"
     shutil.copytree(repo_conf, repo_copy)
@@ -310,12 +324,47 @@ def test_item_2_1(source_tree: Path, work: Path) -> None:
         assert sha256_tree_snapshot(victim) == victim_snap, "release_switch package mutated victim!"
 
     if symlink_tested:
+        victim_entries_before = sorted(p.name for p in victim.iterdir())
         p = run_py(rs, [
             "package", "--build-root", broot, "--assembled-conf", good_out,
             "--build-provenance", prov, "--out-release", sym_out, "--replace-owned-release",
         ])
         assert p.returncode != 0
         assert sha256_tree_snapshot(victim) == victim_snap
+
+        # Multi-level non-system ancestor symlinks for package, record-provenance, switch, rollback
+        for nested_rel in ("new_rel", "sub/new_rel", "a/b/new_rel"):
+            p_pkg_anc = run_py(rs, [
+                "package", "--build-root", broot, "--assembled-conf", good_out,
+                "--build-provenance", prov, "--out-release", sym_out / nested_rel,
+            ])
+            assert p_pkg_anc.returncode != 0 and "symlinked ancestor" in p_pkg_anc.stdout, \
+                f"Expected package ancestor symlink rejection for {nested_rel}: {p_pkg_anc.stdout}"
+            assert sha256_tree_snapshot(victim) == victim_snap
+            assert sorted(p.name for p in victim.iterdir()) == victim_entries_before
+
+        p_prov_anc = run_py(rs, [
+            "record-provenance", "--source-archive", sa_tar,
+            "--git-commit", "1111111111111111111111111111111111111111",
+            "--git-tree", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "--clean-build-cmd", "true",
+            "--emit-build-root", sym_out / "sub" / "emit_build",
+            "--out", sym_out / "sub" / "prov.json",
+        ])
+        assert p_prov_anc.returncode != 0 and "symlinked ancestor" in p_prov_anc.stdout, p_prov_anc.stdout
+        assert sha256_tree_snapshot(victim) == victim_snap
+        assert sorted(p.name for p in victim.iterdir()) == victim_entries_before
+
+        for cmd_name, extra_args in (
+            ("switch", ["--release-dir", good_out, "--no-health-probe"]),
+            ("rollback", ["--backup-dir", good_out]),
+        ):
+            p_tr_anc = run_py(rs, [cmd_name, "--target-root", sym_out / "sub" / "target_root"] + extra_args)
+            assert p_tr_anc.returncode != 0 and "symlinked ancestor" in p_tr_anc.stdout, p_tr_anc.stdout
+            assert sha256_tree_snapshot(victim) == victim_snap
+            assert sorted(p.name for p in victim.iterdir()) == victim_entries_before
+
+        assert sha256_tree_snapshot(good_out) == good_snap, "Existing owned assembled_conf mutated!"
 
     print(f"OK item_2_1: all anti-accidental-deletion negative cases rejected with 100% byte-identical targets (symlink_tested={symlink_tested})")
 
@@ -424,6 +473,32 @@ def test_item_2_2_and_2_3(source_tree: Path, work: Path) -> None:
     ])
     assert p_badsql.returncode != 0 and "SQL migration content checksum mismatch" in p_badsql.stdout, f"Tampered SQL should fail: {p_badsql.stdout}"
 
+    # 2.3e: Tampered deploy/manage.sh in build-root BEFORE record-provenance & BEFORE package MUST be rejected!
+    b2_bad_deploy = tdir / "build_v2_bad_deploy"
+    shutil.copytree(b2, b2_bad_deploy)
+    dm = b2_bad_deploy / "deploy" / "manage.sh"
+    dm.write_bytes(dm.read_bytes() + b"\n# tamper_pre_package\n")
+    if os.name != "nt":
+        dm.chmod(0o755)
+    prov_bad_dep = tdir / "prov_bad_deploy.json"
+    p_rp_bad_dep = run_py(rs, [
+        "record-provenance", "--build-root", b2_bad_deploy, "--source-archive", sa2,
+        "--git-commit", c2, "--git-tree", t2, "--clean-build-cmd", clean_cmd2,
+        "--out", prov_bad_dep,
+    ])
+    assert p_rp_bad_dep.returncode != 0 and "Deploy directory mismatch" in p_rp_bad_dep.stdout, \
+        f"Tampered deploy/ should fail record-provenance: {p_rp_bad_dep.stdout}"
+    assert not prov_bad_dep.exists()
+
+    out_bad_dep = tdir / "rel_bad_deploy_fail"
+    p_pkg_bad_dep = run_py(rs, [
+        "package", "--build-root", b2_bad_deploy, "--assembled-conf", assembled_conf,
+        "--build-provenance", p2, "--out-release", out_bad_dep,
+    ])
+    assert p_pkg_bad_dep.returncode != 0 and "Deploy directory tamper/mismatch" in p_pkg_bad_dep.stdout, \
+        f"Tampered deploy/manage.sh should fail package: {p_pkg_bad_dep.stdout}"
+    assert not out_bad_dep.exists()
+
     # Package clean v1, v2, v3 bundles
     rel1, rel2, rel3 = tdir / "rel_v1", tdir / "rel_v2", tdir / "rel_v3"
     for broot, sa, prov, out in ((b1, sa1, p1, rel1), (b2, sa2, p2, rel2), (b3, sa3, p3, rel3)):
@@ -432,11 +507,65 @@ def test_item_2_2_and_2_3(source_tree: Path, work: Path) -> None:
             "--build-provenance", prov, "--source-archive", sa, "--out-release", out,
         ])
         assert pr.returncode == 0, f"Clean package failed for {out.name}: {pr.stdout}"
+        pv = run_py(rs, ["verify", "--release-dir", out])
+        assert pv.returncode == 0, f"Clean verify failed for {out.name}: {pv.stdout}"
 
-    # Also verify switch-stage rejection for 2.3: Stage C1/C2 mixed module, all 20/20 missing XMLs, missing JAR, tampered SQL
+    # Helper to forge release-manifest.json file_hashes after tampering deploy/**
+    def _forge_release_manifest(bundle_dir: Path) -> None:
+        mf_path = bundle_dir / "release-manifest.json"
+        mf = json.loads(mf_path.read_text(encoding="utf-8"))
+        hashes = {}
+        b_res = bundle_dir.resolve()
+        for dp, dns, fns in os.walk(str(b_res), followlinks=False):
+            dns.sort()
+            for fn in sorted(fns):
+                fp = Path(dp) / fn
+                rel = fp.relative_to(b_res).as_posix()
+                if rel in ("release-manifest.json", "backup.sha256"):
+                    continue
+                hashes[rel] = hashlib.sha256(fp.read_bytes()).hexdigest()
+        mf["file_hashes"] = hashes
+        mf["file_count"] = len(hashes)
+        mf_path.write_text(json.dumps(mf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Also verify switch-stage rejection for 2.3: Stage C1/C2 mixed module, deploy tamper + forged manifest, all 20/20 missing XMLs, missing JAR, tampered SQL
     target_root = tdir / "target_root"
     target_root.mkdir()
     empty_ptrs = snapshot_pointers(target_root)
+
+    # 2.3f: Tamper deploy/manage.sh inside packaged bundle AND recompute release-manifest.json -> verify & switch MUST reject!
+    rel2_bad_msh = tdir / "rel2_tamper_manage_sh"
+    shutil.copytree(rel2, rel2_bad_msh)
+    msh_b = rel2_bad_msh / "deploy" / "manage.sh"
+    msh_b.write_bytes(msh_b.read_bytes() + b"\n# TAMPERED_MANAGE_SH_FORGED\n")
+    if os.name != "nt":
+        msh_b.chmod(0o755)
+    _forge_release_manifest(rel2_bad_msh)
+    p_ver_msh = run_py(rs, ["verify", "--release-dir", rel2_bad_msh])
+    assert p_ver_msh.returncode != 0 and "Deploy directory tamper/mismatch" in p_ver_msh.stdout, \
+        f"Tampered deploy/manage.sh + forged manifest MUST fail verify: {p_ver_msh.stdout}"
+    p_sw_msh = run_py(rs, ["switch", "--target-root", target_root, "--release-dir", rel2_bad_msh, "--no-health-probe"])
+    assert p_sw_msh.returncode != 0 and "Deploy directory tamper/mismatch" in p_sw_msh.stdout, \
+        f"Tampered deploy/manage.sh + forged manifest MUST fail switch: {p_sw_msh.stdout}"
+    assert snapshot_pointers(target_root) == empty_ptrs
+
+    # 2.3g: Tamper deploy/conf-overlay/manifest.json + overlay.sha256 AND recompute release-manifest.json -> verify & switch MUST reject!
+    rel2_bad_ov = tdir / "rel2_tamper_overlay_meta"
+    shutil.copytree(rel2, rel2_bad_ov)
+    ov_mf_b = rel2_bad_ov / "deploy" / "conf-overlay" / "manifest.json"
+    ov_doc = json.loads(ov_mf_b.read_text(encoding="utf-8"))
+    ov_doc["_tampered_overlay_meta"] = "forged"
+    ov_mf_b.write_text(json.dumps(ov_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    ov_sha_b = rel2_bad_ov / "deploy" / "conf-overlay" / "overlay.sha256"
+    ov_sha_b.write_text(ov_sha_b.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    _forge_release_manifest(rel2_bad_ov)
+    p_ver_ov = run_py(rs, ["verify", "--release-dir", rel2_bad_ov])
+    assert p_ver_ov.returncode != 0 and "Deploy directory tamper/mismatch" in p_ver_ov.stdout, \
+        f"Tampered overlay manifest+sha256 + forged manifest MUST fail verify: {p_ver_ov.stdout}"
+    p_sw_ov = run_py(rs, ["switch", "--target-root", target_root, "--release-dir", rel2_bad_ov, "--no-health-probe"])
+    assert p_sw_ov.returncode != 0 and "Deploy directory tamper/mismatch" in p_sw_ov.stdout, \
+        f"Tampered overlay manifest+sha256 + forged manifest MUST fail switch: {p_sw_ov.stdout}"
+    assert snapshot_pointers(target_root) == empty_ptrs
 
     # Stage C1: replace payment-server classes inside packaged rel2 with v1 classes -> rejected before switch
     rel2_c1 = tdir / "rel2_stage_c1_mixed"

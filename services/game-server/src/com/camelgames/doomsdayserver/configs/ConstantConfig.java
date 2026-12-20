@@ -86,7 +86,7 @@ public class ConstantConfig {
     public static final int kingdom_member_good = 1;
     public static final int kingdom_member_bad = 2;
     public static String gg_trans_url = null;
-    public static String gcm_api_key = "REDACTED_FCM_SERVER_KEY";
+    public static String gcm_api_key = "";
 
     public static String google_shorter_url = "www.googleapis.com/urlshortener/v1/url";
     public static String google_shorter_key = "REDACTED_GOOGLE_API_KEY";
@@ -200,8 +200,11 @@ public class ConstantConfig {
         }
         gg_trans_url = config.getProperty("gg_trans_url");
         String gcm_api_key2 = config.getProperty("gcm_api_key");
-        if (!StringUtils.isEmpty(gcm_api_key2)) {
-            gcm_api_key = gcm_api_key2;
+        if (gcm_api_key2 != null) {
+            String trimmedGcmKey = gcm_api_key2.trim();
+            gcm_api_key = trimmedGcmKey.regionMatches(true, 0, "REDACTED_", 0, 9) ? "" : trimmedGcmKey;
+        } else {
+            gcm_api_key = "";
         }
 
         String str = config.getProperty("google_url_shorter");

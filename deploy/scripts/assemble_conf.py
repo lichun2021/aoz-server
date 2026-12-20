@@ -89,21 +89,28 @@ def _reject_symlinks_in_tree(root: Path, label: str) -> None:
                 raise SystemExit(f"Refusing symlink inside {label}: {entry} -> {target}")
 
 
+SYSTEM_SYMLINK_ANCESTORS = {"/tmp", "/var", "/var/tmp", "/var/run", "/run", "/bin", "/sbin", "/lib", "/lib64"}
+
+
+def _reject_symlink_ancestors(target_path: Path, label: str) -> None:
+    """Reject target_path itself or any non-system ancestor directory that is a symlink."""
+    p = Path(os.path.abspath(str(target_path)))
+    if p.is_symlink():
+        raise SystemExit(f"Refusing symlink {label} path (possible external directory target): {p}")
+    for anc in p.parents:
+        if anc == anc.parent:
+            break
+        if anc.is_symlink():
+            anc_posix = anc.as_posix().rstrip("/")
+            if anc_posix not in SYSTEM_SYMLINK_ANCESTORS:
+                raise SystemExit(f"Refusing {label} under symlinked ancestor directory: {anc}")
+
+
 def _check_output_target(output_raw: Path, allow_nonempty_output: bool) -> str:
     """Validate output path without deleting or modifying anything.
     Returns one of: 'new', 'empty', 'owned_nonempty'.
     """
-    if output_raw.is_symlink():
-        raise SystemExit(f"Refusing symlink output path (possible external directory target): {output_raw}")
-    # Also guard against symlinked immediate/nested parents pointing outside if output_raw doesn't exist yet
-    for anc in output_raw.parents:
-        if anc == anc.parent:
-            break
-        if anc.is_symlink():
-            # Allow standard OS system symlinks (/tmp, /var/run) only if not directly user-crafted link to input,
-            # but reject direct parent symlink when the parent itself is a symlink created inside temp/workspace
-            if anc == output_raw.parent and str(anc) not in ("/tmp", "/var", "/var/tmp"):
-                raise SystemExit(f"Refusing output under symlinked parent directory: {anc}")
+    _reject_symlink_ancestors(output_raw, "output")
     if output_raw.exists():
         if not output_raw.is_dir():
             raise SystemExit(f"Output path exists and is not a directory: {output_raw}")
