@@ -330,7 +330,25 @@ def preflight(db, scripts, fresh, baseline, recover):
                     name+'.'+col+' type/writable')
     pay = columns(db,GAME,'payment_order')
     if 'game_uuid' in pay or 'V029' in logged:
-        require(pay.get('game_uuid') == ['varchar(64)','YES','','NULL',''], 'unexpected game_uuid definition')
+        gdef = pay.get('game_uuid')
+        guuid_idx_rows = db.run(
+            "SELECT s.index_name, s.non_unique, s.seq_in_index, COALESCE(s.sub_part,'NULL'), s.index_type, "
+            "(SELECT COUNT(*) FROM information_schema.statistics s2 "
+            " WHERE s2.table_schema=s.table_schema AND s2.table_name=s.table_name AND s2.index_name=s.index_name) "
+            "FROM information_schema.statistics s "
+            f"WHERE s.table_schema='{GAME}' AND s.table_name='payment_order' AND s.column_name='game_uuid'"
+        )
+        v029_exact = (gdef == ['varchar(64)', 'YES', '', 'NULL', ''] and not guuid_idx_rows)
+        aoz15516_col = (gdef is not None and gdef[0] == 'varchar(100)' and gdef[1] == 'YES'
+                        and gdef[2] in ('', 'MUL') and gdef[3:] == ['NULL', ''])
+        aoz15516_idx_ok = all(
+            parts[0] in ('idx_game_uuid', 'game_uuid')
+            and parts[1] == '1' and parts[2] == '1'
+            and parts[3] == 'NULL' and parts[4] == 'BTREE' and parts[5] == '1'
+            for parts in (r.split('\t') for r in guuid_idx_rows)
+        )
+        aoz15516_exact = aoz15516_col and ((gdef[2] == '' and not guuid_idx_rows) or (gdef[2] == 'MUL' and bool(guuid_idx_rows) and aoz15516_idx_ok))
+        require(v029_exact or aoz15516_exact, 'unexpected game_uuid definition')
     allowed = ['smallint','tinyint unsigned'] + ([] if 'V029' in logged else ['tinyint'])
     require(pay['payment_type'][0] in allowed and pay['payment_type'][1:] == ['YES','','NULL',''], 'payment_type definition')
     for name, typ in [('order_id','varchar(45)'),('source_order_id','varchar(1000)'),('source','varchar(45)')]:
