@@ -36,6 +36,54 @@ SINGLE_SERVER_8_SERVICES = [
     "aoz-cdn",
 ]
 
+REQUIRED_DEPLOY_ARTIFACTS = [
+    "deploy/manage.sh",
+    "deploy/scripts/manage.sh",
+    "deploy/scripts/migrations.py",
+    "deploy/scripts/migrations.sha256",
+    "deploy/scripts/f01.sha256",
+    "deploy/scripts/reconcile_preledger.sql",
+    "deploy/scripts/reconcile_opening.sql",
+    "deploy/scripts/assemble_conf.py",
+    "deploy/scripts/release_switch.py",
+    "deploy/conf-overlay/manifest.json",
+    "deploy/conf-overlay/overlay.sha256",
+]
+
+SINGLE_SERVER_DESCRIPTORS = {
+    "scope": "single-server-8-services-only",
+    "excluded_cross_server_processes": 9,
+    "services": [
+        {"name": "mysql", "kind": "infrastructure", "default_ports": [3306]},
+        {"name": "memcached", "kind": "infrastructure", "default_ports": [11211]},
+        {"name": "aoz-sso", "kind": "java", "module": "services/sso-server", "main_class": "com.camelgames.doomsdayserver.sso.Bootstrap", "default_ports": [9621]},
+        {"name": "aoz-payment", "kind": "java", "module": "services/payment-server", "main_class": "com.camelgames.doomsdayserver.payment.Bootstrap", "default_ports": [9521]},
+        {"name": "aoz-gameserver", "kind": "java", "module": "services/game-server", "main_class": "com.camelgames.doomsdayserver.Bootstrap", "default_ports": [9721, 9722]},
+        {"name": "aoz-chat", "kind": "java", "module": "services/chat-server", "main_class": "com.camelgames.chatserver.Bootstrap", "default_ports": [9801, 9802]},
+        {"name": "aoz-gmtool", "kind": "java", "module": "services/ops/gm-tool", "main_class": "com.camelgames.slg.gmtools.Bootstrap", "default_ports": [8080]},
+        {"name": "aoz-cdn", "kind": "http-static", "default_ports": [8088]},
+    ],
+    "non_deployed_core_aligned_modules": [
+        {"module": "framework", "role": "shared library compiled and loaded by game-server/payment-server/sso-server"},
+        {"module": "services/cross/cross-kingdom-war", "role": "same-tree protocol/schema companion (NOT deployed as standalone cross-server process)"},
+    ],
+}
+
+
+def compute_classes_manifest_sha256(classes_dir: Path) -> tuple:
+    class_files = []
+    for dp, dns, fns in os.walk(_fs(classes_dir)):
+        dns.sort()
+        for fn in sorted(fns):
+            if fn.endswith(".class"):
+                raw_p = os.path.join(dp, fn)
+                if raw_p.startswith("\\\\?\\"):
+                    raw_p = raw_p[4:]
+                class_files.append(Path(raw_p))
+    class_files.sort()
+    lines = [f"{sha256_file(cf)}  {cf.relative_to(classes_dir).as_posix()}" for cf in class_files]
+    return len(class_files), hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
 
 def _fs(path: Path) -> str:
     """Return OS-safe path string (uses \\\\?\\ prefix on Windows to avoid MAX_PATH 260 failures)."""
@@ -114,7 +162,9 @@ def verify_release_bundle(bundle_dir: Path) -> dict:
     tree = manifest.get("git_tree", "")
     if not commit or not tree:
         raise SystemExit("Release manifest missing git_commit or git_tree")
-    # Anti-mixed-version gate: every required single-server module must match the same commit & tree and have >0 classes
+    # Anti-mixed-version & single-module bytecode tamper gate:
+    # Every required single-server module must match the same commit & tree, have >0 classes,
+    # AND its recomputed classes_manifest_sha256 must match the declared digest.
     mods = manifest.get("modules", {})
     for m in REQUIRED_SINGLE_SERVER_MODULES:
         info = mods.get(m)
@@ -124,6 +174,22 @@ def verify_release_bundle(bundle_dir: Path) -> dict:
             raise SystemExit(f"Anti-mix-version gate failed: module {m} commit/tree mismatch")
         if int(info.get("class_count", 0)) <= 0:
             raise SystemExit(f"Anti-empty-compile gate failed: module {m} has 0 classes")
+        cdir = bundle_dir / m / "target" / "classes"
+        if not cdir.is_dir():
+            raise SystemExit(f"Single-module integrity gate failed: missing classes dir for {m}")
+        actual_cnt, actual_cls_sha = compute_classes_manifest_sha256(cdir)
+        if actual_cnt != int(info["class_count"]) or actual_cls_sha != info.get("classes_manifest_sha256"):
+            raise SystemExit(
+                f"Single-module bytecode tamper detected in {m} (even without version label change): "
+                f"count={actual_cnt}/{info['class_count']}, sha={actual_cls_sha[:16]}/{str(info.get('classes_manifest_sha256'))[:16]}"
+            )
+    # Verify required deploy & migration artifacts (V001-V033, migrations.py, reconcile_*.sql, manage.sh)
+    for req_rel in REQUIRED_DEPLOY_ARTIFACTS:
+        if not (bundle_dir / req_rel).is_file():
+            raise SystemExit(f"Required deploy artifact missing in release bundle: {req_rel}")
+    v_sqls = sorted((bundle_dir / "deploy" / "sql").glob("V*.sql"))
+    if len(v_sqls) != 33:
+        raise SystemExit(f"Expected 33 versioned migration SQL files (V001-V033), found {len(v_sqls)}")
     expected_files = manifest.get("file_hashes", {})
     actual_files = hash_tree(bundle_dir)
     if actual_files != expected_files:
@@ -131,7 +197,7 @@ def verify_release_bundle(bundle_dir: Path) -> dict:
         extra = sorted(set(actual_files) - set(expected_files))
         changed = sorted(k for k in set(expected_files) & set(actual_files) if expected_files[k] != actual_files[k])
         raise SystemExit(
-            f"Release integrity verification failed: missing={len(missing)}, extra={len(extra)}, changed={len(changed)}"
+            f"Release integrity verification failed: missing={len(missing)}, extra={len(extra)}, changed={len(changed)}, sample={changed[:3]}"
         )
     return manifest
 
@@ -218,16 +284,8 @@ def cmd_package(args) -> int:
         classes_dir = mod_src / "target" / "classes"
         if not classes_dir.is_dir():
             raise SystemExit(f"Missing compiled classes for {mod}: {classes_dir}")
-        class_files = []
-        for dp, dns, fns in os.walk(_fs(classes_dir)):
-            dns.sort()
-            for fn in sorted(fns):
-                if fn.endswith(".class"):
-                    raw_p = os.path.join(dp, fn)
-                    if raw_p.startswith("\\\\?\\"):
-                        raw_p = raw_p[4:]
-                    class_files.append(Path(raw_p))
-        if not class_files:
+        cls_cnt, cls_sha = compute_classes_manifest_sha256(classes_dir)
+        if cls_cnt <= 0:
             raise SystemExit(f"Zero compiled classes for {mod}; refusing empty-compile artifact")
         mod_dst = out_dir / mod
         _copytree(classes_dir, mod_dst / "target" / "classes")
@@ -235,16 +293,18 @@ def cmd_package(args) -> int:
             shutil.copy2(_fs(mod_src / "pom.xml"), _fs(mod_dst / "pom.xml"))
         if (mod_src / "web").is_dir():
             _copytree(mod_src / "web", mod_dst / "web")
+        if mod != "services/game-server" and (mod_src / "conf").is_dir():
+            _copytree(mod_src / "conf", mod_dst / "conf")
+        if (mod_src / "deps.cp").is_file():
+            shutil.copy2(_fs(mod_src / "deps.cp"), _fs(mod_dst / "deps.cp"))
         if mod == "services/ops/gm-tool" and (mod_src / "lib").is_dir():
             _copytree(mod_src / "lib", mod_dst / "lib")
-        class_hash_lines = [
-            f"{sha256_file(cf)}  {cf.relative_to(classes_dir).as_posix()}" for cf in class_files
-        ]
         modules_meta[mod] = {
             "git_commit": args.git_commit,
             "git_tree": args.git_tree,
-            "class_count": len(class_files),
-            "classes_manifest_sha256": hashlib.sha256("\n".join(class_hash_lines).encode("utf-8")).hexdigest(),
+            "class_count": cls_cnt,
+            "classes_manifest_sha256": cls_sha,
+            "has_deps_manifest": (mod_dst / "deps.cp").is_file(),
         }
 
     # Copy assembled controlled game-server conf
@@ -258,6 +318,19 @@ def cmd_package(args) -> int:
     if not deploy_src.is_dir():
         raise SystemExit(f"Missing deploy dir: {deploy_src}")
     _copytree(deploy_src, out_dir / "deploy")
+
+    # Write service startup descriptor manifest (single-server 8 services only)
+    (out_dir / "service-descriptors.json").write_text(
+        json.dumps(SINGLE_SERVER_DESCRIPTORS, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    # Validate required deploy artifacts before sealing manifest
+    for req_rel in REQUIRED_DEPLOY_ARTIFACTS:
+        if not (out_dir / req_rel).is_file():
+            raise SystemExit(f"Refusing to seal release: missing required deploy artifact {req_rel}")
+    v_sqls = sorted((out_dir / "deploy" / "sql").glob("V*.sql"))
+    if len(v_sqls) != 33:
+        raise SystemExit(f"Refusing to seal release: expected 33 V*.sql files, found {len(v_sqls)}")
 
     file_hashes = hash_tree(out_dir)
     manifest = {

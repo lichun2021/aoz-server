@@ -82,6 +82,10 @@
       "size": 1035073,
       "sha256": "ec963d34edc20022491fbb79946fdfc11fbab87372a3e4c1d556df40ef8d05ab"
     },
+    "hero.xml": {
+      "size": 44972,
+      "sha256": "9f63f4dcef0ac4b3095fe0d9580c5dab6c30f12b7c80be68664bcf20719cfa80"
+    },
     "warrior.xml": {
       "size": 740183,
       "sha256": "ff6a11acff887b1d9a07bc79d2462737587234cba863407d9fc40981528b73b2"
