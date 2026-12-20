@@ -87,7 +87,7 @@ public class OpenFundActivityService {
         return paid.isEmpty() ? OpenFundActivityManager.instance.getCurrConf() : paid.get(0);
     }
 
-    private static boolean matchesFundChannel(int gid, String order, String record) {
+    public static boolean matchesFundChannel(int gid, String order, String record) {
         if (order == null || order.isEmpty() || record == null || record.isEmpty()) return false;
         PaymentConfManager manager = PaymentConfManager.instance;
         PaymentConf product = manager.getFundConfByChannel(order);
@@ -97,6 +97,15 @@ public class OpenFundActivityService {
         return com.camelgames.ChannelUtil.isMaJiaChannel(order)
                 && (com.camelgames.ChannelUtil.isMaJiaChannel(record) || com.camelgames.ChannelUtil.isCNGoogleClient(record))
                 && order.equals(manager.getPaymentChannel(record));
+    }
+
+    public static String resolveRecordChannel(UserInfo user, PaymentOrder order) {
+        if (user == null || order == null) return null;
+        PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
+        if (conf == null) return null;
+        String recordChannel = com.camelgames.ChannelUtil.isMaJiaChannel(order.getPaymentChannel())
+                ? user.getLoginChannel() : conf.getPaymentChannel();
+        return matchesFundChannel(order.getGid(), order.getPaymentChannel(), recordChannel) ? recordChannel : null;
     }
 
     private boolean purchased(UserOpenFundActivity fund, OpenFundActivityConf act) {
@@ -197,17 +206,25 @@ public class OpenFundActivityService {
     }
 
     public boolean matchesOrder(UserInfo user, PaymentOrder order) {
+        return matchesOrder(user, order, resolveRecordChannel(user, order));
+    }
+
+    public boolean matchesOrder(UserInfo user, PaymentOrder order, String recordChannel) {
         OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
-        return act != null && user.getId() == order.getUserId() && (order.getStatus() == 0 || order.getStatus() == 1)
+        return act != null && user != null && order != null && user.getId() == order.getUserId()
+                && (order.getStatus() == 0 || order.getStatus() == 1)
+                && matchesFundChannel(order.getGid(), order.getPaymentChannel(), recordChannel)
                 && db().queryForInt("SELECT COUNT(*) FROM opening_event_order WHERE order_pk=? AND user_id=?"
                 + " AND gid=? AND activity_id=? AND paid_at IS NULL",
                 new Object[]{order.getId(), user.getId(), order.getGid(), act.getId()}) == 1;
     }
 
-    public void reserveReceipt(UserInfo user, PaymentOrder order, String source, String receipt, String kind) {
+    public void reserveReceipt(UserInfo user, PaymentOrder order, String source, String receipt, String kind, String recordChannel) {
         JdbcTemplate jdbc = OpeningEventLedger.transaction(order.getUserId());
         Assertion.isTrue(order.getPaymentType() == PaymentType.fund && source != null && !source.isEmpty()
                 && receipt != null && !receipt.isEmpty(), RPCErrorType.ErrorDataError, "Missing receipt");
+        Assertion.isTrue(matchesFundChannel(order.getGid(), order.getPaymentChannel(), recordChannel),
+                RPCErrorType.ErrorDataError, "Invalid fund channel");
         OpenFundActivityConf live = OpenFundActivityManager.instance.getCurrConf();
         Assertion.isTrue(live != null, RPCErrorType.ErrorDataError, "Inactive fund");
         UserOpenFundActivity owned = current(user.getId(),live,true);
@@ -228,11 +245,12 @@ public class OpenFundActivityService {
     }
 
     // A verified callback may arrive after the purchase window, but cannot attach to another period.
-    public long settle(UserInfo user, PaymentOrder order) {
+    public long settle(UserInfo user, PaymentOrder order, String recordChannel) {
         long uid = user.getId();
         OpenFundActivityConf act = OpenFundActivityManager.instance.getCurrConf();
         Assertion.isTrue(act != null && order.getUserId() == uid && order.getPaymentType() == PaymentType.fund
-                && order.getStatus() == 1 && PaymentConfManager.instance.getFundGids().contains(order.getGid()),
+                && order.getStatus() == 1 && PaymentConfManager.instance.getFundGids().contains(order.getGid())
+                && matchesFundChannel(order.getGid(), order.getPaymentChannel(), recordChannel),
                 RPCErrorType.ErrorDataError, "Invalid fund receipt");
         UserOpenFundActivity fund = current(uid, act, true);
         Assertion.isTrue(fund != null && fund.getGid() == 0 && order.getCreateTime() >= fund.getEnterTime()

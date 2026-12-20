@@ -1070,6 +1070,10 @@ public class PaymentService {
     }
 
     public ViewPaymentResult paySuccess(PaymentOrder order, Map<GlobalType, Integer> oldAOZCoinMap, String invitationCode) {
+        return paySuccess(order, oldAOZCoinMap, invitationCode, null);
+    }
+
+    private ViewPaymentResult paySuccess(PaymentOrder order, Map<GlobalType, Integer> oldAOZCoinMap, String invitationCode, String fundRecordChannel) {
         com.camelgames.PaymentDelivery.requireSource(order==null?null:order.getSource());
         Assertion.notNull(oldAOZCoinMap, RPCErrorType.ErrorDataError, "user {} aoz coin error", order.getUserId());
         order.setOldAOZCoinMap(oldAOZCoinMap); // 特别重要,用于设置拿到礼包前的aozCoin值
@@ -1097,7 +1101,7 @@ public class PaymentService {
                 paymentResult = payFadeCardSuccess(order);
                 break;
             case fund:
-                paymentResult = payFundSuccess(order);
+                paymentResult = payFundSuccess(order, fundRecordChannel);
                 break;
             case custom:
                 paymentResult = payCustomSuccess(order);
@@ -2360,6 +2364,10 @@ public class PaymentService {
     }
 
     public PaymentRecord buildCommonPaymentRecord(PaymentOrder order) {
+        return buildCommonPaymentRecord(order, null);
+    }
+
+    private PaymentRecord buildCommonPaymentRecord(PaymentOrder order, String resolvedChannel) {
         PaymentRecord record = new PaymentRecord();
         PaymentConf conf = PaymentConfManager.instance.getPaymentConf(order.getConfKey());
         record.setGameOrderId(order.getOrderId());
@@ -2396,7 +2404,9 @@ public class PaymentService {
         record.setCityLevel(CityService.instance.getCityLevel(order.getUserId()));
         UserInfo user = AccountService.instance.getUserInfo(order.getUserId());
         //添加cn服渠道支持
-        if (ChannelUtil.isMaJiaChannel(order.getPaymentChannel())) {
+        if (resolvedChannel != null) {
+            record.setPaymentChannel(resolvedChannel);
+        } else if (ChannelUtil.isMaJiaChannel(order.getPaymentChannel())) {
             record.setPaymentChannel(user.getLoginChannel());
         }
         record.setUserLevel(user.getLevel());
@@ -2553,6 +2563,10 @@ public class PaymentService {
 
     /** Caller-supplied order numbers can veto a mismatch but never identify a purchase. */
     public PaymentOrder verifiedOrder(UserInfo user, ViewReceiptResult verified, String supplied) {
+        return verifiedOrder(user, verified, supplied, null);
+    }
+
+    private PaymentOrder verifiedOrder(UserInfo user, ViewReceiptResult verified, String supplied, String[] resolvedFundChannel) {
         if (verified == null || StringUtils.isBlank(verified.sourceOrderId) || StringUtils.isBlank(verified.itemId)
                 || (verified.status != 1 && verified.status != 2 && verified.status != 3)) return null;
         boolean byId = !StringUtils.isBlank(verified.gameOrderId);
@@ -2572,7 +2586,9 @@ public class PaymentService {
         if (product == null || product.getGid() != order.getGid() || !verified.itemId.equals(product.getProductId())) return null;
         if (order.getPaymentType() == PaymentType.fund && order.getStatus()==0) {
             if (verified.purchaseTime != null && verified.purchaseTime > 0 && verified.purchaseTime < order.getCreateTime()) return null;
-            if (!OpenFundActivityService.instance.matchesOrder(user, order)) return null;
+            String recordChannel = OpenFundActivityService.resolveRecordChannel(user, order);
+            if (recordChannel == null || !OpenFundActivityService.instance.matchesOrder(user, order, recordChannel)) return null;
+            if (resolvedFundChannel != null) resolvedFundChannel[0] = recordChannel;
         }
         return order;
     }
@@ -3057,7 +3073,8 @@ public class PaymentService {
             }
         }
 
-        PaymentOrder order = verifiedOrder(user, receiptResult.result, gameOrderId);
+        String[] resolvedFundChannel = new String[1];
+        PaymentOrder order = verifiedOrder(user, receiptResult.result, gameOrderId, resolvedFundChannel);
         Assertion.isTrue(order != null && !StringUtils.isBlank(source), RPCErrorType.ErrorDataError, "Receipt needs reconciliation");
         gameOrderId = order.getOrderId();
         if (order.getStatus()==2 || order.getStatus()==3 || order.getStatus()==-3) {
@@ -3269,9 +3286,14 @@ public class PaymentService {
             }
         }
 
+        String fundRecordChannel = resolvedFundChannel[0];
+        if (order.getPaymentType() == PaymentType.fund) {
+            Assertion.isTrue(OpenFundActivityService.matchesFundChannel(order.getGid(), order.getPaymentChannel(), fundRecordChannel),
+                    RPCErrorType.ErrorDataError, "Invalid fund channel");
+        }
         reserveChannel(order,source,sourceOrderId);
         if (order.getPaymentType() == PaymentType.fund) {
-            OpenFundActivityService.instance.reserveReceipt(user,order,source,sourceOrderId,kind);
+            OpenFundActivityService.instance.reserveReceipt(user,order,source,sourceOrderId,kind,fundRecordChannel);
         }
         if ("giftcard".equals(source)) {
             UserBindGiftcardService.instance.debit(order,AccountExtService.instance.findUserInfoExt(user.getId()).getCurrentDeviceId());
@@ -3315,7 +3337,7 @@ public class PaymentService {
         if (duplicate) {
             paymentResult = convertDuplicatePayment(user, order, duplicateConvertCoin, oldAOZCoinMap);
         } else {
-            paymentResult = paySuccess(order, oldAOZCoinMap, invitationCode);
+            paymentResult = paySuccess(order, oldAOZCoinMap, invitationCode, fundRecordChannel);
         }
        
         if (sandbox) {
@@ -3329,7 +3351,10 @@ public class PaymentService {
         }
         
         //增加国内包充值渠道替换,换位当前用户的登录渠道
-        if (ChannelUtil.isMaJiaChannel(order.getPaymentChannel())) {
+        if (order.getPaymentType() == PaymentType.fund) {
+            paymentResult.paymentChannel = fundRecordChannel;
+            paymentResult.source = order.getSource();
+        } else if (ChannelUtil.isMaJiaChannel(order.getPaymentChannel())) {
             paymentResult.paymentChannel = user.getLoginChannel();
             paymentResult.source = order.getSource();
         }
@@ -4396,14 +4421,16 @@ public class PaymentService {
         return monthCardInfo != null && monthCardInfo.getEndTime() > Time.nowLong();
     }
 
-    private ViewPaymentResult payFundSuccess(PaymentOrder order) {
+    private ViewPaymentResult payFundSuccess(PaymentOrder order, String recordChannel) {
+        Assertion.isTrue(OpenFundActivityService.matchesFundChannel(order.getGid(), order.getPaymentChannel(), recordChannel),
+                RPCErrorType.ErrorDataError, "Invalid fund channel");
         UserInfo user = AccountService.instance.getUserInfo(order.getUserId());
 
-        PaymentRecord record = buildCommonPaymentRecord(order);
+        PaymentRecord record = buildCommonPaymentRecord(order, recordChannel);
         ViewPaymentResult paymentResult = buildPaymentResult(user, record);
 
 
-        record.setPackageActivityId(OpenFundActivityService.instance.settle(user, order));
+        record.setPackageActivityId(OpenFundActivityService.instance.settle(user, order, recordChannel));
         record.setActName("成长基金");
         record.setIp(AccountExtService.instance.getUserIp(user.getId()));
         record.setDeviceId(user.getDeviceId());
