@@ -1144,6 +1144,14 @@ public class ConfigManager {
         return defenceTowerSpellConfMap;
     }
 
+    public Map<Integer, StageTaskConf> getStageTaskConfMapForLoad(int slot) {
+        return (slot == 1) ? stageTaskConfMap1 : stageTaskConfMap0;
+    }
+
+    public Map<Integer, List<StageTaskConf>> getStageTaskTypetoMapForLoad(int slot) {
+        return (slot == 1) ? stageTaskTypetoMap1 : stageTaskTypetoMap0;
+    }
+
     public Map<Integer, StageTaskConf> getStageTaskConfMap(int index) {
         if (index == 2) {
             return stageTaskConfMap1.isEmpty() ? stageTaskConfMap0 : stageTaskConfMap1;
@@ -2481,6 +2489,7 @@ public class ConfigManager {
         long begin = Time.nowLong();
         clearAllConfig();
         com.camelgames.doomsdayserver.gameplay13885.HeroEquipmentService.instance.reloadConfs();
+        com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.clearStaticConfCaches();
         init();
         long end = Time.nowLong();
         LoggerService.debug("ConfigManager.reload " + end + " use " + (end - begin) + "ms");
@@ -2500,6 +2509,7 @@ public class ConfigManager {
         battleSceneConfMap.clear();
         farmPointConfMap.clear();
         passiveSpellConfMap.clear();
+        itemConfMap.clear();
         userTaskConfMap.clear();
         equipConfMap.clear();
         equipSynthesisConfMap.clear();
@@ -2632,7 +2642,10 @@ public class ConfigManager {
 
         this.legendBigMapParamsConf = new LegendBigMapParamsConf();
         this.stagePlotConfMap.clear();
+        this.stageTaskConfMap0.clear();
         this.stageTaskTypetoMap0.clear();
+        this.stageTaskConfMap1.clear();
+        this.stageTaskTypetoMap1.clear();
         this.titanSkinConfMap.clear();
         this.titanSkinStarConfMap.clear();
         this.titanSkillStarConfMap.clear();
@@ -2674,6 +2687,160 @@ public class ConfigManager {
         this.survivalWarKillConfMap.clear();
         this.survivalWarStageConfigMap.clear();
         this.survivalWarAlliRewardConfMap.clear();
+        // Clear remaining collections so reload() is idempotent without duplicate-level assertion failures
+        this.carLvlScoreParamMap.clear();
+        this.allianceBuildingCarnivalConfs.clear();
+        this.vehicleTechConfMap.clear();
+        this.activeSpellConfMap.clear();
+        this.spellBuffConfMap.clear();
+        this.zombiePetGiftConfs.clear();
+        this.zombiePetSkillConfMap.clear();
+        this.seaExchangeConfMap.clear();
+        this.waveConfList.clear();
+        this.allianceBossRankConfs.clear();
+        this.allianceBossUserRankConfs.clear();
+        this.allianceBossHurtConfs.clear();
+        this.allianceWarMaps.clear();
+        this.alliVsRewardConfMap.clear();
+        this.crossKingdomWarXpConfMap.clear();
+        this.summonMonsterDamageConfList.clear();
+        this.summonMonsterMinRewardConfs.clear();
+        this.chatLimitConfMap.clear();
+        this.pveConfMap.clear();
+        this.blockConfs.clear();
+        this.blockCheckPointConfs.clear();
+        this.heroConfMap.clear();
+        this.heroSkillConfMap.clear();
+        this.heroActiveSkillConfMap.clear();
+        this.heroSuperAttributeConfMap.clear();
+        this.heroSuperAttributeExpConfs.clear();
+        this.heroSkinConfs.clear();
+        this.heroLevelCostConfs.clear();
+        this.heroSkillLevelCostConfs.clear();
+        this.heroRecruitConfs.clear();
+        this.prosperConfs.clear();
+        this.worldStageConfs.clear();
+        this.mapZoneConfs.clear();
+        this.worldMissionConfMap.clear();
+        this.worldMissionRatioConfMap.clear();
+        this.remKillBaseConfMap.clear();
+        this.defenceTowerConfMap.clear();
+        this.defenceTowerSpellConfMap.clear();
+        this.allianceTaskConfMap.clear();
+        this.weekCardVipConfMap.clear();
+        this.highEnergeOreFarmList.clear();
+        this.diligenceConfMap.clear();
+        this.packsGiftConfMap.clear();
+        this.effectOrderConfMap.clear();
+        this.sysmailBlackList.clear();
+        this.worldBossLevelConfs.clear();
+        this.worldBossRankRewardConfs.clear();
+        this.worldBossNewRankRewardConfs.clear();
+        this.warriorUpgradeConfMap.clear();
+        this.gameHelpConfs.clear();
+        this.allianceDailyBossConfs.clear();
+        this.crossChallengerConfMap.clear();
+        this.towerDefenceItemConfMap.clear();
+        this.towerDefenceEndlessWaveConfMap.clear();
+        this.towerDefenceEndlessRewardConfMap.clear();
+        this.towerDefenceEndlessWarningConfs.clear();
+        this.cityPvpBuffConfMap.clear();
+        this.towerDefenceWeekRankConfs.clear();
+        this.inCityWarActivityStageConfMap.clear();
+        this.inCityWarActivityMonsterConfMap.clear();
+        this.inCityWarActivityWeaponConfs.clear();
+        this.inCityWarActivityWeaponLevelConfs.clear();
+        this.inCityWarActivityWeaponSkillConfs.clear();
+        this.inCityWarActivityWaveConfMap.clear();
+        this.inCityWarActivityCupLevelConfMap.clear();
+        this.inCityWarActivityEnhanceChipConfMap.clear();
+        this.inCityWarActivityNeedEnhanceChipConfMap.clear();
+        this.incityWarActityEtNeedPoints.clear();
+        this.legendWarGoalRangeConf.clear();
+        this.legendWarKillConfMap.clear();
+        this.legendRelamReward.clear();
+        this.legendAlliReward.clear();
+        this.legendUserReward.clear();
+        this.legendWarMapFixNodeConfigs.clear();
+        this.nineteenthCellConfs.clear();
+        this.allianceDailyBigBossRankConfList.clear();
+        this.expeditionWarMapFixNodeConfigs.clear();
+        this.expeditionBuffConfMap.clear();
+        this.expeditionBuildScoreConfMap.clear();
+        this.expeditionRealmLoopRewardConfList.clear();
+        this.expeditionUserBattleRewardConfList.clear();
+        this.expeditionAlliLoopRewardConfList.clear();
+        this.expeditionRealmScoreConfMap.clear();
+        this.expeditionUserSeasonRewardConfList.clear();
+        this.expeditionRealmSeasonRewardConfList.clear();
+        this.expeditionSuitConfMap.clear();
+        this.expeditionItemConfMap.clear();
+        this.itemMojoConfList.clear();
+        this.energyConfList.clear();
+        this.safeCodeConfMap.clear();
+        this.teamRacingMapConfMap.clear();
+        this.gvgInspireConfMap.clear();
+        this.gvgInspireCostConfMap.clear();
+        this.gvgKillPointsConfMap.clear();
+        this.cnWxPayConfMap.clear();
+        this.decoAccessConfMap.clear();
+        this.tkGVGInspireConfMap.clear();
+        this.tkGVGInspireCostConfMap.clear();
+        this.tkGVGBreakConfMap.clear();
+        this.tkKillPointsConfMap.clear();
+        this.newMiniGameConf.clear();
+        this.unrivaledGameChallengeConfMap.clear();
+        this.unrivaledGameTalentConfs.clear();
+        this.unrivaledGameChallengeGroupConfMap.clear();
+        this.unrivaledGameMonsterConfMap.clear();
+        this.unrivaledGameDropConfMap.clear();
+        this.unrivaledGameDropChallengeConfMap.clear();
+        this.unrivaledGameHeroConfMap.clear();
+        this.unrivaledGameSkillConfMap.clear();
+        this.alliancePopularityRewardConfs.clear();
+        this.royalWarStageConfs.clear();
+        this.royalWarKillConfList.clear();
+        this.royalWarInspireCostConfList.clear();
+        this.royalWarInspireConfs.clear();
+        this.royalWarItemConfs.clear();
+        this.royalWarAirdropConfMap.clear();
+        this.spyLimitConfs.clear();
+        this.playVideoConfs.clear();
+        this.trailMonsterConfMap.clear();
+        this.trailBuffConfMap.clear();
+        this.trailSoldierConfMap.clear();
+        this.trailHospitalConfMap.clear();
+        this.trailTitanConfMap.clear();
+        this.trailWarplaneConfs.clear();
+        this.trailRandomGrowConfMap.clear();
+        this.trailShopConfMap.clear();
+        this.trailBoxConfMap.clear();
+        this.trailItemConfMap.clear();
+        this.trailBuffGroupConfMap.clear();
+        this.trailRandomEventConfMap.clear();
+        this.trailRandomEventValueConfMap.clear();
+        this.survivalWarNodeConfigIdMap.clear();
+        this.survivalWarNodeConfigCoordinateMap.clear();
+        this.survivalWarZoneConfigIdMap.clear();
+        this.survivalWarZoneConfigCoordinateMap.clear();
+        this.survivalWarNodeLevelConfigMap.clear();
+        this.survivalWarMonsterConfigMap.clear();
+        this.survivalWarAlliLadderScoreMap.clear();
+        this.survivalWarUserLadderScoreConfs.clear();
+        this.survivalWarUserRewardConfs.clear();
+        this.survivalWarStageRewardConfMap.clear();
+        this.survivalWarPayStageRewardConfMap.clear();
+        this.survivalWarAirdropConfMap.clear();
+        this.survivalWarItemConfMap.clear();
+        this.survivalWarInspireConfMap.clear();
+        this.survivalWarMatchRoundConfMap.clear();
+        this.survivalWarInspireCostConfMap.clear();
+        this.survivalWarDomainNodeConfigMap.clear();
+        this.unrivaledEmergencyEventAccumulateConfMap.clear();
+        this.unrivaledMonthlyEnhanceLevelConfMap.clear();
+        this.unrivaledMonthlyEnhanceConfList.clear();
+        this.unrivaledMonthlyItemConf.clear();
+        ETGraphConfManager.instance.getGraphConfMap().clear();
     }
 
     private void loadOfficial13885TutorialAndStageTaskConfs() {
@@ -2692,8 +2859,20 @@ public class ConfigManager {
                 heroTlozBound, landBlockConfs1.size());
     }
 
+    private static String resolveOfficial13885Path(String fileName) {
+        if (XMLConfigLoader.path != null && !XMLConfigLoader.path.isEmpty()) {
+            String base = XMLConfigLoader.path.endsWith("/") || XMLConfigLoader.path.endsWith(java.io.File.separator)
+                    ? XMLConfigLoader.path : (XMLConfigLoader.path + java.io.File.separator);
+            String candidate = base + "official_13885" + java.io.File.separator + fileName;
+            if (new java.io.File(candidate).exists()) {
+                return candidate;
+            }
+        }
+        return "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + fileName;
+    }
+
     private int loadOfficial13885HeroTlozSkills() {
-        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + "heros.json";
+        String path = resolveOfficial13885Path("heros.json");
         java.io.File f = new java.io.File(path);
         if (!f.exists()) return 0;
         String text = com.camelgames.tools.FileUtils.readAllText(path);
@@ -2721,7 +2900,7 @@ public class ConfigManager {
     }
 
     private void loadOfficial13885Block1() {
-        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + "block1.json";
+        String path = resolveOfficial13885Path("block1.json");
         java.io.File f = new java.io.File(path);
         if (!f.exists()) return;
         String text = com.camelgames.tools.FileUtils.readAllText(path);
@@ -2737,7 +2916,7 @@ public class ConfigManager {
     }
 
     private void loadTutorialJson(String fileName, Map<Integer, TutorialConf> targetMap) {
-        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + fileName;
+        String path = resolveOfficial13885Path(fileName);
         java.io.File f = new java.io.File(path);
         if (!f.exists()) {
             return;
@@ -2761,7 +2940,7 @@ public class ConfigManager {
 
     private void loadStageTaskJson(String fileName, Map<Integer, StageTaskConf> targetMap,
             Map<Integer, List<StageTaskConf>> typeMap, int remapMode) {
-        String path = "conf" + java.io.File.separator + "official_13885" + java.io.File.separator + fileName;
+        String path = resolveOfficial13885Path(fileName);
         java.io.File f = new java.io.File(path);
         if (!f.exists()) {
             return;

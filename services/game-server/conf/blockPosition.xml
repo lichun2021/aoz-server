@@ -224,4 +224,12 @@
     <worldStage>1</worldStage>
     <checkPoint>0</checkPoint>
   </item>
+  <item>
+    <gid>30</gid>
+    <blockPosition>14</blockPosition>
+    <blockBuild>16842797</blockBuild>
+    <blocklevel>13</blocklevel>
+    <worldStage>1</worldStage>
+    <checkPoint>0</checkPoint>
+  </item>
 </root>

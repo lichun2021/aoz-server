@@ -635,6 +635,34 @@ public class Phase5MinigameService {
 
     private final ConcurrentHashMap<String, List<RPCPhase5.ConfTLOUSUIOpen>> uiOpenConfCache =
             new ConcurrentHashMap<String, List<RPCPhase5.ConfTLOUSUIOpen>>();
+    private final ConcurrentHashMap<String, List<RPCPhase5.ConfGLevel>> gLevelConfCache =
+            new ConcurrentHashMap<String, List<RPCPhase5.ConfGLevel>>();
+
+    public void clearStaticConfCaches() {
+        uiOpenConfCache.clear();
+        gLevelConfCache.clear();
+    }
+
+    private static java.io.File resolveOfficial13885File(String fileName) {
+        String loaderPath = com.camelgames.doomsdayserver.configs.XMLConfigLoader.path;
+        if (loaderPath != null && !loaderPath.isEmpty()) {
+            String base = (loaderPath.endsWith("/") || loaderPath.endsWith(java.io.File.separator))
+                    ? loaderPath : (loaderPath + java.io.File.separator);
+            java.io.File f1 = new java.io.File(base + "official_13885" + java.io.File.separator + fileName);
+            if (f1.exists()) {
+                return f1;
+            }
+            java.io.File f2 = new java.io.File(base + fileName);
+            if (f2.exists()) {
+                return f2;
+            }
+        }
+        java.io.File f3 = new java.io.File("conf/official_13885/" + fileName);
+        if (f3.exists()) {
+            return f3;
+        }
+        return new java.io.File("conf/" + fileName);
+    }
 
     /**
      * Load verbatim official AOZ 1.3.885 m_u_o_c / m_u_o_c_1 / m_u_o_c_2 / m_u_o_c_3 JSON
@@ -650,10 +678,7 @@ public class Phase5MinigameService {
         }
         List<RPCPhase5.ConfTLOUSUIOpen> list = new ArrayList<RPCPhase5.ConfTLOUSUIOpen>();
         try {
-            java.io.File f = new java.io.File("conf/official_13885/" + fileName);
-            if (!f.exists()) {
-                f = new java.io.File("conf/" + fileName);
-            }
+            java.io.File f = resolveOfficial13885File(fileName);
             if (f.exists()) {
                 String raw = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
                 JSONArray arr = JSON.parseArray(raw);
@@ -715,10 +740,21 @@ public class Phase5MinigameService {
     }
 
     /**
-     * TLOUSUncharted mixed mode levels (g_l_c / g_l_c1): 34 chapters/stages alternating TLOUS & Uncharted.
-     * Parsed by tlousuncharted/configs/tlousunchartedconfig_levels.txt & tlousuncharted_leveldatas.txt.
+     * TLOUSUncharted mixed mode levels (g_l_c / g_l_c1): loads verbatim official 1.3.885 JSON
+     * (47 entries: id=-1 and 1..46) from conf/official_13885/{g_l_c,g_l_c1}.json with fallback.
      */
     public List<RPCPhase5.ConfGLevel> getTlousUnchartedLevelConfs(boolean isBlockMode) {
+        String fileName = isBlockMode ? "g_l_c1.json" : "g_l_c.json";
+        List<RPCPhase5.ConfGLevel> cached = gLevelConfCache.get(fileName);
+        if (cached != null) {
+            return cached;
+        }
+        List<RPCPhase5.ConfGLevel> loaded = loadOfficialGLevelJson(fileName);
+        if (!loaded.isEmpty()) {
+            List<RPCPhase5.ConfGLevel> ro = Collections.unmodifiableList(loaded);
+            gLevelConfCache.put(fileName, ro);
+            return ro;
+        }
         List<RPCPhase5.ConfGLevel> list = new ArrayList<RPCPhase5.ConfGLevel>();
         int count = 34;
         for (int i = 1; i <= count; i++) {
@@ -738,6 +774,55 @@ public class Phase5MinigameService {
                 rw.add(new Reward(ITEM_SPEEDUP_5M, 0, 2));
             }
             list.add(makeGLevel(i, group, levelType, modeType, i, castleLv, preLv, rw));
+        }
+        return list;
+    }
+
+    private static List<RPCPhase5.ConfGLevel> loadOfficialGLevelJson(String fileName) {
+        List<RPCPhase5.ConfGLevel> list = new ArrayList<RPCPhase5.ConfGLevel>();
+        try {
+            java.io.File f = resolveOfficial13885File(fileName);
+            if (!f.exists()) {
+                LoggerService.info("[Phase5] Missing official g_l_c config file: {}", fileName);
+                return list;
+            }
+            String raw = new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+            JSONArray arr = JSON.parseArray(raw);
+            if (arr == null) {
+                return list;
+            }
+            for (int i = 0; i < arr.size(); i++) {
+                com.alibaba.fastjson.JSONObject o = arr.getJSONObject(i);
+                if (o == null) continue;
+                RPCPhase5.ConfGLevel g = new RPCPhase5.ConfGLevel();
+                g.id = Integer.valueOf(o.getIntValue("id"));
+                g.group = Integer.valueOf(o.getIntValue("grp"));
+                g.levelType = Integer.valueOf(o.getIntValue("l_t"));
+                g.type = Integer.valueOf(o.getIntValue("ty"));
+                g.typeLevel = Integer.valueOf(o.getIntValue("t_l"));
+                List<Reward> reList = new ArrayList<Reward>();
+                JSONArray reArr = o.getJSONArray("re");
+                if (reArr != null) {
+                    for (int j = 0; j < reArr.size(); j++) {
+                        com.alibaba.fastjson.JSONObject ro = reArr.getJSONObject(j);
+                        if (ro == null) continue;
+                        reList.add(new Reward(ro.getIntValue("t"), ro.getIntValue("l"), ro.getIntValue("c")));
+                    }
+                }
+                g.reward = reList;
+                List<Integer> ulList = new ArrayList<Integer>();
+                JSONArray ulArr = o.getJSONArray("ul");
+                if (ulArr != null) {
+                    for (int j = 0; j < ulArr.size(); j++) {
+                        ulList.add(Integer.valueOf(ulArr.getIntValue(j)));
+                    }
+                }
+                g.unlockData = ulList;
+                list.add(g);
+            }
+            LoggerService.info("[Phase5] Loaded official {} entries={}", fileName, list.size());
+        } catch (Exception e) {
+            LoggerService.error("[Phase5] Failed to load official " + fileName, e);
         }
         return list;
     }
@@ -787,25 +872,24 @@ public class Phase5MinigameService {
         return out;
     }
 
-    // GlobalConf TLOZ/TLOUS combat formula defaults (configs/globalconfig.txt:551-557, 674-683)
+    // Official 1.3.885 global.json TLOZ/TLOUS combat formula parameters
     public List<Integer> getDefaultTlozTitanSkill1Param() {
-        // [baseAttack, rateAttack, maxAttack, cd]
-        return Arrays.asList(Integer.valueOf(100), Integer.valueOf(1000), Integer.valueOf(5000), Integer.valueOf(15));
+        return Arrays.asList(Integer.valueOf(1), Integer.valueOf(1000), Integer.valueOf(100), Integer.valueOf(10));
     }
 
     public List<Float> getDefaultTlozHeroAttackPurple() {
-        return Arrays.asList(Float.valueOf(10.0f), Float.valueOf(0.5f));
+        return Arrays.asList(Float.valueOf(2.0f), Float.valueOf(0.05f));
     }
 
     public List<Float> getDefaultTlozHeroAttackGold() {
-        return Arrays.asList(Float.valueOf(20.0f), Float.valueOf(1.0f));
+        return Arrays.asList(Float.valueOf(5.0f), Float.valueOf(0.10f));
     }
 
     public List<Float> getDefaultTlozHeroHpPurple() {
-        return Arrays.asList(Float.valueOf(100.0f), Float.valueOf(5.0f));
+        return Arrays.asList(Float.valueOf(10.0f), Float.valueOf(0.10f));
     }
 
     public List<Float> getDefaultTlozHeroHpGold() {
-        return Arrays.asList(Float.valueOf(200.0f), Float.valueOf(10.0f));
+        return Arrays.asList(Float.valueOf(20.0f), Float.valueOf(0.20f));
     }
 }

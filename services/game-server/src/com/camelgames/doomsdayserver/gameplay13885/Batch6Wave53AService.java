@@ -595,14 +595,14 @@ public class Batch6Wave53AService {
         return null;
     }
 
-    private void restoreMojoAfterFailure(UserInfo user, int prevMojo, int prevFreeMojo, boolean insideExistingTx) {
+    private void restoreMojoAfterFailure(UserInfo user, int prevMojo, int prevFreeMojo, boolean managedByInnerTx) {
         user.setMojo(prevMojo);
         user.setFreeMojo(prevFreeMojo);
         try {
             CommonResponse.getUpdate(user.getId()).mojo = user.getMojoAndFreeMojo();
         } catch (Throwable ignored) {
         }
-        if (!insideExistingTx && AccountService.instance != null) {
+        if (!managedByInnerTx && AccountService.instance != null) {
             try {
                 AccountService.instance.update(user);
             } catch (Throwable ignored) {
@@ -2553,7 +2553,7 @@ public class Batch6Wave53AService {
     }
 
     private boolean settleCampTimedEvents(CampaignFightState s) {
-        long now = nowSec();
+        long now = currentTimeSec();
         boolean changed = false;
         if (s.troopState == 1 && s.troopMarchEndTime > 0L && now >= s.troopMarchEndTime) {
             s.troopState = 2; // arrived InNode
@@ -3575,117 +3575,374 @@ public class Batch6Wave53AService {
         }
     }
 
-    public CampaignFightResult buyCampaignFightItem(UserInfo user, long actId, int gid, int count) {
-        CampaignFightResult res = new CampaignFightResult();
+    /**
+     * Find official 1.3.885 camp_w_item config entry by gid (null if unknown).
+     */
+    public ConfCampWarItem findCampWarItemConf(int gid) {
+        for (ConfCampWarItem it : getCampWarItemConfs()) {
+            if (it != null && it.gid != null && it.gid.intValue() == gid) {
+                return it;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Official tiered camp-war coin price formula (aligned with camp_w_item.json & SurvivalWarItemConf.getPrice):
+     * skips initial gold tiers (if g_sold), then sums p[min(coinBuyIdx, p.size()-1)] across count units.
+     */
+    public long calculateCampWarItemCoinPrice(ConfCampWarItem conf, int buyCount, int count) {
+        if (conf == null || conf.price == null || conf.price.isEmpty() || count <= 0) {
+            return -1L;
+        }
+        int goldSize = (conf.goldList != null) ? conf.goldList.size() : 0;
+        int coinBuyCount = Math.max(0, buyCount - goldSize);
+        int pLen = conf.price.size();
+        long total = 0L;
+        for (int i = 1; i <= count; i++) {
+            int c = coinBuyCount + i;
+            int unit = (pLen <= c) ? conf.price.get(pLen - 1).intValue() : conf.price.get(c - 1).intValue();
+            if (unit < 0) {
+                return -1L;
+            }
+            total += (long) unit;
+        }
+        return total;
+    }
+
+    public CampaignFightResult buyCampaignFightItem(final UserInfo user, final long actId, final int gid, final int count) {
+        final CampaignFightResult res = new CampaignFightResult();
         if (user == null) {
             res.message = "用户未登录";
             return res;
         }
-        int buyCnt = Math.max(1, Math.min(99, count));
-        int targetGid = gid > 0 ? gid : CF_ITEM_EXPANSION;
-        synchronized (lockFor(user.getId())) {
-            AllianceIdentity myAlli = resolveUserAlliance(user);
-            CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            int unitPrice = 20;
-            int totalCost = unitPrice * buyCnt;
-            if (!consumeOwnedItem(user, ITEM_CF_COIN, totalCost)) {
-                if (s.coins >= totalCost) {
-                    s.coins -= totalCost;
-                } else {
-                    String err = payMojo(user, totalCost, "购买荒原对决道具");
-                    if (err != null) {
-                        res.message = err;
-                        res.state = s;
-                        res.actId = s.actId;
-                        return res;
-                    }
-                }
-            }
-            JSONObject entry = getItemBagEntry(s, targetGid);
-            entry.put("c", entry.getIntValue("c") + buyCnt);
-            entry.put("b", entry.getIntValue("b") + buyCnt);
-            saveCampaignFight(s);
-            res.ok = true;
-            res.message = "ok";
-            res.actId = s.actId;
-            res.state = s;
-            res.myAlliance = myAlli;
-            res.updatedItems.add(buildSingleCampWarItemState(s, targetGid));
+        if (count < 1 || count > 10) {
+            res.message = "无效的购买数量: " + count;
             return res;
+        }
+        final ConfCampWarItem itemConf = findCampWarItemConf(gid);
+        if (itemConf == null || !Boolean.TRUE.equals(itemConf.isSold)) {
+            res.message = "不可购买的荒原对决道具: " + gid;
+            return res;
+        }
+        synchronized (lockFor(user.getId())) {
+            return runInCampWarTx(user.getId(), new CampWarTxBody() {
+                @Override
+                public CampaignFightResult execute(TransactionStatus txStatus) {
+                    final AllianceIdentity myAlli = resolveUserAlliance(user);
+                    final CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli, true);
+                    final JSONObject entry = getItemBagEntry(s, gid);
+                    final int prevCount = entry.getIntValue("c");
+                    final int prevBought = entry.getIntValue("b");
+                    boolean inGoldTier = Boolean.TRUE.equals(itemConf.isGold)
+                            && itemConf.goldList != null
+                            && prevBought < itemConf.goldList.size();
+                    if (inGoldTier) {
+                        if (count != 1) {
+                            res.message = "金币档位道具仅支持单次购买";
+                            res.state = s;
+                            res.actId = s.actId;
+                            res.myAlliance = myAlli;
+                            return res;
+                        }
+                        int goldCost = itemConf.goldList.get(prevBought).intValue();
+                        String chargeErr = executeCampWarChargedAction(
+                                user,
+                                goldCost,
+                                "购买荒原对决道具",
+                                txStatus,
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        entry.put("c", prevCount + 1);
+                                        entry.put("b", prevBought + 1);
+                                        saveCampaignFight(s);
+                                    }
+                                },
+                                new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        entry.put("c", prevCount);
+                                        entry.put("b", prevBought);
+                                    }
+                                });
+                        if (chargeErr != null) {
+                            res.ok = false;
+                            res.message = chargeErr;
+                            res.state = s;
+                            res.actId = s.actId;
+                            res.myAlliance = myAlli;
+                            return res;
+                        }
+                    } else {
+                        long coinCostLong = calculateCampWarItemCoinPrice(itemConf, prevBought, count);
+                        if (coinCostLong <= 0L || coinCostLong > Integer.MAX_VALUE) {
+                            res.message = "荒原对决道具定价异常";
+                            res.state = s;
+                            res.actId = s.actId;
+                            res.myAlliance = myAlli;
+                            return res;
+                        }
+                        int coinCost = (int) coinCostLong;
+                        int prevCoins = s.coins;
+                        boolean paidByBagItem = consumeOwnedItem(user, ITEM_CF_COIN, coinCost);
+                        if (!paidByBagItem) {
+                            if (s.coins < coinCost) {
+                                res.message = "荒原对决战术币不足（需要 " + coinCost + "）";
+                                res.state = s;
+                                res.actId = s.actId;
+                                res.myAlliance = myAlli;
+                                return res;
+                            }
+                            s.coins -= coinCost;
+                        }
+                        try {
+                            entry.put("c", prevCount + count);
+                            entry.put("b", prevBought + count);
+                            saveCampaignFight(s);
+                        } catch (Throwable t) {
+                            if (txStatus != null) {
+                                txStatus.setRollbackOnly();
+                            } else if (paidByBagItem) {
+                                try {
+                                    RewardService.getInstance().giveReward(user, ITEM_CF_COIN, coinCost);
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                            s.coins = prevCoins;
+                            entry.put("c", prevCount);
+                            entry.put("b", prevBought);
+                            res.ok = false;
+                            res.message = "购买荒原对决道具保存失败，已回滚扣费";
+                            res.state = s;
+                            res.actId = s.actId;
+                            res.myAlliance = myAlli;
+                            return res;
+                        }
+                    }
+                    res.ok = true;
+                    res.message = "ok";
+                    res.actId = s.actId;
+                    res.state = s;
+                    res.myAlliance = myAlli;
+                    res.updatedItems.add(buildSingleCampWarItemState(s, gid));
+                    return res;
+                }
+            });
         }
     }
 
-    public CampaignFightResult useCampaignFightItem(UserInfo user, long actId, boolean useMojo, int gid,
-                                                    int count, int targetNodeId) {
-        CampaignFightResult res = new CampaignFightResult();
+    public CampaignFightResult useCampaignFightItem(final UserInfo user, final long actId, final boolean useMojo,
+                                                    final int gid, final int count, final int targetNodeId) {
+        final CampaignFightResult res = new CampaignFightResult();
         if (user == null) {
             res.message = "用户未登录";
             return res;
         }
-        int useCnt = Math.max(1, Math.min(20, count));
-        int targetGid = gid > 0 ? gid : CF_ITEM_REINFORCE;
+        if (count < 1 || count > 20) {
+            res.message = "无效的道具使用数量: " + count;
+            return res;
+        }
+        final ConfCampWarItem itemConf = findCampWarItemConf(gid);
+        if (itemConf == null) {
+            res.message = "无效的荒原对决道具: " + gid;
+            return res;
+        }
         synchronized (lockFor(user.getId())) {
-            AllianceIdentity myAlli = resolveUserAlliance(user);
-            CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            JSONObject entry = getItemBagEntry(s, targetGid);
-            int have = entry.getIntValue("c");
-            if (have >= useCnt) {
-                entry.put("c", have - useCnt);
-            } else if (useMojo || s.coins >= 20 * useCnt) {
-                int cost = 20 * useCnt;
-                if (s.coins >= cost) {
-                    s.coins -= cost;
-                } else {
-                    String err = payMojo(user, cost, "使用荒原对决道具");
-                    if (err != null) {
-                        res.message = err;
+            return runInCampWarTx(user.getId(), new CampWarTxBody() {
+                @Override
+                public CampaignFightResult execute(TransactionStatus txStatus) {
+                    final AllianceIdentity myAlli = resolveUserAlliance(user);
+                    final CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli, true);
+                    final JSONObject entry = getItemBagEntry(s, gid);
+                    final int prevCount = entry.getIntValue("c");
+                    final int prevBought = entry.getIntValue("b");
+                    final int prevUsed = entry.getIntValue("u");
+                    int useLimit = (itemConf.useLimit != null && itemConf.useLimit.intValue() > 0)
+                            ? itemConf.useLimit.intValue() : 999;
+                    if (prevUsed + count > useLimit) {
+                        res.message = "超过单场道具使用上限（上限 " + useLimit + "）";
                         res.state = s;
                         res.actId = s.actId;
+                        res.myAlliance = myAlli;
                         return res;
                     }
-                }
-            } else {
-                entry.put("c", 0);
-            }
-            entry.put("u", entry.getIntValue("u") + useCnt);
-
-            long now = nowSec();
-            if ((targetGid == CF_ITEM_REINFORCE || targetGid == CF_ITEM_DESTRUCTION)
-                    && targetNodeId >= 1 && targetNodeId <= CF_NODE_COUNT) {
-                JSONObject nodeObj = s.nodesState.getJSONObject(targetNodeId - 1);
-                if (nodeObj != null) {
-                    JSONArray buffs = nodeObj.getJSONArray("buffs");
-                    if (buffs == null) {
-                        buffs = new JSONArray();
-                        nodeObj.put("buffs", buffs);
+                    final int needBuy = Math.max(0, count - prevCount);
+                    if (needBuy > 0 && !Boolean.TRUE.equals(itemConf.isSold)) {
+                        res.message = "道具库存不足且不可购买";
+                        res.state = s;
+                        res.actId = s.actId;
+                        res.myAlliance = myAlli;
+                        return res;
                     }
-                    buffs.add(Long.valueOf(targetGid));
-                    buffs.add(Long.valueOf(now + CF_ITEM_BUFF_DURATION_SEC));
-                }
-            } else if (targetGid == CF_ITEM_AIRBORNE && targetNodeId >= 1 && targetNodeId <= CF_NODE_COUNT) {
-                s.fromNodeId = s.curNodeId;
-                s.curNodeId = targetNodeId;
-                s.troopState = 2;
-                s.troopMarchEndTime = 0L;
-            } else if (targetGid == CF_ITEM_EXPANSION || targetGid == CF_ITEM_PRISM || targetGid == CF_ITEM_WHALE) {
-                if (!s.troopItems.contains(Integer.valueOf(targetGid))) {
-                    s.troopItems.add(Integer.valueOf(targetGid));
-                }
-            }
-            int addPoints = getCampWarItemAddPoints(targetGid) * useCnt;
-            s.itemScore += addPoints;
-            s.battleScore += addPoints;
-            s.totalScore += addPoints;
-            s.bpScore += 20 * useCnt;
-            saveCampaignFight(s);
 
-            res.ok = true;
-            res.message = "ok";
-            res.actId = s.actId;
-            res.state = s;
-            res.myAlliance = myAlli;
-            res.updatedItems.add(buildSingleCampWarItemState(s, targetGid));
-            return res;
+                    // Snapshot mutable battle state for rollback on persistence failure
+                    final int prevCoins = s.coins;
+                    final int prevFromNodeId = s.fromNodeId;
+                    final int prevCurNodeId = s.curNodeId;
+                    final int prevTroopState = s.troopState;
+                    final long prevTroopMarchEndTime = s.troopMarchEndTime;
+                    final List<Integer> prevTroopItems = new ArrayList<Integer>(s.troopItems);
+                    final String prevNodesJson = (s.nodesState != null) ? s.nodesState.toJSONString() : "[]";
+                    final int prevItemScore = s.itemScore;
+                    final int prevBattleScore = s.battleScore;
+                    final int prevTotalScore = s.totalScore;
+                    final int prevBpScore = s.bpScore;
+                    final long now = currentTimeSec();
+
+                    final Runnable applyItemEffectsAndSave = new Runnable() {
+                        @Override
+                        public void run() {
+                            entry.put("c", Math.max(0, prevCount - count));
+                            if (needBuy > 0) {
+                                entry.put("b", prevBought + needBuy);
+                            }
+                            entry.put("u", prevUsed + count);
+                            if ((gid == CF_ITEM_REINFORCE || gid == CF_ITEM_DESTRUCTION)
+                                    && targetNodeId >= 1 && targetNodeId <= CF_NODE_COUNT) {
+                                JSONObject nodeObj = s.nodesState.getJSONObject(targetNodeId - 1);
+                                if (nodeObj != null) {
+                                    JSONArray buffs = nodeObj.getJSONArray("buffs");
+                                    if (buffs == null) {
+                                        buffs = new JSONArray();
+                                        nodeObj.put("buffs", buffs);
+                                    }
+                                    buffs.add(Long.valueOf(gid));
+                                    buffs.add(Long.valueOf(now + CF_ITEM_BUFF_DURATION_SEC));
+                                }
+                            } else if (gid == CF_ITEM_AIRBORNE && targetNodeId >= 1 && targetNodeId <= CF_NODE_COUNT) {
+                                s.fromNodeId = s.curNodeId;
+                                s.curNodeId = targetNodeId;
+                                s.troopState = 2;
+                                s.troopMarchEndTime = 0L;
+                            } else if (gid == CF_ITEM_EXPANSION || gid == CF_ITEM_PRISM || gid == CF_ITEM_WHALE) {
+                                if (!s.troopItems.contains(Integer.valueOf(gid))) {
+                                    s.troopItems.add(Integer.valueOf(gid));
+                                }
+                            }
+                            int addPoints = getCampWarItemAddPoints(gid) * count;
+                            s.itemScore += addPoints;
+                            s.battleScore += addPoints;
+                            s.totalScore += addPoints;
+                            s.bpScore += 20 * count;
+                            saveCampaignFight(s);
+                        }
+                    };
+                    final Runnable restoreAll = new Runnable() {
+                        @Override
+                        public void run() {
+                            s.coins = prevCoins;
+                            entry.put("c", prevCount);
+                            entry.put("b", prevBought);
+                            entry.put("u", prevUsed);
+                            s.fromNodeId = prevFromNodeId;
+                            s.curNodeId = prevCurNodeId;
+                            s.troopState = prevTroopState;
+                            s.troopMarchEndTime = prevTroopMarchEndTime;
+                            s.troopItems = new ArrayList<Integer>(prevTroopItems);
+                            s.nodesState = JSON.parseArray(prevNodesJson);
+                            s.itemScore = prevItemScore;
+                            s.battleScore = prevBattleScore;
+                            s.totalScore = prevTotalScore;
+                            s.bpScore = prevBpScore;
+                        }
+                    };
+
+                    if (needBuy == 0) {
+                        try {
+                            applyItemEffectsAndSave.run();
+                        } catch (Throwable t) {
+                            if (txStatus != null) {
+                                txStatus.setRollbackOnly();
+                            }
+                            restoreAll.run();
+                            res.ok = false;
+                            res.message = "使用荒原对决道具保存失败";
+                            res.state = s;
+                            res.actId = s.actId;
+                            res.myAlliance = myAlli;
+                            return res;
+                        }
+                    } else {
+                        boolean inGoldTier = Boolean.TRUE.equals(itemConf.isGold)
+                                && itemConf.goldList != null
+                                && prevBought < itemConf.goldList.size();
+                        if (inGoldTier) {
+                            if (!useMojo || needBuy != 1) {
+                                res.message = "金币档位道具需开启金币直购且单次使用";
+                                res.state = s;
+                                res.actId = s.actId;
+                                res.myAlliance = myAlli;
+                                return res;
+                            }
+                            int goldCost = itemConf.goldList.get(prevBought).intValue();
+                            String chargeErr = executeCampWarChargedAction(
+                                    user,
+                                    goldCost,
+                                    "使用荒原对决道具",
+                                    txStatus,
+                                    applyItemEffectsAndSave,
+                                    restoreAll);
+                            if (chargeErr != null) {
+                                res.ok = false;
+                                res.message = chargeErr;
+                                res.state = s;
+                                res.actId = s.actId;
+                                res.myAlliance = myAlli;
+                                return res;
+                            }
+                        } else {
+                            long coinCostLong = calculateCampWarItemCoinPrice(itemConf, prevBought, needBuy);
+                            if (coinCostLong <= 0L || coinCostLong > Integer.MAX_VALUE) {
+                                res.message = "荒原对决道具定价异常";
+                                res.state = s;
+                                res.actId = s.actId;
+                                res.myAlliance = myAlli;
+                                return res;
+                            }
+                            int coinCost = (int) coinCostLong;
+                            boolean paidByBagItem = consumeOwnedItem(user, ITEM_CF_COIN, coinCost);
+                            if (!paidByBagItem) {
+                                if (s.coins < coinCost) {
+                                    res.message = "道具库存与战术币均不足（需要 " + coinCost + " 战术币）";
+                                    res.state = s;
+                                    res.actId = s.actId;
+                                    res.myAlliance = myAlli;
+                                    return res;
+                                }
+                                s.coins -= coinCost;
+                            }
+                            try {
+                                applyItemEffectsAndSave.run();
+                            } catch (Throwable t) {
+                                if (txStatus != null) {
+                                    txStatus.setRollbackOnly();
+                                } else if (paidByBagItem) {
+                                    try {
+                                        RewardService.getInstance().giveReward(user, ITEM_CF_COIN, coinCost);
+                                    } catch (Throwable ignored) {
+                                    }
+                                }
+                                restoreAll.run();
+                                res.ok = false;
+                                res.message = "使用荒原对决道具保存失败，已回滚扣费";
+                                res.state = s;
+                                res.actId = s.actId;
+                                res.myAlliance = myAlli;
+                                return res;
+                            }
+                        }
+                    }
+
+                    res.ok = true;
+                    res.message = "ok";
+                    res.actId = s.actId;
+                    res.state = s;
+                    res.myAlliance = myAlli;
+                    res.updatedItems.add(buildSingleCampWarItemState(s, gid));
+                    return res;
+                }
+            });
         }
     }
 

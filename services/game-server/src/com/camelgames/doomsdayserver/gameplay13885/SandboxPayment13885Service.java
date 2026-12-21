@@ -464,9 +464,9 @@ public class SandboxPayment13885Service {
                 else if (gid == 6310094) { flowerCoins = 2500; loveGifts = 20; rockets = 5; }
                 else if (gid == 6310095) { flowerCoins = 6500; loveGifts = 50; rockets = 10; }
                 else { flowerCoins = 15000; loveGifts = 100; rockets = 25; }
-                granted.add(new Reward(67502349, 1, flowerCoins)); // 鲜花币
-                if (loveGifts > 0) granted.add(new Reward(67502354, 1, loveGifts)); // 爱心礼物
-                if (rockets > 0) granted.add(new Reward(67502352, 1, rockets)); // 超级火箭
+                granted.add(new Reward(67502349, 0, flowerCoins)); // 鲜花币 (official 1.3.885 items.json lv0)
+                if (loveGifts > 0) granted.add(new Reward(67502354, 0, loveGifts)); // 爱心礼物 (lv0)
+                if (rockets > 0) granted.add(new Reward(67502352, 0, rockets)); // 超级火箭 (lv0)
                 RewardService.getInstance().giveRewards(user, granted);
             } else if (gid >= 9301200 && gid <= 9301299) {
                 // UraniumWishCard (铀矿许愿卡): unlock fallback paid status + grant real Uranium (67174437) & Gold

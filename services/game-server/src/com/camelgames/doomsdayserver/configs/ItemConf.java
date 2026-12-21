@@ -1,9 +1,11 @@
 package com.camelgames.doomsdayserver.configs;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import com.alipay.api.internal.util.StringUtils;
 import com.camelgames.doomsdayserver.GameUtility;
@@ -78,30 +80,7 @@ public class ItemConf extends MessageBase {
             } catch (Exception e) {
             }
             String showRatio = row.getString("showRatio", null);
-            if (!StringUtils.isEmpty(showRatio)) {
-                showRatioList = new ArrayList<>();
-                List<Integer> rateList = new ArrayList<>();
-                for (String r : showRatio.split(";")) {
-                    String[] c = r.split(",");
-                    ViewShowRatio viewShowRatio = new ViewShowRatio();
-                    if (c.length == 3) {
-                        viewShowRatio.reward = new Reward(Integer.parseInt(c[0]), Integer.parseInt(c[1]), Integer.parseInt(c[2]));
-                        rateList.add(1);
-                    } else if (c.length == 4) {
-                        viewShowRatio.reward = new Reward(Integer.parseInt(c[0]), Integer.parseInt(c[1]), Integer.parseInt(c[2]));
-                        rateList.add(Integer.parseInt(c[3]));
-                    } else {
-                        LoggerService.debug("showRatio length error. {}", r);
-                        break;
-                    }
-                    showRatioList.add(viewShowRatio);
-                }
-                int sum = rateList.stream().mapToInt(Integer::intValue).sum();
-                DecimalFormat df = new DecimalFormat("0.0000");
-                for (int i = 0; i < showRatioList.size(); i++) {
-                    showRatioList.get(i).ratio = df.format(rateList.get(i) * 1.0d / sum);
-                }
-            }
+            this.showRatioList = parseShowRatioList(showRatio);
             mojo = row.getCellByName("mojo").getInt(0);
             canBuy = row.getCellByName("canBuy").getInt(0) == 1 ? true : false;
             quality = ConfUtil.getDataLevel(row.getCellByName("quality").getInt());
@@ -267,6 +246,61 @@ public class ItemConf extends MessageBase {
             return expireTime;
         }
 
+        private static List<ViewShowRatio> parseShowRatioList(String showRatio) {
+            if (StringUtils.isEmpty(showRatio)) {
+                return null;
+            }
+            List<ViewShowRatio> parsed = new ArrayList<>();
+            List<Integer> rateList = new ArrayList<>();
+            for (String r : showRatio.split(";")) {
+                if (StringUtils.isEmpty(r)) {
+                    continue;
+                }
+                String[] c = r.split(",");
+                ViewShowRatio viewShowRatio = new ViewShowRatio();
+                if (c.length == 3) {
+                    viewShowRatio.reward = new Reward(Integer.parseInt(c[0]), Integer.parseInt(c[1]), Integer.parseInt(c[2]));
+                    rateList.add(1);
+                } else if (c.length == 4) {
+                    viewShowRatio.reward = new Reward(Integer.parseInt(c[0]), Integer.parseInt(c[1]), Integer.parseInt(c[2]));
+                    rateList.add(Integer.parseInt(c[3]));
+                } else {
+                    LoggerService.debug("showRatio length error. {}", r);
+                    break;
+                }
+                parsed.add(viewShowRatio);
+            }
+            if (parsed.isEmpty()) {
+                return null;
+            }
+            int sum = rateList.stream().mapToInt(Integer::intValue).sum();
+            DecimalFormat df = new DecimalFormat("0.0000", DecimalFormatSymbols.getInstance(Locale.US));
+            for (int i = 0; i < parsed.size(); i++) {
+                parsed.get(i).ratio = df.format(rateList.get(i) * 1.0d / sum);
+            }
+            return parsed;
+        }
+
+        void patchOfficialQuality(int officialQuality) {
+            this.quality = officialQuality;
+        }
+
+        void patchOfficialEffectValue2AndShowRatio(String officialEv2, String officialShowRatio) {
+            if (officialEv2 != null) {
+                this.effectValue2 = officialEv2;
+                try {
+                    this.effects2 = new ArrayList<>();
+                    if (!StringUtils.isEmpty(officialEv2)) {
+                        this.effects2 = GameUtility.convertStringToList(officialEv2.replaceAll(";", ","), Integer.class);
+                    }
+                } catch (Exception e) {
+                }
+            }
+            if (officialShowRatio != null) {
+                this.showRatioList = parseShowRatioList(officialShowRatio);
+            }
+        }
+
     }
 
     public void init(Row row) {
@@ -312,6 +346,10 @@ public class ItemConf extends MessageBase {
     @MessageField(name = "lvs")
     public List<ItemLevelConf> getLevelConfs() {
         return levelConfs;
+    }
+
+    public void setCanUseInPack(boolean canUseInPack) {
+        this.canUseInPack = canUseInPack;
     }
 
     public void addLevelConf(Row row) {

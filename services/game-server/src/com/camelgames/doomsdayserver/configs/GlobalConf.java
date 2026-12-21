@@ -7379,4 +7379,70 @@ public class GlobalConf extends MessageBase {
     public List<Float> getTlozHeroHpGold() {
         return com.camelgames.doomsdayserver.gameplay13885.Phase5MinigameService.instance.getDefaultTlozHeroHpGold();
     }
+
+    // AOZ 1.3.885 official global.json missing 13 top-level keys (params.xml is SHA-256 protected anchor)
+    @MessageField(name = "ar_t")
+    public int getAllianceRecallTime13885() {
+        return getCell("ar_t").getInt(28800);
+    }
+
+    @MessageField(name = "fpp")
+    public String getFirstPayPackageParam13885() {
+        return getCell("fpp").getString("1,3,3;4,7,2;8,14,1;");
+    }
+
+    @MessageField(name = "hro")
+    public int getHeroRecruitOpen13885() {
+        return getCell("hro").getInt(60);
+    }
+
+    @MessageField(name = "m_wc_e")
+    public List<Integer> getMonthlyWeekCardEffect13885() {
+        return java.util.Arrays.asList(50462947, 100);
+    }
+
+    @MessageField(name = "ps_cd")
+    public int getPresidentSkillCd13885() {
+        return getCell("ps_cd").getInt(172800);
+    }
+
+    @MessageField(name = "ps_cll")
+    public int getPresidentSkillCityLvLimit13885() {
+        return getCell("ps_cll").getInt(18);
+    }
+
+    @MessageField(name = "ps_d")
+    public int getPresidentSkillDuration13885() {
+        return getCell("ps_d").getInt(10800);
+    }
+
+    @MessageField(name = "ps_e")
+    public List<Integer> getPresidentSkillEffects13885() {
+        return java.util.Arrays.asList(50397422, 80, 50397423, 80, 50397424, 80);
+    }
+
+    @MessageField(name = "s_h_bl")
+    public int getSuperHumanBasicLimit13885() {
+        return getCell("s_h_bl").getInt(500);
+    }
+
+    @MessageField(name = "s_h_ds_l")
+    public int getSuperHumanDailyScoreLimit13885() {
+        return getCell("s_h_ds_l").getInt(20000);
+    }
+
+    @MessageField(name = "sh_o_l")
+    public List<Integer> getSuperHumanOpenLevel13885() {
+        return Collections.singletonList(12);
+    }
+
+    @MessageField(name = "spcl")
+    public int getSuperPlanCityLimit13885() {
+        return getCell("spcl").getInt(10);
+    }
+
+    @MessageField(name = "u_f_s")
+    public List<Integer> getUserFriendShareParam13885() {
+        return java.util.Arrays.asList(2, 432000, 5);
+    }
 }

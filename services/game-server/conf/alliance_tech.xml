@@ -3921,6 +3921,146 @@
     <icon>icon_100859937</icon>
   </item>
   <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
+    <gid>83886140</gid>
+    <name>近程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397213</effGid>
+    <effValue>200</effValue>
+    <icon>icon_100859937</icon>
+  </item>
+  <item>
     <gid>83886141</gid>
     <name>中程攻击</name>
     <buildGid>16973831</buildGid>
@@ -4338,6 +4478,146 @@
     <singleDonateMojo>60</singleDonateMojo>
     <effGid>50397215</effGid>
     <effValue>150</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859938</icon>
+  </item>
+  <item>
+    <gid>83886141</gid>
+    <name>中程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397215</effGid>
+    <effValue>200</effValue>
     <icon>icon_100859938</icon>
   </item>
   <item>
@@ -4761,6 +5041,146 @@
     <icon>icon_100859939</icon>
   </item>
   <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
+    <gid>83886142</gid>
+    <name>远程攻击</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397217</effGid>
+    <effValue>200</effValue>
+    <icon>icon_100859939</icon>
+  </item>
+  <item>
     <gid>83886296</gid>
     <name>近程血量</name>
     <buildGid>16973831</buildGid>
@@ -5181,6 +5601,146 @@
     <icon>icon_100859943</icon>
   </item>
   <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
+    <gid>83886296</gid>
+    <name>近程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397214</effGid>
+    <effValue>200</effValue>
+    <icon>icon_100859943</icon>
+  </item>
+  <item>
     <gid>83886297</gid>
     <name>中程血量</name>
     <buildGid>16973831</buildGid>
@@ -5598,6 +6158,146 @@
     <singleDonateMojo>60</singleDonateMojo>
     <effGid>50397216</effGid>
     <effValue>150</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859944</icon>
+  </item>
+  <item>
+    <gid>83886297</gid>
+    <name>中程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397216</effGid>
+    <effValue>200</effValue>
     <icon>icon_100859944</icon>
   </item>
   <item>
@@ -6021,6 +6721,146 @@
     <icon>icon_100859945</icon>
   </item>
   <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
+    <gid>83886298</gid>
+    <name>远程血量</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397218</effGid>
+    <effValue>200</effValue>
+    <icon>icon_100859945</icon>
+  </item>
+  <item>
     <gid>83886136</gid>
     <name>近程防御</name>
     <buildGid>16973831</buildGid>
@@ -6441,6 +7281,146 @@
     <icon>icon_100859940</icon>
   </item>
   <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
+    <gid>83886136</gid>
+    <name>近程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174405</needResource>
+    <singleDonateRes>5000</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397275</effGid>
+    <effValue>200</effValue>
+    <icon>icon_100859940</icon>
+  </item>
+  <item>
     <gid>83886137</gid>
     <name>中程防御</name>
     <buildGid>16973831</buildGid>
@@ -6858,6 +7838,146 @@
     <singleDonateMojo>60</singleDonateMojo>
     <effGid>50397276</effGid>
     <effValue>150</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859941</icon>
+  </item>
+  <item>
+    <gid>83886137</gid>
+    <name>中程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397276</effGid>
+    <effValue>200</effValue>
     <icon>icon_100859941</icon>
   </item>
   <item>
@@ -7278,6 +8398,146 @@
     <singleDonateMojo>60</singleDonateMojo>
     <effGid>50397277</effGid>
     <effValue>150</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>31</level>
+    <minDonateLevel>630</minDonateLevel>
+    <xp>3855600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>155</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>32</level>
+    <minDonateLevel>640</minDonateLevel>
+    <xp>4082400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>160</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>33</level>
+    <minDonateLevel>650</minDonateLevel>
+    <xp>4309200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>165</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>34</level>
+    <minDonateLevel>660</minDonateLevel>
+    <xp>4536000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>170</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>35</level>
+    <minDonateLevel>670</minDonateLevel>
+    <xp>4762800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>175</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>36</level>
+    <minDonateLevel>680</minDonateLevel>
+    <xp>4989600</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>180</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>37</level>
+    <minDonateLevel>690</minDonateLevel>
+    <xp>5216400</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>185</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>38</level>
+    <minDonateLevel>700</minDonateLevel>
+    <xp>5443200</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>190</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>39</level>
+    <minDonateLevel>710</minDonateLevel>
+    <xp>5670000</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>195</effValue>
+    <icon>icon_100859942</icon>
+  </item>
+  <item>
+    <gid>83886138</gid>
+    <name>远程防御</name>
+    <buildGid>16973831</buildGid>
+    <level>40</level>
+    <minDonateLevel>720</minDonateLevel>
+    <xp>5896800</xp>
+    <needResource>67174407</needResource>
+    <singleDonateRes>2500</singleDonateRes>
+    <singleDonateMojo>60</singleDonateMojo>
+    <effGid>50397277</effGid>
+    <effValue>200</effValue>
     <icon>icon_100859942</icon>
   </item>
   <item>
@@ -7291,7 +8551,7 @@
     <singleDonateRes>2000</singleDonateRes>
     <singleDonateMojo>20</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>3</effValue>
+    <effValue>5</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7305,7 +8565,7 @@
     <singleDonateRes>2000</singleDonateRes>
     <singleDonateMojo>22</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>6</effValue>
+    <effValue>10</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7319,7 +8579,7 @@
     <singleDonateRes>3000</singleDonateRes>
     <singleDonateMojo>24</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>9</effValue>
+    <effValue>15</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7333,7 +8593,7 @@
     <singleDonateRes>3000</singleDonateRes>
     <singleDonateMojo>26</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>12</effValue>
+    <effValue>20</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7347,7 +8607,7 @@
     <singleDonateRes>4000</singleDonateRes>
     <singleDonateMojo>28</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>15</effValue>
+    <effValue>25</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7361,7 +8621,7 @@
     <singleDonateRes>4000</singleDonateRes>
     <singleDonateMojo>30</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>18</effValue>
+    <effValue>30</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7375,7 +8635,7 @@
     <singleDonateRes>5000</singleDonateRes>
     <singleDonateMojo>32</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>21</effValue>
+    <effValue>35</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7389,7 +8649,7 @@
     <singleDonateRes>5000</singleDonateRes>
     <singleDonateMojo>34</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>24</effValue>
+    <effValue>40</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7403,7 +8663,7 @@
     <singleDonateRes>6000</singleDonateRes>
     <singleDonateMojo>36</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>27</effValue>
+    <effValue>45</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7417,7 +8677,7 @@
     <singleDonateRes>6000</singleDonateRes>
     <singleDonateMojo>38</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>30</effValue>
+    <effValue>50</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7431,7 +8691,7 @@
     <singleDonateRes>7000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>33</effValue>
+    <effValue>55</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7445,7 +8705,7 @@
     <singleDonateRes>7000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>36</effValue>
+    <effValue>60</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7459,7 +8719,7 @@
     <singleDonateRes>8000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>39</effValue>
+    <effValue>65</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7473,7 +8733,7 @@
     <singleDonateRes>8000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>42</effValue>
+    <effValue>70</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7487,7 +8747,7 @@
     <singleDonateRes>9000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>45</effValue>
+    <effValue>75</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7501,7 +8761,7 @@
     <singleDonateRes>9000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>48</effValue>
+    <effValue>80</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7515,7 +8775,7 @@
     <singleDonateRes>11000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>51</effValue>
+    <effValue>85</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7529,7 +8789,7 @@
     <singleDonateRes>11000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>54</effValue>
+    <effValue>90</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7543,7 +8803,7 @@
     <singleDonateRes>13000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>57</effValue>
+    <effValue>95</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>
@@ -7557,7 +8817,7 @@
     <singleDonateRes>13000</singleDonateRes>
     <singleDonateMojo>40</singleDonateMojo>
     <effGid>50462762</effGid>
-    <effValue>60</effValue>
+    <effValue>100</effValue>
     <icon>icon_83886149</icon>
   </item>
   <item>

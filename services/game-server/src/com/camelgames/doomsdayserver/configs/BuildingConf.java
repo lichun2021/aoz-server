@@ -79,6 +79,27 @@ public class BuildingConf extends MessageBase {
             return GameUtility.convertRewardTypeLevelList(preBuilding);
         }
 
+        /**
+         * Official 1.3.885 building.json preb1 projection (679/693 match preb; 14 overrides).
+         */
+        @MessageField(name = "preb1")
+        public List<Integer> getPreBuilding1Data() {
+            if (buildGid == 16842755) {
+                if (buildLv == 2) return java.util.Arrays.asList(16842757, 1);
+                if (buildLv == 3) return java.util.Arrays.asList(16842757, 2);
+                if (buildLv == 4) return java.util.Arrays.asList(16842780, 3);
+                if (buildLv == 5) return java.util.Arrays.asList(16842780, 4);
+            } else if (buildGid == 16842757) {
+                if (buildLv >= 1 && buildLv <= 5) return java.util.Arrays.asList(16842755, buildLv);
+            } else if (buildGid == 16842759) {
+                if (buildLv == 0) return java.util.Arrays.asList(16842755, 0);
+                if (buildLv == 1) return java.util.Arrays.asList(16842755, 1);
+            } else if (buildGid == 16842765) {
+                if (buildLv >= 0 && buildLv <= 2) return java.util.Arrays.asList(16842755, buildLv);
+            }
+            return getPreBuildingData();
+        }
+
         @MessageField(name = "pret")
         public List<Integer> getPreTechData() {
             return GameUtility.convertRewardTypeLevelList(preTech);

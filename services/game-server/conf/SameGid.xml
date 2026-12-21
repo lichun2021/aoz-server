@@ -117,12 +117,12 @@
   </item>
   <item>
     <GID>67240175</GID>
-    <SameGid>67240247</SameGid>
+    <SameGid>67240247;67240434</SameGid>
     <desc>战场活动保护罩</desc>
   </item>
   <item>
     <GID>67240176</GID>
-    <SameGid>67240246</SameGid>
+    <SameGid>67240246;67240433</SameGid>
     <desc>战场活动迷雾</desc>
   </item>
   <item>
@@ -207,23 +207,13 @@
   </item>
   <item>
     <GID>67240447</GID>
-    <SameGid>67240443;67240448</SameGid>
+    <SameGid>67240448</SameGid>
     <desc>荒原对决荣耀红包/限定红包/铀矿红包</desc>
   </item>
   <item>
     <GID>67240390</GID>
     <SameGid>67240391</SameGid>
     <desc>战机组件/战机数据模组</desc>
-  </item>
-  <item>
-    <GID>67240176</GID>
-    <SameGid>67240433</SameGid>
-    <desc>远古战场迷雾</desc>
-  </item>
-  <item>
-    <GID>67240175</GID>
-    <SameGid>67240434</SameGid>
-    <desc>远古战场保护</desc>
   </item>
   <item>
     <GID>67174411</GID>
@@ -239,5 +229,60 @@
     <GID>67240301</GID>
     <SameGid>67240307;67240308</SameGid>
     <desc>时空霸主/激战之王头像框</desc>
+  </item>
+  <item>
+    <GID>419495943</GID>
+    <SameGid>352387085</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187586</GID>
+    <SameGid>101187592;101187598;101187604;101187610;101187616;101187622;101187628;101187634;101187640;101187646;101187652;101187658</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187587</GID>
+    <SameGid>101187593;101187599;101187605;101187611;101187617;101187623;101187629;101187635;101187641;101187647;101187653;101187659</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187588</GID>
+    <SameGid>101187594;101187600;101187606;101187612;101187618;101187624;101187630;101187636;101187642;101187648;101187654;101187660</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187590</GID>
+    <SameGid>101187597</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187613</GID>
+    <SameGid>101187638</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187631</GID>
+    <SameGid>101187650;101187655</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187619</GID>
+    <SameGid>101187626;101187643</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187620</GID>
+    <SameGid>101187644</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187632</GID>
+    <SameGid>101187656</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
+  </item>
+  <item>
+    <GID>101187633</GID>
+    <SameGid>101187657</SameGid>
+    <desc>official 1.3.885 same_gids</desc>
   </item>
 </root>

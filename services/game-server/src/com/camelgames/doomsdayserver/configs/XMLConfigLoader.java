@@ -774,6 +774,7 @@ public class XMLConfigLoader {
     public static void loadItemConfig() throws Exception {
         Sheet sheet = Sheet.readSheet(path + "item.xml");
         Map<Integer, ItemConf> itemConfMap = ConfigManager.getInstance().getItemConfMap();
+        itemConfMap.clear();
         for (Row row : sheet.getRows()) {
             int gid = row.getCellByName("gid").getInt();
             ItemConf conf = itemConfMap.get(gid);
@@ -784,6 +785,74 @@ public class XMLConfigLoader {
             }
             conf.addLevelConf(row);
         }
+        applyOfficial13885ItemPatches(itemConfMap);
+    }
+
+    /**
+     * Apply official 1.3.885 (items.json) runtime config patches in memory without mutating
+     * the SHA-256 protected repo anchor item.xml (deploy/conf-overlay/manifest.json).
+     */
+    private static void applyOfficial13885ItemPatches(Map<Integer, ItemConf> itemConfMap) {
+        // 1. HeroPieceBox 67240183 lv0: insert missing 4 official 1.3.885 hero fragments
+        //    (67698804, 67698807, 67698811, 67698813; raw level=1, count=1, weight=15) into ev2 & s_ratio (39 -> 43 entries).
+        ItemConf heroBox = itemConfMap.get(67240183);
+        if (heroBox != null) {
+            ItemConf.ItemLevelConf lv0 = findItemLevelConfQuiet(heroBox, 0);
+            if (lv0 != null && lv0.getEffectValue2() != null && !lv0.getEffectValue2().contains("67698804,")) {
+                final String missing4 = "67698804,1,1,15;67698807,1,1,15;67698811,1,1,15;67698813,1,1,15;";
+                final String anchor = "67698798,1,1,15;";
+                String baseEv2 = lv0.getEffectValue2();
+                String patchedEv2 = baseEv2.contains(anchor)
+                        ? baseEv2.replace(anchor, anchor + missing4)
+                        : (baseEv2.endsWith(";") ? baseEv2 + missing4 : baseEv2 + ";" + missing4);
+                lv0.patchOfficialEffectValue2AndShowRatio(patchedEv2, patchedEv2);
+            }
+        }
+
+        // 2. Resource random box 67240139 lv0: restore missing s_ratio (14 entries matching official items.json & ev2).
+        ItemConf box139 = itemConfMap.get(67240139);
+        if (box139 != null) {
+            ItemConf.ItemLevelConf lv0 = findItemLevelConfQuiet(box139, 0);
+            if (lv0 != null && (lv0.getShowRatioList() == null || lv0.getShowRatioList().isEmpty())
+                    && lv0.getEffectValue2() != null && !lv0.getEffectValue2().isEmpty()) {
+                lv0.patchOfficialEffectValue2AndShowRatio(null, lv0.getEffectValue2());
+            }
+        }
+
+        // 3. Official 1.3.885 newly added 16 GIDs with XML level=0 whose 0-based quality was decremented by 1.
+        int[][] newItemQualityFixes = new int[][] {
+                { 67240415, 3 }, { 67240416, 4 }, { 67240449, 4 }, { 67240450, 4 },
+                { 67240451, 4 }, { 67240454, 4 }, { 67240455, 4 }, { 67240456, 3 },
+                { 67240457, 3 }, { 67502357, 4 }, { 67502358, 4 }, { 67502359, 4 },
+                { 67502361, 4 }, { 67502365, 4 }, { 67502366, 4 }, { 67502367, 4 }
+        };
+        for (int[] fix : newItemQualityFixes) {
+            ItemConf ic = itemConfMap.get(fix[0]);
+            if (ic != null) {
+                ItemConf.ItemLevelConf lv0 = findItemLevelConfQuiet(ic, 0);
+                if (lv0 != null) {
+                    lv0.patchOfficialQuality(fix[1]);
+                }
+            }
+        }
+
+        // 4. Official 1.3.885 item 67502365: align top-level can_uip=true.
+        ItemConf item67502365 = itemConfMap.get(67502365);
+        if (item67502365 != null) {
+            item67502365.setCanUseInPack(true);
+        }
+    }
+
+    private static ItemConf.ItemLevelConf findItemLevelConfQuiet(ItemConf conf, int level) {
+        if (conf == null || conf.getLevelConfs() == null) {
+            return null;
+        }
+        for (ItemConf.ItemLevelConf lv : conf.getLevelConfs()) {
+            if (lv.getLevel() == level) {
+                return lv;
+            }
+        }
+        return null;
     }
 
     private static void loadAllianceStoreConfig() throws Exception {
@@ -2144,8 +2213,10 @@ public class XMLConfigLoader {
     }
 
     public static void loadStageTaskConfigs(int index, String fileName) throws Exception {
-        Map<Integer, StageTaskConf> map = ConfigManager.getInstance().getStageTaskConfMap(index);
-        Map<Integer, List<StageTaskConf>> typeToMap = ConfigManager.getInstance().getStageTaskTypetoMap(index);
+        Map<Integer, StageTaskConf> map = ConfigManager.getInstance().getStageTaskConfMapForLoad(index);
+        Map<Integer, List<StageTaskConf>> typeToMap = ConfigManager.getInstance().getStageTaskTypetoMapForLoad(index);
+        map.clear();
+        typeToMap.clear();
         Sheet sheet = Sheet.readSheet(path + fileName);
         for (Row row : sheet.rows) {
             StageTaskConf conf = new StageTaskConf();

@@ -152,9 +152,10 @@ public class Phase2SocialAndCityService {
     // ==================== Config Helpers ====================
 
     public List<Reward> getDefaultWeekCardFreeRewards() {
+        // Official 1.3.885 global.json wc_f_r: [{t:67240178, l:0, c:1}, {t:67240142, l:2, c:1}]
         List<Reward> list = new ArrayList<Reward>();
-        list.add(new Reward(GlobalType.freeMojo, 50));
-        list.add(new Reward(ITEM_COMMON_SPEED, 0, 2)); // 2x 5m universal speedup
+        list.add(new Reward(67240178, 0, 1));
+        list.add(new Reward(67240142, 2, 1));
         return list;
     }
 
