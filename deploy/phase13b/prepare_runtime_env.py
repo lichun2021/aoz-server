@@ -11,7 +11,7 @@ Design invariants:
   - Enforces Scheme A dual switches:
       aoz-gameserver: AOZ_ENVIRONMENT=sandbox, AOZ_PAYMENT_MODE=standalone, -Daoz.sandbox.pay=true
       aoz-payment:    AOZ_ENVIRONMENT=sandbox, AOZ_PAYMENT_MODE=standalone
-  - Aligns MuMu 12 external dispatch addresses to 10.0.2.2 (CDN http://10.0.2.2:8088/android/lz4/,
+  - Aligns MuMu 12 external dispatch addresses to 10.0.2.2 (CDN root http://10.0.2.2:8088/,
     game TCP 10.0.2.2:9722 / HTTP 10.0.2.2:9721, chat TCP 10.0.2.2:9802) while preserving 127.0.0.1
     internal loopback health checks & inter-service calls.
 """
@@ -31,7 +31,7 @@ from urllib.parse import urlsplit
 ZERO_IPDATACLOUD_SIZE = 2052
 ZERO_IPDATACLOUD_SHA256 = "e68ca6f7790371a3d94c9b985c0cfe5e1d756fe145e2e8775afd3cb3c2911711"
 
-DEFAULT_MUMU_CDN_URL = "http://10.0.2.2:8088/android/lz4/"
+DEFAULT_MUMU_CDN_URL = "http://10.0.2.2:8088/"
 DEFAULT_MUMU_HOST = "10.0.2.2"
 DEFAULT_LOOPBACK = "127.0.0.1"
 

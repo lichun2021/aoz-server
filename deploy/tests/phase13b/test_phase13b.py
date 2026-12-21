@@ -1033,11 +1033,17 @@ def test_prepare_runtime_env():
         assert (controlled_web_target / "sentinel.xml").read_bytes() == target_sentinel_orig
 
         # 4. MuMu 12 (10.0.2.2) alignment SQL & system.conf patcher + M2 SQL injection whitelist rejection
+        assert pre.DEFAULT_MUMU_CDN_URL == "http://10.0.2.2:8088/"
         sqls = pre.render_mumu_routing_sql()
-        assert "http://10.0.2.2:8088/android/lz4/" in sqls["apply_sql"]
-        assert "internal_ip='127.0.0.1'" in sqls["apply_sql"]
-        assert "extranet_ip='10.0.2.2'" in sqls["apply_sql"]
-        assert "intranet_ip='127.0.0.1'" in sqls["apply_sql"]
+        assert "bundle_url='http://10.0.2.2:8088/'" in sqls["apply_sql"]
+        assert "http://10.0.2.2:8088/android/lz4/" not in sqls["apply_sql"]
+        # Client BaseDefine.cs appends 'android/lz4/manifest_md5' -> verify strictly single layer
+        client_manifest_url = pre.DEFAULT_MUMU_CDN_URL.rstrip("/") + "/android/lz4/manifest_md5"
+        assert client_manifest_url == "http://10.0.2.2:8088/android/lz4/manifest_md5"
+        assert client_manifest_url.count("android/lz4/") == 1
+        assert "ip='10.0.2.2', tcp_port=9722, http_port=9721, internal_ip='127.0.0.1'" in sqls["apply_sql"]
+        assert "extranet_ip='10.0.2.2', extranet_tcp_port=9802, extranet_http_port=9801," in sqls["apply_sql"]
+        assert "intranet_ip='127.0.0.1', intranet_port=9802" in sqls["apply_sql"]
         # Valid https URL & valid IPv4/unscoped IPv6 target addresses accepted (offline parameter validation only)
         https_sqls = pre.render_mumu_routing_sql(cdn_url="https://cdn.example.com:8443/android/lz4/", ext_ip="10.0.2.2", loopback_ip="127.0.0.1")
         assert "https://cdn.example.com:8443/android/lz4/" in https_sqls["apply_sql"]

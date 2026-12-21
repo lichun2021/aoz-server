@@ -117,7 +117,7 @@ mysql --defaults-file=/root/.aoz-b2.cnf doomsday_game1 < /opt/aoz-release/curren
      - `-Djava.library.path=`（空值，强制纯 Java 战斗，禁加载原生 Lua `.so`）；
      - **Scheme A 双开关**：`aoz-gameserver` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone` + `-Daoz.sandbox.pay=true`；`aoz-payment` 强制 `AOZ_ENVIRONMENT=sandbox` + `AOZ_PAYMENT_MODE=standalone`（`external() == false`）；`aoz-gameserver` `ExecStartPre` 等待超时以非 `0`（`exit 1`）退出。
 4. **MuMu 12（`10.0.2.2`）对外地址对齐 + `127.0.0.1` 回环保留**：
-   - 使用 `prepare_runtime_env.py render-mumu-sql` 生成 `mumu_10_0_2_2_apply.sql` 与 `mumu_10_0_2_2_rollback.sql` 并执行前向 SQL（更新 `bundle_config.bundle_url='http://10.0.2.2:8088/android/lz4/'`、`host_info(ip='10.0.2.2', tcp_port=9722, http_port=9721, internal_ip='127.0.0.1')`、`battlechat_server_config(extranet_ip='10.0.2.2', extranet_tcp_port=9802, extranet_http_port=9801, intranet_ip='127.0.0.1', intranet_port=9802)`）；
+   - 使用 `prepare_runtime_env.py render-mumu-sql` 生成 `mumu_10_0_2_2_apply.sql` 与 `mumu_10_0_2_2_rollback.sql` 并执行前向 SQL（更新 `bundle_config.bundle_url='http://10.0.2.2:8088/'`、`host_info(ip='10.0.2.2', tcp_port=9722, http_port=9721, internal_ip='127.0.0.1')`、`battlechat_server_config(extranet_ip='10.0.2.2', extranet_tcp_port=9802, extranet_http_port=9801, intranet_ip='127.0.0.1', intranet_port=9802)`）；
    - 将 `/opt/aoz-release/env-conf/gameserver/system.conf` 的 `server_url` 设为 `10.0.2.2:9722`，`/opt/aoz-release/env-conf/chat/system.conf` 的 `server_url` 设为 `10.0.2.2:9802`，其余内网依赖（`mysql_url`、`memcached_server`、`sso_server_url`、`payment_server_url`）严格保持 `127.0.0.1`。
 5. **切版与启动验证**：
    ```bash
@@ -128,7 +128,7 @@ mysql --defaults-file=/root/.aoz-b2.cnf doomsday_game1 < /opt/aoz-release/curren
    - 核对 `ps -ef` 中 5 个 Java 进程的 `-cp` 均指向 `/opt/aoz-release/current/...` 且零 `/opt/aoz-runtime/` 引用、零 `doomsday-framework-*.jar`、零 `doomsday-gameserver-*.jar`；
    - 探活 `http://127.0.0.1:9721/gameplay_13885?op=status` 返回 `200` `ok:true`；
    - 探活外网回调（`/vn_pay`、`/camel_pay`、`/douyin_pay`、`/api2/getGooglePayOrder`、`/alipay_notify`、`/wechatpay_notify`、`/taiqi_pay` 等 10 项）均返回 `503`；
-   - 探活 SSO `/api2/ssoGetServerList` 精确返回 `bd_url=http://10.0.2.2:8088/android/lz4/`、`s_url=10.0.2.2:9722`、`s_h_url=http://10.0.2.2:9721/api2`，且日志无 `SyncAppsflyerInfoEvent` SQL 异常栈。
+   - 探活 SSO `/api2/ssoGetServerList` 精确返回 `bd_url=http://10.0.2.2:8088/`（客户端 `BaseDefine.cs` 自动拼接单层 `android/lz4/`）、`s_url=10.0.2.2:9722`、`s_h_url=http://10.0.2.2:9721/api2`，且日志无 `SyncAppsflyerInfoEvent` SQL 异常栈。
 
 ---
 
