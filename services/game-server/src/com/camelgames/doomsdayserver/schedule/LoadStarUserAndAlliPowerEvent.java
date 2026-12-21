@@ -228,11 +228,15 @@ public class LoadStarUserAndAlliPowerEvent extends ScheduleEvent {
         }
     }
 
+    private static String nonNull(String value) {
+        return value == null ? "" : value;
+    }
+
     private void createAlliRank(WorldAlliance alliance, CrossStarAlliRank alliPower, long score, int type) {
         alliPower.setAlliId(alliance.getId());
-        alliPower.setAlliName(alliance.getName());
-        alliPower.setAlliShortName(alliance.getShortName());
-        alliPower.setFlag(alliance.getAllianceCustomFlagStr());
+        alliPower.setAlliName(nonNull(alliance.getName()));
+        alliPower.setAlliShortName(nonNull(alliance.getShortName()));
+        alliPower.setFlag(nonNull(alliance.getAllianceCustomFlagStr()));
         if (type == RankInfoType.StarAlliancePower.id()) {
             //LoggerService.debug("createAlliRankLog:type"+type+",power:"+alliance.getPower());
             alliPower.setScore(alliance.getPower());
@@ -245,11 +249,11 @@ public class LoadStarUserAndAlliPowerEvent extends ScheduleEvent {
         int starId = ExpeditionStarManager.getStarId(alliPower.getServerId());
         alliPower.setStarId(starId);
         UserInfo user = AccountService.instance.getUserInfo(alliance.getChiefId());
-        alliPower.setChiefName(user.getName());
+        alliPower.setChiefName(nonNull(user.getName()));
         alliPower.setRankType(type);
         alliPower.setHonorBuildingGid(alliance.getAllianceHonorBuildingGid());
         alliPower.setHonorBuildingExpireTime(alliance.getAllianceHonorBuildingExpireTime());
-        alliPower.setFlagIconBox(alliance.getFlagBuffIcon());
+        alliPower.setFlagIconBox(nonNull(alliance.getFlagBuffIcon()));
     }
     
     private int getRankInfoType(RankInfoType type){

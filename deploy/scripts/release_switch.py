@@ -30,6 +30,7 @@ else:
 
 RELEASE_TOOL_ID = "aoz-release-switch"
 PROVENANCE_TOOL_ID = "aoz-release-switch-provenance"
+EXPECTED_MINA_CORE_VERSION = "2.0.9"
 
 REQUIRED_SINGLE_SERVER_MODULES = [
     "framework",
@@ -329,6 +330,20 @@ def _collect_and_verify_module_deps(mod: str, mod_dir: Path, expected_deps: dict
         jar_digests[jname] = sha256_file(jar_path)
     if not jar_digests:
         raise SystemExit(f"No third-party dependency JARs found in deps.cp for {mod}")
+
+    # Enforce single compatible mina-core version matching framework AbstractPollingIoProcessor ABI
+    mina_versions = sorted({
+        jname[len("mina-core-"):-len(".jar")]
+        for jname in jar_digests
+        if jname.startswith("mina-core-") and jname.endswith(".jar")
+    })
+    if len(mina_versions) > 1:
+        raise SystemExit(f"Multiple mina-core versions found in deps.cp for {mod}: {mina_versions}")
+    if mina_versions and mina_versions[0] != EXPECTED_MINA_CORE_VERSION:
+        raise SystemExit(
+            f"Incompatible mina-core version in deps.cp for {mod}: {mina_versions[0]} "
+            f"(expected {EXPECTED_MINA_CORE_VERSION} for framework ABI)"
+        )
 
     # For gm-tool, also hash all bundled lib/*.jar
     bundled_lib_hashes = {}

@@ -462,6 +462,24 @@ def test_item_2_2_and_2_3(source_tree: Path, work: Path) -> None:
     ])
     assert p_nojar.returncode != 0 and "Missing dependency JAR" in p_nojar.stdout, f"Missing JAR should fail: {p_nojar.stdout}"
 
+    # 2.3c2: Incompatible or mixed mina-core JARs in deps.cp must be rejected at package
+    mina_209 = jar_dir / "mina-core-2.0.9.jar"
+    mina_2021 = jar_dir / "mina-core-2.0.21.jar"
+    mina_209.write_bytes(b"PK\x05\x06" + b"\x00" * 18)
+    mina_2021.write_bytes(b"PK\x05\x06" + b"\x00" * 18 + b"21")
+    for tag, cp_text, exp_msg in [
+        ("incompat", str(mina_2021), "Incompatible mina-core version"),
+        ("mixed", f"{mina_209}{os.pathsep}{mina_2021}", "Multiple mina-core versions"),
+    ]:
+        b2_mina = tdir / f"build_v2_mina_{tag}"
+        shutil.copytree(b2, b2_mina)
+        (b2_mina / "services" / "chat-server" / "deps.cp").write_text(cp_text, encoding="utf-8")
+        p_mina = run_py(rs, [
+            "package", "--build-root", b2_mina, "--assembled-conf", assembled_conf,
+            "--build-provenance", p2, "--out-release", tdir / f"rel_mina_{tag}_fail",
+        ])
+        assert p_mina.returncode != 0 and exp_msg in p_mina.stdout, f"MINA {tag} should fail: {p_mina.stdout}"
+
     # 2.3d: Keep 33 SQL file count intact, tamper 1 byte in V015 SQL content
     b2_badsql = tdir / "build_v2_badsql"
     shutil.copytree(b2, b2_badsql)

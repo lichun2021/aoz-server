@@ -1,4 +1,5 @@
 import com.camelgames.PaymentDelivery;
+import com.camelgames.doomsdayserver.GameEnums.RankInfoType;
 import com.camelgames.doomsdayserver.GameMysqlProvider;
 import com.camelgames.doomsdayserver.GameStorageManager;
 import com.camelgames.doomsdayserver.GameUtility;
@@ -12,15 +13,20 @@ import com.camelgames.doomsdayserver.configs.CnAlipayInfoConf;
 import com.camelgames.doomsdayserver.configs.ConfigManager;
 import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GooglePayInfoConf;
+import com.camelgames.doomsdayserver.configs.IOSApnConfig;
 import com.camelgames.doomsdayserver.configs.PaymentConfManager;
 import com.camelgames.doomsdayserver.configs.WarriorConf;
 import com.camelgames.doomsdayserver.configs.XMLConfigLoader;
+import com.camelgames.doomsdayserver.cross.StarRankDBToolManager;
+import com.camelgames.doomsdayserver.cross.bean.CrossStarAlliRank;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopWarriorData;
 import com.camelgames.doomsdayserver.messagepack.messages.internalrpc.RPCBattleFight;
 import com.camelgames.doomsdayserver.payment.rpc.impl.PaymentHandler;
 import com.camelgames.doomsdayserver.rpc.RequestContext;
+import com.camelgames.doomsdayserver.schedule.LoadIosPushManagerEvent;
+import com.camelgames.doomsdayserver.schedule.LoadStarUserAndAlliPowerEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEvent;
 import com.camelgames.doomsdayserver.schedule.ScheduleEventManager;
 import com.camelgames.doomsdayserver.schedule.SyncAppsflyerInfoEvent;
@@ -31,6 +37,10 @@ import com.camelgames.doomsdayserver.service.PushNotificationService;
 import com.camelgames.doomsdayserver.service.SystemConfigService;
 import com.camelgames.doomsdayserver.service.battle.BattleEngineWrapper;
 import com.camelgames.doomsdayserver.service.battle.BattleService;
+import com.camelgames.doomsdayserver.service.rank.Ranking;
+import com.camelgames.doomsdayserver.world.RankingManager;
+import com.camelgames.doomsdayserver.world.WorldAlliance;
+import com.camelgames.doomsdayserver.world.WorldAllianceManager;
 import com.camelgames.doomsdayserver.world.WorldEntityManager;
 import com.camelgames.doomsdayserver.world.WorldUserManager;
 import com.camelgames.messages.internalrpc.RPCPaymentAddPaymentResult;
@@ -42,6 +52,8 @@ import com.camelgames.storage.Context;
 import com.camelgames.storage.mysql.JdbcDBTool;
 import com.camelgames.storage.mysql.MysqlStorageProvider;
 import com.camelgames.tools.Time;
+import javapns.notification.AppleNotificationServerBasicImpl;
+import javapns.notification.PushNotificationManager;
 import org.apache.log4j.AppenderSkeleton;
 import org.apache.log4j.Level;
 import org.apache.log4j.Logger;
@@ -54,6 +66,7 @@ import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -63,6 +76,7 @@ import java.net.ProxySelector;
 import java.net.SocketAddress;
 import java.net.SocketTimeoutException;
 import java.net.URI;
+import java.security.KeyStore;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -153,6 +167,7 @@ public class Phase13ATest {
                 loadAlipay.setAccessible(true);
                 loadAlipay.invoke(null);
                 testEmptyChannelPushConfigDefense();
+                testOptionalApnsMissingAndValidKeystore();
                 testConstantConfigGcmApiKeyOverride();
                 System.out.println("ALL_PUSH_DEFAULT_FRESH_PASSED");
                 System.exit(0);
@@ -166,12 +181,14 @@ public class Phase13ATest {
 
             testXmlLoaderNegativeAndPositive(rawConfDir, assembledConfDir);
             testEmptyChannelPushConfigDefense();
+            testOptionalApnsMissingAndValidKeystore();
             testPureJavaBattleEngine();
             testSchemeAIsolationGate();
             if (dbSocket != null && !dbSocket.trim().isEmpty()) {
                 testSyncAppsflyerEvent(dbSocket.trim());
+                testCrossStarAlliRankStrictModeWrite(dbSocket.trim());
             } else {
-                System.out.println("SKIP SyncAppsflyerInfoEvent DB test (no DB_SOCKET)");
+                System.out.println("SKIP SyncAppsflyerInfoEvent & CrossStarAlliRank DB tests (no DB_SOCKET)");
             }
             System.out.println("ALL_PHASE13A_TESTS_PASSED");
             System.exit(0);
@@ -343,6 +360,202 @@ public class Phase13ATest {
             execField.set(null, prevExec);
             backing.shutdownNow();
             ProxySelector.setDefault(prevSelector);
+            rootLogger.removeAppender(appender);
+            if (oldLevel != null) {
+                rootLogger.setLevel(oldLevel);
+            }
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void testOptionalApnsMissingAndValidKeystore() throws Exception {
+        if (ConfigManager.getInstance() == null) {
+            ConfigManager.testInit();
+        }
+        Map<String, IOSApnConfig> apnConfMap = ConfigManager.getInstance().getIosApnConfMap();
+        Map<String, IOSApnConfig> savedConf = new HashMap<String, IOSApnConfig>(apnConfMap);
+
+        Field mapField = PushNotificationService.class.getDeclaredField("iosPushManagerMap");
+        mapField.setAccessible(true);
+        Map<String, PushNotificationManager> iosMgrMap = (Map<String, PushNotificationManager>) mapField.get(null);
+        Map<String, PushNotificationManager> savedMgrs = new HashMap<String, PushNotificationManager>(iosMgrMap);
+
+        Field skippedField = PushNotificationService.class.getDeclaredField("skippedIosApnKeyFiles");
+        skippedField.setAccessible(true);
+        Map<String, String> skippedMap = (Map<String, String>) skippedField.get(null);
+        Map<String, String> savedSkipped = new HashMap<String, String>(skippedMap);
+
+        Field connectorField = PushNotificationService.class.getDeclaredField("apnsManagerConnector");
+        connectorField.setAccessible(true);
+        Object prevConnector = connectorField.get(null);
+
+        Field execField = PushNotificationService.class.getDeclaredField("iosScheduleExecutor");
+        execField.setAccessible(true);
+        ExecutorService prevExec = (ExecutorService) execField.get(null);
+
+        final AtomicInteger connectorCalls = new AtomicInteger(0);
+        final List<String> connectedKeyFiles = new CopyOnWriteArrayList<String>();
+        final AtomicInteger iosTaskSubmissions = new AtomicInteger(0);
+        final ExecutorService backing = Executors.newSingleThreadExecutor();
+        final List<Future<?>> trackedFutures = new CopyOnWriteArrayList<Future<?>>();
+        final List<Throwable> uncaughtAsync = new CopyOnWriteArrayList<Throwable>();
+        ExecutorService trackingExec = new AbstractExecutorService() {
+            @Override public void shutdown() { backing.shutdown(); }
+            @Override public List<Runnable> shutdownNow() { return backing.shutdownNow(); }
+            @Override public boolean isShutdown() { return backing.isShutdown(); }
+            @Override public boolean isTerminated() { return backing.isTerminated(); }
+            @Override public boolean awaitTermination(long t, TimeUnit u) throws InterruptedException { return backing.awaitTermination(t, u); }
+            @Override
+            public void execute(final Runnable command) {
+                iosTaskSubmissions.incrementAndGet();
+                trackedFutures.add(backing.submit(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            command.run();
+                        } catch (Throwable t) {
+                            uncaughtAsync.add(t);
+                        }
+                    }
+                }));
+            }
+        };
+
+        Class<?> connectorIface = Class.forName("com.camelgames.doomsdayserver.service.PushNotificationService$ApnsManagerConnector");
+        Object testConnector = java.lang.reflect.Proxy.newProxyInstance(
+                connectorIface.getClassLoader(),
+                new Class<?>[] { connectorIface },
+                new java.lang.reflect.InvocationHandler() {
+                    @Override
+                    public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
+                        if ("connect".equals(method.getName())) {
+                            String kf = (String) args[0];
+                            String pw = (String) args[1];
+                            boolean prod = ((Boolean) args[2]).booleanValue();
+                            connectorCalls.incrementAndGet();
+                            connectedKeyFiles.add(kf);
+                            // Exercise real JavaPNS keystore validation/load without opening any external socket
+                            AppleNotificationServerBasicImpl server = new AppleNotificationServerBasicImpl(kf, pw, prod);
+                            require(server.getKeystoreStream() != null, "Valid .p12 must yield keystore stream");
+                            return new PushNotificationManager();
+                        }
+                        return null;
+                    }
+                });
+
+        File tempP12 = File.createTempFile("aoz-phase13b-valid-apns-", ".p12");
+        tempP12.delete(); // start absent to test hot-reload recovery too
+        MemoryAppender appender = new MemoryAppender();
+        Logger rootLogger = Logger.getRootLogger();
+        Level oldLevel = rootLogger.getLevel();
+        rootLogger.setLevel(Level.INFO);
+        rootLogger.addAppender(appender);
+        try {
+            apnConfMap.clear();
+            iosMgrMap.clear();
+            skippedMap.clear();
+            connectorField.set(null, testConnector);
+            execField.set(null, trackingExec);
+
+            IOSApnConfig missingCfg = new IOSApnConfig();
+            missingCfg.setChannel("camel_ios");
+            missingCfg.setKey("conf/nonexistent_output_push_13b.p12");
+            missingCfg.setPassword("1234qwer");
+            missingCfg.setIosProduction(true);
+            apnConfMap.put(missingCfg.getChannel(), missingCfg);
+
+            IOSApnConfig emptyCfg = new IOSApnConfig();
+            emptyCfg.setChannel("camel_ios_empty");
+            emptyCfg.setKey("   ");
+            emptyCfg.setPassword("1234qwer");
+            emptyCfg.setIosProduction(true);
+            apnConfMap.put(emptyCfg.getChannel(), emptyCfg);
+
+            IOSApnConfig nullCfg = new IOSApnConfig();
+            nullCfg.setChannel("camel_ios_null");
+            nullCfg.setKey(null);
+            nullCfg.setPassword("1234qwer");
+            nullCfg.setIosProduction(false);
+            apnConfMap.put(nullCfg.getChannel(), nullCfg);
+
+            IOSApnConfig hotCfg = new IOSApnConfig();
+            hotCfg.setChannel("camel_ios_valid");
+            hotCfg.setKey(tempP12.getAbsolutePath());
+            hotCfg.setPassword("testp12pwd");
+            hotCfg.setIosProduction(true);
+            apnConfMap.put(hotCfg.getChannel(), hotCfg);
+
+            PushNotificationService pns = new PushNotificationService();
+            // Simulate startup init + immediate scheduled run + periodic 30s reload (3 rounds total)
+            LoadIosPushManagerEvent ev = new LoadIosPushManagerEvent();
+            ev.exec();
+            ev.exec();
+            ev.exec();
+
+            require(connectorCalls.get() == 0,
+                    "Missing/empty APNS keystores must NOT call APNS connector, got " + connectorCalls.get());
+            require(appender.errorMessages.isEmpty(),
+                    "Missing/empty APNS keystores must emit 0 ERROR logs, got: " + appender.errorMessages);
+            require(appender.throwables.isEmpty(),
+                    "Missing/empty APNS keystores must emit 0 throwables, got: " + appender.throwables);
+            int skipInfoCount = 0;
+            for (String m : appender.messages) {
+                if (m.contains("Skip optional iOS APNS init")) {
+                    skipInfoCount++;
+                }
+            }
+            require(skipInfoCount == 4,
+                    "Expected 1 deduplicated INFO skip log per channel across 3 reload rounds (4 total), got " + skipInfoCount);
+
+            // Trigger actual pushToIosApnServer with non-empty test tokens -> must safely skip with 0 ERROR & 0 outbound
+            Method iosPushMethod = PushNotificationService.class.getDeclaredMethod(
+                    "pushToIosApnServer", String.class, String.class, String.class, String.class, boolean.class);
+            iosPushMethod.setAccessible(true);
+            iosPushMethod.invoke(pns, "camel_ios", "test-apns-token-abcdef0123456789", "title", "body", true);
+            iosPushMethod.invoke(pns, "camel_ios_empty", "test-apns-token-abcdef0123456789", "title", "body", false);
+            iosPushMethod.invoke(pns, "camel_ios_unlisted", "test-apns-token-abcdef0123456789", "title", "body", false);
+            for (Future<?> f : trackedFutures) {
+                f.get(10, TimeUnit.SECONDS);
+            }
+            require(iosTaskSubmissions.get() == 0,
+                    "Skipped optional APNS push must not submit async push tasks, got " + iosTaskSubmissions.get());
+            require(appender.errorMessages.isEmpty() && appender.throwables.isEmpty() && uncaughtAsync.isEmpty(),
+                    "Skipped optional APNS push emitted errors/throwables: errors=" + appender.errorMessages
+                            + " throwables=" + appender.throwables + " uncaught=" + uncaughtAsync);
+
+            // Now place a real valid PKCS12 .p12 file on disk -> reload must load it without regression!
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(null, "testp12pwd".toCharArray());
+            FileOutputStream fos = new FileOutputStream(tempP12);
+            try {
+                ks.store(fos, "testp12pwd".toCharArray());
+            } finally {
+                fos.close();
+            }
+            ev.exec();
+            require(connectorCalls.get() == 1 && connectedKeyFiles.size() == 1
+                            && tempP12.getAbsolutePath().equals(connectedKeyFiles.get(0)),
+                    "Valid .p12 path must invoke APNS connector once, got calls=" + connectorCalls.get() + " files=" + connectedKeyFiles);
+            require(iosMgrMap.containsKey("camel_ios_valid"),
+                    "Valid .p12 channel must be registered in iosPushManagerMap");
+            require(!iosMgrMap.containsKey("camel_ios") && !iosMgrMap.containsKey("camel_ios_empty"),
+                    "Missing/empty channels must remain absent from iosPushManagerMap");
+            require(appender.errorMessages.isEmpty() && appender.throwables.isEmpty(),
+                    "Valid .p12 load emitted unexpected errors: " + appender.errorMessages);
+
+            System.out.println("OK optional_apns_missing_and_valid_keystore: missing/empty/null 3-round reload=0 ERROR (dedupInfo="
+                    + skipInfoCount + "), non-empty token skip=0 tasks/0 ERROR, valid .p12 loaded=1");
+        } finally {
+            tempP12.delete();
+            apnConfMap.clear();
+            apnConfMap.putAll(savedConf);
+            iosMgrMap.clear();
+            iosMgrMap.putAll(savedMgrs);
+            skippedMap.clear();
+            skippedMap.putAll(savedSkipped);
+            connectorField.set(null, prevConnector);
+            execField.set(null, prevExec);
+            backing.shutdownNow();
             rootLogger.removeAppender(appender);
             if (oldLevel != null) {
                 rootLogger.setLevel(oldLevel);
@@ -1665,6 +1878,213 @@ public class Phase13ATest {
             verifyConn.close();
             gameConn.close();
             actConn.close();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void testCrossStarAlliRankStrictModeWrite(String dbSocket) throws Exception {
+        // 1. Bean default & setter normalization checks (unconfigured/null vs configured normal values)
+        CrossStarAlliRank freshBean = new CrossStarAlliRank();
+        require("".equals(freshBean.getFlagIconBox()) && "".equals(freshBean.getFlag())
+                        && "".equals(freshBean.getChiefName()) && "".equals(freshBean.getAlliName())
+                        && "".equals(freshBean.getAlliShortName()),
+                "CrossStarAlliRank default string fields must initialize to empty string, not null");
+        freshBean.setFlagIconBox(null);
+        freshBean.setFlag(null);
+        freshBean.setChiefName(null);
+        freshBean.setAlliName(null);
+        freshBean.setAlliShortName(null);
+        for (Object v : freshBean.getEntryColunmValues()) {
+            require(v != null, "CrossStarAlliRank.getEntryColunmValues() must never emit null for NOT NULL columns");
+        }
+        freshBean.setFlagIconBox("1,3");
+        require("1,3".equals(freshBean.getFlagIconBox()), "Normal flagIconBox value must be preserved");
+
+        // 2. Real strict-mode MySQL (STRICT_TRANS_TABLES) write/update/readback through actual LoadStarUserAndAlliPowerEvent.refreshStarAlli
+        Connection adminConn = openLocalPipe(dbSocket, "doomsday_game1");
+        Connection crossConn = null;
+        Connection verifyConn = null;
+        MemoryAppender appender = new MemoryAppender();
+        Logger rootLogger = Logger.getRootLogger();
+        rootLogger.addAppender(appender);
+        try {
+            Statement stAdmin = adminConn.createStatement();
+            try {
+                stAdmin.execute("CREATE DATABASE IF NOT EXISTS doomsday_cross_kingdom_war");
+                stAdmin.execute("DROP TABLE IF EXISTS doomsday_cross_kingdom_war.cross_star_alli_rank");
+                // Exact DDL matching live snapshot & V010
+                stAdmin.execute(
+                        "CREATE TABLE doomsday_cross_kingdom_war.cross_star_alli_rank ("
+                                + "id BIGINT NOT NULL AUTO_INCREMENT,"
+                                + "alli_id BIGINT NOT NULL DEFAULT 0,"
+                                + "alli_name VARCHAR(1000) DEFAULT '',"
+                                + "alli_short_name VARCHAR(1000) DEFAULT '',"
+                                + "flag VARCHAR(1000) NOT NULL,"
+                                + "score BIGINT NOT NULL DEFAULT 0,"
+                                + "server_id INT NOT NULL DEFAULT 0,"
+                                + "star_id INT NOT NULL DEFAULT 0,"
+                                + "chief_name VARCHAR(1000) NOT NULL,"
+                                + "rank_type INT NOT NULL,"
+                                + "honor_building_gid INT NOT NULL DEFAULT 0,"
+                                + "honor_building_expire_time INT NOT NULL DEFAULT 0,"
+                                + "flag_icon_box VARCHAR(255) NOT NULL DEFAULT '',"
+                                + "PRIMARY KEY (id),"
+                                + "KEY alli_id (alli_id)"
+                                + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb3");
+            } finally {
+                stAdmin.close();
+            }
+
+            crossConn = openLocalPipe(dbSocket, "doomsday_cross_kingdom_war");
+            verifyConn = openLocalPipe(dbSocket, "doomsday_cross_kingdom_war");
+            Statement stStrict = crossConn.createStatement();
+            try {
+                stStrict.execute("SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'");
+            } finally {
+                stStrict.close();
+            }
+
+            JdbcDBTool crossTool = new JdbcDBTool();
+            crossTool.setJdbcTemplate(new JdbcTemplate(new SingleConnectionDataSource(crossConn, true)));
+            GameStorageManager gsm = GameStorageManager.getInstance();
+            if (gsm == null) {
+                gsm = new GameStorageManager();
+            }
+            gsm.setCrossKingdomWarDbTool(crossTool);
+            gsm.setReadCrossKingdomWarDbTool(crossTool);
+
+            // Wire RankingManager, WorldAllianceManager, and AccountService for real LoadStarUserAndAlliPowerEvent.refreshStarAlli
+            final Map<Long, WorldAlliance> alliStore = new HashMap<Long, WorldAlliance>();
+            final Map<Long, UserInfo> userStore = new HashMap<Long, UserInfo>();
+
+            WorldAlliance a1 = new WorldAlliance();
+            a1.setId(5001L);
+            a1.setName("AlphaUnconfigured");
+            a1.setShortName("ALP");
+            a1.setFlag(null); // also verify NOT NULL flag fallback
+            a1.setChiefId(9001L);
+            a1.setPower(123456L);
+            a1.setFlagBuffIcon(null); // exact live failure trigger: unconfigured NULL flag_buff_icon
+            alliStore.put(a1.getId(), a1);
+
+            UserInfo u1 = new UserInfo();
+            u1.setId(9001L);
+            u1.setName(null); // also verify NOT NULL chief_name fallback
+            userStore.put(u1.getId(), u1);
+
+            WorldAlliance a2 = new WorldAlliance();
+            a2.setId(5002L);
+            a2.setName("BetaConfigured");
+            a2.setShortName("BET");
+            a2.setFlag("1,4,8");
+            a2.setChiefId(9002L);
+            a2.setPower(654321L);
+            a2.setFlagBuffIcon("2,5"); // normal configured value
+            alliStore.put(a2.getId(), a2);
+
+            UserInfo u2 = new UserInfo();
+            u2.setId(9002L);
+            u2.setName("CommanderBeta");
+            userStore.put(u2.getId(), u2);
+
+            Field rankMapsField = RankingManager.class.getDeclaredField("rankMaps");
+            rankMapsField.setAccessible(true);
+            Map<RankInfoType, Ranking> rankMaps = (Map<RankInfoType, Ranking>) rankMapsField.get(RankingManager.instance);
+            Ranking alliPowerRank = new Ranking(RankInfoType.AlliancePower);
+            alliPowerRank.recordRanking(5001L, 123456L);
+            alliPowerRank.recordRanking(5002L, 654321L);
+            rankMaps.put(RankInfoType.AlliancePower, alliPowerRank);
+
+            WorldEntityManager wem = new WorldEntityManager();
+            wem.buildProcessor();
+            gsm.setWorldEntityManager(wem);
+            Field alliancesField = WorldAllianceManager.class.getDeclaredField("alliances");
+            alliancesField.setAccessible(true);
+            Map<Long, WorldAlliance> realAlliances = (Map<Long, WorldAlliance>) alliancesField.get(WorldAllianceManager.getInstance());
+            realAlliances.clear();
+            realAlliances.putAll(alliStore);
+
+            new AccountService() {
+                @Override
+                public UserInfo getUserInfo(long uid) {
+                    return userStore.get(uid);
+                }
+            };
+
+            int savedServerId = ConstantConfig.server_id;
+            ConstantConfig.server_id = 1;
+            RequestContext rankCtx = RequestContext.newInstance();
+            rankCtx.begin();
+            try {
+                LoadStarUserAndAlliPowerEvent ev = new LoadStarUserAndAlliPowerEvent();
+                Method refreshAlli = LoadStarUserAndAlliPowerEvent.class.getDeclaredMethod("refreshStarAlli", int.class, RankInfoType.class);
+                refreshAlli.setAccessible(true);
+
+                // Round 1: INSERT path for both unconfigured (NULL) alliance 5001 and configured ("2,5") alliance 5002
+                refreshAlli.invoke(ev, Integer.valueOf(10), RankInfoType.AlliancePower);
+                assertCrossStarAlliRow(verifyConn, 5001L, RankInfoType.StarAlliancePower.id(), "", "", "", 123456L);
+                assertCrossStarAlliRow(verifyConn, 5002L, RankInfoType.StarAlliancePower.id(), "1,4,8", "CommanderBeta", "2,5", 654321L);
+
+                // Round 2: UPDATE path — 5001 gains configured flag_icon_box "3,7" & normal flag/chief; 5002 resets to NULL
+                rankCtx.clear();
+                rankCtx = RequestContext.newInstance();
+                rankCtx.begin();
+                a1.setFlag("2,6,9");
+                a1.setFlagBuffIcon("3,7");
+                a1.setPower(777777L);
+                u1.setName("CommanderAlpha");
+                a2.setFlagBuffIcon(null);
+                a2.setPower(888888L);
+                refreshAlli.invoke(ev, Integer.valueOf(10), RankInfoType.AlliancePower);
+                assertCrossStarAlliRow(verifyConn, 5001L, RankInfoType.StarAlliancePower.id(), "2,6,9", "CommanderAlpha", "3,7", 777777L);
+                assertCrossStarAlliRow(verifyConn, 5002L, RankInfoType.StarAlliancePower.id(), "1,4,8", "CommanderBeta", "", 888888L);
+
+                // Verify direct StarRankDBToolManager readback returns non-null normalized beans
+                List<CrossStarAlliRank> dbRanks = StarRankDBToolManager.instance.findCrossStarAlliPower(1, 10, RankInfoType.StarAlliancePower.id());
+                require(dbRanks.size() == 2, "Expected 2 rows in cross_star_alli_rank, got " + dbRanks.size());
+                for (CrossStarAlliRank r : dbRanks) {
+                    require(r.getFlagIconBox() != null && r.getFlag() != null && r.getChiefName() != null,
+                            "Readback CrossStarAlliRank contains null NOT NULL column");
+                }
+                require(appender.errorMessages.isEmpty() && appender.throwables.isEmpty(),
+                        "CrossStarAlliRank strict-mode write emitted errors: " + appender.errorMessages + " / " + appender.throwables);
+                System.out.println("OK cross_star_alli_rank_strict_mode: INSERT & UPDATE with NULL/normal flag_icon_box, flag, chief_name -> 0 SQL errors, verified readback=2 rows");
+            } finally {
+                try { rankCtx.clear(); } catch (Throwable ignore) {}
+                ConstantConfig.server_id = savedServerId;
+            }
+        } finally {
+            rootLogger.removeAppender(appender);
+            if (verifyConn != null) try { verifyConn.close(); } catch (Throwable ignore) {}
+            if (crossConn != null) try { crossConn.close(); } catch (Throwable ignore) {}
+            adminConn.close();
+        }
+    }
+
+    private static void assertCrossStarAlliRow(Connection conn, long alliId, int rankType,
+            String expFlag, String expChief, String expFlagIconBox, long expScore) throws Exception {
+        PreparedStatement ps = conn.prepareStatement(
+                "SELECT flag, chief_name, flag_icon_box, score FROM doomsday_cross_kingdom_war.cross_star_alli_rank WHERE alli_id=? AND rank_type=?");
+        try {
+            ps.setLong(1, alliId);
+            ps.setInt(2, rankType);
+            ResultSet rs = ps.executeQuery();
+            try {
+                require(rs.next(), "Missing cross_star_alli_rank row for alli_id=" + alliId);
+                String flag = rs.getString("flag");
+                String chief = rs.getString("chief_name");
+                String box = rs.getString("flag_icon_box");
+                long score = rs.getLong("score");
+                require(expFlag.equals(flag), "flag mismatch for alli=" + alliId + ": expected=" + expFlag + " got=" + flag);
+                require(expChief.equals(chief), "chief_name mismatch for alli=" + alliId + ": expected=" + expChief + " got=" + chief);
+                require(expFlagIconBox.equals(box), "flag_icon_box mismatch for alli=" + alliId + ": expected=" + expFlagIconBox + " got=" + box);
+                require(expScore == score, "score mismatch for alli=" + alliId + ": expected=" + expScore + " got=" + score);
+                require(!rs.next(), "Duplicate cross_star_alli_rank row for alli_id=" + alliId);
+            } finally {
+                rs.close();
+            }
+        } finally {
+            ps.close();
         }
     }
 }

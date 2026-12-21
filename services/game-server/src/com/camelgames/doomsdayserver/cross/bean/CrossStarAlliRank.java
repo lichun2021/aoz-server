@@ -16,35 +16,39 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
 
     private long id;
     private long alliId;
-    private String alliName;
-    private String alliShortName;
-    private String flag;
+    private String alliName = "";
+    private String alliShortName = "";
+    private String flag = "";
     private long score;
     private int serverId;
     private int starId;
-    private String chiefName;
+    private String chiefName = "";
     private int rankType;
     private int honorBuildingGid;
     private int honorBuildingExpireTime;
-    private String flagIconBox;
-    
+    private String flagIconBox = "";
+
     private transient Object[] oldColumnValue;
+
+    private static String nonNull(String value) {
+        return value == null ? "" : value;
+    }
 
     @Override
     public void processRow(ResultSet rs) throws SQLException {
         this.id = rs.getLong("id");
         this.alliId = rs.getLong("alli_id");
-        this.alliName = rs.getString("alli_name");
-        this.alliShortName = rs.getString("alli_short_name");
-        this.flag = rs.getString("flag");
+        this.alliName = nonNull(rs.getString("alli_name"));
+        this.alliShortName = nonNull(rs.getString("alli_short_name"));
+        this.flag = nonNull(rs.getString("flag"));
         this.score = rs.getLong("score");
         this.serverId = rs.getInt("server_id");
         this.starId = rs.getInt("star_id");
-        this.chiefName = rs.getString("chief_name");
+        this.chiefName = nonNull(rs.getString("chief_name"));
         this.rankType = rs.getInt("rank_type");
         this.honorBuildingGid = rs.getInt("honor_building_gid");
         this.honorBuildingExpireTime = rs.getInt("honor_building_expire_time");
-        this.flagIconBox = rs.getString("flag_icon_box");
+        this.flagIconBox = nonNull(rs.getString("flag_icon_box"));
     }
 
     @Override
@@ -60,8 +64,8 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
 
     @Override
     public Object[] getEntryColunmValues() {
-        return new Object[] { id, alliId, alliName, alliShortName, flag, score, serverId, starId, chiefName, rankType,
-                honorBuildingGid, honorBuildingExpireTime, flagIconBox };
+        return new Object[] { id, alliId, nonNull(alliName), nonNull(alliShortName), nonNull(flag), score, serverId,
+                starId, nonNull(chiefName), rankType, honorBuildingGid, honorBuildingExpireTime, nonNull(flagIconBox) };
     }
 
     @Override
@@ -132,7 +136,7 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
     }
 
     public void setAlliName(String alliName) {
-        this.alliName = alliName;
+        this.alliName = nonNull(alliName);
     }
 
     public String getAlliShortName() {
@@ -140,7 +144,7 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
     }
 
     public void setAlliShortName(String alliShortName) {
-        this.alliShortName = alliShortName;
+        this.alliShortName = nonNull(alliShortName);
     }
 
     public String getFlag() {
@@ -148,7 +152,7 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
     }
 
     public void setFlag(String flag) {
-        this.flag = flag;
+        this.flag = nonNull(flag);
     }
 
     public long getScore() {
@@ -180,7 +184,7 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
     }
 
     public void setChiefName(String chiefName) {
-        this.chiefName = chiefName;
+        this.chiefName = nonNull(chiefName);
     }
 
     public int getRankType() {
@@ -212,7 +216,7 @@ public class CrossStarAlliRank extends EntryObject implements SqlObject {
     }
 
     public void setFlagIconBox(String flagIconBox) {
-        this.flagIconBox = flagIconBox;
+        this.flagIconBox = nonNull(flagIconBox);
     }
 
     @Override

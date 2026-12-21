@@ -46,6 +46,8 @@ AOZ_6_UNITS = [
 
 # Legacy framework/gameserver jars that must NEVER appear ahead of (or instead of) current target/classes
 BLOCKED_FRAMEWORK_JAR_RE = re.compile(r"(?i)(^|[/\\])doomsday-(?:framework|gameserver)-[^/\\]*\.jar$")
+MINA_CORE_JAR_RE = re.compile(r"(?:^|[/\\])mina-core-([^/\\]+)\.jar$")
+EXPECTED_MINA_CORE_VERSION = "2.0.9"
 CHAT_OVERLAY_FILES = ("system.conf", "log4j.properties")
 SYSTEM_SYMLINK_ANCESTORS = {"/tmp", "/var", "/var/tmp", "/var/run", "/run", "/bin", "/sbin", "/lib", "/lib64"}
 SAFE_CDN_URL_RE = re.compile(r"^https?://[A-Za-z0-9.-]+(?::[0-9]{1,5})?/[A-Za-z0-9._~/-]*$")
@@ -244,9 +246,72 @@ def verify_ipdatacloud_dat(path: Path) -> dict:
     }
 
 
-def filter_deps_cp_entries(raw_cp: str, release_root: str = "") -> list:
+def verify_mina_core_entries(
+    entries: list,
+    label: str = "deps.cp",
+    expected_version: str = EXPECTED_MINA_CORE_VERSION,
+) -> str:
+    """Ensure a classpath entry list never mixes multiple mina-core versions and matches framework ABI."""
+    versions = []
+    for entry in entries:
+        m = MINA_CORE_JAR_RE.search(entry)
+        if m:
+            ver = m.group(1)
+            if ver not in versions:
+                versions.append(ver)
+    require(
+        len(versions) <= 1,
+        f"mixed mina-core versions in {label}: {sorted(versions)}",
+    )
+    if versions and expected_version:
+        require(
+            versions[0] == expected_version,
+            f"incompatible mina-core version in {label}: {versions[0]} (expected {expected_version})",
+        )
+    return versions[0] if versions else ""
+
+
+def verify_release_mina_consistency(
+    release_current: Path,
+    expected_version: str = EXPECTED_MINA_CORE_VERSION,
+) -> dict:
+    """Verify every present service deps.cp under release_current uses a single compatible mina-core version."""
+    svc_mod_map = {
+        "sso": "services/sso-server",
+        "payment": "services/payment-server",
+        "gameserver": "services/game-server",
+        "chat": "services/chat-server",
+        "gmtool": "services/ops/gm-tool",
+    }
+    found = {}
+    distinct = set()
+    for svc_k, mod_rel in svc_mod_map.items():
+        dcp = Path(release_current) / mod_rel / "deps.cp"
+        if not dcp.is_file():
+            continue
+        raw = dcp.read_text(encoding="utf-8", errors="replace").strip()
+        if not raw:
+            continue
+        entries = filter_deps_cp_entries(raw, label=f"{mod_rel}/deps.cp", expected_version=expected_version)
+        ver = verify_mina_core_entries(entries, label=f"{mod_rel}/deps.cp", expected_version=expected_version)
+        found[svc_k] = ver
+        if ver:
+            distinct.add(ver)
+    require(
+        len(distinct) <= 1,
+        f"cross-service mina-core version mismatch under {release_current}: {found}",
+    )
+    return found
+
+
+def filter_deps_cp_entries(
+    raw_cp: str,
+    release_root: str = "",
+    label: str = "deps.cp",
+    expected_version: str = EXPECTED_MINA_CORE_VERSION,
+) -> list:
     """Parse deps.cp and strip any doomsday-framework-*.jar so current/framework/target/classes
-    always owns framework bytecode without shadowing.
+    always owns framework bytecode without shadowing, while enforcing single compatible mina-core version.
     """
     sep = ";" if ";" in raw_cp and ":" not in raw_cp.split(";")[0] else ":"
     entries = [e.strip() for e in raw_cp.split(sep) if e.strip()]
@@ -255,6 +320,7 @@ def filter_deps_cp_entries(raw_cp: str, release_root: str = "") -> list:
         if BLOCKED_FRAMEWORK_JAR_RE.search(entry):
             continue
         out.append(entry)
+    verify_mina_core_entries(out, label=label, expected_version=expected_version)
     return out
 
 
@@ -801,7 +867,8 @@ def prepare_service_dirs(
     gs_conf = _check_no_symlink_under(cur_resolved, ("services", "game-server", "conf"), "game-server conf")
     require(gs_conf.is_dir(), f"missing assembled game-server conf: {gs_conf}")
 
-    # Phase 1a: Pre-validate all 5 services' source conf/web directories before any mutation
+    # Phase 1a: Pre-validate all 5 services' source conf/web directories & mina-core deps consistency before any mutation
+    verify_release_mina_consistency(cur_resolved)
     src_plan = {}
     for svc_k, mod_rel in svc_mod_map.items():
         mod_parts = tuple(Path(mod_rel).parts)

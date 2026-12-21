@@ -499,12 +499,36 @@ def test_prepare_runtime_env():
         assert all(Path(p).read_bytes() == b"\x00" * 2052 for p in hosted["deployed"])
 
         # 2. Classpath filtering strips BOTH doomsday-framework-*.jar AND doomsday-gameserver-*.jar
+        #    and enforces single compatible mina-core version (2.0.9)
         filtered = pre.filter_deps_cp_entries(
             "/root/.m2/repository/doomsday/doomsday-framework/0.0.1-SNAPSHOT/doomsday-framework-0.0.1-SNAPSHOT.jar:"
             "/root/.m2/repository/doomsday/doomsday-gameserver/0.0.1-SNAPSHOT/doomsday-gameserver-0.0.1-SNAPSHOT.jar:"
+            "/root/.m2/repository/org/apache/mina/mina-core/2.0.9/mina-core-2.0.9.jar:"
             "/root/.m2/repository/org/springframework/spring/2.5.6/spring-2.5.6.jar"
         )
-        assert len(filtered) == 1 and "spring-2.5.6.jar" in filtered[0]
+        assert len(filtered) == 2 and any("mina-core-2.0.9.jar" in e for e in filtered) and any("spring-2.5.6.jar" in e for e in filtered)
+        for bad_mina_cp in (
+            "/root/.m2/repository/org/apache/mina/mina-core/2.0.21/mina-core-2.0.21.jar:/tmp/spring.jar",
+            "/root/.m2/repository/org/apache/mina/mina-core/2.0.9/mina-core-2.0.9.jar:/root/.m2/repository/org/apache/mina/mina-core/2.0.21/mina-core-2.0.21.jar",
+        ):
+            try:
+                pre.filter_deps_cp_entries(bad_mina_cp)
+                raise AssertionError(f"filter_deps_cp_entries must reject {bad_mina_cp}")
+            except SystemExit as exc:
+                assert "ENV_PREP_ERROR:" in str(exc) and "mina-core" in str(exc)
+
+        # 2a. Release-level mina-core consistency gate rejects chat-server 2.0.21 vs game-server 2.0.9
+        bad_mina_rel = root / "bad-mina-rel"
+        for mod_rel in ("services/sso-server", "services/payment-server", "services/game-server", "services/chat-server", "services/ops/gm-tool"):
+            (bad_mina_rel / mod_rel / "conf").mkdir(parents=True)
+            (bad_mina_rel / mod_rel / "web").mkdir(parents=True)
+            ver = "2.0.21" if mod_rel == "services/chat-server" else "2.0.9"
+            (bad_mina_rel / mod_rel / "deps.cp").write_text(f"/m2/org/apache/mina/mina-core/{ver}/mina-core-{ver}.jar\n", encoding="utf-8")
+        try:
+            pre.prepare_service_dirs(root / "rt-bad-mina", release_current=bad_mina_rel, copy_web=True)
+            raise AssertionError("prepare_service_dirs must reject incompatible chat-server mina-core 2.0.21")
+        except SystemExit as exc:
+            assert "ENV_PREP_ERROR:" in str(exc) and "mina-core" in str(exc)
         cp_gm = pre.build_service_classpath("aoz-gmtool", "/opt/aoz-release/current", "/opt/aoz-release/env-conf/gmtool", filtered)
         parts = cp_gm.split(":")
         assert parts[0] == "/opt/aoz-release/env-conf/gmtool"

@@ -26,6 +26,7 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -44,6 +45,20 @@ public class PushNotificationService {
     public static PushNotificationService instance;
     protected GameStorageManager storageManager;
     private static ConcurrentHashMap<String, PushNotificationManager> iosPushManagerMap = new ConcurrentHashMap<String, PushNotificationManager>();
+    private static final ConcurrentHashMap<String, String> skippedIosApnKeyFiles = new ConcurrentHashMap<String, String>();
+
+    interface ApnsManagerConnector {
+        PushNotificationManager connect(String keyFile, String password, boolean production) throws Exception;
+    }
+
+    static volatile ApnsManagerConnector apnsManagerConnector = new ApnsManagerConnector() {
+        @Override
+        public PushNotificationManager connect(String keyFile, String password, boolean production) throws Exception {
+            PushNotificationManager pushManager = new PushNotificationManager();
+            pushManager.initializeConnection(new AppleNotificationServerBasicImpl(keyFile, password, production));
+            return pushManager;
+        }
+    };
     public static final int load_off_line_msg_count = 100;
     static ExecutorService iosScheduleExecutor = Executors.newScheduledThreadPool(1);
     static ExecutorService googleScheduleExecutor = Executors.newScheduledThreadPool(4);
@@ -152,10 +167,36 @@ public class PushNotificationService {
         return storageManager.getCross(PushToken.class, userId);
     }
 
+    static boolean isMissingOptionalApnsKeystore(String keyFile) {
+        if (StringUtils.isBlank(keyFile)) {
+            return true;
+        }
+        File file = new File(keyFile.trim());
+        return !file.exists() || !file.isFile();
+    }
+
+    private static boolean isOptionalApnsChannelDisabled(String channel) {
+        if (iosPushManagerMap.containsKey(channel)) {
+            return false;
+        }
+        IOSApnConfig conf = ConfigManager.getInstance().getIosApnConfMap().get(channel);
+        return conf == null || isMissingOptionalApnsKeystore(conf.getKey());
+    }
+
     public void loadManager() {
         for (String key : ConfigManager.getInstance().getIosApnConfMap().keySet()) {
             IOSApnConfig conf = ConfigManager.getInstance().getIosApnConfMap().get(key);
             if (!iosPushManagerMap.containsKey(key)) {
+                String keyFile = conf == null ? null : conf.getKey();
+                if (isMissingOptionalApnsKeystore(keyFile)) {
+                    String normalizedKey = keyFile == null ? "" : keyFile.trim();
+                    String prevLogged = skippedIosApnKeyFiles.put(key, normalizedKey);
+                    if (!StringUtils.equals(prevLogged, normalizedKey)) {
+                        LoggerService.info("Skip optional iOS APNS init: keystore missing or empty, channel={}, keyfile={}", key, normalizedKey);
+                    }
+                    continue;
+                }
+                skippedIosApnKeyFiles.remove(key);
                 LoggerService.debug("createPushManager  channel:{} key:{}  pas:{} pro:{}", key, conf.getKey(), conf.getPassword(), conf.isIosProduction());
                 PushNotificationManager manager = createPushManager(conf.getKey(), conf.getPassword(), conf.isIosProduction());
                 if (manager != null) {
@@ -176,10 +217,12 @@ public class PushNotificationService {
     }
 
     private static PushNotificationManager createPushManager(String keyFile, String password, boolean production) {
+        if (isMissingOptionalApnsKeystore(keyFile)) {
+            LoggerService.info("Skip optional iOS APNS init: keystore missing or empty, keyfile={}", keyFile == null ? "" : keyFile.trim());
+            return null;
+        }
         try {
-            PushNotificationManager pushManager = new PushNotificationManager();
-            pushManager.initializeConnection(new AppleNotificationServerBasicImpl(keyFile, password, production));
-            return pushManager;
+            return apnsManagerConnector.connect(keyFile, password, production);
         } catch (Exception e) {
             LoggerService.error("init ios push notification manager error, keyfile={}, password={}, production={}", keyFile, password, production);
             LoggerService.error("init ios push notification manager error.", e);
@@ -336,6 +379,10 @@ public class PushNotificationService {
     private void pushToIosApnServer(final String channel, final String token, final String title, final String content, final boolean openSound) {
         if (StringUtils.isEmpty(channel) || StringUtils.isEmpty(token) || StringUtils.isEmpty(title) || StringUtils.isEmpty(content))
             return;
+        if (isOptionalApnsChannelDisabled(channel)) {
+            LoggerService.debug("Skip iOS APNS push: optional keystore missing or unconfigured for channel={}", channel);
+            return;
+        }
 
         iosScheduleExecutor.submit(new ScheduleEvent() {
             @Override
@@ -367,6 +414,8 @@ public class PushNotificationService {
                             LoggerService.debug("push ios notification message :" + title + ", " + content + " to " + token + " error.", e);
                         }
                     }
+                } else if (isOptionalApnsChannelDisabled(channel)) {
+                    LoggerService.debug("Skip iOS APNS push: optional keystore missing or unconfigured for channel={}", channel);
                 } else {
                     LoggerService.error("push ios notification error not found manager channel :" + channel);
                 }
