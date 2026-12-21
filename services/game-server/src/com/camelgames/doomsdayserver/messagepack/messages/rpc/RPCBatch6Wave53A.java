@@ -2535,10 +2535,10 @@ public class RPCBatch6Wave53A {
         public Integer queueNum;
 
         @MessageField(name = "mar_ti")
-        public Double marchSpeedRate;
+        public List<Double> marchSpeedRate = new ArrayList<Double>();
 
         @MessageField(name = "sw_c_time_per")
-        public Double cureTimePercent;
+        public Integer cureTimePercent;
 
         @MessageField(name = "inv_price")
         public Integer spyPrice;
@@ -2569,6 +2569,9 @@ public class RPCBatch6Wave53A {
 
         @MessageField(name = "cw_bp_sp")
         public Integer bpCost;
+
+        @MessageField(name = "rbp")
+        public List<Integer> recallBackPrices = new ArrayList<Integer>();
 
         @MessageField(name = "alli_vic_r")
         public List<Reward> alliWinRwd = new ArrayList<Reward>();
@@ -2658,10 +2661,10 @@ public class RPCBatch6Wave53A {
         public Integer addPoints;
 
         @MessageField(name = "e")
-        public List<Integer> effects = new ArrayList<Integer>();
+        public List<Integer> effects;
 
         @MessageField(name = "e1")
-        public List<Integer> effects1 = new ArrayList<Integer>();
+        public List<Integer> effects1;
 
         @MessageField(name = "g")
         public Integer gid;

@@ -2394,7 +2394,9 @@ public class ConfigManager {
         for(List<SurvivalWarAirdropConf> swAirdropConfs : survivalWarAirdropConfMap.values()) {
         	conf.getSurvivalWarAirdropConfs().addAll(swAirdropConfs);
         }
-        conf.getSurvivalWarInspireCostConfs().addAll(survivalWarInspireCostConfMap.values());
+        List<SurvivalWarInspireCostConf> sortedSwInspireCosts = Lists.newArrayList(survivalWarInspireCostConfMap.values());
+        sortedSwInspireCosts.sort(java.util.Comparator.comparingInt(SurvivalWarInspireCostConf::getTimes));
+        conf.getSurvivalWarInspireCostConfs().addAll(sortedSwInspireCosts);
         conf.getSurvivalWarInspireConfs().addAll(survivalWarInspireConfMap.values());
         conf.getSurvivalWarKillConfs().addAll(survivalWarKillConfMap.values());
         conf.getSurvivalWarStageConfigs().addAll(survivalWarStageConfigMap.values());

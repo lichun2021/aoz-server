@@ -9,13 +9,21 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
+import javax.sql.DataSource;
+
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.support.TransactionCallback;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.camelgames.doomsdayserver.GameEnums.BattleFieldPosition;
 import com.camelgames.doomsdayserver.GameEnums.GameLanguage;
+import com.camelgames.doomsdayserver.GameStorageManager;
 import com.camelgames.doomsdayserver.bean.Reward;
 import com.camelgames.doomsdayserver.bean.UserInfo;
 import com.camelgames.doomsdayserver.bean.items.ItemInfo;
@@ -24,6 +32,7 @@ import com.camelgames.doomsdayserver.configs.ConstantConfig;
 import com.camelgames.doomsdayserver.configs.GlobalType;
 import com.camelgames.doomsdayserver.configs.ItemConfManager;
 import com.camelgames.doomsdayserver.configs.WarriorConfManager;
+import com.camelgames.doomsdayserver.configs.survivalwar.SurvivalWarInspireCostConf;
 import com.camelgames.doomsdayserver.messagepack.messages.activity.ActivityExhibitionItem;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleData;
 import com.camelgames.doomsdayserver.messagepack.messages.battle.BattleTroopData;
@@ -99,13 +108,19 @@ import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.V
 import com.camelgames.doomsdayserver.messagepack.messages.rpc.RPCBatch6Wave53A.ViewWave53AUser;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewMailBattleLocation;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewMailBattleUser;
+import com.camelgames.doomsdayserver.log.RewardLog;
+import com.camelgames.doomsdayserver.log.RewardLog.RewardLogRequestType;
 import com.camelgames.doomsdayserver.messagepack.messages.view.ViewMailSolider;
+import com.camelgames.doomsdayserver.rpc.CommonResponse;
+import com.camelgames.doomsdayserver.rpc.RequestContext;
+import com.camelgames.doomsdayserver.service.AccountService;
 import com.camelgames.doomsdayserver.service.RewardService;
 import com.camelgames.doomsdayserver.service.ViewService;
 import com.camelgames.doomsdayserver.service.items.ItemService;
 import com.camelgames.doomsdayserver.world.WorldAlliance;
 import com.camelgames.doomsdayserver.world.WorldAllianceManager;
 import com.camelgames.messages.view.ViewUserSimple;
+import com.camelgames.storage.mysql.JdbcDBTool;
 import com.camelgames.tools.ApplicationBeanFactory;
 
 /**
@@ -253,57 +268,75 @@ public class Batch6Wave53AService {
     private static final int[] DW_SIM_SERVER_IDS = new int[] { 2, 3, 4, 5, 6, 7, 8, 9 };
 
     // ==================== Module B: 3075 CampaignFight Constants ====================
+    // 动态运营默认值（官方无静态 JSON 表，待官服抓包校准）
     public static final int CF_MAX_GROUP_ID = 3;
-    public static final int CF_MAX_INSPIRE = 20;
-    public static final int CF_BP_LEVEL_COUNT = 10;
-    public static final int CF_BP_SCORE_STEP = 100;
-    public static final int CF_BP_SCORE_PRICE = 10;
-    public static final int CF_SELF_BASE_NODE = 1;
-    public static final int CF_ENEMY_BASE_NODE = 21;
-    public static final int CF_NODE_COUNT = 21;
-    public static final int CF_SPY_PRICE = 20;
-    public static final int CF_SPY_DURATION_SEC = 300;
-    public static final int[] CF_STAGE_GOALS = new int[] { 300, 600, 1000, 1600, 2400 };
-    public static final int[] CF_PAY_TARGETS = new int[] { 0, 100, 300, 600, 1200, 2500 };
+    public static final int CF_MIN_CITY_LEVEL = 1;       // confs[1]: 最低参战城市等级（helpInfo_206 $4，待官服抓包校准，内测默认 1）
+    public static final int CF_SEASON_ROUND_COUNT = 4;   // confs[2]: 每赛季总轮数（helpInfo_207 $0，与 buildCampWarSchedule 同源，待官服抓包校准）
+    public static final int CF_WAITING_MATCH_DAYS = 1;   // confs[3]: 每轮设置参战时间天数（helpInfo_207 $1，与 buildCampWarRound Stage 1 同源，待官服抓包校准）
+    public static final int CF_BP_LEVEL_COUNT = 10;      // 动态运营战令档位数（待官服抓包校准）
+    public static final int CF_BP_SCORE_STEP = 100;      // 动态运营战令每级积分步长（待官服抓包校准）
+    public static final int[] CF_STAGE_GOALS = new int[] { 300, 600, 1000, 1600, 2400 }; // 动态运营单场功绩档位（待官服抓包校准）
+    public static final int[] CF_PAY_TARGETS = new int[] { 0, 100, 300, 600, 1200, 2500 }; // 动态运营累充档位（待官服抓包校准）
 
-    // 21 symmetric battlefield nodes: base(1) + left 7(2..8) + center 5(9..13) + right 7(14..20) + enemy base(21)
-    private static final String[][] CF_NODE_SPECS = new String[][] {
-            // {id, canAttack, level, name, coor, type}
-            { "1",  "0", "0", "天空联盟基地", "0,0", "0" },
-            { "2",  "1", "1", "西翼哨站A",    "1,0", "1" },
-            { "3",  "1", "1", "西翼哨站B",    "0,1", "1" },
-            { "4",  "1", "1", "西翼补给站",   "2,0", "1" },
-            { "5",  "1", "2", "西翼军械库",   "1,1", "1" },
-            { "6",  "1", "1", "西翼通信塔",   "0,2", "1" },
-            { "7",  "1", "2", "西翼要塞A",    "2,1", "1" },
-            { "8",  "1", "2", "西翼要塞B",    "1,2", "1" },
-            { "9",  "1", "2", "北境能源站",   "3,0", "1" },
-            { "10", "1", "2", "中路北碉堡",   "3,1", "1" },
-            { "11", "1", "3", "荒原核能核心", "2,2", "1" },
-            { "12", "1", "2", "中路南碉堡",   "1,3", "1" },
-            { "13", "1", "2", "南境能源站",   "0,3", "1" },
-            { "14", "1", "2", "东翼要塞A",    "3,2", "1" },
-            { "15", "1", "2", "东翼要塞B",    "2,3", "1" },
-            { "16", "1", "1", "东翼补给站",   "4,2", "1" },
-            { "17", "1", "2", "东翼军械库",   "3,3", "1" },
-            { "18", "1", "1", "东翼通信塔",   "2,4", "1" },
-            { "19", "1", "1", "东翼哨站A",    "4,3", "1" },
-            { "20", "1", "1", "东翼哨站B",    "3,4", "1" },
-            { "21", "0", "0", "圣辉帝国基地", "4,4", "0" }
+    // 官方 1.3.885 静态确定性常量（逐项对齐 camp_w_const / camp_w_bp / camp_w_n_c / cw_connects / cw_inspire_cost）
+    public static final int CF_MAX_INSPIRE = 20;
+    public static final int CF_BP_SCORE_PRICE = 40;       // camp_w_const.cw_bp_sp = 40（每 1 积分所需黄金）
+    public static final int CF_BP_TASK_AUTO_SCORE = 50;   // camp_w_bp[1].s = 50
+    public static final int CF_BP_TASK_PERSON_LIMIT = 200;// camp_w_bp[2].l = 200
+    public static final int CF_SELF_BASE_NODE = 20;       // camp_w_const.all_bases = [20, 21] & camp_w_n_c id=20 (A8, ica=false, l=0)
+    public static final int CF_ENEMY_BASE_NODE = 21;      // camp_w_const.all_bases = [20, 21] & camp_w_n_c id=21 (B8, ica=false, l=0)
+    public static final int CF_NODE_COUNT = 21;
+    public static final int CF_SPY_PRICE = 100;           // camp_w_const.inv_price = 100（黄金）
+    public static final int CF_SPY_DURATION_SEC = 600;    // camp_w_const.inv_time = 600（秒，前端 /60 显示 10 分钟）
+    public static final int CF_FIGHT_TIME_LEN_MIN = 50;   // camp_w_const.cw_fight_time_len = 50 & camp_w_stage = 5 + 45 = 50 分钟
+    public static final long CF_FIGHT_DURATION_SEC = CF_FIGHT_TIME_LEN_MIN * 60L;
+    public static final int CF_ITEM_BUFF_DURATION_SEC = 300; // camp_w_item[553648131/553648132].m = 5 分钟
+    public static final int[] CF_RECALL_BACK_PRICES = new int[] { 0, 50 }; // camp_w_const.rbp = [0, 50]
+
+    // 官方 20 档鼓舞费用与功绩表（cw_inspire_cost.json / sw_inspire_cost.json / civilization_inspire_cost.xml 完全一致）
+    public static final int[] CF_INSPIRE_COSTS = new int[] {
+            15, 18, 21, 25, 30, 36, 43, 51, 61, 73,
+            87, 104, 124, 148, 176, 209, 249, 296, 352, 399
+    };
+    public static final int[] CF_INSPIRE_HONORS = new int[] {
+            1500, 1800, 2100, 2500, 3000, 3600, 4300, 5100, 6100, 7300,
+            8700, 10400, 12400, 14800, 17600, 20900, 24900, 29600, 35200, 39900
     };
 
-    // Undirected graph connections between the 21 nodes: {leftId, rightId, distance}
+    // 官方 1.3.885 camp_w_n_c.json 21 个据点/基地（1..19 可攻据点，20=A8 我方基地，21=B8 敌方基地）
+    private static final String[][] CF_NODE_SPECS = new String[][] {
+            // {id, canAttack(ica), level(l), name(n), coor}
+            { "1",  "1", "1", "A1", "5,3.5" },
+            { "2",  "1", "2", "A2", "5,6" },
+            { "3",  "1", "1", "A3", "5,8.5" },
+            { "4",  "1", "1", "A4", "7.5,2.5" },
+            { "5",  "1", "1", "A5", "7.5,4.5" },
+            { "6",  "1", "1", "A6", "7.5,7.5" },
+            { "7",  "1", "1", "A7", "7.5,9.5" },
+            { "8",  "1", "2", "C1", "10,1.5" },
+            { "9",  "1", "1", "C2", "10,3.5" },
+            { "10", "1", "3", "S1", "10,6" },
+            { "11", "1", "1", "C3", "10,8.5" },
+            { "12", "1", "2", "C4", "10,10.5" },
+            { "13", "1", "1", "B4", "12.5,2.5" },
+            { "14", "1", "1", "B5", "12.5,4.5" },
+            { "15", "1", "1", "B6", "12.5,7.5" },
+            { "16", "1", "1", "B7", "12.5,9.5" },
+            { "17", "1", "1", "B1", "15,3.5" },
+            { "18", "1", "2", "B2", "15,6" },
+            { "19", "1", "1", "B3", "15,8.5" },
+            { "20", "0", "0", "A8", "2.5,6" },
+            { "21", "0", "0", "B8", "17.5,6" }
+    };
+
+    // 官方 1.3.885 cw_connects.json 30 条拓扑连接边：{lid, rid, d}
     private static final int[][] CF_CONNECT_SPECS = new int[][] {
-            { 1, 2, 10 }, { 1, 3, 10 },
-            { 2, 4, 10 }, { 2, 5, 10 }, { 3, 5, 10 }, { 3, 6, 10 },
-            { 4, 7, 10 }, { 4, 9, 12 }, { 5, 7, 10 }, { 5, 8, 10 }, { 6, 8, 10 }, { 6, 13, 12 },
-            { 7, 10, 12 }, { 7, 11, 12 }, { 8, 11, 12 }, { 8, 12, 12 },
-            { 9, 10, 10 }, { 10, 11, 10 }, { 11, 12, 10 }, { 12, 13, 10 },
-            { 10, 14, 12 }, { 11, 14, 12 }, { 11, 15, 12 }, { 12, 15, 12 },
-            { 9, 16, 14 }, { 13, 18, 14 },
-            { 14, 16, 10 }, { 14, 17, 10 }, { 15, 17, 10 }, { 15, 18, 10 },
-            { 16, 19, 10 }, { 17, 19, 10 }, { 17, 20, 10 }, { 18, 20, 10 },
-            { 19, 21, 10 }, { 20, 21, 10 }
+            { 20, 3, 11 }, { 20, 2, 8 }, { 20, 1, 11 },
+            { 3, 7, 8 }, { 3, 6, 8 }, { 2, 5, 9 }, { 1, 5, 8 }, { 1, 4, 8 },
+            { 7, 12, 8 }, { 7, 11, 8 }, { 6, 10, 9 }, { 5, 10, 9 }, { 5, 9, 8 }, { 4, 9, 8 }, { 4, 8, 8 },
+            { 12, 16, 8 }, { 11, 16, 8 }, { 11, 15, 8 }, { 10, 15, 9 }, { 10, 14, 9 }, { 9, 13, 8 }, { 8, 13, 8 },
+            { 16, 19, 8 }, { 15, 19, 8 }, { 15, 18, 9 }, { 14, 17, 8 }, { 13, 17, 8 },
+            { 19, 21, 11 }, { 18, 21, 8 }, { 17, 21, 11 }
     };
 
     private static final long[] CF_SIM_ALLI_IDS = new long[] {
@@ -339,11 +372,41 @@ public class Batch6Wave53AService {
     // ==================== Shared Infrastructure ====================
 
     private JdbcTemplate jdbc() {
-        JdbcTemplate tpl = (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
-        if (tpl == null) {
-            throw new IllegalStateException("Spring bean 'jdbcTemplate' is not initialized");
+        return jdbcForUser(0L);
+    }
+
+    protected JdbcTemplate jdbcForUser(long userId) {
+        try {
+            GameStorageManager storage = GameStorageManager.getInstance();
+            if (storage != null) {
+                JdbcDBTool tool = (userId > 0L) ? storage.getDbToolByUserId(userId) : storage.getDbTool();
+                if (tool != null && tool.getJdbcTemplate() != null) {
+                    DataSource ds = tool.getJdbcTemplate().getDataSource();
+                    if (ds != null && TransactionSynchronizationManager.hasResource(ds)) {
+                        return tool.getJdbcTemplate();
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
         }
-        return tpl;
+        try {
+            JdbcTemplate tpl = (JdbcTemplate) ApplicationBeanFactory.getBean("jdbcTemplate");
+            if (tpl != null) {
+                return tpl;
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            GameStorageManager storage = GameStorageManager.getInstance();
+            if (storage != null) {
+                JdbcDBTool tool = (userId > 0L) ? storage.getDbToolByUserId(userId) : storage.getDbTool();
+                if (tool != null && tool.getJdbcTemplate() != null) {
+                    return tool.getJdbcTemplate();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        throw new IllegalStateException("Spring bean 'jdbcTemplate' is not initialized");
     }
 
     @SuppressWarnings("unchecked")
@@ -351,12 +414,25 @@ public class Batch6Wave53AService {
         return (List<Map<String, Object>>) (List<?>) jdbc().queryForList(sql, args);
     }
 
+    @SuppressWarnings("unchecked")
+    private List<Map<String, Object>> queryRowsForUser(long userId, String sql, Object... args) {
+        return (List<Map<String, Object>>) (List<?>) jdbcForUser(userId).queryForList(sql, args);
+    }
+
     private int execUpdate(String sql, Object... args) {
         return jdbc().update(sql, args);
     }
 
+    private int execUpdateForUser(long userId, String sql, Object... args) {
+        return jdbcForUser(userId).update(sql, args);
+    }
+
     private Object lockFor(long userId) {
         return Batch2GameplayService.instance.lockFor(userId);
+    }
+
+    protected long currentTimeSec() {
+        return nowSec();
     }
 
     public static long nowSec() {
@@ -507,8 +583,168 @@ public class Batch6Wave53AService {
         }
         if (RewardService.getInstance() != null) {
             RewardService.getInstance().pay(user, GlobalType.mojo.id(), mojoCost);
+        } else {
+            int freeUsed = Math.min(Math.max(0, user.getFreeMojo()), mojoCost);
+            int paidUsed = mojoCost - freeUsed;
+            user.setFreeMojo(user.getFreeMojo() - freeUsed);
+            user.setMojo(user.getMojo() - paidUsed);
+            if (AccountService.instance != null) {
+                AccountService.instance.update(user);
+            }
         }
         return null;
+    }
+
+    private void restoreMojoAfterFailure(UserInfo user, int prevMojo, int prevFreeMojo, boolean insideExistingTx) {
+        user.setMojo(prevMojo);
+        user.setFreeMojo(prevFreeMojo);
+        try {
+            CommonResponse.getUpdate(user.getId()).mojo = user.getMojoAndFreeMojo();
+        } catch (Throwable ignored) {
+        }
+        if (!insideExistingTx && AccountService.instance != null) {
+            try {
+                AccountService.instance.update(user);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private interface CampWarTxBody {
+        CampaignFightResult execute(TransactionStatus txStatus);
+    }
+
+    private CampaignFightResult runInCampWarTx(long userId, final CampWarTxBody body) {
+        JdbcTemplate tpl = jdbcForUser(userId);
+        DataSource ds = (tpl != null) ? tpl.getDataSource() : null;
+        boolean insideExistingTx = (ds != null && TransactionSynchronizationManager.hasResource(ds));
+        if (ds != null && !insideExistingTx) {
+            TransactionTemplate tx = new TransactionTemplate(new DataSourceTransactionManager(ds));
+            return (CampaignFightResult) tx.execute(new TransactionCallback() {
+                @Override
+                public Object doInTransaction(TransactionStatus status) {
+                    return body.execute(status);
+                }
+            });
+        }
+        return body.execute(null);
+    }
+
+    private String executeCampWarChargedAction(final UserInfo user, final int mojoCost, final String sceneLabel,
+                                               final TransactionStatus txStatus,
+                                               final Runnable mutateAndSave, final Runnable restoreState) {
+        if (mojoCost <= 0) {
+            mutateAndSave.run();
+            return null;
+        }
+        final int prevMojo = user.getMojo();
+        final int prevFreeMojo = user.getFreeMojo();
+        JdbcTemplate tpl = jdbcForUser(user.getId());
+        if (tpl != null) {
+            List<Map<String, Object>> balRows = tpl.queryForList(
+                    "SELECT mojo, free_mojo FROM doomsday_game1.user_info WHERE id=? FOR UPDATE",
+                    new Object[] { Long.valueOf(user.getId()) });
+            if (balRows != null && !balRows.isEmpty()) {
+                Map<String, Object> bal = balRows.get(0);
+                int dbPaid = ((Number) bal.get("mojo")).intValue();
+                int dbFree = ((Number) bal.get("free_mojo")).intValue();
+                int paid = dbPaid;
+                int free = dbFree;
+                Object[] old = user.getOldColumnValue();
+                List<String> columns = Arrays.asList(user.getEntryColunms());
+                int mIdx = columns.indexOf("mojo");
+                int fIdx = columns.indexOf("free_mojo");
+                Object prevOldM = (old != null && mIdx >= 0) ? old[mIdx] : null;
+                Object prevOldF = (old != null && fIdx >= 0) ? old[fIdx] : null;
+                if (old != null && mIdx >= 0 && fIdx >= 0
+                        && prevOldM instanceof Number && prevOldF instanceof Number) {
+                    paid = Math.addExact(paid, user.getMojo() - ((Number) prevOldM).intValue());
+                    free = Math.addExact(free, user.getFreeMojo() - ((Number) prevOldF).intValue());
+                }
+                if (paid < 0 || free < 0 || (long) paid + (long) free < (long) mojoCost) {
+                    return sceneLabel + " 金币不足（需要 " + mojoCost + " 金币）";
+                }
+                int freeUsed = Math.min(free, mojoCost);
+                int paidUsed = mojoCost - freeUsed;
+                int newPaid = paid - paidUsed;
+                int newFree = free - freeUsed;
+                int updated = tpl.update(
+                        "UPDATE doomsday_game1.user_info SET mojo=?, free_mojo=? WHERE id=? AND mojo=? AND free_mojo=?",
+                        new Object[] { Integer.valueOf(newPaid), Integer.valueOf(newFree),
+                                Long.valueOf(user.getId()), Integer.valueOf(dbPaid), Integer.valueOf(dbFree) });
+                if (updated != 1) {
+                    return sceneLabel + " 余额已变更，请重试";
+                }
+                user.setMojo(newPaid);
+                user.setFreeMojo(newFree);
+                if (old != null && mIdx >= 0 && fIdx >= 0) {
+                    old[mIdx] = Integer.valueOf(newPaid);
+                    old[fIdx] = Integer.valueOf(newFree);
+                }
+                try {
+                    mutateAndSave.run();
+                } catch (Throwable t) {
+                    if (txStatus != null) {
+                        txStatus.setRollbackOnly();
+                    } else {
+                        try {
+                            tpl.update(
+                                    "UPDATE doomsday_game1.user_info SET mojo=?, free_mojo=? WHERE id=?",
+                                    new Object[] { Integer.valueOf(dbPaid), Integer.valueOf(dbFree),
+                                            Long.valueOf(user.getId()) });
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                    if (restoreState != null) {
+                        restoreState.run();
+                    }
+                    user.setMojo(prevMojo);
+                    user.setFreeMojo(prevFreeMojo);
+                    if (old != null && mIdx >= 0 && fIdx >= 0) {
+                        old[mIdx] = prevOldM;
+                        old[fIdx] = prevOldF;
+                    }
+                    try {
+                        CommonResponse.getUpdate(user.getId()).mojo = user.getMojoAndFreeMojo();
+                    } catch (Throwable ignored) {
+                    }
+                    return sceneLabel + " 保存失败，已回滚扣款";
+                }
+                try {
+                    if (paidUsed > 0) {
+                        RequestContext.addRewardLog(user.getId(), new RewardLog(
+                                GlobalType.mojo.id(), -paidUsed, RewardLogRequestType.DeltaReward, String.valueOf(newPaid)));
+                    }
+                    if (freeUsed > 0) {
+                        RequestContext.addRewardLog(user.getId(), new RewardLog(
+                                GlobalType.freeMojo.id(), -freeUsed, RewardLogRequestType.DeltaReward, String.valueOf(newFree)));
+                    }
+                    CommonResponse.getUpdate(user.getId()).mojo = user.getMojoAndFreeMojo();
+                } catch (Throwable ignored) {
+                }
+                return null;
+            }
+        }
+        String err = payMojo(user, mojoCost, sceneLabel);
+        if (err != null) {
+            if (txStatus != null) {
+                txStatus.setRollbackOnly();
+            }
+            return err;
+        }
+        try {
+            mutateAndSave.run();
+            return null;
+        } catch (Throwable t) {
+            if (txStatus != null) {
+                txStatus.setRollbackOnly();
+            }
+            if (restoreState != null) {
+                restoreState.run();
+            }
+            restoreMojoAfterFailure(user, prevMojo, prevFreeMojo, txStatus != null);
+            return sceneLabel + " 保存失败，已回滚扣款";
+        }
     }
 
     public static class AllianceIdentity {
@@ -2185,10 +2421,11 @@ public class Batch6Wave53AService {
             JSONObject n = new JSONObject();
             n.put("id", id);
             n.put("lv", lv);
-            if (id == CF_SELF_BASE_NODE || (id >= 2 && id <= 5)) {
+            // 官方拓扑：20(A8) 为我方基地连接 1..3，21(B8) 为敌方基地连接 17..19，4..16 为中立据点
+            if (id == CF_SELF_BASE_NODE || (id >= 1 && id <= 3)) {
                 n.put("alli", myAlliId);
                 n.put("def", id == CF_SELF_BASE_NODE ? 3 : 2);
-            } else if (id == CF_ENEMY_BASE_NODE || (id >= 17 && id <= 20)) {
+            } else if (id == CF_ENEMY_BASE_NODE || (id >= 17 && id <= 19)) {
                 n.put("alli", enemyAlliId);
                 n.put("def", id == CF_ENEMY_BASE_NODE ? 3 : 2);
             } else {
@@ -2215,12 +2452,18 @@ public class Batch6Wave53AService {
     }
 
     private CampaignFightState loadOrInitCampaignFight(UserInfo user, long actId, AllianceIdentity myAlli) {
+        return loadOrInitCampaignFight(user, actId, myAlli, false);
+    }
+
+    private CampaignFightState loadOrInitCampaignFight(UserInfo user, long actId, AllianceIdentity myAlli,
+                                                       boolean lockForUpdate) {
         long userId = user.getId();
         long aid = actId > 0L ? actId : DEFAULT_CAMPAIGN_FIGHT_ACT_ID;
         long enemyAlliId = CF_SIM_ALLI_IDS[0];
-        List<Map<String, Object>> rows = queryRows(
-                "SELECT * FROM doomsday_game1.user_campaign_fight WHERE user_id=? AND act_id=? LIMIT 1",
-                userId, aid);
+        String sql = lockForUpdate
+                ? "SELECT * FROM doomsday_game1.user_campaign_fight WHERE user_id=? AND act_id=? LIMIT 1 FOR UPDATE"
+                : "SELECT * FROM doomsday_game1.user_campaign_fight WHERE user_id=? AND act_id=? LIMIT 1";
+        List<Map<String, Object>> rows = queryRowsForUser(userId, sql, userId, aid);
         if (rows != null && !rows.isEmpty()) {
             Map<String, Object> r = rows.get(0);
             CampaignFightState s = new CampaignFightState();
@@ -2255,7 +2498,12 @@ public class Batch6Wave53AService {
             s.treatEndTime = asLong(r.get("treat_end_time"));
             try {
                 JSONArray ns = JSON.parseArray(asStr(r.get("nodes_state_json"), "[]"));
-                s.nodesState = (ns != null && ns.size() == CF_NODE_COUNT) ? ns : buildDefaultCampNodesState(myAlli.allianceId, enemyAlliId);
+                boolean validTopology = (ns != null && ns.size() == CF_NODE_COUNT
+                        && ns.getJSONObject(CF_SELF_BASE_NODE - 1) != null
+                        && ns.getJSONObject(CF_SELF_BASE_NODE - 1).getIntValue("lv") == 0
+                        && ns.getJSONObject(0) != null
+                        && ns.getJSONObject(0).getIntValue("lv") != 0);
+                s.nodesState = validTopology ? ns : buildDefaultCampNodesState(myAlli.allianceId, enemyAlliId);
             } catch (Exception ignored) {
                 s.nodesState = buildDefaultCampNodesState(myAlli.allianceId, enemyAlliId);
             }
@@ -2328,8 +2576,8 @@ public class Batch6Wave53AService {
         return changed;
     }
 
-    private void saveCampaignFight(CampaignFightState s) {
-        execUpdate(
+    protected void saveCampaignFight(CampaignFightState s) {
+        execUpdateForUser(s.userId,
                 "INSERT INTO doomsday_game1.user_campaign_fight ("
                         + "user_id, act_id, alliance_id, season_id, round_id, camp_id, group_id, joined, "
                         + "in_battlefield, first_time_choose, choose_time_1, choose_time_2, allocate_tip, "
@@ -2430,19 +2678,53 @@ public class Batch6Wave53AService {
         return list;
     }
 
+    public List<Integer> getCampWarRuleConfigs() {
+        // confs[1..3] (Lua 1-based):
+        //   [1] = 最低参战城市等级 (helpInfo_206 $4, cf_statefight/cf_stateprepare 校验)
+        //   [2] = 每赛季总轮数 (helpInfo_207 $0, 与 buildCampWarSchedule 同源)
+        //   [3] = 每轮设置参战时间天数 (helpInfo_207 $1, 与 buildCampWarRound Stage 1 同源)
+        return Arrays.asList(
+                Integer.valueOf(CF_MIN_CITY_LEVEL),
+                Integer.valueOf(CF_SEASON_ROUND_COUNT),
+                Integer.valueOf(CF_WAITING_MATCH_DAYS));
+    }
+
+    public int getCampWarBackHomeCost(int backHomeCount) {
+        if (backHomeCount <= 0) {
+            return CF_RECALL_BACK_PRICES[0];
+        }
+        return CF_RECALL_BACK_PRICES[Math.min(backHomeCount, CF_RECALL_BACK_PRICES.length - 1)];
+    }
+
+    public int getCampWarItemAddPoints(int gid) {
+        if (gid == CF_ITEM_EXPANSION) return 2500;
+        if (gid == CF_ITEM_REINFORCE) return 6000;
+        if (gid == CF_ITEM_DESTRUCTION) return 6000;
+        if (gid == CF_ITEM_PRISM) return 3000;
+        if (gid == CF_ITEM_WHALE) return 18000;
+        if (gid == CF_ITEM_AIRBORNE) return 5000;
+        return 0;
+    }
+
     public ViewCampWarRound buildCampWarRound(int seasonId, int roundId, long baseSec) {
         ViewCampWarRound rd = new ViewCampWarRound();
         rd.id = Integer.valueOf(roundId);
         rd.currentSeason = Integer.valueOf(seasonId);
         rd.currentStage = Integer.valueOf(4); // Battling
         long fightStartTime = baseSec - 600L;
-        long fightEndTime = baseSec + 3600L;
+        long fightEndTime = fightStartTime + CF_FIGHT_DURATION_SEC; // 精确 50 分钟 (cw_fight_time_len=50)
+        long stage1Start = baseSec - 3L * 86400L;
+        long stage1End = stage1Start + CF_WAITING_MATCH_DAYS * 86400L; // 与 confs[3] 同源
+        long stage2End = baseSec - 86400L;
+        if (stage2End <= stage1End) {
+            stage2End = stage1End + 43200L;
+        }
         long[][] spans = new long[][] {
-                { 1, baseSec - 259200L, baseSec - 172800L, 0L, 0L },
-                { 2, baseSec - 172800L, baseSec - 86400L, 0L, 0L },
-                { 3, baseSec - 86400L,  baseSec - 1800L,  0L, 0L },
-                { 4, baseSec - 1800L,   baseSec + 86400L, fightStartTime, fightEndTime },
-                { 5, baseSec + 86400L,  baseSec + 259200L, 0L, 0L }
+                { 1, stage1Start,     stage1End,        0L, 0L },
+                { 2, stage1End,       stage2End,        0L, 0L },
+                { 3, stage2End,       baseSec - 1800L,  0L, 0L },
+                { 4, baseSec - 1800L, baseSec + 86400L, fightStartTime, fightEndTime },
+                { 5, baseSec + 86400L, stage1Start + 604800L, 0L, 0L } // 整轮精确 7 天 (604800s)
         };
         for (long[] sp : spans) {
             ViewCampWarStage st = new ViewCampWarStage();
@@ -2460,8 +2742,8 @@ public class Batch6Wave53AService {
 
     public List<ViewCampWarRound> buildCampWarSchedule(CampaignFightState s) {
         List<ViewCampWarRound> list = new ArrayList<ViewCampWarRound>();
-        long now = nowSec();
-        for (int r = 1; r <= 4; r++) {
+        long now = currentTimeSec();
+        for (int r = 1; r <= CF_SEASON_ROUND_COUNT; r++) {
             long offset = (long) (r - s.roundId) * 604800L;
             list.add(buildCampWarRound(s.seasonId, r, now + offset));
         }
@@ -2539,7 +2821,7 @@ public class Batch6Wave53AService {
         ua.troop = buildCampWarSelfTroop(user, s, myAlli);
         ua.titanStates = new ArrayList<ViewCampWarTitanState>();
         ua.warplaneStates = new ArrayList<ViewCampWarPlaneState>();
-        ua.backHomeCost = Integer.valueOf(s.backHomeCount == 0 ? 0 : Math.min(200, s.backHomeCount * 30));
+        ua.backHomeCost = Integer.valueOf(getCampWarBackHomeCost(s.backHomeCount));
         ua.inspireTime = Integer.valueOf(s.inspireCount);
         ua.personalScoreRank = Integer.valueOf(1);
         return ua;
@@ -2548,7 +2830,7 @@ public class Batch6Wave53AService {
     public ViewCampWarMapData buildCampWarMapData(UserInfo user, CampaignFightState s, AllianceIdentity myAlli) {
         ViewCampWarMapData md = new ViewCampWarMapData();
         md.id = Long.valueOf(s.actId);
-        long now = nowSec();
+        long now = currentTimeSec();
         for (int i = 0; i < s.nodesState.size(); i++) {
             JSONObject obj = s.nodesState.getJSONObject(i);
             ViewCampWarNode n = toCampWarNodeView(obj, s, user, myAlli, now);
@@ -2782,7 +3064,37 @@ public class Batch6Wave53AService {
     }
 
     public int getNextCampWarInspireCost(int curCount) {
-        return 15 + Math.max(0, curCount) * 3;
+        int nextTimes = Math.max(0, curCount) + 1;
+        if (nextTimes > CF_MAX_INSPIRE) {
+            return 0;
+        }
+        try {
+            if (ConfigManager.getInstance() != null && ConfigManager.getInstance().getSurvivalWarInspireCostConfMap() != null) {
+                SurvivalWarInspireCostConf conf = ConfigManager.getInstance().getSurvivalWarInspireCostConfMap().get(Integer.valueOf(nextTimes));
+                if (conf != null) {
+                    return conf.getCost();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return CF_INSPIRE_COSTS[nextTimes - 1];
+    }
+
+    public int getNextCampWarInspireHonor(int curCount) {
+        int nextTimes = Math.max(0, curCount) + 1;
+        if (nextTimes > CF_MAX_INSPIRE) {
+            return 0;
+        }
+        try {
+            if (ConfigManager.getInstance() != null && ConfigManager.getInstance().getSurvivalWarInspireCostConfMap() != null) {
+                SurvivalWarInspireCostConf conf = ConfigManager.getInstance().getSurvivalWarInspireCostConfMap().get(Integer.valueOf(nextTimes));
+                if (conf != null) {
+                    return conf.getHonor();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return CF_INSPIRE_HONORS[nextTimes - 1];
     }
 
     /**
@@ -2833,7 +3145,7 @@ public class Batch6Wave53AService {
         item.cwStageId = Integer.valueOf(4); // Battling (matches buildCampWarRound)
         item.cwEndTime = Integer.valueOf((int) (now + 86400L));
         item.cwFightStartTime = Integer.valueOf((int) (now - 600L));
-        item.cwFightEndTime = Integer.valueOf((int) (now + 3600L));
+        item.cwFightEndTime = Integer.valueOf((int) (now - 600L + CF_FIGHT_DURATION_SEC));
         item.cwRoundEndTime = Integer.valueOf(86400); // remaining seconds in round
         item.cwJoin = Boolean.valueOf(user.hasAlliance());
 
@@ -3003,7 +3315,7 @@ public class Batch6Wave53AService {
             s.troopState = 2; // immediate arrival for responsive single-server closed loop
             s.troopMarchEndTime = 0L;
             JSONObject nodeObj = s.nodesState.getJSONObject(target - 1);
-            if (nodeObj != null && target != CF_ENEMY_BASE_NODE) {
+            if (nodeObj != null && target != CF_ENEMY_BASE_NODE && target != CF_SELF_BASE_NODE) {
                 long prevOwner = nodeObj.getLongValue("alli");
                 if (prevOwner != myAlli.allianceId) {
                     nodeObj.put("alli", myAlli.allianceId);
@@ -3037,7 +3349,7 @@ public class Batch6Wave53AService {
         synchronized (lockFor(user.getId())) {
             AllianceIdentity myAlli = resolveUserAlliance(user);
             CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            int cost = s.backHomeCount == 0 ? 0 : Math.min(200, s.backHomeCount * 30);
+            int cost = getCampWarBackHomeCost(s.backHomeCount);
             if (cost > 0) {
                 String err = payMojo(user, cost, "荒原对决返回基地");
                 if (err != null) {
@@ -3114,30 +3426,82 @@ public class Batch6Wave53AService {
         }
     }
 
-    public CampaignFightResult spyCampaignFightNode(UserInfo user, long actId, int nodeId) {
-        CampaignFightResult res = new CampaignFightResult();
+    public CampaignFightResult spyCampaignFightNode(final UserInfo user, final long actId, final int nodeId) {
+        final CampaignFightResult res = new CampaignFightResult();
         if (user == null) {
             res.message = "用户未登录";
             return res;
         }
-        synchronized (lockFor(user.getId())) {
-            AllianceIdentity myAlli = resolveUserAlliance(user);
-            CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            int target = Math.max(1, Math.min(CF_NODE_COUNT, nodeId));
-            long now = nowSec();
-            JSONObject obj = s.nodesState.getJSONObject(target - 1);
-            if (obj != null) {
-                obj.put("s_t", now + CF_SPY_DURATION_SEC);
-                res.spiedNode = toCampWarNodeView(obj, s, user, myAlli, now);
-            }
-            populateNodeDefenceLists(user, s, myAlli, target, res.defenceTroops, res.wildTroops);
-            saveCampaignFight(s);
-            res.ok = true;
-            res.message = "ok";
-            res.actId = s.actId;
-            res.state = s;
-            res.myAlliance = myAlli;
+        if (nodeId < 1 || nodeId > CF_NODE_COUNT) {
+            res.message = "无效的侦查据点 ID: " + nodeId;
             return res;
+        }
+        if (nodeId == CF_SELF_BASE_NODE || nodeId == CF_ENEMY_BASE_NODE) {
+            res.message = "联盟基地不可侦查";
+            return res;
+        }
+        synchronized (lockFor(user.getId())) {
+            return runInCampWarTx(user.getId(), new CampWarTxBody() {
+                @Override
+                public CampaignFightResult execute(TransactionStatus txStatus) {
+                    final AllianceIdentity myAlli = resolveUserAlliance(user);
+                    final CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli, true);
+                    final JSONObject obj = s.nodesState.getJSONObject(nodeId - 1);
+                    if (obj == null) {
+                        res.message = "据点数据不存在: " + nodeId;
+                        return res;
+                    }
+                    if (obj.getLongValue("alli") == myAlli.allianceId) {
+                        res.message = "不可侦查己方联盟已占领据点";
+                        return res;
+                    }
+                    final long now = currentTimeSec();
+                    final long prevSpyTime = obj.getLongValue("s_t");
+                    if (prevSpyTime > now) {
+                        res.message = "该据点侦查仍在有效/冷却期内（剩余 " + (prevSpyTime - now) + " 秒）";
+                        return res;
+                    }
+                    final long newSpyTime = now + CF_SPY_DURATION_SEC;
+                    String chargeErr = executeCampWarChargedAction(
+                            user,
+                            CF_SPY_PRICE,
+                            "荒原对决侦查据点",
+                            txStatus,
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    obj.put("s_t", newSpyTime);
+                                    saveCampaignFight(s);
+                                }
+                            },
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    obj.put("s_t", prevSpyTime);
+                                }
+                            });
+                    if (chargeErr != null) {
+                        // 拒绝/失败时绝不返回任何侦查情报
+                        res.ok = false;
+                        res.message = chargeErr;
+                        res.actId = s.actId;
+                        res.state = s;
+                        res.myAlliance = myAlli;
+                        res.spiedNode = null;
+                        res.defenceTroops.clear();
+                        res.wildTroops.clear();
+                        return res;
+                    }
+                    res.spiedNode = toCampWarNodeView(obj, s, user, myAlli, now);
+                    populateNodeDefenceLists(user, s, myAlli, nodeId, res.defenceTroops, res.wildTroops);
+                    res.ok = true;
+                    res.message = "ok";
+                    res.actId = s.actId;
+                    res.state = s;
+                    res.myAlliance = myAlli;
+                    return res;
+                }
+            });
         }
     }
 
@@ -3147,11 +3511,28 @@ public class Batch6Wave53AService {
             res.message = "用户未登录";
             return res;
         }
+        if (nodeId < 1 || nodeId > CF_NODE_COUNT || nodeId == CF_ENEMY_BASE_NODE) {
+            res.message = "无效的据点 ID: " + nodeId;
+            return res;
+        }
         synchronized (lockFor(user.getId())) {
             AllianceIdentity myAlli = resolveUserAlliance(user);
             CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            int target = Math.max(1, Math.min(CF_NODE_COUNT, nodeId));
-            populateNodeDefenceLists(user, s, myAlli, target, res.defenceTroops, res.wildTroops);
+            JSONObject obj = s.nodesState.getJSONObject(nodeId - 1);
+            if (obj == null) {
+                res.message = "据点数据不存在: " + nodeId;
+                return res;
+            }
+            long owner = obj.getLongValue("alli");
+            long now = currentTimeSec();
+            if (owner != myAlli.allianceId && obj.getLongValue("s_t") <= now) {
+                res.message = "据点未侦查或侦查已过期，请先侦查";
+                res.actId = s.actId;
+                res.state = s;
+                res.myAlliance = myAlli;
+                return res;
+            }
+            populateNodeDefenceLists(user, s, myAlli, nodeId, res.defenceTroops, res.wildTroops);
             res.ok = true;
             res.message = "ok";
             res.actId = s.actId;
@@ -3279,7 +3660,7 @@ public class Batch6Wave53AService {
                         nodeObj.put("buffs", buffs);
                     }
                     buffs.add(Long.valueOf(targetGid));
-                    buffs.add(Long.valueOf(now + 600L));
+                    buffs.add(Long.valueOf(now + CF_ITEM_BUFF_DURATION_SEC));
                 }
             } else if (targetGid == CF_ITEM_AIRBORNE && targetNodeId >= 1 && targetNodeId <= CF_NODE_COUNT) {
                 s.fromNodeId = s.curNodeId;
@@ -3291,7 +3672,7 @@ public class Batch6Wave53AService {
                     s.troopItems.add(Integer.valueOf(targetGid));
                 }
             }
-            int addPoints = 50 * useCnt;
+            int addPoints = getCampWarItemAddPoints(targetGid) * useCnt;
             s.itemScore += addPoints;
             s.battleScore += addPoints;
             s.totalScore += addPoints;
@@ -3325,7 +3706,8 @@ public class Batch6Wave53AService {
                 res.myAlliance = myAlli;
                 return res;
             }
-            int cost = getNextCampWarInspireCost(s.inspireCount);
+            int prevCount = s.inspireCount;
+            int cost = getNextCampWarInspireCost(prevCount);
             if (!consumeOwnedItem(user, ITEM_CF_COIN, cost)) {
                 if (s.coins >= cost) {
                     s.coins -= cost;
@@ -3340,7 +3722,7 @@ public class Batch6Wave53AService {
                 }
             }
             s.inspireCount++;
-            int gain = cost * 10;
+            int gain = getNextCampWarInspireHonor(prevCount);
             s.inspireScore += gain;
             s.battleScore += gain;
             s.totalScore += gain;
@@ -3554,36 +3936,99 @@ public class Batch6Wave53AService {
         }
     }
 
-    public CampaignFightResult buyCampaignFightBpScore(UserInfo user, long actId, int targetLevel) {
-        CampaignFightResult res = new CampaignFightResult();
+    /**
+     * 与前端 DD_MB_CF_BpPayScore:Refresh (dd_mb_cf_bppayscore.txt:41-42) 完全同源的战令买分扣费公式:
+     *   totalScore = itemData[selectLevel].scoreNeed - curScore
+     *   costGold   = scorePrice * totalScore  (scorePrice == cw_bp_sp == CF_BP_SCORE_PRICE == 40)
+     */
+    public long calculateCampWarBpBuyScoreCost(int currentScore, int targetLevel) {
+        if (targetLevel < 1 || targetLevel > CF_BP_LEVEL_COUNT) {
+            return -1L;
+        }
+        int targetScoreNeed = targetLevel * CF_BP_SCORE_STEP;
+        int needScore = targetScoreNeed - currentScore;
+        if (needScore <= 0) {
+            return -1L;
+        }
+        return (long) needScore * (long) CF_BP_SCORE_PRICE;
+    }
+
+    public CampaignFightResult buyCampaignFightBpScore(final UserInfo user, final long actId, final int targetLevel) {
+        final CampaignFightResult res = new CampaignFightResult();
         if (user == null) {
             res.message = "用户未登录";
             return res;
         }
+        if (targetLevel < 1 || targetLevel > CF_BP_LEVEL_COUNT) {
+            res.message = "无效的战令目标等级: " + targetLevel;
+            return res;
+        }
         synchronized (lockFor(user.getId())) {
-            AllianceIdentity myAlli = resolveUserAlliance(user);
-            CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli);
-            int curLv = Math.min(CF_BP_LEVEL_COUNT, s.bpScore / CF_BP_SCORE_STEP);
-            int tgt = Math.max(curLv + 1, Math.min(CF_BP_LEVEL_COUNT, targetLevel > 0 ? targetLevel : curLv + 1));
-            int needScore = Math.max(0, tgt * CF_BP_SCORE_STEP - s.bpScore);
-            int mojoCost = Math.min(1000, Math.max(10, (needScore / 10) * CF_BP_SCORE_PRICE));
-            if (needScore > 0) {
-                String err = payMojo(user, mojoCost, "购买荒原对决战令等级");
-                if (err != null) {
-                    res.message = err;
-                    res.state = s;
+            return runInCampWarTx(user.getId(), new CampWarTxBody() {
+                @Override
+                public CampaignFightResult execute(TransactionStatus txStatus) {
+                    final AllianceIdentity myAlli = resolveUserAlliance(user);
+                    final CampaignFightState s = loadOrInitCampaignFight(user, actId, myAlli, true);
+                    int curLv = Math.min(CF_BP_LEVEL_COUNT, Math.max(0, s.bpScore) / CF_BP_SCORE_STEP);
+                    if (curLv >= CF_BP_LEVEL_COUNT) {
+                        res.message = "战令已满级";
+                        res.state = s;
+                        res.actId = s.actId;
+                        res.myAlliance = myAlli;
+                        return res;
+                    }
+                    if (targetLevel <= curLv) {
+                        res.message = "目标战令等级必须高于当前等级（当前 Lv." + curLv + "，请求 Lv." + targetLevel + "）";
+                        res.state = s;
+                        res.actId = s.actId;
+                        res.myAlliance = myAlli;
+                        return res;
+                    }
+                    final int targetScoreNeed = targetLevel * CF_BP_SCORE_STEP;
+                    long costLong = calculateCampWarBpBuyScoreCost(s.bpScore, targetLevel);
+                    if (costLong <= 0L || costLong > Integer.MAX_VALUE) {
+                        res.message = "战令买分计算异常";
+                        res.state = s;
+                        res.actId = s.actId;
+                        res.myAlliance = myAlli;
+                        return res;
+                    }
+                    final int mojoCost = (int) costLong;
+                    final int prevBpScore = s.bpScore;
+                    String chargeErr = executeCampWarChargedAction(
+                            user,
+                            mojoCost,
+                            "购买荒原对决战令等级",
+                            txStatus,
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    s.bpScore = targetScoreNeed;
+                                    saveCampaignFight(s);
+                                }
+                            },
+                            new Runnable() {
+                                @Override
+                                public void run() {
+                                    s.bpScore = prevBpScore;
+                                }
+                            });
+                    if (chargeErr != null) {
+                        res.ok = false;
+                        res.message = chargeErr;
+                        res.state = s;
+                        res.actId = s.actId;
+                        res.myAlliance = myAlli;
+                        return res;
+                    }
+                    res.ok = true;
+                    res.message = "ok";
                     res.actId = s.actId;
+                    res.state = s;
+                    res.myAlliance = myAlli;
                     return res;
                 }
-                s.bpScore = tgt * CF_BP_SCORE_STEP;
-                saveCampaignFight(s);
-            }
-            res.ok = true;
-            res.message = "ok";
-            res.actId = s.actId;
-            res.state = s;
-            res.myAlliance = myAlli;
-            return res;
+            });
         }
     }
 
@@ -3964,63 +4409,86 @@ public class Batch6Wave53AService {
         return conf;
     }
 
-    /** 1. Conf.java field `camp_w_const` -> CFWarConfig:FromMp */
+    /** 1. Conf.java field `camp_w_const` -> CFWarConfig:FromMp (100% aligned with official 1.3.885 camp_w_const.json) */
     public ConfCampWarConstant getCampWarConstantConf() {
         ConfCampWarConstant c = new ConfCampWarConstant();
-        c.allianceRankLimit = Integer.valueOf(20);
-        c.allianceRankLimit1 = Arrays.asList(Integer.valueOf(4), Integer.valueOf(8));
-        c.kickAlliNum = Integer.valueOf(2);
+        c.allianceRankLimit = Integer.valueOf(4);
+        c.allianceRankLimit1 = Arrays.asList(Integer.valueOf(4), Integer.valueOf(2));
+        c.kickAlliNum = Integer.valueOf(4);
         c.soliderMax = Integer.valueOf(2000000);
         c.queueNum = Integer.valueOf(1);
-        c.marchSpeedRate = Double.valueOf(1.21);
-        c.cureTimePercent = Double.valueOf(70.0);
+        c.marchSpeedRate = Arrays.asList(Double.valueOf(1.21), Double.valueOf(3.0));
+        c.cureTimePercent = Integer.valueOf(70);
         c.spyPrice = Integer.valueOf(CF_SPY_PRICE);
         c.spyValidTime = Integer.valueOf(CF_SPY_DURATION_SEC);
-        c.everyBattleDuration = Integer.valueOf(50);
+        c.everyBattleDuration = Integer.valueOf(CF_FIGHT_TIME_LEN_MIN);
         c.npcAppearTime = Arrays.asList(Integer.valueOf(10), Integer.valueOf(20), Integer.valueOf(30), Integer.valueOf(40));
         c.iconShowTime = Integer.valueOf(60);
         c.joinLimitNum = Integer.valueOf(100);
         c.baseIds = Arrays.asList(Integer.valueOf(CF_SELF_BASE_NODE), Integer.valueOf(CF_ENEMY_BASE_NODE));
-        // Left 7 + Center 5 (12 nodes)
+        // Left 7 (1..7) + Center 5 (8..12) = 12 nodes
         c.selfAreaIds = Arrays.asList(
-                Integer.valueOf(2), Integer.valueOf(3), Integer.valueOf(4), Integer.valueOf(5),
-                Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8),
-                Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(11), Integer.valueOf(12), Integer.valueOf(13));
-        // Right 7 + Center 5 (12 nodes)
+                Integer.valueOf(1), Integer.valueOf(2), Integer.valueOf(3), Integer.valueOf(4),
+                Integer.valueOf(5), Integer.valueOf(6), Integer.valueOf(7), Integer.valueOf(8),
+                Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(11), Integer.valueOf(12));
+        // Center 5 (8..12) + Right 7 (13..19) = 12 nodes
         c.enemyAreaIds = Arrays.asList(
-                Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(11), Integer.valueOf(12), Integer.valueOf(13),
-                Integer.valueOf(14), Integer.valueOf(15), Integer.valueOf(16), Integer.valueOf(17),
-                Integer.valueOf(18), Integer.valueOf(19), Integer.valueOf(20));
+                Integer.valueOf(8), Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(11),
+                Integer.valueOf(12), Integer.valueOf(13), Integer.valueOf(14), Integer.valueOf(15),
+                Integer.valueOf(16), Integer.valueOf(17), Integer.valueOf(18), Integer.valueOf(19));
         c.bpCost = Integer.valueOf(CF_BP_SCORE_PRICE);
+        c.recallBackPrices = Arrays.asList(Integer.valueOf(CF_RECALL_BACK_PRICES[0]), Integer.valueOf(CF_RECALL_BACK_PRICES[1]));
         c.alliWinRwd = Arrays.asList(
-                new Reward(ITEM_CF_COIN, 0, 120),
-                new Reward(ITEM_CF_ALLI_RP, 0, 1),
-                new Reward(ITEM_RECRUIT_HIGH, 0, 3),
-                new Reward(ITEM_TITAN_ALLOY, 0, 10));
+                new Reward(67240142, 3, 1),
+                new Reward(67436553, 0, 1),
+                new Reward(67240022, 0, 6),
+                new Reward(67240064, 0, 3));
         c.alliFailRwd = Arrays.asList(
-                new Reward(ITEM_CF_COIN, 0, 60),
-                new Reward(ITEM_RESOURCE_BOX, 2, 3),
-                new Reward(ITEM_SPEEDUP_5M, 2, 5));
+                new Reward(67240142, 1, 1),
+                new Reward(67436553, 0, 1),
+                new Reward(67240064, 0, 5));
         c.teamWinRwd = Arrays.asList(
-                new Reward(ITEM_CF_WORLD_RP, 0, 1),
-                new Reward(ITEM_COLLECTION_HIGH, 0, 2),
-                new Reward(ITEM_GOLD_MAGIC_BOX, 2, 3));
+                new Reward(67174428, 0, 500),
+                new Reward(67239980, 7, 1),
+                new Reward(67239999, 1, 1),
+                new Reward(67240064, 1, 2),
+                new Reward(67240050, 1, 2));
         c.teamFailRwd = Arrays.asList(
-                new Reward(ITEM_CF_COIN, 0, 100),
-                new Reward(ITEM_COLLECTION_NORMAL, 0, 2),
-                new Reward(ITEM_GOLD_MAGIC_BOX, 1, 2));
+                new Reward(67174428, 0, 300),
+                new Reward(67239980, 6, 1),
+                new Reward(67239999, 0, 1),
+                new Reward(67240064, 1, 1),
+                new Reward(67240050, 1, 1));
         c.bp1ShowRwd = Arrays.asList(
-                new Reward(ITEM_RECRUIT_HIGH, 0, 5),
-                new Reward(ITEM_TITAN_ALLOY, 0, 15),
-                new Reward(ITEM_CF_COIN, 0, 150));
+                new Reward(67240437, 0, 100),
+                new Reward(67240179, 0, 5),
+                new Reward(67239999, 1, 14),
+                new Reward(67240050, 2, 19),
+                new Reward(67240050, 3, 11),
+                new Reward(67239999, 0, 3),
+                new Reward(67240008, 1, 1),
+                new Reward(67240013, 1, 1),
+                new Reward(67240128, 0, 1),
+                new Reward(67240389, 0, 4),
+                new Reward(67240438, 0, 6),
+                new Reward(67240233, 0, 2));
         c.bp2ShowRwd = Arrays.asList(
-                new Reward(ITEM_COLLECTION_HIGH, 0, 3),
-                new Reward(ITEM_BLUEPRINT_S, 0, 1),
-                new Reward(ITEM_GOLD_MAGIC_BOX, 2, 5));
+                new Reward(67240164, 0, 1),
+                new Reward(67240165, 0, 1),
+                new Reward(67240437, 0, 100),
+                new Reward(67240389, 0, 6),
+                new Reward(67240388, 0, 30),
+                new Reward(67239999, 1, 21),
+                new Reward(67240050, 2, 6),
+                new Reward(67240050, 3, 22),
+                new Reward(67240438, 0, 10),
+                new Reward(67240177, 2, 2),
+                new Reward(67240008, 2, 1),
+                new Reward(67240013, 2, 1));
         return c;
     }
 
-    /** 2. Conf.java field `camp_w_n_c` -> CFWarConfig:FromMapMp(camp_w_n_c, cw_connects) */
+    /** 2. Conf.java field `camp_w_n_c` -> CFWarConfig:FromMapMp(camp_w_n_c, cw_connects) (official 1.3.885 camp_w_n_c.json) */
     public List<ConfCampWarNode> getCampWarNodeConfs() {
         List<ConfCampWarNode> list = new ArrayList<ConfCampWarNode>();
         for (String[] sp : CF_NODE_SPECS) {
@@ -4030,13 +4498,13 @@ public class Batch6Wave53AService {
             n.level = Integer.valueOf(Integer.parseInt(sp[2]));
             n.name = sp[3];
             n.coordinate = sp[4];
-            n.type = Integer.valueOf(Integer.parseInt(sp[5]));
+            n.type = null; // camp_w_n_c.json omits `t`
             list.add(n);
         }
         return list;
     }
 
-    /** 3. Conf.java field `cw_connects` -> CFWarConfig:FromMapMp(camp_w_n_c, cw_connects) */
+    /** 3. Conf.java field `cw_connects` -> CFWarConfig:FromMapMp(camp_w_n_c, cw_connects) (official 1.3.885 cw_connects.json, 30 edges) */
     public List<ConfCampWarConnect> getCampWarConnectConfs() {
         List<ConfCampWarConnect> list = new ArrayList<ConfCampWarConnect>();
         for (int[] sp : CF_CONNECT_SPECS) {
@@ -4049,93 +4517,146 @@ public class Batch6Wave53AService {
         return list;
     }
 
-    /** 4. Conf.java field `camp_w_ulr` -> CFWarConfig:FromMpPeerage (5 peerage ranks x 3 stars = 15 tiers) */
+    private static ConfCampWarPeerage makePeerageTier(int rank, int br, int st, int minScore, int maxScore, Reward... rewards) {
+        ConfCampWarPeerage p = new ConfCampWarPeerage();
+        p.rank = Integer.valueOf(rank);
+        p.bigRank = Integer.valueOf(br);
+        p.star = Integer.valueOf(st);
+        p.minScoreRange = Integer.valueOf(minScore);
+        p.maxScoreRange = Integer.valueOf(maxScore);
+        p.rewards = Arrays.asList(rewards);
+        return p;
+    }
+
+    /** 4. Conf.java field `camp_w_ulr` -> CFWarConfig:FromMpPeerage (official 1.3.885 camp_w_ulr.json: 15 tiers, 61 rewards) */
     public List<ConfCampWarPeerage> getCampWarPeerageConfs() {
-        List<ConfCampWarPeerage> list = new ArrayList<ConfCampWarPeerage>();
-        int rankIdx = 1;
-        int minScore = 0;
-        for (int br = 1; br <= 5; br++) {
-            for (int st = 1; st <= 3; st++) {
-                int step = 300 * br;
-                int maxScore = (br == 5 && st == 3) ? 9999999 : (minScore + step - 1);
-                ConfCampWarPeerage p = new ConfCampWarPeerage();
-                p.rank = Integer.valueOf(rankIdx++);
-                p.minScoreRange = Integer.valueOf(minScore);
-                p.maxScoreRange = Integer.valueOf(maxScore);
-                p.bigRank = Integer.valueOf(br);
-                p.star = Integer.valueOf(st);
-                p.rewards = Arrays.asList(
-                        new Reward(ITEM_CF_COIN, 0, 20 * br + 10 * st),
-                        new Reward(ITEM_TITAN_ALLOY, 0, br * 3 + st),
-                        new Reward(ITEM_GOLD_MAGIC_BOX, Math.min(2, (br - 1) / 2), br));
-                list.add(p);
-                minScore = maxScore + 1;
-            }
-        }
+        List<ConfCampWarPeerage> list = new ArrayList<ConfCampWarPeerage>(15);
+        list.add(makePeerageTier(15, 5, 3, 2250000, 999999999,
+                new Reward(67240447, 0, 1), new Reward(67174428, 0, 3000), new Reward(67174448, 0, 15000),
+                new Reward(67240228, 3, 1), new Reward(67240022, 3, 8)));
+        list.add(makePeerageTier(14, 5, 2, 1912500, 2249999,
+                new Reward(67240448, 0, 1), new Reward(67174428, 0, 2700), new Reward(67174448, 0, 13000),
+                new Reward(67240228, 3, 1), new Reward(67240022, 3, 7)));
+        list.add(makePeerageTier(13, 5, 1, 1687500, 1912499,
+                new Reward(67240448, 0, 1), new Reward(67174428, 0, 2300), new Reward(67174448, 0, 11000),
+                new Reward(67240228, 3, 1), new Reward(67240022, 3, 6)));
+        list.add(makePeerageTier(12, 4, 3, 1462500, 1687499,
+                new Reward(67174428, 0, 2000), new Reward(67174448, 0, 9000),
+                new Reward(67240228, 2, 1), new Reward(67240022, 3, 5)));
+        list.add(makePeerageTier(11, 4, 2, 1237500, 1462499,
+                new Reward(67174428, 0, 1800), new Reward(67174448, 0, 8000),
+                new Reward(67240228, 1, 1), new Reward(67240022, 3, 4)));
+        list.add(makePeerageTier(10, 4, 1, 1125000, 1237499,
+                new Reward(67174428, 0, 1600), new Reward(67174448, 0, 7000),
+                new Reward(67240228, 1, 1), new Reward(67240022, 3, 3)));
+        list.add(makePeerageTier(9, 3, 3, 1012500, 1124999,
+                new Reward(67174428, 0, 1400), new Reward(67174448, 0, 5000),
+                new Reward(67239999, 1, 10), new Reward(67240022, 2, 10)));
+        list.add(makePeerageTier(8, 3, 2, 900000, 1012499,
+                new Reward(67174428, 0, 1200), new Reward(67174448, 0, 4000),
+                new Reward(67239999, 1, 8), new Reward(67240022, 2, 8)));
+        list.add(makePeerageTier(7, 3, 1, 787500, 899999,
+                new Reward(67174428, 0, 1000), new Reward(67174448, 0, 3000),
+                new Reward(67239999, 1, 6), new Reward(67240022, 2, 6)));
+        list.add(makePeerageTier(6, 2, 3, 675000, 787499,
+                new Reward(67174428, 0, 800), new Reward(67174448, 0, 2000),
+                new Reward(67239999, 1, 5), new Reward(67240022, 2, 5)));
+        list.add(makePeerageTier(5, 2, 2, 540000, 674999,
+                new Reward(67174428, 0, 700), new Reward(67174448, 0, 1500),
+                new Reward(67239999, 1, 4), new Reward(67240022, 2, 4)));
+        list.add(makePeerageTier(4, 2, 1, 405000, 539999,
+                new Reward(67174428, 0, 600), new Reward(67174448, 0, 1000),
+                new Reward(67239999, 1, 3), new Reward(67240022, 2, 3)));
+        list.add(makePeerageTier(3, 1, 3, 270000, 404999,
+                new Reward(67174428, 0, 500), new Reward(67174448, 0, 500),
+                new Reward(67239999, 1, 2), new Reward(67240022, 1, 4)));
+        list.add(makePeerageTier(2, 1, 2, 180000, 269999,
+                new Reward(67174428, 0, 400), new Reward(67239999, 1, 1),
+                new Reward(67240022, 1, 3)));
+        list.add(makePeerageTier(1, 1, 1, 112500, 179999,
+                new Reward(67174428, 0, 300), new Reward(67239999, 1, 1),
+                new Reward(67240022, 1, 2)));
         return list;
     }
 
-    /** 5. Conf.java field `camp_w_kp` -> CFWarConfig:FromMpKillConfigs (soldier levels 1..12) */
+    /** 5. Conf.java field `camp_w_kp` -> CFWarConfig:FromMpKillConfigs (official 1.3.885 camp_w_kp.json: lv 0..12) */
     public List<ConfCampWarKillPoint> getCampWarKillPointConfs() {
-        List<ConfCampWarKillPoint> list = new ArrayList<ConfCampWarKillPoint>();
-        for (int lv = 1; lv <= 12; lv++) {
+        float[] scores = new float[] {
+                0.001f, 0.001f, 0.002f, 0.003f, 0.003f, 0.004f, 0.004f,
+                0.005f, 0.006f, 0.007f, 0.009f, 0.012f, 0.015f
+        };
+        List<ConfCampWarKillPoint> list = new ArrayList<ConfCampWarKillPoint>(scores.length);
+        for (int lv = 0; lv < scores.length; lv++) {
             ConfCampWarKillPoint kp = new ConfCampWarKillPoint();
             kp.level = Integer.valueOf(lv);
-            kp.score = Double.valueOf(0.5 * lv);
+            kp.score = Double.valueOf((double) scores[lv]);
             list.add(kp);
         }
         return list;
     }
 
-    /** 6. Conf.java field `camp_w_item` -> CFWarConfig:FromItemConfigs & CFWarConfig:FromMpItems */
+    private static ConfCampWarItem makeCampWarItem(int gid, int q, List<Integer> p, int s, List<Integer> e,
+                                                   int t, boolean gSold, List<Integer> gold, int m,
+                                                   int addP, int ul, boolean sold) {
+        ConfCampWarItem it = new ConfCampWarItem();
+        it.gid = Integer.valueOf(gid);
+        it.quality = Integer.valueOf(q);
+        it.price = new ArrayList<Integer>(p);
+        it.sort = Integer.valueOf(s);
+        it.effects = (e != null) ? new ArrayList<Integer>(e) : null;
+        it.effects1 = null; // camp_w_item.json omits `e1`
+        it.type = Integer.valueOf(t);
+        it.isGold = Boolean.valueOf(gSold);
+        it.goldList = new ArrayList<Integer>(gold);
+        it.duration = Integer.valueOf(m);
+        it.addPoints = Integer.valueOf(addP);
+        it.useLimit = Integer.valueOf(ul);
+        it.isSold = Boolean.valueOf(sold);
+        return it;
+    }
+
+    /** 6. Conf.java field `camp_w_item` -> CFWarConfig:FromItemConfigs & CFWarConfig:FromMpItems (official 1.3.885 camp_w_item.json) */
     public List<ConfCampWarItem> getCampWarItemConfs() {
-        List<ConfCampWarItem> list = new ArrayList<ConfCampWarItem>();
-        // 6 official CampaignFight tactical items: 553648130..553648135
-        int[][] specs = new int[][] {
-                // {gid, addP, dur, quality, sort, type, useLimit, e1, e2, price1, price2}
-                { CF_ITEM_EXPANSION,   50, 0,  4, 1, 1, 99, 5000, 0,   20, 30 },
-                { CF_ITEM_REINFORCE,   40, 10, 4, 2, 2, 5,  100,  3,   15, 25 },
-                { CF_ITEM_DESTRUCTION, 40, 10, 4, 3, 2, 5,  100,  3,   15, 25 },
-                { CF_ITEM_PRISM,       60, 0,  5, 4, 1, 99, 3,    120, 25, 35 },
-                { CF_ITEM_WHALE,       60, 0,  5, 5, 1, 99, 5,    90,  25, 35 },
-                { CF_ITEM_AIRBORNE,    50, 0,  5, 6, 3, 3,  1,    0,   30, 40 }
-        };
-        for (int[] sp : specs) {
-            ConfCampWarItem it = new ConfCampWarItem();
-            it.gid = Integer.valueOf(sp[0]);
-            it.addPoints = Integer.valueOf(sp[1]);
-            it.duration = Integer.valueOf(sp[2]);
-            it.quality = Integer.valueOf(sp[3]);
-            it.sort = Integer.valueOf(sp[4]);
-            it.type = Integer.valueOf(sp[5]);
-            it.useLimit = Integer.valueOf(sp[6]);
-            it.isSold = Boolean.TRUE;
-            it.isGold = Boolean.FALSE;
-            it.goldList = new ArrayList<Integer>();
-            it.price = Arrays.asList(Integer.valueOf(sp[9]), Integer.valueOf(sp[10]), Integer.valueOf(sp[10] + 10));
-            if (sp[8] > 0) {
-                it.effects = Arrays.asList(Integer.valueOf(sp[7]), Integer.valueOf(sp[8]));
-            } else {
-                it.effects = Arrays.asList(Integer.valueOf(sp[7]));
-            }
-            it.effects1 = new ArrayList<Integer>(it.effects);
-            list.add(it);
-        }
+        List<ConfCampWarItem> list = new ArrayList<ConfCampWarItem>(6);
+        list.add(makeCampWarItem(CF_ITEM_EXPANSION, 3,
+                Arrays.asList(Integer.valueOf(20), Integer.valueOf(25), Integer.valueOf(30), Integer.valueOf(35), Integer.valueOf(40)),
+                30, Arrays.asList(Integer.valueOf(120000)), 2, true,
+                Arrays.asList(Integer.valueOf(500)), 0, 2500, 999, true));
+        list.add(makeCampWarItem(CF_ITEM_REINFORCE, 3,
+                Arrays.asList(Integer.valueOf(60)),
+                20, Arrays.asList(Integer.valueOf(100), Integer.valueOf(3)), 3, false,
+                Collections.<Integer>emptyList(), 5, 6000, 15, true));
+        list.add(makeCampWarItem(CF_ITEM_DESTRUCTION, 3,
+                Arrays.asList(Integer.valueOf(60)),
+                10, Arrays.asList(Integer.valueOf(100), Integer.valueOf(3)), 3, false,
+                Collections.<Integer>emptyList(), 5, 6000, 15, true));
+        list.add(makeCampWarItem(CF_ITEM_PRISM, 3,
+                Arrays.asList(Integer.valueOf(30)),
+                25, Arrays.asList(Integer.valueOf(3), Integer.valueOf(370)), 1, false,
+                Collections.<Integer>emptyList(), 0, 3000, 999, true));
+        list.add(makeCampWarItem(CF_ITEM_WHALE, 4,
+                Arrays.asList(Integer.valueOf(180)),
+                4, Arrays.asList(Integer.valueOf(2), Integer.valueOf(330)), 1, false,
+                Collections.<Integer>emptyList(), 0, 18000, 999, true));
+        list.add(makeCampWarItem(CF_ITEM_AIRBORNE, 3,
+                Arrays.asList(Integer.valueOf(50)),
+                8, null, 3, false,
+                Collections.<Integer>emptyList(), 0, 5000, 40, true));
         return list;
     }
 
-    /** 7. Conf.java field `cw_inspire` -> CFWarConfig:FromMpInspire (exact match with civilization_inspire.xml) */
+    /** 7. Conf.java field `cw_inspire` -> CFWarConfig:FromMpInspire (official 1.3.885 cw_inspire.json) */
     public List<ConfCampWarInspire> getCampWarInspireConfs() {
         ConfCampWarInspire i1 = new ConfCampWarInspire();
         i1.id = Integer.valueOf(1);
-        i1.type = Integer.valueOf(1);
+        i1.type = Integer.valueOf(0);
         i1.effects = Arrays.asList(Integer.valueOf(50462870));
         i1.levelValue = Integer.valueOf(6000);
         i1.text = "pubg_E_text17";
 
         ConfCampWarInspire i2 = new ConfCampWarInspire();
         i2.id = Integer.valueOf(2);
-        i2.type = Integer.valueOf(2);
+        i2.type = Integer.valueOf(0);
         i2.effects = Arrays.asList(
                 Integer.valueOf(50397378), Integer.valueOf(50397380),
                 Integer.valueOf(50397462), Integer.valueOf(50397463));
@@ -4144,55 +4665,62 @@ public class Batch6Wave53AService {
         return Arrays.asList(i1, i2);
     }
 
-    /** 8. Conf.java field `camp_w_bp` -> CFWarConfig:FromMpBpTask */
+    /** 8. Conf.java field `camp_w_bp` -> CFWarConfig:FromMpBpTask (official 1.3.885 camp_w_bp.json) */
     public List<ConfCampWarBpTask> getCampWarBpTaskConfs() {
-        List<ConfCampWarBpTask> list = new ArrayList<ConfCampWarBpTask>();
+        List<ConfCampWarBpTask> list = new ArrayList<ConfCampWarBpTask>(3);
         int[][] tasks = new int[][] {
-                { 1, 300, 100, 1 },
-                { 2, 500, 100, 1000 },
-                { 3, 600, 150, 3 }
+                // {id, t(target), s(score), l(scoreLimit)}
+                { 1, 1,   CF_BP_TASK_AUTO_SCORE, 0 },
+                { 2, 200, 1,                     CF_BP_TASK_PERSON_LIMIT },
+                { 3, 20,  1,                     0 }
         };
         for (int[] sp : tasks) {
             ConfCampWarBpTask t = new ConfCampWarBpTask();
             t.id = Integer.valueOf(sp[0]);
-            t.scoreLimit = Integer.valueOf(sp[1]);
+            t.target = Integer.valueOf(sp[1]);
             t.score = Integer.valueOf(sp[2]);
-            t.target = Integer.valueOf(sp[3]);
+            t.scoreLimit = Integer.valueOf(sp[3]);
             list.add(t);
         }
         return list;
     }
 
-    /** 9. Conf.java field `camp_w_node_lv` -> CFWarConfig:FromMpNodeInfo (levels 1, 2, 3) */
+    /** 9. Conf.java field `camp_w_node_lv` -> CFWarConfig:FromMpNodeInfo (official 1.3.885 camp_w_node_lv.json: lv 1, 2, 3) */
     public List<ConfCampWarNodeLevel> getCampWarNodeLevelConfs() {
-        List<ConfCampWarNodeLevel> list = new ArrayList<ConfCampWarNodeLevel>();
-        int[][] specs = new int[][] {
-                { 1, 200, 30, 500 },
-                { 2, 400, 60, 1200 },
-                { 3, 800, 120, 3000 }
-        };
-        for (int[] sp : specs) {
-            ConfCampWarNodeLevel nl = new ConfCampWarNodeLevel();
-            nl.level = Integer.valueOf(sp[0]);
-            nl.firstPoints = Integer.valueOf(sp[1]);
-            nl.timePoints = Integer.valueOf(sp[2]);
-            nl.extraPoints = Integer.valueOf(sp[3]);
-            nl.soldiers = Arrays.asList(
-                    Integer.valueOf(WARRIOR_BRAVE_LV1), Integer.valueOf(400 * sp[0]),
-                    Integer.valueOf(WARRIOR_GUNNER_LV1), Integer.valueOf(400 * sp[0]));
-            list.add(nl);
-        }
+        List<ConfCampWarNodeLevel> list = new ArrayList<ConfCampWarNodeLevel>(3);
+        ConfCampWarNodeLevel lv1 = new ConfCampWarNodeLevel();
+        lv1.level = Integer.valueOf(1);
+        lv1.timePoints = Integer.valueOf(10);
+        lv1.firstPoints = Integer.valueOf(50);
+        lv1.extraPoints = Integer.valueOf(0);
+        lv1.soldiers = Arrays.asList(Integer.valueOf(1101), Integer.valueOf(1102));
+        list.add(lv1);
+
+        ConfCampWarNodeLevel lv2 = new ConfCampWarNodeLevel();
+        lv2.level = Integer.valueOf(2);
+        lv2.timePoints = Integer.valueOf(15);
+        lv2.firstPoints = Integer.valueOf(75);
+        lv2.extraPoints = Integer.valueOf(0);
+        lv2.soldiers = Arrays.asList(Integer.valueOf(1101), Integer.valueOf(1101), Integer.valueOf(1102));
+        list.add(lv2);
+
+        ConfCampWarNodeLevel lv3 = new ConfCampWarNodeLevel();
+        lv3.level = Integer.valueOf(3);
+        lv3.timePoints = Integer.valueOf(20);
+        lv3.firstPoints = Integer.valueOf(100);
+        lv3.extraPoints = Integer.valueOf(1500);
+        lv3.soldiers = Arrays.asList(Integer.valueOf(1105), Integer.valueOf(1103), Integer.valueOf(1102), Integer.valueOf(1102));
+        list.add(lv3);
         return list;
     }
 
-    /** 10. Conf.java field `camp_w_stage` -> CFWarConfig:FromMpBattleStage */
+    /** 10. Conf.java field `camp_w_stage` -> CFWarConfig:FromMpBattleStage (official 1.3.885 camp_w_stage.json: 2 stages, 5+45=50m) */
     public List<ConfCampWarBattleStage> getCampWarBattleStageConfs() {
-        List<ConfCampWarBattleStage> list = new ArrayList<ConfCampWarBattleStage>();
+        List<ConfCampWarBattleStage> list = new ArrayList<ConfCampWarBattleStage>(2);
         int[][] specs = new int[][] {
+                // {stage, o_lv, dur(min)}
                 { 1, 0, 5 },
-                { 2, 1, 10 },
-                { 3, 2, 15 },
-                { 4, 3, 30 }
+                { 2, 3, 45 }
         };
         for (int[] sp : specs) {
             ConfCampWarBattleStage st = new ConfCampWarBattleStage();

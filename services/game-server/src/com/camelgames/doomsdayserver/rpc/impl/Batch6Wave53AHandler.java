@@ -403,7 +403,7 @@ public class Batch6Wave53AHandler {
 
         RPCBatch6Wave53A.CWQueryInfoResponse resp = new RPCBatch6Wave53A.CWQueryInfoResponse();
         long fightStartTime = now - 600L;
-        long fightEndTime = now + 3600L;
+        long fightEndTime = fightStartTime + Batch6Wave53AService.CF_FIGHT_DURATION_SEC;
         resp.isFirstTime = Boolean.FALSE;
         resp.timeList = Arrays.asList(Long.valueOf(fightStartTime), Long.valueOf(fightEndTime), Long.valueOf(now + 18000L));
         resp.matchInfo = Batch6Wave53AService.instance.buildCampWarMatchAllis(s, myAlli);
@@ -420,7 +420,8 @@ public class Batch6Wave53AHandler {
         resp.lastTop3User = top3;
         resp.lastWarId = Long.valueOf(3075101L);
         resp.isBattling = Boolean.valueOf(s.joined);
-        resp.ruleConfigs = Arrays.asList(Integer.valueOf(1), Integer.valueOf(30), Integer.valueOf(50));
+        // confs[1..3] (1-based Lua): [1]=最低城市等级(helpInfo_206 $4), [2]=每赛季总轮数(helpInfo_207 $0), [3]=每轮设置参战时间天数(helpInfo_207 $1)
+        resp.ruleConfigs = Batch6Wave53AService.instance.getCampWarRuleConfigs();
         resp.isCurrentStageJoined = Boolean.valueOf(s.joined);
         resp.needShowAllocate = Boolean.valueOf(s.allocateTip);
         resp.userSingleRewards = Batch6Wave53AService.instance.buildCampWarSingleRewards();
@@ -485,9 +486,10 @@ public class Batch6Wave53AHandler {
         long now = nowSec();
 
         RPCBatch6Wave53A.CWJoinResponse resp = new RPCBatch6Wave53A.CWJoinResponse();
-        // Start time 10 min ago (consistent with buildCampWarRound fightStartTime = now - 600L)
-        resp.startTime = Long.valueOf((now - 600L) * 1000L);
-        resp.endTime = Long.valueOf((now + 3600L) * 1000L);
+        // Start time 10 min ago (consistent with buildCampWarRound fightStartTime = now - 600L, total 50m = cw_fight_time_len)
+        long fightStartSec = now - 600L;
+        resp.startTime = Long.valueOf(fightStartSec * 1000L);
+        resp.endTime = Long.valueOf((fightStartSec + Batch6Wave53AService.CF_FIGHT_DURATION_SEC) * 1000L);
         resp.selfBaseId = Integer.valueOf(Batch6Wave53AService.CF_SELF_BASE_NODE);
         resp.userData = Batch6Wave53AService.instance.buildCampWarUserArmy(user, s, myAlli);
         resp.inspireDatas = buildCampWarInspireSlots(s.inspireCount);
@@ -552,7 +554,7 @@ public class Batch6Wave53AHandler {
     public RPCBatch6Wave53A.CWSpyResponse cWSpy(
             RequestContext context, RPCBatch6Wave53A.CWSpyRequest request) {
         UserInfo user = context.getUser();
-        int nodeId = (request != null && request.nodeId != null) ? request.nodeId.intValue() : 11;
+        int nodeId = (request != null && request.nodeId != null) ? request.nodeId.intValue() : 0;
         CampaignFightResult res = Batch6Wave53AService.instance.spyCampaignFightNode(user, 0L, nodeId);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
@@ -836,7 +838,7 @@ public class Batch6Wave53AHandler {
     public RPCBatch6Wave53A.CWGetDefenceInfoResponse cWGetDefenceInfo(
             RequestContext context, RPCBatch6Wave53A.CWGetDefenceInfoRequest request) {
         UserInfo user = context.getUser();
-        int nodeId = (request != null && request.nodeId != null) ? request.nodeId.intValue() : 11;
+        int nodeId = (request != null && request.nodeId != null) ? request.nodeId.intValue() : 0;
         CampaignFightResult res = Batch6Wave53AService.instance.getCampaignFightDefenceInfo(user, 0L, nodeId);
         Assertion.isTrue(res.ok, RPCErrorType.ErrorDataError, res.message);
 
@@ -932,9 +934,9 @@ public class Batch6Wave53AHandler {
         resp.stagePay = Integer.valueOf(s.bpStagePay);
         resp.score = Integer.valueOf(s.bpScore);
         resp.scorePrice = Integer.valueOf(Batch6Wave53AService.CF_BP_SCORE_PRICE);
-        resp.rewardScore = Integer.valueOf(Math.min(300, s.bpScore / 3));
-        resp.alliScore = Integer.valueOf(Math.min(500, s.bpScore / 3));
-        resp.personScore = Integer.valueOf(Math.min(600, s.bpScore - (s.bpScore / 3)));
+        resp.rewardScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_AUTO_SCORE, s.bpScore / 3));
+        resp.alliScore = Integer.valueOf(Math.max(0, s.bpScore / 3));
+        resp.personScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_PERSON_LIMIT, Math.max(0, s.bpScore - (s.bpScore / 3))));
         resp.bpItems = Batch6Wave53AService.instance.buildCampWarBpItems(s);
         return resp;
     }
@@ -953,9 +955,9 @@ public class Batch6Wave53AHandler {
         resp.stagePay = Integer.valueOf(s.bpStagePay);
         resp.score = Integer.valueOf(s.bpScore);
         resp.scorePrice = Integer.valueOf(Batch6Wave53AService.CF_BP_SCORE_PRICE);
-        resp.rewardScore = Integer.valueOf(Math.min(300, s.bpScore / 3));
-        resp.alliScore = Integer.valueOf(Math.min(500, s.bpScore / 3));
-        resp.personScore = Integer.valueOf(Math.min(600, s.bpScore - (s.bpScore / 3)));
+        resp.rewardScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_AUTO_SCORE, s.bpScore / 3));
+        resp.alliScore = Integer.valueOf(Math.max(0, s.bpScore / 3));
+        resp.personScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_PERSON_LIMIT, Math.max(0, s.bpScore - (s.bpScore / 3))));
         resp.bpItems = Batch6Wave53AService.instance.buildCampWarBpItems(s);
         return resp;
     }
@@ -974,9 +976,9 @@ public class Batch6Wave53AHandler {
         resp.stagePay = Integer.valueOf(s.bpStagePay);
         resp.score = Integer.valueOf(s.bpScore);
         resp.scorePrice = Integer.valueOf(Batch6Wave53AService.CF_BP_SCORE_PRICE);
-        resp.rewardScore = Integer.valueOf(Math.min(300, s.bpScore / 3));
-        resp.alliScore = Integer.valueOf(Math.min(500, s.bpScore / 3));
-        resp.personScore = Integer.valueOf(Math.min(600, s.bpScore - (s.bpScore / 3)));
+        resp.rewardScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_AUTO_SCORE, s.bpScore / 3));
+        resp.alliScore = Integer.valueOf(Math.max(0, s.bpScore / 3));
+        resp.personScore = Integer.valueOf(Math.min(Batch6Wave53AService.CF_BP_TASK_PERSON_LIMIT, Math.max(0, s.bpScore - (s.bpScore / 3))));
         resp.bpItems = Batch6Wave53AService.instance.buildCampWarBpItems(s);
         return resp;
     }
@@ -1054,8 +1056,9 @@ public class Batch6Wave53AHandler {
         long now = nowSec();
 
         RPCBatch6Wave53A.CWEnterResponse resp = new RPCBatch6Wave53A.CWEnterResponse();
-        resp.startTime = Long.valueOf((now - 600L) * 1000L);
-        resp.endTime = Long.valueOf((now + 3600L) * 1000L);
+        long fightStartSec = now - 600L;
+        resp.startTime = Long.valueOf(fightStartSec * 1000L);
+        resp.endTime = Long.valueOf((fightStartSec + Batch6Wave53AService.CF_FIGHT_DURATION_SEC) * 1000L);
         resp.selfBaseId = Integer.valueOf(Batch6Wave53AService.CF_SELF_BASE_NODE);
         resp.userData = Batch6Wave53AService.instance.buildCampWarUserArmy(user, s, myAlli);
         resp.inspireDatas = buildCampWarInspireSlots(s.inspireCount);
